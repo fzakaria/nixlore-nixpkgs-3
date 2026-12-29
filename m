@@ -1,59 +1,51 @@
-From: "smancill" <smancill@users.noreply.github.com>
+From: "tylerjl" <tylerjl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] mas: build from source
-Date: Tue, 29 Dec 2026 00:56:19 +0000
-Message-ID: <573304.c8169769315@nixpkgs.nixlore.dev>
-In-Reply-To: <573304@nixpkgs.nixlore.dev>
-References: <573304@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mopidy-jellyfin: add maintainer tylerjl
+Date: Tue, 29 Dec 2026 00:57:07 +0000
+Message-ID: <608755@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573304#issuecomment-8169769315
-X-GitHub-Login: smancill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608755
+X-GitHub-Login: tylerjl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261229005619.5ZDkaZO7UVfQD5I3u-vbV4_vZMgtMGHYzFwWaSVBTTE@z>
 
-## `nixpkgs-review` result
+Some existing PRs (see: #565138) are languishing and I'd like to get some upstream fixes in.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+## Things done
 
-Command: `nixpkgs-review pr 573304`
-Commit: `d462366aaaa6f4567c76cb9e8648057cd37b2813`
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-### `aarch64-darwin`
-
-  ❌ 1 package failed to build:
-
-- mas
-
----
-
-mas
-<pre>error: Cannot build '/nix/store/c376vn76sfa97q2ligrnzc4ycr8bi5i5-mas-7.0.0.drv'.
-       Reason: builder failed with exit code 1.
-       Output paths:
-         /nix/store/hxs7mnl21ay20w7imws8xqx1izzka5sv-mas-7.0.0
-       Last 25 log lines:
-       > [484 / 489]
-       > error: SwiftCompile normal arm64 failed with a nonzero exit code. Command line:     cd /nix/var/nix/builds/nix-92191-3330248670
-       >
-       > [485 / 489] mas-product
-       > /nix/var/nix/builds/nix-92191-3330248670/source/Sources/mas/Commands/MAS.Config.swift:50:4: error: no unsafe operations occur within 'unsafe' expression [#UnnecessaryEffectMarker::UnnecessaryUnsafe]
-       >  48 |     var info = utsname()
-       >  49 |      return unsafe uname(&info) == 0
-       >  50 |   ? unsafe withUnsafePointer(to: &info.machine) { pointer in // swiftformat:disable indent
-       >     |    `- error: no unsafe operations occur within 'unsafe' expression [#UnnecessaryEffectMarker::UnnecessaryUnsafe]
-       >  51 |           unsafe pointer.withMemoryRebound(
-       >  52 |                         to: CChar.self,
-       >
-       > /nix/var/nix/builds/nix-92191-3330248670/source/Sources/mas/Utilities/Output/Printer.swift:119:3: error: no unsafe operations occur within 'unsafe' expression [#UnnecessaryEffectMarker::UnnecessaryUnsafe]
-       > 117 |
-       > 118 |        private func print(_ items: [String], separator: String, terminator: String, to fileHandle: FileHandle) {
-       > 119 |                 unsafe items.joined(separator: separator)
-       >     |   `- error: no unsafe operations occur within 'unsafe' expression [#UnnecessaryEffectMarker::UnnecessaryUnsafe]
-       > 120 |                   .appending(terminator)
-       > 121 |                    .utf8
-       >
-       > [#UnnecessaryEffectMarker]: <https://docs.swift.org/compiler/documentation/diagnostics/unnecessary-effect-marker>
-       > [#UnnecessaryUnsafe]: <https://docs.swift.org/compiler/documentation/diagnostics/unnecessary-unsafe></pre>
+GitHub: https://github.com/NixOS/nixpkgs/pull/608755
+base-commit: 247b1218a93c00e06729a8ee725e7d12d477b9ea
