@@ -1,26 +1,27 @@
-From: "Flakebi" <Flakebi@users.noreply.github.com>
+From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] rocmPackages_10.hipblas: enable __structuredAttrs and strictDeps
-Date: Tue, 29 Dec 2026 22:01:33 +0000
-Message-ID: <609130.r6552032908@nixpkgs.nixlore.dev>
-In-Reply-To: <609130@nixpkgs.nixlore.dev>
-References: <609130@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/pounce: init
+Date: Tue, 29 Dec 2026 22:02:31 +0000
+Message-ID: <608903.c8201312147@nixpkgs.nixlore.dev>
+In-Reply-To: <608903@nixpkgs.nixlore.dev>
+References: <608903@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609130#pullrequestreview-6552032908
-X-GitHub-Login: Flakebi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608903#issuecomment-8201312147
+X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-The diff looks good, thanks for the cleanup.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-If someone can try if this still builds with this change before merging, that would be appreciated.
+Command: `nixpkgs-review pr 608903 --package pounce.tests`
+Commit: `423a8fbca3c542c67118fe1078fff02b84fb6d65`
 
-If you plan to do such mechanical updates on more of the rocm packages, I’d prefer a single, larger PR.
-With the large number of packages it otherwise becomes hard to keep track of what is being worked on and in which state things are.
+---
+### `x86_64-linux`
 
-cc @anund (for this and #609129)
+  ✅ 1 test built:
 
-Reviewed-by: Flakebi <Flakebi@users.noreply.github.com>
+- pounce.tests.nixos
