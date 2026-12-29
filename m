@@ -1,32 +1,18 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.tf-keras: pin to 2.22.0 as 2.22.1 was not released
-Date: Sun, 27 Dec 2026 00:45:52 +0000
-Message-ID: <607834.patch.8557707af8c8@nixpkgs.nixlore.dev>
-In-Reply-To: <607834@nixpkgs.nixlore.dev>
-References: <607834@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/21] python3Packages.{langchain,langgraph,langsmith}: update and fixes
+Date: Tue, 29 Dec 2026 15:19:38 +0000
+Message-ID: <606194.r6547010614@nixpkgs.nixlore.dev>
+In-Reply-To: <606194@nixpkgs.nixlore.dev>
+References: <606194@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607834/commits/8557707af8c81ac8820804768fa35757f4589e36
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606194#pullrequestreview-6547010614
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261229151938.9nLDAoGO5bZWIP9o5ShOMi-A5dfDuTIoEWUOhrz3zrg@z>
 
----
- pkgs/development/python-modules/tf-keras/default.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+Approved.
 
-diff --git a/pkgs/development/python-modules/tf-keras/default.nix b/pkgs/development/python-modules/tf-keras/default.nix
-index bbcc54a9e22d..9c4618bd15d0 100644
---- a/pkgs/development/python-modules/tf-keras/default.nix
-+++ b/pkgs/development/python-modules/tf-keras/default.nix
-@@ -18,7 +18,8 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "tf-keras";
--  inherit (tensorflow) version;
-+  # inherit (tensorflow) version;
-+  version = "2.22.0"; # TODO: no tags yet for 2.22.1
-   pyproject = true;
- 
-   src = fetchPypi {
+Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>
