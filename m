@@ -1,32 +1,28 @@
-From: "Luc Perkins" <lucperkins@gmail.com>
+From: "bodharma" <bodharma@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nixos/tusd: remove nonexistent ProtectHostUserNamespaces
-Date: Tue, 29 Dec 2026 16:36:19 +0000
-Message-ID: <609004.patch.17fe7f118587@nixpkgs.nixlore.dev>
-In-Reply-To: <609004@nixpkgs.nixlore.dev>
-References: <609004@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/k3s: preserve string types in YAML manifests
+Date: Tue, 29 Dec 2026 16:38:53 +0000
+Message-ID: <608946.rc5088398496@nixpkgs.nixlore.dev>
+In-Reply-To: <608946.rc5088199695@nixpkgs.nixlore.dev>
+References: <608946@nixpkgs.nixlore.dev> <608946.rc5088199695@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609004/commits/17fe7f118587589b476bfe0a4766fd6233c30a3b
-X-GitHub-Login: lucperkins
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608946#discussion_r5088398496
+X-GitHub-Login: bodharma
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261229163619.b-EKt_TgEfoeaJrbmU1NG2Lo091micbmA-9x4xOXdxI@z>
+Message-ID: <20261229163853.UoHFJe0Ff-a43Dj_9vXcF4Ut-OUWODcPtEKCfshS09A@z>
 
-Assisted-by: Claude Code (Claude Opus 5.6)
----
- nixos/modules/services/web-servers/tusd.nix | 1 -
- 1 file changed, 1 deletion(-)
+> diff --git a/nixos/modules/services/cluster/rancher/default.nix b/nixos/modules/services/cluster/rancher/default.nix
+> @@ -30,7 +30,22 @@ let
+> [...]
+> +          in
+> +          format
+> +          // {
+> +            generate =
+> +              name: value:
+> +              pkgs.runCommand name { } ''
+> +                # K3s cannot parse the YAML 1.1 version directive.
+> +                sed '1{/^%YAML 1\.1$/d;}' ${format.generate name value} > "$out"
 
-diff --git a/nixos/modules/services/web-servers/tusd.nix b/nixos/modules/services/web-servers/tusd.nix
-index 4c81491b1f2f..52b0104eba93 100644
---- a/nixos/modules/services/web-servers/tusd.nix
-+++ b/nixos/modules/services/web-servers/tusd.nix
-@@ -146,7 +146,6 @@ in
-         LockPersonality = true;
-         ProtectClock = true;
-         ProtectControlGroups = true;
--        ProtectHostUserNamespaces = true;
-         ProtectKernelLogs = true;
-         ProtectKernelModules = true;
-         ProtectKernelTunables = true;
+sure, sir, working on it
