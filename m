@@ -1,15 +1,15 @@
-From: "smancill" <smancill@users.noreply.github.com>
+From: "socatlolmeow" <socatlolmeow@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] highlight: 4.21 -> 4.22
-Date: Tue, 29 Dec 2026 01:14:58 +0000
-Message-ID: <583863.merged.1798506898@nixpkgs.nixlore.dev>
-In-Reply-To: <583863@nixpkgs.nixlore.dev>
-References: <583863@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] driftmusic: 1.7.0 -> 1.8.0
+Date: Tue, 29 Dec 2026 01:15:14 +0000
+Message-ID: <607686.c8170182321@nixpkgs.nixlore.dev>
+In-Reply-To: <607686@nixpkgs.nixlore.dev>
+References: <607686@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583863
-X-GitHub-Login: smancill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607686#issuecomment-8170182321
+X-GitHub-Login: socatlolmeow
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7e7aa2e13b31ad5526954e51f83cb2b753102e17.
+well, the program fully works and the test only fails because of a missing config environment. the program has full functionality and has no problems whatsoever
