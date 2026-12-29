@@ -1,17 +1,27 @@
-From: "iedame" <iedame@users.noreply.github.com>
+From: "Parry-97" <Parry-97@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] retroarch: 1.22.2 -> 1.22.2-unstable-2026-12-28, add darwin support
-Date: Tue, 29 Dec 2026 10:07:19 +0000
-Message-ID: <608778.c8181914604@nixpkgs.nixlore.dev>
-In-Reply-To: <608778@nixpkgs.nixlore.dev>
-References: <608778@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] but: 0.23.7 -> 0.23.8
+Date: Tue, 29 Dec 2026 10:08:41 +0000
+Message-ID: <608861.c8181949262@nixpkgs.nixlore.dev>
+In-Reply-To: <608861@nixpkgs.nixlore.dev>
+References: <608861@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608778#issuecomment-8181914604
-X-GitHub-Login: iedame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608861#issuecomment-8181949262
+X-GitHub-Login: Parry-97
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Thanks, built this on an x86_64 AWS host and ran the two NixOS tests, both pass. `kodi-retroarch-advanced-launchers` breaks though, it's still looking for `bin/retroarch-<core>`. Needs `includeRetroArch = true` on its cores.
+## `nixpkgs-review` result
 
-Good catch, thank you for the review! I missed that one because it builds with an empty core list by default. I included the fix.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 608861`
+Commit: `64097cffde67a7c071b1d56969de06dcadceb1ad`
+
+---
+### `x86_64-linux`
+
+  ✅ 1 package built:
+
+- but
