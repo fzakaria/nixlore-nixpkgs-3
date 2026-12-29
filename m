@@ -1,15 +1,17 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "ysndr" <ysndr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.11] ollama: 0.40.17 -> 0.40.18
-Date: Tue, 29 Dec 2026 11:23:38 +0000
-Message-ID: <608521.merged.1798543418@nixpkgs.nixlore.dev>
-In-Reply-To: <608521@nixpkgs.nixlore.dev>
-References: <608521@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] basalt-llm: 0.11.0 -> 0.12.0
+Date: Tue, 29 Dec 2026 11:24:52 +0000
+Message-ID: <608862.r6544077634@nixpkgs.nixlore.dev>
+In-Reply-To: <608862@nixpkgs.nixlore.dev>
+References: <608862@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608521
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608862#pullrequestreview-6544077634
+X-GitHub-Login: ysndr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.11 as 05a514e32549d03cd356b4a77925d0b2934b5333.
+Approved.
+
+Reviewed-by: ysndr <ysndr@users.noreply.github.com>
