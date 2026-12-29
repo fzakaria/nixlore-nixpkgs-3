@@ -1,15 +1,15 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "keenanweaver" <keenanweaver@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] collision: 3.14.0 -> 3.14.1
+Subject: Re: [PATCH 0/1] xsnow: 3.9.10 -> 3.9.11
 Date: Tue, 29 Dec 2026 20:55:34 +0000
-Message-ID: <594029.merged.1798577734@nixpkgs.nixlore.dev>
-In-Reply-To: <594029@nixpkgs.nixlore.dev>
-References: <594029@nixpkgs.nixlore.dev>
+Message-ID: <604475.merged.1798577734@nixpkgs.nixlore.dev>
+In-Reply-To: <604475@nixpkgs.nixlore.dev>
+References: <604475@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594029
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604475
+X-GitHub-Login: keenanweaver
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 43e4a6bbaa3f38ad20d99c8f9e37d17a85c8ecec.
+Merged into master as d1852907a6950be065345fdf6d772956999b3d64.
