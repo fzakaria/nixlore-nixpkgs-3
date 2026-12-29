@@ -1,15 +1,15 @@
-From: "smancill" <smancill@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] antigen: 2.2.3 -> 2.3.0
-Date: Tue, 29 Dec 2026 00:58:31 +0000
-Message-ID: <572306.merged.1798505911@nixpkgs.nixlore.dev>
-In-Reply-To: <572306@nixpkgs.nixlore.dev>
-References: <572306@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dingtalk-workspace-cli: 1.0.72 -> 1.0.74
+Date: Tue, 29 Dec 2026 01:00:27 +0000
+Message-ID: <608597.merged.1798506027@nixpkgs.nixlore.dev>
+In-Reply-To: <608597@nixpkgs.nixlore.dev>
+References: <608597@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572306
-X-GitHub-Login: smancill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608597
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e098fd1da2b4a24cf1fb29a2838d2f8beab39bca.
+Merged into master as 4bbf4d8a1ac32d9d1421132a6a3c3c5a21036179.
