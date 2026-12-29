@@ -1,68 +1,31 @@
 From: "vitalikr2x3" <vitalikr2x3@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] lyrics-term: format
-Date: Tue, 29 Dec 2026 11:27:02 +0000
-Message-ID: <608886.patch.841560c2b647@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] lyrics-term: enable strictDeps and structuredAttrs
+Date: Tue, 29 Dec 2026 11:27:03 +0000
+Message-ID: <608886.patch.01eb9114db30@nixpkgs.nixlore.dev>
 In-Reply-To: <608886@nixpkgs.nixlore.dev>
 References: <608886@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608886/commits/841560c2b647d2142c81981e93bf6da9d534174b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608886/commits/01eb9114db30f93bd6501e8508f2c8862d71bb38
 X-GitHub-Login: vitalikr2x3
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261229112702.G92rgZDgZrZDNKgtIbWErTOYyjn1acLRRRha4quptFE@z>
 
 ---
- pkgs/by-name/ly/lyrics-term/package.nix | 34 ++++++++++++++++---------
- 1 file changed, 22 insertions(+), 12 deletions(-)
+ pkgs/by-name/ly/lyrics-term/package.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
 diff --git a/pkgs/by-name/ly/lyrics-term/package.nix b/pkgs/by-name/ly/lyrics-term/package.nix
-index 6858674c9578..446b28ea43c0 100644
+index 446b28ea43c0..62e87d03322b 100644
 --- a/pkgs/by-name/ly/lyrics-term/package.nix
 +++ b/pkgs/by-name/ly/lyrics-term/package.nix
-@@ -1,13 +1,14 @@
--{ lib
--, stdenv
--, fetchFromGitHub
--, meson
--, ninja
--, pkg-config
--, curl
--, freetype
--, dbus
--, nlohmann_json
-+{
-+  lib,
-+  stdenv,
-+  fetchFromGitHub,
-+  meson,
-+  ninja,
-+  pkg-config,
-+  curl,
-+  freetype,
-+  dbus,
-+  nlohmann_json,
- }:
- 
- let
-@@ -36,8 +37,17 @@ stdenv.mkDerivation (finalAttrs: {
-     cp subprojects/packagefiles/ckdl/meson.build subprojects/ckdl/meson.build
-   '';
- 
--  nativeBuildInputs = [ meson ninja pkg-config ];
--  buildInputs = [ curl freetype dbus nlohmann_json ];
-+  nativeBuildInputs = [
-+    meson
-+    ninja
-+    pkg-config
-+  ];
-+  buildInputs = [
-+    curl
-+    freetype
-+    dbus
-+    nlohmann_json
-+  ];
- 
-   mesonFlags = [ "-Dspicy=false" ];
+@@ -21,6 +21,8 @@ let
+   };
+ in
+ stdenv.mkDerivation (finalAttrs: {
++  strictDeps = true;
++  __structuredAttrs = true;
+   pname = "lyrics-term";
+   version = "4.0.0";
  
