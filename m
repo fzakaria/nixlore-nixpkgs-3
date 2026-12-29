@@ -1,54 +1,48 @@
-From: "VuiMuich" <VuiMuich@users.noreply.github.com>
+From: "VuiMuich" <vuimuich@quantentunnel.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] djv: 3.8.0 -> 3.8.1, tl-render: 0.29.0 -> 0.30.0, feather-tk: 0.21.0 -> 0.22.0
-Date: Tue, 29 Dec 2026 18:24:57 +0000
-Message-ID: <609049@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] djv: 3.8.0 -> 3.8.1
+Date: Tue, 29 Dec 2026 18:25:00 +0000
+Message-ID: <609049.patch.afac8854d10a@nixpkgs.nixlore.dev>
+In-Reply-To: <609049@nixpkgs.nixlore.dev>
+References: <609049@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609049
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609049/commits/afac8854d10abd35b2a04437bf8360a899196c8f
 X-GitHub-Login: VuiMuich
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261229182457.rLK8OVi1MsVktMi28CweejnJY5vvMDO2MJ_0dhfpq7s@z>
-
-- **tlrender: 0.29.0 -> 0.30.0**
-- **feather-tk: 0.21.0 -> 0.22.0**
-- **djv: 3.8.0 -> 3.8.1**
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/609049
-base-commit: 337a06916109366a44a2f341df953e6f52208051
+ pkgs/by-name/dj/djv/package.nix | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/dj/djv/package.nix b/pkgs/by-name/dj/djv/package.nix
+index 873afcd6c1db..fde61c19e45d 100644
+--- a/pkgs/by-name/dj/djv/package.nix
++++ b/pkgs/by-name/dj/djv/package.nix
+@@ -25,13 +25,13 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "djv";
+-  version = "3.8.0";
++  version = "3.8.1";
+ 
+   src = fetchFromGitHub {
+     owner = "grizzlypeak3d";
+     repo = "djv";
+     tag = finalAttrs.version;
+-    hash = "sha256-7yzt+d361SQhhgFdLs+G3xeeKlqA4HNAi3k0g0vuhBY=";
++    hash = "sha256-hmOpnsGa9A5xwViQPNwSZtWeVOLNCjB6tBHsg0rL42Q=";
+   };
+ 
+   postPatch = ''
+@@ -78,7 +78,8 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   meta = {
+     description = "Professional review software for VFX, animation, and film production";
+-    homepage = "https://darbyjohnston.github.io/DJV/";
++    homepage = "https://grizzlypeak3d.com/";
++    changelog = "${finalAttrs.src.meta.homepage}/blob/${finalAttrs.src.tag}/ChangeLog.md";
+     platforms = with lib.platforms; linux ++ darwin;
+     maintainers = with lib.maintainers; [
+       blitz
