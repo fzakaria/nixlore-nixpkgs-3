@@ -1,63 +1,57 @@
 From: "Doron Behar" <doron.behar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 7/8] python3Packages.numpy: 2.5.5 -> 2.6.0
-Date: Tue, 29 Dec 2026 10:50:53 +0000
-Message-ID: <608874.patch.c55a6d14e1aa@nixpkgs.nixlore.dev>
+Subject: [PATCH 8/8] python3Packages.numba: enable to build with Numpy 2.6.0
+Date: Tue, 29 Dec 2026 10:50:54 +0000
+Message-ID: <608874.patch.8b29b862cce1@nixpkgs.nixlore.dev>
 In-Reply-To: <608874@nixpkgs.nixlore.dev>
 References: <608874@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608874/commits/c55a6d14e1aab5d83acb79ae12a5a0cdc2e8e896
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608874/commits/8b29b862cce13534c8112d56aaae7c7807098527
 X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/numpy/numpy/compare/v2.5.5...v2.6.0
-
-Changelog: https://github.com/numpy/numpy/releases/tag/v2.6.0
 ---
- pkgs/development/python-modules/numpy/default.nix | 15 ++-------------
- 1 file changed, 2 insertions(+), 13 deletions(-)
+ .../python-modules/numba/default.nix          | 21 ++++++++++++++++++-
+ 1 file changed, 20 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/python-modules/numpy/default.nix b/pkgs/development/python-modules/numpy/default.nix
-index b1b7ab6e99c8..5b62f0a43f14 100644
---- a/pkgs/development/python-modules/numpy/default.nix
-+++ b/pkgs/development/python-modules/numpy/default.nix
-@@ -2,7 +2,6 @@
+diff --git a/pkgs/development/python-modules/numba/default.nix b/pkgs/development/python-modules/numba/default.nix
+index 6fc793f46ad1..b69b12d5766e 100644
+--- a/pkgs/development/python-modules/numba/default.nix
++++ b/pkgs/development/python-modules/numba/default.nix
+@@ -2,6 +2,7 @@
    lib,
    stdenv,
    fetchFromGitHub,
--  fetchpatch,
-   python,
++  fetchpatch,
    buildPythonPackage,
-   writeTextFile,
-@@ -41,7 +40,7 @@ assert blas.isILP64 == lapack.isILP64;
+   replaceVars,
  
- buildPythonPackage (finalAttrs: {
-   pname = "numpy";
--  version = "2.5.5";
-+  version = "2.6.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-@@ -49,19 +48,9 @@ buildPythonPackage (finalAttrs: {
-     repo = "numpy";
-     tag = "v${finalAttrs.version}";
-     fetchSubmodules = true;
--    hash = "sha256-I7miNrY1occ/HcT2Ib55kVw3PS2GyfrE3t1M0JEXgv0=";
-+    hash = "sha256-tUsbMmPYITUJTkoCcD7sSckmZvUnQXYnlDJIYiyjO4E=";
+@@ -75,7 +76,25 @@ buildPythonPackage (finalAttrs: {
+     hash = "sha256-HGPXdaGtX9sNU9UsLUenazGyf9oUTzD1ocrG+DID+6w=";
    };
  
--  patches = [
--    # Fix for test failure on i686. Remove with next release.
--    # Upstream report: https://github.com/numpy/numpy/issues/32060
--    # Upstream PR: https://github.com/numpy/numpy/pull/32064
--    (fetchpatch {
--      url = "https://github.com/numpy/numpy/commit/0e1dce62e27f79be9d6552487787a19b7f95cfbf.patch";
--      hash = "sha256-mQjf6y/mLSgx9+G70/r9U3VJg5zIrl/6ANQhpP2LGmg=";
--    })
--  ];
--
-   postPatch = ''
-     # remove needless reference to build deps & full Python path stored
-     # in built wheel
+-  patches = lib.optionals cudaSupport [
++  patches = [
++    # NumPy's upper bound exists only on upstream's release branches, never on
++    # `main`, where it is injected by the release pinning commit reverted here.
++    # Numba 0.68.1 therefore refuses NumPy >= 2.6 at import time and in its
++    # metadata, even though nothing is known to be broken. `meta.yaml` is left
++    # out of the revert: it is the conda recipe, and its single hunk also
++    # carries llvmlite pins.
++    (fetchpatch {
++      name = "numba-unpin-numpy-upper-bound.patch";
++      url = "https://github.com/numba/numba/commit/e9d304e57a15240de8ab48b00dad4ca981c6c265.patch?full_index=1";
++      includes = [
++        "numba/__init__.py"
++        "setup.py"
++      ];
++      revert = true;
++      hash = "sha256-vxUj5Bvd5zlIWWcgb8QSeMr70iN4DJHCAeLx+zh16g0=";
++    })
++  ]
++  ++ lib.optionals cudaSupport [
+     # Hardcode the paths of the NVIDIA libraries which numba looks up at runtime, instead of
+     # relying on its discovery heuristics (conda environment, `CUDA_HOME`, `/usr/local/cuda`, ...)
+     (replaceVars ./nvidia-libs-paths.patch {
