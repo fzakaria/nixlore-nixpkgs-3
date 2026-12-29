@@ -1,29 +1,27 @@
-From: "lucperkins" <lucperkins@users.noreply.github.com>
+From: "ninelore" <ninelore@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/pumpkin: fix start limit settings
-Date: Tue, 29 Dec 2026 16:49:40 +0000
-Message-ID: <609007@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] quassel: 0.14.0-unstable-2026-08-09 -> 0.14.0-unstable-2026-12-29
+Date: Tue, 29 Dec 2026 16:50:37 +0000
+Message-ID: <609008@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609007
-X-GitHub-Login: lucperkins
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609008
+X-GitHub-Login: ninelore
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261229164940.alaNndutu4v2xmQqTMAEQggd8xteg7-eKzq-7nisQXA@z>
-
-As caught by [systemd.nix](https://github.com/lucperkins/systemd.nix), these belong at the unit level and not the service level.
+Message-ID: <20261229165037.8z9Bf-A-JkCyIrcVDXEQfFY3Yfa_Sa0P6BZkO3uBK54@z>
 
 ## Things done
 
 - [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 - [x] Follows the [automation/AI policy].
 - Built on platform:
-  - [ ] x86_64-linux
+  - [x] x86_64-linux
   - [x] aarch64-linux
   - [ ] aarch64-darwin
 - Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
   - [ ] [Package tests] at `passthru.tests`.
   - [ ] [NixOS tests] in [nixos/tests].
   - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
@@ -48,5 +46,5 @@ As caught by [systemd.nix](https://github.com/lucperkins/systemd.nix), these bel
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/609007
+GitHub: https://github.com/NixOS/nixpkgs/pull/609008
 base-commit: e6910d3bb307cb59bd272b091c6b15dc3a518aa5
