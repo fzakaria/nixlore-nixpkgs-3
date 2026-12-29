@@ -1,90 +1,22 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "numinit" <numinit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sv-lang: 12.2 -> 12.3
+Subject: Re: [PATCH 0/6] [Backport staging-26.11] openssh: 10.6p2 -> 10.7p2; pull in structuredAttrs and tests for other allocators
 Date: Tue, 29 Dec 2026 21:30:01 +0000
-Message-ID: <606014.c8200490052@nixpkgs.nixlore.dev>
-In-Reply-To: <606014@nixpkgs.nixlore.dev>
-References: <606014@nixpkgs.nixlore.dev>
+Message-ID: <609116.c8200489984@nixpkgs.nixlore.dev>
+In-Reply-To: <609116@nixpkgs.nixlore.dev>
+References: <609116@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606014#issuecomment-8200490052
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609116#issuecomment-8200489984
+X-GitHub-Login: numinit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :x: `nixpkgs-review` result
+/nix/store/6is2nblawl93qa536hvfhs811k7l2c45-vm-test-run-borgbackup
+/nix/store/fchnq0n8a8sp9l5867c30yjnpcgg8k54-vm-test-run-systemd-initrd-network-ssh
+/nix/store/5r6brjm706i3br2fsnlxhnnmkf2r6x2y-vm-test-run-openssh
+/nix/store/qy1j4pmb13s2596bclfbx6jbd24b6037-vm-test-run-openssh-jemalloc
+/nix/store/qa6qxr94lq8839sinmp40qgw62qqilq5-vm-test-run-openssh-mimalloc
+/nix/store/ns05nwq0rg176gsya2j9gmrywad337mk-openssh-test-10.7p2
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`dfefdaa`](https://github.com/Defelo/nixpkgs-review-gha/commit/dfefdaad33f55bc290131a000e1382bb2806bacf))
-
-Command: `nixpkgs-review pr 606014`
-Commit: [`381d32be98cac2151dc091a7904b7d6930ecd92d`](https://github.com/NixOS/nixpkgs/commit/381d32be98cac2151dc091a7904b7d6930ecd92d) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/381d32be98cac2151dc091a7904b7d6930ecd92d..pull/606014/head))
-Merge: [`4c6f4d0e85f70e7daa013cd5123aeaf2f9eb9bad`](https://github.com/NixOS/nixpkgs/commit/4c6f4d0e85f70e7daa013cd5123aeaf2f9eb9bad)
-
-Triggered by @evanwporter (115374841)
-Logs: https://github.com/evanwporter/nixpkgs-review-gha/actions/runs/52588145782/attempts/1
-
----
-### `x86_64-linux`
-:x: 2 packages failed to build:
-
-- librelane
-- openroad
-:white_check_mark: 24 packages built:
-
-- fusesoc
-- mcy
-- python313Packages.amaranth
-- python313Packages.amaranth-boards
-- python313Packages.amaranth-soc
-- cynthion (python314Packages.cynthion)
-- glasgow
-- python313Packages.edalize
-- python313Packages.luna-usb
-- python313Packages.yosys
-- python314Packages.amaranth
-- python314Packages.amaranth-boards
-- python314Packages.amaranth-soc
-- python313Packages.luna-soc
-- python314Packages.edalize
-- python314Packages.luna-soc
-- python314Packages.luna-usb
-- yosys (python314Packages.yosys)
-- sby
-- silice
-- sv-lang
-- yosys-ghdl
-- python313Packages.cynthion
-- yosys-bluespec
-
----
-### `aarch64-linux`
-:x: 2 packages failed to build:
-
-- openroad
-- librelane
-:white_check_mark: 24 packages built:
-
-- fusesoc
-- glasgow
-- mcy
-- cynthion (python314Packages.cynthion)
-- python313Packages.amaranth
-- python313Packages.amaranth-boards
-- python313Packages.amaranth-soc
-- python313Packages.edalize
-- python313Packages.luna-usb
-- python313Packages.yosys
-- python314Packages.amaranth
-- python313Packages.luna-soc
-- python314Packages.amaranth-soc
-- python314Packages.amaranth-boards
-- python314Packages.edalize
-- python314Packages.luna-soc
-- python314Packages.luna-usb
-- yosys (python314Packages.yosys)
-- sby
-- silice
-- sv-lang
-- python313Packages.cynthion
-- yosys-ghdl
-- yosys-bluespec
+Passthrough tests looking good.
