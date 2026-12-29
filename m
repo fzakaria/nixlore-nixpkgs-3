@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "aaronjheng" <aaronjheng@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.weatherflow4py: 1.5.15 -> 1.5.16
-Date: Tue, 29 Dec 2026 23:20:59 +0000
-Message-ID: <609144.merged.1798586459@nixpkgs.nixlore.dev>
-In-Reply-To: <609144@nixpkgs.nixlore.dev>
-References: <609144@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] starlark: 0-unstable-2026-12-16 -> 0-unstable-2026-12-21
+Date: Tue, 29 Dec 2026 23:21:12 +0000
+Message-ID: <608942.c8203192662@nixpkgs.nixlore.dev>
+In-Reply-To: <608942@nixpkgs.nixlore.dev>
+References: <608942@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609144
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608942#issuecomment-8203192662
+X-GitHub-Login: aaronjheng
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0125c1227af013d59afe7c1591743ae6103255f7.
+@NixOS/nixpkgs-merge-bot merge
