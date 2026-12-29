@@ -1,86 +1,30 @@
-From: "Sergey" <merdedok@gmail.com>
+From: "attilaolah" <attilaolah@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gnomeExtensions.paperwm: init at 51.0.0
-Date: Tue, 29 Dec 2026 22:27:18 +0000
-Message-ID: <609175.patch.969b24ce8023@nixpkgs.nixlore.dev>
-In-Reply-To: <609175@nixpkgs.nixlore.dev>
-References: <609175@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] python3Packages.opentelemetry-*: 1.43.0/0.64b0 -> 1.46.2/0.66b2
+Date: Tue, 29 Dec 2026 22:27:35 +0000
+Message-ID: <585167.c8201930098@nixpkgs.nixlore.dev>
+In-Reply-To: <585167@nixpkgs.nixlore.dev>
+References: <585167@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609175/commits/969b24ce8023d595ab1ee1b59bd5560d0bef4efe
-X-GitHub-Login: Merded
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585167#issuecomment-8201930098
+X-GitHub-Login: attilaolah
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../gnome/extensions/manuallyPackaged.nix     |  1 +
- .../gnome/extensions/paperwm/default.nix      | 50 +++++++++++++++++++
- 2 files changed, 51 insertions(+)
- create mode 100644 pkgs/desktops/gnome/extensions/paperwm/default.nix
-
-diff --git a/pkgs/desktops/gnome/extensions/manuallyPackaged.nix b/pkgs/desktops/gnome/extensions/manuallyPackaged.nix
-index c815bf760c39..3beaa8981575 100644
---- a/pkgs/desktops/gnome/extensions/manuallyPackaged.nix
-+++ b/pkgs/desktops/gnome/extensions/manuallyPackaged.nix
-@@ -14,4 +14,5 @@
-   "systemd-manager@hardpixel.eu" = callPackage ./systemd-manager { };
-   "unite@hardpixel.eu" = callPackage ./unite { };
-   "valent@andyholmes.ca" = callPackage ./valent { };
-+  "paperwm@paperwm.github.com" = callPackage ./paperwm { };
- }
-diff --git a/pkgs/desktops/gnome/extensions/paperwm/default.nix b/pkgs/desktops/gnome/extensions/paperwm/default.nix
-new file mode 100644
-index 000000000000..32a157890992
---- /dev/null
-+++ b/pkgs/desktops/gnome/extensions/paperwm/default.nix
-@@ -0,0 +1,50 @@
-+{
-+  stdenvNoCC,
-+  fetchFromGitHub,
-+  glib,
-+  nix-update-script,
-+  lib,
-+  bash,
-+}:
-+
-+stdenvNoCC.mkDerivation (finalAttrs: {
-+  pname = "paperwm";
-+  version = "51.0.0";
-+
-+  src = fetchFromGitHub {
-+    owner = "paperwm";
-+    repo = "PaperWM";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-m01roFOC/iGHWlKer6X/Qn+MWDl6NJ1YG0KPz3IiqH4=";
-+  };
-+
-+  buildPhase = ''
-+    runHook preBuild
-+    make schemas/gschemas.compiled
-+    runHook postBuild
-+  '';
-+
-+  installPhase = ''
-+    runHook preInstall
-+    mkdir -p "$out/share/gnome-shell/extensions/${finalAttrs.passthru.extensionUuid}"
-+    cp -r *.js *.json *.css *.ui schemas/ resources/ config/ "$out/share/gnome-shell/extensions/${finalAttrs.passthru.extensionUuid}"
-+    runHook postInstall
-+  '';
-+
-+  nativeBuildInputs = [ glib ];
-+  makeFlags = [ "SHELL=${lib.getExe bash}" ];
-+
-+  passthru = {
-+    extensionUuid = "paperwm@paperwm.github.com";
-+    extensionPortalSlug = "paperwm";
-+    updateScript = nix-update-script { };
-+  };
-+
-+  meta = {
-+    description = "Tiled scrollable window management for GNOME Shell";
-+    license = lib.licenses.gpl3Only;
-+    maintainers = with lib.maintainers; [ Merded ];
-+    platforms = lib.platforms.linux;
-+    homepage = "https://github.com/paperwm/PaperWM";
-+  };
-+})
+If I include the changes from https://github.com/NixOS/nixpkgs/pull/585287, it still fails the runtime deps check:
+```
+> Checking runtime dependencies for logfire_sdk-5.6.0-py3-none-any.whl
+       >   - opentelemetry-api<1.46.0,>=1.39.0 not satisfied by version 1.46.2
+       >   - opentelemetry-exporter-otlp-proto-http<1.46.0,>=1.39.0 not satisfied by version 1.46.2
+       >   - opentelemetry-instrumentation<0.67b0,>=0.41b0 not satisfied by version 0.67b2
+       >   - opentelemetry-sdk<1.46.0,>=1.39.0 not satisfied by version 1.46.2
+       >   - opentelemetry-semantic-conventions<0.67b0,>=0.60b0 not satisfied by version 0.67b2
+```
+Relaxing those five dependencies gets us back to the original issue:
+```
+       >   File "/nix/store/352m98wxx78z1bqy22xbm7jaaq1hi973-python3.14-logfire-sdk-5.6.0/lib/python3.14/site-packages/logfire/_internal/config.py", line
+38, in <module>
+       >     from opentelemetry.sdk._logs._internal import SynchronousMultiLogRecordProcessor
+       > ModuleNotFoundError: No module named 'opentelemetry.sdk._logs._internal'
+```
