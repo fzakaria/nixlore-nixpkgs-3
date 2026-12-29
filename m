@@ -1,33 +1,44 @@
-From: "Katherine Pata" <me@kitty.sh>
+From: "Ben Siraphob" <bensiraphob@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] niri: fix TZDIR in unit environment
-Date: Tue, 29 Dec 2026 04:59:38 +0000
-Message-ID: <608807.patch.0aa0cb973d4b@nixpkgs.nixlore.dev>
-In-Reply-To: <608807@nixpkgs.nixlore.dev>
-References: <608807@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] libdlcr, meterbridge: remove dead homepages
+Date: Tue, 29 Dec 2026 04:37:53 +0000
+Message-ID: <608802.patch.0d36fce8bd0c@nixpkgs.nixlore.dev>
+In-Reply-To: <608802@nixpkgs.nixlore.dev>
+References: <608802@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608807/commits/0aa0cb973d4bae9786331ea5d364d8c064f78d04
-X-GitHub-Login: kittydoor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608802/commits/0d36fce8bd0c12ecaf548a7f77c9bcf35b750391
+X-GitHub-Login: siraben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Assisted-by: pi (DeepSeek V4.1 Flash)
 ---
- nixos/modules/programs/wayland/niri.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+ pkgs/by-name/li/libdlcr/package.nix     | 1 -
+ pkgs/by-name/me/meterbridge/package.nix | 1 -
+ 2 files changed, 2 deletions(-)
 
-diff --git a/nixos/modules/programs/wayland/niri.nix b/nixos/modules/programs/wayland/niri.nix
-index 67869517d706..62bd717485d7 100644
---- a/nixos/modules/programs/wayland/niri.nix
-+++ b/nixos/modules/programs/wayland/niri.nix
-@@ -57,6 +57,10 @@ in
-           # clobbering the PATH that niri-session imported into the user
-           # manager and breaking spawn actions that rely on it.
-           enableDefaultPath = false;
-+          # Similarly, keep /etc/zoneinfo from niri-session, rather than
-+          # overwriting it with the store path, breaking child processes
-+          # that rely on the /etc/localtime symlink.
-+          environment.TZDIR = null;
-         };
+diff --git a/pkgs/by-name/li/libdlcr/package.nix b/pkgs/by-name/li/libdlcr/package.nix
+index 549e16ffbc67..2f7caad7775b 100644
+--- a/pkgs/by-name/li/libdlcr/package.nix
++++ b/pkgs/by-name/li/libdlcr/package.nix
+@@ -36,7 +36,6 @@ stdenv.mkDerivation (finalAttrs: {
  
-         xdg.portal = {
+   meta = {
+     description = "Dragon Labs CR-8 Host Driver and Utilities";
+-    homepage = "https://dragnlabs.com/";
+     license = lib.licenses.lgpl3;
+     platforms = lib.platforms.unix;
+     maintainers = with lib.maintainers; [ noderyos ];
+diff --git a/pkgs/by-name/me/meterbridge/package.nix b/pkgs/by-name/me/meterbridge/package.nix
+index ffcfeb7b142d..af7d5f6bc073 100644
+--- a/pkgs/by-name/me/meterbridge/package.nix
++++ b/pkgs/by-name/me/meterbridge/package.nix
+@@ -33,7 +33,6 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   meta = {
+     description = "Various meters (VU, PPM, DPM, JF, SCO) for Jack Audio Connection Kit";
+-    homepage = "http://plugin.org.uk/meterbridge/";
+     license = lib.licenses.gpl2;
+     platforms = lib.platforms.linux;
+     maintainers = [ lib.maintainers.nico202 ];
