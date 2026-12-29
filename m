@@ -1,42 +1,15 @@
-From: "Sarah Clark" <seclark@nextquestion.net>
+From: "Jerryx0709" <Jerryx0709@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python315Packages.pymupdf: disable test_4392
-Date: Tue, 29 Dec 2026 18:49:28 +0000
-Message-ID: <609060.patch.dfebb68af410@nixpkgs.nixlore.dev>
-In-Reply-To: <609060@nixpkgs.nixlore.dev>
-References: <609060@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] driftmusic: 1.7.0 -> 1.8.0
+Date: Tue, 29 Dec 2026 18:50:27 +0000
+Message-ID: <607686.c8196242810@nixpkgs.nixlore.dev>
+In-Reply-To: <607686@nixpkgs.nixlore.dev>
+References: <607686@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609060/commits/dfebb68af410c028da3b41b82a7d30bde3dda8ce
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607686#issuecomment-8196242810
+X-GitHub-Login: Jerryx0709
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-test_4392 expects no warnings, but typing.ByteString is deprecated
----
- pkgs/development/python-modules/pymupdf/default.nix | 5 +++++
- 1 file changed, 5 insertions(+)
-
-diff --git a/pkgs/development/python-modules/pymupdf/default.nix b/pkgs/development/python-modules/pymupdf/default.nix
-index f0ac072cf123..aa9b5333d539 100644
---- a/pkgs/development/python-modules/pymupdf/default.nix
-+++ b/pkgs/development/python-modules/pymupdf/default.nix
-@@ -5,6 +5,7 @@
-   fetchFromGitHub,
-   fetchpatch,
-   python,
-+  pythonAtLeast,
-   toPythonModule,
- 
-   # build-system
-@@ -163,6 +164,10 @@ buildPythonPackage (finalAttrs: {
-     "test_5001"
-     # Warnings text not empty
-     "test_5049"
-+  ]
-+  ++ lib.optionals (pythonAtLeast "3.15") [
-+    # https://github.com/pymupdf/PyMuPDF/issues/5407
-+    "test_4392"
-   ];
- 
-   disabledTestPaths = [
+I think we should do it for all of them no? Because the user might have multiple shells they want to use.
