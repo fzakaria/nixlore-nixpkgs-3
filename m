@@ -1,37 +1,15 @@
-From: "imnotpoz" <imnotpoz@users.noreply.github.com>
+From: "colin-small" <colin-small@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] driftmusic: 1.7.0 -> 1.8.0
-Date: Tue, 29 Dec 2026 20:05:11 +0000
-Message-ID: <607686.rc5090545258@nixpkgs.nixlore.dev>
-In-Reply-To: <607686.patch.09e8eea55047@nixpkgs.nixlore.dev>
-References: <607686@nixpkgs.nixlore.dev> <607686.patch.09e8eea55047@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] linuxPackages.nvidiaPackages.legacy_580: 580.196.07 -> 580.196.11.v01
+Date: Tue, 29 Dec 2026 20:06:02 +0000
+Message-ID: <607425.c8198299478@nixpkgs.nixlore.dev>
+In-Reply-To: <607425@nixpkgs.nixlore.dev>
+References: <607425@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607686#discussion_r5090545258
-X-GitHub-Login: imnotpoz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607425#issuecomment-8198299478
+X-GitHub-Login: colin-small
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/dr/driftmusic/package.nix b/pkgs/by-name/dr/driftmusic/package.nix
-> @@ -32,11 +41,17 @@ rustPlatform.buildRustPackage (finalAttrs: {
->            yt-dlp
->          ]
->        }
-> +
-> +    installShellCompletion --cmd drift \
-> +      --bash <($out/bin/drift --completions bash) \
-> +      --zsh <($out/bin/drift --completions zsh) \
-> +      --fish <($out/bin/drift --completions fish)
-
-according to your changelog:
-```
-- Shell completions: `drift --completions <shell>` prints a completion script
-  for bash, zsh, fish, elvish or powershell.
-```
-and in nixpkgs, when grepping for `installShellCompletion(` we find:
-```
-# installShellCompletion [--cmd <name>] ([--bash|--fish|--nushell|--powershell|--zsh] [--name <name>] <path>)...
-```
-while I'm not sure how the function works with shells not listed there, powershell is missing so it would be nice to add it
-
-there's no `--elvish` in nixpkgs so I'm assuming it's best not to add that
+This fixed the issue for me also.
