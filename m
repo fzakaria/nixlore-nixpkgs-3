@@ -1,15 +1,15 @@
-From: "smancill" <smancill@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zimfw: 1.20.2 -> 1.21.1
+Subject: Re: [PATCH 0/1] djgpp: add warnAlias redirect to djgpp_i586
 Date: Tue, 29 Dec 2026 01:56:06 +0000
-Message-ID: <586607.merged.1798509366@nixpkgs.nixlore.dev>
-In-Reply-To: <586607@nixpkgs.nixlore.dev>
-References: <586607@nixpkgs.nixlore.dev>
+Message-ID: <608101.merged.1798509366@nixpkgs.nixlore.dev>
+In-Reply-To: <608101@nixpkgs.nixlore.dev>
+References: <608101@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586607
-X-GitHub-Login: smancill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608101
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f6bd37f57cd63006abdfef507db6a6bc295c2466.
+Merged into master as ee613ba3a27ecf1277b091f43080c4c3e2a77602.
