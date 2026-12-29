@@ -1,134 +1,34 @@
-From: "phanirithvij" <phanirithvij@users.noreply.github.com>
+From: "numinit" <numinit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] python3Packages.scancode-toolkit: fix build
-Date: Tue, 29 Dec 2026 03:05:34 +0000
-Message-ID: <608591.c8172522563@nixpkgs.nixlore.dev>
-In-Reply-To: <608591@nixpkgs.nixlore.dev>
-References: <608591@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] mattermostLatest: 12.1.0 -> 12.1.1
+Date: Tue, 29 Dec 2026 03:09:21 +0000
+Message-ID: <608723.r6539487518@nixpkgs.nixlore.dev>
+In-Reply-To: <608723@nixpkgs.nixlore.dev>
+References: <608723@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608591#issuecomment-8172522563
-X-GitHub-Login: phanirithvij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608723#pullrequestreview-6539487518
+X-GitHub-Login: numinit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261229030534.h1cp77GdAqr_-stvVQZwbTUkr1XjVtf90xcEzbWeU8c@z>
 
-## :x: `npb` result for [#608591](https://github.com/NixOS/nixpkgs/pull/608591)
+Approved.
 
-Logs: https://github.com/phanirithvij/nixpkgs-review-gha/actions/runs/52436641374/attempts/1
+## `nixpkgs-review` result
 
-#### [`npb`](https://github.com/samestep/npb/tree/v1.3.1) · c1631479d09505246b9d3790f601e5b563232a3d → c1631479d09505246b9d3790f601e5b563232a3d\* (`aarch64-linux`, `x86_64-linux`)
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Expand this for more info
-
-To reproduce this, run:
-```sh
-npb -s aarch64-linux -s x86_64-linux --base c1631479d09505246b9d3790f601e5b563232a3d --head c1631479d09505246b9d3790f601e5b563232a3d --patch /dev/stdin <<'PATCH'
-diff --git a/pkgs/development/python-modules/extractcode/7z.nix b/pkgs/development/python-modules/extractcode/7z.nix
-index e9e92e0564c8ff6427c95da47937386c3668bb4a..d630bfa99b00bf5697a9218f3f1e483da20738e8 100644
---- a/pkgs/development/python-modules/extractcode/7z.nix
-+++ b/pkgs/development/python-modules/extractcode/7z.nix
-@@ -6,7 +6,7 @@
-   p7zip,
- }:
- 
--buildPythonPackage rec {
-+buildPythonPackage (finalAttrs: {
-   pname = "extractcode-7z";
-   version = "21.5.31";
-   format = "setuptools";
-@@ -14,11 +14,16 @@ buildPythonPackage rec {
-   src = fetchFromGitHub {
-     owner = "aboutcode-org";
-     repo = "scancode-plugins";
--    tag = "v${version}";
-+    tag = "v${finalAttrs.version}";
-     hash = "sha256-nGgFjp1N1IM/Sm4xLJw5WiZncc369/LqNcwFJBS1EQs=";
-   };
- 
--  sourceRoot = "${src.name}/builtins/extractcode_7z-linux";
-+  sourceRoot = "${finalAttrs.src.name}/builtins/extractcode_7z-linux";
-+
-+  postPatch = ''
-+    substituteInPlace setup.py \
-+      --replace-fail "version='16.5.210531'" "version='${finalAttrs.version}'"
-+  '';
- 
-   propagatedBuildInputs = [ plugincode ];
- 
-@@ -44,7 +49,7 @@ buildPythonPackage rec {
-       asl20
-       lgpl21
-     ];
--    maintainers = [ ];
-+    teams = with lib.teams; [ ngi ];
-     platforms = lib.platforms.linux;
-   };
--}
-+})
-diff --git a/pkgs/development/python-modules/typecode/libmagic.nix b/pkgs/development/python-modules/typecode/libmagic.nix
-index e7869f01b6f6daafa512ea1466d17164cbe6aa70..a82405f3212a423f9364308ad673fefbab76ac5a 100644
---- a/pkgs/development/python-modules/typecode/libmagic.nix
-+++ b/pkgs/development/python-modules/typecode/libmagic.nix
-@@ -20,6 +20,11 @@ buildPythonPackage (finalAttrs: {
- 
-   sourceRoot = "${finalAttrs.src.name}/builtins/typecode_libmagic-linux";
- 
-+  postPatch = ''
-+    substituteInPlace setup.py \
-+      --replace-fail "version='5.39.210531'" "version='${finalAttrs.version}'"
-+  '';
-+
-   propagatedBuildInputs = [ plugincode ];
- 
-   preBuild = ''
-PATCH
-```
-- ✅ = successfully built
-- ❌ = failed to build
-- 🚫 = dependency failed to build
-- ❔ = couldn't try to build
-- ⏩ = failed to evaluate
-- ➖ = doesn't exist
-
----
-### `aarch64-linux`
-
-🚫 → 🚫 · 6 packages (5 unique)
-- `lookup-license` = `python314Packages.lookup-license`
-- `python314Packages.extractcode`
-- `python314Packages.scancode-toolkit`
-- `python315Packages.extractcode`
-- `sbom-compliance-tool`
-
-🚫 → ✅ · 2 packages
-- `python314Packages.typecode`
-- `python315Packages.typecode`
-
-❌ → ✅ · 4 packages
-- `python314Packages.extractcode-7z`
-- `python314Packages.typecode-libmagic`
-- `python315Packages.extractcode-7z`
-- `python315Packages.typecode-libmagic`
-
----
+Command: `nixpkgs-review pr 608723`
+Commit: `b6e980e552c61752a241b4f83b961bddbe9b13d9`
 
 ---
 ### `x86_64-linux`
 
-🚫 → 🚫 · 6 packages (5 unique)
-- `lookup-license` = `python314Packages.lookup-license`
-- `python314Packages.extractcode`
-- `python314Packages.scancode-toolkit`
-- `python315Packages.extractcode`
-- `sbom-compliance-tool`
+  ✅ 1 package built:
 
-🚫 → ✅ · 2 packages
-- `python314Packages.typecode`
-- `python315Packages.typecode`
+- mattermostLatest
 
-❌ → ✅ · 4 packages
-- `python314Packages.extractcode-7z`
-- `python314Packages.typecode-libmagic`
-- `python315Packages.extractcode-7z`
-- `python315Packages.typecode-libmagic`
+/nix/store/gnb3l2jpsmj032890wlnaw984k8fmi8b-vm-test-run-mattermost
+/nix/store/zzpjbz3gdjgc8kskayxspb9w6gsca24p-mattermost-12.1.1
+
+Reviewed-by: numinit <numinit@users.noreply.github.com>
