@@ -1,62 +1,39 @@
-From: "Kharacternyk" <Kharacternyk@users.noreply.github.com>
+From: "Tom Hunze" <dev@thunze.de>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.modal: 1.6.2 -> 1.7.1
+Subject: [PATCH 05/23] gnome-control-center: 51.1 -> 51.2.1
 Date: Tue, 29 Dec 2026 22:18:19 +0000
-Message-ID: <607750.c8201706074@nixpkgs.nixlore.dev>
-In-Reply-To: <607750@nixpkgs.nixlore.dev>
-References: <607750@nixpkgs.nixlore.dev>
+Message-ID: <609170.patch.0545110a2749@nixpkgs.nixlore.dev>
+In-Reply-To: <609170@nixpkgs.nixlore.dev>
+References: <609170@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607750#issuecomment-8201706074
-X-GitHub-Login: Kharacternyk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609170/commits/0545110a274969c7591003b9e11760e348dbdea2
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+https://gitlab.gnome.org/GNOME/gnome-control-center/-/compare/51.1...51.2.1
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 607750`
-Commit: `84cbb9a83991f245f10958252e54a47fdd38bb71`
-
+(cherry picked from commit c5876fe3fc1825fc95a98a849275f7af1ef1dea3)
 ---
-### `x86_64-linux`
+ pkgs/by-name/gn/gnome-control-center/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-  ❌ 2 packages failed to build:
-
-- agentic-radar
-- python314Packages.openai-agents
-
-  ✅ 7 packages built:
-
-- cartography
-- modal
-- python314Packages.connectrpc
-- python314Packages.e2b
-- python314Packages.e2b-code-interpreter
-- python314Packages.modal
-- python315Packages.connectrpc
-
----
-
-python314Packages.openai-agents
-<pre>tests/test_agent_runner_sync.py::test_run_sync_finalizes_async_generators
-  /build/source/tests/test_agent_runner_sync.py:22: DeprecationWarning: &#x27;asyncio.set_event_loop_policy&#x27; is deprecated and slated for removal in Python 3.16
-    asyncio.set_event_loop_policy(new_policy)
-
-tests/test_agent_runner_sync.py::test_run_sync_reuses_existing_default_loop
-tests/test_agent_runner_sync.py::test_run_sync_creates_default_loop_when_missing
-tests/test_agent_runner_sync.py::test_run_sync_replaces_closed_default_loop
-tests/test_agent_runner_sync.py::test_run_sync_errors_when_loop_already_running
-tests/test_agent_runner_sync.py::test_run_sync_cancels_task_when_interrupted
-tests/test_agent_runner_sync.py::test_run_sync_finalizes_async_generators
-  /build/source/tests/test_agent_runner_sync.py:26: DeprecationWarning: &#x27;asyncio.set_event_loop_policy&#x27; is deprecated and slated for removal in Python 3.16
-    asyncio.set_event_loop_policy(policy_before)
-
--- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
-=========================== short test summary info ============================
-FAILED tests/models/test_openai_responses.py::test_stream_response_preserves_terminal_failure_when_http_close_fails[error] - assert 2 == 1
-FAILED tests/models/test_openai_responses.py::test_stream_response_preserves_terminal_failure_when_http_close_fails[response.failed] - assert 2 == 1
-FAILED tests/models/test_openai_responses.py::test_stream_response_preserves_terminal_failure_when_http_close_fails[response.incomplete] - assert 2 == 1
-FAILED tests/models/test_openai_responses.py::test_stream_response_preserves_terminal_failure_when_http_close_fails[None] - assert 4 == 1
-= 4 failed, 13064 passed, 135 skipped, 44 deselected, 23 warnings in 533.39s (0:08:53) =</pre>
+diff --git a/pkgs/by-name/gn/gnome-control-center/package.nix b/pkgs/by-name/gn/gnome-control-center/package.nix
+index 51dfb24785d1..e0793bf5835f 100644
+--- a/pkgs/by-name/gn/gnome-control-center/package.nix
++++ b/pkgs/by-name/gn/gnome-control-center/package.nix
+@@ -79,11 +79,11 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "gnome-control-center";
+-  version = "51.1";
++  version = "51.2.1";
+ 
+   src = fetchurl {
+     url = "mirror://gnome/sources/gnome-control-center/${lib.versions.major finalAttrs.version}/gnome-control-center-${finalAttrs.version}.tar.xz";
+-    hash = "sha256-EFSXbC8Zd/dwuhNLhy9UfInbcAXkQi8JqW1SE3nAg8s=";
++    hash = "sha256-batn6rUOyEKuVceXsYC4U7io0/ApLPQyWggfu1t1/8E=";
+   };
+ 
+   patches = [
