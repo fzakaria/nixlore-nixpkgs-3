@@ -1,35 +1,77 @@
 From: "Martin Trojer" <mtrojer@meta.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] maintainers: add martintrojer
-Date: Tue, 29 Dec 2026 10:05:28 +0000
-Message-ID: <608867.patch.93903d5fbde9@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] mdroots: init at 0.4.2
+Date: Tue, 29 Dec 2026 10:05:29 +0000
+Message-ID: <608867.patch.a927ad6db39d@nixpkgs.nixlore.dev>
 In-Reply-To: <608867@nixpkgs.nixlore.dev>
 References: <608867@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608867/commits/93903d5fbde935e3e1f0e23a0d2a44fbae0eaac3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608867/commits/a927ad6db39d37563f4b5a845e6838e6d6f47fcb
 X-GitHub-Login: martintrojer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- maintainers/maintainer-list.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+ pkgs/by-name/md/mdroots/package.nix | 52 +++++++++++++++++++++++++++++
+ 1 file changed, 52 insertions(+)
+ create mode 100644 pkgs/by-name/md/mdroots/package.nix
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index ba1c9b8ff973..8d7e433047cc 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -18786,6 +18786,12 @@
-     githubId = 31626748;
-     name = "Martin Ramm";
-   };
-+  martintrojer = {
-+    email = "martin.trojer@gmail.com";
-+    github = "martintrojer";
-+    githubId = 1161940;
-+    name = "Martin Trojer";
+diff --git a/pkgs/by-name/md/mdroots/package.nix b/pkgs/by-name/md/mdroots/package.nix
+new file mode 100644
+index 000000000000..97a261ca900d
+--- /dev/null
++++ b/pkgs/by-name/md/mdroots/package.nix
+@@ -0,0 +1,52 @@
++{
++  lib,
++  fetchFromGitHub,
++  nix-update-script,
++  rustPlatform,
++  sqlite,
++  versionCheckHook,
++}:
++
++rustPlatform.buildRustPackage (finalAttrs: {
++  pname = "mdroots";
++  version = "0.4.2";
++
++  src = fetchFromGitHub {
++    owner = "martintrojer";
++    repo = "mdroots";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-W+iscm+Doytsl4jlU6tyiVEyb8OFZDYO/S6HcTOuGFs=";
 +  };
-   marzipankaiser = {
-     email = "nixos@gaisseml.de";
-     github = "marzipankaiser";
++
++  cargoHash = "sha256-uYJr3V962ofVgSMxa97pQqIY4sdNsdbk+Vxi8aUBi8Q=";
++
++  __structuredAttrs = true;
++  strictDeps = true;
++
++  buildInputs = [ sqlite ];
++
++  cargoBuildFlags = [
++    "--package"
++    "mdroots-cli"
++    "--bin"
++    "mdroots"
++  ];
++
++  # Integration tests write large filesystem fixtures and spawn git; full suite runs in upstream CI.
++  doCheck = false;
++
++  nativeInstallCheckInputs = [ versionCheckHook ];
++  doInstallCheck = true;
++
++  passthru.updateScript = nix-update-script { };
++
++  meta = {
++    description = "Markdown and org language server and CLI with zero-config root discovery";
++    homepage = "https://github.com/martintrojer/mdroots";
++    changelog = "https://github.com/martintrojer/mdroots/blob/v${finalAttrs.version}/CHANGELOG.md";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ martintrojer ];
++    mainProgram = "mdroots";
++    platforms = lib.platforms.linux ++ lib.platforms.darwin;
++  };
++})
