@@ -1,15 +1,24 @@
-From: "rhendric" <rhendric@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] firefox-devedition-unwrapped: 163.0b1 -> 163.0b7
-Date: Tue, 29 Dec 2026 23:41:59 +0000
-Message-ID: <602686.merged.1798587719@nixpkgs.nixlore.dev>
-In-Reply-To: <602686@nixpkgs.nixlore.dev>
-References: <602686@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] firefox-devedition-unwrapped: 163.0b1 -> 163.0b7
+Date: Tue, 29 Dec 2026 23:42:35 +0000
+Message-ID: <609200@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602686
-X-GitHub-Login: rhendric
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609200
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ce457c9ae29fb20e144e2f1437d3c3394c6d1250.
+Bot-based backport to `release-26.05`, triggered by a label in #602686.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/609200
+base-commit: 5ab92f54008bbcc7f2e3cf8a0d60d37cf54d2e6a
