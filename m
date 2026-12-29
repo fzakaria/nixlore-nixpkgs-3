@@ -1,37 +1,19 @@
-From: "telans" <telans@users.noreply.github.com>
+From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/6] shoko: 5.3.3 -> 6.0.1, associated changes
-Date: Tue, 29 Dec 2026 11:50:15 +0000
-Message-ID: <608900@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] deadlock-mod-manager: unpin pnpm_11_27_0
+Date: Tue, 29 Dec 2026 12:14:52 +0000
+Message-ID: <608906@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608900
-X-GitHub-Login: telans
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608906
+X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261229115015.mJHzTE9A8qJka5UQ0I0hRcYexjSQsas5TLYo1clhKGw@z>
+Message-ID: <20261229121452.BAPQaOaTKYfWu5dnPt0tsuEG0kbVG60zJB1uS8N6vus@z>
 
-This updates shoko to 6.0.1, which required a few changes in the service and surrounding packages:
- - 4a3587f0974e1d7340c9afb5d548c5ff89c62703: The bot was trying to update shoko to development tags, and now does stable (the releases) only. I'm unsure if you want dev tags, but I've assumed not.
- - 8ba4c7bd6291844a1bc7828eef462b7f6d099d79: The update bot for shoko-webui wasn't firing due to a typo. The regex is updated to match shoko.
- - f73cd113b513326680ecab6657a9c8bf39e5ac4e: The actual shoko bump, including the move to .NET 10. A `--no-build` dotnet publish was rebuilding some files, so the upstream patch fixing this is included (https://github.com/ShokoAnime/ShokoServer/commit/7d7d7bbe362189e17c7235738c3a21a521e41413). It should be able to be dropped on the next bump.
- - bd76bbacdb07a4e105fe3e685405baa07e6da7eb: Bumps shoko-webui. Rebases the no-commit-hash patch, and the new substitution stops the webui from thinking it's the dev release and prompting an update. This could be folded into the patch but separate it keeps the patch a plain diff.
- - ece2e9b35941ef5b213a34239912bcc79728d2d9: Bumps lua-renamer for the new shoko version with .NET 10. Upstream now tags with the abstraction version, but shoko was seeing that and assuming the dev version so preConfigure drops `\+.*`. The nozip patch is not required, the relevant code was removed upstream. See https://github.com/Mik1ll/LuaRenamer/commit/b93a22ba135fdcac6e229a85dcb75025ec26b67a & https://github.com/Mik1ll/LuaRenamer/commit/376888ac83a930b059083c47d24b2b2c59576198
- - eed5816dd5b29e13ae8ef32b4548dcdb43ec9f46: Shoko now uses its own plugin manager, so the package now only replaces files linked into the store rather than deleting all plugins. Plugins through the shoko service have a `.pinned` file with them to prevent shoko from attempting to auto-update them. A test is added to maintain a writable plugin location (was ro before when plugins were declared).
+`deadlock-mod-manager` and `deadlock-mod-manager-cef` don't evaluate on master, because `pnpm_11_27_0` is marked insecure.
 
-There are breaking changes necessitating a changelog entry:
- - One-way database migration.
- - Plugins from 5.x must be removed/updated before the server is willing to start on 6.x (the webui instructs to do this upon upgrading).
- - TMDB and WebAOM are no longer bundled with the server.
-
-Disclosure:
- - I used Claude Opus 5.6 to help write the changes and build a test setup. I reviewed everything myself.
- - NixOS tests and nixpkgs-review passed on x86-64. Verified with a migration of my 5.x library including installing plugins.
-
-This PR makes shoko in https://github.com/NixOS/nixpkgs/issues/593430 complete. .NET 8/9 is no longer used.
-Does not impact shoko in https://github.com/NixOS/nixpkgs/issues/578375.
-
-On a side note, https://github.com/NixOS/nixpkgs/pull/480118 is out of date at present. I'm happy to supersede it if wanted in another PR, but my thoughts were the plugin should lie under jellyfin rather than shoko. I'm not entirely sure w.r.t a service's plugin installing files into another package. Pointers here would be useful, thanks.
+It's replaced by Tauri's `--ignore-version-mismatches`, same fix as in the `cc-switch` and `readest` packages.
 
 ## Things done
 
@@ -39,16 +21,16 @@ On a side note, https://github.com/NixOS/nixpkgs/pull/480118 is out of date at p
 - [x] Follows the [automation/AI policy].
 - Built on platform:
   - [x] x86_64-linux
-  - [ ] aarch64-linux
+  - [x] aarch64-linux
   - [ ] aarch64-darwin
 - Tested, as applicable:
   - [x] Basic functionality of all binary files, usually in `./result/bin/`.
   - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [x] [Package tests] at `passthru.tests`.
-  - [x] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
   - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
 - [Nixpkgs Release Notes]
-  - [x] Package update: when the change is major or breaking.
+  - [ ] Package update: when the change is major or breaking.
 - [NixOS Release Notes]
   - [ ] Module addition: when adding a new NixOS module.
   - [ ] Module update: when the change is significant.
@@ -68,5 +50,5 @@ On a side note, https://github.com/NixOS/nixpkgs/pull/480118 is out of date at p
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/608900
-base-commit: 433df30abc8fac2398709c4174475d165a6e59ea
+GitHub: https://github.com/NixOS/nixpkgs/pull/608906
+base-commit: a1bf10006ede7a31963af63b87a9e5681b6ab988
