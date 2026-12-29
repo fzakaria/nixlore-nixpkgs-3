@@ -1,51 +1,31 @@
-From: "keenanweaver" <keenanweaver@users.noreply.github.com>
+From: "Keenan Weaver" <keenanweaver@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nightjar: skip flaky test
-Date: Tue, 29 Dec 2026 13:20:03 +0000
-Message-ID: <608925@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nightjar: skip flaky test
+Date: Tue, 29 Dec 2026 13:20:04 +0000
+Message-ID: <608925.patch.4c8992a1ffb1@nixpkgs.nixlore.dev>
+In-Reply-To: <608925@nixpkgs.nixlore.dev>
+References: <608925@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608925
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608925/commits/4c8992a1ffb1d6668f8f44dfd87214428223ad72
 X-GitHub-Login: keenanweaver
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://build-logs.nixkeeper.com/nightjar/2026-12-28T1825-x86_64-linux-358941049.log
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/608925
-base-commit: e6c24b73e77e6466a6a6dc7c94517fd034a5ff9a
+ pkgs/by-name/ni/nightjar/package.nix | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/pkgs/by-name/ni/nightjar/package.nix b/pkgs/by-name/ni/nightjar/package.nix
+index 4fb7f725ffb6..0f0b91b26dd0 100644
+--- a/pkgs/by-name/ni/nightjar/package.nix
++++ b/pkgs/by-name/ni/nightjar/package.nix
+@@ -141,6 +141,8 @@ rustPlatform.buildRustPackage (finalAttrs: {
+   checkFlags = [
+     "--skip"
+     "usb_linux::tests::what_the_install_creates_is_not_writable_by_others"
++    "--skip"
++    "stream::direct_motion::input_thread::tests::no_event_is_lost_or_overtaken_across_many_presents"
+   ];
+ 
+   postInstall = ''
