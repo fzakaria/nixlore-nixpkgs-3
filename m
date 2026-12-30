@@ -1,46 +1,19 @@
-From: "rschaffar" <rschaffar@users.noreply.github.com>
+From: "rschulman" <rschulman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] npm-lockfile-fix: 0.1.1 -> 0.1.3
-Date: Wed, 30 Dec 2026 17:38:36 +0000
-Message-ID: <609511@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] yoke: init at 0.22.2
+Date: Wed, 30 Dec 2026 17:40:47 +0000
+Message-ID: <577127.c8229343565@nixpkgs.nixlore.dev>
+In-Reply-To: <577127@nixpkgs.nixlore.dev>
+References: <577127@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609511
-X-GitHub-Login: rschaffar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577127#issuecomment-8229343565
+X-GitHub-Login: rschulman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261230173836.N2pq8KYBbg06L2sNjsE7pk67vdo21GC-Vmap3E-dhik@z>
 
-Upstream has fixed https://github.com/jeslie0/npm-lockfile-fix/issues/10
-the version mismatch in `setup.py`. The fix unfortunately missed the
-v0.1.2 tag, but is included in v0.1.3.
+I've updated the `replaceVars` to include the initial "v". That is working locally for me now.
 
-This allows us to remove the workaround introduced in #607248.
+The wasm installers you point to are "flights" that install certain functionality in a kubernetes cluster. The related binaries are tools that interact with that functionality from outside the cluster, so they're not replicated by the wasm.
 
-[Changelog](https://github.com/jeslie0/npm-lockfile-fix/blob/v0.1.3/CHANGELOG.md)
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-    All 5 affected packages built successfully on x86_64-linux.
-  - [x] Verified that the installed Python package metadata reports version 0.1.3.
-  - [x] Ran all four upstream tests with mocked npm registry responses.
-  - [x] Ran `nixpkgs-vet` and `nixfmt --check`.
-
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/609511
-base-commit: d03620059790458378de27cb3a0330e0edc74fcd
+Question: Yoke has a new version out since I opened this PR. Would it be better to update to that new version in this PR or to get this merged then open a new PR to bump the version? Thanks!
