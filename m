@@ -1,29 +1,27 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "coolcuber" <coolcuber@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.trustme: add dotlambda to maintainers
-Date: Wed, 30 Dec 2026 03:29:51 +0000
-Message-ID: <609259.patch.72020b76da83@nixpkgs.nixlore.dev>
-In-Reply-To: <609259@nixpkgs.nixlore.dev>
-References: <609259@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sage: 10.9 -> 10.10
+Date: Wed, 30 Dec 2026 03:30:17 +0000
+Message-ID: <597062.rc5093940898@nixpkgs.nixlore.dev>
+In-Reply-To: <597062.rc5092234314@nixpkgs.nixlore.dev>
+References: <597062@nixpkgs.nixlore.dev> <597062.rc5092234314@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609259/commits/72020b76da8311c15b7c8c0f2ee92704843ec5f0
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597062#discussion_r5093940898
+X-GitHub-Login: coolcuber
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/trustme/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+> diff --git a/pkgs/by-name/sa/sage/sage-src.nix b/pkgs/by-name/sa/sage/sage-src.nix
+> @@ -71,11 +65,10 @@ stdenv.mkDerivation (finalAttrs: {
+> [...]
+> -      url = "https://github.com/sagemath/sage/commit/854ea0e546ee24ff09072ee77550b944b54f697c.patch?full_index=1";
+> -      revert = true;
+> -      hash = "sha256-j5evAmOtKEG4OVFb/w/SVY2vvP5BSkqHBDmnroh8XY0=";
+> -    })
+> +    ./patches/remove-pyi-references.patch
+> +
+> +    # https://github.com/sagemath/sage/pull/43269
+> +    ./patches/fix-docbuild-builder-test.patch
 
-diff --git a/pkgs/development/python-modules/trustme/default.nix b/pkgs/development/python-modules/trustme/default.nix
-index 8d47b117590f..cff372272b51 100644
---- a/pkgs/development/python-modules/trustme/default.nix
-+++ b/pkgs/development/python-modules/trustme/default.nix
-@@ -49,5 +49,6 @@ buildPythonPackage (finalAttrs: {
-       asl20
-     ];
-     mainProgram = "trustme";
-+    maintainers = [ lib.maintainers.dotlambda ];
-   };
- })
+Great catch.
