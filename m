@@ -1,61 +1,30 @@
-From: "Stefan Frijters" <sfrijters@gmail.com>
+From: "RisGar" <RisGar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] opencv: add {pkg,cmake}ConfigModules and tests
-Date: Wed, 30 Dec 2026 11:44:32 +0000
-Message-ID: <609401.patch.c100de6eec34@nixpkgs.nixlore.dev>
-In-Reply-To: <609401@nixpkgs.nixlore.dev>
-References: <609401@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jellyfin-mpv-shim: support darwin
+Date: Wed, 30 Dec 2026 12:52:10 +0000
+Message-ID: <604033.c8221457529@nixpkgs.nixlore.dev>
+In-Reply-To: <604033@nixpkgs.nixlore.dev>
+References: <604033@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609401/commits/c100de6eec34df2aeda94ff35a5b0b8f16d5d895
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604033#issuecomment-8221457529
+X-GitHub-Login: RisGar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261230125210.d03-hhIQkyOXSiLInSQn1p24wBS778M6Mj7nmacPX14@z>
+
+Rebased the commit so that it doesn't conflict with #596761
+
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 604033`
+Commit: `df15fd0d4231eff5511ec6d517849fdcdf999226`
 
 ---
- pkgs/development/libraries/opencv/4.x.nix | 13 +++++++++++--
- 1 file changed, 11 insertions(+), 2 deletions(-)
+### `aarch64-darwin`
 
-diff --git a/pkgs/development/libraries/opencv/4.x.nix b/pkgs/development/libraries/opencv/4.x.nix
-index 81b33fb1693f..e8462693fd79 100644
---- a/pkgs/development/libraries/opencv/4.x.nix
-+++ b/pkgs/development/libraries/opencv/4.x.nix
-@@ -89,6 +89,7 @@
- 
-   bzip2,
-   callPackage,
-+  testers,
- }@inputs:
- 
- let
-@@ -289,7 +290,7 @@ let
- 
- in
- 
--effectiveStdenv.mkDerivation {
-+effectiveStdenv.mkDerivation (finalAttrs: {
-   pname = "opencv";
-   inherit version src;
- 
-@@ -648,6 +649,12 @@ effectiveStdenv.mkDerivation {
-           ;
-         inherit opencv4;
-       };
-+      pkg-config = testers.hasPkgConfigModules {
-+        package = finalAttrs.finalPackage;
-+      };
-+      cmake-config = testers.hasCmakeConfigModules {
-+        package = finalAttrs.finalPackage;
-+      };
-     }
-     // optionalAttrs (!effectiveStdenv.hostPlatform.isDarwin) {
-       inherit qimgv;
-@@ -666,5 +673,7 @@ effectiveStdenv.mkDerivation {
-     license = if enableUnfree then lib.licenses.unfree else lib.licenses.bsd3;
-     maintainers = with lib.maintainers; [ basvandijk ];
-     platforms = lib.platforms.unix;
-+    pkgConfigModules = [ "opencv4" ];
-+    cmakeConfigModules = [ "OpenCV" ];
-   };
--}
-+})
+  ✅ 1 package built:
+
+- jellyfin-mpv-shim
