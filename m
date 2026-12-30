@@ -1,18 +1,22 @@
-From: "kdeldycke" <kdeldycke@users.noreply.github.com>
+From: "ncfavier" <ncfavier@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] meta-package-manager: 8.3.1 -> 8.4.0
-Date: Tue, 29 Dec 2026 16:59:28 +0000
-Message-ID: <606043.c8193132813@nixpkgs.nixlore.dev>
-In-Reply-To: <606043@nixpkgs.nixlore.dev>
-References: <606043@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/postgresql: improve EOL warning/error messages
+Date: Wed, 30 Dec 2026 15:24:21 +0000
+Message-ID: <609473@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606043#issuecomment-8193132813
-X-GitHub-Login: kdeldycke
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609473
+X-GitHub-Login: ncfavier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261229165928.uwpqTtBcSEqd2dm8y-pMzAFIP44O28Ze0IFzam2Q2lg@z>
+Message-ID: <20261230152421.8tj1j0jT6umJ_5gmdWmypDMxLmEmyDpWsUDLAT2TnHw@z>
 
-This is waiting on 2 other PRs to be merged:
-- https://github.com/NixOS/nixpkgs/pull/605972
-- https://github.com/NixOS/nixpkgs/pull/605976
+The previous error message did not give any context or instructions. The warning message was more informative, but it wasn't used, so users were never warned.
+
+I made both messages explicit and made postgresql 15 (the oldest supported version) raise a warning.
+
+Tested `nixosTests.postgresql`.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/609473
+base-commit: b81e9f8b143b78e7e088b77540d808d900dcaf88
