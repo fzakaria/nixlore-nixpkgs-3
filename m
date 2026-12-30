@@ -1,17 +1,17 @@
-From: "phanirithvij" <phanirithvij@users.noreply.github.com>
+From: "ImSapphire" <ImSapphire@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] openvaf: pin to llvmPackages_22
-Date: Mon, 28 Dec 2026 17:02:19 +0000
-Message-ID: <608581@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ntfs2btrfs: 20250616 -> 20260810
+Date: Wed, 30 Dec 2026 08:53:28 +0000
+Message-ID: <609343@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608581
-X-GitHub-Login: phanirithvij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609343
+X-GitHub-Login: ImSapphire
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261228170219.hIA6mbDpe-P32E5SOUgeeb_518MQjdkpXfr4OE07Lfw@z>
+Message-ID: <20261230085328.w6bqHZnpuqJzwZetofP3_49JcRjnevri4seL4BthvRk@z>
 
-Fixes build https://hydra.nixos.org/build/358611222
+https://github.com/maharmstone/ntfs2btrfs/compare/20250616...20260810
 
 ## Things done
 
@@ -22,8 +22,8 @@ Fixes build https://hydra.nixos.org/build/358611222
   - [ ] aarch64-linux
   - [ ] aarch64-darwin
 - Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
   - [ ] [Package tests] at `passthru.tests`.
   - [ ] [NixOS tests] in [nixos/tests].
   - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
@@ -48,5 +48,5 @@ Fixes build https://hydra.nixos.org/build/358611222
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/608581
-base-commit: d92fa4bdfd91082f3a58f5483715dd4e6ed3f696
+GitHub: https://github.com/NixOS/nixpkgs/pull/609343
+base-commit: 27a4fe2aacf69096b6c25c6505a15dfabaefca70
