@@ -1,53 +1,51 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "Sarah Clark" <seclark@nextquestion.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] buildVscode: skip absent Copilot SDK runtime
-Date: Wed, 30 Dec 2026 20:44:35 +0000
-Message-ID: <609569@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] buildVscode: skip absent Copilot SDK runtime
+Date: Wed, 30 Dec 2026 20:44:36 +0000
+Message-ID: <609569.patch.eb7f46a413e0@nixpkgs.nixlore.dev>
+In-Reply-To: <609569@nixpkgs.nixlore.dev>
+References: <609569@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609569
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609569/commits/eb7f46a413e0767beeeed9c3d5f4a22fd4d98689
 X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Fixes assumption that all vscode derivatives have the Copilot runtime
-
-#591155 assumed that all vscode derivatives have Copilot, but some such as `devin-desktop` don't. This checks for the presence of `copilot` before calling `patchelf`.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [x] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/609569
-base-commit: 573a735c1532754ab63bb8b38c338911e3f0e4d7
+ pkgs/applications/editors/vscode/generic.nix | 18 ++++++++++++------
+ 1 file changed, 12 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/applications/editors/vscode/generic.nix b/pkgs/applications/editors/vscode/generic.nix
+index dd4b4a9e5e1a..5a146e4ceac7 100644
+--- a/pkgs/applications/editors/vscode/generic.nix
++++ b/pkgs/applications/editors/vscode/generic.nix
+@@ -517,15 +517,21 @@ stdenv.mkDerivation (
+       + (
+         if lib.versionAtLeast vscodeVersion "1.148.0" then
+           ''
+-            patchelf \
+-              --add-needed ${lib.getLib openssl}/lib/libssl.so.3 \
+-              $out/lib/vscode/resources/app/node_modules.asar.unpacked/@microsoft/copilot-sdk-${targetSystem}/prebuilds/${targetSystem}/runtime.node
++            copilot_sdk_runtime=$out/lib/${libraryName}/resources/app/node_modules.asar.unpacked/@microsoft/copilot-sdk-${targetSystem}/prebuilds/${targetSystem}/runtime.node
++            if [ -e "$copilot_sdk_runtime" ]; then
++              patchelf \
++                --add-needed ${lib.getLib openssl}/lib/libssl.so.3 \
++                "$copilot_sdk_runtime"
++            fi
+           ''
+         else if lib.versionAtLeast vscodeVersion "1.146.0" then
+           ''
+-            patchelf \
+-              --add-needed ${lib.getLib openssl}/lib/libssl.so.3 \
+-              $out/lib/vscode/resources/app/node_modules.asar.unpacked/@github/copilot-sdk-${targetSystem}/prebuilds/${targetSystem}/runtime.node
++            copilot_sdk_runtime=$out/lib/${libraryName}/resources/app/node_modules.asar.unpacked/@github/copilot-sdk-${targetSystem}/prebuilds/${targetSystem}/runtime.node
++            if [ -e "$copilot_sdk_runtime" ]; then
++              patchelf \
++                --add-needed ${lib.getLib openssl}/lib/libssl.so.3 \
++                "$copilot_sdk_runtime"
++            fi
+           ''
+         else
+           ""
