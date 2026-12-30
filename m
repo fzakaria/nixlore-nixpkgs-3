@@ -1,38 +1,17 @@
-From: "Youser Nayme" <7685106-NeuralModder@users.noreply.gitlab.com>
+From: "red-hood" <red-hood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] neovim-unwrapped: filter tests failing with `wasmSupport = true`
-Date: Wed, 30 Dec 2026 15:54:06 +0000
-Message-ID: <609483.patch.74822183648f@nixpkgs.nixlore.dev>
-In-Reply-To: <609483@nixpkgs.nixlore.dev>
-References: <609483@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] microsoft-gsl: 4.2.2 -> 5.0.1, fix build with clang
+Date: Wed, 30 Dec 2026 15:54:54 +0000
+Message-ID: <607742.c8226442602@nixpkgs.nixlore.dev>
+In-Reply-To: <607742@nixpkgs.nixlore.dev>
+References: <607742@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609483/commits/74822183648f0cde395e7e3e71ce91d83344cbe3
-X-GitHub-Login: NeuralModder
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607742#issuecomment-8226442602
+X-GitHub-Login: red-hood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This horrendous thing was the best I could do with lua's extremely
-anemic pattern matching capabilities.
----
- pkgs/by-name/ne/neovim-unwrapped/package.nix | 7 +++++++
- 1 file changed, 7 insertions(+)
+Tested on aarch64-darwin: applied this PR (0d33ca4) to nixpkgs-unstable (c844c73). With clang 23.1.7, microsoft-gsl 5.0.1 builds and all 15 tests pass. onnxruntime 1.32.0 and python3.14-onnxruntime build against it. I only checked that they build, not onnxruntime at runtime.
 
-diff --git a/pkgs/by-name/ne/neovim-unwrapped/package.nix b/pkgs/by-name/ne/neovim-unwrapped/package.nix
-index 040b462fc4bb..4426047b53c4 100644
---- a/pkgs/by-name/ne/neovim-unwrapped/package.nix
-+++ b/pkgs/by-name/ne/neovim-unwrapped/package.nix
-@@ -179,6 +179,13 @@ stdenv.mkDerivation (
- 
-     doCheck = true;
- 
-+    # These tests fail with wasmSupport enabled as of 0.13.0
-+    env.TEST_FILTER_OUT =
-+      if wasmSupport then
-+        "^treesitter language API h?a?n?d?l?e?s? ?m?in?sp?s?i?e?c?t?s?n?g? language$"
-+      else
-+        "";
-+
-     # to be exhaustive, one could run
-     # make oldtests too
-     checkPhase = ''
+(Build and comment done with Claude Code.)
