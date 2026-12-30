@@ -1,31 +1,21 @@
-From: "Doron Behar" <doron.behar@gmail.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.numcodecs: Fix avx2 meson flag function
-Date: Wed, 30 Dec 2026 22:10:05 +0000
-Message-ID: <609589.patch.36330e3db44c@nixpkgs.nixlore.dev>
-In-Reply-To: <609589@nixpkgs.nixlore.dev>
-References: <609589@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] python3Packages.numcodecs: 0.16.5 -> 0.17.1
+Date: Wed, 30 Dec 2026 22:10:14 +0000
+Message-ID: <601825.rc5103581557@nixpkgs.nixlore.dev>
+In-Reply-To: <601825.rc5103437595@nixpkgs.nixlore.dev>
+References: <601825@nixpkgs.nixlore.dev> <601825.rc5103437595@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609589/commits/36330e3db44c6bb6ff1bb4fc9ff8b0da9feb9d63
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601825#discussion_r5103581557
 X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/numcodecs/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> diff --git a/pkgs/development/python-modules/numcodecs/default.nix b/pkgs/development/python-modules/numcodecs/default.nix
 
-diff --git a/pkgs/development/python-modules/numcodecs/default.nix b/pkgs/development/python-modules/numcodecs/default.nix
-index a9f52d80bf19..865488069e4b 100644
---- a/pkgs/development/python-modules/numcodecs/default.nix
-+++ b/pkgs/development/python-modules/numcodecs/default.nix
-@@ -78,7 +78,7 @@ buildPythonPackage (finalAttrs: {
-     zstd
-   ];
-   mesonFlags = [
--    (lib.mesonBool "avx2" (stdenv.hostPlatform.isx86 && !stdenv.hostPlatform.avx2Support))
-+    (lib.mesonEnable "avx2" (stdenv.hostPlatform.isx86 && !stdenv.hostPlatform.avx2Support))
-   ]
-   ++ map (feat: lib.mesonOption "system_${feat}" "enabled") [
-     "blosc"
+Aish sorry :/ I wonder how I missed that. Please try:
+
+- https://github.com/NixOS/nixpkgs/pull/609589
+
+Haven't tested.
