@@ -1,113 +1,57 @@
-From: "Andreas Wendleder" <andreas.wendleder@proton.me>
+From: "ap-1" <ap-1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] librelane: 3.0.17 -> 3.1.1
-Date: Wed, 30 Dec 2026 13:33:03 +0000
-Message-ID: <609431.patch.cd236cf3cf78@nixpkgs.nixlore.dev>
-In-Reply-To: <609431@nixpkgs.nixlore.dev>
-References: <609431@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/26] installShellFiles: fail when no paths are given; cargo: fix missing man pages
+Date: Wed, 30 Dec 2026 12:29:50 +0000
+Message-ID: <609411@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609431/commits/cd236cf3cf785a2f045ad7e61ea2d279790731cd
-X-GitHub-Login: gonsolo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609411
+X-GitHub-Login: ap-1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261230122950.5RP2G-v3g01DNjZVpdahBcSjT965TKAUDhPaqX1jU8Q@z>
 
-Assisted-by: Claude Code (Claude Sonnet 5.6, claude-sonnet-5-6)
-Co-Authored-By: Claude Sonnet 5.6 <noreply@anthropic.com>
-Claude-Session: https://claude.ai/code/session_015nagR3thVVbRLcqE9rSr6w
+Depends on https://github.com/NixOS/nixpkgs/pull/609424
+
+`installManPage` and `installShellCompletion` now fail when given no files, which would have caught most of these (ed38bc99ac398fdd198917f86ba001023e095df3). This also caught the same error in an existing test.
+
+* Like `dmd` and `pyradio`, `cargo` was also looking for its man pages in the wrong directory (627c1be2905b034e0c1f9b0c49a69a1038d6bb84).
+* `libthai` doesn't have man pages, so I removed `installManPage` (cf07c794a31931d6c87bf56f015d216d15615ba7)
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [x] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
 ---
- pkgs/by-name/li/librelane/package.nix | 41 ++++++---------------------
- 1 file changed, 8 insertions(+), 33 deletions(-)
-
-diff --git a/pkgs/by-name/li/librelane/package.nix b/pkgs/by-name/li/librelane/package.nix
-index ceeb16852d63..b7584b54b972 100644
---- a/pkgs/by-name/li/librelane/package.nix
-+++ b/pkgs/by-name/li/librelane/package.nix
-@@ -2,7 +2,6 @@
-   lib,
-   python3Packages,
-   fetchFromGitHub,
--  fetchpatch,
-   nix-update-script,
- 
-   # nativeBuildInputs
-@@ -24,35 +23,16 @@
- 
- python3Packages.buildPythonApplication (finalAttrs: {
-   pname = "librelane";
--  version = "3.0.17";
-+  version = "3.1.1";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "librelane";
-     repo = "librelane";
-     tag = finalAttrs.version;
--    hash = "sha256-/vJzgyBtaBqN2pfTz7gt+a6eXma09one5wZdN30sa3I=";
-+    hash = "sha256-2PEFyfqBLEfMWR4Q6tTUUnrqAMmUTbzgAI9WxZyIF84=";
-   };
- 
--  patches = [
--    (fetchpatch {
--      name = "openroad-26Q4.patch";
--      url = "https://github.com/librelane/librelane/commit/750a6cf15bfc.patch";
--      excludes = [
--        ".github/*"
--        ".gitignore"
--        "Changelog.md"
--        "flake.nix"
--        "nix/*"
--        "pyproject.toml"
--        "test/*"
--        # only cosmetic changes, and does not apply
--        "librelane/scripts/odbpy/power_utils.py"
--      ];
--      hash = "sha256-8yb6d9z+zULEAGKG336vfaecQilFrBddSnp6ttHDjk8=";
--    })
--  ];
--
-   build-system = [
-     python3Packages.poetry-core
-   ];
-@@ -62,27 +42,23 @@ python3Packages.buildPythonApplication (finalAttrs: {
-   ];
- 
-   pythonRelaxDeps = [
--    "click"
--    "rapidfuzz"
-     # librelane pins cloup<4; every name it imports from cloup still exists in
-     # cloup 4.0.0.
-     "cloup"
--    # librelane pins ciel<3; only Family.by_name/get_ciel_home/fetch()
--    # (unchanged in ciel 3.0.0) are used, so the pin is safe to relax.
--    "ciel"
--    # yamlcore 0.1 only makes libyaml optional; CCoreLoader is unchanged.
--    "yamlcore"
--    # lln-libparse versions follow yosys; the Python API is unchanged.
--    "lln-libparse"
-+    # rapidfuzz 4 keeps the fuzz and process calls librelane uses.
-+    "rapidfuzz"
-+    # librelane pins deprecated<2; deprecated.sphinx.deprecated is unchanged.
-+    "deprecated"
-   ];
- 
-   dependencies = with python3Packages; [
-     click
-     cloup
-     deprecated
--    httpx
-+    httpx2
-     lln-libparse
-     lxml
-+    minitcl
-     numpy
-     pandas
-     pdk-ciel
-@@ -92,7 +68,6 @@ python3Packages.buildPythonApplication (finalAttrs: {
-     rapidfuzz
-     rich
-     semver
--    tkinter
-     yamlcore
-   ];
- 
+GitHub: https://github.com/NixOS/nixpkgs/pull/609411
+base-commit: 65af2a4bf46ed21929d5011e757f0adfe22f4d67
