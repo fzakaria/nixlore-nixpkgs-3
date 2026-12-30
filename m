@@ -1,53 +1,74 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.flash-attn-4: 4.0.0.beta45 -> 4.0.0.beta46
-Date: Wed, 30 Dec 2026 09:39:14 +0000
-Message-ID: <609361@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openxr-loader: 1.1.65 -> 1.1.67
+Date: Wed, 30 Dec 2026 09:46:47 +0000
+Message-ID: <608423.c8216894937@nixpkgs.nixlore.dev>
+In-Reply-To: <608423@nixpkgs.nixlore.dev>
+References: <608423@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609361
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608423#issuecomment-8216894937
+X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261230093914._h9VzHlXPkvBEP0lCqMk-HHUbQJTc-WLptFiuZiz7Ew@z>
 
-Diff: https://github.com/Dao-AILab/flash-attention/compare/fa4-v4.0.0.beta45...fa4-v4.0.0.beta46
-Changelog: https://github.com/Dao-AILab/flash-attention/releases/tag/fa4-v4.0.0.beta46
+## `nixpkgs-review` result
 
-## Things done
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+Command: `nixpkgs-review pr 608423`
+Commit: `3ffed57e226c0855612dda6d5130198637137f52`
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/609361
-base-commit: 2a7deaf09d3ea43ae40079c6dbb69ad2105b280e
+### `x86_64-linux`
+
+  ✅ 48 packages built:
+
+- godotPackages_4_3.export-template-mono
+- godotPackages.export-template-mono (godotPackages_4_7.export-template-mono, godotPackages_4.export-template-mono)
+- godotPackages_4_4.export-template-mono
+- godot_4_4 (godotPackages_4_4.godot)
+- godotPackages_4_5.export-template
+- arrow
+- godotPackages_4_5.export-template-mono
+- godot_4_5 (godotPackages_4_5.godot)
+- godotPackages_4_6.export-template
+- godotPackages_4_6.export-template-mono
+- godot_4_6 (godotPackages_4_6.godot)
+- godot_4_3 (godotPackages_4_3.godot)
+- godotPackages.export-template (godotPackages_4_7.export-template, godotPackages_4.export-template)
+- godot (godotPackages_4_7.godot, godotPackages_4.godot, godot_4, godot_4_7, godotPackages.godot)
+- godotPackages_4_8.export-template
+- godotPackages_4_8.export-template-mono
+- godot_4_8 (godotPackages_4_8.godot)
+- godot_4_5-mono (godotPackages_4_5.godot-mono)
+- godot_4_4-mono (godotPackages_4_4.godot-mono)
+- godot_4_3-mono (godotPackages_4_3.godot-mono)
+- godot_4_6-mono (godotPackages_4_6.godot-mono)
+- godot-mono (godot_4-mono, godotPackages.godot-mono)
+- godot_4_8-mono (godotPackages_4_8.godot-mono)
+- godsvg
+- material-maker
+- openxr-loader
+- motoc
+- oscavmgr
+- pixelorama
+- stardust-xr-server
+- smb1r
+- fteqw
+- xr-chaperone
+- xrgears
+- xrizer
+- blendfarm
+- opengamepadui
+- wayvr
+- godotPackages_4_4.export-template
+- blender-oneapi
+- wivrn
+- godotPackages_4_3.export-template
+- rhythia
+- blender
+- find-billy
+- android-translation-layer
+- dorion
+- vrcvideocacher
