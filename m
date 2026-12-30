@@ -1,27 +1,21 @@
-From: "ginkogruen" <ginkogruen@users.noreply.github.com>
+From: "ap-1" <ap-1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gleam: 1.19.2 -> 1.20.0
-Date: Mon, 21 Dec 2026 14:24:34 +0000
-Message-ID: <605561@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/26] installShellFiles: fail when no paths are given; cargo: fix missing man pages
+Date: Wed, 30 Dec 2026 12:29:50 +0000
+Message-ID: <609411@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605561
-X-GitHub-Login: ginkogruen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609411
+X-GitHub-Login: ap-1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261221142434.IkAfs_6kR1-eO1wwmP005X6jZEtOd3xM91g3XR_ZuA0@z>
+Message-ID: <20261230122950.a611QkDstQjCPjkkpM4brIar8MN1wzsveD7EfTMnSGQ@z>
 
-Changelog: https://github.com/gleam-lang/gleam/blob/v1.20.0/CHANGELOG.md
-Release Post: https://gleam.run/news/banning-zerover-and-verifying-semver
+Depends on https://github.com/NixOS/nixpkgs/pull/609424
 
-Changes done:
+`installManPage` and `installShellCompletion` now fail when given no files, which would have caught most of these (ed38bc99ac398fdd198917f86ba001023e095df3). This also caught the same error in an existing test.
 
-- I removed the patches as [upstream `zip` crate is now at `9.10.0`](https://github.com/gleam-lang/gleam/blob/b55dc18ec262a80206b5609aa397b1911ffdc92d/Cargo.lock#L4989).
-- ~~I set `rustPlatform.buildRustPackage` to be the one from `rustPackages_1_100` as that is necessary to build. This can be reverted when the [default `rustPlatform.buildRustPackage` is not from `rustPackages_1_99`](https://github.com/NixOS/nixpkgs/blob/14c299212f5033f197dbecdd5a4f5a00fcab51b6/pkgs/top-level/all-packages.nix#L3632) anymore.~~
-- I set tests to be skipped that were failing because they were unable to make HTTP requests (or where the snapshot test was failing because the HTTP error ends up in there).
-- One test failed once for me and then never again, I've skipped that too just to be sure
-
-I've been using the nightly version for a short while now and it works without issues.
+Like `dmd` and `pyradio`, `cargo` was also looking for its man pages in the wrong directory (9136f9b1b0bdc8051dee7fe7f233f3faa8bec293).
 
 ## Things done
 
@@ -29,12 +23,12 @@ I've been using the nightly version for a short while now and it works without i
 - [x] Follows the [automation/AI policy].
 - Built on platform:
   - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] aarch64-darwin
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
 - Tested, as applicable:
   - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [x] [Package tests] at `passthru.tests`.
   - [ ] [NixOS tests] in [nixos/tests].
   - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
 - [Nixpkgs Release Notes]
@@ -58,5 +52,5 @@ I've been using the nightly version for a short while now and it works without i
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/605561
-base-commit: 0adb31eb5bb6fd88388a0d81c2fde49a9440579d
+GitHub: https://github.com/NixOS/nixpkgs/pull/609411
+base-commit: 65af2a4bf46ed21929d5011e757f0adfe22f4d67
