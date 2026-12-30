@@ -1,29 +1,30 @@
-From: "Moraxyc" <Moraxyc@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mpvScripts.bdanmaku: 0-unstable-2025-01-15 -> 0-unstable-2026-12-29
-Date: Wed, 30 Dec 2026 02:17:55 +0000
-Message-ID: <609173.rc5093506574@nixpkgs.nixlore.dev>
-In-Reply-To: <609173.patch.cf1ab0b18441@nixpkgs.nixlore.dev>
-References: <609173@nixpkgs.nixlore.dev> <609173.patch.cf1ab0b18441@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] betaflight-app: 2026.12.1 -> 2026.12.2
+Date: Wed, 30 Dec 2026 02:18:02 +0000
+Message-ID: <608828.c8207168260@nixpkgs.nixlore.dev>
+In-Reply-To: <608828@nixpkgs.nixlore.dev>
+References: <608828@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609173#discussion_r5093506574
-X-GitHub-Login: Moraxyc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608828#issuecomment-8207168260
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/mp/mpv/scripts/bdanmaku.nix b/pkgs/by-name/mp/mpv/scripts/bdanmaku.nix
-> @@ -25,7 +26,9 @@ buildLua {
->      (lib.makeBinPath [ biliass ])
->    ];
->  
-> -  passthru.updateScript = nix-update-script { };
-> +  passthru.updateScript = writeShellScript "update-bdanmaku" ''
-> +    exec ${lib.getExe nix-update} --version=branch=master mpvScripts.bdanmaku
-> +  '';
+@TheLimifiedLime wants to merge this PR.
 
-```suggestion
-  passthru.updateScript = nix-update-script {
-    extraArgs = [ "--version=branch=master" ];
-  };
-```
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
+  - :white_check_mark: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: TheLimifiedLime is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
+- :white_check_mark: TheLimifiedLime is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
