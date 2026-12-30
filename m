@@ -1,19 +1,17 @@
-From: "reckenrode" <reckenrode@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] swiftPackages.swift-build: fix code signing on Darwin
-Date: Wed, 30 Dec 2026 14:32:31 +0000
-Message-ID: <609337.r6561701135@nixpkgs.nixlore.dev>
-In-Reply-To: <609337@nixpkgs.nixlore.dev>
-References: <609337@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libretro.superbroswar: init at 0-unstable-2026-09-01
+Date: Wed, 30 Dec 2026 14:32:45 +0000
+Message-ID: <609445.r6561704180@nixpkgs.nixlore.dev>
+In-Reply-To: <609445@nixpkgs.nixlore.dev>
+References: <609445@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609337#pullrequestreview-6561701135
-X-GitHub-Login: reckenrode
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609445#pullrequestreview-6561704180
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-LGTM. I eventually want to split `codesign_allocate` out of cctools to make it easier to build on Linux, but this is a good fix for Darwin today.
-
-Reviewed-by: reckenrode <reckenrode@users.noreply.github.com>
+Reviewed-by: thiagokokada <thiagokokada@users.noreply.github.com>
