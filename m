@@ -1,63 +1,47 @@
-From: "andir" <andir@users.noreply.github.com>
+From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] bulwark: 1.14.2 -> 1.26.3, nixos/bulwark: update & improve module, add themes support, bulwark-plugins: add missing plugins from extension store, update
-Date: Fri, 27 Nov 2026 17:03:01 +0000
-Message-ID: <574920.rc4721977738@nixpkgs.nixlore.dev>
-In-Reply-To: <574920.patch.adf10e962dd6@nixpkgs.nixlore.dev>
-References: <574920@nixpkgs.nixlore.dev> <574920.patch.adf10e962dd6@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.qpsolvers: 4.13.0 -> 4.14.0
+Date: Wed, 30 Dec 2026 00:01:03 +0000
+Message-ID: <609204.patch.e75616381851@nixpkgs.nixlore.dev>
+In-Reply-To: <609204@nixpkgs.nixlore.dev>
+References: <609204@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574920#discussion_r4721977738
-X-GitHub-Login: andir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609204/commits/e7561638185167e4738b44a6de06ecb554fc5590
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261127170301.ZOWw7pzfFe5Zyxs0EwcWBgYVA_UDuZy8H__I4tRLu50@z>
 
-> diff --git a/nixos/modules/services/web-apps/bulwark.nix b/nixos/modules/services/web-apps/bulwark.nix
-> @@ -28,23 +39,54 @@ let
-> [...]
-> +
-> +  merge_level =
-> +    parent_name: v:
-> +    mapAttrs' (child_name: child_value: nameValuePair "${parent_name}_${child_name}" child_value) v;
-> +  flatten =
-> +    attrs: concatMapAttrs (n: v: if isAttrs v then flatten (merge_level n v) else { ${n} = v; }) attrs;
-> +
-> +  credentials = filterAttrsRecursive (n: v: isAttrs v || (hasSuffix "File" n && v != null)) {
+Diff: https://github.com/qpsolvers/qpsolvers/compare/v4.13.0...v4.14.0
 
-This filter here is causing your inifinite recursion issue with the `signingKeyFile`. 
+Changelog: https://github.com/qpsolvers/qpsolvers/blob/v4.14.0/CHANGELOG.md
+---
+ pkgs/development/python-modules/qpsolvers/default.nix | 7 +++++--
+ 1 file changed, 5 insertions(+), 2 deletions(-)
 
-If you filter out derivations it doesn't recurse anymore:
-
-```shell
-nix-repl> :p lib.filterAttrsRecursive (n: v: (lib.isAttrs v && !lib.isDerivation v)  || (lib.hasSuffix "File" n && v != null)) { settings = systemEval.config.services.bulwark.settings; } 
-{
-  settings = {
-    branding = { };
-    domainBranding = «repeated»;
-    jmapServers = «repeated»;
-    oauth = «error: The option `services.bulwark.settings.oauth.clientId' was accessed but has no value defined. Try setting the option.»;
-    pluginSigningKeyFile = {
-      drvAttrs = {
-        passAsFile = [ "buildCommand" ];
-      };
-      meta = {
-        identifiers = {
-          cpeParts = «repeated»;
-          purlParts = «repeated»;
-          v1 = {
-            cpeParts = «repeated»;
-          };
-        };
-        problems = «repeated»;
-      };
-      passAsFile = [ "buildCommand" ];
-      passthru = «repeated»;
-    };
-  };
-}
-```
-
-But as you can see it doesn't do what is expected. It spits out the attributes attached to the derivation instead.
-
-Perhaps that option shouldn't be in `settings`. As far as I understand that keyfile doesn't have to be exposed to the application?
+diff --git a/pkgs/development/python-modules/qpsolvers/default.nix b/pkgs/development/python-modules/qpsolvers/default.nix
+index 7eb4ad025e03..aebd0ac37b58 100644
+--- a/pkgs/development/python-modules/qpsolvers/default.nix
++++ b/pkgs/development/python-modules/qpsolvers/default.nix
+@@ -29,16 +29,19 @@
+ }:
+ buildPythonPackage (finalAttrs: {
+   pname = "qpsolvers";
+-  version = "4.13.0";
++  version = "4.14.0";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "qpsolvers";
+     repo = "qpsolvers";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-JgrfHyZ5bhD5XBuxZsASnmFU080XZs0EjdOOj5Lr1Hg=";
++    hash = "sha256-qm61oSWdOFzUjsuVHNFlws0xBaXrnpYgbuDI+1RPw4s=";
+   };
+ 
++  pythonRelaxBuildSystem = [
++    "flit-core"
++  ];
+   build-system = [ flit-core ];
+ 
+   dependencies = [
