@@ -1,29 +1,15 @@
-From: "connor-grady" <connor-grady@users.noreply.github.com>
+From: "aduh95" <aduh95@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] unpackerr: 0.16.1 -> 1.1.1, nixos/unpackerr: configure via environment variables
-Date: Wed, 30 Dec 2026 16:43:53 +0000
-Message-ID: <581672.rc5100590980@nixpkgs.nixlore.dev>
-In-Reply-To: <581672.rc5100468588@nixpkgs.nixlore.dev>
-References: <581672@nixpkgs.nixlore.dev> <581672.rc5100468588@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nodejs_27: nodejs-27.0.0-alpha.0.5.0 -> nodejs-27.0.0-alpha.0.6.0
+Date: Wed, 30 Dec 2026 16:43:54 +0000
+Message-ID: <609448.merged.1798649034@nixpkgs.nixlore.dev>
+In-Reply-To: <609448@nixpkgs.nixlore.dev>
+References: <609448@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581672#discussion_r5100590980
-X-GitHub-Login: connor-grady
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609448
+X-GitHub-Login: aduh95
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/un/unpackerr/package.nix b/pkgs/by-name/un/unpackerr/package.nix
-> @@ -29,12 +39,46 @@ buildGo127Module (finalAttrs: {
-> [...]
-> +  checkFlags =
-> +    let
-> +      skippedTests = [
-> +        "TestExtractCompletedDownloadQueuesWhenRARSetCompletes"
-> +        "TestExtractCompletedDownloadRetryQueuesWholeRAR"
-> +        "TestExtractCompletedDownloadRetryWaitsOnShortRAR"
-> +        "TestRescanExtractsLateRARSet"
-> +      ];
-
-They read xtractr's RAR fixtures through `go list -m`, which doesn't work in vendor mode. It was either skip these or add `proxyVendor` to the package, but I didn't want to bloat it. I'll add a comment explaining the skips.
-
-Also, happy to add you as a package maintainer too!
+Merged into master as a15b52ba0d610dc4071ed2534b942d12df5cc42f.
