@@ -1,114 +1,84 @@
-From: "Andreas Wendleder" <andreas.wendleder@proton.me>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] librelane: 3.0.17 -> 3.1.1
-Date: Wed, 30 Dec 2026 13:33:03 +0000
-Message-ID: <609431.patch.445e7eb0dbdc@nixpkgs.nixlore.dev>
-In-Reply-To: <609431@nixpkgs.nixlore.dev>
-References: <609431@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] n8n: 2.39.6 -> 2.50.20
+Date: Wed, 30 Dec 2026 14:51:42 +0000
+Message-ID: <607452.c8224686246@nixpkgs.nixlore.dev>
+In-Reply-To: <607452@nixpkgs.nixlore.dev>
+References: <607452@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609431/commits/445e7eb0dbdc3f41ab91e96327b42b0356cd1ae4
-X-GitHub-Login: gonsolo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607452#issuecomment-8224686246
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Assisted-by: Claude Code (Claude Sonnet 5.6, claude-sonnet-5-6)
-Co-Authored-By: Claude Sonnet 5.6 <noreply@anthropic.com>
-Claude-Session: https://claude.ai/code/session_015nagR3thVVbRLcqE9rSr6w
----
- pkgs/by-name/li/librelane/package.nix | 41 +++++----------------------
- 1 file changed, 7 insertions(+), 34 deletions(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/li/librelane/package.nix b/pkgs/by-name/li/librelane/package.nix
-index b34371d52744..b7584b54b972 100644
---- a/pkgs/by-name/li/librelane/package.nix
-+++ b/pkgs/by-name/li/librelane/package.nix
-@@ -2,7 +2,6 @@
-   lib,
-   python3Packages,
-   fetchFromGitHub,
--  fetchpatch,
-   nix-update-script,
- 
-   # nativeBuildInputs
-@@ -24,35 +23,16 @@
- 
- python3Packages.buildPythonApplication (finalAttrs: {
-   pname = "librelane";
--  version = "3.0.17";
-+  version = "3.1.1";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "librelane";
-     repo = "librelane";
-     tag = finalAttrs.version;
--    hash = "sha256-/vJzgyBtaBqN2pfTz7gt+a6eXma09one5wZdN30sa3I=";
-+    hash = "sha256-2PEFyfqBLEfMWR4Q6tTUUnrqAMmUTbzgAI9WxZyIF84=";
-   };
- 
--  patches = [
--    (fetchpatch {
--      name = "openroad-26Q4.patch";
--      url = "https://github.com/librelane/librelane/commit/750a6cf15bfc.patch";
--      excludes = [
--        ".github/*"
--        ".gitignore"
--        "Changelog.md"
--        "flake.nix"
--        "nix/*"
--        "pyproject.toml"
--        "test/*"
--        # only cosmetic changes, and does not apply
--        "librelane/scripts/odbpy/power_utils.py"
--      ];
--      hash = "sha256-8yb6d9z+zULEAGKG336vfaecQilFrBddSnp6ttHDjk8=";
--    })
--  ];
--
-   build-system = [
-     python3Packages.poetry-core
-   ];
-@@ -62,19 +42,12 @@ python3Packages.buildPythonApplication (finalAttrs: {
-   ];
- 
-   pythonRelaxDeps = [
--    "click"
--    "rapidfuzz"
-     # librelane pins cloup<4; every name it imports from cloup still exists in
-     # cloup 4.0.0.
-     "cloup"
--    # librelane pins ciel<3; only Family.by_name/get_ciel_home/fetch()
--    # (unchanged in ciel 3.0.0) are used, so the pin is safe to relax.
--    "ciel"
--    # yamlcore 0.1 only makes libyaml optional; CCoreLoader is unchanged.
--    "yamlcore"
--    # lln-libparse versions follow yosys; the Python API is unchanged.
--    "lln-libparse"
--    # librelane pins deprecated<2; deprecated.sphinx.deprecated still takes the same arguments.
-+    # rapidfuzz 4 keeps the fuzz and process calls librelane uses.
-+    "rapidfuzz"
-+    # librelane pins deprecated<2; deprecated.sphinx.deprecated is unchanged.
-     "deprecated"
-   ];
- 
-@@ -82,9 +55,10 @@ python3Packages.buildPythonApplication (finalAttrs: {
-     click
-     cloup
-     deprecated
--    httpx
-+    httpx2
-     lln-libparse
-     lxml
-+    minitcl
-     numpy
-     pandas
-     pdk-ciel
-@@ -94,7 +68,6 @@ python3Packages.buildPythonApplication (finalAttrs: {
-     rapidfuzz
-     rich
-     semver
--    tkinter
-     yamlcore
-   ];
- 
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`f30609a`](https://github.com/Defelo/nixpkgs-review-gha/commit/f30609a21623c2f1c38db22c75e1982bf927f2fd))
+
+Command: `nixpkgs-review pr 607452 --tests`
+Commit: [`0bba452ab98630a5990f1f530061bd3bd4ba9cb8`](https://github.com/NixOS/nixpkgs/commit/0bba452ab98630a5990f1f530061bd3bd4ba9cb8) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/0bba452ab98630a5990f1f530061bd3bd4ba9cb8..pull/607452/head))
+Merge: [`b17087ebd9b2b1ad5367ee8837bd444d34cc0052`](https://github.com/NixOS/nixpkgs/commit/b17087ebd9b2b1ad5367ee8837bd444d34cc0052)
+
+Triggered by @gepbird (29818440)
+Logs: https://github.com/gepbird/nixpkgs-review-gha/actions/runs/52763716747/attempts/1
+
+Download packages from cache:
+
+- `x86_64-linux`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://gepbird-nixpkgs-review-gha.cachix.org' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    gepbird-nixpkgs-review-gha.cachix.org-1:DXx7aJqJyRfrgSacf/SSVzEaPbrH3lych7ti/zUBol4=
+  ' \
+  /nix/store/z4dcinvd2dky1jz0axafagkyd174wv3v-n8n-2.50.20 \
+  /nix/store/90sxk2bd48qkbi4dnjvhw1466617d3d2-vm-test-run-n8n
+```
+- `aarch64-linux`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://gepbird-nixpkgs-review-gha.cachix.org' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    gepbird-nixpkgs-review-gha.cachix.org-1:DXx7aJqJyRfrgSacf/SSVzEaPbrH3lych7ti/zUBol4=
+  ' \
+  /nix/store/bhq6yrizrim42vdjx9xflqkyppjp0vm7-n8n-2.50.20
+```
+- `aarch64-darwin`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://gepbird-nixpkgs-review-gha.cachix.org' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    gepbird-nixpkgs-review-gha.cachix.org-1:DXx7aJqJyRfrgSacf/SSVzEaPbrH3lych7ti/zUBol4=
+  ' \
+  /nix/store/f1iq2rz5vh6a2dk8ipkpb0wx9vi6db2k-n8n-2.50.20
+```
+---
+### `x86_64-linux`
+:white_check_mark: 1 test built:
+
+- n8n.tests
+:white_check_mark: 1 package built:
+
+- n8n
+
+---
+### `aarch64-linux`
+:white_check_mark: 1 package built:
+
+- n8n
+:grey_question: 1 package not supported on this runner:
+
+- n8n.tests
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:white_check_mark: 1 package built:
+
+- n8n
+:grey_question: 1 package not supported on this runner:
+
+- n8n.tests
