@@ -1,17 +1,15 @@
-From: "rachyandco" <rachyandco@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] nym-vpnd, nym-vpnc, nym-vpn-app: init at 2026.18.1; nixos/nym-vpn: init module
-Date: Wed, 30 Dec 2026 23:51:38 +0000
-Message-ID: <520938.c8238519937@nixpkgs.nixlore.dev>
-In-Reply-To: <520938@nixpkgs.nixlore.dev>
-References: <520938@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.langdetect-rs: 0.1.1 -> 0.1.2
+Date: Wed, 30 Dec 2026 23:52:24 +0000
+Message-ID: <608921.merged.1798674744@nixpkgs.nixlore.dev>
+In-Reply-To: <608921@nixpkgs.nixlore.dev>
+References: <608921@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520938#issuecomment-8238519937
-X-GitHub-Login: rachyandco
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608921
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @rachyandco there is no nym-vpnd in nixpkgs (nym package doesn't provide it, it's blockchain-related package, not vpn-related), so this app alone is kinda useless unless nym-vpnd installed manually
-
-@iavael this PR now also adds nym-vpnd, nym-vpnc and a services.nym-vpn module, so hopefully the app works out of the box.
+Merged into master as 5e711f1917dbb5940aaf4b61f6cdf619d9972241.
