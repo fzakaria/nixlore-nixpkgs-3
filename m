@@ -1,27 +1,27 @@
-From: "iamppborah" <iamppborah@users.noreply.github.com>
+From: "PerchunPak" <PerchunPak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] antigravity-ide: keep darwin bundle signature
-Date: Wed, 30 Dec 2026 21:12:40 +0000
-Message-ID: <609563.c8234825916@nixpkgs.nixlore.dev>
-In-Reply-To: <609563@nixpkgs.nixlore.dev>
-References: <609563@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] scroll: init at 1.12.22
+Date: Wed, 30 Dec 2026 21:13:09 +0000
+Message-ID: <544657.rc5103122700@nixpkgs.nixlore.dev>
+In-Reply-To: <544657.rc5102598961@nixpkgs.nixlore.dev>
+References: <544657@nixpkgs.nixlore.dev> <544657.rc5102598961@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609563#issuecomment-8234825916
-X-GitHub-Login: iamppborah
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544657#discussion_r5103122700
+X-GitHub-Login: PerchunPak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/sc/scroll/package.nix b/pkgs/by-name/sc/scroll/package.nix
+> @@ -0,0 +1,30 @@
+> [...]
+> +    enableXWayland
+> +    dbusSupport
+> +    ;
+> +}).overrideAttrs
+> +  {
+> +    __structuredAttrs = true;
+> +    strictDeps = true;
+> +  }
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 609563`
-Commit: `cd2f0b8fe4cd5bf712f85691670e8365f58ddf48`
-
----
-### `aarch64-darwin`
-
-  ✅ 1 package built:
-
-- antigravity-ide
+FYI, this is done only because CI doesn't allow adding new packages without `__structuredAttrs = true`
