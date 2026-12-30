@@ -1,41 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "ambroisie" <ambroisie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 100/100] merve: 1.2.2 -> 1.2.3
-Date: Thu, 24 Dec 2026 09:42:33 +0000
-Message-ID: <606832.patch.bb42d8f9f8dc@nixpkgs.nixlore.dev>
-In-Reply-To: <606832@nixpkgs.nixlore.dev>
-References: <606832@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] unpackerr: 0.16.1 -> 1.1.1, nixos/unpackerr: configure via environment variables
+Date: Wed, 30 Dec 2026 10:13:49 +0000
+Message-ID: <581672.rc5096784906@nixpkgs.nixlore.dev>
+In-Reply-To: <581672.patch.8a3ae5e0b41f@nixpkgs.nixlore.dev>
+References: <581672@nixpkgs.nixlore.dev> <581672.patch.8a3ae5e0b41f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606832/commits/bb42d8f9f8dc3cd475e940f0e8b678540527a255
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581672#discussion_r5096784906
+X-GitHub-Login: ambroisie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit f3a311fceeed377f7314362b105106ad5178e8b4)
----
- pkgs/by-name/me/merve/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/un/unpackerr/package.nix b/pkgs/by-name/un/unpackerr/package.nix
+> @@ -29,12 +36,48 @@ buildGo127Module (finalAttrs: {
+> [...]
+> +      '';
+> +    };
+> +
+>      tests = { inherit (nixosTests) unpackerr; };
+> -    updateScript = nix-update-script { };
+> +
+> +    updateScript = nix-update-script {
+> +      extraArgs = lib.cli.toCommandLineGNU { } { subpackage = "frontend"; };
 
-diff --git a/pkgs/by-name/me/merve/package.nix b/pkgs/by-name/me/merve/package.nix
-index 08a38426257f..18dfe6b7c244 100644
---- a/pkgs/by-name/me/merve/package.nix
-+++ b/pkgs/by-name/me/merve/package.nix
-@@ -13,7 +13,7 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "merve";
--  version = "1.2.2";
-+  version = "1.2.3";
- 
-   __structuredAttrs = true;
-   strictDeps = true;
-@@ -27,7 +27,7 @@ stdenv.mkDerivation (finalAttrs: {
-     owner = "nodejs";
-     repo = "merve";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-CrdQNAAUbV9k15IFEQjYiMpwbj3iE7imjnN6HloTk40=";
-+    hash = "sha256-M8GDrUp4kPepX9VR8VdMmJusKKQl7sGx2L64IFtv5nM=";
-   };
- 
-   doCheck = true;
+Nit: not usually spelled this way 🤷.
