@@ -1,55 +1,54 @@
 From: "Doron Behar" <doron.behar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.uncertainties: use finalAttrs
-Date: Wed, 30 Dec 2026 17:02:31 +0000
-Message-ID: <609503.patch.acb00eca0394@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python3Packages.uncertainties: 3.2.4 -> 3.3.0
+Date: Wed, 30 Dec 2026 17:02:32 +0000
+Message-ID: <609503.patch.3546fb29239e@nixpkgs.nixlore.dev>
 In-Reply-To: <609503@nixpkgs.nixlore.dev>
 References: <609503@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609503/commits/acb00eca03948cb10ad9e98f5151c0ce88babeba
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609503/commits/3546fb29239e99bf4e0dffd7903763ba525dbe77
 X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Diff: https://github.com/lmfit/uncertainties/compare/3.2.4...3.3.0
 ---
- pkgs/development/python-modules/uncertainties/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ pkgs/development/python-modules/uncertainties/default.nix | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/development/python-modules/uncertainties/default.nix b/pkgs/development/python-modules/uncertainties/default.nix
-index 346885fdbe14..82a246e65bf3 100644
+index 82a246e65bf3..6601d9aa722c 100644
 --- a/pkgs/development/python-modules/uncertainties/default.nix
 +++ b/pkgs/development/python-modules/uncertainties/default.nix
-@@ -15,7 +15,7 @@
+@@ -12,19 +12,20 @@
+ 
+   # tests
+   pytestCheckHook,
++  pytest-benchmark,
    scipy,
  }:
  
--buildPythonPackage rec {
-+buildPythonPackage (finalAttrs: {
+ buildPythonPackage (finalAttrs: {
    pname = "uncertainties";
-   version = "3.2.4";
+-  version = "3.2.4";
++  version = "3.3.0";
    pyproject = true;
-@@ -23,7 +23,7 @@ buildPythonPackage rec {
+ 
    src = fetchFromGitHub {
      owner = "lmfit";
      repo = "uncertainties";
--    tag = version;
-+    tag = finalAttrs.version;
-     hash = "sha256-XfEiE27azEBNCZ6sIBncJI1cYocoXwgxEkclVgR5O34=";
+     tag = finalAttrs.version;
+-    hash = "sha256-XfEiE27azEBNCZ6sIBncJI1cYocoXwgxEkclVgR5O34=";
++    hash = "sha256-eLR+32KHPFeJEIyVcPQysihsMxh1xjvan01IMhR5t0w=";
    };
  
-@@ -38,7 +38,7 @@ buildPythonPackage rec {
+   build-system = [
+@@ -36,6 +37,7 @@ buildPythonPackage (finalAttrs: {
+ 
+   nativeCheckInputs = [
      pytestCheckHook
++    pytest-benchmark
      scipy
    ]
--  ++ optional-dependencies.arrays;
-+  ++ finalAttrs.passthru.optional-dependencies.arrays;
- 
-   disabledTests = [
-     # Flaky tests, see: https://github.com/lmfit/uncertainties/issues/343
-@@ -56,4 +56,4 @@ buildPythonPackage rec {
-     ];
-     license = lib.licenses.bsd3;
-   };
--}
-+})
+   ++ finalAttrs.passthru.optional-dependencies.arrays;
