@@ -1,15 +1,15 @@
-From: "reckenrode" <reckenrode@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-26.11] swiftPackages.swift-build: fix code signing on Darwin
-Date: Wed, 30 Dec 2026 16:20:07 +0000
-Message-ID: <609464.merged.1798647607@nixpkgs.nixlore.dev>
-In-Reply-To: <609464@nixpkgs.nixlore.dev>
-References: <609464@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hayabusa-sec: 4.5.1 -> 4.7.0
+Date: Wed, 30 Dec 2026 16:21:04 +0000
+Message-ID: <604091.merged.1798647664@nixpkgs.nixlore.dev>
+In-Reply-To: <604091@nixpkgs.nixlore.dev>
+References: <604091@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609464
-X-GitHub-Login: reckenrode
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604091
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.11 as 396dc391f332677371df17b656876c79122a2151.
+Merged into master as 882033fe55c6947ecd361cbba3eec219513a7466.
