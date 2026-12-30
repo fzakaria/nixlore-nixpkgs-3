@@ -1,10 +1,12 @@
-From: "TheToddLuci0" <TheToddLuci0@users.noreply.github.com>
+From: "E26D48B308C7C1C39CD3C3E686B35D9789EBE4A5" <thetoddluci0@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] opencryptoki: 3.26.0-unstable-2026-04-09 -> 3.28.0
-Date: Wed, 30 Dec 2026 04:33:35 +0000
-Message-ID: <609275@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] opencryptoki: 3.26.0-unstable-2026-04-09 -> 3.28.0
+Date: Wed, 30 Dec 2026 04:33:36 +0000
+Message-ID: <609275.patch.780e41bde072@nixpkgs.nixlore.dev>
+In-Reply-To: <609275@nixpkgs.nixlore.dev>
+References: <609275@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609275
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609275/commits/780e41bde072f7529c05fb889da2822ff9092d76
 X-GitHub-Login: TheToddLuci0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -19,41 +21,28 @@ Fixes:
 - GHSA-qwh5-2x7g-8cpr
 - GHSA-2jpf-963x-hrx6
 - GHSA-fq9w-q64j-7fvp
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/609275
-base-commit: cb1c8c7a26b2a3a6447ce7804f65aa389b4e9322
+ pkgs/by-name/op/opencryptoki/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/op/opencryptoki/package.nix b/pkgs/by-name/op/opencryptoki/package.nix
+index f320c3df7791..fdf374dadbe1 100644
+--- a/pkgs/by-name/op/opencryptoki/package.nix
++++ b/pkgs/by-name/op/opencryptoki/package.nix
+@@ -14,13 +14,13 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "opencryptoki";
+-  version = "3.26.0-unstable-2026-04-09";
++  version = "3.28.0";
+ 
+   src = fetchFromGitHub {
+     owner = "opencryptoki";
+     repo = "opencryptoki";
+-    rev = "ed378f463ef73364c89feb0fc923f4dc867332a3";
+-    hash = "sha256-1DxlsjPoK3kIQkfguhOlzP2d7dneYRz/Qwp4cH30AhU=";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-3gOdeIgfFUp64dHg16fyV3c7B+QsCu14C3GkiH9DUjM=";
+   };
+ 
+   nativeBuildInputs = [
