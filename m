@@ -1,23 +1,23 @@
-From: "ap-1" <ap-1@users.noreply.github.com>
+From: "gonsolo" <gonsolo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/26] installShellFiles: fail when no paths are given; cargo: fix missing man pages
-Date: Wed, 30 Dec 2026 12:29:50 +0000
-Message-ID: <609411@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] librelane: 3.0.17 -> 3.1.1
+Date: Wed, 30 Dec 2026 13:33:00 +0000
+Message-ID: <609431@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609411
-X-GitHub-Login: ap-1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609431
+X-GitHub-Login: gonsolo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261230122950.s1VvoaGTzXd_oe2z5cKhPImAlUqCVliQght_iY93_CU@z>
 
-Depends on https://github.com/NixOS/nixpkgs/pull/609424
+https://github.com/librelane/librelane/releases/tag/3.1.1
+https://github.com/fossi-foundation/ciel/compare/3.2.0...3.3.0
+https://github.com/librelane/minitcl-python
 
-`installManPage` and `installShellCompletion` now fail when given no files, which would have caught most of these (ed38bc99ac398fdd198917f86ba001023e095df3). This also caught the same error in an existing test.
-
-* Like `dmd` and `pyradio`, `cargo` was also looking for its man pages in the wrong directory (9136f9b1b0bdc8051dee7fe7f233f3faa8bec293).
-* `libthai` doesn't have man pages, so I removed `installManPage` (49d31a1a0db1abd5c2489b66ed8130aca935271a)
-
+`librelane --smoke-test`:
+```
+Smoke test passed.
+```
 ## Things done
 
 - [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
@@ -29,7 +29,7 @@ Depends on https://github.com/NixOS/nixpkgs/pull/609424
 - Tested, as applicable:
   - [x] Basic functionality of all binary files, usually in `./result/bin/`.
   - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [x] [Package tests] at `passthru.tests`.
+  - [ ] [Package tests] at `passthru.tests`.
   - [ ] [NixOS tests] in [nixos/tests].
   - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
 - [Nixpkgs Release Notes]
@@ -53,5 +53,5 @@ Depends on https://github.com/NixOS/nixpkgs/pull/609424
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/609411
-base-commit: 65af2a4bf46ed21929d5011e757f0adfe22f4d67
+GitHub: https://github.com/NixOS/nixpkgs/pull/609431
+base-commit: 446e3ca6d64a6ef9ef6cc2548e11ae4334ccea4f
