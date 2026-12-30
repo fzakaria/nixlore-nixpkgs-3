@@ -1,18 +1,24 @@
-From: "iedame" <iedame@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] brutalmaze, alure2: add darwin support
-Date: Wed, 30 Dec 2026 00:03:36 +0000
-Message-ID: <609206@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] python3Packages.granian: 2.8.8 -> 3.0.0
+Date: Wed, 30 Dec 2026 00:04:48 +0000
+Message-ID: <609207@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609206
-X-GitHub-Login: iedame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609207
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261230000336.jfjUkUGF8ztJXrVEPRx06uJSWH1iQVp2NsrPvGzGa-M@z>
 
-Follow-up to #608869, which fixed the build with Python 3.14.
-`alure2` is updated from its 2020 version to the latest commit, and now builds on darwin with C++17 and `openal`.
+- **python3Packages.httpunk: init at 0.6.0**
+- **python3Packages.punkreq: init at 0.4.1**
+- **python3Packages.granian: 2.8.8 -> 3.0.0**
+
+I had to package two slopped packages to run the test suite :(
+Brought to you by nix-init :yum:
+
+There is a optional dependency httpunk/punkreq dependency named tonio, which I got mostly working before i saw it was optional and free-threading only.
+Here is the derivation in case you care about it:
 
 ## Things done
 
@@ -20,12 +26,12 @@ Follow-up to #608869, which fixed the build with Python 3.14.
 - [x] Follows the [automation/AI policy].
 - Built on platform:
   - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] aarch64-darwin
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
 - Tested, as applicable:
   - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [x] [Package tests] at `passthru.tests`.
   - [ ] [NixOS tests] in [nixos/tests].
   - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
 - [Nixpkgs Release Notes]
@@ -49,5 +55,5 @@ Follow-up to #608869, which fixed the build with Python 3.14.
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/609206
+GitHub: https://github.com/NixOS/nixpkgs/pull/609207
 base-commit: 3ddf41a65d99f43e62601d69ff5b4fccec65e1b8
