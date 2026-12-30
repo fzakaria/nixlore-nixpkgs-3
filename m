@@ -1,28 +1,29 @@
-From: "vk-hr" <vk-hr@users.noreply.github.com>
+From: "ntrop6" <ntrop6@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] zoes: init at 0.1.110
-Date: Wed, 30 Dec 2026 13:45:08 +0000
-Message-ID: <609436@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] shiori-rpc: init at 3.4.0
+Date: Wed, 30 Dec 2026 14:16:55 +0000
+Message-ID: <609451@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609436
-X-GitHub-Login: vk-hr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609451
+X-GitHub-Login: ntrop6
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261230134508.ljsoYWTYpUBu01SRaIZptXBxnvmV9kIK6KB03FU-7Ck@z>
+Message-ID: <20261230141655.tJ2DojvvJJS3q5-U54upmKcXGXQWsf1f-ZBUBqLjvbs@z>
 
-https://zoes.dev
+https://github.com/lennmoe/shiori
+https://github.com/lennmoe/shiori/releases/tag/v3.4.0
 
 ## Things done
 
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 - [ ] Follows the [automation/AI policy].
 - Built on platform:
-  - [ ] x86_64-linux
+  - [X] x86_64-linux
   - [ ] aarch64-linux
   - [ ] aarch64-darwin
 - Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [X] Basic functionality of all binary files, usually in `./result/bin/`.
   - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
   - [ ] [Package tests] at `passthru.tests`.
   - [ ] [NixOS tests] in [nixos/tests].
@@ -48,5 +49,5 @@ https://zoes.dev
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/609436
-base-commit: b7eded77cbfb61f8b4b916cc9c8d51d481987d58
+GitHub: https://github.com/NixOS/nixpkgs/pull/609451
+base-commit: b499ae07238d17ca8c0eefe17a9b9e481fa2ecff
