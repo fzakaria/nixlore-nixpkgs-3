@@ -1,35 +1,15 @@
-From: "Rafael Ieda" <git@ieda.me>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] amiberry: add iedame to maintainers
-Date: Wed, 30 Dec 2026 12:45:15 +0000
-Message-ID: <609413.patch.172b4aa2e244@nixpkgs.nixlore.dev>
-In-Reply-To: <609413@nixpkgs.nixlore.dev>
-References: <609413@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.11] phpPackages.phan: 6.0.11 -> 6.1.1
+Date: Wed, 30 Dec 2026 12:45:17 +0000
+Message-ID: <608463.merged.1798634717@nixpkgs.nixlore.dev>
+In-Reply-To: <608463@nixpkgs.nixlore.dev>
+References: <608463@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609413/commits/172b4aa2e244832d0aa623635f1745f44a32c3f2
-X-GitHub-Login: iedame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608463
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Assisted-by: Claude Code (claude-opus-5-6)
----
- pkgs/by-name/am/amiberry/package.nix | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
-
-diff --git a/pkgs/by-name/am/amiberry/package.nix b/pkgs/by-name/am/amiberry/package.nix
-index afc55f44875c..1607c5a88859 100644
---- a/pkgs/by-name/am/amiberry/package.nix
-+++ b/pkgs/by-name/am/amiberry/package.nix
-@@ -70,7 +70,10 @@ stdenv.mkDerivation (finalAttrs: {
-     description = "Optimized Amiga emulator for Linux/macOS";
-     license = lib.licenses.gpl3;
-     platforms = lib.platforms.linux;
--    maintainers = with lib.maintainers; [ samirbgno ];
-+    maintainers = with lib.maintainers; [
-+      samirbgno
-+      iedame
-+    ];
-     mainProgram = "amiberry";
-   };
- })
+Merged into release-26.11 as d3dae595010740e676fff4addf07917206f8ac03.
