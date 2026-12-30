@@ -1,42 +1,35 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Doron Behar" <doron.behar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] circom: 2.2.3 -> 2.3.0
-Date: Wed, 30 Dec 2026 23:07:59 +0000
-Message-ID: <609603.patch.3f593ea76342@nixpkgs.nixlore.dev>
-In-Reply-To: <609603@nixpkgs.nixlore.dev>
-References: <609603@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.numcodecs: Fix avx2 meson flag function
+Date: Wed, 30 Dec 2026 22:10:05 +0000
+Message-ID: <609589.patch.764fe59f1cf2@nixpkgs.nixlore.dev>
+In-Reply-To: <609589@nixpkgs.nixlore.dev>
+References: <609589@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609603/commits/3f593ea763421f1bc1e2ec8d2cca4df3ea5ec397
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609589/commits/764fe59f1cf2e5b6428d670fddf298d128090b57
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+The previous environment variable in 1.16.5 was
+`DISABLE_NUMCODECS_AVX2`. The same boolean was converted to an enable
+meson flag. Also, since all avx2 supporting platforms should be x86, the
+boolean can be simplified.
 ---
- pkgs/by-name/ci/circom/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/python-modules/numcodecs/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/ci/circom/package.nix b/pkgs/by-name/ci/circom/package.nix
-index f0614c81400e..0394c3446352 100644
---- a/pkgs/by-name/ci/circom/package.nix
-+++ b/pkgs/by-name/ci/circom/package.nix
-@@ -6,16 +6,16 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "circom";
--  version = "2.2.3";
-+  version = "2.3.0";
- 
-   src = fetchFromGitHub {
-     owner = "iden3";
-     repo = "circom";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-om9rLaQAimbBQx3kl+OlRpewqYcEEu0MiudaFfSDI2A=";
-+    hash = "sha256-ANYz4hmFvW56O6ZxKAU7GQ2Bsm1jRlikupj0MDYgvsM=";
-   };
- 
--  cargoHash = "sha256-h7jdcSXQ0qcsWcG7d0nb2iQCsQmXFj9hO5NAptwVe28=";
-+  cargoHash = "sha256-NbSrz+NL1HriEAXFy7D7GiB2tqvd11rMpGeijcD1SHI=";
-   doCheck = false;
- 
-   meta = {
+diff --git a/pkgs/development/python-modules/numcodecs/default.nix b/pkgs/development/python-modules/numcodecs/default.nix
+index a9f52d80bf19..cb17ae77522c 100644
+--- a/pkgs/development/python-modules/numcodecs/default.nix
++++ b/pkgs/development/python-modules/numcodecs/default.nix
+@@ -78,7 +78,7 @@ buildPythonPackage (finalAttrs: {
+     zstd
+   ];
+   mesonFlags = [
+-    (lib.mesonBool "avx2" (stdenv.hostPlatform.isx86 && !stdenv.hostPlatform.avx2Support))
++    (lib.mesonEnable "avx2" stdenv.hostPlatform.avx2Support)
+   ]
+   ++ map (feat: lib.mesonOption "system_${feat}" "enabled") [
+     "blosc"
