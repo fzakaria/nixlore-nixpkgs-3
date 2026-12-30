@@ -1,18 +1,19 @@
-From: "zspher" <zspher@users.noreply.github.com>
+From: "Mynacol" <Mynacol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] darkly: 0.5.49 -> 0.6.4
-Date: Wed, 30 Dec 2026 01:37:38 +0000
-Message-ID: <609234@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] rss-bridge: 2026-09-30 -> 2026-12-19, document breaking changes
+Date: Wed, 30 Dec 2026 01:41:25 +0000
+Message-ID: <609236@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609234
-X-GitHub-Login: zspher
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609236
+X-GitHub-Login: Mynacol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261230013738._rMJvMledoblR8WV3rkN-LJG_ATRAPQDTh3PINCZQtE@z>
 
-- updated darkly: https://github.com/Bali10050/Darkly/compare/v0.5.49...v0.6.4
-- made kwin an optional dep
+Supersedes https://github.com/NixOS/nixpkgs/pull/605390 and includes a note in the 26.11 release notes to highlight breaking changes. I intend to backport this PR to 26.11 to bring site fixes and the (breaking) security improvements to stable as well. That's why I don't write it in the 27.05 release notes.
+
+The update itself works just fine, excluding issues arising from the documented breaking changes.
+
 ## Things done
 
 - [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
@@ -31,7 +32,7 @@ Message-ID: <20261230013738._rMJvMledoblR8WV3rkN-LJG_ATRAPQDTh3PINCZQtE@z>
   - [ ] Package update: when the change is major or breaking.
 - [NixOS Release Notes]
   - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
+  - [x] Module update: when the change is significant.
 
 [Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
 [NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
@@ -48,5 +49,5 @@ Message-ID: <20261230013738._rMJvMledoblR8WV3rkN-LJG_ATRAPQDTh3PINCZQtE@z>
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/609234
-base-commit: bb52cd490fb0f09f2a33ff9fc97c24d4ad439f7e
+GitHub: https://github.com/NixOS/nixpkgs/pull/609236
+base-commit: 2a0268696619d9b606e5bd0c3605590e184d50df
