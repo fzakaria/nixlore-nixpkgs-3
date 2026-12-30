@@ -1,36 +1,45 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "Otavio Salvador" <otavio@ossystems.tech>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] frankenphp: 1.14.2 -> 1.14.3
+Subject: [PATCH 1/1] rio: 0.6.0 -> 0.6.1
 Date: Wed, 30 Dec 2026 09:14:12 +0000
-Message-ID: <609330.c8216096109@nixpkgs.nixlore.dev>
-In-Reply-To: <609330@nixpkgs.nixlore.dev>
-References: <609330@nixpkgs.nixlore.dev>
+Message-ID: <609349.patch.37bf85b8a89f@nixpkgs.nixlore.dev>
+In-Reply-To: <609349@nixpkgs.nixlore.dev>
+References: <609349@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609330#issuecomment-8216096109
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609349/commits/37bf85b8a89fb49cfe45a151b3692816457d40ea
+X-GitHub-Login: otavio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+Changelog: https://github.com/raphamorim/rio/blob/v0.6.1/CHANGELOG.md
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`f30609a`](https://github.com/Defelo/nixpkgs-review-gha/commit/f30609a21623c2f1c38db22c75e1982bf927f2fd))
-
-Command: `nixpkgs-review pr 609330`
-Commit: [`ac8957519ddd9305a615128acd7d9ca500e42656`](https://github.com/NixOS/nixpkgs/commit/ac8957519ddd9305a615128acd7d9ca500e42656) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/ac8957519ddd9305a615128acd7d9ca500e42656..pull/609330/head))
-Merge: [`552be8a7869b91efaa8480c95cae41ee7689a535`](https://github.com/NixOS/nixpkgs/commit/552be8a7869b91efaa8480c95cae41ee7689a535)
-
-Triggered by @mykiwi (334432)
-Logs: https://github.com/mykiwi/nixpkgs-review-gha/actions/runs/52718309442/attempts/1
-
+Assisted-by: Claude Code (claude-opus-5-5)
 ---
-### `x86_64-linux`
-:white_check_mark: 1 package built:
+ pkgs/by-name/ri/rio/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-- frankenphp
-
----
-### `aarch64-linux`
-:white_check_mark: 1 package built:
-
-- frankenphp
+diff --git a/pkgs/by-name/ri/rio/package.nix b/pkgs/by-name/ri/rio/package.nix
+index 0814483d0d17..dd1faffbae06 100644
+--- a/pkgs/by-name/ri/rio/package.nix
++++ b/pkgs/by-name/ri/rio/package.nix
+@@ -53,16 +53,16 @@ let
+ in
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "rio";
+-  version = "0.6.0";
++  version = "0.6.1";
+ 
+   src = fetchFromGitHub {
+     owner = "raphamorim";
+     repo = "rio";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-y6mnqus/bPNASg1fm+xqIOyevvWEMIz70pq5kt3jw/w=";
++    hash = "sha256-UgqQnsljCcQliiuEwytplD5WYxL3aSv10S5fbuvUuFU=";
+   };
+ 
+-  cargoHash = "sha256-XDIWB8/B1+7cRJU1MCiNkDvsVSoFIkxo24umUwZapes=";
++  cargoHash = "sha256-M7k2gmusLquWzCGqyBTGpiPnLrmbnDC+2fmSTLHgDp0=";
+ 
+   nativeBuildInputs = [
+     rustPlatform.bindgenHook
