@@ -1,50 +1,53 @@
-From: "kybe236" <kybe236@users.noreply.github.com>
+From: "2kybe3" <kybe@kybe.xyz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] navidrome-unwrapped: install completions
-Date: Wed, 30 Dec 2026 00:42:56 +0000
-Message-ID: <609219@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] navidrome-unwrapped: install completions
+Date: Wed, 30 Dec 2026 00:42:57 +0000
+Message-ID: <609219.patch.10fc0c229c2b@nixpkgs.nixlore.dev>
+In-Reply-To: <609219@nixpkgs.nixlore.dev>
+References: <609219@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609219
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609219/commits/10fc0c229c2bff62c387a885b1f3daa8944dd6cd
 X-GitHub-Login: kybe236
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-## Things done
-
-- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [X] Follows the [automation/AI policy].
-- Built on platform:
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/609219
-base-commit: 9f79e2c3ed9b141b30d115da55f72c3016b12fdc
+ pkgs/by-name/na/navidrome-unwrapped/package.nix | 10 ++++++++++
+ 1 file changed, 10 insertions(+)
+
+diff --git a/pkgs/by-name/na/navidrome-unwrapped/package.nix b/pkgs/by-name/na/navidrome-unwrapped/package.nix
+index 6d2669da58c1..0140d53f1ae1 100644
+--- a/pkgs/by-name/na/navidrome-unwrapped/package.nix
++++ b/pkgs/by-name/na/navidrome-unwrapped/package.nix
+@@ -2,6 +2,7 @@
+   buildGo127Module,
+   fetchFromGitHub,
+   fetchNpmDeps,
++  installShellFiles,
+   lib,
+   nodejs_24,
+   npmHooks,
+@@ -41,6 +42,7 @@ buildGo127Module (finalAttrs: {
+   };
+ 
+   nativeBuildInputs = [
++    installShellFiles
+     nodejs_24
+     npmHooks.npmConfigHook
+     pkg-config
+@@ -86,6 +88,14 @@ buildGo127Module (finalAttrs: {
+     "sqlite_fts5"
+   ];
+ 
++  preFixup = ''
++    installShellCompletion --cmd navidrome \
++      --bash <($out/bin/navidrome completion bash) \
++      --fish <($out/bin/navidrome completion fish) \
++      --powershell <($out/bin/navidrome completion powershell) \
++      --zsh <($out/bin/navidrome completion zsh)
++  '';
++
+   # Required for navidrome without any plugins to launch
+   postInstall = ''
+     mkdir -p "$out/share/plugins"
