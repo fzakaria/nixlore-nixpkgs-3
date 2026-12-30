@@ -1,24 +1,47 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "bodharma" <bohdan@lesiv.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [Backport release-26.11] ipfs-cluster: use Go 1.26 and start initialization with multi-user.target
-Date: Wed, 30 Dec 2026 16:08:49 +0000
-Message-ID: <609487@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] ipfs-cluster: use Go 1.26
+Date: Wed, 30 Dec 2026 16:08:50 +0000
+Message-ID: <609487.patch.ce7cb73cbbbf@nixpkgs.nixlore.dev>
+In-Reply-To: <609487@nixpkgs.nixlore.dev>
+References: <609487@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609487
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609487/commits/ce7cb73cbbbff10db510ba66b420640738e50d16
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.11`, triggered by a label in #606178.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit e41709318577a8fc1bfb5928d00e93dd9dca16b3)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/609487
-base-commit: 1d2c619c831d3a797c7f587a9de91e044dab427a
+ pkgs/by-name/ip/ipfs-cluster/package.nix | 8 ++++++--
+ 1 file changed, 6 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/ip/ipfs-cluster/package.nix b/pkgs/by-name/ip/ipfs-cluster/package.nix
+index 401e224b57a6..afefd36d3e15 100644
+--- a/pkgs/by-name/ip/ipfs-cluster/package.nix
++++ b/pkgs/by-name/ip/ipfs-cluster/package.nix
+@@ -1,10 +1,12 @@
+ {
+   lib,
+-  buildGoModule,
++  # Vendored cockroachdb/swiss does not compile with Go 1.27:
++  # https://github.com/ipfs-cluster/ipfs-cluster/issues/2330
++  buildGo126Module,
+   fetchFromGitHub,
+ }:
+ 
+-buildGoModule (finalAttrs: {
++buildGo126Module (finalAttrs: {
+   pname = "ipfs-cluster";
+   version = "1.1.6";
+ 
+@@ -25,6 +27,8 @@ buildGoModule (finalAttrs: {
+         #     peer_manager_test.go:247: failed to dial: failed to dial QmSookyjcPhxchnHeo2jtssHqe8zdmhgEQiY61yUcWjWp5: all dials failed
+         #           * [/ip4/127.0.0.1/tcp/46571] dial backoff
+         "TestClustersPeerAddInUnhealthyCluster"
++        # Can hang until the test timeout when a peer disconnects during an upload
++        "TestAddOnePeerFails"
+       ];
+     in
+     [ "-skip=^${builtins.concatStringsSep "$|^" skippedTests}$" ];
