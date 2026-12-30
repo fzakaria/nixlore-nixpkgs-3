@@ -1,28 +1,54 @@
-From: "ErrorTeaPot" <ErrorTeaPot@users.noreply.github.com>
+From: "joaosreis" <joaosreis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] seamly2d: 2025.8.4.217 -> 2026.12.28.131
-Date: Wed, 30 Dec 2026 15:02:59 +0000
-Message-ID: <609432.c8225005424@nixpkgs.nixlore.dev>
-In-Reply-To: <609432@nixpkgs.nixlore.dev>
-References: <609432@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] geos: disable failing test on darwin
+Date: Wed, 30 Dec 2026 16:59:57 +0000
+Message-ID: <609501@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609432#issuecomment-8225005424
-X-GitHub-Login: ErrorTeaPot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609501
+X-GitHub-Login: joaosreis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261230150259.JoY1Hb2Fy2HyhY2uZEVvvYtIXnddlm971or3ZnhDoxo@z>
+Message-ID: <20261230165957.IPZWCgFDRuVm7_GBBn1yuCaEJFta2oP35GSlTlgDOJw@z>
 
-## `nixpkgs-review` result
+Darwin builds currently fail due to a failing test. This issue is being tracked upstream at libgeos/geos#1492.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+This PR disables the failing test so that we continue to be able to build on darwin until this is addressed upstream.
 
-Command: `nixpkgs-review pr 609432`
-Commit: `9126adb1a2dfb66626926905f32c2cf06be4ba38`
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-### `x86_64-linux`
-
-  ✅ 1 package built:
-
-- seamly2d
+GitHub: https://github.com/NixOS/nixpkgs/pull/609501
+base-commit: eb07da658c244084cdfddba6bd0a5441d4396d73
