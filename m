@@ -1,59 +1,81 @@
-From: "xokdvium" <xokdvium@users.noreply.github.com>
+From: "Sergei Zimmerman" <sergei@zimmerman.foo>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/1]_{opencl-headers,opencl-clhpp,khronos-ocl-icd-loader?= =?utf-8?q?}:_2026.05.29_->_2=E2=80=A6?=
-Date: Wed, 30 Dec 2026 14:29:45 +0000
-Message-ID: <609455@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] {opencl-headers,opencl-clhpp,khronos-ocl-icd-loader}: 2026.05.29 -> 2026.12.21
+Date: Wed, 30 Dec 2026 14:29:46 +0000
+Message-ID: <609455.patch.cb091c5d4ecd@nixpkgs.nixlore.dev>
+In-Reply-To: <609455@nixpkgs.nixlore.dev>
+References: <609455@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609455
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609455/commits/cb091c5d4ecddec415807b3df74885996e4b494b
 X-GitHub-Login: xokdvium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-…026.12.21
-
-Bumps the khronos multiverse to the December release.
-
-Closes https://github.com/NixOS/nixpkgs/pull/606436.
-Closes https://github.com/NixOS/nixpkgs/pull/606409.
-Closes https://github.com/NixOS/nixpkgs/pull/606397.
-
-No obvious breakage on paper or in practice.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/609455
-base-commit: 65af2a4bf46ed21929d5011e757f0adfe22f4d67
+ pkgs/by-name/kh/khronos-ocl-icd-loader/package.nix | 4 ++--
+ pkgs/by-name/op/opencl-clhpp/package.nix           | 4 ++--
+ pkgs/by-name/op/opencl-headers/package.nix         | 4 ++--
+ 3 files changed, 6 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/by-name/kh/khronos-ocl-icd-loader/package.nix b/pkgs/by-name/kh/khronos-ocl-icd-loader/package.nix
+index f36cfa1fa910..0de4850bfd62 100644
+--- a/pkgs/by-name/kh/khronos-ocl-icd-loader/package.nix
++++ b/pkgs/by-name/kh/khronos-ocl-icd-loader/package.nix
+@@ -9,13 +9,13 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "opencl-icd-loader";
+-  version = "2026.05.29";
++  version = "2026.12.21";
+ 
+   src = fetchFromGitHub {
+     owner = "KhronosGroup";
+     repo = "OpenCL-ICD-Loader";
+     rev = "v${finalAttrs.version}";
+-    hash = "sha256-PUfYCf2+0i+SatQerehPv97LOTDlBsQAmtHFX97UGzo=";
++    hash = "sha256-d/Zlw3bGsLbSLEhU5Xi3jPAddJXJGiGETzeO1rU0Ywc=";
+   };
+ 
+   nativeBuildInputs = [ cmake ];
+diff --git a/pkgs/by-name/op/opencl-clhpp/package.nix b/pkgs/by-name/op/opencl-clhpp/package.nix
+index 2e1459f9125f..96a114d65dee 100644
+--- a/pkgs/by-name/op/opencl-clhpp/package.nix
++++ b/pkgs/by-name/op/opencl-clhpp/package.nix
+@@ -12,14 +12,14 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "opencl-clhpp";
+-  version = "2026.05.29";
++  version = "2026.12.21";
+ 
+   src = fetchFromGitHub {
+     owner = "KhronosGroup";
+     repo = "OpenCL-CLHPP";
+     tag = "v${finalAttrs.version}";
+     fetchSubmodules = true;
+-    sha256 = "sha256-VrI6cufrIXUizV2exKnQ5B1zjKzWsX5imp3ON39BkSw=";
++    sha256 = "sha256-6tR+Btf1LgDxlFsBtvo/mt0dwrJ4+ciKckT4EHEsn7M=";
+   };
+ 
+   nativeBuildInputs = [
+diff --git a/pkgs/by-name/op/opencl-headers/package.nix b/pkgs/by-name/op/opencl-headers/package.nix
+index 0cdb87d54ce9..76d7447b4815 100644
+--- a/pkgs/by-name/op/opencl-headers/package.nix
++++ b/pkgs/by-name/op/opencl-headers/package.nix
+@@ -12,13 +12,13 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "opencl-headers";
+-  version = "2026.05.29";
++  version = "2026.12.21";
+ 
+   src = fetchFromGitHub {
+     owner = "KhronosGroup";
+     repo = "OpenCL-Headers";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-qL8lFtjj+rYTsNz9RALx3pIlugAkcwclbGW7VIiijXk=";
++    hash = "sha256-tcN4xo/Es69uVBuGh0mDslPHJ/RpTzQBubK5cY87/og=";
+   };
+ 
+   nativeBuildInputs = [ cmake ];
