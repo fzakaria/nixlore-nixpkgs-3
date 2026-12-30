@@ -1,28 +1,16 @@
-From: "Wekuz" <Wekuz@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] unpackerr: 0.16.1 -> 1.1.1, nixos/unpackerr: configure via environment variables
-Date: Wed, 30 Dec 2026 16:31:10 +0000
-Message-ID: <581672.rc5100468588@nixpkgs.nixlore.dev>
-In-Reply-To: <581672.patch.2db724b2e004@nixpkgs.nixlore.dev>
-References: <581672@nixpkgs.nixlore.dev> <581672.patch.2db724b2e004@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rusty-teams: 0.12.0 -> 0.13.0
+Date: Wed, 30 Dec 2026 16:37:23 +0000
+Message-ID: <609491.c8227619407@nixpkgs.nixlore.dev>
+In-Reply-To: <609491@nixpkgs.nixlore.dev>
+References: <609491@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581672#discussion_r5100468588
-X-GitHub-Login: Wekuz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609491#issuecomment-8227619407
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261230163110.us1cAjifcMVfPYDP_1jx0rW5cIzawgS8a0ymA6A9o6M@z>
+Message-ID: <20261230163723.yg4ho7HsbYwnR1-nlccWS9dIld-qeTSMBOG1okVAWEA@z>
 
-> diff --git a/pkgs/by-name/un/unpackerr/package.nix b/pkgs/by-name/un/unpackerr/package.nix
-> @@ -29,12 +39,46 @@ buildGo127Module (finalAttrs: {
-> [...]
-> +  checkFlags =
-> +    let
-> +      skippedTests = [
-> +        "TestExtractCompletedDownloadQueuesWhenRARSetCompletes"
-> +        "TestExtractCompletedDownloadRetryQueuesWholeRAR"
-> +        "TestExtractCompletedDownloadRetryWaitsOnShortRAR"
-> +        "TestRescanExtractsLateRARSet"
-> +      ];
-
-Why are these tests skipped? Though I am not a maintainer of that so I have no say in that.
+Can you please run this PR through nixpkgs-review-gha so that we can get a build report posted here automatically and merge this faster ?
