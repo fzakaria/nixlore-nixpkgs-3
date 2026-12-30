@@ -1,17 +1,22 @@
-From: "lukegb" <lukegb@users.noreply.github.com>
+From: "thunze" <thunze@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.lxml: 6.1.3 -> 6.2.1
-Date: Wed, 30 Dec 2026 11:50:41 +0000
-Message-ID: <609251.r6559767048@nixpkgs.nixlore.dev>
-In-Reply-To: <609251@nixpkgs.nixlore.dev>
-References: <609251@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport staging-26.11] gtk4: 4.24.1 -> 4.24.2
+Date: Wed, 30 Dec 2026 11:51:24 +0000
+Message-ID: <608194.r6559773768@nixpkgs.nixlore.dev>
+In-Reply-To: <608194@nixpkgs.nixlore.dev>
+References: <608194@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609251#pullrequestreview-6559767048
-X-GitHub-Login: lukegb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608194#pullrequestreview-6559773768
+X-GitHub-Login: thunze
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: lukegb <lukegb@users.noreply.github.com>
+- Change should be acceptable for the release
+- After rebasing on the merge base between `release-26.11` and `staging-26.11` (98f27b1973ce7c64b52ef5279b443ac8ce8a93b1 at the time of writing):
+  - Verified that `gtk4{,.tests}` build on all 3 major platforms
+  - Verified basic functionality of the `gtk4-demo` binary on `x86_64-linux`
+
+Reviewed-by: thunze <thunze@users.noreply.github.com>
