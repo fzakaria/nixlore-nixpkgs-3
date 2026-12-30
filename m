@@ -1,60 +1,75 @@
-From: "ErrorTeaPot" <ErrorTeaPot@users.noreply.github.com>
+From: "ErrorTeaPot" <codeberg.marina042@simplelogin.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] seamly2d: 2025.8.4.217 -> 2026.12.28.131
-Date: Wed, 30 Dec 2026 13:36:03 +0000
-Message-ID: <609432@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] seamly2d: 2025.8.4.217 -> 2026.12.28.131
+Date: Wed, 30 Dec 2026 13:36:04 +0000
+Message-ID: <609432.patch.a7f7e17061da@nixpkgs.nixlore.dev>
+In-Reply-To: <609432@nixpkgs.nixlore.dev>
+References: <609432@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609432
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609432/commits/a7f7e17061dad7684b6892ab59cdcf49648e2701
 X-GitHub-Login: ErrorTeaPot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261230133603.tQAnDZF4MNBYcTJdWOzX0AUgIhOlwc8ACAlMAGWSj3I@z>
 
-QT5 to QT6 migration, add xerces dependency as it replaces libsForQt5.qtxmlpatterns upstream and patch translations. Diff between versions :
-https://github.com/FashionFreedom/Seamly2D/compare/v2025.8.4.217...v2026.12.28.131.
-
-Assisted-by: opencode glm-5.3-Flash
-
-It is my first contribution, I hope that I have done things the right way.
-If not, do not hesitate to point out mistakes !
-
-Resolves #609086
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+Remove unused dependencies and change release path parameter
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/609432
-base-commit: f757402e8e788b1244ece4473d52876e97bb2e1f
+ pkgs/by-name/se/seamly2d/package.nix | 27 ++++++---------------------
+ 1 file changed, 6 insertions(+), 21 deletions(-)
+
+diff --git a/pkgs/by-name/se/seamly2d/package.nix b/pkgs/by-name/se/seamly2d/package.nix
+index 88c4c1a12b21..7c767803a6b0 100644
+--- a/pkgs/by-name/se/seamly2d/package.nix
++++ b/pkgs/by-name/se/seamly2d/package.nix
+@@ -5,19 +5,10 @@
+   libsForQt5,
+   addDriverRunpath,
+   poppler-utils,
+-  libgbm,
+   xvfb-run,
+   fontconfig,
+-  freetype,
+-  libxrender,
+-  libxi,
+-  libxcb,
+-  python3,
+-  git,
++  xercesc,
+ }:
+-let
+-  qtPython = python3.withPackages (pkgs: with pkgs; [ pyqt5 ]);
+-in
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "seamly2d";
+   version = "2025.8.4.217";
+@@ -30,18 +21,11 @@ stdenv.mkDerivation (finalAttrs: {
+   };
+ 
+   buildInputs = [
+-    libsForQt5.qtmultimedia
+-    git
+-    qtPython
+-    libsForQt5.qtbase
++    qt6Packages.qtmultimedia
++    qt6Packages.qtbase
+     poppler-utils
+-    libsForQt5.qtxmlpatterns
+-    libsForQt5.qtsvg
+-    libgbm
+-    freetype
+-    libxi
+-    libxrender
+-    libxcb
++    qt6Packages.qtsvg
++    xercesc
+   ];
+ 
+   nativeBuildInputs = [
+@@ -67,6 +51,7 @@ stdenv.mkDerivation (finalAttrs: {
+     "-r"
+     "CONFIG+=noDebugSymbols"
+     "CONFIG+=no_ccache"
++    "QT_TOOL.lrelease.binary=${lib.getExe' qt6Packages.qttools "lrelease"}"
+   ];
+ 
+   installFlags = [ "INSTALL_ROOT=$(out)" ];
