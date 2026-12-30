@@ -1,19 +1,19 @@
 From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.pyparsing: 3.3.2 -> 3.3.3
-Date: Wed, 30 Dec 2026 05:56:09 +0000
-Message-ID: <609300@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.pikepdf: 10.19.0 -> 10.20.0
+Date: Wed, 30 Dec 2026 06:09:55 +0000
+Message-ID: <609305@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609300
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609305
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261230055609.PvFGvPr0wDTlyerhr7icY8UQu9E6NHmlXucijddpt1g@z>
+Message-ID: <20261230060955.ptLPVftiKMzfwQQSAhxlxrEtsA0n-um9rhfwsCutQek@z>
 
-Diff: https://github.com/pyparsing/pyparsing/compare/3.3.2...3.3.3
+Diff: https://github.com/pikepdf/pikepdf/compare/v10.19.0...v10.20.0
 
-Changelog: https://github.com/pyparsing/pyparsing/blob/3.3.3/CHANGES
+Changelog: https://github.com/pikepdf/pikepdf/blob/v10.20.0/docs/releasenotes/version10.md
 
 ## Things done
 
@@ -50,5 +50,5 @@ Changelog: https://github.com/pyparsing/pyparsing/blob/3.3.3/CHANGES
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/609300
+GitHub: https://github.com/NixOS/nixpkgs/pull/609305
 base-commit: ef2f0b356694eda6983671299940d477834a4dfe
