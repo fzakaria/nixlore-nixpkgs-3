@@ -1,151 +1,60 @@
-From: "Saurabh" <jhanjeesaurabh@gmail.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] xberg-cli: init at 1.5.5
-Date: Wed, 23 Dec 2026 23:27:00 +0000
-Message-ID: <606699.patch.004cab187379@nixpkgs.nixlore.dev>
-In-Reply-To: <606699@nixpkgs.nixlore.dev>
-References: <606699@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.weconnect: drop
+Date: Wed, 30 Dec 2026 02:23:14 +0000
+Message-ID: <608721.c8207278678@nixpkgs.nixlore.dev>
+In-Reply-To: <608721@nixpkgs.nixlore.dev>
+References: <608721@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606699/commits/004cab18737964297ffe4ec451fa1ac4e0557144
-X-GitHub-Login: Shrub24
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608721#issuecomment-8207278678
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Assisted-by: pi (claude-opus-5-5)
----
- pkgs/by-name/xb/xberg-cli/package.nix | 125 ++++++++++++++++++++++++++
- 1 file changed, 125 insertions(+)
- create mode 100644 pkgs/by-name/xb/xberg-cli/package.nix
+As expected:
 
-diff --git a/pkgs/by-name/xb/xberg-cli/package.nix b/pkgs/by-name/xb/xberg-cli/package.nix
-new file mode 100644
-index 000000000000..90ead01f8dd8
---- /dev/null
-+++ b/pkgs/by-name/xb/xberg-cli/package.nix
-@@ -0,0 +1,125 @@
-+{
-+  lib,
-+  stdenv,
-+  rustPlatform,
-+  fetchFromGitHub,
-+  pkg-config,
-+  installAgentSkills,
-+  installShellFiles,
-+  versionCheckHook,
-+  nix-update-script,
-+  aws-lc,
-+  leptonica,
-+  libheif,
-+  onnxruntime,
-+  sqlite,
-+  tesseract,
-+  zlib,
-+  zstd,
-+}:
-+
-+rustPlatform.buildRustPackage (finalAttrs: {
-+  pname = "xberg-cli";
-+  version = "1.5.5";
-+
-+  __structuredAttrs = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "xberg-io";
-+    repo = "xberg";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-7EBNyQ37XCl0P0nPpRnL2vsoCKjDZCOj64dJ7iGFJxQ=";
-+  };
-+
-+  cargoHash = "sha256-IrMgh3uLDFqxj2TOv5nnhV38LDSBzs7i/DJIAxirUFQ=";
-+
-+  cargoBuildFlags = [ "--package=xberg-cli" ];
-+  # Integration tests need the test_documents submodule
-+  cargoTestFlags = [
-+    "--package=xberg-cli"
-+    "--bins"
-+  ];
-+
-+  # Upstream's release feature set, linking system Tesseract
-+  buildFeatures = [
-+    "api"
-+    "mcp"
-+    "mcp-http"
-+    "heic"
-+    "ort-dynamic"
-+    "xberg/tesseract-dynamic"
-+  ];
-+
-+  # libz-sys links the shared zlib
-+  postPatch = ''
-+    substituteInPlace crates/xberg-libwpd/build.rs \
-+      --replace-fail 'rustc-link-lib=static=z' 'rustc-link-lib=z'
-+  '';
-+
-+  nativeBuildInputs = [
-+    pkg-config
-+    installAgentSkills
-+    installShellFiles
-+  ];
-+
-+  buildInputs = [
-+    aws-lc
-+    leptonica
-+    libheif
-+    sqlite
-+    # xberg downloads checksum-pinned tessdata at runtime
-+    (tesseract.override { enableLanguages = [ ]; })
-+    zlib
-+    zstd
-+  ];
-+
-+  env = {
-+    LIBSQLITE3_SYS_USE_PKG_CONFIG = "1";
-+    # Tree-sitter grammars are downloaded at runtime
-+    TSLP_OFFLINE = "1";
-+  };
-+
-+  checkFlags = [
-+    # Races: checks each worker's addresses before the other workers have exited
-+    "--skip=large_blocks::tests::mapped_buffers_released_on_other_threads_leave_no_entries"
-+  ];
-+
-+  # An empty RUST_LOG from buildRustPackage disables the CLI's default log level
-+  preCheck = ''
-+    unset RUST_LOG
-+  '';
-+
-+  # The tree also contains development skills and per-agent copies
-+  dontInstallAgentSkills = true;
-+
-+  # ort-dynamic loads ONNX Runtime from $out/lib
-+  postInstall = ''
-+    mkdir -p $out/lib
-+    ln -s ${lib.getLib onnxruntime}/lib/libonnxruntime${stdenv.hostPlatform.extensions.sharedLibrary} $out/lib/
-+
-+    for skill in skills/*/; do
-+      installSkill "$skill"
-+    done
-+  ''
-+  + lib.optionalString (stdenv.buildPlatform.canExecute stdenv.hostPlatform) ''
-+    installShellCompletion --cmd xberg \
-+      --bash <($out/bin/xberg completions bash) \
-+      --fish <($out/bin/xberg completions fish) \
-+      --zsh <($out/bin/xberg completions zsh)
-+  '';
-+
-+  doInstallCheck = true;
-+  nativeInstallCheckInputs = [ versionCheckHook ];
-+
-+  passthru.updateScript = nix-update-script { };
-+
-+  meta = {
-+    description = "Extract text, tables, metadata and images from documents";
-+    homepage = "https://xberg.io";
-+    changelog = "https://github.com/xberg-io/xberg/blob/v${finalAttrs.version}/CHANGELOG.md";
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ Shrub24 ];
-+    mainProgram = "xberg";
-+    platforms = lib.platforms.unix;
-+  };
-+})
+## [`npb`](https://github.com/samestep/npb/tree/v1.3.1) · 81e096cb6b585dba97d20912bbaa789aedfd475f → f8314b47b1302ccc6eef8547a084a47278ece647
+```sh
+npb -s x86_64-linux -s aarch64-linux -s aarch64-darwin --base 81e096cb6b585dba97d20912bbaa789aedfd475f --head a84ff6f06225dee73380d3141f4eb946d92c08b7 --patch a84ff6f06225dee73380d3141f4eb946d92c08b7...f8314b47b1302ccc6eef8547a084a47278ece647
+```
+Expand this for a legend of all symbols below.
+- ✅ = successfully built
+- ❌ = failed to build
+- 🚫 = dependency failed to build
+- ❔ = couldn't try to build
+- ⏩ = failed to evaluate
+- ➖ = doesn't exist
+
+### `x86_64-linux`
+
+✅ → ➖ · 4 packages
+- `python314Packages.weconnect-mqtt`
+- `python314Packages.weconnect`
+- `python315Packages.weconnect-mqtt`
+- `python315Packages.weconnect`
+
+❌ → ➖ · 1 package
+- `vwsfriend`
+
+### `aarch64-linux`
+
+✅ → ➖ · 4 packages
+- `python314Packages.weconnect-mqtt`
+- `python314Packages.weconnect`
+- `python315Packages.weconnect-mqtt`
+- `python315Packages.weconnect`
+
+❌ → ➖ · 1 package
+- `vwsfriend`
+
+### `aarch64-darwin`
+
+✅ → ➖ · 4 packages
+- `python314Packages.weconnect-mqtt`
+- `python314Packages.weconnect`
+- `python315Packages.weconnect-mqtt`
+- `python315Packages.weconnect`
+
+❌ → ➖ · 1 package
+- `vwsfriend`
