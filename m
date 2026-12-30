@@ -1,27 +1,27 @@
 From: "fractuscontext" <fractuscontext@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] fex: build DLLs for ARM64 Wine
-Date: Wed, 30 Dec 2026 08:34:32 +0000
-Message-ID: <596488.rc5095924861@nixpkgs.nixlore.dev>
-In-Reply-To: <596488.rc5087566858@nixpkgs.nixlore.dev>
-References: <596488@nixpkgs.nixlore.dev> <596488.rc5087566858@nixpkgs.nixlore.dev>
+Date: Wed, 30 Dec 2026 08:35:00 +0000
+Message-ID: <596488.rc5095928167@nixpkgs.nixlore.dev>
+In-Reply-To: <596488.rc5087613165@nixpkgs.nixlore.dev>
+References: <596488@nixpkgs.nixlore.dev> <596488.rc5087613165@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596488#discussion_r5095924861
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596488#discussion_r5095928167
 X-GitHub-Login: fractuscontext
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/pkgs/by-name/fe/fex/package.nix b/pkgs/by-name/fe/fex/package.nix
-> @@ -251,6 +308,17 @@ llvmPackages.stdenv.mkDerivation (finalAttrs: {
+> @@ -194,41 +225,67 @@ llvmPackages.stdenv.mkDerivation (finalAttrs: {
 > [...]
-> +      ''
-> +        runHook preInstall
-> +        install -Dm644 -t $out/lib/wine/aarch64-windows Bin/lib${dll}.dll
-> +        runHook postInstall
-> +      ''
-> +    else
-> +      null;
-> +
+>      (lib.cmakeFeature "X86_DEV_ROOTFS" "${devRootFS}")
+> +  ]
+> +  ++ lib.optionals isWindows [
+> +    (lib.cmakeFeature "CMAKE_DLLTOOL" "${stdenv.cc.targetPrefix}dlltool")
+> +    (lib.cmakeFeature "CMAKE_SHARED_LINKER_FLAGS_INIT" "-static -Wl,--file-alignment=4096,/mllvm:-align-loops=1")
+> +    # The DLLs link FEX's own CRT
+> +    (lib.cmakeFeature "CMAKE_C_STANDARD_LIBRARIES" "")
+> +    (lib.cmakeFeature "CMAKE_CXX_STANDARD_LIBRARIES" "")
 
-Removed in the latest push.
+Cut down to 4 per my testing; see latest push.
