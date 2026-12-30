@@ -1,38 +1,39 @@
 From: "Anish Pallati" <i@anish.land>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/15] openssh: fix CPE
-Date: Wed, 30 Dec 2026 06:41:44 +0000
-Message-ID: <609315.patch.76ba6d0e55e7@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/15] openssh: refresh locale_archive.patch
+Date: Wed, 30 Dec 2026 06:41:45 +0000
+Message-ID: <609315.patch.3328d719887f@nixpkgs.nixlore.dev>
 In-Reply-To: <609315@nixpkgs.nixlore.dev>
 References: <609315@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609315/commits/76ba6d0e55e7b1370b2f09a203313511270fff50
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609315/commits/3328d719887fb59349f77f8593857cf623ac47f5
 X-GitHub-Login: numinit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Signed-off-by: Anish Pallati <i@anish.land>
-(cherry picked from commit 3b997b79750a6250898d0ab8913103bf0e5c3ce9)
+(cherry picked from commit ca8064ecdbf4ab124147aa719a357a2a3f8ec73e)
 ---
- pkgs/tools/networking/openssh/common.nix | 7 ++++++-
- 1 file changed, 6 insertions(+), 1 deletion(-)
+ pkgs/tools/networking/openssh/locale_archive.patch | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/tools/networking/openssh/common.nix b/pkgs/tools/networking/openssh/common.nix
-index 1467c8a060cd..e5975b3e3db8 100644
---- a/pkgs/tools/networking/openssh/common.nix
-+++ b/pkgs/tools/networking/openssh/common.nix
-@@ -306,7 +306,12 @@ stdenv.mkDerivation (finalAttrs: {
-     maintainers = extraMeta.maintainers or [ ];
-     teams = [ lib.teams.security-review ];
-     mainProgram = "ssh";
--    identifiers.cpeParts = lib.meta.cpeFullVersionWithVendor "openbsd" finalAttrs.version;
-+    identifiers.cpeParts = {
-+      vendor = "openbsd";
-+      product = "openssh";
-+      version = lib.head (lib.splitString "p" finalAttrs.version);
-+      update = "p${lib.last (lib.splitString "p" finalAttrs.version)}";
-+    };
-   }
-   // extraMeta;
- })
+diff --git a/pkgs/tools/networking/openssh/locale_archive.patch b/pkgs/tools/networking/openssh/locale_archive.patch
+index 3fe4a21ea47e..cfb27ffaa5b0 100644
+--- a/pkgs/tools/networking/openssh/locale_archive.patch
++++ b/pkgs/tools/networking/openssh/locale_archive.patch
+@@ -1,10 +1,10 @@
+ diff --git i/session.c w/session.c
+-index 58826db1..658dd911 100644
++index e32c35c3..da3594ec 100644
+ --- i/session.c
+ +++ w/session.c
+-@@ -1053,6 +1053,10 @@ do_setup_env(struct ssh *ssh, Session *s, const char *shell)
+- 	if (getenv("TZ"))
+- 		child_set_env(&env, &envsize, "TZ", getenv("TZ"));
++@@ -1057,6 +1057,10 @@ do_setup_env(struct ssh *ssh, Session *s, const char *shell)
++ 		    auth_sock_name);
++ 
+  
+ +	/* NixOS path to the glibc locale archive, to be set in the systemd job */
+ +	if (getenv("LOCALE_ARCHIVE"))
