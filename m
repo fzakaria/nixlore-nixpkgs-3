@@ -1,77 +1,52 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] python3Packages.datalad-core: cleanup, fix on darwin
-Date: Wed, 30 Dec 2026 00:56:32 +0000
-Message-ID: <609227.patch.7a37ca1ca075@nixpkgs.nixlore.dev>
-In-Reply-To: <609227@nixpkgs.nixlore.dev>
-References: <609227@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] coal: fix out-of-bounds read in octree tobytes
+Date: Wed, 30 Dec 2026 08:51:13 +0000
+Message-ID: <609341@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609227/commits/7a37ca1ca075c1aead7ac79289a08a483a1d7af3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609341
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261230085113.5xpz_h268nNI-BqydIHtIIhwNlrgd3iF3BMZxkYmXts@z>
+
+Fix `coal` on `aarch64-darwin`: https://github.com/coal-library/coal/issues/835
+
+## Things done
+
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
- .../python-modules/datalad-core/default.nix   | 26 ++++++++++++++-----
- 1 file changed, 19 insertions(+), 7 deletions(-)
-
-diff --git a/pkgs/development/python-modules/datalad-core/default.nix b/pkgs/development/python-modules/datalad-core/default.nix
-index 462f0638334f..82bf23678633 100644
---- a/pkgs/development/python-modules/datalad-core/default.nix
-+++ b/pkgs/development/python-modules/datalad-core/default.nix
-@@ -1,15 +1,25 @@
- {
-+  lib,
-   buildPythonPackage,
--  datalad,
--  datasalad,
-   fetchgit,
--  git,
--  git-annex,
-+
-+  # nativeBuildInputs
-+  gitMinimal,
-+
-+  # build-system
-   hatch-vcs,
-   hatchling,
--  lib,
-+
-+  # dependencies
-+  datalad,
-+  datasalad,
-   looseversion,
-   more-itertools,
-+
-+  # optional-dependencies
-+  git-annex,
-+
-+  # tests
-   pytestCheckHook,
- }:
- 
-@@ -28,12 +38,12 @@ buildPythonPackage (finalAttrs: {
-   env.SETUPTOOLS_SCM_PRETEND_VERSION = "0.3.0";
- 
-   nativeBuildInputs = [
--    git
-+    gitMinimal
-   ];
- 
-   build-system = [
--    hatchling
-     hatch-vcs
-+    hatchling
-   ];
- 
-   dependencies = [
-@@ -61,6 +71,8 @@ buildPythonPackage (finalAttrs: {
- 
-   pythonImportsCheck = [ "datalad_core" ];
- 
-+  __darwinAllowLocalNetworking = true;
-+
-   meta = {
-     description = "Core library for the datalad-framework";
-     homepage = "https://www.datalad.org";
+GitHub: https://github.com/NixOS/nixpkgs/pull/609341
+base-commit: 2dd056a8f31f0e0197f2d7472b9b35ba1abf1a89
