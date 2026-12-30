@@ -1,42 +1,41 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "josh" <josh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.pytube: 17.0.0 -> 17.1.0
-Date: Wed, 30 Dec 2026 01:52:51 +0000
-Message-ID: <609239.patch.10cd6302838a@nixpkgs.nixlore.dev>
-In-Reply-To: <609239@nixpkgs.nixlore.dev>
-References: <609239@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gitea-mcp-server: 1.13.0 -> 1.15.0
+Date: Wed, 30 Dec 2026 01:54:16 +0000
+Message-ID: <608825.c8206660160@nixpkgs.nixlore.dev>
+In-Reply-To: <608825@nixpkgs.nixlore.dev>
+References: <608825@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609239/commits/10cd6302838a1258a4d15897e806e8d0e2a10e74
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608825#issuecomment-8206660160
+X-GitHub-Login: josh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/pytube/pytube/compare/v17.0.0...v17.1.0
+## `nixpkgs-review` result
 
-Changelog: https://github.com/pytube/pytube/releases/tag/v17.1.0
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 608825`
+Commit: `bc34f1005e6d5452adbbf17cb22d91b3a612b1ff`
+
 ---
- pkgs/development/python-modules/pytube/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### `x86_64-linux`
 
-diff --git a/pkgs/development/python-modules/pytube/default.nix b/pkgs/development/python-modules/pytube/default.nix
-index b756e172fd6b..8a1292884969 100644
---- a/pkgs/development/python-modules/pytube/default.nix
-+++ b/pkgs/development/python-modules/pytube/default.nix
-@@ -8,14 +8,14 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "pytube";
--  version = "17.0.0";
-+  version = "17.1.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "pytube";
-     repo = "pytube";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-HX5Oxdg5A4QVGuaPC1NuFHX76qeq+68AkTVNIKuWPS0=";
-+    hash = "sha256-r6C9TpRvG1RiuLYAZtN8rJdC/TtrAd3mDkmcEATqSlo=";
-   };
- 
-   build-system = [ setuptools ];
+  ✅ 1 package built:
+
+- gitea-mcp-server
+
+---
+### `aarch64-linux`
+
+  ✅ 1 package built:
+
+- gitea-mcp-server
+
+---
+### `aarch64-darwin`
+
+  ✅ 1 package built:
+
+- gitea-mcp-server
