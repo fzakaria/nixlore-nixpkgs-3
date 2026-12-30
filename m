@@ -9,6 +9,7 @@ X-GitHub-Login: SpiderUnderUrBed
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261230013745.r8mXyaBHnTQK91i1KBtEdw_g2o559HMn8UNjmVsgQcs@z>
 
 Cosmic sets platformTheme to qt5ct, which has lead to a severely degraded theming for KDE plasma
 
@@ -36,6 +37,15 @@ CC:
 @thefossguy
 (apologies if I was not supposed to @ the team maintaining the cosmic modules, I assume this is what I am supposed to do, I got this from evaling lib.teams.cosmic.members)
 
+System info:
+```
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.18.66, NixOS, 27.05 (Axolotl), 27.05.20261201.c555305`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.35.6`
+ - nixpkgs: `/nix/store/59pnz1gpkii5dk7yqicznp9b4rxcnp63-source`
+```
 Thank you.
 
 ---
