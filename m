@@ -1,29 +1,30 @@
-From: "PerchunPak" <PerchunPak@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] scroll: init at 1.12.22
-Date: Wed, 30 Dec 2026 21:31:14 +0000
-Message-ID: <544657.rc5103270936@nixpkgs.nixlore.dev>
-In-Reply-To: <544657.rc5102551302@nixpkgs.nixlore.dev>
-References: <544657@nixpkgs.nixlore.dev> <544657.rc5102551302@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linecast: 2.14.1 -> 2.16.0
+Date: Wed, 30 Dec 2026 21:31:24 +0000
+Message-ID: <609484.c8235282003@nixpkgs.nixlore.dev>
+In-Reply-To: <609484@nixpkgs.nixlore.dev>
+References: <609484@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544657#discussion_r5103270936
-X-GitHub-Login: PerchunPak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609484#issuecomment-8235282003
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/sc/scroll-unwrapped/package.nix b/pkgs/by-name/sc/scroll-unwrapped/package.nix
-> @@ -0,0 +1,119 @@
-> [...]
-> +  isNixOS ? false,
-> +  enableXWayland ? true,
-> +  systemdSupport ? lib.meta.availableOn stdenv.hostPlatform systemd,
-> +  systemd,
-> +  trayEnabled ? systemdSupport,
-> +}:
-> +sway-unwrapped.overrideAttrs (
-> +  finalAttrs: prevAttrs: {
+@KristijanZic wants to merge this PR.
 
-As far as I remember, this applies only to preventing multiple instances of _the same_ package; it is not about forks
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
+  - :white_check_mark: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: KristijanZic is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
+- :white_check_mark: KristijanZic is a maintainer of all touched packages on the master branch.
 
-https://github.com/user-attachments/assets/24819540-0df1-4abe-8844-a9de3e7c70e0
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
