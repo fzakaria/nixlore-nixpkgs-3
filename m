@@ -1,26 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/networkd: disable wait-online without an uplink
-Date: Wed, 30 Dec 2026 16:55:03 +0000
-Message-ID: <609499.r6563547209@nixpkgs.nixlore.dev>
-In-Reply-To: <609499@nixpkgs.nixlore.dev>
-References: <609499@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] eigenwallet: 5.0.2 -> 5.3.2 and fix build
+Date: Wed, 30 Dec 2026 16:55:22 +0000
+Message-ID: <600656.merged.1798649722@nixpkgs.nixlore.dev>
+In-Reply-To: <600656@nixpkgs.nixlore.dev>
+References: <600656@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609499#pullrequestreview-6563547209
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600656
+X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for contributing to the documentation.
-
-Follow the [documentation style guide](https://github.com/NixOS/nixpkgs/blob/master/doc/styleguide.md), especially:
-
-- Show, don’t tell. Start with a minimal working example. Explain after the code.
-- Avoid meta-commentary. Don’t write "This section explains how to…".
-- Use present tense, imperative mood, and active voice. For example: "Run the command," not "The user should run the following command."
-- Avoid vague references like "this" when the referent is unclear. Write "This command creates a folder," not "This will create a folder."
-- Be direct. Avoid "should", "might", "typically", and "usually".
-- Cut filler words like "simply", "just", "easily", and "basically". Use "to" instead of "in order to".
-
-For larger changes, such as adding or removing whole sections, ask the NixOS documentation team for review.
+Merged into master as e7649f2d7f4b4794af9fd58e627c6e03a8b299ec.
