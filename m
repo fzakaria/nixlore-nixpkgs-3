@@ -1,15 +1,19 @@
-From: "GraysonTinker" <GraysonTinker@users.noreply.github.com>
+From: "syvb" <syvb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] treewide: remove redundant -w from ldflags
-Date: Wed, 30 Dec 2026 20:30:36 +0000
-Message-ID: <601119.c8233757180@nixpkgs.nixlore.dev>
-In-Reply-To: <601119@nixpkgs.nixlore.dev>
-References: <601119@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] kdePackages.qcoro: 0.12.0 -> 0.13.0
+Date: Wed, 30 Dec 2026 20:31:01 +0000
+Message-ID: <609529.r6565980550@nixpkgs.nixlore.dev>
+In-Reply-To: <609529@nixpkgs.nixlore.dev>
+References: <609529@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601119#issuecomment-8233757180
-X-GitHub-Login: GraysonTinker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609529#pullrequestreview-6565980550
+X-GitHub-Login: syvb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm sure we are. This is going to be a very long tail of getting people to stop cargo-culting it, I think, so I'm okay with getting most of them out of the way here and doing smaller cleanups in the future.
+Approved.
+
+lgtm!
+
+Reviewed-by: syvb <syvb@users.noreply.github.com>
