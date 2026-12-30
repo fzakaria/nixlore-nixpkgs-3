@@ -1,16 +1,16 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "whispersofthedawn" <whispersofthedawn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nodejs_27: nodejs-27.0.0-alpha.0.5.0 -> nodejs-27.0.0-alpha.0.6.0
-Date: Wed, 30 Dec 2026 16:44:19 +0000
-Message-ID: <609448.c8227808627@nixpkgs.nixlore.dev>
-In-Reply-To: <609448@nixpkgs.nixlore.dev>
-References: <609448@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openapv: 1.1.3.0 -> 1.1.4.0
+Date: Wed, 30 Dec 2026 16:42:06 +0000
+Message-ID: <609271.c8227747878@nixpkgs.nixlore.dev>
+In-Reply-To: <609271@nixpkgs.nixlore.dev>
+References: <609271@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609448#issuecomment-8227808627
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609271#issuecomment-8227747878
+X-GitHub-Login: whispersofthedawn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261230164206.u-DVdo559W8u8JhgWU4vd-2n5TSYgxT3G2IelieJuY4@z>
 
-Successfully created backport PR for `release-26.11`:
-- #609494
+built `openapv` on all three major platforms and `ffmpeg` (full) on x86_64-linux, seems fine.
