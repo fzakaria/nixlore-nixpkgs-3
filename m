@@ -1,27 +1,26 @@
-From: "pstn" <pstn@users.noreply.github.com>
+From: "Frontear" <Frontear@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mopidy-jellyfin: 1.0.6 -> 1.1.0
-Date: Wed, 30 Dec 2026 22:45:54 +0000
-Message-ID: <565138.c8237029072@nixpkgs.nixlore.dev>
-In-Reply-To: <565138@nixpkgs.nixlore.dev>
-References: <565138@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] release.nix: restore devenv and cachix as channel blockers
+Date: Wed, 30 Dec 2026 22:31:18 +0000
+Message-ID: <609195.c8236697181@nixpkgs.nixlore.dev>
+In-Reply-To: <609195@nixpkgs.nixlore.dev>
+References: <609195@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565138#issuecomment-8237029072
-X-GitHub-Login: pstn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609195#issuecomment-8236697181
+X-GitHub-Login: Frontear
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261230223118.txfcJhExZYehqVLr4pn--ZDq8XsmxIgIWzeOB9fy5pQ@z>
 
-Sorry, forgot about this one. Feel free to merge, can't do it from here via mail, I think.
+> 1. does not ship a broken package part of release channel that is considered important
 
-On 30 December 2026 22:29:44 UTC, Bryan Bennett ***@***.***> wrote:
->bbenne10 left a comment (NixOS/nixpkgs#565138)
->
->@pstn: ping? This MR is needed for JellyFin 12.0+ and has us unable to use mopidy-jellyfin at all in 26.11 (without a modified derivation)
->
->-- 
->Reply to this email directly or view it on GitHub: https://github.com/NixOS/nixpkgs/pull/565138?email_source=notifications_mention_review_requested&email_token=AAKEWFEQ5OKPZ22VRBFPJBD6AV6VVBFGORXXA2LDOOJYFJLWMFWHKZNHGQ2TIMRXGE3KI5DZOBS2U4TFOBXXG2LUN5ZHTAVFOZQWY5LFVI2TKMJWGAZDKMRQGCSHI6LQMWSWS43TOVSYFJLWMFWHKZNKGQ2TQMRVGU4DMNBQUR2HS4DFVRYHK3DML5ZGK4LVMVZXJKTBOR2HE2LCOV2GK44YQKSXMYLMOVS2I5DSOVS2I3TBNVS3W5DIOJSWCZC7OBQXE5DJMNUXAYLOORPWCY3UNF3GS5DZQKSXMYLMOVS2I5DSOVS2I3TBNVS2453BORRWQX3BMN2GS5TJOR4YFJLWMFWHKZNMOB2WY3C7OJSXC5LFON2KI3TBNVS2W5DIOJSWCZC7OR4XAZMCUV3GC3DVMWTDMOBXGM3TNJDOMFWWLKDBMN2G64S7NFSIFJLWMFWHKZNJGI4TAMJSGI4DCONENZQW2ZNJNBQXGX3MMFRGK3ECUV3GC3DVMWUTOMZRG4ZTGOJSGOSG4YLNMWUWQYLTL5WGCYTFNSBKK5TBNR2WLKJXGMYTOMZVGIZDFJDOMFWWLKLIMFZV63DBMJSWZAVFOZQWY5LFVI2DAMRSG44TEOBZGCSG4YLNMWUWQYLTL5WGCYTFNSWHG5LCNJSWG5C7OR4XAZNMJFZXG5LFINXW23LFNZ2KO5DSNFTWOZLSUZRXEZLBORSQ&notification_id=%2FNixOS%2Fnixpkgs%2Fpull%2F565138%23issuecomment-8236652597#issuecomment-8236652597
->Unsubscribe from this thread: https://github.com/notifications/unsubscribe-auth/AAKEWFHROCPOLMO7ZARAUZD6AV6VVBFGORXXA2LDOOJYFJLWMFWHKZNHGQ2TIMRXGE3KI5DZOBS2U4TFOBXXG2LUN5ZHTAVFOZQWY5LFVI2TKMJWGAZDKMRQGCSHI6LQMWSWS43TOVSYFJLWMFWHKZNKGQ2TQMRVGU4DMNBQUR2HS4DFVRYHK3DML5ZGK4LVMVZXJKTBOR2HE2LCOV2GK44YQKSXMYLMOVS2I5DSOVS2I3TBNVS3W5DIOJSWCZC7OBQXE5DJMNUXAYLOORPWCY3UNF3GS5DZQKSXMYLMOVS2I5DSOVS2I3TBNVS2453BORRWQX3BMN2GS5TJOR4YFJLWMFWHKZNMOB2WY3C7OJSXC5LFON2KI3TBNVS2W5DIOJSWCZC7OR4XAZMCUV3GC3DVMWTDMOBXGM3TNJDOMFWWLKDBMN2G64S7NFSIFJLWMFWHKZNJGI4TAMJSGI4DCONENZQW2ZNJNBQXGX3MMFRGK3ECUV3GC3DVMWUTOMZRG4ZTGOJSGOSG4YLNMWUWQYLTL5WGCYTFNSBKK5TBNR2WLKJXGMYTOMZVGIZDFJDOMFWWLKLIMFZV63DBMJSWZAVFOZQWY5LFVI2DAMRSG44TEOBZGCSG4YLNMWUWQYLTL5WGCYTFNSWHG5LCNJSWG5C7OR4XAZNMJFZXG5LFINXW23LFNZ2KO5DSNFTWOZLSUZRXEZLBORSQ
->You are receiving this because you were mentioned
->
->Message ID: ***@***.***>
+I agree and that's what we already have. I don't think your product deserves this level of importance, no offense. I'm sure for lots of people `devenv` is important, but for many others it's completely irrelevant. It's simply not what I would describe as "necessary" to the extent that it blocks channel advancement.
+
+EDIT: Okay I really don't want to sound like a prick here, so maybe I'll offer more context.
+
+I respect the work you're doing and I respect the commitment of quality you have to your users to ensure that your product works for them. I think we absolutely should have better infrastructure to make resolving broken packages a bit more discoverable. Right now, the best hope we have is _someone else_ reporting the build failure and pinging the maintainers. Ideally, we'd have an automated system that could make this work faster, giving maintainers an earlier heads-up that something needs their attention.
+
+Something cool about Nixpkgs that you're never gonna see somewhere else is the easy rollback of broken packages. If a devenv user updates and realizes it doesn't work, it takes literally the same amount of time to revert their channel advancement/flake update as it did to initially do them. Suddenly they have no more broken devenv.
+
+With that being said, while I respect your commitment to pushing a working product, I simply don't believe arbitrary packages have any business blocking channel advancement. You might disagree and again, perhaps there is some wiggle room to discuss what packages are "important" enough to block channel advancement, but I'm not sure I see a case for devenv here. It's important to some, it's invisible to others. Maybe those of us who don't use it are missing out. Who knows. I still don't see a strong reason for why devenv gets special treatment to be a blocker when it fails to build.
