@@ -1,40 +1,17 @@
-From: "wrbbz" <wrbbz@users.noreply.github.com>
+From: "mael-queau" <mael-queau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] n8n: 2.39.6 -> 3.6.8
-Date: Wed, 30 Dec 2026 20:47:35 +0000
-Message-ID: <607226.c8234199417@nixpkgs.nixlore.dev>
-In-Reply-To: <607226@nixpkgs.nixlore.dev>
-References: <607226@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pumpkin: Fix misconfigured source version
+Date: Wed, 30 Dec 2026 20:47:51 +0000
+Message-ID: <604293.c8234206276@nixpkgs.nixlore.dev>
+In-Reply-To: <604293@nixpkgs.nixlore.dev>
+References: <604293@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607226#issuecomment-8234199417
-X-GitHub-Login: wrbbz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604293#issuecomment-8234206276
+X-GitHub-Login: mael-queau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Great! Thanks for your review, and I apologise for taking your previous remarks a bit personally. I'd like to point out that, since the tests that were failing didn't actually belong to the binary being built here, I decided to scope the tests to `--package pumpkin` as was the case for the build, instead of explicitly skipping them.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 607226`
-Commit: `e1fdfd06fc7e0283acdfc7ef8b27a59c3d5c2ffd`
-
----
-### `x86_64-linux`
-
-  ⏩ 1 package blacklisted:
-
-- tests.nixos-functions.nixos-test
-
-  ✅ 2 packages built:
-
-- nixpkgs-manual
-- n8n
-
----
-### `aarch64-darwin`
-
-  ✅ 2 packages built:
-
-- n8n
-- nixpkgs-manual
+Tell me if you want me to do the opposite, but I personally think that matching the scopes between building and testing is the simpler of the two solutions and avoids potentially having to keep skipping more tests in the future!
