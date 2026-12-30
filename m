@@ -1,30 +1,28 @@
-From: =?utf-8?q?Attila_Ol=C3=A1h?= <attila@dorn.haus>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/6] pretalx: relax qrcode dep
-Date: Sat, 26 Dec 2026 15:27:48 +0000
-Message-ID: <607676.patch.ed5efb2da313@nixpkgs.nixlore.dev>
-In-Reply-To: <607676@nixpkgs.nixlore.dev>
-References: <607676@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] python3Packages.qrcode: 8.2 -> 8.3.1
+Date: Wed, 30 Dec 2026 06:18:52 +0000
+Message-ID: <607676.rc5094986368@nixpkgs.nixlore.dev>
+In-Reply-To: <607676.patch.edd8aae09a6e@nixpkgs.nixlore.dev>
+References: <607676@nixpkgs.nixlore.dev> <607676.patch.edd8aae09a6e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607676/commits/ed5efb2da31347c991092618455236000d1bec51
-X-GitHub-Login: attilaolah
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607676#discussion_r5094986368
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261230061852.A6NAkbM99TyifDJG-3fTpt5XhLBkDg3W_VK1aNOTOXk@z>
 
----
- pkgs/by-name/pr/pretalx/package.nix | 1 +
- 1 file changed, 1 insertion(+)
+> diff --git a/pkgs/development/python-modules/qrcode/default.nix b/pkgs/development/python-modules/qrcode/default.nix
+> @@ -19,26 +17,19 @@
+> [...]
+>    };
+>  
+>    build-system = [ poetry-core ];
+>  
+> -  optional-dependencies = {
+> -    pil = [ pillow ];
+> -    png = [ pypng ];
+> -    all = [
 
-diff --git a/pkgs/by-name/pr/pretalx/package.nix b/pkgs/by-name/pr/pretalx/package.nix
-index 672e5194e63f..0d471535bc72 100644
---- a/pkgs/by-name/pr/pretalx/package.nix
-+++ b/pkgs/by-name/pr/pretalx/package.nix
-@@ -89,6 +89,7 @@ python.pkgs.buildPythonApplication (finalAttrs: {
-     "pillow"
-     "publicsuffixlist"
-     "python-dateutil"
-+    "qrcode"
-     "redis"
-     "reportlab"
-     "requests"
+Why were these removed?
