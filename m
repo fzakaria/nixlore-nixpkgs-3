@@ -1,51 +1,116 @@
-From: "greyxp1" <greyxp1@users.noreply.github.com>
+From: "greyxp1" <greyxp999@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/tlrc: init
-Date: Wed, 30 Dec 2026 19:41:40 +0000
-Message-ID: <609547@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/tlrc: init
+Date: Wed, 30 Dec 2026 19:41:41 +0000
+Message-ID: <609547.patch.a863518a326e@nixpkgs.nixlore.dev>
+In-Reply-To: <609547@nixpkgs.nixlore.dev>
+References: <609547@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609547
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609547/commits/a863518a326e92e8a30003617bae604903ac2b4e
 X-GitHub-Login: greyxp1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This adds `programs.tlrc` with `enable`, `package`, `settings` (generated as TOML), and a read-only `finalPackage`. When `settings` is non-empty, `tldr` is wrapped with `--config` pointing to the generated config.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [x] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/609547
-base-commit: 30d021e675dca42f62ee545c5b60b95c7ae8a44d
+ .../manual/release-notes/rl-2705.section.md   |  2 +
+ nixos/modules/module-list.nix                 |  1 +
+ nixos/modules/programs/tlrc.nix               | 64 +++++++++++++++++++
+ 3 files changed, 67 insertions(+)
+ create mode 100644 nixos/modules/programs/tlrc.nix
+
+diff --git a/nixos/doc/manual/release-notes/rl-2705.section.md b/nixos/doc/manual/release-notes/rl-2705.section.md
+index 7fa59c511a97..e81ad47bed87 100644
+--- a/nixos/doc/manual/release-notes/rl-2705.section.md
++++ b/nixos/doc/manual/release-notes/rl-2705.section.md
+@@ -16,6 +16,8 @@
+ 
+ - [w3m](https://git.sr.ht/~rkta/w3m), a text-mode web browser. Available as [programs.w3m](#opt-programs.w3m.enable).
+ 
++- [tlrc](https://github.com/tldr-pages/tlrc), an official tldr client written in Rust. Available as [programs.tlrc](#opt-programs.tlrc.enable).
++
+ - [Edgepad](https://github.com/assembledev/edgepad), a touchpad edge gesture daemon. Available as [services.edgepad](#opt-services.edgepad.enable).
+ 
+ - [Cleanuparr](https://github.com/Cleanuparr/Cleanuparr), a download queue cleaner for the *arr ecosystem. Available as [services.cleanuparr](#opt-services.cleanuparr.enable).
+diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
+index 27a7e6fa98b7..c03a97a85913 100644
+--- a/nixos/modules/module-list.nix
++++ b/nixos/modules/module-list.nix
+@@ -355,6 +355,7 @@
+   ./programs/throne.nix
+   ./programs/thunar.nix
+   ./programs/thunderbird.nix
++  ./programs/tlrc.nix
+   ./programs/tmux.nix
+   ./programs/traceroute.nix
+   ./programs/trippy.nix
+diff --git a/nixos/modules/programs/tlrc.nix b/nixos/modules/programs/tlrc.nix
+new file mode 100644
+index 000000000000..0fc5c7443336
+--- /dev/null
++++ b/nixos/modules/programs/tlrc.nix
+@@ -0,0 +1,64 @@
++{
++  config,
++  lib,
++  pkgs,
++  ...
++}:
++let
++  cfg = config.programs.tlrc;
++  format = pkgs.formats.toml { };
++  configFile = format.generate "tlrc.toml" cfg.settings;
++in
++{
++  options.programs.tlrc = {
++    enable = lib.mkEnableOption "tlrc, an official tldr client written in Rust";
++
++    package = lib.mkPackageOption pkgs "tlrc" { };
++
++    settings = lib.mkOption {
++      type = format.type;
++      default = { };
++      example = {
++        output = {
++          show_title = false;
++          compact = true;
++        };
++      };
++      description = ''
++        Configuration written to `tlrc.toml`.
++        See <https://tldr.sh/tlrc/configuration.html> for supported options.
++      '';
++    };
++
++    finalPackage = lib.mkOption {
++      type = lib.types.package;
++      readOnly = true;
++      visible = false;
++      description = "The configured tlrc package.";
++    };
++  };
++
++  config = lib.mkIf cfg.enable {
++    programs.tlrc.finalPackage =
++      if cfg.settings != { } then
++        pkgs.symlinkJoin {
++          name = "${lib.getName cfg.package}-configured-${lib.getVersion cfg.package}";
++          paths = [ cfg.package ];
++          nativeBuildInputs = [ pkgs.makeWrapper ];
++          preferLocalBuild = true;
++          postBuild = ''
++            rm $out/bin/tldr
++            makeWrapper ${lib.getExe' cfg.package "tldr"} $out/bin/tldr \
++              --inherit-argv0 \
++              --add-flags ${lib.escapeShellArg "--config ${configFile}"}
++          '';
++          inherit (cfg.package) meta;
++        }
++      else
++        cfg.package;
++
++    environment.systemPackages = [ cfg.finalPackage ];
++  };
++
++  meta.maintainers = with lib.maintainers; [ greyxp1 ];
++}
