@@ -1,28 +1,36 @@
 From: "Wekuz" <Wekuz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/7] unpackerr: 0.16.1 -> 1.1.1, nixos/unpackerr: configure via environment variables
-Date: Wed, 30 Dec 2026 16:31:10 +0000
-Message-ID: <581672.rc5100468588@nixpkgs.nixlore.dev>
-In-Reply-To: <581672.patch.e79974aad11a@nixpkgs.nixlore.dev>
-References: <581672@nixpkgs.nixlore.dev> <581672.patch.e79974aad11a@nixpkgs.nixlore.dev>
+Date: Wed, 30 Dec 2026 17:06:55 +0000
+Message-ID: <581672.rc5100811020@nixpkgs.nixlore.dev>
+In-Reply-To: <581672.patch.14cd77f3231a@nixpkgs.nixlore.dev>
+References: <581672@nixpkgs.nixlore.dev> <581672.patch.14cd77f3231a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581672#discussion_r5100468588
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581672#discussion_r5100811020
 X-GitHub-Login: Wekuz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261230163110.lgtQfbPOk6PJiNgROvV8lY2t2uxbWUjQlbTccma5XGU@z>
+Message-ID: <20261230170655.s9kLjen8u4G9K59WCilxqczk-JlFPQBwL7t8Qse2zlI@z>
 
-> diff --git a/pkgs/by-name/un/unpackerr/package.nix b/pkgs/by-name/un/unpackerr/package.nix
-> @@ -29,12 +39,46 @@ buildGo127Module (finalAttrs: {
+> diff --git a/nixos/modules/services/misc/unpackerr.nix b/nixos/modules/services/misc/unpackerr.nix
+> @@ -1,102 +1,211 @@
 > [...]
-> +  checkFlags =
-> +    let
-> +      skippedTests = [
-> +        "TestExtractCompletedDownloadQueuesWhenRARSetCompletes"
-> +        "TestExtractCompletedDownloadRetryQueuesWholeRAR"
-> +        "TestExtractCompletedDownloadRetryWaitsOnShortRAR"
-> +        "TestRescanExtractsLateRARSet"
-> +      ];
+> +    if isAttrs value then
+> +      concatMapAttrs (
+> +        key: toEnv (!keepCase && elem key mapSettings) "${name}_${if keepCase then key else toUpper key}"
+> +      ) value
+> +    else if isList value then
+> +      mergeAttrsList (imap0 (index: toEnv false "${name}_${toString index}") value)
+> +    else
+> +      optionalAttrs (!isNull value) { ${name} = mkValueStringDefault { } value; };
 
-Why are these tests skipped? Though I am not a maintainer of that so I have no say in that.
+There is no environment variable name validation. AFAIK there are some rules what can be in a env var name. Maybe there is a Nix command for that. If not, I am not sure if actual validation would be realistic as the rules might be long and complex or whatever, but at least a comment or note somewhere would be useful.
+For example:
+$ ABC=123
+$ echo $ABC
+123
+$ CB-A=321
+zsh: command not found: CB-A=321
+$ echo $CB-A
+-A
