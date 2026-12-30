@@ -1,62 +1,36 @@
-From: "otavio" <otavio@users.noreply.github.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] rio: 0.6.0 -> 0.6.1
-Date: Wed, 30 Dec 2026 09:14:11 +0000
-Message-ID: <609349@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] frankenphp: 1.14.2 -> 1.14.3
+Date: Wed, 30 Dec 2026 09:14:12 +0000
+Message-ID: <609330.c8216096109@nixpkgs.nixlore.dev>
+In-Reply-To: <609330@nixpkgs.nixlore.dev>
+References: <609330@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609349
-X-GitHub-Login: otavio
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609330#issuecomment-8216096109
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/raphamorim/rio/blob/v0.6.1/CHANGELOG.md
+## :white_check_mark: `nixpkgs-review` result
 
-`rio: 0.6.0 -> 0.6.1`. This is a bug fix release: a Vulkan crash on NVIDIA/Wayland when a window closes, a layout gap in new tabs, and mouse selection and drag handling.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`f30609a`](https://github.com/Defelo/nixpkgs-review-gha/commit/f30609a21623c2f1c38db22c75e1982bf927f2fd))
 
-Notes for users: `copy-on-select` now takes `none`, `primary` (default), `clipboard` or `both`. On Linux, `copy-on-select = true` now copies to the primary selection, not to the clipboard. Use `clipboard` or `both` to keep the old behavior. The MSRV is still Rust 1.100.0, so this is not a candidate for a release-26.11 backport (rustc 1.99 there, rio 0.5.28).
+Command: `nixpkgs-review pr 609330`
+Commit: [`ac8957519ddd9305a615128acd7d9ca500e42656`](https://github.com/NixOS/nixpkgs/commit/ac8957519ddd9305a615128acd7d9ca500e42656) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/ac8957519ddd9305a615128acd7d9ca500e42656..pull/609330/head))
+Merge: [`552be8a7869b91efaa8480c95cae41ee7689a535`](https://github.com/NixOS/nixpkgs/commit/552be8a7869b91efaa8480c95cae41ee7689a535)
 
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-Tested on x86_64-linux only:
-
-- `rio --version` prints `rioterm 0.6.1`. `rio --help` runs.
-- `passthru.tests.version` passes.
-
-AI use: I prepared this change with Claude Code (claude-opus-5-5): the version bump, the changelog review and this description. I reviewed the result.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+Triggered by @mykiwi (334432)
+Logs: https://github.com/mykiwi/nixpkgs-review-gha/actions/runs/52718309442/attempts/1
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/609349
-base-commit: 28546d7e39c883b9d969f41bc57020a470838a56
+### `x86_64-linux`
+:white_check_mark: 1 package built:
+
+- frankenphp
+
+---
+### `aarch64-linux`
+:white_check_mark: 1 package built:
+
+- frankenphp
