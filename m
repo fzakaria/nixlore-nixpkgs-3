@@ -1,15 +1,16 @@
-From: "iamppborah" <iamppborah@users.noreply.github.com>
+From: "Defelo" <Defelo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] antigravity-ide: keep darwin bundle signature
-Date: Wed, 30 Dec 2026 20:32:18 +0000
-Message-ID: <609563@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] radicle-node: 1.11.0 -> 1.12.0; radicle-node-unstable: 1.12.0-rc.4 -> 1.12.0
+Date: Wed, 30 Dec 2026 21:12:31 +0000
+Message-ID: <609577@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609563
-X-GitHub-Login: iamppborah
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609577
+X-GitHub-Login: Defelo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261230203218.87cXVaesgANDZKaxTHkwqQUL2Trtyci29Ml20vWmzXw@z>
+
+Changelog: https://radicle.network/nodes/seed.radicle.dev/rad:z3gqcJUoA1n9HaHKufZs5FCSGazv5/tree/CHANGELOG.md
 
 ## Things done
 
@@ -18,10 +19,10 @@ Message-ID: <20261230203218.87cXVaesgANDZKaxTHkwqQUL2Trtyci29Ml20vWmzXw@z>
 - Built on platform:
   - [ ] x86_64-linux
   - [ ] aarch64-linux
-  - [x] aarch64-darwin
+  - [ ] aarch64-darwin
 - Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
   - [ ] [Package tests] at `passthru.tests`.
   - [ ] [NixOS tests] in [nixos/tests].
   - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
@@ -46,5 +47,5 @@ Message-ID: <20261230203218.87cXVaesgANDZKaxTHkwqQUL2Trtyci29Ml20vWmzXw@z>
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/609563
-base-commit: f0695c689d1f111c086717786e4a2682e17ec6c8
+GitHub: https://github.com/NixOS/nixpkgs/pull/609577
+base-commit: 7a5cb910c360716e42cb4f8b2272e82a4c42a269
