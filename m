@@ -1,22 +1,16 @@
-From: "DerGrumpf" <DerGrumpf@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pumpkin: Fix misconfigured source version
+Subject: Re: [PATCH 0/2] swiftPackages.swift-build: fix code signing on Darwin
 Date: Wed, 30 Dec 2026 14:57:58 +0000
-Message-ID: <604293.rc5099515932@nixpkgs.nixlore.dev>
-In-Reply-To: <604293.rc5014181972@nixpkgs.nixlore.dev>
-References: <604293@nixpkgs.nixlore.dev> <604293.rc5014181972@nixpkgs.nixlore.dev>
+Message-ID: <609337.c8224864753@nixpkgs.nixlore.dev>
+In-Reply-To: <609337@nixpkgs.nixlore.dev>
+References: <609337@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604293#discussion_r5099515932
-X-GitHub-Login: DerGrumpf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609337#issuecomment-8224864753
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/tests/pumpkin.nix b/nixos/tests/pumpkin.nix
-> @@ -42,5 +42,6 @@ in
->    meta.maintainers = with lib.maintainers; [
->      DerGrumpf
->      jk
-> +    mael-queau
-
-I would like you to add yourself when you really change something, else your always pinged when something changes and since you did nothing to it.
+Successfully created backport PR for `release-26.11`:
+- #609464
