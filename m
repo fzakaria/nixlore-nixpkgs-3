@@ -1,47 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "iamppborah" <iamppborah@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rsshub: 2026.12.17-8890.g430a9f0 -> 2026.12.30-9046.g4ac2070
-Date: Wed, 30 Dec 2026 10:12:26 +0000
-Message-ID: <609378.patch.f06ce08eb5df@nixpkgs.nixlore.dev>
-In-Reply-To: <609378@nixpkgs.nixlore.dev>
-References: <609378@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] omniwm: 0.9.5 -> 0.9.7
+Date: Wed, 30 Dec 2026 10:12:44 +0000
+Message-ID: <608836.c8217532769@nixpkgs.nixlore.dev>
+In-Reply-To: <608836@nixpkgs.nixlore.dev>
+References: <608836@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609378/commits/f06ce08eb5dfc93e9bf28aa00a5c57ef61ae6893
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608836#issuecomment-8217532769
+X-GitHub-Login: iamppborah
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/rs/rsshub/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/rs/rsshub/package.nix b/pkgs/by-name/rs/rsshub/package.nix
-index 7852bd399092..b94a34802f69 100644
---- a/pkgs/by-name/rs/rsshub/package.nix
-+++ b/pkgs/by-name/rs/rsshub/package.nix
-@@ -12,13 +12,13 @@
- }:
- stdenv.mkDerivation (finalAttrs: {
-   pname = "rsshub";
--  version = "2026.12.17-8890.g430a9f0";
-+  version = "2026.12.30-9046.g4ac2070";
- 
-   src = fetchFromGitHub {
-     owner = "DIYgod";
-     repo = "RSSHub";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-Th2fvIlNkm6lDaN9ZCHwOEo0rfJrPeerqMb8jmxr2Jc=";
-+    hash = "sha256-/8GAAkUyxHaUyM7sTc/qKoLOakBknPZiAXlW4P0K/Zc=";
-   };
- 
-   patches = [
-@@ -31,7 +31,7 @@ stdenv.mkDerivation (finalAttrs: {
-   pnpmDeps = fetchPnpmDeps {
-     inherit (finalAttrs) pname version src;
-     fetcherVersion = 5;
--    hash = "sha256-Pu3fB7sgzKXhH6ePbdd5BqUr+oUFsN8AP5PVVHZXy5Y=";
-+    hash = "sha256-iTE6N/UlapdTr0x1zSWKjMbb9M2rd9bfNYyYww7/kWA=";
-     pnpm = pnpm_12;
-   };
- 
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 608836`
+Commit: `6fb8f65a50e7b15fbd54ca242e5132e64afb8721`
+
+---
+### `aarch64-darwin`
+
+  ✅ 1 package built:
+
+- omniwm
