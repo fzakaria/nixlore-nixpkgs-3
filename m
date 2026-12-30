@@ -1,39 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.pycontrol4: 2.0.2 -> 2.2.0
-Date: Wed, 30 Dec 2026 23:17:57 +0000
-Message-ID: <609608.patch.fed60ac4603c@nixpkgs.nixlore.dev>
-In-Reply-To: <609608@nixpkgs.nixlore.dev>
-References: <609608@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libretro.shadps4: init at 0-unstable-2026-12-24
+Date: Wed, 30 Dec 2026 23:18:34 +0000
+Message-ID: <609607.c8237772402@nixpkgs.nixlore.dev>
+In-Reply-To: <609607@nixpkgs.nixlore.dev>
+References: <609607@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609608/commits/fed60ac4603cd9d8d37b42e04d37ed2d201017c0
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609607#issuecomment-8237772402
+X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pycontrol4/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/pycontrol4/default.nix b/pkgs/development/python-modules/pycontrol4/default.nix
-index 6764e6c293d9..e714bbea9a95 100644
---- a/pkgs/development/python-modules/pycontrol4/default.nix
-+++ b/pkgs/development/python-modules/pycontrol4/default.nix
-@@ -11,14 +11,14 @@
- 
- buildPythonPackage rec {
-   pname = "pycontrol4";
--  version = "2.0.2";
-+  version = "2.2.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "lawtancool";
-     repo = "pyControl4";
-     tag = "v${version}";
--    hash = "sha256-4qgyn2ekxo0pjPixfNpRqHE+jgsNQGk9fbESbUTDxMg=";
-+    hash = "sha256-zxkYjjJcKCto4NBzvrTOeia202dyDqP3kq/2xZDBqrI=";
-   };
- 
-   build-system = [ setuptools ];
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 609607 --package libretro.shadps4`
+Commit: `c5f1a6d038cffe03400f452584bb959c6a43b6aa`
+
+---
+### `x86_64-linux`
+
+  ✅ 1 package built:
+
+- libretro.shadps4
