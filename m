@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "keenanweaver" <keenanweaver@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hayabusa-sec: 4.5.1 -> 4.7.0
+Subject: Re: [PATCH 0/1] meta-package-manager: 8.3.1 -> 8.4.0
 Date: Wed, 30 Dec 2026 16:21:04 +0000
-Message-ID: <604091.merged.1798647664@nixpkgs.nixlore.dev>
-In-Reply-To: <604091@nixpkgs.nixlore.dev>
-References: <604091@nixpkgs.nixlore.dev>
+Message-ID: <606043.merged.1798647664@nixpkgs.nixlore.dev>
+In-Reply-To: <606043@nixpkgs.nixlore.dev>
+References: <606043@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604091
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606043
+X-GitHub-Login: keenanweaver
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 882033fe55c6947ecd361cbba3eec219513a7466.
+Merged into master as 5f94d50ef45272ec58469993d51726cd9f976d7d.
