@@ -1,38 +1,21 @@
-From: "GraysonTinker" <GraysonTinker@users.noreply.github.com>
+From: "delafthi" <delafthi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] treewide: remove redundant -w from ldflags
-Date: Sat, 12 Dec 2026 01:15:39 +0000
-Message-ID: <601119@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] samba4: fix build on darwin
+Date: Wed, 30 Dec 2026 18:16:02 +0000
+Message-ID: <609521@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601119
-X-GitHub-Login: GraysonTinker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609521
+X-GitHub-Login: delafthi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261212011539.-fDAMHkfJRmbJTsrATWE-Zeq16UmUGAgJLhBN5mS3dA@z>
+Message-ID: <20261230181602.qGI3v0FxAUyULeN6obvxjdLAfHAKws69Ly2gj1rCAxc@z>
 
-`-w` is implied by `-s` since Go 1.22 ([source](https://go.dev/doc/go1.22#linker)), so setting it has no effect. Best reviewed through the [.diff](https://github.com/NixOS/nixpkgs/pull/601119.diff) or in the CLI rather than on GH's webui.
+Patch code that fails in newer stricter clang versions (issues appeared between versions 21.1.8 to 23.1.7).
 
-Done by this AI-generated ast-grep rule, then running `nix fmt`:
-```yaml
-id: remove-ldflags-w-if-s
-language: nix
-rule:
-  pattern: '[ $$$A "-w" $$$B ]'
-  has:
-    kind: string_expression
-    regex: '^"-s"$'
-  inside:
-    stopBy: end
-    kind: binding
-    has:
-      field: attrpath
-      regex: '^ldflags$'
-fix: '[ $$$A $$$B ]'
-```
-(Drop `"-w`" from lists named `ldflags` when `"-s"` is another element)
+Related to https://github.com/NixOS/nixpkgs/pull/607718
 
-`nix fmt` revealed that the rule interacted poorly with `tfsec`, `frankenphp`, and `githooks`, which I manually fixed up. After that, I only saw and fixed that some comments had ended up in weird spots.
+Pinging @NixOS/darwin-maintainers for testing.
 
 ## Things done
 
@@ -41,10 +24,10 @@ fix: '[ $$$A $$$B ]'
 - Built on platform:
   - [ ] x86_64-linux
   - [ ] aarch64-linux
-  - [ ] aarch64-darwin
+  - [x] aarch64-darwin
 - Tested, as applicable:
   - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
   - [ ] [Package tests] at `passthru.tests`.
   - [ ] [NixOS tests] in [nixos/tests].
   - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
@@ -69,5 +52,5 @@ fix: '[ $$$A $$$B ]'
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/601119
-base-commit: b94974ee658d3bb7bb094def39b4b5a8eb87ef7d
+GitHub: https://github.com/NixOS/nixpkgs/pull/609521
+base-commit: 4e183fd95c511df8fbc96ffc85f736390eced7be
