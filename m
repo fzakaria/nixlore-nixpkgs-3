@@ -1,43 +1,30 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.fastcore: 2.3.43 -> 2.3.47
-Date: Wed, 30 Dec 2026 10:57:45 +0000
-Message-ID: <609387.patch.087dfde6cc6c@nixpkgs.nixlore.dev>
-In-Reply-To: <609387@nixpkgs.nixlore.dev>
-References: <609387@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] yb: 0.7.2 -> 0.9.0
+Date: Wed, 30 Dec 2026 11:03:09 +0000
+Message-ID: <609323.c8218770945@nixpkgs.nixlore.dev>
+In-Reply-To: <609323@nixpkgs.nixlore.dev>
+References: <609323@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609387/commits/087dfde6cc6c5642330dc206f65f7ed8b97b90f9
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609323#issuecomment-8218770945
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261230105745.7_Auqnt-sXtS1KMVbuG2xdM532K6hSWZr10mueE6beE@z>
 
-Diff: https://github.com/AnswerDotAI/fastcore/compare/2.3.43...2.3.47
+@douzebis wants to merge this PR.
 
-Changelog: https://github.com/AnswerDotAI/fastcore/blob/2.3.47/CHANGELOG.md
----
- pkgs/development/python-modules/fastcore/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
+  - :white_check_mark: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: douzebis is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
+- :white_check_mark: douzebis is a maintainer of all touched packages on the master branch.
 
-diff --git a/pkgs/development/python-modules/fastcore/default.nix b/pkgs/development/python-modules/fastcore/default.nix
-index b11160254c86..b39a124f0038 100644
---- a/pkgs/development/python-modules/fastcore/default.nix
-+++ b/pkgs/development/python-modules/fastcore/default.nix
-@@ -8,14 +8,14 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "fastcore";
--  version = "2.3.43";
-+  version = "2.3.47";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "AnswerDotAI";
-     repo = "fastcore";
-     tag = finalAttrs.version;
--    hash = "sha256-xYNLBu3q/oN5WI0HAE0wCNb3A92AdktbRxXXQaDJTx4=";
-+    hash = "sha256-432V0MG8pgIT/frYSr4cJvFr+7cvmGoZvizznh5KXsQ=";
-   };
- 
-   build-system = [ setuptools ];
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
