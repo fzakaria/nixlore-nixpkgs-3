@@ -1,50 +1,57 @@
-From: "DerGrumpf" <DerGrumpf@users.noreply.github.com>
+From: "DerGrumpf" <phil.keier@hotmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] xrcon: init at 1.0.2
-Date: Wed, 30 Dec 2026 21:14:07 +0000
-Message-ID: <609578@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] xrcon: init at 1.0.2
+Date: Wed, 30 Dec 2026 21:14:08 +0000
+Message-ID: <609578.patch.01de27891c6b@nixpkgs.nixlore.dev>
+In-Reply-To: <609578@nixpkgs.nixlore.dev>
+References: <609578@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609578
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609578/commits/01de27891c6b433e39dc49ed1c74dd391b73266e
 X-GitHub-Login: DerGrumpf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Adds xrcon-rs, a Library and program for communicating with Darkplaces (Xonotic) servers (link: https://github.com/DerGrumpf/xrcon-rs)
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/609578
-base-commit: 7a5cb910c360716e42cb4f8b2272e82a4c42a269
+ pkgs/by-name/xr/xrcon/package.nix | 32 +++++++++++++++++++++++++++++++
+ 1 file changed, 32 insertions(+)
+ create mode 100644 pkgs/by-name/xr/xrcon/package.nix
+
+diff --git a/pkgs/by-name/xr/xrcon/package.nix b/pkgs/by-name/xr/xrcon/package.nix
+new file mode 100644
+index 000000000000..26b9207547cb
+--- /dev/null
++++ b/pkgs/by-name/xr/xrcon/package.nix
+@@ -0,0 +1,32 @@
++{
++  lib,
++  rustPlatform,
++  fetchFromGitHub,
++  nix-update-script,
++}:
++
++rustPlatform.buildRustPackage (finalAttrs: {
++  pname = "xrcon";
++  version = "1.0.2";
++
++  src = fetchFromGitHub {
++    owner = "DerGrumpf";
++    repo = "xrcon-rs";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-qmimFNGISQYLMeNptFduemkHjc1miH0Iaz0Tohs3ovU=";
++  };
++
++  cargoHash = "sha256-ZTOr60HgKDrZEHENdL1XJATEel5/OROZxYjYN1LcvlQ=";
++
++  __structuredAttrs = true;
++
++  passthru.updateScript = nix-update-script { };
++
++  meta = {
++    description = "Rcon client for Xonotic (DarkPlaces rcon protocol)";
++    homepage = "https://github.com/DerGrumpf/xrcon-rs";
++    license = lib.licenses.gpl3Plus;
++    maintainers = with lib.maintainers; [ DerGrumpf ];
++    mainProgram = "xrcon";
++  };
++})
