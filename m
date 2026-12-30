@@ -1,36 +1,35 @@
 From: "Peder Bergebakken Sundt" <pbsds@hotmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] python3Packages.httpunk: init at 0.6.0
-Date: Wed, 30 Dec 2026 00:04:49 +0000
-Message-ID: <609207.patch.b83b85a44f29@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] python3Packages.punkreq: init at 0.4.1
+Date: Wed, 30 Dec 2026 00:04:50 +0000
+Message-ID: <609207.patch.33d5cd42601c@nixpkgs.nixlore.dev>
 In-Reply-To: <609207@nixpkgs.nixlore.dev>
 References: <609207@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609207/commits/b83b85a44f29e886a7f245d612c2f0996b623a4e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609207/commits/33d5cd42601c54391b851ac7e284aefe834d0ed3
 X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/httpunk/default.nix        | 61 +++++++++++++++++++
+ .../python-modules/punkreq/default.nix        | 56 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 63 insertions(+)
- create mode 100644 pkgs/development/python-modules/httpunk/default.nix
+ 2 files changed, 58 insertions(+)
+ create mode 100644 pkgs/development/python-modules/punkreq/default.nix
 
-diff --git a/pkgs/development/python-modules/httpunk/default.nix b/pkgs/development/python-modules/httpunk/default.nix
+diff --git a/pkgs/development/python-modules/punkreq/default.nix b/pkgs/development/python-modules/punkreq/default.nix
 new file mode 100644
-index 000000000000..99528f8f41a6
+index 000000000000..a128f644c1c3
 --- /dev/null
-+++ b/pkgs/development/python-modules/httpunk/default.nix
-@@ -0,0 +1,61 @@
++++ b/pkgs/development/python-modules/punkreq/default.nix
+@@ -0,0 +1,56 @@
 +{
 +  lib,
 +  buildPythonPackage,
 +  fetchFromGitHub,
-+  rustPlatform,
-+  cargo,
-+  rustc,
++  hatchling,
++  httpunk,
 +  pytestCheckHook,
 +  pytest-asyncio,
 +  trustme,
@@ -38,27 +37,23 @@ index 000000000000..99528f8f41a6
 +}:
 +
 +buildPythonPackage (finalAttrs: {
-+  pname = "httpunk";
-+  version = "0.6.0";
++  pname = "punkreq";
++  version = "0.4.1";
 +  pyproject = true;
 +
 +  src = fetchFromGitHub {
 +    owner = "gi0baro";
-+    repo = "httpunk";
++    repo = "punkreq";
 +    tag = "v${finalAttrs.version}";
-+    hash = "sha256-z2Ylqhu1+3cQjSJ6E5gd5MvPaFs4MN05trge/FyK4Ag=";
-+  };
-+
-+  cargoDeps = rustPlatform.fetchCargoVendor {
-+    inherit (finalAttrs) pname version src;
-+    hash = "sha256-fo7Z2AVGIKa0ylS4H0PnYVHee/pe8xBPgj5zxUUp1zo=";
++    hash = "sha256-yXMN+pJfdsdqj5f95gE+o5wrXEEzJoPK2BzVHpIzim8=";
 +  };
 +
 +  build-system = [
-+    cargo
-+    rustPlatform.cargoSetupHook
-+    rustPlatform.maturinBuildHook
-+    rustc
++    hatchling
++  ];
++
++  dependencies = [
++    httpunk
 +  ];
 +
 +  nativeCheckInputs = [
@@ -68,33 +63,33 @@ index 000000000000..99528f8f41a6
 +  ];
 +
 +  preCheck = ''
-+    rm -rf httpunk/
++    rm -rf punkreq/
 +  '';
 +
 +  pythonImportsCheck = [
-+    "httpunk"
++    "punkreq"
 +  ];
 +
 +  passthru.updateScript = nix-update-script { };
 +
 +  meta = {
-+    description = "The Rust HTTP library for Python";
-+    homepage = "https://github.com/gi0baro/httpunk";
-+    changelog = "https://github.com/gi0baro/httpunk/releases/tag/${finalAttrs.src.tag}";
++    description = "An async HTTP client on top of httpunk";
++    homepage = "https://github.com/gi0baro/punkreq";
++    changelog = "https://github.com/gi0baro/punkreq/releases/tag/${finalAttrs.src.tag}";
 +    license = lib.licenses.bsd3;
 +    maintainers = with lib.maintainers; [ pbsds ];
 +  };
 +})
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index fcd9153317d3..5c2e058c207c 100644
+index 5c2e058c207c..90e77e4cf141 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -8077,6 +8077,8 @@ self: super: with self; {
+@@ -14629,6 +14629,8 @@ self: super: with self; {
  
-   httptools = callPackage ../development/python-modules/httptools { };
+   pulumiverse-talos = callPackage pkgs.pulumiPackages.pulumiverse-talos.sdks.python.override { };
  
-+  httpunk = callPackage ../development/python-modules/httpunk { };
++  punkreq = callPackage ../development/python-modules/punkreq { };
 +
-   httpx = callPackage ../development/python-modules/httpx { };
+   puppetparser = callPackage ../development/python-modules/puppetparser { };
  
-   httpx-aiohttp = callPackage ../development/python-modules/httpx-aiohttp { };
+   pure-cdb = callPackage ../development/python-modules/pure-cdb { };
