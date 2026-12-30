@@ -1,18 +1,18 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] yb: 0.7.2 -> 0.9.0
+Subject: Re: [PATCH 0/1] rsshub: 2026.12.17-8890.g430a9f0 -> 2026.12.30-9046.g4ac2070
 Date: Wed, 30 Dec 2026 11:03:09 +0000
-Message-ID: <609323.c8218770945@nixpkgs.nixlore.dev>
-In-Reply-To: <609323@nixpkgs.nixlore.dev>
-References: <609323@nixpkgs.nixlore.dev>
+Message-ID: <609378.c8218771362@nixpkgs.nixlore.dev>
+In-Reply-To: <609378@nixpkgs.nixlore.dev>
+References: <609378@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609323#issuecomment-8218770945
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609378#issuecomment-8218771362
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@douzebis wants to merge this PR.
+@DaVinci42 wants to merge this PR.
 
 Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
 - :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
@@ -24,7 +24,7 @@ Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
   - :white_check_mark: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
 - :white_check_mark: PR is not a draft
 - :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-- :white_check_mark: douzebis is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
-- :white_check_mark: douzebis is a maintainer of all touched packages on the master branch.
+- :white_check_mark: DaVinci42 is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
+- :white_check_mark: DaVinci42 is a maintainer of all touched packages on the master branch.
 
 :heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
