@@ -1,31 +1,53 @@
-From: "Kevin Amado" <kamadorueda@gmail.com>
+From: "kamadorueda" <kamadorueda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] pgbadger: add kamadorueda to maintainers
-Date: Wed, 30 Dec 2026 06:41:14 +0000
-Message-ID: <609312.patch.a38ce1d31a8e@nixpkgs.nixlore.dev>
-In-Reply-To: <609312@nixpkgs.nixlore.dev>
-References: <609312@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] buildpack: 0.40.11 -> 0.41.0
+Date: Wed, 30 Dec 2026 06:41:19 +0000
+Message-ID: <609313@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609312/commits/a38ce1d31a8ee773b4e888b036fc5c8729411aea
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609313
 X-GitHub-Login: kamadorueda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Assisted-by: Claude Code (model: Claude Sonnet 5.6)
----
- pkgs/by-name/pg/pgbadger/package.nix | 1 +
- 1 file changed, 1 insertion(+)
+Diff: https://github.com/buildpacks/pack/compare/v0.40.11...v0.41.0
 
-diff --git a/pkgs/by-name/pg/pgbadger/package.nix b/pkgs/by-name/pg/pgbadger/package.nix
-index 4a44e447824f..5d116ea3eb6a 100644
---- a/pkgs/by-name/pg/pgbadger/package.nix
-+++ b/pkgs/by-name/pg/pgbadger/package.nix
-@@ -53,6 +53,7 @@ perlPackages.buildPerlPackage rec {
-     description = "Fast PostgreSQL Log Analyzer";
-     changelog = "https://github.com/darold/pgbadger/raw/v${version}/ChangeLog";
-     license = lib.licenses.postgresql;
-+    maintainers = with lib.maintainers; [ kamadorueda ];
-     mainProgram = "pgbadger";
-   };
- }
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+Assisted-by: Claude Code (model: Claude Sonnet 5.6)
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/609313
+base-commit: 81dec27f63cf4eb5e1d9808fd0a79baaccedccf6
