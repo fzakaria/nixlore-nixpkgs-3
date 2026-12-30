@@ -1,44 +1,33 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "utopiatopia" <utopiatopia@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jaq: 3.2.0 -> 3.3.0
-Date: Wed, 30 Dec 2026 10:11:20 +0000
-Message-ID: <609374.c8217497876@nixpkgs.nixlore.dev>
-In-Reply-To: <609374@nixpkgs.nixlore.dev>
-References: <609374@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] auto-editor: 31.12.0 -> 31.13.0
+Date: Wed, 30 Dec 2026 10:11:46 +0000
+Message-ID: <607138.r6558604270@nixpkgs.nixlore.dev>
+In-Reply-To: <607138@nixpkgs.nixlore.dev>
+References: <607138@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609374#issuecomment-8217497876
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607138#pullrequestreview-6558604270
+X-GitHub-Login: utopiatopia
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+
+Approved.
+
+LGTM. `31.14.0` also just released, and just tried `nix-update` on `master`. Builds fine.
 
 ## `nixpkgs-review` result
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 609374`
-Commit: `d874e3f6fd7cf618b5cfbffbc02139be8a6f31c2`
-
----
-### `x86_64-linux`
-
-  ✅ 2 packages built:
-
-- jaq
-- vscode-extensions.oxc.oxc-vscode
+Command: `nixpkgs-review pr 607138`
+Commit: `64084161dfb35dec1a4e6e4a08d89ccf828da542`
 
 ---
 ### `aarch64-linux`
 
-  ✅ 2 packages built:
+  ✅ 1 package built:
 
-- jaq
-- vscode-extensions.oxc.oxc-vscode
+- auto-editor
 
----
-### `aarch64-darwin`
-
-  ✅ 2 packages built:
-
-- jaq
-- vscode-extensions.oxc.oxc-vscode
+Reviewed-by: utopiatopia <utopiatopia@users.noreply.github.com>
