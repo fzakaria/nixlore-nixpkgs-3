@@ -1,15 +1,23 @@
-From: "imincik" <imincik@users.noreply.github.com>
+From: "thunze" <thunze@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] alps: 1.4.2 -> 1.5.5
-Date: Wed, 30 Dec 2026 15:35:45 +0000
-Message-ID: <607911.merged.1798644945@nixpkgs.nixlore.dev>
-In-Reply-To: <607911@nixpkgs.nixlore.dev>
-References: <607911@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/23] [Backport release-26.11] gnome: 51.1 -> 51.2
+Date: Wed, 30 Dec 2026 15:36:15 +0000
+Message-ID: <609170.r6562578923@nixpkgs.nixlore.dev>
+In-Reply-To: <609170@nixpkgs.nixlore.dev>
+References: <609170@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607911
-X-GitHub-Login: imincik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609170#pullrequestreview-6562578923
+X-GitHub-Login: thunze
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2eb17baa451dc306450b9a4da1b7df405a9c9e1d.
+Approved.
+
+- Changes should be acceptable for the release
+- Verified that each changed package builds on all 3 major platforms where supported
+- Verified that `nixosTests.gnome{,-extensions}` build on `x86_64-linux` and `aarch64-linux`
+- Verified that the package tests of `evolution-data-server`, `libglycin`, `glycin-loaders`, `glycin-thumbnailer`, `mutter` pass on `x86_64-linux` and `aarch64-linux`
+- Verified basic functionality of GNOME in an `x86_64-linux` VM
+
+Reviewed-by: thunze <thunze@users.noreply.github.com>
