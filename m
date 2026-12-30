@@ -1,17 +1,19 @@
-From: "schonfinkel" <schonfinkel@users.noreply.github.com>
+From: "friedow" <friedow@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] libretls: drop
-Date: Wed, 30 Dec 2026 11:19:23 +0000
-Message-ID: <608741.c8219169219@nixpkgs.nixlore.dev>
-In-Reply-To: <608741@nixpkgs.nixlore.dev>
-References: <608741@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] doc/treewide: reword meta prose
+Date: Wed, 30 Dec 2026 11:19:38 +0000
+Message-ID: <576829.r6558961269@nixpkgs.nixlore.dev>
+In-Reply-To: <576829@nixpkgs.nixlore.dev>
+References: <576829@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608741#issuecomment-8219169219
-X-GitHub-Login: schonfinkel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576829#pullrequestreview-6558961269
+X-GitHub-Login: friedow
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> The last upstream commit is from 2023....
+Approved.
 
-@Letgamer the last release was from 3 years ago, but there is still work going on their [upstream branch](https://git.causal.agency/libretls/log/?h=upstream) from 7 months ago.
+Overall lgtm, left a few nits ;)
+
+Reviewed-by: friedow <friedow@users.noreply.github.com>
