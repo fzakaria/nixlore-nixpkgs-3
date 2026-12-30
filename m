@@ -1,27 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] python3Packages.logfire: 4.41.0 -> 6.3.0, rename to logfire-sdk
-Date: Wed, 30 Dec 2026 00:46:40 +0000
-Message-ID: <585287.rc5092912251@nixpkgs.nixlore.dev>
-In-Reply-To: <585287.patch.23b13e91699b@nixpkgs.nixlore.dev>
-References: <585287@nixpkgs.nixlore.dev> <585287.patch.23b13e91699b@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] beadwork: init at 0.13.0
+Date: Wed, 30 Dec 2026 00:47:09 +0000
+Message-ID: <527933.merged.1798591629@nixpkgs.nixlore.dev>
+In-Reply-To: <527933@nixpkgs.nixlore.dev>
+References: <527933@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585287#discussion_r5092912251
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527933
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/logfire-sdk/default.nix b/pkgs/development/python-modules/logfire-sdk/default.nix
-> @@ -116,79 +111,44 @@ buildPythonPackage (finalAttrs: {
-> [...]
-> +    "../tests/test_secret_scrubbing.py"
-> +    "../tests/test_baggage.py"
->    ];
->  
->    meta = {
->      changelog = "https://logfire.pydantic.dev/docs/release-notes";
-> -    description = "Uncomplicated Observability for Python and beyond";
-> +    description = "The best Python observability tool! 🪵🔥";
-
-https://nixos.org/manual/nixpkgs/unstable/#var-meta-description
+Merged into release-26.05 as 78dfa1a444aacff3636fad0ac6f96c3eb3ff6017.
