@@ -1,27 +1,17 @@
-From: "Diax170" <Diax170@users.noreply.github.com>
+From: "Frontear" <Frontear@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] scroll: init at 1.12.22
-Date: Wed, 30 Dec 2026 22:31:03 +0000
-Message-ID: <544657.rc5103738245@nixpkgs.nixlore.dev>
-In-Reply-To: <544657.rc5102551302@nixpkgs.nixlore.dev>
-References: <544657@nixpkgs.nixlore.dev> <544657.rc5102551302@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] release.nix: restore devenv and cachix as channel blockers
+Date: Wed, 30 Dec 2026 22:31:18 +0000
+Message-ID: <609195.c8236697181@nixpkgs.nixlore.dev>
+In-Reply-To: <609195@nixpkgs.nixlore.dev>
+References: <609195@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544657#discussion_r5103738245
-X-GitHub-Login: Diax170
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609195#issuecomment-8236697181
+X-GitHub-Login: Frontear
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/sc/scroll-unwrapped/package.nix b/pkgs/by-name/sc/scroll-unwrapped/package.nix
-> @@ -0,0 +1,119 @@
-> [...]
-> +  isNixOS ? false,
-> +  enableXWayland ? true,
-> +  systemdSupport ? lib.meta.availableOn stdenv.hostPlatform systemd,
-> +  systemd,
-> +  trayEnabled ? systemdSupport,
-> +}:
-> +sway-unwrapped.overrideAttrs (
-> +  finalAttrs: prevAttrs: {
+> 1. does not ship a broken package part of release channel that is considered important
 
-I think @Guelakais is right here; I'm already overriding most of things in here so I will likely switch to a normal `mkDerivation`
+I agree and that's what we already have. I don't think your product deserves this level of importance, no offense. I'm sure for lots of people `devenv` is important, but for many others it's completely irrelevant. It's simply not what I would describe as "necessary" to the extent that it blocks channel advancement.
