@@ -1,27 +1,24 @@
-From: "purcell" <purcell@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] supersonic: fix local network permissions on darwin
-Date: Wed, 30 Dec 2026 12:27:29 +0000
-Message-ID: <609404.c8220834609@nixpkgs.nixlore.dev>
-In-Reply-To: <609404@nixpkgs.nixlore.dev>
-References: <609404@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] frankenphp: 1.14.2 -> 1.14.3
+Date: Wed, 30 Dec 2026 12:28:38 +0000
+Message-ID: <609330.c8220863304@nixpkgs.nixlore.dev>
+In-Reply-To: <609330@nixpkgs.nixlore.dev>
+References: <609330@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609404#issuecomment-8220834609
-X-GitHub-Login: purcell
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609330#issuecomment-8220863304
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Backport failed for `release-26.11`, because it was unable to cherry-pick the commit(s).
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 609404`
-Commit: `d4bf5dd3812cd7883941a52ac03dfa1cb3171feb`
-
----
-### `aarch64-darwin`
-
-  ✅ 1 package built:
-
-- supersonic
+Please cherry-pick the changes locally and resolve any conflicts.
+```bash
+git fetch origin release-26.11
+git worktree add -d .worktree/backport-609330-to-release-26.11 origin/release-26.11
+cd .worktree/backport-609330-to-release-26.11
+git switch --create backport-609330-to-release-26.11
+git cherry-pick -x ac8957519ddd9305a615128acd7d9ca500e42656
+```
