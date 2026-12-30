@@ -1,32 +1,43 @@
-From: "Anish Pallati" <i@anish.land>
+From: "Invizory" <Invizory@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 17/26] broot: fix missing shell completions
-Date: Wed, 30 Dec 2026 12:30:07 +0000
-Message-ID: <609411.patch.ef908fc0a45d@nixpkgs.nixlore.dev>
-In-Reply-To: <609411@nixpkgs.nixlore.dev>
-References: <609411@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zotero: 10.0.10 -> 11.0.0
+Date: Wed, 30 Dec 2026 12:30:08 +0000
+Message-ID: <609202.rc5098003553@nixpkgs.nixlore.dev>
+In-Reply-To: <609202.patch.31b21b33de56@nixpkgs.nixlore.dev>
+References: <609202@nixpkgs.nixlore.dev> <609202.patch.31b21b33de56@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609411/commits/ef908fc0a45db67646647e304997242cf8d52bc5
-X-GitHub-Login: ap-1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609202#discussion_r5098003553
+X-GitHub-Login: Invizory
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Anish Pallati <i@anish.land>
----
- pkgs/by-name/br/broot/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> diff --git a/pkgs/by-name/zo/zotero/package.nix b/pkgs/by-name/zo/zotero/package.nix
+> @@ -32,30 +33,30 @@
+> [...]
+>    oneCrl = fetchurl {
+>      # https://firefox.settings.services.mozilla.com/v1/buckets/security-state/collections/onecrl/changeset?_expected=0 is probably mutable
+> -    url = "https://web.archive.org/web/20261107133341/https://firefox.settings.services.mozilla.com/v1/buckets/security-state/collections/onecrl/changeset?_expected=0";
+> +    url = "https://web.archive.org/web/20261222103533/https://firefox.settings.services.mozilla.com/v1/buckets/security-state/collections/onecrl/changeset?_expected=0";
+>      name = "firefox-onecrl";
+> -    hash = "sha256-dcYd2cPIGHZKqDBYOQra8i866wh4Owl17k7WYoDKbM4=";
+> +    hash = "sha256-EBV2EqLrW5UtPkgitQnJU+0RGaIFMlENItwX9L3oCp8=";
+>    };
 
-diff --git a/pkgs/by-name/br/broot/package.nix b/pkgs/by-name/br/broot/package.nix
-index 6ec6a212f203..5700c1e35450 100644
---- a/pkgs/by-name/br/broot/package.nix
-+++ b/pkgs/by-name/br/broot/package.nix
-@@ -59,7 +59,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     ''
-     + ''
-       # install shell completion files
--      OUT_DIR=$releaseDir/build/broot-*/out
-+      OUT_DIR=$releaseDir/build/broot/*/out
- 
-       installShellCompletion --bash $OUT_DIR/{br,broot}.bash
-       installShellCompletion --fish $OUT_DIR/{br,broot}.fish
+I ran into Wayback Machine rate limits (HTTP 429) when fetching `firefox-onecrl`, which caused the Zotero build to fail.
+
+Could we use the [OneCRL dump from Mozilla's repository](https://github.com/mozilla-firefox/firefox/blob/e9c1f763ce22d38b855a22930e120be0f1300225/services/settings/dumps/security-state/onecrl.json), pinned to a specific commit, instead?
+
+Something along these lines:
+
+```nix
+oneCrlDump = fetchurl {
+  name = "firefox-onecrl.json";
+  url = "https://raw.githubusercontent.com/mozilla-firefox/firefox/e9c1f763ce22d38b855a22930e120be0f1300225/services/settings/dumps/security-state/onecrl.json";
+  hash = "sha256-6OWvs+1IpbmMjjEzF8hNliZgVDHvado4oBX6xvwNkSk=";
+};
+
+oneCrl = runCommandLocal "firefox-onecrl" { } ''
+  ${jq}/bin/jq '{changes: .data, timestamp}' ${oneCrlDump} > "$out"
+'';
+```
