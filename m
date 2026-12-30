@@ -1,36 +1,19 @@
-From: "Ross Schulman" <ross@rbs.io>
+From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] maintainers: add rschulman
-Date: Thu, 22 Oct 2026 00:08:50 +0000
-Message-ID: <577127.patch.a982bdb63035@nixpkgs.nixlore.dev>
-In-Reply-To: <577127@nixpkgs.nixlore.dev>
-References: <577127@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] geos: disable failing test on darwin
+Date: Wed, 30 Dec 2026 17:05:32 +0000
+Message-ID: <609501.r6563667566@nixpkgs.nixlore.dev>
+In-Reply-To: <609501@nixpkgs.nixlore.dev>
+References: <609501@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577127/commits/a982bdb630350cc1e76a894881b7b886727f198e
-X-GitHub-Login: rschulman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609501#pullrequestreview-6563667566
+X-GitHub-Login: nixpkgs-branch-check
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261230170532.xGUfjIBfmN16gN0BFHXq8eCh14dsA4xPAJNsbi6EgUQ@z>
 
----
- maintainers/maintainer-list.nix | 7 +++++++
- 1 file changed, 7 insertions(+)
-
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 8b53c3f251ec..a519bc47bed0 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -25677,6 +25677,13 @@
-     githubId = 3285720;
-     name = "Robert Schaffar-Taurok";
-   };
-+  rschulman = {
-+    name = "Ross Schulman";
-+    email = "ross@rbs.io";
-+    github = "rschulman";
-+    githubId = 1304536;
-+    matrix = "@rschulman:westwork.org";
-+  };
-   rseichter = {
-     email = "nixos.org@seichter.de";
-     github = "rseichter";
+The PR's base branch is set to `master`, and this PR causes 737 rebuilds.
+Please consider whether this PR causes a mass rebuild according to [our conventions](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions).
+If it does cause a mass rebuild, please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging`).
+If it does not cause a mass rebuild, this message can be ignored.
