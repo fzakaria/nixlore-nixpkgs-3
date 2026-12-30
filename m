@@ -1,42 +1,28 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Wekuz" <Wekuz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] slumber: 5.4.4 -> 5.4.5
-Date: Wed, 30 Dec 2026 16:51:26 +0000
-Message-ID: <609497.patch.e7f8c1f913d3@nixpkgs.nixlore.dev>
-In-Reply-To: <609497@nixpkgs.nixlore.dev>
-References: <609497@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] unpackerr: 0.16.1 -> 1.1.1, nixos/unpackerr: configure via environment variables
+Date: Wed, 30 Dec 2026 16:51:57 +0000
+Message-ID: <581672.rc5100666891@nixpkgs.nixlore.dev>
+In-Reply-To: <581672.rc5100468588@nixpkgs.nixlore.dev>
+References: <581672@nixpkgs.nixlore.dev> <581672.rc5100468588@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609497/commits/e7f8c1f913d302d2c173cc129120ba0cd49cebfd
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581672#discussion_r5100666891
+X-GitHub-Login: Wekuz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/sl/slumber/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/by-name/un/unpackerr/package.nix b/pkgs/by-name/un/unpackerr/package.nix
+> @@ -29,12 +39,46 @@ buildGo127Module (finalAttrs: {
+> [...]
+> +  checkFlags =
+> +    let
+> +      skippedTests = [
+> +        "TestExtractCompletedDownloadQueuesWhenRARSetCompletes"
+> +        "TestExtractCompletedDownloadRetryQueuesWholeRAR"
+> +        "TestExtractCompletedDownloadRetryWaitsOnShortRAR"
+> +        "TestRescanExtractsLateRARSet"
+> +      ];
 
-diff --git a/pkgs/by-name/sl/slumber/package.nix b/pkgs/by-name/sl/slumber/package.nix
-index bbb3bffefba6..315678935580 100644
---- a/pkgs/by-name/sl/slumber/package.nix
-+++ b/pkgs/by-name/sl/slumber/package.nix
-@@ -12,16 +12,16 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "slumber";
--  version = "5.4.4";
-+  version = "5.4.5";
- 
-   src = fetchFromGitHub {
-     owner = "LucasPickering";
-     repo = "slumber";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-hx2JHuQ8CPWSgQ8yPUs+CymCmWnl2H2FyLwuo/m9xv0=";
-+    hash = "sha256-pz1/NBcowDcuhX7O2gYZEHdvBlh17vJ4VrzORI1v3uQ=";
-   };
- 
--  cargoHash = "sha256-9iA60MSiKMojmPppyyuLV1UVHM76teygOY3fxwMIkrg=";
-+  cargoHash = "sha256-d4DZKNdz8yaEZr5/QXOijmpp7AIsnwg36fwPJjYAnx4=";
- 
-   nativeBuildInputs = [ pkg-config ];
- 
+Didn't notice the comment in the PR description, a code comment would help.
+No need to me add as the maintainer to the package as maintaining this seems to be already much to me (your PR waited for me a pretty long time). I am the maintainer of this purely because Unpackerr didn't have a service module when I started with NixOS, so I wrote it myself. Fortunately the package already existed so I didn't need to deal with that. I might add myself as the maintainer to the package someday if I see myself having a lot of time, but currently it's unrealistic.
