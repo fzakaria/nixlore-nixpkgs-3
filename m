@@ -1,42 +1,38 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.qpsolvers: 4.13.0 -> 4.14.0
-Date: Wed, 30 Dec 2026 00:01:03 +0000
-Message-ID: <609204.patch.43660215c941@nixpkgs.nixlore.dev>
-In-Reply-To: <609204@nixpkgs.nixlore.dev>
-References: <609204@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] base16-schemes: 0-unstable-2026-01-15 -> 0-unstable-2026-11-30
+Date: Wed, 30 Dec 2026 00:01:24 +0000
+Message-ID: <609179.c8204113262@nixpkgs.nixlore.dev>
+In-Reply-To: <609179@nixpkgs.nixlore.dev>
+References: <609179@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609204/commits/43660215c94132ea216f6b3bd462c01d554da09a
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609179#issuecomment-8204113262
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/qpsolvers/qpsolvers/compare/v4.13.0...v4.14.0
+## :white_check_mark: `nixpkgs-review` result
 
-Changelog: https://github.com/qpsolvers/qpsolvers/blob/v4.14.0/CHANGELOG.md
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`f30609a`](https://github.com/Defelo/nixpkgs-review-gha/commit/f30609a21623c2f1c38db22c75e1982bf927f2fd))
+
+Command: `nixpkgs-review pr 609179`
+Commit: [`8e280922be34b424593f37d1b2e43d7e6aea2902`](https://github.com/NixOS/nixpkgs/commit/8e280922be34b424593f37d1b2e43d7e6aea2902) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/8e280922be34b424593f37d1b2e43d7e6aea2902..pull/609179/head))
+Merge: [`32bc3524531654acbd88e593e072cc43c03eb481`](https://github.com/NixOS/nixpkgs/commit/32bc3524531654acbd88e593e072cc43c03eb481)
+
+Triggered by @eleinah (129979592)
+Logs: https://github.com/eleinah/nixpkgs-review-gha/actions/runs/52641511260/attempts/1
+
 ---
- pkgs/development/python-modules/qpsolvers/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### `x86_64-linux`
+:white_check_mark: 2 packages built:
 
-diff --git a/pkgs/development/python-modules/qpsolvers/default.nix b/pkgs/development/python-modules/qpsolvers/default.nix
-index 7eb4ad025e03..81e046549187 100644
---- a/pkgs/development/python-modules/qpsolvers/default.nix
-+++ b/pkgs/development/python-modules/qpsolvers/default.nix
-@@ -29,14 +29,14 @@
- }:
- buildPythonPackage (finalAttrs: {
-   pname = "qpsolvers";
--  version = "4.13.0";
-+  version = "4.14.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "qpsolvers";
-     repo = "qpsolvers";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-JgrfHyZ5bhD5XBuxZsASnmFU080XZs0EjdOOj5Lr1Hg=";
-+    hash = "sha256-qm61oSWdOFzUjsuVHNFlws0xBaXrnpYgbuDI+1RPw4s=";
-   };
- 
-   build-system = [ flit-core ];
+- base16-schemes
+- base24-schemes
+
+---
+### `aarch64-linux`
+:white_check_mark: 2 packages built:
+
+- base24-schemes
+- base16-schemes
