@@ -1,39 +1,19 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "emilylange" <emilylange@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] highscore-bsnes: 0-unstable-2026-12-02 -> 0-unstable-2026-12-11
-Date: Wed, 30 Dec 2026 13:55:42 +0000
-Message-ID: <609441.patch.2f427520f5a1@nixpkgs.nixlore.dev>
-In-Reply-To: <609441@nixpkgs.nixlore.dev>
-References: <609441@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] helium-bin: init at 0.23.4.1
+Date: Wed, 30 Dec 2026 13:55:45 +0000
+Message-ID: <605069.r6561238781@nixpkgs.nixlore.dev>
+In-Reply-To: <605069@nixpkgs.nixlore.dev>
+References: <605069@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609441/commits/2f427520f5a195d1e3a1ac1b9f0907a2ba5b5475
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605069#pullrequestreview-6561238781
+X-GitHub-Login: emilylange
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/hi/highscore-bsnes/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Changes requested.
 
-diff --git a/pkgs/by-name/hi/highscore-bsnes/package.nix b/pkgs/by-name/hi/highscore-bsnes/package.nix
-index f083696337ec..97312a55d36a 100644
---- a/pkgs/by-name/hi/highscore-bsnes/package.nix
-+++ b/pkgs/by-name/hi/highscore-bsnes/package.nix
-@@ -9,13 +9,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "highscore-bsnes";
--  version = "0-unstable-2026-12-02";
-+  version = "0-unstable-2026-12-11";
- 
-   src = fetchFromGitHub {
-     owner = "highscore-emu";
-     repo = "bsnes";
--    rev = "28e0cfe79442b2da1132304d257c40ff2a8f4ae1";
--    hash = "sha256-75pfUyIW9VQjjFgXwqeBCcDqrgAX8Y5EH//Zc59k3O4=";
-+    rev = "90c325448c77af237f55ded5c1d0b39d5dfa24b8";
-+    hash = "sha256-LM4nf0yLwb9KJJw9CtsF4i1ETJTEtrAQJPBqDHpD4o4=";
-   };
- 
-   sourceRoot = "${finalAttrs.src.name}/bsnes";
+> Any security-critical fast-moving package such as Chrome or Firefox (or their forks) must have at least one committer among the maintainers, who actively reviews, merges and backports updates. This ensures no critical fixes are delayed unnecessarily, endangering unsuspecting users.
+
+See [pkgs/README.md#quick-start-to-adding-a-package](https://github.com/NixOS/nixpkgs/blob/4dd9ef111f092c2cb3958403f88637a9996b1529/pkgs/README.md#quick-start-to-adding-a-package).
