@@ -1,83 +1,42 @@
-From: "zspher" <66728045+zspher@users.noreply.github.com>
+From: "SpiderUnderUrBed" <SpiderUnderUrBed@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] darkly: 0.5.49 -> 0.6.4
-Date: Wed, 30 Dec 2026 01:37:39 +0000
-Message-ID: <609234.patch.287fe0956e6c@nixpkgs.nixlore.dev>
-In-Reply-To: <609234@nixpkgs.nixlore.dev>
-References: <609234@nixpkgs.nixlore.dev>
+Subject: Cosmic sets QT_QPA_PLATFORMTHEME/platformTheme to qt5ct which messes with the KDE PLASMA themeing
+Date: Wed, 30 Dec 2026 01:37:45 +0000
+Message-ID: <609235@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609234/commits/287fe0956e6cb3c97038edc6c7cb542405db5f6d
-X-GitHub-Login: zspher
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/609235
+X-GitHub-Login: SpiderUnderUrBed
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/da/darkly/package.nix | 35 +++++++++++++++++-------------
- 1 file changed, 20 insertions(+), 15 deletions(-)
+Cosmic sets platformTheme to qt5ct, which has lead to a severely degraded theming for KDE plasma
 
-diff --git a/pkgs/by-name/da/darkly/package.nix b/pkgs/by-name/da/darkly/package.nix
-index e9df45c9cb0b..298a3e92c025 100644
---- a/pkgs/by-name/da/darkly/package.nix
-+++ b/pkgs/by-name/da/darkly/package.nix
-@@ -7,16 +7,17 @@
-   kdePackages,
-   qt6,
-   gitUpdater,
-+  withKwinEffect ? false, # for floating titlebar on plasma
- }:
- stdenv.mkDerivation (finalAttrs: {
-   pname = "darkly";
--  version = "0.5.49";
-+  version = "0.6.4";
- 
-   src = fetchFromGitHub {
-     owner = "Bali10050";
-     repo = "Darkly";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-MhoH+6MyBIA1VW68KhXaXxNsGoZf46aUpjBgXTfx+l0=";
-+    hash = "sha256-onvfZnApohdVzPUNihaSodby/3EXLmN341+1gZw8X+M=";
-   };
- 
-   nativeBuildInputs = [
-@@ -26,23 +27,27 @@ stdenv.mkDerivation (finalAttrs: {
-     kdePackages.extra-cmake-modules
-   ];
- 
--  buildInputs = with kdePackages; [
--    qtbase
--    kconfig
--    kcoreaddons
--    kcmutils
--    kguiaddons
--    ki18n
--    kiconthemes
--    kwindowsystem
--    kcolorscheme
--    kdecoration
--    kirigami
--  ];
-+  buildInputs =
-+    with kdePackages;
-+    [
-+      qtbase
-+      kconfig
-+      kcoreaddons
-+      kcmutils
-+      kguiaddons
-+      ki18n
-+      kiconthemes
-+      kwindowsystem
-+      kcolorscheme
-+      kdecoration
-+      kirigami
-+    ]
-+    ++ lib.optional withKwinEffect kdePackages.kwin;
- 
-   cmakeFlags = [
-     "-DBUILD_QT5=OFF"
-     "-DBUILD_QT6=ON"
-+    "-DWITH_KWIN_EFFECT=${if withKwinEffect then "ON" else "OFF"}"
-   ];
- 
-   passthru.updateScript = gitUpdater { rev-prefix = "v"; };
+https://github.com/user-attachments/assets/c8588c52-34e3-4d88-b59d-f2cb6a770994
+
+This has been confirmed by a KDE dev [here](https://discuss.kde.org/t/broken-breeze-dark-theme/52431/8?u=spiderunderurbed)
+
+I would like to keep both desktops, from what I can see, it is set here:
+```
+[spiderunderurbed@daspidercave:/etc/nixos]$ grep -nE 'platformTheme|qt5ct' /nix/store/59pnz1gpkii5dk7yqicznp9b4rxcnp63-source/nixos/modules/services/desktop-managers/cosmic.nix
+144:      platformTheme = lib.mkDefault "qt5ct";
+
+```
+I would like it if this setting could set the specific platform theme desktop environment variable if you are on that desktop/session, rather than it affecting all desktops, or possibly only KDE.
+
+If nixos modules cannot do this, and this can only be done in home-manager, that would also be fine.
+
+CC:
+@alyssais
+@nyabinary
+@HeitorAugustoLN
+@Pandapip1
+@a-kenji
+@drakon64
+@thefossguy
+(apologies if I was not supposed to @ the team maintaining the cosmic modules, I assume this is what I am supposed to do, I got this from evaling lib.teams.cosmic.members)
+
+Thank you.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/609235
