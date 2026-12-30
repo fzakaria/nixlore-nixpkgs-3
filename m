@@ -1,20 +1,15 @@
-From: "martintrojer" <martintrojer@users.noreply.github.com>
+From: "HeitorAugustoLN" <HeitorAugustoLN@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] swayward: init at 26.12.1
-Date: Tue, 29 Dec 2026 19:04:26 +0000
-Message-ID: <608924.c8196624065@nixpkgs.nixlore.dev>
-In-Reply-To: <608924@nixpkgs.nixlore.dev>
-References: <608924@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: cosmic-ext-ctl
+Date: Wed, 30 Dec 2026 21:53:00 +0000
+Message-ID: <609012.c8235798220@nixpkgs.nixlore.dev>
+In-Reply-To: <609012@nixpkgs.nixlore.dev>
+References: <609012@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608924#issuecomment-8196624065
-X-GitHub-Login: martintrojer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/609012#issuecomment-8235798220
+X-GitHub-Login: HeitorAugustoLN
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261229190426.KD_OlISucTHicvMulk9mYBhYCtw51pBT5DKJpqFsElM@z>
 
-Updated to stable 26.12.0 and addressed review comments:
-- Enabled `doCheck` with `mesa.llvmpipeHook`, skipping only tests that require network oracle fixtures or `/var/tmp` (1611 passed).
-- Set `meta.changelog` using `${finalAttrs.src.tag}` (without duplicating the `swayward-` prefix since `src.tag` already includes it).
-- Grouped function inputs by role.
-- Kept `passthru.providedSessions = [ "swayward" ]` (used by `services.displayManager.sessionPackages`) and `install -Dm644` in `postInstall` (Cargo crate, not CMake).
+Thanks for the report, should be fixed now, in the next few days it should be available
