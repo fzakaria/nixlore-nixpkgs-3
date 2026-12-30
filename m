@@ -1,250 +1,39 @@
 From: "Rimapus" <matthias.y@outlook.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] nixos/octo: init module
-Date: Wed, 30 Dec 2026 13:23:57 +0000
-Message-ID: <609425.patch.e66274c5813a@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] octo: fix file modes
+Date: Wed, 30 Dec 2026 13:23:58 +0000
+Message-ID: <609425.patch.2126270e4a7f@nixpkgs.nixlore.dev>
 In-Reply-To: <609425@nixpkgs.nixlore.dev>
 References: <609425@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609425/commits/e66274c5813ac9ee8e8fcc40ab75439682adb2b2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609425/commits/2126270e4a7f385844f7d758ce0c9568eec24239
 X-GitHub-Login: Rimapus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261230132357.xOZN-mN4GkF5dMbrxT0234hXenYQ_8U-pAmme6rOLFY@z>
+Message-ID: <20261230132358.eM_E9ZtiZnCahsUsFt63x5Qm745VjG2GlxxrqiitYPM@z>
 
 Assisted-by: OpenCode (hy4-flash-free)
 ---
- nixos/modules/module-list.nix         |   1 +
- nixos/modules/services/audio/octo.nix | 210 ++++++++++++++++++++++++++
- 2 files changed, 211 insertions(+)
- create mode 100755 nixos/modules/services/audio/octo.nix
+ nixos/modules/services/audio/octo.nix        | 0
+ pkgs/by-name/oc/octo-yt-dlp-shim/package.nix | 0
+ pkgs/by-name/oc/octo/Cargo.lock              | 0
+ pkgs/by-name/oc/octo/package.nix             | 0
+ 4 files changed, 0 insertions(+), 0 deletions(-)
+ mode change 100755 => 100644 nixos/modules/services/audio/octo.nix
+ mode change 100755 => 100644 pkgs/by-name/oc/octo-yt-dlp-shim/package.nix
+ mode change 100755 => 100644 pkgs/by-name/oc/octo/Cargo.lock
+ mode change 100755 => 100644 pkgs/by-name/oc/octo/package.nix
 
-diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
-index 27a7e6fa98b7..7d1b43e65075 100644
---- a/nixos/modules/module-list.nix
-+++ b/nixos/modules/module-list.nix
-@@ -478,6 +478,7 @@
-   ./services/audio/mympd.nix
-   ./services/audio/navidrome.nix
-   ./services/audio/networkaudiod.nix
-+  ./services/audio/octo.nix
-   ./services/audio/pulseaudio.nix
-   ./services/audio/roon-bridge.nix
-   ./services/audio/roon-server.nix
 diff --git a/nixos/modules/services/audio/octo.nix b/nixos/modules/services/audio/octo.nix
-new file mode 100755
-index 000000000000..4c6b50563812
---- /dev/null
-+++ b/nixos/modules/services/audio/octo.nix
-@@ -0,0 +1,210 @@
-+{
-+  config,
-+  lib,
-+  pkgs,
-+  ...
-+}:
-+
-+let
-+  cfg = config.services.octo;
-+  shimDir = "${cfg.stateDir}/octo-yt-dlp-shim";
-+  shimBin = "${shimDir}/bin/yt-dlp";
-+  fonts = pkgs.symlinkJoin {
-+    name = "octo-fonts";
-+    paths = with pkgs; [
-+      dejavu_fonts
-+      noto-fonts
-+      noto-fonts-cjk-sans
-+    ];
-+  };
-+
-+  toValue = v: if lib.isBool v then lib.boolToString v else toString v;
-+
-+  settingsToEnv =
-+    prefix: value:
-+    lib.concatMap (
-+      name:
-+      let
-+        v = value.${name};
-+        key = "${prefix}${name}";
-+      in
-+      if lib.isAttrs v then
-+        settingsToEnv "${key}__" v
-+      else if lib.isList v then
-+        lib.imap0 (i: x: "${key}__${toString i}=${toValue x}") v
-+      else
-+        [ "${key}=${toValue v}" ]
-+    ) (lib.attrNames value);
-+in
-+{
-+  options.services.octo = {
-+    enable = lib.mkEnableOption "Octo music server";
-+
-+    package = lib.mkPackageOption pkgs "octo" { };
-+
-+    ytDlpShimPackage = lib.mkPackageOption pkgs "octo-yt-dlp-shim" { };
-+
-+    musicDir = lib.mkOption {
-+      type = lib.types.path;
-+      description = "Directory holding the music library and receiving downloads.";
-+    };
-+
-+    stateDir = lib.mkOption {
-+      type = lib.types.path;
-+      default = "/var/lib/octo";
-+      description = "Directory for Octo settings, databases, caches and the yt-dlp shim state.";
-+    };
-+
-+    user = lib.mkOption {
-+      type = lib.types.str;
-+      default = "octo";
-+      description = "User under which Octo and its yt-dlp shim run.";
-+    };
-+
-+    group = lib.mkOption {
-+      type = lib.types.str;
-+      default = "octo";
-+      description = "Group under which Octo and its yt-dlp shim run.";
-+    };
-+
-+    port = lib.mkOption {
-+      type = lib.types.port;
-+      default = 5274;
-+      description = "TCP port Octo listens on (localhost).";
-+    };
-+
-+    shimPort = lib.mkOption {
-+      type = lib.types.port;
-+      default = 5275;
-+      description = "TCP port the yt-dlp shim listens on (localhost).";
-+    };
-+
-+    openFirewall = lib.mkOption {
-+      type = lib.types.bool;
-+      default = false;
-+      description = "Whether to open the Octo TCP port in the firewall.";
-+    };
-+
-+    environmentFile = lib.mkOption {
-+      type = lib.types.nullOr lib.types.path;
-+      default = null;
-+      description = "Environment file for secret settings, such as API keys.";
-+    };
-+
-+    settings = lib.mkOption {
-+      type = lib.types.attrsOf lib.types.anything;
-+      default = { };
-+      description = ''
-+        Nested Octo settings, passed as Section__Key environment variables.
-+        Values set here override the compiled-in defaults but can be changed in the dashboard,
-+        which saves settings.json at a higher precedence.
-+      '';
-+      example = lib.literalExpression ''
-+        {
-+          Subsonic.DownloadOnStar = false;
-+          Family.TrustedProxies = [ "127.0.0.1" "::1" "192.168.1.0/24" ];
-+        }
-+      '';
-+    };
-+  };
-+
-+  config = lib.mkIf cfg.enable {
-+    users.users.${cfg.user} = {
-+      isSystemUser = true;
-+      group = cfg.group;
-+    };
-+    users.groups.${cfg.group} = { };
-+
-+    systemd.tmpfiles.rules = [
-+      "d ${cfg.stateDir} 0750 ${cfg.user} ${cfg.group} -"
-+      "d ${cfg.musicDir} 0755 ${cfg.user} ${cfg.group} -"
-+      "d ${shimDir} 0750 ${cfg.user} ${cfg.group} -"
-+      "d ${shimDir}/bin 0750 ${cfg.user} ${cfg.group} -"
-+      "d ${shimDir}/cache 0750 ${cfg.user} ${cfg.group} -"
-+      "L+ ${cfg.stateDir}/.fonts - - - - ${fonts}/share/fonts"
-+    ];
-+
-+    networking.firewall = lib.mkIf cfg.openFirewall {
-+      allowedTCPPorts = [ cfg.port ];
-+    };
-+
-+    systemd.services.octo-yt-dlp-shim = {
-+      description = "Octo yt-dlp shim";
-+      wantedBy = [ "multi-user.target" ];
-+      wants = [ "network-online.target" ];
-+      after = [ "network-online.target" ];
-+
-+      serviceConfig = {
-+        Type = "simple";
-+        User = cfg.user;
-+        Group = cfg.group;
-+
-+        # The shim self-updates yt-dlp, so it needs a writable copy outside the store.
-+        ExecStartPre = ''
-+          ${pkgs.coreutils}/bin/cp -n ${lib.getExe pkgs.yt-dlp} ${shimBin}
-+        '';
-+        ExecStart = ''
-+          ${lib.getExe cfg.ytDlpShimPackage} -b 127.0.0.1:${toString cfg.shimPort} app:app
-+        '';
-+        Environment = [
-+          "YTDLP_DIST_PATH=${shimBin}"
-+          "YTDLP_PATH=${shimBin}"
-+          "DOWNLOAD_ROOT=${cfg.musicDir}"
-+          "META_DB_PATH=${shimDir}/meta.db"
-+          "XDG_CACHE_HOME=${shimDir}/cache"
-+        ];
-+        Restart = "on-failure";
-+        RestartSec = 5;
-+      };
-+    };
-+
-+    systemd.services.octo = {
-+      description = "Octo music server";
-+      wantedBy = [ "multi-user.target" ];
-+      wants = [
-+        "network-online.target"
-+        "octo-yt-dlp-shim.service"
-+      ];
-+      after = [
-+        "network-online.target"
-+        "octo-yt-dlp-shim.service"
-+      ];
-+
-+      path = with pkgs; [
-+        chromaprint
-+        ffmpeg
-+      ];
-+
-+      serviceConfig = {
-+        Type = "simple";
-+        User = cfg.user;
-+        Group = cfg.group;
-+        WorkingDirectory = cfg.stateDir;
-+        ExecStart = "${lib.getExe cfg.package}";
-+        Environment = [
-+          "HOME=${cfg.stateDir}"
-+          "ASPNETCORE_URLS=http://127.0.0.1:${toString cfg.port}"
-+          "OCTO_SETTINGS_PATH=${cfg.stateDir}/settings.json"
-+          "OCTO_WWWROOT=${cfg.package}/share/octo/wwwroot"
-+          "OCTO_ASSETS=${cfg.package}/share/octo/Assets"
-+          "GLIBC_TUNABLES=glibc.malloc.mmap_threshold=131072"
-+          "SSL_CERT_FILE=${config.security.pki.caBundle}"
-+          "Server__Mode=Octo"
-+          "Library__DownloadPath=${cfg.musicDir}"
-+          "YouTube__ShimUrl=http://127.0.0.1:${toString cfg.shimPort}"
-+          "Family__TrustedProxies__0=127.0.0.1"
-+          "Family__TrustedProxies__1=::1"
-+          "Soulseek__Enabled=false"
-+          "Subsonic__DownloadSource=YouTube"
-+          "RadioSources__SoundsAlike=false"
-+          "Updates__Check=false"
-+        ]
-+        ++ settingsToEnv "" cfg.settings;
-+        EnvironmentFile = lib.mkIf (cfg.environmentFile != null) cfg.environmentFile;
-+        Restart = "always";
-+        RestartSec = 5;
-+        RestartPreventExitStatus = 78;
-+      };
-+    };
-+  };
-+}
+old mode 100755
+new mode 100644
+diff --git a/pkgs/by-name/oc/octo-yt-dlp-shim/package.nix b/pkgs/by-name/oc/octo-yt-dlp-shim/package.nix
+old mode 100755
+new mode 100644
+diff --git a/pkgs/by-name/oc/octo/Cargo.lock b/pkgs/by-name/oc/octo/Cargo.lock
+old mode 100755
+new mode 100644
+diff --git a/pkgs/by-name/oc/octo/package.nix b/pkgs/by-name/oc/octo/package.nix
+old mode 100755
+new mode 100644
