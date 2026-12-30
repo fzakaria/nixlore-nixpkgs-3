@@ -1,15 +1,24 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "Guelakais" <Guelakais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] python3Packages.datalad: 1.8.1 -> 1.9.0
-Date: Wed, 30 Dec 2026 16:58:51 +0000
-Message-ID: <609227.c8228208059@nixpkgs.nixlore.dev>
-In-Reply-To: <609227@nixpkgs.nixlore.dev>
-References: <609227@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mitos: init at 0.4.0
+Date: Wed, 30 Dec 2026 16:54:36 +0000
+Message-ID: <576743.r6563541948@nixpkgs.nixlore.dev>
+In-Reply-To: <576743@nixpkgs.nixlore.dev>
+References: <576743@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609227#issuecomment-8228208059
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576743#pullrequestreview-6563541948
+X-GitHub-Login: Guelakais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261230165436.4e-7tLWcwHep7DvFRtCIIq7V58jhG04Jkkt1UnMY48U@z>
 
-Please merge #609080 instead.
+Changes requested.
+
+Ok, ok, ok. The following:
+- the helix changes need their own commits. Either all helix changes in one, big commit or each change in it's own commit.
+- every package, you add, demand their own commit. In this case:
+  - mitos
+  - mitos-unwrap
+
+That's mandatory to keep your git history clean. Oh and all commits have to be in correct order, of course.
