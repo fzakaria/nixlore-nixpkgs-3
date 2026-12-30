@@ -1,34 +1,43 @@
 From: "Sergei Zimmerman" <sergei@zimmerman.foo>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/9] nix-du: drop incorrect reference to nixVersions.nix_2_34
-Date: Wed, 30 Dec 2026 17:16:35 +0000
-Message-ID: <609506.patch.8d4c7d3a09b0@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/9] nickel: use nix 2.35, drop unnecessary boost buildInput
+Date: Wed, 30 Dec 2026 17:16:36 +0000
+Message-ID: <609506.patch.478a3364487a@nixpkgs.nixlore.dev>
 In-Reply-To: <609506@nixpkgs.nixlore.dev>
 References: <609506@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609506/commits/8d4c7d3a09b0c8eb6e5458a89a767f9c6bbff439
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609506/commits/478a3364487aba4de761c2fea08b78f1fe921d24
 X-GitHub-Login: xokdvium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-2.34 was never actually used at all - but rather the nix attribute was always
-the current stable (2.35 at the moment).
+2.34 is on the way out the door, while boost dependency should
+be taken from the nix closure and not the default boost. Moreover,
+boost is a propagated build dependency so that listing it explicitly
+is not necessary and just omitting it will do the right thing.
 ---
- pkgs/by-name/ni/nix-du/package.nix | 3 +--
- 1 file changed, 1 insertion(+), 2 deletions(-)
+ pkgs/by-name/ni/nickel/package.nix | 4 +---
+ 1 file changed, 1 insertion(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/ni/nix-du/package.nix b/pkgs/by-name/ni/nix-du/package.nix
-index 684b5f809384..0ac635d46e9d 100644
---- a/pkgs/by-name/ni/nix-du/package.nix
-+++ b/pkgs/by-name/ni/nix-du/package.nix
-@@ -2,8 +2,7 @@
+diff --git a/pkgs/by-name/ni/nickel/package.nix b/pkgs/by-name/ni/nickel/package.nix
+index 9bb13fba50e5..3c9bb32d11e1 100644
+--- a/pkgs/by-name/ni/nickel/package.nix
++++ b/pkgs/by-name/ni/nickel/package.nix
+@@ -1,6 +1,5 @@
+ {
    lib,
-   fetchFromGitHub,
+-  boost,
    rustPlatform,
--  nixVersions,
--  nix ? nixVersions.nix_2_34,
-+  nix,
-   graphviz,
-   pkg-config,
- }:
+   fetchFromGitHub,
+   python3,
+@@ -44,8 +43,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
+     oniguruma
+   ]
+   ++ lib.optionals enableNixImport [
+-    nixVersions.nix_2_34
+-    boost
++    nixVersions.nix_2_35
+   ];
+ 
+   buildFeatures = lib.optionals enableNixImport [ "nix-experimental" ];
