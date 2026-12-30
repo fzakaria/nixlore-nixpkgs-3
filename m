@@ -1,49 +1,83 @@
-From: "zspher" <zspher@users.noreply.github.com>
+From: "zspher" <66728045+zspher@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] darkly: 0.5.49 -> 0.6.4
-Date: Wed, 30 Dec 2026 01:37:38 +0000
-Message-ID: <609234@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] darkly: 0.5.49 -> 0.6.4
+Date: Wed, 30 Dec 2026 01:37:39 +0000
+Message-ID: <609234.patch.287fe0956e6c@nixpkgs.nixlore.dev>
+In-Reply-To: <609234@nixpkgs.nixlore.dev>
+References: <609234@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609234
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609234/commits/287fe0956e6cb3c97038edc6c7cb542405db5f6d
 X-GitHub-Login: zspher
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/609234
-base-commit: bb52cd490fb0f09f2a33ff9fc97c24d4ad439f7e
+ pkgs/by-name/da/darkly/package.nix | 35 +++++++++++++++++-------------
+ 1 file changed, 20 insertions(+), 15 deletions(-)
+
+diff --git a/pkgs/by-name/da/darkly/package.nix b/pkgs/by-name/da/darkly/package.nix
+index e9df45c9cb0b..298a3e92c025 100644
+--- a/pkgs/by-name/da/darkly/package.nix
++++ b/pkgs/by-name/da/darkly/package.nix
+@@ -7,16 +7,17 @@
+   kdePackages,
+   qt6,
+   gitUpdater,
++  withKwinEffect ? false, # for floating titlebar on plasma
+ }:
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "darkly";
+-  version = "0.5.49";
++  version = "0.6.4";
+ 
+   src = fetchFromGitHub {
+     owner = "Bali10050";
+     repo = "Darkly";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-MhoH+6MyBIA1VW68KhXaXxNsGoZf46aUpjBgXTfx+l0=";
++    hash = "sha256-onvfZnApohdVzPUNihaSodby/3EXLmN341+1gZw8X+M=";
+   };
+ 
+   nativeBuildInputs = [
+@@ -26,23 +27,27 @@ stdenv.mkDerivation (finalAttrs: {
+     kdePackages.extra-cmake-modules
+   ];
+ 
+-  buildInputs = with kdePackages; [
+-    qtbase
+-    kconfig
+-    kcoreaddons
+-    kcmutils
+-    kguiaddons
+-    ki18n
+-    kiconthemes
+-    kwindowsystem
+-    kcolorscheme
+-    kdecoration
+-    kirigami
+-  ];
++  buildInputs =
++    with kdePackages;
++    [
++      qtbase
++      kconfig
++      kcoreaddons
++      kcmutils
++      kguiaddons
++      ki18n
++      kiconthemes
++      kwindowsystem
++      kcolorscheme
++      kdecoration
++      kirigami
++    ]
++    ++ lib.optional withKwinEffect kdePackages.kwin;
+ 
+   cmakeFlags = [
+     "-DBUILD_QT5=OFF"
+     "-DBUILD_QT6=ON"
++    "-DWITH_KWIN_EFFECT=${if withKwinEffect then "ON" else "OFF"}"
+   ];
+ 
+   passthru.updateScript = gitUpdater { rev-prefix = "v"; };
