@@ -1,96 +1,53 @@
-From: "kuflierl" <41301536+kuflierl@users.noreply.github.com>
+From: "kuflierl" <kuflierl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] shh: 2026.3.8 -> 2026.12.27
-Date: Wed, 30 Dec 2026 16:29:46 +0000
-Message-ID: <609492.patch.edb0bd8eb691@nixpkgs.nixlore.dev>
-In-Reply-To: <609492@nixpkgs.nixlore.dev>
-References: <609492@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] shh: 2026.3.8 -> 2026.12.27
+Date: Wed, 30 Dec 2026 16:29:45 +0000
+Message-ID: <609492@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609492/commits/edb0bd8eb69146fbda41e71ee35e343d84127b3f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609492
 X-GitHub-Login: kuflierl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261230162945.7JS7LJHdBfzhbBnM-VP9BaUUuEbAH3oho_DxnWj5SwA@z>
+
+release: https://github.com/desbma/shh/releases/tag/v2026.12.27
+(please ignore the fatfinger ß in the branch name)
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
- pkgs/by-name/sh/shh/fix_run_checks.patch | 29 ------------------------
- pkgs/by-name/sh/shh/package.nix          | 16 +++++++------
- 2 files changed, 9 insertions(+), 36 deletions(-)
- delete mode 100644 pkgs/by-name/sh/shh/fix_run_checks.patch
-
-diff --git a/pkgs/by-name/sh/shh/fix_run_checks.patch b/pkgs/by-name/sh/shh/fix_run_checks.patch
-deleted file mode 100644
-index f82775289f87..000000000000
---- a/pkgs/by-name/sh/shh/fix_run_checks.patch
-+++ /dev/null
-@@ -1,29 +0,0 @@
--commit ec60c5de54b7d8500e02f78d6d8ade1b26bb2876
--Author: kuflierl <41301536+kuflierl@users.noreply.github.com>
--Date:   Tue Mar 31 20:39:34 2026 +0200
--
--    fix(tests): add support for nix-build-system for tests
--
--diff --git a/src/systemd/resolver.rs b/src/systemd/resolver.rs
--index 729dab7..44939d2 100644
----- a/src/systemd/resolver.rs
--+++ b/src/systemd/resolver.rs
--@@ -610,15 +610,12 @@ mod tests {
--         let OptionValue::List(opt_list) = &candidates[0].value else {
--             panic!();
--         };
---        assert!(opt_list.values.contains(&"/boot".to_owned()));
--         assert!(opt_list.values.contains(&"/dev".to_owned()));
--         assert!(opt_list.values.contains(&"/etc".to_owned()));
---        assert!(opt_list.values.contains(&"/home".to_owned()));
---        assert!(opt_list.values.contains(&"/root".to_owned()));
---        assert!(opt_list.values.contains(&"/sys".to_owned()));
--+        assert!(opt_list.values.contains(&"/nix".to_owned()));
--+        assert!(opt_list.values.contains(&"/bin".to_owned()));
--+        assert!(opt_list.values.contains(&"/build".to_owned()));
--         assert!(opt_list.values.contains(&"/tmp".to_owned()));
---        assert!(opt_list.values.contains(&"/usr".to_owned()));
---        assert!(opt_list.values.contains(&"/var".to_owned()));
--         assert!(!opt_list.values.contains(&"/proc".to_owned()));
--         assert!(!opt_list.values.contains(&"/run".to_owned()));
-- 
-diff --git a/pkgs/by-name/sh/shh/package.nix b/pkgs/by-name/sh/shh/package.nix
-index 896b1c872806..72ab7d700aa4 100644
---- a/pkgs/by-name/sh/shh/package.nix
-+++ b/pkgs/by-name/sh/shh/package.nix
-@@ -16,20 +16,16 @@ let
- in
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "shh";
--  version = "2026.3.8";
-+  version = "2026.12.27";
- 
-   src = fetchFromGitHub {
-     owner = "desbma";
-     repo = "shh";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-PWbPyhn103eLHelhf+m1iIIaKDCooiIRMzrn9xPTzoA=";
-+    hash = "sha256-DOWjDS5wUta1xk4Ye1XVaSQhIkoBmExIZ0vSrZ/vHow=";
-   };
- 
--  cargoHash = "sha256-zE4qRXrQHqppTmZ9rHeqt4mvMgoRIzX73/CPf4IRgYo=";
--
--  patches = [
--    ./fix_run_checks.patch
--  ];
-+  cargoHash = "sha256-htB7wFiT1kJgoI9m3QfsPBnLFqyY4XUil49DQoRr/cY=";
- 
-   env = {
-     SHH_STRACE_BIN_PATH = lib.getExe strace;
-@@ -44,6 +40,12 @@ rustPlatform.buildRustPackage (finalAttrs: {
-   ]
-   ++ (lib.optional (!isNativeDocgen) strace);
- 
-+  checkFlags = [
-+    # these tests chmod files with setuid or setgid permissions
-+    "--skip=summarize::handlers::process::tests::exec_granting_privileges"
-+    "--skip=summarize::handlers::process::tests::exec_granting_privileges_script"
-+  ];
-+
-   # todo elvish
-   postInstall = lib.optionalString enableDocumentationGeneration ''
-     mkdir -p target/{mangen,shellcomplete}
+GitHub: https://github.com/NixOS/nixpkgs/pull/609492
+base-commit: 5f94d50ef45272ec58469993d51726cd9f976d7d
