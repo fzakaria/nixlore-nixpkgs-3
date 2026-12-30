@@ -1,76 +1,98 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/7] python3Packages.formerly: init at 0.1.0
-Date: Wed, 30 Dec 2026 08:09:13 +0000
-Message-ID: <609331.patch.f8e4bf09498a@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/7] python3Packages.frostwork: init at 0.2.2
+Date: Wed, 30 Dec 2026 08:09:14 +0000
+Message-ID: <609331.patch.30848c3b1665@nixpkgs.nixlore.dev>
 In-Reply-To: <609331@nixpkgs.nixlore.dev>
 References: <609331@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609331/commits/f8e4bf09498a72d88c337dffd5af5914f3b6fbfd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609331/commits/30848c3b166512b4fa26010d0f3ae815b6db2284
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261230080913.S_RxmXY1gSl3LdhwVWKc6i67LIIstXEhLuNo9y16tm4@z>
+Message-ID: <20261230080914.xR4mYu0UNoR8Z3fxvnfef_htXQMGSlZ_2v5vuXt3yxQ@z>
 
 ---
- .../python-modules/formerly/default.nix       | 36 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 38 insertions(+)
- create mode 100644 pkgs/development/python-modules/formerly/default.nix
+ .../python-modules/frostwork/default.nix      | 58 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 60 insertions(+)
+ create mode 100644 pkgs/development/python-modules/frostwork/default.nix
 
-diff --git a/pkgs/development/python-modules/formerly/default.nix b/pkgs/development/python-modules/formerly/default.nix
+diff --git a/pkgs/development/python-modules/frostwork/default.nix b/pkgs/development/python-modules/frostwork/default.nix
 new file mode 100644
-index 000000000000..02f688d29ca5
+index 000000000000..018dc84df6f4
 --- /dev/null
-+++ b/pkgs/development/python-modules/formerly/default.nix
-@@ -0,0 +1,36 @@
++++ b/pkgs/development/python-modules/frostwork/default.nix
+@@ -0,0 +1,58 @@
 +{
 +  buildPythonPackage,
 +  fetchFromGitHub,
-+  hatchling,
 +  lib,
 +  pytestCheckHook,
++  rustPlatform,
++  typing-extensions,
 +}:
 +
 +buildPythonPackage (finalAttrs: {
-+  pname = "formerly";
-+  version = "0.1.0";
++  pname = "frostwork";
++  version = "0.2.2";
 +  pyproject = true;
 +
 +  src = fetchFromGitHub {
 +    owner = "scrapy";
-+    repo = "formerly";
++    repo = "frostwork";
 +    tag = finalAttrs.version;
-+    hash = "sha256-RjL9I0noNRfSSt52tTQoBRaPg4VyHmxlkjRIYZseXHU=";
++    hash = "sha256-3MSNwwn9VJlGnPk9xKHuedblaDONOEdQ0GualN9Mz6Q=";
 +  };
 +
-+  build-system = [ hatchling ];
++  cargoDeps = rustPlatform.fetchCargoVendor {
++    inherit (finalAttrs) pname version src;
++    hash = "sha256-NmL0U9j5GMuRJdv9EFSSz6Ynlw1Al11YcB7WH8wVVco=";
++  };
 +
-+  pythonImportsCheck = [ "formerly" ];
++  nativeBuildInputs = [
++    rustPlatform.cargoSetupHook
++    rustPlatform.maturinBuildHook
++  ];
++
++  dependencies = [
++    typing-extensions
++  ];
++
++  pythonImportsCheck = [ "frostwork" ];
 +
 +  nativeCheckInputs = [
 +    pytestCheckHook
 +  ];
 +
++  disabledTestPaths = [
++    # recursive dependency on parsel
++    "tests/test_migration.py"
++    "tests/test_composition.py"
++    # depends on unpackaged web_poet
++    "tests/test_python.py"
++    "tests/test_audit_context.py::test_scan_covers_every_public_field_modifier"
++  ];
++
 +  meta = {
-+    changelog = "https://github.com/scrapy/formerly/blob/${finalAttrs.src.tag}/CHANGELOG.rst";
-+    description = "Deprecate a class that users inherit from";
-+    homepage = "https://github.com/scrapy/formerly";
-+    license = lib.licenses.bsd3;
++    changelog = "https://github.com/scrapy/frostwork/blob/${finalAttrs.src.tag}/CHANGELOG.md";
++    description = "Streaming HTML parser: CSS/XPath selectors answered in one pass over the page, with no fallback";
++    homepage = "https://github.com/scrapy/frostwork";
++    license = lib.licenses.asl20;
 +    maintainers = [ ];
 +  };
 +})
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 5001b8069b8e..fabd596a4f6b 100644
+index fabd596a4f6b..d515d08a3a42 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -6660,6 +6660,8 @@ self: super: with self; {
+@@ -6736,6 +6736,8 @@ self: super: with self; {
  
-   formencode = callPackage ../development/python-modules/formencode { };
+   fronius-solarapi = callPackage ../development/python-modules/fronius-solarapi { };
  
-+  formerly = callPackage ../development/python-modules/formerly { };
++  frostwork = callPackage ../development/python-modules/frostwork { };
 +
-   formulae = callPackage ../development/python-modules/formulae { };
+   frozendict = callPackage ../development/python-modules/frozendict { };
  
-   formulaic = callPackage ../development/python-modules/formulaic { };
+   frozenlist = callPackage ../development/python-modules/frozenlist { };
