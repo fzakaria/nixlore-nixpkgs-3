@@ -1,16 +1,15 @@
-From: "r-burns" <r-burns@users.noreply.github.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rubberband: split `dev` output
-Date: Fri, 18 Dec 2026 06:00:35 +0000
-Message-ID: <583792.c7831827322@nixpkgs.nixlore.dev>
-In-Reply-To: <583792@nixpkgs.nixlore.dev>
-References: <583792@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.django-simple-history: 3.11.0 -> 3.13.0
+Date: Wed, 30 Dec 2026 00:52:59 +0000
+Message-ID: <471482.merged.1798591979@nixpkgs.nixlore.dev>
+In-Reply-To: <471482@nixpkgs.nixlore.dev>
+References: <471482@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583792#issuecomment-7831827322
-X-GitHub-Login: r-burns
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471482
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261218060035.vkF_RS8V3O4-7s2N3539I7-yTaAxaaJADP9WZoPCM_k@z>
 
-+1 to this, I noticed this closure size issue on my system as well. Can you rebase and ensure the eval passes? I think the merge queue eval failures were simply because strictDeps/__structuredAttrs were separately enabled in https://github.com/NixOS/nixpkgs/pull/593605, so we can just drop those changes here.
+Merged into master as 1058378c8efd9444e971932092c591d891680d30.
