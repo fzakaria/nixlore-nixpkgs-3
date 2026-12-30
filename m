@@ -1,10 +1,12 @@
-From: "mykiwi" <mykiwi@users.noreply.github.com>
+From: "Romain Gautier" <mail@romain.sh>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] frankenphp: 1.14.2 -> 1.14.3
-Date: Wed, 30 Dec 2026 08:02:45 +0000
-Message-ID: <609330@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] frankenphp: 1.14.2 -> 1.14.3
+Date: Wed, 30 Dec 2026 08:02:46 +0000
+Message-ID: <609330.patch.ac8957519ddd@nixpkgs.nixlore.dev>
+In-Reply-To: <609330@nixpkgs.nixlore.dev>
+References: <609330@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609330
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609330/commits/ac8957519ddd9305a615128acd7d9ca500e42656
 X-GitHub-Login: mykiwi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -19,42 +21,36 @@ Fixes GHSA-qvv6-x7vg-cj95
 Fixes GHSA-gvm3-m7rw-gpvq
 Fixes GHSA-7hvr-6rhf-jcf9
 Fixes GHSA-232x-8crf-5xq4
-
-## Things done
-
-
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/609330
-base-commit: d0705900be534a39a1fa18a5f446b40801dca807
+ pkgs/by-name/fr/frankenphp/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/fr/frankenphp/package.nix b/pkgs/by-name/fr/frankenphp/package.nix
+index b0cebf581683..d924b9bd0021 100644
+--- a/pkgs/by-name/fr/frankenphp/package.nix
++++ b/pkgs/by-name/fr/frankenphp/package.nix
+@@ -30,13 +30,13 @@ let
+ in
+ buildGo127Module (finalAttrs: {
+   pname = "frankenphp";
+-  version = "1.14.2";
++  version = "1.14.3";
+ 
+   src = fetchFromGitHub {
+     owner = "php";
+     repo = "frankenphp";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-j5q7uOqDi4esCknM70/FZG4tJin5PFTxabKDUmZxbwM=";
++    hash = "sha256-lQqdLVQF21J5WjK/T8tO8FABi8vWwkt8Neg/1mDoi04=";
+   };
+ 
+   sourceRoot = "${finalAttrs.src.name}/caddy";
+@@ -44,7 +44,7 @@ buildGo127Module (finalAttrs: {
+   # frankenphp requires C code that would be removed with `go mod tidy`
+   # https://github.com/golang/go/issues/26366
+   proxyVendor = true;
+-  vendorHash = "sha256-RiFCp8187A8IlGVibLdXuVwRgAkF/IE+wLrIZsySTxA=";
++  vendorHash = "sha256-EXBlPhkctApmFSife9vDa2v4NazLOKqa/tgtZb75gz8=";
+ 
+   buildInputs = [
+     phpUnwrapped
