@@ -1,27 +1,22 @@
-From: "andre4ik3" <andre4ik3@users.noreply.github.com>
+From: "giorgiga" <giorgiga@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] fex: build DLLs for ARM64 Wine
-Date: Wed, 30 Dec 2026 14:31:03 +0000
-Message-ID: <596488.rc5099171290@nixpkgs.nixlore.dev>
-In-Reply-To: <596488.rc5097843756@nixpkgs.nixlore.dev>
-References: <596488@nixpkgs.nixlore.dev> <596488.rc5097843756@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hyprcap: init at 1.5.1
+Date: Wed, 30 Dec 2026 13:25:55 +0000
+Message-ID: <508733.c8222347261@nixpkgs.nixlore.dev>
+In-Reply-To: <508733@nixpkgs.nixlore.dev>
+References: <508733@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596488#discussion_r5099171290
-X-GitHub-Login: andre4ik3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508733#issuecomment-8222347261
+X-GitHub-Login: giorgiga
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261230132555.cGowiZxo6FNHqQKpo5FRGwNzAl_N1jG9eFuxmdKp1cQ@z>
 
-> diff --git a/pkgs/by-name/fe/fex/package.nix b/pkgs/by-name/fe/fex/package.nix
-> @@ -194,41 +224,59 @@ llvmPackages.stdenv.mkDerivation (finalAttrs: {
-> [...]
-> +    (lib.cmakeBool "ENABLE_LTO" false)
-> +    # The default detects the build machine's CPU, which fails on macOS
-> +    (lib.cmakeFeature "TUNE_CPU" "none")
->    ];
->  
-> +  # Only the DLL, without FEXOfflineCompiler and the headers
-> +  ninjaFlags = lib.optional isWindows "${dllDir}/all";
-> +  installTargets = if isWindows then [ "${dllDir}/install" ] else null;
+@teken Since upstream released 1.7.0, you should probably update this PR to the new release.
 
-5 mb savings? Someone else (not wine) might want to use the offline compiler and headers in the future. and like I said more code to disable it than to leave it in. that's mainly my rationale.
+If you don't know how (you probably do, but let me say nonetheless): on the git side it boils down to committing the changes to your branch, running `git rebase -i master` to squash the two commits into one, and then `git push -f`; on the github side, you'll have to update the PR title.
+
+As for when this is gonna be merged... I'm not a committer, so I wouldn't know :)
+
+On matrix there's a "PR review requests" (or similarly named) channel; I often end up begging for someone to look at my PRs there. Sometimes people will look at them, some other times not.
