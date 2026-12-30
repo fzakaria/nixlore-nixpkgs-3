@@ -1,15 +1,15 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] anyzls: 2026_11_12 -> 2026_12_29
-Date: Wed, 30 Dec 2026 23:28:42 +0000
-Message-ID: <609613.patch.445876c110b4@nixpkgs.nixlore.dev>
-In-Reply-To: <609613@nixpkgs.nixlore.dev>
-References: <609613@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] unciv: 5.0.7 -> 5.0.11
+Date: Wed, 30 Dec 2026 23:29:00 +0000
+Message-ID: <609600.merged.1798673340@nixpkgs.nixlore.dev>
+In-Reply-To: <609600@nixpkgs.nixlore.dev>
+References: <609600@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609613/commits/445876c110b47008f8553703f41ed3eed677c3a3
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609600
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 445876c110b47008f8553703f41ed3eed677c3a3 is not available, so this message has no patch.]
+Merged into master as ff27fa6dd1896b590384918f699ae15a3879f9a3.
