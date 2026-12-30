@@ -1,23 +1,15 @@
-From: "thunze" <thunze@users.noreply.github.com>
+From: "andre4ik3" <andre4ik3@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport staging-26.11] gjs: 1.90.1 -> 1.90.2
-Date: Wed, 30 Dec 2026 12:16:51 +0000
-Message-ID: <608242.r6560037558@nixpkgs.nixlore.dev>
-In-Reply-To: <608242@nixpkgs.nixlore.dev>
-References: <608242@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] fex: build DLLs for ARM64 Wine
+Date: Wed, 30 Dec 2026 12:18:25 +0000
+Message-ID: <596488.c8220610141@nixpkgs.nixlore.dev>
+In-Reply-To: <596488@nixpkgs.nixlore.dev>
+References: <596488@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608242#pullrequestreview-6560037558
-X-GitHub-Login: thunze
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596488#issuecomment-8220610141
+X-GitHub-Login: andre4ik3
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-- Change should be acceptable for the release
-- After rebasing on the merge base between `release-26.11` and `staging-26.11` (98f27b1973ce7c64b52ef5279b443ac8ce8a93b1 at the time of writing):
-  - Verified that `gjs` builds on all 3 major platforms
-  - Verified that `gjs.tests` builds on `x86_64-linux`
-  - Verified basic functionality of the `gjs` binary on `x86_64-linux`
-
-Reviewed-by: thunze <thunze@users.noreply.github.com>
+Also, this comments and code smells very AI assisted. I do not mean to be rude, but just reminder, in case you are using AI, that [Assisted-by commit trailer is required](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#transparency) as per the policy you confirmed you have read and agreed to in the PR description.
