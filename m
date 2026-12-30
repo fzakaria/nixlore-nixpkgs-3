@@ -1,15 +1,26 @@
-From: "Defelo" <Defelo@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] radicle-node: 1.11.0 -> 1.12.0; radicle-node-unstable: 1.12.0-rc.4 -> 1.12.0
-Date: Wed, 30 Dec 2026 23:19:44 +0000
-Message-ID: <609577.merged.1798672784@nixpkgs.nixlore.dev>
-In-Reply-To: <609577@nixpkgs.nixlore.dev>
-References: <609577@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Revert "modular-services: add user creation/spec support"
+Date: Wed, 30 Dec 2026 23:19:45 +0000
+Message-ID: <609609.r6567750614@nixpkgs.nixlore.dev>
+In-Reply-To: <609609@nixpkgs.nixlore.dev>
+References: <609609@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609577
-X-GitHub-Login: Defelo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609609#pullrequestreview-6567750614
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7475f45fa24cb0203a7d5d02e743dcab937ade07.
+Thanks for contributing to the documentation.
+
+Follow the [documentation style guide](https://github.com/NixOS/nixpkgs/blob/master/doc/styleguide.md), especially:
+
+- Show, don’t tell. Start with a minimal working example. Explain after the code.
+- Avoid meta-commentary. Don’t write "This section explains how to…".
+- Use present tense, imperative mood, and active voice. For example: "Run the command," not "The user should run the following command."
+- Avoid vague references like "this" when the referent is unclear. Write "This command creates a folder," not "This will create a folder."
+- Be direct. Avoid "should", "might", "typically", and "usually".
+- Cut filler words like "simply", "just", "easily", and "basically". Use "to" instead of "in order to".
+
+For larger changes, such as adding or removing whole sections, ask the NixOS documentation team for review.
