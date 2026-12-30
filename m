@@ -1,62 +1,26 @@
-From: "M0streng0" <M0streng0@users.noreply.github.com>
+From: "savyajha" <savyajha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] rcu: 5.1.1 -> 5.1.3
-Date: Wed, 30 Dec 2026 15:03:55 +0000
-Message-ID: <609466@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/wireguard-networkd: fix endpoint refresh with immutable /etc
+Date: Wed, 30 Dec 2026 15:27:11 +0000
+Message-ID: <608378.rc5099836816@nixpkgs.nixlore.dev>
+In-Reply-To: <608378.rc5099284403@nixpkgs.nixlore.dev>
+References: <608378@nixpkgs.nixlore.dev> <608378.rc5099284403@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609466
-X-GitHub-Login: M0streng0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608378#discussion_r5099836816
+X-GitHub-Login: savyajha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261230150355.dc50_ADwsc3711bXt524yFaDLWEXMrTyFsC5U5WQASw@z>
 
-Version update; rebased the SyntaxWarnings patch for 5.1.3 and fixed a couple of factual errors in the patch comment.
+> diff --git a/nixos/tests/wireguard/dynamic-refresh.nix b/nixos/tests/wireguard/dynamic-refresh.nix
+> @@ -72,6 +72,8 @@ in
+>            };
+>          };
+>  
+> +        networking.extraHosts = lib.mkOverride 60 "192.168.1.${toString nodes.server.virtualisation.test.nodeNumber} server";
 
-## Upstream changes
+The problem is that the test driver adds the addresses from all shared vlans to `/etc/hosts`. So `server` resolves to both vlans and there's an even chance that wireguard starts out on either vlan 1 or 2. So taking eth1 down has a 50% chance of dropping the tunnel (as expected by the `client.fail("ping...")` statement later). I haven't bisected to see when this was introduced but I assume this was not present when this test was written.
 
-_December 22, 2026_
-A new version, v5.1.3, was posted to the RCU-Announce mailing list. It improves compatibility with system software 3.29).  [https://www.davisr.me/projects/rcu/](https://www.davisr.me/projects/rcu/)
+The test is definitely flaky in the current master. The first time I ran this test it failed, so I ran it on master a few times. It basically failed 2 out of 5 times for me.
 
-https://github.com/user-attachments/assets/2aa28f17-7959-463b-8326-b06e5e727e3f
-
-The paramiko 5.x port and urllib cafile patches are unchanged; the SyntaxWarnings patch needed a rebase for 5.1.3, and the patch-explanation comment got a few factual corrections.
-All three compatibility patches have already been submitted upstream to the RCU developer.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/609466
-base-commit: be8af2d8da31fd1e3b247733c60574368781f5b4
+This fix pins it to vlan 1. After this, the test 5/5 times.
