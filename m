@@ -1,49 +1,30 @@
-From: "ginkogruen" <ginkogruen@users.noreply.github.com>
+From: "RisGar" <RisGar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gleam: 1.19.2 -> 1.20.0
-Date: Sun, 27 Dec 2026 23:28:00 +0000
-Message-ID: <605561.c8133182017@nixpkgs.nixlore.dev>
-In-Reply-To: <605561@nixpkgs.nixlore.dev>
-References: <605561@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jellyfin-mpv-shim: support darwin
+Date: Wed, 30 Dec 2026 12:52:10 +0000
+Message-ID: <604033.c8221457529@nixpkgs.nixlore.dev>
+In-Reply-To: <604033@nixpkgs.nixlore.dev>
+References: <604033@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605561#issuecomment-8133182017
-X-GitHub-Login: ginkogruen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604033#issuecomment-8221457529
+X-GitHub-Login: RisGar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261227232800._AhBuoeKwLbO0L9xsoAYp6hp83jl1xMn81wW2DJ_Ez4@z>
+Message-ID: <20261230125210.Y0z54aKKuMZ8wk5TeJJP80p89minRafFsNnvTrYhHMg@z>
+
+Rebased the commit so that it doesn't conflict with #596761
 
 ## `nixpkgs-review` result
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 605561`
-Commit: `e404b9514291f64a5cc061d9ac3b1fac4de2e1ce`
+Command: `nixpkgs-review pr 604033`
+Commit: `8d2f6f8a5048d325cb4c8283514a30a5214c8408`
 
 ---
-
 ### `aarch64-darwin`
 
   ✅ 1 package built:
 
-- gleam
-
-### `aarch64-linux`
-
-  ✅ 1 package built:
-
-- gleam
-
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 605561`
-Commit: `2caa59e082fc00af6c55f5f95f973ce3e19defb4`
-
----
-### `x86_64-linux`
-
-  ✅ 1 package built:
-
-- gleam
+- jellyfin-mpv-shim
