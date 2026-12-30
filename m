@@ -1,30 +1,55 @@
-From: "kclejeune" <kclejeune@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] release.nix: restore devenv and cachix as channel blockers
-Date: Wed, 30 Dec 2026 23:58:15 +0000
-Message-ID: <609195.c8238661622@nixpkgs.nixlore.dev>
-In-Reply-To: <609195@nixpkgs.nixlore.dev>
-References: <609195@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] rocmPackages_10.hipblas: enable __structuredAttrs and strictDeps
+Date: Wed, 30 Dec 2026 23:57:55 +0000
+Message-ID: <609130.c8238654771@nixpkgs.nixlore.dev>
+In-Reply-To: <609130@nixpkgs.nixlore.dev>
+References: <609130@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609195#issuecomment-8238661622
-X-GitHub-Login: kclejeune
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609130#issuecomment-8238654771
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261230235755.fKLBPFxmXTCh2calrxvrqzuZPK2pmf2iSUCXbxoUfsg@z>
 
-> I would not classefy those 2 as core part of nixpkgs (the section you added them to) and I don't relealy see what addtional sanity checks this 2 bring us here.
-> 
-> > I am going to fix this package if it breaks, please don't remove it from release and many many people depend on it.
-> 
-> We have so many packages that also would qualify for this what makes this so special?
+```sh
+nix-build -E '{ remote }:
+  let
+    parts = builtins.split ":" remote;
+    owner = builtins.elemAt parts 0;
+    branch = builtins.elemAt parts 2;
+    pkgs = import (fetchTarball {
+      url = "https://github.com/${owner}/nixpkgs/archive/${branch}.tar.gz";
+    }) { };
+  in with pkgs; rocmPackages_10.hipblas' --argstr 'remote' 'GaetanLepage:hipblas-cleanup'
+```
+```
+CMake Warning (deprecated) at CMakeLists.txt:23 (cmake_minimum_required):
+  Compatibility with CMake < 3.10 will be removed from a future version of
+  CMake.
 
-hi there @jopejoe1 -- I'm not an active `devenv` user, but nonetheless I'm an individual who who relies extensively on nixpkgs and cares about its future success, both personally and professionally, and...I have some questions?
+  Update the VERSION argument <min> value.  Or, use the <min>...<max> syntax
+  to tell CMake that the project requires at least <min> but has been updated
+  to work with policies introduced by <max> or earlier.
+This warning is for project developers.  Use -Wno-author or -Wno-deprecated
+to suppress it.
 
-can you elaborate on what specific motivation led to this point? as far as I understand, you: 
-1. opened [release.nix: clean up channel blockers and add reasons](https://github.com/NixOS/nixpkgs/pull/588573/changes/2733a44bbd5bc983da21111a37d9c8689778c0fa)
-2. took no real feedback, nor did you provide time to address feedback even if there had been any, and provided no reasons for the removal of `devenv`?
-3. you...seemingly also the removal of `cachix`, which is one of the primary public free caching mechanisms within the entire nixOS community 
-3. denied restoring `devenv` based on...seemingly nothing? grounded in current NixOS governance / nixpkgs maintenance policies?
-4. notably, you also left programs like `audacity` in the blocking changeset, despite `devenv` affecting a considerably larger portion of the target NixOS audience than a program like `audacity`
+-- The CXX compiler identification is Clang 23.0.0
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /nix/store/cwy5g4jvqgkxnyn1ny3b96ik8qz7mbsw-clr-10.0/bin/amdclang++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+CMake Error at /nix/store/qx62rvc5zdmfg4dq0a9rxgmj493rh688-cmake-4.5.1/share/cmake-4.5/Modules/FindPackageHandleStandardArgs.cmake:290 (message):
+  Could NOT find Python3 (missing: Python3_EXECUTABLE Interpreter) (Required
+  is at least version "3.9")
+Call Stack (most recent call first):
+  /nix/store/qx62rvc5zdmfg4dq0a9rxgmj493rh688-cmake-4.5.1/share/cmake-4.5/Modules/FindPackageHandleStandardArgs.cmake:654 (_FPHSA_FAILURE_MESSAGE)
+  /nix/store/qx62rvc5zdmfg4dq0a9rxgmj493rh688-cmake-4.5.1/share/cmake-4.5/Modules/FindPython/Support.cmake:4450 (find_package_handle_standard_args)
+  /nix/store/qx62rvc5zdmfg4dq0a9rxgmj493rh688-cmake-4.5.1/share/cmake-4.5/Modules/FindPython3.cmake:727 (include)
+  CMakeLists.txt:47 (find_package)
 
-respectfully, what is going through your head right now? do you *want* users who trust your package set? and your releases? and if so...what on earth are you thinking?
+
+-- Configuring incomplete, errors occurred!
+```
