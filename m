@@ -1,31 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "Moraxyc" <Moraxyc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.python-iso639: 2026.7.23 -> 2026.11.7
-Date: Wed, 30 Dec 2026 02:18:20 +0000
-Message-ID: <608332.c8207174914@nixpkgs.nixlore.dev>
-In-Reply-To: <608332@nixpkgs.nixlore.dev>
-References: <608332@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mpvScripts.bdanmaku: 0-unstable-2025-01-15 -> 0-unstable-2026-12-29
+Date: Wed, 30 Dec 2026 02:18:23 +0000
+Message-ID: <609173.r6554323776@nixpkgs.nixlore.dev>
+In-Reply-To: <609173@nixpkgs.nixlore.dev>
+References: <609173@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608332#issuecomment-8207174914
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609173#pullrequestreview-6554323776
+X-GitHub-Login: Moraxyc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 608332`
-Commit: `956a101f8b62bbb242ac2a165fbd0ca0a7701bcd`
-
----
-### `x86_64-linux`
-
-  ✅ 5 packages built:
-
-- python315Packages.python-iso639
-- python314Packages.python-iso639
-- scantpaper
-- python314Packages.unstructured
-- unstructured-api
+Otherwise LGTM, thanks for your contribution
