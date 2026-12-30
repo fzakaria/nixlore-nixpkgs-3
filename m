@@ -1,29 +1,30 @@
-From: "ihatemicroslop" <ihatemicroslop@users.noreply.github.com>
+From: "mykiwi" <mykiwi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] sockseek: 3.1.0 -> 4.1.0
-Date: Tue, 29 Dec 2026 18:44:50 +0000
-Message-ID: <609058@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] frankenphp: 1.14.2 -> 1.14.3
+Date: Wed, 30 Dec 2026 08:02:45 +0000
+Message-ID: <609330@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609058
-X-GitHub-Login: ihatemicroslop
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609330
+X-GitHub-Login: mykiwi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261229184450.6-yD2n_FRyMyjCL8oltSMy3EtFc29_u48BT_WfJirj8@z>
 
-Resolves #608983
-sockseek 3.1.0 -> 4.1.0.
-move to net .11
-refresh dependencies in deps.json.
-skip generated nix settings and webui builds during the nix build.
-disable deterministic source paths for the helpgenerator build.
-force nuget restore evaluation for nested builds.
+https://github.com/php/frankenphp/releases/tag/v1.14.3
 
-i used deepseek for writing a script to fetch the hashes.
+Fixes GHSA-rfxm-m5vr-5j49
+Fixes GHSA-r5c7-jf6w-mgx6
+Fixes GHSA-73h6-mgvj-fg8v
+Fixes GHSA-qvv6-x7vg-cj95
+Fixes GHSA-gvm3-m7rw-gpvq
+Fixes GHSA-7hvr-6rhf-jcf9
+Fixes GHSA-232x-8crf-5xq4
+
 ## Things done
 
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
+
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
 - Built on platform:
   - [x] x86_64-linux
   - [ ] aarch64-linux
@@ -31,7 +32,7 @@ i used deepseek for writing a script to fetch the hashes.
 - Tested, as applicable:
   - [x] Basic functionality of all binary files, usually in `./result/bin/`.
   - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
+  - [x] [Package tests] at `passthru.tests`.
   - [ ] [NixOS tests] in [nixos/tests].
   - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
 - [Nixpkgs Release Notes]
@@ -55,5 +56,5 @@ i used deepseek for writing a script to fetch the hashes.
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/609058
-base-commit: 194fa5aec8f6e3e185bb45e8cac8b9d526d4b10d
+GitHub: https://github.com/NixOS/nixpkgs/pull/609330
+base-commit: d0705900be534a39a1fa18a5f446b40801dca807
