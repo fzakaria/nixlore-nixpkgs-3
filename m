@@ -1,52 +1,40 @@
 From: "whispers" <vcs@whispers.systems>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] openexr: use system openjph and zstd
-Date: Wed, 30 Dec 2026 21:18:23 +0000
-Message-ID: <609579.patch.847ad97f7ccd@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] openexr: forcibly disallow vendored dependencies
+Date: Wed, 30 Dec 2026 21:18:24 +0000
+Message-ID: <609579.patch.89235261e3c3@nixpkgs.nixlore.dev>
 In-Reply-To: <609579@nixpkgs.nixlore.dev>
 References: <609579@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609579/commits/847ad97f7ccd60a7a6c5dcb51e3ceceba1bfed49
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609579/commits/89235261e3c304802588c6a25a8fa20e7608c96e
 X-GitHub-Login: whispersofthedawn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-we generally prefer that packages use our system versions of libraries
-instead of the vendored versions, as that allows us to ship security
-updates in one place rather than waiting for each user to update on
-their own. see, for example, the recent zstd 1.6.0 release which we
-shipped very quickly but would have had to wait for openexr to cut a
-release to patch.
+upstream's build system tries to be smart and fall back to the vendored
+library in some cases, but we don't want that. we always want to use the
+system library, and if there's an issue with it, patch the library in
+nixpkgs.
 ---
- pkgs/by-name/op/openexr/package.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+ pkgs/by-name/op/openexr/package.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
 
 diff --git a/pkgs/by-name/op/openexr/package.nix b/pkgs/by-name/op/openexr/package.nix
-index 0a2ac6ecbef1..5bcfca786eff 100644
+index 5bcfca786eff..5f2f2d6991c9 100644
 --- a/pkgs/by-name/op/openexr/package.nix
 +++ b/pkgs/by-name/op/openexr/package.nix
-@@ -7,6 +7,8 @@
-   ctestCheckHook,
-   imath,
-   libdeflate,
-+  openjph,
-+  zstd,
-   pkg-config,
-   libjxl,
-   pkgsCross,
-@@ -50,10 +52,14 @@ stdenv.mkDerivation (finalAttrs: {
-     ninja
-     pkg-config
-   ];
+@@ -38,8 +38,13 @@ stdenv.mkDerivation (finalAttrs: {
+     # https://github.com/AcademySoftwareFoundation/openexr/issues/1556
+     lib.optional stdenv.hostPlatform.isMusl ./disable-iex-test.patch;
+ 
++  # ensure that the build system doesn't silently fall back to vendored
++  # dependencies, as it is wont to do.
++  #
+   # tests are determined to use /var/tmp on unix
+   postPatch = ''
++    rm -r external
 +
-   propagatedBuildInputs = [
-     imath
-     libdeflate
-+    openjph
-+    zstd
-   ];
-+
-   nativeCheckInputs = [
-     ctestCheckHook
-   ];
+     cat <(find . -name tmpDir.h) <(echo src/test/OpenEXRCoreTest/main.cpp) | while read -r f ; do
+       substituteInPlace $f --replace-fail '/var/tmp' "$TMPDIR"
+     done
