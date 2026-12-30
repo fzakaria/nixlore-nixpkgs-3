@@ -1,50 +1,47 @@
-From: "kilianar" <kilianar@users.noreply.github.com>
+From: "kilianar" <mail@kilianar.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] Verapdf 1.30.4
-Date: Wed, 30 Dec 2026 15:14:30 +0000
-Message-ID: <609468@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] verapdf: 1.30.2 -> 1.30.4
+Date: Wed, 30 Dec 2026 15:14:31 +0000
+Message-ID: <609468.patch.7e80ee0d5e16@nixpkgs.nixlore.dev>
+In-Reply-To: <609468@nixpkgs.nixlore.dev>
+References: <609468@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609468
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609468/commits/7e80ee0d5e169ccfcc20a7d4d7a9b316a6f1e5f9
 X-GitHub-Login: kilianar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 https://github.com/veraPDF/veraPDF-library/releases/tag/v1.30.4
-
-## Things done
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/609468
-base-commit: 97dbf1ab43aface2b29229a129b2b0ba75d963c2
+ pkgs/by-name/ve/verapdf/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/ve/verapdf/package.nix b/pkgs/by-name/ve/verapdf/package.nix
+index 60ae475a0d7d..5d2dc40cb71e 100644
+--- a/pkgs/by-name/ve/verapdf/package.nix
++++ b/pkgs/by-name/ve/verapdf/package.nix
+@@ -13,7 +13,7 @@
+ }:
+ maven.buildMavenPackage rec {
+   pname = "verapdf" + lib.optionalString (withGui && !withCli) "-gui";
+-  version = "1.30.2";
++  version = "1.30.4";
+   __structuredAttrs = true;
+ 
+   mvnParameters =
+@@ -32,12 +32,12 @@ maven.buildMavenPackage rec {
+     owner = "veraPDF";
+     repo = "veraPDF-apps";
+     tag = "v${version}";
+-    hash = "sha256-gYSHo0QLDlBNgDi5GFYsT+D2Toud754iAgRxXEQXPhI=";
++    hash = "sha256-khNdy1hgxLH4Onehb0YBBk1hW5vLdkGuBLu7A7ZowCI=";
+   };
+ 
+   patches = [ ./stable-maven-plugins.patch ];
+ 
+-  mvnHash = "sha256-Go5+7AtLkGkrympN6jNkc8zQcktyBhRNaOZpHOSBsgE=";
++  mvnHash = "sha256-GbqpRNb5ufuP9x1MBte/J3yf818QYN/+q7yCfA7Ax9U=";
+ 
+   strictDeps = true;
+ 
