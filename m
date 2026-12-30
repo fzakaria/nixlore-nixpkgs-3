@@ -1,49 +1,46 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.opentelemetry-api: update dependencies
-Date: Wed, 30 Dec 2026 23:46:58 +0000
-Message-ID: <609620@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.opentelemetry-api: update dependencies
+Date: Wed, 30 Dec 2026 23:46:59 +0000
+Message-ID: <609620.patch.fe89b81b0d3f@nixpkgs.nixlore.dev>
+In-Reply-To: <609620@nixpkgs.nixlore.dev>
+References: <609620@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609620
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609620/commits/fe89b81b0d3f113a5c67643a32adda8e654ae96e
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/609620
-base-commit: 63c2cd16fa96364b13916664387f6a2e121ed3fa
+ .../python-modules/opentelemetry-api/default.nix            | 6 ------
+ 1 file changed, 6 deletions(-)
+
+diff --git a/pkgs/development/python-modules/opentelemetry-api/default.nix b/pkgs/development/python-modules/opentelemetry-api/default.nix
+index c3af4ad016e0..ba3103a4ae53 100644
+--- a/pkgs/development/python-modules/opentelemetry-api/default.nix
++++ b/pkgs/development/python-modules/opentelemetry-api/default.nix
+@@ -2,9 +2,7 @@
+   lib,
+   buildPythonPackage,
+   fetchFromGitHub,
+-  deprecated,
+   hatchling,
+-  importlib-metadata,
+   typing-extensions,
+   opentelemetry-test-utils,
+   pytestCheckHook,
+@@ -30,13 +28,9 @@ let
+     build-system = [ hatchling ];
+ 
+     dependencies = [
+-      deprecated
+-      importlib-metadata
+       typing-extensions
+     ];
+ 
+-    pythonRelaxDeps = [ "importlib-metadata" ];
+-
+     nativeCheckInputs = [
+       opentelemetry-test-utils
+       pytestCheckHook
