@@ -1,33 +1,29 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Mahdi-zarei" <Mahdi-zarei@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.mhcflurry: 2.5.45 -> 2.5.46
-Date: Wed, 30 Dec 2026 09:36:32 +0000
-Message-ID: <609360@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] Throne 1.5.0
+Date: Wed, 30 Dec 2026 10:08:06 +0000
+Message-ID: <609376@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609360
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609376
+X-GitHub-Login: Mahdi-zarei
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261230093632.vcaE3cyw1Uaj1HgSmkDUyGDM_M40e3aIaV1o0NDhXhk@z>
 
-
-Diff: https://github.com/openvax/mhcflurry/compare/2.5.45...2.5.46
-Changelog: https://github.com/openvax/mhcflurry/releases/tag/2.5.46
-
-cc @samuela
+There is a disparity between Throne's build tags and those used in the package. This PR makes Nix's build the same as the GitHub-released version feature-wise.
 
 ## Things done
+The build flags that control the features + those that control Golang's internal behavior in some cases have been synchronized with Throne's own build setup. It is not expected to cause any breaking effects, since the core functionality is the same, and only features are added/tuned.
 
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
+- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [X] Follows the [automation/AI policy].
 - Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
   - [ ] aarch64-darwin
 - Tested, as applicable:
   - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
   - [ ] [Package tests] at `passthru.tests`.
   - [ ] [NixOS tests] in [nixos/tests].
   - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
@@ -52,5 +48,5 @@ cc @samuela
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/609360
-base-commit: 2a7deaf09d3ea43ae40079c6dbb69ad2105b280e
+GitHub: https://github.com/NixOS/nixpkgs/pull/609376
+base-commit: 20a0b657b846e4d7676f8c7052bdd78b375c6b29
