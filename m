@@ -1,23 +1,17 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "bbenne10" <bbenne10@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.numcodecs: Fix avx2 meson flag function
-Date: Wed, 30 Dec 2026 22:26:51 +0000
-Message-ID: <609589.rc5103705334@nixpkgs.nixlore.dev>
-In-Reply-To: <609589.patch.36330e3db44c@nixpkgs.nixlore.dev>
-References: <609589@nixpkgs.nixlore.dev> <609589.patch.36330e3db44c@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mopidy-jellyfin: 1.0.6 -> 1.1.0
+Date: Wed, 30 Dec 2026 22:28:03 +0000
+Message-ID: <565138.r6567235418@nixpkgs.nixlore.dev>
+In-Reply-To: <565138@nixpkgs.nixlore.dev>
+References: <565138@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609589#discussion_r5103705334
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565138#pullrequestreview-6567235418
+X-GitHub-Login: bbenne10
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/numcodecs/default.nix b/pkgs/development/python-modules/numcodecs/default.nix
-> @@ -78,7 +78,7 @@ buildPythonPackage (finalAttrs: {
->      zstd
->    ];
->    mesonFlags = [
-> -    (lib.mesonBool "avx2" (stdenv.hostPlatform.isx86 && !stdenv.hostPlatform.avx2Support))
-> +    (lib.mesonEnable "avx2" (stdenv.hostPlatform.isx86 && !stdenv.hostPlatform.avx2Support))
+Approved.
 
-I'm trying it now, but isn't the logic backwards? Why is the `!` there?
+Reviewed-by: bbenne10 <bbenne10@users.noreply.github.com>
