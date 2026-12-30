@@ -1,51 +1,38 @@
-From: "Malix-Labs" <Malix-Labs@users.noreply.github.com>
+From: "Malix - Alix Brunet" <alixbrunetcontact@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] forgejo-cli: fix invalid nushell completion parameter
-Date: Wed, 30 Dec 2026 23:10:31 +0000
-Message-ID: <609605@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] forgejo-cli: fix invalid nushell completion parameter
+Date: Wed, 30 Dec 2026 23:10:32 +0000
+Message-ID: <609605.patch.7f68c7f37048@nixpkgs.nixlore.dev>
+In-Reply-To: <609605@nixpkgs.nixlore.dev>
+References: <609605@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609605
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609605/commits/7f68c7f370486a91eee5807b50e8e26b7d0ef212
 X-GitHub-Login: Malix-Labs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-fixes https://codeberg.org/forgejo-contrib/forgejo-cli/issues/825
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+Assisted-by: Antigravity (Gemini Helium)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/609605
-base-commit: 99bdd4d3f9d97f11607f55b518cf48e1e769dc93
+ pkgs/by-name/fo/forgejo-cli/package.nix | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/by-name/fo/forgejo-cli/package.nix b/pkgs/by-name/fo/forgejo-cli/package.nix
+index bfab76b3136f..42def164ae6a 100644
+--- a/pkgs/by-name/fo/forgejo-cli/package.nix
++++ b/pkgs/by-name/fo/forgejo-cli/package.nix
+@@ -50,11 +50,13 @@ rustPlatform.buildRustPackage (finalAttrs: {
+   # The `grep -v ...` in the completion commands below mitigate a forgejo-cli issue
+   # that, as of forgejo-cli 0.7.0, causes the `completion` command to output extra text.
+   # see: https://codeberg.org/forgejo-contrib/forgejo-cli/issues/629
++  # The `sed` on `--nushell` works around invalid `[OWNER]/NAME` parameter syntax.
++  # see: https://codeberg.org/forgejo-contrib/forgejo-cli/issues/825
+   postInstall = lib.optionalString (stdenv.buildPlatform.canExecute stdenv.hostPlatform) ''
+     installShellCompletion --cmd fj \
+       --bash <($out/bin/fj completion bash | grep -v '^Could not find keys file. Creating a new file.$') \
+       --fish <($out/bin/fj completion fish | grep -v '^Could not find keys file. Creating a new file.$') \
+-      --nushell <($out/bin/fj completion nushell | grep -v '^Could not find keys file. Creating a new file.$') \
++      --nushell <($out/bin/fj completion nushell | grep -v '^Could not find keys file. Creating a new file.$' | sed 's/\[OWNER\]\/NAME: string/name: string/') \
+       --zsh  <($out/bin/fj completion zsh  | grep -v '^Could not find keys file. Creating a new file.$')
+   '';
+ 
