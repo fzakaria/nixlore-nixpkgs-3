@@ -1,16 +1,17 @@
-From: "iavael" <iavael@users.noreply.github.com>
+From: "PatrickShaw" <PatrickShaw@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] Nym vpn app init
-Date: Sun, 30 Aug 2026 20:39:10 +0000
-Message-ID: <520938.c5471126107@nixpkgs.nixlore.dev>
-In-Reply-To: <520938@nixpkgs.nixlore.dev>
-References: <520938@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/etc: Deterministic NixOS rw-etc mount ordering
+Date: Wed, 30 Dec 2026 23:33:12 +0000
+Message-ID: <570131.c8238103359@nixpkgs.nixlore.dev>
+In-Reply-To: <570131@nixpkgs.nixlore.dev>
+References: <570131@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520938#issuecomment-5471126107
-X-GitHub-Login: iavael
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570131#issuecomment-8238103359
+X-GitHub-Login: PatrickShaw
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20260830203910.jSeLXhYWHztCv4QB6iSGcZQ-bJIjSsQ39kaQKRkn3T8@z>
 
-@rachyandco there is no nym-vpnd in nixpkgs (nym package doesn't provide it, it's blockchain-related package, not vpn-related), so this app alone is kinda useless unless nym-vpnd installed manually
+> we should probably add /.rw-etc to pathsNeededForBoot
+
+Ah true - I've got it declared in my own config which and the test anyway and the fix wouldn't work without it anyway. Will make that commit 👍
