@@ -1,24 +1,17 @@
-From: "Wekuz" <Wekuz@users.noreply.github.com>
+From: "aduh95" <aduh95@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] unpackerr: 0.16.1 -> 1.1.1, nixos/unpackerr: configure via environment variables
-Date: Wed, 30 Dec 2026 16:44:37 +0000
-Message-ID: <581672.rc5100597907@nixpkgs.nixlore.dev>
-In-Reply-To: <581672.rc5100351950@nixpkgs.nixlore.dev>
-References: <581672@nixpkgs.nixlore.dev> <581672.rc5100351950@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.11] nodejs_27: nodejs-27.0.0-alpha.0.5.0 -> nodejs-27.0.0-alpha.0.6.0
+Date: Wed, 30 Dec 2026 16:44:56 +0000
+Message-ID: <609494.r6563425492@nixpkgs.nixlore.dev>
+In-Reply-To: <609494@nixpkgs.nixlore.dev>
+References: <609494@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581672#discussion_r5100597907
-X-GitHub-Login: Wekuz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609494#pullrequestreview-6563425492
+X-GitHub-Login: aduh95
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/doc/manual/release-notes/rl-2705.section.md b/nixos/doc/manual/release-notes/rl-2705.section.md
-> @@ -135,6 +128,10 @@
->  
->  - The `services.ocis` module and the `ocis_5-bin` package have been removed because they are outdated and no longer maintained in Nixpkgs.
->  
-> +- `services.unpackerr` now passes [](#opt-services.unpackerr.settings) as `UN_*` environment variables, which take precedence over the config file saved by Unpackerr's new web UI.
-> +  Rename `passwords`, `exclude_paths`, and `wait_extensions` to `password`, `exclude_path`, and `wait_extension`, respectively, and set [](#opt-services.unpackerr.logDir) instead of `log_file`.
-> +  Unpackerr 1.1 removed the top-level `delete_delay`; set it on each Servarr instance instead.
+Approved.
 
-Yeah, I think removing your ones be would even better, so nobody would assume your notes have everything even though these never should, only be short descriptions
+Reviewed-by: aduh95 <aduh95@users.noreply.github.com>
