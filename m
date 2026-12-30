@@ -1,51 +1,65 @@
-From: "jian-lin" <jian-lin@users.noreply.github.com>
+From: "Lin Jian" <me@linj.tech>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] haskellPackages.typed-process-effectful: unbreak
-Date: Wed, 30 Dec 2026 04:03:16 +0000
-Message-ID: <609266@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] haskellPackages.typed-process-effectful: unbreak
+Date: Wed, 30 Dec 2026 04:03:17 +0000
+Message-ID: <609266.patch.2a97256de32e@nixpkgs.nixlore.dev>
+In-Reply-To: <609266@nixpkgs.nixlore.dev>
+References: <609266@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609266
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609266/commits/2a97256de32e1cb2a874f8efa84e3c5d76a4792e
 X-GitHub-Login: jian-lin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Its tests used to fail because `/usr/bin/env` is not available in the nix build sandbox.  We fix that by patching out `/usr/bin/env`.
-
-## Things done
-
-- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [X] Follows the [automation/AI policy].
-- Built on platform:
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/609266
-base-commit: 8f2ceac62a5b4e2af9e77884015849a2048320be
+ .../configuration-hackage2nix/broken.yaml                | 1 -
+ pkgs/development/haskell-modules/configuration-nix.nix   | 9 +++++++++
+ pkgs/development/haskell-modules/hackage-packages.nix    | 2 --
+ 3 files changed, 9 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
+index 2701ae1daa68..205a2bac3126 100644
+--- a/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
++++ b/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
+@@ -6879,7 +6879,6 @@ broken-packages:
+   - typed-encoding # failure in job https://hydra.nixos.org/build/233208093 at 2023-09-02
+   - typed-fsm # failure in Running phase: configurePhase in job https://hydra.nixos.org/build/357015851 at 2026-12-23
+   - typed-gui # failure in job https://hydra.nixos.org/build/309817848 at 2025-10-15
+-  - typed-process-effectful # failure in job https://hydra.nixos.org/build/236684332 at 2023-10-04
+   - typed-protocols-doc # failure in job https://hydra.nixos.org/build/311460024 at 2025-11-02
+   - typed-session # failure in job https://hydra.nixos.org/build/270089993 at 2024-08-31
+   - typed-session-state-algorithm # failure in job https://hydra.nixos.org/build/273462641 at 2024-10-01
+diff --git a/pkgs/development/haskell-modules/configuration-nix.nix b/pkgs/development/haskell-modules/configuration-nix.nix
+index 5787ddabe4ad..511e74775974 100644
+--- a/pkgs/development/haskell-modules/configuration-nix.nix
++++ b/pkgs/development/haskell-modules/configuration-nix.nix
+@@ -568,6 +568,15 @@ builtins.intersectAttrs super {
+     '';
+   }) super.shelly;
+ 
++  typed-process-effectful = overrideCabal (drv: {
++    postPatch = drv.postPatch or "" + "\n" + ''
++      # /usr/bin/env is unavailable in the sandbox
++      substituteInPlace test/Main.hs \
++        --replace-fail 'proc "/usr/bin/env" ["true"]' 'proc "true" []' \
++        --replace-fail 'proc "/usr/bin/env" ["false"]' 'proc "false" []'
++    '';
++  }) super.typed-process-effectful;
++
+   # Add necessary reference to gtk3 package
+   gi-dbusmenugtk3 = addPkgconfigDepend pkgs.gtk3 super.gi-dbusmenugtk3;
+ 
+diff --git a/pkgs/development/haskell-modules/hackage-packages.nix b/pkgs/development/haskell-modules/hackage-packages.nix
+index 93913ec2aed3..83aa6d5632f3 100644
+--- a/pkgs/development/haskell-modules/hackage-packages.nix
++++ b/pkgs/development/haskell-modules/hackage-packages.nix
+@@ -730642,8 +730642,6 @@ self: {
+       ];
+       description = "A binding of the typed-process library for the effectful effect system";
+       license = lib.meta.getLicenseFromSpdxId "BSD-3-Clause";
+-      hydraPlatforms = lib.platforms.none;
+-      broken = true;
+     }
+   ) { };
+ 
