@@ -1,44 +1,32 @@
-From: "ap-1" <ap-1@users.noreply.github.com>
+From: "Rimapus" <Rimapus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/24] treewide: fix man pages and completions broken by cargo 1.100
-Date: Wed, 30 Dec 2026 13:22:31 +0000
-Message-ID: <609424@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] octo, octo-yt-dlp-shim: init at 2026.12.18; nixos/octo: init module
+Date: Wed, 30 Dec 2026 13:23:55 +0000
+Message-ID: <609425@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609424
-X-GitHub-Login: ap-1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609425
+X-GitHub-Login: Rimapus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261230132231.4zpvJNuNlTzH0WthBHTDwzrYqcDaCWQLjl88MSJBMbo@z>
+Message-ID: <20261230132355.JbQZtvWuVWwgEhML3JeW0_p0pksjOXrw_UDEBtdXDcI@z>
 
-Cargo 1.100 moved build script output from `build/<crate>-<hash>/out` to `build/<crate>/<hash>/out`; packages that install man pages or completions from there with a glob stopped finding them. All of these now install the same ones as before the update.
+Init [Octo](https://github.com/winters27/octo), a self-hosted music server with discovery, instant streaming and heart-triggered downloads, plus its `yt-dlp-shim` sidecar and a `services.octo` NixOS module.
 
-* `passless` also needed a patch so its tests can find the binary in the new layout (3c6ee141a73a2cf4cdb10d111418e386dcd4bbc3).
-* `sequoia-sqv` and `sequoia-wot` have the same problem, but are fixed in #598119.
-
-These were already broken before 1.100 for other reasons:
-* `dmd`, and `pyradio` looked for their man pages in the wrong directory (b3cb113abaf2db7eac305291246c87ac934b35aa, f5c8fcfe617e0fd8c1195f9344b43e527a80f1ae)
-* `dogedns` and `go-camo` didn't generate their man pages (8a6ad242adc47a0c422a260f7e61662324c910d5, c5c246f0035b345bf6b5f2299d64b4629ba53b4c)
-* `infisical` and `nuttcp` never ran `postInstall` (8d205382d23970745971c35a30078e1dd5d828e0, 9384f08ac8c31f4d81c56f9194960ae0d3ded31a)
-* `ndg` used the wrong filename for its zsh completion (e4262784ffd047956dd7112a4fc746ec5c919712)
-* `libthai` doesn't have man pages, so I removed `installManPage` (49d31a1a0db1abd5c2489b66ed8130aca935271a)
-
-I found these packages by checking every package that uses `installShellFiles` for man pages and completions that were in its cache.nixos.org build before cargo 1.100 but not after, and by grepping for `build/<crate>-*/out` paths.
-
-See also: https://github.com/NixOS/nixpkgs/pull/609411
+Assisted-by: OpenCode (hy4-flash-free)
 
 ## Things done
 
 - [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 - [x] Follows the [automation/AI policy].
 - Built on platform:
-  - [x] x86_64-linux
+  - [ ] x86_64-linux
   - [ ] aarch64-linux
   - [ ] aarch64-darwin
 - Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
   - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [x] [Package tests] at `passthru.tests`.
+  - [ ] [Package tests] at `passthru.tests`.
   - [ ] [NixOS tests] in [nixos/tests].
   - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
 - [Nixpkgs Release Notes]
@@ -62,5 +50,5 @@ See also: https://github.com/NixOS/nixpkgs/pull/609411
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/609424
+GitHub: https://github.com/NixOS/nixpkgs/pull/609425
 base-commit: d6788d86ed4ecba620b6d472b72503d8de429f7a
