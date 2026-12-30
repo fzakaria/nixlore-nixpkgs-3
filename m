@@ -1,106 +1,54 @@
-From: "phanirithvij" <phanirithvij2000@gmail.com>
+From: "n0rc" <n0rc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] libgnurl: drop
-Date: Wed, 30 Dec 2026 18:04:11 +0000
-Message-ID: <609516.patch.adc2525a10a8@nixpkgs.nixlore.dev>
-In-Reply-To: <609516@nixpkgs.nixlore.dev>
-References: <609516@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Backport_to_Stable:_freerdp_3.34.0_=E2=86=92_3.35.0?=
+Date: Wed, 30 Dec 2026 18:04:15 +0000
+Message-ID: <609517@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609516/commits/adc2525a10a86eb3de660945f9849666a9e1de11
-X-GitHub-Login: phanirithvij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/609517
+X-GitHub-Login: n0rc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: phanirithvij <phanirithvij2000@gmail.com>
----
- pkgs/by-name/li/libgnurl/package.nix | 67 ----------------------------
- pkgs/top-level/aliases.nix           |  1 +
- 2 files changed, 1 insertion(+), 67 deletions(-)
- delete mode 100644 pkgs/by-name/li/libgnurl/package.nix
+### Package name
 
-diff --git a/pkgs/by-name/li/libgnurl/package.nix b/pkgs/by-name/li/libgnurl/package.nix
-deleted file mode 100644
-index e48762704d64..000000000000
---- a/pkgs/by-name/li/libgnurl/package.nix
-+++ /dev/null
-@@ -1,67 +0,0 @@
--{
--  lib,
--  stdenv,
--  fetchurl,
--  libtool,
--  perl,
--  pkg-config,
--  python3,
--  zlib,
--  gnutls,
--  libidn2,
--  libunistring,
--}:
--
--stdenv.mkDerivation (finalAttrs: {
--  pname = "libgnurl";
--  version = "7.72.0";
--
--  src = fetchurl {
--    url = "mirror://gnu/gnunet/gnurl-${finalAttrs.version}.tar.gz";
--    sha256 = "1y4laraq37kw8hc8jlzgcw7y37bfd0n71q0sy3d3z6yg7zh2prxi";
--  };
--
--  nativeBuildInputs = [
--    libtool
--    perl
--    pkg-config
--    python3
--  ];
--
--  buildInputs = [
--    gnutls
--    zlib
--    libidn2
--    libunistring
--  ];
--
--  configureFlags = [
--    "--disable-ntlm-wb"
--    "--without-ca-bundle"
--    "--with-ca-fallback"
--    # below options will cause errors if enabled
--    "--disable-ftp"
--    "--disable-tftp"
--    "--disable-file"
--    "--disable-ldap"
--    "--disable-dict"
--    "--disable-rtsp"
--    "--disable-telnet"
--    "--disable-pop3"
--    "--disable-imap"
--    "--disable-smb"
--    "--disable-smtp"
--    "--disable-gopher"
--    "--without-ssl" # disables only openssl, not ssl in general
--    "--without-libpsl"
--    "--without-librtmp"
--  ];
--
--  meta = {
--    description = "Fork of libcurl used by GNUnet";
--    homepage = "https://gnunet.org/en/gnurl.html";
--    maintainers = [ ];
--    platforms = lib.platforms.unix;
--    license = lib.licenses.curl;
--  };
--})
-diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-index bbf28a3921dc..9ebbeab4d869 100644
---- a/pkgs/top-level/aliases.nix
-+++ b/pkgs/top-level/aliases.nix
-@@ -1558,6 +1558,7 @@ mapAliases {
-   libgme = throw "'libgme' has been renamed to/replaced by 'game-music-emu'"; # Converted to throw 2025-10-27
-   libgnome-games-support_2_0 = throw "'libgnome-games-support_2_0' has been removed. Upstream has converted this library to a copylib and no more releases will happen"; # Added 2026-03-27
-   libgnome-keyring3 = throw "'libgnome-keyring3' has been renamed to/replaced by 'libgnome-keyring'"; # Converted to throw 2025-10-27
-+  libgnurl = throw "'libgnurl' has been removed as it is unmaintained upstream. Use 'curl' instead."; # Added 2026-12-30
-   libheimdal = throw "'libheimdal' has been renamed to/replaced by 'heimdal'"; # Converted to throw 2025-10-27
-   libHX = libhx; # Added 2026-02-08
-   libICE = libice; # Added 2026-02-04
+freerdp
+
+### Version in unstable
+
+3.35.0
+
+### Version in stable
+
+3.34.0
+
+### Reasoning for backport
+
+FreeRDP version <3.34.2 segfaults on GNOME Remote Desktop remote-login handover. https://github.com/FreeRDP/FreeRDP/issues/14531
+
+So FreeRDP on stable and clients using it (e.g. KRDC) are not usable with GNOME RDP server right now.
+
+### Notify maintainers
+
+@cizra @DeimElias
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this backport does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Apr+in%3Atitle+backport).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%229.needs%3A+port+to+stable%22+).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+- [x] I assert that I have read the [automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy) and that this issue report complies with it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/609517
