@@ -1,34 +1,31 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "GraysonTinker" <GraysonTinker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.pytest-test-utils: fix build with pytest 9.2
-Date: Wed, 30 Dec 2026 19:57:57 +0000
-Message-ID: <609556@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] doc: mention runtime.GOROOT as reason for allowGoReference
+Date: Wed, 30 Dec 2026 21:09:13 +0000
+Message-ID: <609574@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609556
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609574
+X-GitHub-Login: GraysonTinker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261230195757.jCZatElpkq9f9HB47gqGLHbDOvt74QuA620vO3vRnr4@z>
 
-Use pytest's public Approx class when available.
-
-Assisted-by: Devin SWE2.1
+Closes #224701 by documenting the necessity of setting this. The only way to actually fix that issue would be removing `-trimpath`, which is entirely unfeasible, so I consider documenting to be the best solution available.
 
 ## Things done
 
 - [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 - [x] Follows the [automation/AI policy].
 - Built on platform:
-  - [x] x86_64-linux
+  - [ ] x86_64-linux
   - [ ] aarch64-linux
-  - [x] aarch64-darwin
+  - [ ] aarch64-darwin
 - Tested, as applicable:
   - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
   - [ ] [Package tests] at `passthru.tests`.
   - [ ] [NixOS tests] in [nixos/tests].
-  - [x] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
 - [Nixpkgs Release Notes]
   - [ ] Package update: when the change is major or breaking.
 - [NixOS Release Notes]
@@ -50,5 +47,5 @@ Assisted-by: Devin SWE2.1
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/609556
-base-commit: 12e9d194421bbf4391e98afcd3aff431c364ea9b
+GitHub: https://github.com/NixOS/nixpkgs/pull/609574
+base-commit: 0e0c78725d7c50d832780ec2f8896b7c53f855db
