@@ -1,40 +1,17 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] python3Packages.python-telegram: 0.19.0 -> 2.0.0
-Date: Wed, 30 Dec 2026 22:37:59 +0000
-Message-ID: <548030.c8236849763@nixpkgs.nixlore.dev>
+Date: Wed, 30 Dec 2026 22:38:16 +0000
+Message-ID: <548030.r6567364298@nixpkgs.nixlore.dev>
 In-Reply-To: <548030@nixpkgs.nixlore.dev>
 References: <548030@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548030#issuecomment-8236849763
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548030#pullrequestreview-6567364298
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`f30609a`](https://github.com/Defelo/nixpkgs-review-gha/commit/f30609a21623c2f1c38db22c75e1982bf927f2fd))
-
-Command: `nixpkgs-review pr 548030`
-Commit: [`19889b8883d1d19fff323bea971ee0b2a1d6a596`](https://github.com/NixOS/nixpkgs/commit/19889b8883d1d19fff323bea971ee0b2a1d6a596) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/19889b8883d1d19fff323bea971ee0b2a1d6a596..pull/548030/head))
-Merge: [`6964db826b5ee7634e8207065ed1923624900075`](https://github.com/NixOS/nixpkgs/commit/6964db826b5ee7634e8207065ed1923624900075)
-
-Triggered by @sikmir (688044)
-Logs: https://github.com/sikmir/nixpkgs-review-gha/actions/runs/52853693994/attempts/1
-
----
-### `x86_64-linux`
-:white_check_mark: 3 packages built:
-
-- python315Packages.python-telegram
-- python314Packages.python-telegram
-- tg
-
----
-### `aarch64-linux`
-:white_check_mark: 3 packages built:
-
-- python315Packages.python-telegram
-- python314Packages.python-telegram
-- tg
+Reviewed-by: sikmir <sikmir@users.noreply.github.com>
