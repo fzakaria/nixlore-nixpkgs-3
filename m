@@ -1,23 +1,15 @@
-From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.google-auth: 2.57.0 -> 2.63.7
-Date: Wed, 30 Dec 2026 06:50:36 +0000
-Message-ID: <584613.c8212788150@nixpkgs.nixlore.dev>
-In-Reply-To: <584613@nixpkgs.nixlore.dev>
-References: <584613@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.python-roborock: 7.26.1 -> 7.41.0
+Date: Wed, 30 Dec 2026 06:51:22 +0000
+Message-ID: <608326.c8212803864@nixpkgs.nixlore.dev>
+In-Reply-To: <608326@nixpkgs.nixlore.dev>
+References: <608326@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584613#issuecomment-8212788150
-X-GitHub-Login: ShamrockLee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608326#issuecomment-8212803864
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-IDK what's wrong with GitHub actions recently. nixpkgs-review-gha jobs often get canceled mid-run.
-
-Could someone help running nixpkgs-review, ideally on some different platforms?
-
-```bash
-nixpkgs-review pr 584613 --package-regex="python31[345]Packages.google-auth"
-```
-
-(You may want to provide `GITHUB_TOKEN` to use the CI eval result artifacts.)
+Since `home-assistant.tests.components.roborock` doesn't fail on master anymore, I suggest we wait until upstream merges https://github.com/home-assistant/core/pull/200440?
