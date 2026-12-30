@@ -1,57 +1,51 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] copperhound: 1.0.2 -> 1.0.3
-Date: Wed, 30 Dec 2026 19:17:40 +0000
-Message-ID: <609539.patch.902be97507d0@nixpkgs.nixlore.dev>
-In-Reply-To: <609539@nixpkgs.nixlore.dev>
-References: <609539@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] inventree: remove coverage
+Date: Wed, 30 Dec 2026 19:19:14 +0000
+Message-ID: <521499.c8231954560@nixpkgs.nixlore.dev>
+In-Reply-To: <521499@nixpkgs.nixlore.dev>
+References: <521499@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609539/commits/902be97507d0f24713a921c963009c9c3e482341
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521499#issuecomment-8231954560
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog:
-https://github.com/BenTheCyberOne/Copperhound/blob/refs/tags/v1.0.3/CHANGELOG.md
----
- pkgs/by-name/co/copperhound/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/co/copperhound/package.nix b/pkgs/by-name/co/copperhound/package.nix
-index 35ecd2c089f6..64e86b72a8f3 100644
---- a/pkgs/by-name/co/copperhound/package.nix
-+++ b/pkgs/by-name/co/copperhound/package.nix
-@@ -11,12 +11,12 @@
- }:
- 
- let
--  version = "1.0.2";
-+  version = "1.0.3";
-   src = fetchFromGitHub {
-     owner = "BenTheCyberOne";
-     repo = "Copperhound";
-     tag = "v${version}";
--    hash = "sha256-tzEvmwG/lboKK79x64yY6HUHfmCEEFzqQvmB4FuI/7Y=";
-+    hash = "sha256-lc6Oh8T4eCnOmbsDorWJevhyxp8VrSJ0JL//nI012hE=";
-   };
- 
-   web = buildNpmPackage {
-@@ -25,7 +25,7 @@ let
- 
-     sourceRoot = "${src.name}/web";
- 
--    npmDepsHash = "sha256-wNVW1I8nG3rJuHaWHTRVhxrhEW/wy7Vh6tOHEPSAqHY=";
-+    npmDepsHash = "sha256-6wjWNkfQyztZZ2Qh6dM4eAi1AZQbAwttRPZhglCl0mw=";
- 
-     installPhase = ''
-       runHook preInstall
-@@ -41,7 +41,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
- 
-   __structuredAttrs = true;
- 
--  cargoHash = "sha256-LBjLlfpShiDeWljaTn1m7be6yRTaCafC/u6+Z477Y6w=";
-+  cargoHash = "sha256-BAPE1LGGuVwy7TOnvS7wwX+yVh/5UTdajeT91OdLmp8=";
- 
-   nativeBuildInputs = [
-     makeWrapper
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 521499`
+Commit: `43b635d1626ccbe9431c84567366d59608ba0637`
+
+---
+### `x86_64-linux`
+
+  ❌ 1 package failed to build:
+
+- inventree
+
+---
+
+inventree
+<pre>    import common.serializers
+  File &quot;/nix/store/qqwgk76wjaffaal9vcim1qnx1w7j7sa9-inventree-1.7.6/lib/inventree/src/backend/InvenTree/common/serializers.py&quot;, line 27, in &lt;module&gt;
+    from InvenTree.mixins import DataImportExportSerializerMixin
+  File &quot;/nix/store/qqwgk76wjaffaal9vcim1qnx1w7j7sa9-inventree-1.7.6/lib/inventree/src/backend/InvenTree/InvenTree/mixins.py&quot;, line 3, in &lt;module&gt;
+    from rest_framework import generics, mixins, status
+  File &quot;/nix/store/2nx2lngcm899rmq6nh1mspi1qqkmqq01-python3.14-djangorestframework-3.18.3/lib/python3.14/site-packages/rest_framework/generics.py&quot;, line 9, in &lt;module&gt;
+    from rest_framework import mixins, views
+  File &quot;/nix/store/2nx2lngcm899rmq6nh1mspi1qqkmqq01-python3.14-djangorestframework-3.18.3/lib/python3.14/site-packages/rest_framework/views.py&quot;, line 18, in &lt;module&gt;
+    from rest_framework.schemas import DefaultSchema
+  File &quot;/nix/store/2nx2lngcm899rmq6nh1mspi1qqkmqq01-python3.14-djangorestframework-3.18.3/lib/python3.14/site-packages/rest_framework/schemas/__init__.py&quot;, line 32, in &lt;module&gt;
+    authentication_classes=api_settings.DEFAULT_AUTHENTICATION_CLASSES,
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File &quot;/nix/store/2nx2lngcm899rmq6nh1mspi1qqkmqq01-python3.14-djangorestframework-3.18.3/lib/python3.14/site-packages/rest_framework/settings.py&quot;, line 231, in __getattr__
+    val = perform_import(val, attr)
+  File &quot;/nix/store/2nx2lngcm899rmq6nh1mspi1qqkmqq01-python3.14-djangorestframework-3.18.3/lib/python3.14/site-packages/rest_framework/settings.py&quot;, line 174, in perform_import
+    return [import_from_string(item, setting_name) for item in val]
+            ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+  File &quot;/nix/store/2nx2lngcm899rmq6nh1mspi1qqkmqq01-python3.14-djangorestframework-3.18.3/lib/python3.14/site-packages/rest_framework/settings.py&quot;, line 186, in import_from_string
+    raise ImportError(msg)
+ImportError: Could not import &#x27;users.authentication.ApiTokenAuthentication&#x27; for API setting &#x27;DEFAULT_AUTHENTICATION_CLASSES&#x27;. ImportError: cannot import name &#x27;APIView&#x27; from partially initialized module &#x27;rest_framework.views&#x27; (most likely due to a circular import) (/nix/store/2nx2lngcm899rmq6nh1mspi1qqkmqq01-python3.14-djangorestframework-3.18.3/lib/python3.14/site-packages/rest_framework/views.py).</pre>
