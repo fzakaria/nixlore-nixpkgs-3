@@ -1,21 +1,19 @@
-From: "taranarmo" <taranarmo@users.noreply.github.com>
+From: "delafthi" <delafthi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] julia_113: fix aarch64-linux build
-Date: Wed, 30 Dec 2026 15:46:28 +0000
-Message-ID: <609479@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] opencode: 2.6.7 -> 2.7.0
+Date: Wed, 30 Dec 2026 17:28:35 +0000
+Message-ID: <609510@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609479
-X-GitHub-Login: taranarmo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609510
+X-GitHub-Login: delafthi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261230154628.23gE62llyDg3D7QCXLpolKe2ID05iLYkpjo0tRO-t1o@z>
+Message-ID: <20261230172835.KiLuaWpCVAHiPOwk7BUyy9juYiFWtWOrEqy0VEYIaio@z>
 
-Fixes the `julia_113` build failure on `aarch64-linux` where linking `libLLVM.so.20.1jl` fails with undefined references to GCC's AArch64 outline-atomics helpers (`__aarch64_ldadd4_acq_rel`, `__aarch64_swp1_acq_rel`, `__aarch64_cas4_acq_rel`, etc.).
+Changelog: https://github.com/anomalyco/opencode/releases/tag/v2.7.0
+Diff: https://github.com/anomalyco/opencode/compare/v2.6.7...v2.7.0
 
-Upstream fixed this in https://github.com/JuliaLang/julia/pull/61948 (resolving the upstream issue https://github.com/JuliaLang/julia/issues/61824), but it was not backported to `release-1.13`, this PR just fetches the upstream fix.
-
-Hydra builds on aarch64-linux are failing too for a while already https://hydra.nixos.org/job/nixpkgs/unstable/julia_113.aarch64-linux/all
 ## Things done
 
 - [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
@@ -23,10 +21,10 @@ Hydra builds on aarch64-linux are failing too for a while already https://hydra.
 - Built on platform:
   - [ ] x86_64-linux
   - [ ] aarch64-linux
-  - [ ] aarch64-darwin
+  - [x] aarch64-darwin
 - Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
   - [ ] [Package tests] at `passthru.tests`.
   - [ ] [NixOS tests] in [nixos/tests].
   - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
@@ -39,6 +37,7 @@ Hydra builds on aarch64-linux are failing too for a while already https://hydra.
 [Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
 [NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
 [nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
 [CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
 [automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
 [lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
@@ -50,5 +49,5 @@ Hydra builds on aarch64-linux are failing too for a while already https://hydra.
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/609479
+GitHub: https://github.com/NixOS/nixpkgs/pull/609510
 base-commit: d03620059790458378de27cb3a0330e0edc74fcd
