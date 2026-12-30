@@ -1,15 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "ImSapphire" <ImSapphire@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.photutils: 3.1.1 -> 3.2.0
-Date: Wed, 30 Dec 2026 19:27:56 +0000
-Message-ID: <609397.merged.1798658876@nixpkgs.nixlore.dev>
-In-Reply-To: <609397@nixpkgs.nixlore.dev>
-References: <609397@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] encore: init at 1.0.0
+Date: Wed, 30 Dec 2026 19:29:07 +0000
+Message-ID: <608452.r6565329914@nixpkgs.nixlore.dev>
+In-Reply-To: <608452@nixpkgs.nixlore.dev>
+References: <608452@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609397
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608452#pullrequestreview-6565329914
+X-GitHub-Login: ImSapphire
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 57fb524b4ff664b9ade9cc8252a3f48b429c7ab7.
+Approved.
+
+Reviewed-by: ImSapphire <ImSapphire@users.noreply.github.com>
