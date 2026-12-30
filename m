@@ -1,58 +1,38 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/6] python3Packages.w3lib: 2.5.0 -> 2.6.0
-Date: Wed, 30 Dec 2026 08:09:15 +0000
-Message-ID: <609331.patch.4a293b2143df@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/6] python3Packages.parsel: 1.11.0 -> 1.12.1
+Date: Wed, 30 Dec 2026 08:09:16 +0000
+Message-ID: <609331.patch.ac80e5ae0d02@nixpkgs.nixlore.dev>
 In-Reply-To: <609331@nixpkgs.nixlore.dev>
 References: <609331@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609331/commits/4a293b2143df3cd63580eed6a99e199fff474d3a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609331/commits/ac80e5ae0d02419106c14882230c6eb2ded06dae
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/scrapy/w3lib/compare/v2.5.0...v2.6.0
-
-Changelog: https://github.com/scrapy/w3lib/blob/v2.6.0/NEWS
+Changelog: https://github.com/scrapy/parsel/blob/v1.12.1/NEWS
 ---
- pkgs/development/python-modules/w3lib/default.nix | 9 +++++++--
- 1 file changed, 7 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/parsel/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/w3lib/default.nix b/pkgs/development/python-modules/w3lib/default.nix
-index 40e66962902d..db57ec096a9c 100644
---- a/pkgs/development/python-modules/w3lib/default.nix
-+++ b/pkgs/development/python-modules/w3lib/default.nix
-@@ -2,6 +2,7 @@
-   lib,
-   buildPythonPackage,
-   fetchFromGitHub,
-+  frostwork,
-   hatchling,
-   hypothesis,
-   pytestCheckHook,
-@@ -9,18 +10,22 @@
+diff --git a/pkgs/development/python-modules/parsel/default.nix b/pkgs/development/python-modules/parsel/default.nix
+index 4def7d66d7f2..df7559f2c6c9 100644
+--- a/pkgs/development/python-modules/parsel/default.nix
++++ b/pkgs/development/python-modules/parsel/default.nix
+@@ -15,12 +15,12 @@
  
  buildPythonPackage (finalAttrs: {
-   pname = "w3lib";
--  version = "2.5.0";
-+  version = "2.6.0";
+   pname = "parsel";
+-  version = "1.11.0";
++  version = "1.12.1";
    pyproject = true;
  
-   src = fetchFromGitHub {
-     owner = "scrapy";
-     repo = "w3lib";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-FaH3NrQ1qAH3tJbIiAVeJXxiTjF7861kl3U5Ux3HrlU=";
-+    hash = "sha256-/U5UOsvfjn56kGK7Ed1xRSLwaGUbHOtjYq2zRXE4ZPA=";
+   src = fetchPypi {
+     inherit (finalAttrs) pname version;
+-    hash = "sha256-WSX+CH6xb8QEp+2R4x4sHiqbIw2ktk802BNYwNDifog=";
++    hash = "sha256-9SbfhG86keE/VJkVbqPnVRFINM0Sa2LNHXhO9VjzpxM=";
    };
  
    build-system = [ hatchling ];
- 
-+  dependencies = [
-+    frostwork
-+  ];
-+
-   nativeCheckInputs = [
-     hypothesis
-     pytestCheckHook
