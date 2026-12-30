@@ -1,24 +1,16 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.11] nest-cli: 12.0.15 -> 12.1.0
-Date: Wed, 30 Dec 2026 09:53:32 +0000
-Message-ID: <609370@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nest-cli: 12.0.15 -> 12.1.0
+Date: Wed, 30 Dec 2026 09:53:33 +0000
+Message-ID: <605984.c8217059550@nixpkgs.nixlore.dev>
+In-Reply-To: <605984@nixpkgs.nixlore.dev>
+References: <605984@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609370
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605984#issuecomment-8217059550
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.11`, triggered by a label in #605984.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/609370
-base-commit: 6e65a39a614a3922113c755e8766df515a21a77f
+Successfully created backport PR for `release-26.11`:
+- #609370
