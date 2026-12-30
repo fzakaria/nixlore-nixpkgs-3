@@ -1,30 +1,192 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sdl_gamecontrollerdb: 0-unstable-2026-12-17 -> 0-unstable-2026-12-27
-Date: Wed, 30 Dec 2026 01:50:19 +0000
-Message-ID: <609026.c8206576648@nixpkgs.nixlore.dev>
-In-Reply-To: <609026@nixpkgs.nixlore.dev>
-References: <609026@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/21] python3Packages.{langchain,langgraph,langsmith}: update and fixes
+Date: Wed, 30 Dec 2026 01:50:49 +0000
+Message-ID: <606194.c8206587347@nixpkgs.nixlore.dev>
+In-Reply-To: <606194@nixpkgs.nixlore.dev>
+References: <606194@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609026#issuecomment-8206576648
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606194#issuecomment-8206587347
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@qubitnano wants to merge this PR.
+## [`npb`](https://github.com/samestep/npb/tree/v1.3.1) · 4ed21985230d0e30eb1d3bc42e0e4e05df2653ef → cec0dfabcdca0e4daf35fcdde0c3b26dc970091b
+```sh
+npb -s x86_64-linux -s aarch64-linux --base 4ed21985230d0e30eb1d3bc42e0e4e05df2653ef --head cec0dfabcdca0e4daf35fcdde0c3b26dc970091b
+```
+Expand this for a legend of all symbols below.
+- ✅ = successfully built
+- ❌ = failed to build
+- 🚫 = dependency failed to build
+- ❔ = couldn't try to build
+- ⏩ = failed to evaluate
+- ➖ = doesn't exist
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
-  - :white_check_mark: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-- :white_check_mark: qubitnano is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
-- :white_check_mark: qubitnano is a maintainer of all touched packages on the master branch.
+### `x86_64-linux`
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+✅ → ❌ · 2 packages
+- `python314Packages.nemo-relay`
+- `python314Packages.shiny`
+
+✅ → 🚫 · 1 package
+- `python314Packages.great-tables`
+
+❌ → ❌ · 8 packages
+- `aider-chat-full`
+- `aider-chat-with-bedrock`
+- `aider-chat-with-browser`
+- `aider-chat-with-help`
+- `aider-chat-with-playwright`
+- `lasuite-drive`
+- `python314Packages.jupysql`
+- `tftui`
+
+🚫 → 🚫 · 4 packages
+- `lasuite-docs.tests.login-and-create-doc`
+- `lasuite-drive.tests.login-upload-and-download-file`
+- `python314Packages.mmcv`
+- `python314Packages.mmengine`
+
+✅ → ✅ · 59 packages (58 unique)
+- `adscan`
+- `aider-chat`
+- `gnome-frog`
+- `headroom`
+- `humanbound`
+- `langgraph-cli` = `python314Packages.langgraph-cli`
+- `lasuite-docs`
+- `lasuite-meet.tests.login-and-create-room`
+- `lasuite-meet`
+- `mlflow-server`
+- `python314Packages.daft`
+- `python314Packages.databricks-sdk`
+- `python314Packages.jupysql-plugin`
+- `python314Packages.langchain-anthropic`
+- `python314Packages.langchain-aws`
+- `python314Packages.langchain-azure-dynamic-sessions`
+- `python314Packages.langchain-chroma`
+- `python314Packages.langchain-classic`
+- `python314Packages.langchain-community`
+- `python314Packages.langchain-core.tests.pytest`
+- `python314Packages.langchain-core`
+- `python314Packages.langchain-deepseek`
+- `python314Packages.langchain-fireworks`
+- `python314Packages.langchain-google-genai`
+- `python314Packages.langchain-groq`
+- `python314Packages.langchain-huggingface`
+- `python314Packages.langchain-mistralai`
+- `python314Packages.langchain-mongodb`
+- `python314Packages.langchain-ollama`
+- `python314Packages.langchain-openai`
+- `python314Packages.langchain-perplexity`
+- `python314Packages.langchain-protocol`
+- `python314Packages.langchain-sail`
+- `python314Packages.langchain-tests`
+- `python314Packages.langchain-text-splitters`
+- `python314Packages.langchain-xai`
+- `python314Packages.langchain`
+- `python314Packages.langgraph-checkpoint-mongodb`
+- `python314Packages.langgraph-checkpoint-postgres`
+- `python314Packages.langgraph-checkpoint-sqlite`
+- `python314Packages.langgraph-checkpoint`
+- `python314Packages.langgraph-prebuilt`
+- `python314Packages.langgraph-runtime-inmem`
+- `python314Packages.langgraph-sdk`
+- `python314Packages.langgraph-store-mongodb`
+- `python314Packages.langgraph`
+- `python314Packages.langsmith`
+- `python314Packages.mlflow-skinny`
+- `python314Packages.mlflow-tracing`
+- `python314Packages.mlflow`
+- `python314Packages.ploomber-core`
+- `python314Packages.posthog`
+- `python314Packages.sagemaker-mlflow`
+- `python314Packages.sphinx-llm`
+- `python315Packages.langchain-protocol`
+- `vectorcode`
+- `vimPlugins.aider-nvim`
+- `vimPlugins.vectorcode-nvim`
+
+### `aarch64-linux`
+
+✅ → ❌ · 2 packages
+- `python314Packages.nemo-relay`
+- `python314Packages.shiny`
+
+✅ → 🚫 · 1 package
+- `python314Packages.great-tables`
+
+❌ → ❌ · 8 packages
+- `aider-chat-full`
+- `aider-chat-with-bedrock`
+- `aider-chat-with-browser`
+- `aider-chat-with-help`
+- `aider-chat-with-playwright`
+- `lasuite-drive`
+- `python314Packages.jupysql`
+- `tftui`
+
+🚫 → 🚫 · 4 packages
+- `lasuite-docs.tests.login-and-create-doc`
+- `lasuite-drive.tests.login-upload-and-download-file`
+- `python314Packages.mmcv`
+- `python314Packages.mmengine`
+
+✅ → ✅ · 56 packages (55 unique)
+- `adscan`
+- `aider-chat`
+- `gnome-frog`
+- `humanbound`
+- `langgraph-cli` = `python314Packages.langgraph-cli`
+- `lasuite-docs`
+- `lasuite-meet.tests.login-and-create-room`
+- `lasuite-meet`
+- `mlflow-server`
+- `python314Packages.daft`
+- `python314Packages.databricks-sdk`
+- `python314Packages.jupysql-plugin`
+- `python314Packages.langchain-anthropic`
+- `python314Packages.langchain-aws`
+- `python314Packages.langchain-azure-dynamic-sessions`
+- `python314Packages.langchain-chroma`
+- `python314Packages.langchain-classic`
+- `python314Packages.langchain-community`
+- `python314Packages.langchain-core.tests.pytest`
+- `python314Packages.langchain-core`
+- `python314Packages.langchain-deepseek`
+- `python314Packages.langchain-fireworks`
+- `python314Packages.langchain-google-genai`
+- `python314Packages.langchain-groq`
+- `python314Packages.langchain-huggingface`
+- `python314Packages.langchain-mistralai`
+- `python314Packages.langchain-mongodb`
+- `python314Packages.langchain-ollama`
+- `python314Packages.langchain-openai`
+- `python314Packages.langchain-perplexity`
+- `python314Packages.langchain-protocol`
+- `python314Packages.langchain-sail`
+- `python314Packages.langchain-tests`
+- `python314Packages.langchain-text-splitters`
+- `python314Packages.langchain-xai`
+- `python314Packages.langchain`
+- `python314Packages.langgraph-checkpoint-mongodb`
+- `python314Packages.langgraph-checkpoint-postgres`
+- `python314Packages.langgraph-checkpoint-sqlite`
+- `python314Packages.langgraph-checkpoint`
+- `python314Packages.langgraph-prebuilt`
+- `python314Packages.langgraph-runtime-inmem`
+- `python314Packages.langgraph-sdk`
+- `python314Packages.langgraph-store-mongodb`
+- `python314Packages.langgraph`
+- `python314Packages.langsmith`
+- `python314Packages.mlflow-skinny`
+- `python314Packages.mlflow-tracing`
+- `python314Packages.mlflow`
+- `python314Packages.ploomber-core`
+- `python314Packages.posthog`
+- `python314Packages.sagemaker-mlflow`
+- `python314Packages.sphinx-llm`
+- `python315Packages.langchain-protocol`
+- `vimPlugins.aider-nvim`
