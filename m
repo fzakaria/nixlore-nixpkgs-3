@@ -1,12 +1,12 @@
 From: "Anish Pallati" <i@anish.land>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 12/24] solo2-cli: fix missing shell completions
-Date: Wed, 30 Dec 2026 13:22:43 +0000
-Message-ID: <609424.patch.05967439b038@nixpkgs.nixlore.dev>
+Subject: [PATCH 13/24] surface-control: fix missing shell completions
+Date: Wed, 30 Dec 2026 13:22:44 +0000
+Message-ID: <609424.patch.1368d9bf587b@nixpkgs.nixlore.dev>
 In-Reply-To: <609424@nixpkgs.nixlore.dev>
 References: <609424@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609424/commits/05967439b03821e452844a77c3e340c349f93c22
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609424/commits/1368d9bf587babc3068ddf4f6830db0d43bdf58f
 X-GitHub-Login: ap-1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,21 +14,21 @@ Content-Transfer-Encoding: 8bit
 
 Signed-off-by: Anish Pallati <i@anish.land>
 ---
- pkgs/by-name/so/solo2-cli/package.nix | 4 ++--
+ pkgs/by-name/su/surface-control/package.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/so/solo2-cli/package.nix b/pkgs/by-name/so/solo2-cli/package.nix
-index 90be93b4e2ea..7865dc7187a3 100644
---- a/pkgs/by-name/so/solo2-cli/package.nix
-+++ b/pkgs/by-name/so/solo2-cli/package.nix
-@@ -38,8 +38,8 @@ rustPlatform.buildRustPackage (finalAttrs: {
+diff --git a/pkgs/by-name/su/surface-control/package.nix b/pkgs/by-name/su/surface-control/package.nix
+index 7dff6e462c80..d43d67b157de 100644
+--- a/pkgs/by-name/su/surface-control/package.nix
++++ b/pkgs/by-name/su/surface-control/package.nix
+@@ -30,8 +30,8 @@ rustPlatform.buildRustPackage (finalAttrs: {
  
    postInstall = ''
-     install -D cli/70-solo2.rules $out/lib/udev/rules.d/70-solo2.rules
--    installShellCompletion target/*/release/solo2.{bash,fish}
--    installShellCompletion --zsh target/*/release/_solo2
-+    installShellCompletion target/*/release/build/solo2.{bash,fish}
-+    installShellCompletion --zsh target/*/release/build/_solo2
+     installShellCompletion \
+-      $releaseDir/build/surface-*/out/surface.{bash,fish} \
+-      --zsh $releaseDir/build/surface-*/out/_surface
++      $releaseDir/build/surface/*/out/surface.{bash,fish} \
++      --zsh $releaseDir/build/surface/*/out/_surface
    '';
  
-   doCheck = true;
+   meta = {
