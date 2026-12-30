@@ -1,58 +1,17 @@
-From: "Sefa Eyeoglu" <contact@scrumplex.net>
+From: "shahzadp" <shahzadp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] pounce: add NixOS test to passthru
-Date: Tue, 29 Dec 2026 12:05:27 +0000
-Message-ID: <608903.patch.bd16bd2c5ad9@nixpkgs.nixlore.dev>
-In-Reply-To: <608903@nixpkgs.nixlore.dev>
-References: <608903@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vulkan-tools: RPATH XCB/X11/wayland for vkcube dlopen
+Date: Wed, 30 Dec 2026 15:14:02 +0000
+Message-ID: <589648.c8225313792@nixpkgs.nixlore.dev>
+In-Reply-To: <589648@nixpkgs.nixlore.dev>
+References: <589648@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608903/commits/bd16bd2c5ad944506db3f2ef1cf54a1672785aab
-X-GitHub-Login: Scrumplex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589648#issuecomment-8225313792
+X-GitHub-Login: shahzadp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Sefa Eyeoglu <contact@scrumplex.net>
----
- nixos/modules/services/networking/pounce/default.nix | 4 ++--
- pkgs/by-name/po/pounce/package.nix                   | 5 +++++
- 2 files changed, 7 insertions(+), 2 deletions(-)
+@ilkecan thanks for catching the Darwin break — adding wayland unconditionally to libraryPath was wrong, since wayland is Linux-only. Pushed 72f1c3ee5 which guards libx11/libxcb/wayland with stdenv.hostPlatform.isLinux; evaluation now succeeds on both x86_64-linux and aarch64-darwin.
 
-diff --git a/nixos/modules/services/networking/pounce/default.nix b/nixos/modules/services/networking/pounce/default.nix
-index 2f4397273712..f92ae54cef0a 100644
---- a/nixos/modules/services/networking/pounce/default.nix
-+++ b/nixos/modules/services/networking/pounce/default.nix
-@@ -111,8 +111,8 @@ in
-         wantedBy = [ "multi-user.target" ];
-         serviceConfig = {
-           ExecStart = "${getExe cfg.package} ${format.generate "pounce-${name}.conf" cfg'.settings}";
--          StateDirectory = "pounce";
--          Environment = [ "HOME=/var/lib/pounce" ];
-+          StateDirectory = "pounce/${name}";
-+          Environment = [ "HOME=/var/lib/pounce/${name}" ];
-           DynamicUser = true;
-           Restart = "on-failure";
-         };
-diff --git a/pkgs/by-name/po/pounce/package.nix b/pkgs/by-name/po/pounce/package.nix
-index a75a20d04953..e0f96d43b675 100644
---- a/pkgs/by-name/po/pounce/package.nix
-+++ b/pkgs/by-name/po/pounce/package.nix
-@@ -2,6 +2,7 @@
-   lib,
-   stdenv,
-   libretls,
-+  nixosTests,
-   openssl,
-   fetchzip,
-   pkg-config,
-@@ -39,6 +40,10 @@ stdenv.mkDerivation (finalAttrs: {
-     "PREFIX=$(out)"
-   ];
- 
-+  passthru.tests = {
-+    nixos = nixosTests.pounce;
-+  };
-+
-   meta = {
-     homepage = "https://code.causal.agency/june/pounce";
-     description = "Simple multi-client TLS-only IRC bouncer";
+Your #605492 looks like a more complete fix (vkcubepp, mock driver test), so feel free to supersede this PR with it if you prefer.
