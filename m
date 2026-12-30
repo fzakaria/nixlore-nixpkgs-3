@@ -1,38 +1,40 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] cockpit-machines: 360 -> 361
-Date: Wed, 30 Dec 2026 15:31:59 +0000
-Message-ID: <609475.patch.d5eecfbc8df0@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] obs-studio-plugins.obs-aitum-stream-suite: 1.2.6 -> 1.2.7
+Date: Wed, 30 Dec 2026 15:32:00 +0000
+Message-ID: <609475.patch.f2cd43c3a913@nixpkgs.nixlore.dev>
 In-Reply-To: <609475@nixpkgs.nixlore.dev>
 References: <609475@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609475/commits/d5eecfbc8df060a2d1d155d5fa62d9838d94d64a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609475/commits/f2cd43c3a91367f5c464066eb570776e2b25d0f3
 X-GitHub-Login: dstark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/co/cockpit-machines/package.nix | 4 ++--
+ .../plugins/obs-aitum-stream-suite/package.nix                | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/co/cockpit-machines/package.nix b/pkgs/by-name/co/cockpit-machines/package.nix
-index 9a43a3e230e7..7671e5e5de0b 100644
---- a/pkgs/by-name/co/cockpit-machines/package.nix
-+++ b/pkgs/by-name/co/cockpit-machines/package.nix
-@@ -13,13 +13,13 @@
+diff --git a/pkgs/by-name/ob/obs-studio-plugin-set/plugins/obs-aitum-stream-suite/package.nix b/pkgs/by-name/ob/obs-studio-plugin-set/plugins/obs-aitum-stream-suite/package.nix
+index 831d5947ea5f..f949fa9eacf4 100644
+--- a/pkgs/by-name/ob/obs-studio-plugin-set/plugins/obs-aitum-stream-suite/package.nix
++++ b/pkgs/by-name/ob/obs-studio-plugin-set/plugins/obs-aitum-stream-suite/package.nix
+@@ -11,7 +11,7 @@
  
  stdenv.mkDerivation (finalAttrs: {
-   pname = "cockpit-machines";
--  version = "360";
-+  version = "361";
+   pname = "obs-aitum-stream-suite";
+-  version = "1.2.6";
++  version = "1.2.7";
  
-   src = fetchFromGitHub {
-     owner = "cockpit-project";
-     repo = "cockpit-machines";
+   __structuredAttrs = true;
+   strictDeps = true;
+@@ -20,7 +20,7 @@ stdenv.mkDerivation (finalAttrs: {
+     owner = "Aitum";
+     repo = "obs-aitum-stream-suite";
      tag = finalAttrs.version;
--    hash = "sha256-QshAfex10nnj95dZ8VBtTZDEFE+JwCKm5kdngAlsScs=";
-+    hash = "sha256-jU8ZYk+jKprd2O5DZiMILI+Gn8RAbTSNh+ZSFe741tE=";
+-    hash = "sha256-d+fOj3LGKRlqK3gGZ8qrdVl3uaIC3ViGedUfs7VlsFQ=";
++    hash = "sha256-jIdqrLqXA9IKn0x5H6qSc2XMVgTmiP5aT9Q1VPg15E4=";
+   };
  
-     fetchSubmodules = true;
-     postFetch = "cp $out/node_modules/.package-lock.json $out/package-lock.json";
+   nativeBuildInputs = [ cmake ];
