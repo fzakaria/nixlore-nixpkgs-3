@@ -1,76 +1,53 @@
-From: =?utf-8?q?=C2=B7=F0=90=91=91=F0=90=91=B4=F0=90=91=95=F0=90=91=91?= =?utf-8?q?=F0=90=91=A9=F0=90=91=A4?= <toastal@posteo.net>
+From: "phanirithvij" <phanirithvij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nix-prefetch-script: add nix-prefetch-torrent
-Date: Sat, 12 Dec 2026 17:56:11 +0000
-Message-ID: <601444.patch.b334ed9a6c68@nixpkgs.nixlore.dev>
-In-Reply-To: <601444@nixpkgs.nixlore.dev>
-References: <601444@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pgp-dump: init at 0.3.0
+Date: Wed, 30 Dec 2026 08:21:05 +0000
+Message-ID: <609334@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601444/commits/b334ed9a6c680b99454793ed3f7300d451df4a86
-X-GitHub-Login: toastal
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609334
+X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../nix-prefetch-scripts/default.nix             | 16 ++++++++++++++++
- pkgs/top-level/all-packages.nix                  |  1 +
- 2 files changed, 17 insertions(+)
+Init [`pgp-dump`](https://github.com/rpgp/cli) not to be confused with [`pgpdump`](https://www.mew.org/~kazu/proj/pgpdump/en/).
 
-diff --git a/pkgs/tools/package-management/nix-prefetch-scripts/default.nix b/pkgs/tools/package-management/nix-prefetch-scripts/default.nix
-index 979552321d2d..91e96f3b7d15 100644
---- a/pkgs/tools/package-management/nix-prefetch-scripts/default.nix
-+++ b/pkgs/tools/package-management/nix-prefetch-scripts/default.nix
-@@ -16,10 +16,13 @@
-   git-lfs,
-   gnugrep,
-   gnused,
-+  iproute2,
-   jq,
-   mercurial,
-   pijul,
-+  rqbit,
-   subversion,
-+  transmission_4,
- }:
- 
- let
-@@ -98,6 +101,18 @@ rec {
-     cacert
-     jq
-   ];
-+  nix-prefetch-torrent =
-+    mkPrefetchScript "torrent" ../../../build-support/fetchtorrent/nix-prefetch-torrent
-+      [
-+        cacert
-+        gawk
-+        gnugrep
-+        gnused
-+        iproute2
-+        jq
-+        rqbit
-+        transmission_4
-+      ];
- 
-   nix-prefetch-scripts = buildEnv {
-     name = "nix-prefetch-scripts";
-@@ -111,6 +126,7 @@ rec {
-       nix-prefetch-hg
-       nix-prefetch-svn
-       nix-prefetch-pijul
-+      nix-prefetch-torrent
-     ];
- 
-     meta = {
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index cddac4debbd9..5cb05d2e9a3e 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -9528,6 +9528,7 @@ with pkgs;
-     nix-prefetch-hg
-     nix-prefetch-pijul
-     nix-prefetch-svn
-+    nix-prefetch-torrent
-     nix-prefetch-scripts
-     ;
- 
+closes https://github.com/ngi-nix/projects/issues/2512
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/609334
+base-commit: c30abbac97413ab0a98a3ec0a11fc03e814fce3b
