@@ -1,46 +1,40 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "minksd" <minksd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] dux-calendar: 2.2.1 -> 2.2.2
-Date: Wed, 30 Dec 2026 23:49:00 +0000
-Message-ID: <609622.patch.191b3f39c22a@nixpkgs.nixlore.dev>
-In-Reply-To: <609622@nixpkgs.nixlore.dev>
-References: <609622@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] git-credential-oauth: 0.18.0 -> 0.19.0
+Date: Wed, 30 Dec 2026 23:50:33 +0000
+Message-ID: <608580.c8238496604@nixpkgs.nixlore.dev>
+In-Reply-To: <608580@nixpkgs.nixlore.dev>
+References: <608580@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609622/commits/191b3f39c22a74763c46ed8518f2aeb9d236d490
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608580#issuecomment-8238496604
+X-GitHub-Login: minksd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/du/dux-calendar/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+I'm sure that's the case. I thought I had built it separately and changed
+it but maybe I'm misremembering. I will try to check and update it when I'm
+back at my computer. Thanks for the heads up!
 
-diff --git a/pkgs/by-name/du/dux-calendar/package.nix b/pkgs/by-name/du/dux-calendar/package.nix
-index e6fa3211ac8f..7138a447a7c8 100644
---- a/pkgs/by-name/du/dux-calendar/package.nix
-+++ b/pkgs/by-name/du/dux-calendar/package.nix
-@@ -11,7 +11,7 @@
- 
- buildGo127Module (finalAttrs: {
-   pname = "dux-calendar";
--  version = "2.2.1";
-+  version = "2.2.2";
- 
-   __structuredAttrs = true;
- 
-@@ -20,12 +20,12 @@ buildGo127Module (finalAttrs: {
-     repo = "dux-calendar";
-     tag = "v${finalAttrs.version}";
-     fetchSubmodules = true;
--    hash = "sha256-AEk8m1ohz6RUCKsi4ggbSIAE9oeX3u95lDczeKjLwhc=";
-+    hash = "sha256-F+buZlmR6ajqagLafM4MB8eBD9SvzifUzC+V47kAmyc=";
-   };
- 
-   modRoot = "core";
- 
--  vendorHash = "sha256-N15SmKrJABfSvU4kfw9bhw7Jh9eQ9KafdHWxQ71wG6s=";
-+  vendorHash = "sha256-wxK8zVF97MeVIcx7DeB4f/q7dkxiA7LrTeWaadUyGxM=";
- 
-   subPackages = [ "cmd/dcal" ];
- 
+On Wed, Dec 30, 2026, 6:47 PM GalladeGuy ***@***.***> wrote:
+
+> *GalladeGuy* left a comment (NixOS/nixpkgs#608580)
+> <https://github.com/NixOS/nixpkgs/pull/608580#issuecomment-8238424785>
+>
+> Doesn't the hash need to be changed too?
+>
+> —
+> Reply to this email directly, view it on GitHub
+> <https://github.com/NixOS/nixpkgs/pull/608580?email_source=notifications_author&email_token=BFRADNKQQSEK5R2R3W32ZKL6AWHZXBFGORXXA2LDOOJYFJLWMFWHKZNHGQ2TIMRXGE3KI5DZOBS2U4TFOBXXG2LUN5ZHTAVFOZQWY5LFVI3TGMZXG42DMMZYGOSHI6LQMWSWS43TOVSYFJLWMFWHKZNKGYYTAMRWGU4DEMRXUR2HS4DFVRYHK3DML5ZGK4LVMVZXJKTBOR2HE2LCOV2GK444QKSXMYLMOVS2I5DSOVS2I3TBNVS3W5DIOJSWCZC7OBQXE5DJMNUXAYLOORPWCY3UNF3GS5DZQKSXMYLMOVS2I5DSOVS2I3TBNVS2453BORRWQX3BMN2GS5TJOR4YFJLWMFWHKZNMOB2WY3C7OJSXC5LFON2KI3TBNVS2W5DIOJSWCZC7OR4XAZMCUV3GC3DVMWUDCNJWGQYTQMRVURXGC3LFVBQWG5DPOJPWSZECUV3GC3DVMWUTEOJQGEZDEOBRHGSG4YLNMWUWQYLTL5WGCYTFNSBKK5TBNR2WLKJXGMYTOMZTHEZDHJDOMFWWLKLIMFZV63DBMJSWZAVFOZQWY5LFVE3TGMJXGM2TEMRSURXGC3LFVFUGC427NRQWEZLMQKSXMYLMOVS2UMJZGU2TANJYGA2TDJDOMFWWLKLIMFZV63DBMJSWZAVFOZQWY5LFVIYTSNJVGA2TQMBVGSSG4YLNMWUWQYLTL5WGCYTFNSBKK5TBNR2WLKRVGYYDSNJUG42DQONENZQW2ZNJNBQXGX3MMFRGK3ECUV3GC3DVMWVDQOBYG43DGNBTGMZKI3TBNVS2S2DBONPWYYLCMVWIFJLWMFWHKZNLGEZDEOBSGA3DSOBWG6SG4YLNMWUWQYLTL5WGCYTFNSWHG5LCNJSWG5C7OR4XAZNMJFZXG5LFINXW23LFNZ2KO5DSNFTWOZLSUZRXEZLBORSQ&notification_id=%2FNixOS%2Fnixpkgs%2Fpull%2F608580%23issuecomment-8238424785#issuecomment-8238424785>
+> or unsubscribe
+> <https://github.com/notifications/unsubscribe-auth/BFRADNNFFYUPTATAK67D3H36AWHZXBFGORXXA2LDOOJYFJLWMFWHKZNHGQ2TIMRXGE3KI5DZOBS2U4TFOBXXG2LUN5ZHTAVFOZQWY5LFVI3TGMZXG42DMMZYGOSHI6LQMWSWS43TOVSYFJLWMFWHKZNKGYYTAMRWGU4DEMRXUR2HS4DFVRYHK3DML5ZGK4LVMVZXJKTBOR2HE2LCOV2GK444QKSXMYLMOVS2I5DSOVS2I3TBNVS3W5DIOJSWCZC7OBQXE5DJMNUXAYLOORPWCY3UNF3GS5DZQKSXMYLMOVS2I5DSOVS2I3TBNVS2453BORRWQX3BMN2GS5TJOR4YFJLWMFWHKZNMOB2WY3C7OJSXC5LFON2KI3TBNVS2W5DIOJSWCZC7OR4XAZMCUV3GC3DVMWUDCNJWGQYTQMRVURXGC3LFVBQWG5DPOJPWSZECUV3GC3DVMWUTEOJQGEZDEOBRHGSG4YLNMWUWQYLTL5WGCYTFNSBKK5TBNR2WLKJXGMYTOMZTHEZDHJDOMFWWLKLIMFZV63DBMJSWZAVFOZQWY5LFVE3TGMJXGM2TEMRSURXGC3LFVFUGC427NRQWEZLMQKSXMYLMOVS2UMJZGU2TANJYGA2TDJDOMFWWLKLIMFZV63DBMJSWZAVFOZQWY5LFVIYTSNJVGA2TQMBVGSSG4YLNMWUWQYLTL5WGCYTFNSBKK5TBNR2WLKRVGYYDSNJUG42DQONENZQW2ZNJNBQXGX3MMFRGK3ECUV3GC3DVMWVDQOBYG43DGNBTGMZKI3TBNVS2S2DBONPWYYLCMVWIFJLWMFWHKZNLGEZDEOBSGA3DSOBWG6SG4YLNMWUWQYLTL5WGCYTFNSWHG5LCNJSWG5C7OR4XAZNMJFZXG5LFINXW23LFNZ2KO5DSNFTWOZLSUZRXEZLBORSQ>
+> .
+> You are receiving this email because you authored the thread.
+>
+> Triage notifications on the go with GitHub Mobile for iOS
+> <https://apps.apple.com/app/apple-store/id1477376905?ct=notification-email&mt=8&pt=524675>
+> or Android
+> <https://play.google.com/store/apps/details?id=com.github.android&referrer=utm_campaign%3Dnotification-email%26utm_medium%3Demail%26utm_source%3Dgithub>
+> .
+>
+>
