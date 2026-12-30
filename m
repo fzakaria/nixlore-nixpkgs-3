@@ -1,66 +1,52 @@
-From: "taranarmo" <taranarmo@users.noreply.github.com>
+From: "Sergei Volkov" <taranarmo@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] julia_113: fix aarch64-linux build
-Date: Wed, 30 Dec 2026 15:46:28 +0000
-Message-ID: <609479@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] julia_113: fix aarch64-linux build
+Date: Wed, 30 Dec 2026 15:46:29 +0000
+Message-ID: <609479.patch.68bffbc3ec46@nixpkgs.nixlore.dev>
+In-Reply-To: <609479@nixpkgs.nixlore.dev>
+References: <609479@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609479
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609479/commits/68bffbc3ec46814ee54dabaa34c15f4ab126585b
 X-GitHub-Login: taranarmo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes the `julia_113` build failure on `aarch64-linux` where linking `libLLVM.so.20.1jl` fails with undefined references to GCC's AArch64 outline-atomics helpers (`__aarch64_ldadd4_acq_rel`, `__aarch64_swp1_acq_rel`, `__aarch64_cas4_acq_rel`, etc.).
+Backport the USE_BINARYBUILDER_CSL=0 hunk of JuliaLang/julia#61948
+(fixing JuliaLang/julia#61824), which was missed when #61652 was
+backported to release-1.13. Copying GCC's libgcc_s.so linker script
+(GROUP ( libgcc_s.so.1 -lgcc )) instead of symlinking libgcc_s.so.1
+prevents -L$(build_shlibdir) in deps/llvm.mk from shadowing it and
+dropping static libgcc.a (and its AArch64 outline-atomics helpers) when
+linking libLLVM.so.20.1jl and libjulia-codegen.so.
 
-### Root cause
-
-When `JuliaLang/julia#61652` was backported to `release-1.13`, `deps/csl.mk` started creating a plain symlink `usr/lib/julia/libgcc_s.so -> libgcc_s.so.1`. Because `deps/llvm.mk` passes `-L$(build_shlibdir)`, this symlink shadowed GCC's real `libgcc_s.so` linker script (`GROUP ( libgcc_s.so.1 -lgcc )`), so static `libgcc.a` was no longer pulled in when linking shared libraries.
-
-Upstream fixed this in https://github.com/JuliaLang/julia/pull/61948 (resolving https://github.com/JuliaLang/julia/issues/61824), but it was not backported to `release-1.13`.
-
-This PR fetches only the `USE_BINARYBUILDER_CSL=0` hunk (`includes = [ "deps/csl.mk" ]; hunks = [ 1 ];`) because hunk 2 updates the BinaryBuilder branch and conflicts with `JuliaLang/julia#63085` on `release-1.13`.
-
-### Verification done so far
-
-- `nixfmt --check pkgs/development/compilers/julia/default.nix`
-- Dry-run applied the fetched patch cleanly against `v1.13.4`'s `deps/csl.mk`
-- Evaluated `julia_113` on `x86_64-linux`, `aarch64-linux`, and `aarch64-darwin`
-- Verified `julia_112` `.drv` hashes are unchanged vs `master`
-- Testing `aarch64-linux` build via `nixpkgs-review-gha` before marking ready for review
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+Assisted-by: Antigravity (Gemini Neon)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/609479
-base-commit: 0966d94dfb3e7065ad558e66e1f5f4cb2ddc532e
+ pkgs/development/compilers/julia/default.nix | 14 ++++++++++++++
+ 1 file changed, 14 insertions(+)
+
+diff --git a/pkgs/development/compilers/julia/default.nix b/pkgs/development/compilers/julia/default.nix
+index 50aa8333538a..9e86eb163c30 100644
+--- a/pkgs/development/compilers/julia/default.nix
++++ b/pkgs/development/compilers/julia/default.nix
+@@ -164,6 +164,20 @@ in
+           # On Linux in the Nix sandbox, intermediate build tools like llvm-min-tblgen
+           # need build_shlibdir in RPATH to find bundled libz/libzstd during LLVM compilation.
+           ./patches/1.13/0001-llvm-zlib-rpath.patch
++          # Copy GCC's libgcc_s.so linker script (GROUP ( libgcc_s.so.1 -lgcc ))
++          # instead of symlinking libgcc_s.so.1, which shadowed the linker script
++          # when deps/llvm.mk passed -L$(build_shlibdir) and broke aarch64-linux
++          # linking with undefined outline-atomics symbols (__aarch64_ldadd*, etc.).
++          # Upstream fix (USE_BINARYBUILDER_CSL=0 hunk; hunk 2 is for BinaryBuilder
++          # and conflicts with JuliaLang/julia#63085 on release-1.13):
++          # https://github.com/JuliaLang/julia/pull/61948
++          # https://github.com/JuliaLang/julia/issues/61824
++          (fetchpatch2 {
++            url = "https://github.com/JuliaLang/julia/commit/cc9d28606f806a0751b81ffb9848e5410b3b36ca.patch";
++            includes = [ "deps/csl.mk" ];
++            hunks = [ 1 ];
++            hash = "sha256-BeBfG4v6hhmiQV0Ln/nGDwLEwufVDjwZiggZgfziJSU=";
++          })
+         ];
+       })
+       (
