@@ -1,15 +1,15 @@
-From: "ncfavier" <ncfavier@users.noreply.github.com>
+From: "Jerryx0709" <Jerryx0709@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] steam: unset GDK_PIXBUF_MODULE_FILE
+Subject: Re: [PATCH 0/1] python3.pkgs.sh: disable two more tests
 Date: Wed, 30 Dec 2026 23:13:43 +0000
-Message-ID: <609586.c8237663802@nixpkgs.nixlore.dev>
-In-Reply-To: <609586@nixpkgs.nixlore.dev>
-References: <609586@nixpkgs.nixlore.dev>
+Message-ID: <609597.c8237663601@nixpkgs.nixlore.dev>
+In-Reply-To: <609597@nixpkgs.nixlore.dev>
+References: <609597@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609586#issuecomment-8237663802
-X-GitHub-Login: ncfavier
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609597#issuecomment-8237663601
+X-GitHub-Login: Jerryx0709
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looksn't like it: https://gist.github.com/ncfavier/31076b17b1b8652f7fc563079764ea1b
+Could you share the tracebacks?
