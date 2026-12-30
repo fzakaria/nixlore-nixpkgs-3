@@ -1,28 +1,28 @@
 From: "ambroisie" <ambroisie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] unpackerr: 0.16.1 -> 1.1.1, nixos/unpackerr: configure via environment variables
-Date: Wed, 30 Dec 2026 10:13:49 +0000
-Message-ID: <581672.rc5096784906@nixpkgs.nixlore.dev>
-In-Reply-To: <581672.patch.e79974aad11a@nixpkgs.nixlore.dev>
-References: <581672@nixpkgs.nixlore.dev> <581672.patch.e79974aad11a@nixpkgs.nixlore.dev>
+Date: Wed, 30 Dec 2026 10:18:30 +0000
+Message-ID: <581672.rc5096828185@nixpkgs.nixlore.dev>
+In-Reply-To: <581672.patch.f8c005a10756@nixpkgs.nixlore.dev>
+References: <581672@nixpkgs.nixlore.dev> <581672.patch.f8c005a10756@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581672#discussion_r5096784906
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581672#discussion_r5096828185
 X-GitHub-Login: ambroisie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261230101349.I05c1yMn1pCgLblPhUC8lIx4WMfOFaglqf1RE3bjS34@z>
+Message-ID: <20261230101830.jikX83uQXgZk9Zrjrno_L78JSde0g18M8kPqMuyJ1s8@z>
 
-> diff --git a/pkgs/by-name/un/unpackerr/package.nix b/pkgs/by-name/un/unpackerr/package.nix
-> @@ -29,12 +36,48 @@ buildGo127Module (finalAttrs: {
+> diff --git a/nixos/modules/services/misc/unpackerr.nix b/nixos/modules/services/misc/unpackerr.nix
+> @@ -67,15 +121,16 @@ in
 > [...]
-> +      '';
-> +    };
-> +
->      tests = { inherit (nixosTests) unpackerr; };
-> -    updateScript = nix-update-script { };
-> +
-> +    updateScript = nix-update-script {
-> +      extraArgs = lib.cli.toCommandLineGNU { } { subpackage = "frontend"; };
+>            Group = cfg.group;
+>            ExecReload = "${getExe' pkgs.coreutils "kill"} -HUP $MAINPID";
+> -          ExecStart = utils.escapeSystemdExecArgs [
+> -            (getExe cfg.package)
+> -            "--config=${configFile}"
+> -          ];
+> +          ExecStart = "${getExe cfg.package} ${
+> +            toCommandLineShellGNU { } { config = "%S/%N/unpackerr.toml"; }
 
-Nit: not usually spelled this way 🤷.
+Nit: similarly, this is a longer spelling of something that would probably be simpler if written explicitly.
