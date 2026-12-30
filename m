@@ -1,40 +1,53 @@
 From: "Sergei Volkov" <taranarmo@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] julia: match upstream JULIA_CPU_TARGET on aarch64-darwin
-Date: Wed, 30 Dec 2026 20:43:47 +0000
-Message-ID: <609567.patch.2ad9710133af@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] julia_113: fix aarch64-linux build
+Date: Wed, 30 Dec 2026 20:43:48 +0000
+Message-ID: <609567.patch.cedd030b457d@nixpkgs.nixlore.dev>
 In-Reply-To: <609567@nixpkgs.nixlore.dev>
 References: <609567@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609567/commits/2ad9710133afa50159fb43b6533a165f07ab22f7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609567/commits/cedd030b457d9289d31a8c150fa68020e326ab00
 X-GitHub-Login: taranarmo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261230204347.T1v15L6ct7TQgz6xlKqOnH7bAPpLIWV7OHcB7meC7lA@z>
 
-Upstream JuliaCI/julia-buildkite (utilities/build_envs.sh) builds generic;apple-m1,clone_all on macOS rather than the 6 Linux AArch64 server targets (cortex-a57, thunderx2t99, carmel, neoverse-512tvb). Matching it avoids unnecessary sysimage compilation time and memory usage on aarch64-darwin.
+Backport the USE_BINARYBUILDER_CSL=0 hunk of JuliaLang/julia#61948
+(fixing JuliaLang/julia#61824), which was missed when
+JuliaLang/julia#61652 was backported to release-1.13. Copying GCC's
+libgcc_s.so linker script (GROUP ( libgcc_s.so.1 -lgcc )) instead of
+symlinking libgcc_s.so.1 prevents -L$(build_shlibdir) in deps/llvm.mk
+from shadowing it and dropping static libgcc.a (and its AArch64
+outline-atomics helpers) when linking libLLVM.so.20.1jl and
+libjulia-codegen.so.
 
 Assisted-by: Antigravity (Gemini Neon)
 ---
- pkgs/development/compilers/julia/generic.nix | 7 ++++++-
- 1 file changed, 6 insertions(+), 1 deletion(-)
+ pkgs/development/compilers/julia/default.nix | 14 ++++++++++++++
+ 1 file changed, 14 insertions(+)
 
-diff --git a/pkgs/development/compilers/julia/generic.nix b/pkgs/development/compilers/julia/generic.nix
-index 2914a1d1c1c9..8db7d8d26211 100644
---- a/pkgs/development/compilers/julia/generic.nix
-+++ b/pkgs/development/compilers/julia/generic.nix
-@@ -143,7 +143,12 @@ stdenv.mkDerivation (finalAttrs: {
-     "OPENBLAS_DYNAMIC_ARCH=1"
-   ]
-   ++ lib.optionals stdenv.hostPlatform.isAarch64 [
--    "JULIA_CPU_TARGET=generic;cortex-a57;thunderx2t99;carmel,clone_all;apple-m1,base(3);neoverse-512tvb,base(3)"
-+    (
-+      if stdenv.hostPlatform.isDarwin then
-+        "JULIA_CPU_TARGET=generic;apple-m1,clone_all"
-+      else
-+        "JULIA_CPU_TARGET=generic;cortex-a57;thunderx2t99;carmel,clone_all;apple-m1,base(3);neoverse-512tvb,base(3)"
-+    )
-   ];
- 
-   postInstall = ''
+diff --git a/pkgs/development/compilers/julia/default.nix b/pkgs/development/compilers/julia/default.nix
+index 50aa8333538a..bbaf055c9b9c 100644
+--- a/pkgs/development/compilers/julia/default.nix
++++ b/pkgs/development/compilers/julia/default.nix
+@@ -164,6 +164,20 @@ in
+           # On Linux in the Nix sandbox, intermediate build tools like llvm-min-tblgen
+           # need build_shlibdir in RPATH to find bundled libz/libzstd during LLVM compilation.
+           ./patches/1.13/0001-llvm-zlib-rpath.patch
++          # Copy GCC's libgcc_s.so linker script (GROUP ( libgcc_s.so.1 -lgcc ))
++          # instead of symlinking libgcc_s.so.1, which shadowed the linker script
++          # when deps/llvm.mk passed -L$(build_shlibdir) and broke aarch64-linux
++          # linking with undefined outline-atomics symbols (__aarch64_ldadd*, etc.).
++          # Upstream fix (USE_BINARYBUILDER_CSL=0 hunk; hunk 2 is for BinaryBuilder
++          # and conflicts with JuliaLang/julia#63085 on release-1.13):
++          # https://github.com/JuliaLang/julia/pull/61948
++          # https://github.com/JuliaLang/julia/issues/61824
++          (fetchpatch2 {
++            url = "https://github.com/JuliaLang/julia/commit/cc9d28606f806a0751b81ffb9848e5410b3b36ca.patch?full_index=1";
++            includes = [ "deps/csl.mk" ];
++            hunks = [ 1 ];
++            hash = "sha256-UfoG7cu9zjRoXsPBkQ6kw/C04f8EHswcNQ5HPL1hx2w=";
++          })
+         ];
+       })
+       (
