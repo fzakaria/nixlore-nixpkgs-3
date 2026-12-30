@@ -1,17 +1,53 @@
-From: "alejandro-angulo" <alejandro-angulo@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.python-roborock: 7.26.1 -> 7.41.0
-Date: Wed, 30 Dec 2026 20:25:07 +0000
-Message-ID: <608326.c8233621218@nixpkgs.nixlore.dev>
-In-Reply-To: <608326@nixpkgs.nixlore.dev>
-References: <608326@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.turbohtml: 1.18.2 -> 1.19.0
+Date: Wed, 30 Dec 2026 20:27:14 +0000
+Message-ID: <609561@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608326#issuecomment-8233621218
-X-GitHub-Login: alejandro-angulo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609561
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@dotlambda I updated the PR to drop the patch on the snapshots and instead removed the `pythonRelaxDeps` list. I took a look at the home assistant project in this repo and noticed there was an earlier PR to perform this update (I missed this earlier :grimacing: ) https://github.com/NixOS/nixpkgs/pull/603555 . Unsure if I should close this PR and we instead get the existing PR updated or if I should leave this one open.
+Diff: https://github.com/tox-dev/turbohtml/compare/1.18.2...1.19.0
 
-@Allsimon thanks for getting that PR merged upstream :tada:
+Changelog: https://github.com/tox-dev/turbohtml/blob/1.19.0/docs/changelog.rst
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/609561
+base-commit: 63167b9a8646c0db33bd6906fe57e5f791022ec5
