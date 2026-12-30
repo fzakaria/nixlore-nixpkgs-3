@@ -1,36 +1,24 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mtools: 4.0.50 -> 4.0.51
-Date: Wed, 30 Dec 2026 20:41:38 +0000
-Message-ID: <609565.patch.6ee024142c3f@nixpkgs.nixlore.dev>
-In-Reply-To: <609565@nixpkgs.nixlore.dev>
-References: <609565@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport staging-next-26.11] harfbuzz: disable harfbust shape test on CoreText
+Date: Wed, 30 Dec 2026 20:41:52 +0000
+Message-ID: <609566@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609565/commits/6ee024142c3f66daaaba6fd6afa61fded29e50b3
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609566
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/mt/mtools/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `staging-next-26.11`, triggered by a label in #609544.
 
-diff --git a/pkgs/by-name/mt/mtools/package.nix b/pkgs/by-name/mt/mtools/package.nix
-index 083aa524c362..158b49737cac 100644
---- a/pkgs/by-name/mt/mtools/package.nix
-+++ b/pkgs/by-name/mt/mtools/package.nix
-@@ -8,11 +8,11 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "mtools";
--  version = "4.0.50";
-+  version = "4.0.51";
- 
-   src = fetchurl {
-     url = "mirror://gnu/mtools/mtools-${finalAttrs.version}.tar.bz2";
--    hash = "sha256-86WObPwmNLA8JARCVI47ABA2kjV6/Cjh5xBHRN1keLU=";
-+    hash = "sha256-V3Hh1AD/dU/Mttsx0saebCRu9IxCfxM4hEdH7IXqpbA=";
-   };
- 
-   outputs = [
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/609566
+base-commit: e88d3bb429dde0b618dd524f3eb303b36f915da7
