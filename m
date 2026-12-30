@@ -1,33 +1,24 @@
-From: =?utf-8?q?=C4=B0lkecan_Bozdo=C4=9Fan?= <ilkecan@protonmail.com>
+From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/6] vulkan-tools: add ilkecan to maintainers
-Date: Mon, 21 Dec 2026 12:26:30 +0000
-Message-ID: <605492.patch.8984028cd88b@nixpkgs.nixlore.dev>
-In-Reply-To: <605492@nixpkgs.nixlore.dev>
-References: <605492@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.google-auth: 2.57.0 -> 2.63.7
+Date: Wed, 30 Dec 2026 06:50:36 +0000
+Message-ID: <584613.c8212788150@nixpkgs.nixlore.dev>
+In-Reply-To: <584613@nixpkgs.nixlore.dev>
+References: <584613@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605492/commits/8984028cd88b46975c3dbe5a5ee859da452e5f89
-X-GitHub-Login: ilkecan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584613#issuecomment-8212788150
+X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261230065036.0fJRopIDIlRG5Z2diGTdzoi1PJBjGShAXG4IMrylXh4@z>
 
----
- pkgs/by-name/vu/vulkan-tools/package.nix | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+IDK what's wrong with GitHub actions recently. nixpkgs-review-gha jobs often get canceled mid-run.
 
-diff --git a/pkgs/by-name/vu/vulkan-tools/package.nix b/pkgs/by-name/vu/vulkan-tools/package.nix
-index 0b0cc317a5ea..9f22ad6344ef 100644
---- a/pkgs/by-name/vu/vulkan-tools/package.nix
-+++ b/pkgs/by-name/vu/vulkan-tools/package.nix
-@@ -128,6 +128,9 @@ stdenv.mkDerivation (finalAttrs: {
-     changelog = "https://github.com/KhronosGroup/Vulkan-Tools/releases/tag/${finalAttrs.src.tag}";
-     platforms = lib.platforms.unix;
-     license = lib.licenses.asl20;
--    maintainers = [ lib.maintainers.ralith ];
-+    maintainers = with lib.maintainers; [
-+      ralith
-+      ilkecan
-+    ];
-   };
- })
+Could someone help run nixpkgs-review, ideally on some different platforms?
+
+```bash
+nixpkgs-review pr 584613 --package-regex="python31[345]Packages.google-auth"
+```
+
+(You may want to provide `GITHUB_TOKEN` to use the CI eval result artifacts.)
