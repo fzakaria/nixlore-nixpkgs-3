@@ -1,34 +1,27 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "coolcuber" <coolcuber@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] epic-games-launcher: 0.136.1 -> 0.139.0
-Date: Wed, 30 Dec 2026 03:21:39 +0000
-Message-ID: <608211.c8208503681@nixpkgs.nixlore.dev>
-In-Reply-To: <608211@nixpkgs.nixlore.dev>
-References: <608211@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sage: 10.9 -> 10.10
+Date: Wed, 30 Dec 2026 03:21:55 +0000
+Message-ID: <597062.rc5093890662@nixpkgs.nixlore.dev>
+In-Reply-To: <597062.rc5092091731@nixpkgs.nixlore.dev>
+References: <597062@nixpkgs.nixlore.dev> <597062.rc5092091731@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608211#issuecomment-8208503681
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597062#discussion_r5093890662
+X-GitHub-Login: coolcuber
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+> diff --git a/pkgs/by-name/sa/sage/sage-src.nix b/pkgs/by-name/sa/sage/sage-src.nix
+> @@ -129,61 +102,18 @@ stdenv.mkDerivation (finalAttrs: {
+> [...]
+> +    # Arch patch to deal with new warning in highs-1.16
+>      (fetchpatch2 {
+> -      name = "maxima-5.49-update.patch";
+> -      url = "https://raw.githubusercontent.com/void-linux/void-packages/f8951eacbdc6538af3330d17d5587a0c208ab349/srcpkgs/sagemath/patches/40679-Update_to_maxima_5.49.patch";
+> -      hash = "sha256-n6YSVNomLM7f5kRAGzhijag8QnlXxKJz9RHFLVtZpdk=";
+> +      url = "https://gitlab.archlinux.org/archlinux/packaging/packages/sagemath/-/raw/328483f581871f59ecb9e4e38b15199aab1fd960/highs-1.16.patch";
+> +      hash = "sha256-41JUbjEIPV8MrCrf3k5ceBKfomeacDPqppbth5eE69U=";
+>      })
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`f30609a`](https://github.com/Defelo/nixpkgs-review-gha/commit/f30609a21623c2f1c38db22c75e1982bf927f2fd))
-
-Command: `nixpkgs-review pr 608211`
-Commit: [`7781c66e61b5796223d5a48649e377fccaaa10a5`](https://github.com/NixOS/nixpkgs/commit/7781c66e61b5796223d5a48649e377fccaaa10a5) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/7781c66e61b5796223d5a48649e377fccaaa10a5..pull/608211/head))
-Merge: [`644d67b9189b1e84e55aecda05bbfece8000de3e`](https://github.com/NixOS/nixpkgs/commit/644d67b9189b1e84e55aecda05bbfece8000de3e)
-
-Triggered by @keenanweaver (37268985)
-Logs: https://github.com/keenanweaver/nixpkgs-review-gha/actions/runs/52669958808/attempts/1
-
----
-### `x86_64-linux`
-:white_check_mark: 1 package built:
-
-- epic-games-launcher
-
----
-### `aarch64-linux`
-:white_check_mark: *No rebuilds*
+Written in order :sweat_smile:
