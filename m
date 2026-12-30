@@ -1,54 +1,120 @@
-From: "taranarmo" <taranarmo@users.noreply.github.com>
+From: "Sergei Volkov" <taranarmo@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] julia: move full testsuite to passthru.tests and bound build/test resources
-Date: Wed, 30 Dec 2026 20:43:44 +0000
-Message-ID: <609567@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] julia: move full testsuite to passthru.tests
+Date: Wed, 30 Dec 2026 20:43:45 +0000
+Message-ID: <609567.patch.87d4c40d15ed@nixpkgs.nixlore.dev>
+In-Reply-To: <609567@nixpkgs.nixlore.dev>
+References: <609567@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609567
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609567/commits/87d4c40d15ede2403552be3ee73407280b4a6ac2
 X-GitHub-Login: taranarmo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Improves Julia source build times, determinism, and memory usage on CI runners (e.g. 16 GiB GitHub Actions runners):
+Running Julia's full ~70M-test runtests.jl suite during installCheckPhase
+adds 2-3+ hours per build on 4-core CI runners and frequently fails on
+unrelated flaky tests (e.g. gc.jl forced full sweep checks) or hits CI
+timeouts when building multiple versions.
 
-- move the full `runtests.jl` suite from `installCheckPhase` to `passthru.tests.testsuite` and keep a fast smoke check in `installCheckPhase` (enabled on all platforms including Darwin)
-- bound `passthru.tests.testsuite` workers to `NIX_BUILD_CORES` via `JULIA_CPU_THREADS` and set `JULIA_TEST_MAXRSS_MB=2048`
-- bound `JULIA_IMAGE_THREADS` during sysimage build (`1` on aarch64, `2` elsewhere) to avoid OOM kills during `sysbase-o.a` on 16 GiB aarch64 builders
+Keep a fast deterministic smoke check in installCheckPhase (now enabled
+on all platforms including Darwin) and move the full runtests.jl suite
+to passthru.tests.testsuite so it can still be run explicitly via
+`julia.tests.testsuite` or `nixpkgs-review --tests`.
 
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://nixos.org/manual/nixos/unstable/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+Assisted-by: Antigravity (Gemini Neon)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/609567
-base-commit: 573a735c1532754ab63bb8b38c338911e3f0e4d7
+ pkgs/development/compilers/julia/generic.nix | 52 +++++++++++++-------
+ 1 file changed, 35 insertions(+), 17 deletions(-)
+
+diff --git a/pkgs/development/compilers/julia/generic.nix b/pkgs/development/compilers/julia/generic.nix
+index 1ce1a561f986..f95a475abc0d 100644
+--- a/pkgs/development/compilers/julia/generic.nix
++++ b/pkgs/development/compilers/julia/generic.nix
+@@ -25,6 +25,7 @@
+   unzip,
+   ncurses,
+   curl,
++  runCommand,
+ }:
+ 
+ let
+@@ -62,7 +63,7 @@ let
+   ];
+ in
+ 
+-stdenv.mkDerivation rec {
++stdenv.mkDerivation (finalAttrs: {
+   pname = "julia";
+ 
+   inherit version patches;
+@@ -163,31 +164,48 @@ stdenv.mkDerivation rec {
+     codesign -s - --force --entitlements ./contrib/mac/app/Entitlements.plist $out/bin/julia
+   '';
+ 
+-  # tests are flaky for aarch64-linux on hydra
+-  # some tests not working on aarch64-darwin for unrelated reasons
+-  doInstallCheck =
+-    stdenv.hostPlatform.isLinux
+-    && (lib.versionAtLeast version "1.10" || !stdenv.hostPlatform.isAarch64);
++  doInstallCheck = true;
+ 
+   preInstallCheck = ''
+-    export JULIA_TEST_USE_MULTIPLE_WORKERS="true"
+-    # Some tests require read/write access to $HOME.
+-    # And $HOME cannot be equal to $TMPDIR as it causes test failures
+     export HOME=$(mktemp -d)
+   '';
+ 
+   installCheckPhase = ''
+     runHook preInstallCheck
+-    # Command lifted from `test/Makefile`.
+-    $out/bin/julia \
+-      --check-bounds=yes \
+-      --startup-file=no \
+-      --depwarn=error \
+-      $out/share/julia/test/runtests.jl \
+-      --skip internet_required ${toString skip_tests}
++    $out/bin/julia --startup-file=no -e '
++      using Test, LinearAlgebra, Dates, SHA
++      @test 1 + 1 == 2
++      @test det([1.0 2.0; 3.0 4.0]) ≈ -2.0
++      @test Dates.year(Date(2026, 1, 1)) == 2026
++      @test length(sha256("julia")) == 32
++    '
+     runHook postInstallCheck
+   '';
+ 
++  passthru.tests = {
++    testsuite =
++      runCommand "julia-${version}-testsuite"
++        {
++          nativeBuildInputs = [ finalAttrs.finalPackage ];
++          # Tests are flaky on aarch64-darwin for unrelated reasons
++          meta.platforms = lib.platforms.linux;
++        }
++        ''
++          export JULIA_TEST_USE_MULTIPLE_WORKERS="true"
++          # Some tests require read/write access to $HOME.
++          # And $HOME cannot be equal to $TMPDIR as it causes test failures
++          export HOME=$(mktemp -d)
++          # Command lifted from `test/Makefile`.
++          julia \
++            --check-bounds=yes \
++            --startup-file=no \
++            --depwarn=error \
++            ${finalAttrs.finalPackage}/share/julia/test/runtests.jl \
++            --skip internet_required ${toString skip_tests}
++          touch $out
++        '';
++  };
++
+   dontStrip = true;
+ 
+   enableParallelBuilding = true;
+@@ -218,4 +236,4 @@ stdenv.mkDerivation rec {
+     ];
+   }
+   // extraMeta;
+-}
++})
