@@ -1,81 +1,112 @@
-From: "attilaolah" <attilaolah@users.noreply.github.com>
+From: "r-ryantm" <r-ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.fastmcp: 3.4.7 -> 3.4.18
-Date: Wed, 30 Dec 2026 14:27:57 +0000
-Message-ID: <609134.c8224009961@nixpkgs.nixlore.dev>
-In-Reply-To: <609134@nixpkgs.nixlore.dev>
-References: <609134@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] genann: 1.1.1 -> 1.2.0
+Date: Wed, 30 Dec 2026 14:34:02 +0000
+Message-ID: <609456@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609134#issuecomment-8224009961
-X-GitHub-Login: attilaolah
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609456
+X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261230142757.LFSY6jCAycfSd1SPI2-LxQip5MLlpXYj4B5z9R8hGMQ@z>
 
-Traceback
-<pre>`
-python3.14-fastmcp-3.4.18> =================================== FAILURES ===================================
-python3.14-fastmcp-3.4.18> _ TestSSEMessageEndpoint.test_rejects_unlisted_host_or_origin_for_open_session[headers0-421] _
-python3.14-fastmcp-3.4.18> [gw4] darwin -- Python 3.14.11 /nix/store/xbqiskk9nqbql6vjy53jdvvn04nda3ay-python3-3.14.11/bin/python3.14
-python3.14-fastmcp-3.4.18>
-python3.14-fastmcp-3.4.18> self = <tests.server.http.test_sse_host_origin_protection.TestSSEMessageEndpoint object at 0x1128c4e10>
-python3.14-fastmcp-3.4.18> protected_url = 'http://127.0.0.1:51867/sse'
-python3.14-fastmcp-3.4.18> headers = {'host': 'other.example'}, expected_status = 421
-python3.14-fastmcp-3.4.18>
-python3.14-fastmcp-3.4.18>     @pytest.mark.parametrize(
-python3.14-fastmcp-3.4.18>         ("headers", "expected_status"),
-python3.14-fastmcp-3.4.18>         [
-python3.14-fastmcp-3.4.18>             (OTHER_HOST, 421),
-python3.14-fastmcp-3.4.18>             (OTHER_ORIGIN, 403),
-python3.14-fastmcp-3.4.18>         ],
-python3.14-fastmcp-3.4.18>     )
-python3.14-fastmcp-3.4.18>     async def test_rejects_unlisted_host_or_origin_for_open_session(
-python3.14-fastmcp-3.4.18>         self,
-python3.14-fastmcp-3.4.18>         protected_url: str,
-python3.14-fastmcp-3.4.18>         headers: dict[str, str],
-python3.14-fastmcp-3.4.18>         expected_status: int,
-python3.14-fastmcp-3.4.18>     ):
-python3.14-fastmcp-3.4.18>         async with _sse_session(protected_url) as message_url:
-python3.14-fastmcp-3.4.18>             status = await _post_status(message_url, headers)
-python3.14-fastmcp-3.4.18>             default_status = await _post_status(message_url, {})
-python3.14-fastmcp-3.4.18>
-python3.14-fastmcp-3.4.18>         assert status == expected_status
-python3.14-fastmcp-3.4.18> >       assert default_status == 202
-python3.14-fastmcp-3.4.18> E       assert 404 == 202
-python3.14-fastmcp-3.4.18>
-python3.14-fastmcp-3.4.18> tests/server/http/test_sse_host_origin_protection.py:169: AssertionError
-python3.14-fastmcp-3.4.18> ------------------------------ Captured log call -------------------------------
-python3.14-fastmcp-3.4.18> WARNING  mcp.server.sse:sse.py:267 Could not find session for ID: d740f5d5-cb68-44f9-9eb2-c5b16798ec7c
-python3.14-fastmcp-3.4.18> _ TestSSEMessageEndpoint.test_rejects_unlisted_host_or_origin_for_open_session[headers1-403] _
-python3.14-fastmcp-3.4.18> [gw4] darwin -- Python 3.14.11 /nix/store/xbqiskk9nqbql6vjy53jdvvn04nda3ay-python3-3.14.11/bin/python3.14
-python3.14-fastmcp-3.4.18>
-python3.14-fastmcp-3.4.18> self = <tests.server.http.test_sse_host_origin_protection.TestSSEMessageEndpoint object at 0x1128c4f50>
-python3.14-fastmcp-3.4.18> protected_url = 'http://127.0.0.1:51879/sse'
-python3.14-fastmcp-3.4.18> headers = {'origin': 'https://other.example'}, expected_status = 403
-python3.14-fastmcp-3.4.18>
-python3.14-fastmcp-3.4.18>     @pytest.mark.parametrize(
-python3.14-fastmcp-3.4.18>         ("headers", "expected_status"),
-python3.14-fastmcp-3.4.18>         [
-python3.14-fastmcp-3.4.18>             (OTHER_HOST, 421),
-python3.14-fastmcp-3.4.18>             (OTHER_ORIGIN, 403),
-python3.14-fastmcp-3.4.18>         ],
-python3.14-fastmcp-3.4.18>     )
-python3.14-fastmcp-3.4.18>     async def test_rejects_unlisted_host_or_origin_for_open_session(
-python3.14-fastmcp-3.4.18>         self,
-python3.14-fastmcp-3.4.18>         protected_url: str,
-python3.14-fastmcp-3.4.18>         headers: dict[str, str],
-python3.14-fastmcp-3.4.18>         expected_status: int,
-python3.14-fastmcp-3.4.18>     ):
-python3.14-fastmcp-3.4.18>         async with _sse_session(protected_url) as message_url:
-python3.14-fastmcp-3.4.18>             status = await _post_status(message_url, headers)
-python3.14-fastmcp-3.4.18>             default_status = await _post_status(message_url, {})
-python3.14-fastmcp-3.4.18>
-python3.14-fastmcp-3.4.18>         assert status == expected_status
-python3.14-fastmcp-3.4.18> >       assert default_status == 202
-python3.14-fastmcp-3.4.18> E       assert 404 == 202
-python3.14-fastmcp-3.4.18>
-python3.14-fastmcp-3.4.18> tests/server/http/test_sse_host_origin_protection.py:169: AssertionError
-`</pre>
+Automatic update generated by [nixpkgs-update](https://github.com/NixOS/nixpkgs-update) tools. This update was made based on information from https://github.com/codeplea/genann/releases.
 
-@Malix-Labs  ☝️
+meta.description for genann is: Simple neural network library in ANSI C
+
+meta.homepage for genann is: https://github.com/codeplea/genann
+
+###### Updates performed
+- Version update
+
+###### To inspect upstream changes
+
+- [Release on GitHub](https://github.com/codeplea/genann/releases/tag/v1.2.0)
+
+- [Compare changes on GitHub](https://github.com/codeplea/genann/compare/v1.1.1...v1.2.0)
+
+###### Impact
+
+**Checks done**
+
+---
+
+- built on NixOS
+- The tests defined in `passthru.tests`, if any, passed
+- found 1.2.0 in filename of file in /nix/store/3vs7ymkz0752jgcywc8xmgavpssng14g-genann-1.2.0
+
+---
+
+**Rebuild report** (if merged into master) (click to expand)
+```
+21 total rebuild path(s)
+
+2 package rebuild(s)
+
+First fifty rebuilds by attrpath
+
+genann
+```
+**Instructions to test this update** (click to expand)
+---
+
+Either **download from the cache**:
+```
+nix-store -r /nix/store/3vs7ymkz0752jgcywc8xmgavpssng14g-genann-1.2.0 \
+  --option binary-caches 'https://cache.nixos.org/ https://nixpkgs-update-cache.nixos.org/' \
+  --option trusted-public-keys '
+  nixpkgs-update-cache.nixos.org-1:U8d6wiQecHUPJFSqHN9GSSmNkmdiFW7GW7WNAnHW0SM=
+  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+  '
+```
+(The nixpkgs-update cache is only trusted for this store-path realization.)
+For the cached download to work, your user must be in the `trusted-users` list or you can use `sudo` since root is effectively trusted.
+
+Or, **build yourself**:
+```
+nix-build -A genann https://github.com/r-ryantm/nixpkgs/archive/d2802cb0e9011762b04cbf29fb4057c19fe17319.tar.gz
+```
+Or:
+```
+nix build github:r-ryantm/nixpkgs/d2802cb0e9011762b04cbf29fb4057c19fe17319#genann
+```
+After you've downloaded or built it, look at the files and if there are any, run the binaries:
+```
+ls -la /nix/store/3vs7ymkz0752jgcywc8xmgavpssng14g-genann-1.2.0
+ls -la /nix/store/3vs7ymkz0752jgcywc8xmgavpssng14g-genann-1.2.0/bin
+```
+---
+
+### Pre-merge build results
+
+We have automatically built all packages that will get rebuilt due to
+this change.
+
+This gives evidence on whether the upgrade will break dependent packages.
+Note sometimes packages show up as _failed to build_ independent of the
+change, simply because they are already broken on the target branch.
+
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review --extra-nixpkgs-config '{ allowBroken = false; }'`
+Commit: `d2802cb0e9011762b04cbf29fb4057c19fe17319`
+
+---
+### `x86_64-linux`
+
+  ✅ 1 package built:
+
+- genann
+
+---
+
+###### Maintainer pings
+
+> [!TIP]
+> As a maintainer, if your package is located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this update using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/609456
+base-commit: e481aa5c63328bec1df6808eba8b2a33fed2cd77
