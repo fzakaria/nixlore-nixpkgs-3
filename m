@@ -1,36 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] fasmg: l8vn -> lexx
-Date: Wed, 30 Dec 2026 20:35:24 +0000
-Message-ID: <609564.patch.2328a38aee1a@nixpkgs.nixlore.dev>
-In-Reply-To: <609564@nixpkgs.nixlore.dev>
-References: <609564@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] [Backport staging-26.11] openssh: 10.6p2 -> 10.7p2; pull in structuredAttrs and tests for other allocators
+Date: Wed, 30 Dec 2026 20:35:33 +0000
+Message-ID: <609116.c8233888668@nixpkgs.nixlore.dev>
+In-Reply-To: <609116@nixpkgs.nixlore.dev>
+References: <609116@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609564/commits/2328a38aee1a827427b9993e00338dd2ae4211a9
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609116#issuecomment-8233888668
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/fa/fasmg/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-diff --git a/pkgs/by-name/fa/fasmg/package.nix b/pkgs/by-name/fa/fasmg/package.nix
-index abe45b6ee36a..96882c99643b 100644
---- a/pkgs/by-name/fa/fasmg/package.nix
-+++ b/pkgs/by-name/fa/fasmg/package.nix
-@@ -17,11 +17,11 @@ stdenv.mkDerivation (finalAttrs: {
-   strictDeps = true;
- 
-   pname = "fasmg";
--  version = "l8vn";
-+  version = "lexx";
- 
-   src = fetchzip {
-     url = "https://flatassembler.net/fasmg.${finalAttrs.version}.zip";
--    sha256 = "sha256-/Izf7w7yofmPp1J85BgWbMLIGC4SGsCqXzhdecOo7CE=";
-+    sha256 = "sha256-0V5PgE4YHznp7S8SzrvrHJhIUaHywsVIfaBZgln/fnY=";
-     stripRoot = false;
-   };
- 
+https://discourse.nixos.org/t/breaking-changes-announcement-for-unstable/17574/157
