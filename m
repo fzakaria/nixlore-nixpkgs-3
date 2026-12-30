@@ -1,55 +1,24 @@
-From: "kurogeek" <kurogeek@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.django-structlog: 10.1.0 -> 11.0.0
-Date: Wed, 30 Dec 2026 09:52:18 +0000
-Message-ID: <609350.c8217028979@nixpkgs.nixlore.dev>
-In-Reply-To: <609350@nixpkgs.nixlore.dev>
-References: <609350@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.11] nest-cli: 12.0.15 -> 12.1.0
+Date: Wed, 30 Dec 2026 09:53:32 +0000
+Message-ID: <609370@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609350#issuecomment-8217028979
-X-GitHub-Login: kurogeek
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609370
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Bot-based backport to `release-26.11`, triggered by a label in #605984.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-Command: `nixpkgs-review pr 609350`
-Commit: `6e155a972f73f9b0eb54e36afbe7fca09eebe94f`
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
 
----
-### `x86_64-linux`
-
-  :x: 1 package failed to build:
-
-- inventree
-
-  :white_check_mark: 1 package built:
-
-- python314Packages.django-structlog
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
 
 ---
-
-inventree
-<pre>    import common.serializers
-  File &quot;/nix/store/hb68rb1afx6myl94mnx905v0c28dqfb5-inventree-1.7.6/lib/inventree/src/backend/InvenTree/common/serializers.py&quot;, line 27, in &lt;module&gt;
-    from InvenTree.mixins import DataImportExportSerializerMixin
-  File &quot;/nix/store/hb68rb1afx6myl94mnx905v0c28dqfb5-inventree-1.7.6/lib/inventree/src/backend/InvenTree/InvenTree/mixins.py&quot;, line 3, in &lt;module&gt;
-    from rest_framework import generics, mixins, status
-  File &quot;/nix/store/2nx2lngcm899rmq6nh1mspi1qqkmqq01-python3.14-djangorestframework-3.18.3/lib/python3.14/site-packages/rest_framework/generics.py&quot;, line 9, in &lt;module&gt;
-    from rest_framework import mixins, views
-  File &quot;/nix/store/2nx2lngcm899rmq6nh1mspi1qqkmqq01-python3.14-djangorestframework-3.18.3/lib/python3.14/site-packages/rest_framework/views.py&quot;, line 18, in &lt;module&gt;
-    from rest_framework.schemas import DefaultSchema
-  File &quot;/nix/store/2nx2lngcm899rmq6nh1mspi1qqkmqq01-python3.14-djangorestframework-3.18.3/lib/python3.14/site-packages/rest_framework/schemas/__init__.py&quot;, line 32, in &lt;module&gt;
-    authentication_classes=api_settings.DEFAULT_AUTHENTICATION_CLASSES,
-                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File &quot;/nix/store/2nx2lngcm899rmq6nh1mspi1qqkmqq01-python3.14-djangorestframework-3.18.3/lib/python3.14/site-packages/rest_framework/settings.py&quot;, line 231, in __getattr__
-    val = perform_import(val, attr)
-  File &quot;/nix/store/2nx2lngcm899rmq6nh1mspi1qqkmqq01-python3.14-djangorestframework-3.18.3/lib/python3.14/site-packages/rest_framework/settings.py&quot;, line 174, in perform_import
-    return [import_from_string(item, setting_name) for item in val]
-            ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
-  File &quot;/nix/store/2nx2lngcm899rmq6nh1mspi1qqkmqq01-python3.14-djangorestframework-3.18.3/lib/python3.14/site-packages/rest_framework/settings.py&quot;, line 186, in import_from_string
-    raise ImportError(msg)
-ImportError: Could not import &#x27;users.authentication.ApiTokenAuthentication&#x27; for API setting &#x27;DEFAULT_AUTHENTICATION_CLASSES&#x27;. ImportError: cannot import name &#x27;APIView&#x27; from partially initialized module &#x27;rest_framework.views&#x27; (most likely due to a circular import) (/nix/store/2nx2lngcm899rmq6nh1mspi1qqkmqq01-python3.14-djangorestframework-3.18.3/lib/python3.14/site-packages/rest_framework/views.py).</pre>
+GitHub: https://github.com/NixOS/nixpkgs/pull/609370
+base-commit: 6e65a39a614a3922113c755e8766df515a21a77f
