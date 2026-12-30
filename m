@@ -1,15 +1,15 @@
-From: "andre4ik3" <andre4ik3@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: localectl list-locales has empty output
-Date: Wed, 30 Dec 2026 11:26:08 +0000
-Message-ID: <267101.closed.1798629968@nixpkgs.nixlore.dev>
-In-Reply-To: <267101@nixpkgs.nixlore.dev>
-References: <267101@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gsd: replace with opengsd 1.24.3
+Date: Wed, 30 Dec 2026 11:26:14 +0000
+Message-ID: <581972.merged.1798629974@nixpkgs.nixlore.dev>
+In-Reply-To: <581972@nixpkgs.nixlore.dev>
+References: <581972@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/267101
-X-GitHub-Login: andre4ik3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581972
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Merged into master as 32dbab6fb46eae24c367ac76c17dde1bd4a2e6cf.
