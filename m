@@ -1,55 +1,58 @@
-From: "taranarmo" <taranarmo@users.noreply.github.com>
+From: "Sergei Volkov" <taranarmo@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] julia: move full testsuite to passthru.tests and bound build/test resources
-Date: Wed, 30 Dec 2026 20:43:44 +0000
-Message-ID: <609567@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] julia: bound sysimage build memory usage
+Date: Wed, 30 Dec 2026 20:43:47 +0000
+Message-ID: <609567.patch.fe5d42392220@nixpkgs.nixlore.dev>
+In-Reply-To: <609567@nixpkgs.nixlore.dev>
+References: <609567@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609567
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609567/commits/fe5d42392220087cac98a0fa96b9abfe07966701
 X-GitHub-Login: taranarmo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261230204344.MRP6EfT50yQz4nbeqIV-z5SsxtLIRbWdWGAJ-5G4_LM@z>
 
-Improves Julia source build times, determinism, and memory usage on CI runners (e.g. 16 GiB GitHub Actions runners):
+Export JULIA_IMAGE_THREADS (1 on aarch64, 2 elsewhere) in preBuild and pass JULIA_SYSIMG_BUILD_FLAGS=--heap-size-hint=1000M on aarch64 to keep peak memory bounded during sysimage generation (sysbase-o.a) on 16 GiB builders.
 
-- move the full `runtests.jl` suite from `installCheckPhase` to `passthru.tests.testsuite` and keep a fast smoke check in `installCheckPhase` (enabled on all platforms including Darwin)
-- bound `passthru.tests.testsuite` workers to `NIX_BUILD_CORES` via `JULIA_CPU_THREADS` and set `JULIA_TEST_MAXRSS_MB=2048`
-- bound `JULIA_IMAGE_THREADS` during sysimage build (`1` on aarch64, `2` elsewhere) to avoid OOM kills during `sysbase-o.a` on 16 GiB aarch64 builders
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://nixos.org/manual/nixos/unstable/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+Assisted-by: Antigravity (Gemini Neon)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/609567
-base-commit: 01e48b64bf646583fa0dce322ba22aa6be966032
+ pkgs/development/compilers/julia/generic.nix | 19 +++++++++++++++----
+ 1 file changed, 15 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/development/compilers/julia/generic.nix b/pkgs/development/compilers/julia/generic.nix
+index 15453d2d394a..2980edbcd30d 100644
+--- a/pkgs/development/compilers/julia/generic.nix
++++ b/pkgs/development/compilers/julia/generic.nix
+@@ -125,10 +125,18 @@ stdenv.mkDerivation (finalAttrs: {
+                      'cd $(dir $<) && $(TAR) -zxf $< && sed -i "s|/usr/bin/env perl|${lib.getExe buildPackages.perl}|" openssl-$(OPENSSL_VER)/Configure'
+   '';
+ 
+-  preBuild = lib.optionalString (lib.versionAtLeast version "1.11") ''
+-    # terminfo dirs normally inaccessible in build sandbox
+-    export TERMINFO="${ncurses.out}/share/terminfo/";
+-  '';
++  preBuild =
++    lib.optionalString (lib.versionAtLeast version "1.11") ''
++      # terminfo dirs normally inaccessible in build sandbox
++      export TERMINFO="${ncurses.out}/share/terminfo/";
++    ''
++    + ''
++      # Bound parallel LLVM codegen threads during sysimage generation
++      # (sysbase-o.a) to keep peak RAM manageable and output partitioning
++      # deterministic across hosts. AArch64 compiles 6 cloned targets and
++      # OOMs 16 GiB builders with unbounded image threads.
++      export JULIA_IMAGE_THREADS=${if stdenv.hostPlatform.isAarch64 then "1" else "2"}
++    '';
+ 
+   makeFlags = [
+     "prefix=$(out)"
+@@ -144,6 +152,9 @@ stdenv.mkDerivation (finalAttrs: {
+   ]
+   ++ lib.optionals stdenv.hostPlatform.isAarch64 [
+     "JULIA_CPU_TARGET=generic;cortex-a57;thunderx2t99;carmel,clone_all;apple-m1,base(3);neoverse-512tvb,base(3)"
++    # Keep GC heap bounded during multi-target sysimage generation so
++    # 16 GiB aarch64 builders do not OOM on sysbase-o.a
++    "JULIA_SYSIMG_BUILD_FLAGS=--heap-size-hint=1000M"
+   ];
+ 
+   postInstall = ''
