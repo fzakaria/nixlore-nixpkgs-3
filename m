@@ -1,19 +1,19 @@
-From: "RossSmyth" <RossSmyth@users.noreply.github.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] navidrome-unwrapped: install completions
-Date: Wed, 30 Dec 2026 20:17:35 +0000
-Message-ID: <609219.r6565843137@nixpkgs.nixlore.dev>
-In-Reply-To: <609219@nixpkgs.nixlore.dev>
-References: <609219@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gfxstream: fix build on Darwin
+Date: Wed, 30 Dec 2026 20:18:50 +0000
+Message-ID: <607718.r6565855672@nixpkgs.nixlore.dev>
+In-Reply-To: <607718@nixpkgs.nixlore.dev>
+References: <607718@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609219#pullrequestreview-6565843137
-X-GitHub-Login: RossSmyth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607718#pullrequestreview-6565855672
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Thanks.
+LGTM
 
-Reviewed-by: RossSmyth <RossSmyth@users.noreply.github.com>
+Reviewed-by: sarahec <sarahec@users.noreply.github.com>
