@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mailpit: 1.34.1 -> 1.35.1
-Date: Wed, 30 Dec 2026 09:45:09 +0000
-Message-ID: <600965.c8216854742@nixpkgs.nixlore.dev>
-In-Reply-To: <600965@nixpkgs.nixlore.dev>
-References: <600965@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nest-cli: 12.0.15 -> 12.1.0
+Date: Wed, 30 Dec 2026 09:45:10 +0000
+Message-ID: <605984.c8216855110@nixpkgs.nixlore.dev>
+In-Reply-To: <605984@nixpkgs.nixlore.dev>
+References: <605984@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600965#issuecomment-8216854742
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605984#issuecomment-8216855110
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
