@@ -1,17 +1,21 @@
-From: "HeitorAugustoLN" <HeitorAugustoLN@users.noreply.github.com>
+From: "reckenrode" <reckenrode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] various: use finalAttrs for appimage, cleanup pname and Exec=$out/bin
-Date: Wed, 30 Dec 2026 16:21:27 +0000
-Message-ID: <608643.r6563156340@nixpkgs.nixlore.dev>
-In-Reply-To: <608643@nixpkgs.nixlore.dev>
-References: <608643@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] berd: init at 0.6.5
+Date: Wed, 30 Dec 2026 16:21:52 +0000
+Message-ID: <580616.r6563161101@nixpkgs.nixlore.dev>
+In-Reply-To: <580616@nixpkgs.nixlore.dev>
+References: <580616@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608643#pullrequestreview-6563156340
-X-GitHub-Login: HeitorAugustoLN
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580616#pullrequestreview-6563161101
+X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: HeitorAugustoLN <HeitorAugustoLN@users.noreply.github.com>
+I can’t speak to the Tauri stuff, but the Swift part looks fine.
+
+`SWIFT_RS_CLANG` could be defined as `lib.getExe stdenv.cc`, but it’s not something we do consistently in Nixpkgs currently, so I don’t want to drag this out further by asking for my changes.
+
+Reviewed-by: reckenrode <reckenrode@users.noreply.github.com>
