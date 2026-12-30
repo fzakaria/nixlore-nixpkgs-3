@@ -1,15 +1,15 @@
-From: "marius851000" <marius851000@users.noreply.github.com>
+From: "RisGar" <RisGar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] skytemple: Make it compatible with pillow 13.0.0
-Date: Wed, 30 Dec 2026 12:51:18 +0000
-Message-ID: <590094.c8221434928@nixpkgs.nixlore.dev>
-In-Reply-To: <590094@nixpkgs.nixlore.dev>
-References: <590094@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jellyfin-mpv-shim: support darwin
+Date: Wed, 30 Dec 2026 12:52:10 +0000
+Message-ID: <604033.c8221457529@nixpkgs.nixlore.dev>
+In-Reply-To: <604033@nixpkgs.nixlore.dev>
+References: <604033@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590094#issuecomment-8221434928
-X-GitHub-Login: marius851000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604033#issuecomment-8221457529
+X-GitHub-Login: RisGar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks.
+Rebased the commit so that it doesn't conflict with #596761
