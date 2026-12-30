@@ -1,75 +1,61 @@
 From: "ErrorTeaPot" <codeberg.marina042@simplelogin.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] seamly2d: 2025.8.4.217 -> 2026.12.28.131
-Date: Wed, 30 Dec 2026 13:36:04 +0000
-Message-ID: <609432.patch.a7f7e17061da@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] seamly2d: 2025.8.4.217 -> 2026.12.28.131
+Date: Wed, 30 Dec 2026 13:36:05 +0000
+Message-ID: <609432.patch.e54d1cd8a35a@nixpkgs.nixlore.dev>
 In-Reply-To: <609432@nixpkgs.nixlore.dev>
 References: <609432@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609432/commits/a7f7e17061dad7684b6892ab59cdcf49648e2701
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609432/commits/e54d1cd8a35a1d2d1d0c0f8346cc97facd5ef12e
 X-GitHub-Login: ErrorTeaPot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Remove unused dependencies and change release path parameter
+Repare merge commit caused by Github sync fork
 ---
- pkgs/by-name/se/seamly2d/package.nix | 27 ++++++---------------------
- 1 file changed, 6 insertions(+), 21 deletions(-)
+ pkgs/by-name/se/seamly2d/package.nix | 12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
 
 diff --git a/pkgs/by-name/se/seamly2d/package.nix b/pkgs/by-name/se/seamly2d/package.nix
-index 88c4c1a12b21..7c767803a6b0 100644
+index 7c767803a6b0..21f8c52430a9 100644
 --- a/pkgs/by-name/se/seamly2d/package.nix
 +++ b/pkgs/by-name/se/seamly2d/package.nix
-@@ -5,19 +5,10 @@
-   libsForQt5,
+@@ -2,7 +2,7 @@
+   lib,
+   stdenv,
+   fetchFromGitHub,
+-  libsForQt5,
++  qt6Packages,
    addDriverRunpath,
    poppler-utils,
--  libgbm,
    xvfb-run,
-   fontconfig,
--  freetype,
--  libxrender,
--  libxi,
--  libxcb,
--  python3,
--  git,
-+  xercesc,
+@@ -11,13 +11,13 @@
  }:
--let
--  qtPython = python3.withPackages (pkgs: with pkgs; [ pyqt5 ]);
--in
  stdenv.mkDerivation (finalAttrs: {
    pname = "seamly2d";
-   version = "2025.8.4.217";
-@@ -30,18 +21,11 @@ stdenv.mkDerivation (finalAttrs: {
+-  version = "2025.8.4.217";
++  version = "2026.12.28.131";
+ 
+   src = fetchFromGitHub {
+     owner = "FashionFreedom";
+     repo = "Seamly2D";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-PaGYpGZJGXPXJdfkS0siXGKxhSSdGCzDxAYdGv/lPvA=";
++    hash = "sha256-cpnFzNr1idbuzEc/WqYjMqsqt5EaCE5pIgDqbDnRxAk=";
    };
  
    buildInputs = [
--    libsForQt5.qtmultimedia
--    git
--    qtPython
--    libsForQt5.qtbase
-+    qt6Packages.qtmultimedia
-+    qt6Packages.qtbase
-     poppler-utils
--    libsForQt5.qtxmlpatterns
--    libsForQt5.qtsvg
--    libgbm
--    freetype
--    libxi
--    libxrender
--    libxcb
-+    qt6Packages.qtsvg
-+    xercesc
+@@ -32,9 +32,9 @@ stdenv.mkDerivation (finalAttrs: {
+     addDriverRunpath
+     xvfb-run
+     fontconfig
+-    libsForQt5.wrapQtAppsHook
+-    libsForQt5.qmake
+-    libsForQt5.qttools
++    qt6Packages.wrapQtAppsHook
++    qt6Packages.qmake
++    qt6Packages.qttools
    ];
  
-   nativeBuildInputs = [
-@@ -67,6 +51,7 @@ stdenv.mkDerivation (finalAttrs: {
-     "-r"
-     "CONFIG+=noDebugSymbols"
-     "CONFIG+=no_ccache"
-+    "QT_TOOL.lrelease.binary=${lib.getExe' qt6Packages.qttools "lrelease"}"
-   ];
- 
-   installFlags = [ "INSTALL_ROOT=$(out)" ];
+   postPatch = ''
