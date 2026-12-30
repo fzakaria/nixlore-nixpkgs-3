@@ -1,22 +1,31 @@
-From: "whispersofthedawn" <whispersofthedawn@users.noreply.github.com>
+From: "Wekuz" <Wekuz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] geos: disable failing test on darwin
-Date: Wed, 30 Dec 2026 18:00:04 +0000
-Message-ID: <609501.rc5101313710@nixpkgs.nixlore.dev>
-In-Reply-To: <609501.patch.884f88927ea6@nixpkgs.nixlore.dev>
-References: <609501@nixpkgs.nixlore.dev> <609501.patch.884f88927ea6@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] unpackerr: 0.16.1 -> 1.1.1, nixos/unpackerr: configure via environment variables
+Date: Wed, 30 Dec 2026 18:00:18 +0000
+Message-ID: <581672.rc5101315775@nixpkgs.nixlore.dev>
+In-Reply-To: <581672.rc5100811020@nixpkgs.nixlore.dev>
+References: <581672@nixpkgs.nixlore.dev> <581672.rc5100811020@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609501#discussion_r5101313710
-X-GitHub-Login: whispersofthedawn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581672#discussion_r5101315775
+X-GitHub-Login: Wekuz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ge/geos/package.nix b/pkgs/by-name/ge/geos/package.nix
-> @@ -25,6 +25,13 @@ stdenv.mkDerivation (finalAttrs: {
->  
->    doCheck = true;
->  
-> +  checkFlags =
+> diff --git a/nixos/modules/services/misc/unpackerr.nix b/nixos/modules/services/misc/unpackerr.nix
+> @@ -1,102 +1,211 @@
+> [...]
+> +    if isAttrs value then
+> +      concatMapAttrs (
+> +        key: toEnv (!keepCase && elem key mapSettings) "${name}_${if keepCase then key else toUpper key}"
+> +      ) value
+> +    else if isList value then
+> +      mergeAttrsList (imap0 (index: toEnv false "${name}_${toString index}") value)
+> +    else
+> +      optionalAttrs (!isNull value) { ${name} = mkValueStringDefault { } value; };
 
-if you do `${"checkFlags" if stdenv.hostPlatform.isDarwin else null} = [ ... ];`, that'll avoid rebuilds on linux and we can send this straight to master (since it's already broken on darwin), we can just bypass the ci checks
+For example if a webhook's url for some reason contained the British pound (https://example.org/£) it would be this: `services.unpackerr.settings.webhook.discord.url = "https://example.org/%c2%a3";`
+Which would generate:
+`Environment="UN_WEBHOOK_discord_URL=https://example.org/%c2%a3"`
+Which would be interpreted by systemd as this:
+`UN_WEBHOOK_discord_URL=https://example.org/%c2x86-643`
