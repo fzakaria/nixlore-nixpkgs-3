@@ -1,40 +1,58 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] obs-studio-plugins.obs-aitum-stream-suite: 1.2.6 -> 1.2.7
-Date: Wed, 30 Dec 2026 08:09:23 +0000
-Message-ID: <609332.patch.b748fcc9ce10@nixpkgs.nixlore.dev>
-In-Reply-To: <609332@nixpkgs.nixlore.dev>
-References: <609332@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/6] python3Packages.scrapy: 2.17.0 -> 2.20.0
+Date: Wed, 30 Dec 2026 08:09:12 +0000
+Message-ID: <609331@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609332/commits/b748fcc9ce1051bf1ffb25c633b6cc578864c09b
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609331
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261230080912.qNtrbaTJ1hdP4isazLOXM18OdhlDXfYRr8V0LXVdlUY@z>
+
+Diff: https://github.com/scrapy/scrapy/compare/2.17.0...2.20.0
+
+Changelog: https://github.com/scrapy/scrapy/raw/2.20.0/docs/news.rst
+
+closes https://github.com/NixOS/nixpkgs/pull/567692
+
+Should we simply disable the 16 scrapy tests that now fail?
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
- .../plugins/obs-aitum-stream-suite/package.nix                | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/ob/obs-studio-plugin-set/plugins/obs-aitum-stream-suite/package.nix b/pkgs/by-name/ob/obs-studio-plugin-set/plugins/obs-aitum-stream-suite/package.nix
-index 831d5947ea5f..f949fa9eacf4 100644
---- a/pkgs/by-name/ob/obs-studio-plugin-set/plugins/obs-aitum-stream-suite/package.nix
-+++ b/pkgs/by-name/ob/obs-studio-plugin-set/plugins/obs-aitum-stream-suite/package.nix
-@@ -11,7 +11,7 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "obs-aitum-stream-suite";
--  version = "1.2.6";
-+  version = "1.2.7";
- 
-   __structuredAttrs = true;
-   strictDeps = true;
-@@ -20,7 +20,7 @@ stdenv.mkDerivation (finalAttrs: {
-     owner = "Aitum";
-     repo = "obs-aitum-stream-suite";
-     tag = finalAttrs.version;
--    hash = "sha256-d+fOj3LGKRlqK3gGZ8qrdVl3uaIC3ViGedUfs7VlsFQ=";
-+    hash = "sha256-jIdqrLqXA9IKn0x5H6qSc2XMVgTmiP5aT9Q1VPg15E4=";
-   };
- 
-   nativeBuildInputs = [ cmake ];
+GitHub: https://github.com/NixOS/nixpkgs/pull/609331
+base-commit: 28774d9acf0e2bfc67031c8375661ee76336a16c
