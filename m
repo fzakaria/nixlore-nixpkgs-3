@@ -1,23 +1,17 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "jmir1" <jmir1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.numcodecs: Fix avx2 meson flag function
-Date: Wed, 30 Dec 2026 23:09:46 +0000
-Message-ID: <609589.rc5104032406@nixpkgs.nixlore.dev>
-In-Reply-To: <609589.rc5103705334@nixpkgs.nixlore.dev>
-References: <609589@nixpkgs.nixlore.dev> <609589.rc5103705334@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnomeExtensions.copyous: fix dependencies
+Date: Wed, 30 Dec 2026 02:30:53 +0000
+Message-ID: <609205.c8207437681@nixpkgs.nixlore.dev>
+In-Reply-To: <609205@nixpkgs.nixlore.dev>
+References: <609205@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609589#discussion_r5104032406
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609205#issuecomment-8207437681
+X-GitHub-Login: jmir1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261230023053.29iGrWXQ6Egu9dx3U_6Jehr5oWezK8GzGis8LIagKpM@z>
 
-> diff --git a/pkgs/development/python-modules/numcodecs/default.nix b/pkgs/development/python-modules/numcodecs/default.nix
-> @@ -78,7 +78,7 @@ buildPythonPackage (finalAttrs: {
->      zstd
->    ];
->    mesonFlags = [
-> -    (lib.mesonBool "avx2" (stdenv.hostPlatform.isx86 && !stdenv.hostPlatform.avx2Support))
-> +    (lib.mesonEnable "avx2" (stdenv.hostPlatform.isx86 && !stdenv.hostPlatform.avx2Support))
-
-You are right again!
+didnt realize this was removed on purpose (https://github.com/NixOS/nixpkgs/pull/578874)
+nevermind then
