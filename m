@@ -1,54 +1,44 @@
-From: "Cameo007" <Cameo007@users.noreply.github.com>
+From: "Pascal Dietrich" <cameo007@mintux.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mdns-scanner: 1.0.2 -> 1.0.3
-Date: Wed, 30 Dec 2026 00:19:41 +0000
-Message-ID: <609211@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mdns-scanner: 1.0.2 -> 1.0.3
+Date: Wed, 30 Dec 2026 00:19:42 +0000
+Message-ID: <609211.patch.4bd4c11dc783@nixpkgs.nixlore.dev>
+In-Reply-To: <609211@nixpkgs.nixlore.dev>
+References: <609211@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609211
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609211/commits/4bd4c11dc783b003b1dde4dd83766ed0c4742ea3
 X-GitHub-Login: Cameo007
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Update mdns-scanner to 1.0.3
-
-[Changelog](https://github.com/CramBK/mdns-scanner/blob/trunk/CHANGELOG.md#103---2026-12-29)
-Diff: [https://github.com/CramBK/mdns-scanner/compare/v1.0.2...v1.0.3](https://github.com/CramBK/mdns-scanner/compare/v1.0.2...v1.0.3)
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/609211
-base-commit: e6c29e3cd7eb3b8b789d69aeca963ff07d68b118
+ pkgs/by-name/md/mdns-scanner/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/md/mdns-scanner/package.nix b/pkgs/by-name/md/mdns-scanner/package.nix
+index 9e72b89f56a1..ac8a2f35809f 100644
+--- a/pkgs/by-name/md/mdns-scanner/package.nix
++++ b/pkgs/by-name/md/mdns-scanner/package.nix
+@@ -7,7 +7,7 @@
+ 
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "mdns-scanner";
+-  version = "1.0.2";
++  version = "1.0.3";
+ 
+   __structuredAttrs = true;
+ 
+@@ -15,10 +15,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
+     owner = "CramBL";
+     repo = "mdns-scanner";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-c0drOHnwkCPeThmmJZuR+gMpcYnjNAduhT6h5SAmTdE=";
++    hash = "sha256-6GA8+LkrK0jVE5fbDf6MfQ5VVxhcywAl1TYBIqSGPvI=";
+   };
+ 
+-  cargoHash = "sha256-KhoUU79X/qNNlqw2RsjqJBdvqRAVv+XL13b8Bd2OQgE=";
++  cargoHash = "sha256-UWX76Lkp26Wy/HjxZF7R4kVUlNmF2uXHjB2QjBOc4+4=";
+ 
+   passthru.updateScript = nix-update-script { };
+ 
