@@ -1,38 +1,19 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "NeuralModder" <NeuralModder@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] soapyuhd: 0.4.2 -> 0.4.3
-Date: Wed, 30 Dec 2026 02:34:39 +0000
-Message-ID: <609248.patch.ac7f90e6788c@nixpkgs.nixlore.dev>
-In-Reply-To: <609248@nixpkgs.nixlore.dev>
-References: <609248@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] buku{,with-server}: use `pyprojectVersionPatchHook` instead of disabling `pythonMetadataCheckHook` completely
+Date: Wed, 30 Dec 2026 02:34:44 +0000
+Message-ID: <609238.c8207519745@nixpkgs.nixlore.dev>
+In-Reply-To: <609238@nixpkgs.nixlore.dev>
+References: <609238@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609248/commits/ac7f90e6788c4fda53e7a052315ec11ccda103a3
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609238#issuecomment-8207519745
+X-GitHub-Login: NeuralModder
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/so/soapyuhd/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> > breaking loads of perfectly working packages for no good reason.
+> 
+> see e.g. #439093 for why it was needed
 
-diff --git a/pkgs/by-name/so/soapyuhd/package.nix b/pkgs/by-name/so/soapyuhd/package.nix
-index a9af9b3a7ad6..2e18f15fb961 100644
---- a/pkgs/by-name/so/soapyuhd/package.nix
-+++ b/pkgs/by-name/so/soapyuhd/package.nix
-@@ -11,13 +11,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "soapyuhd";
--  version = "0.4.2";
-+  version = "0.4.3";
- 
-   src = fetchFromGitHub {
-     owner = "pothosware";
-     repo = "SoapyUHD";
-     tag = "soapy-uhd-${finalAttrs.version}";
--    hash = "sha256-keIZysr40LAscSKyfbSFQ4+t9oiPjwS4RbXr8Mgb2cc=";
-+    hash = "sha256-VrcFFljUquFEbOYcpwnOdAYBfiMMjzj6+A5zHEv90r4=";
-   };
- 
-   strictDeps = true;
+I think a better solution to broken update scripts is to fix the update scripts.
