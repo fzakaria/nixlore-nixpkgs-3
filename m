@@ -1,119 +1,30 @@
-From: "emilylange" <git@emilylange.de>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nixos/tests/forgejo: use snake oil ssh keys for server too
-Date: Wed, 30 Dec 2026 00:39:13 +0000
-Message-ID: <609217.patch.b466cfd0605f@nixpkgs.nixlore.dev>
-In-Reply-To: <609217@nixpkgs.nixlore.dev>
-References: <609217@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libretro.prboom: 0-unstable-2026-11-22 -> 0-unstable-2026-12-29
+Date: Wed, 30 Dec 2026 02:31:35 +0000
+Message-ID: <609001.c8207452695@nixpkgs.nixlore.dev>
+In-Reply-To: <609001@nixpkgs.nixlore.dev>
+References: <609001@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609217/commits/b466cfd0605f31d0085dca12a335526334abc84c
-X-GitHub-Login: emilylange
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609001#issuecomment-8207452695
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/tests/all-tests.nix |  2 ++
- nixos/tests/forgejo.nix   | 41 ++++++++++++++++++++++++++-------------
- 2 files changed, 30 insertions(+), 13 deletions(-)
+@iedame wants to merge this PR.
 
-diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
-index 7a49c26188bd..866a2104b0e6 100644
---- a/nixos/tests/all-tests.nix
-+++ b/nixos/tests/all-tests.nix
-@@ -717,10 +717,12 @@ in
-   fontconfig-default-fonts = runTest ./fontconfig-default-fonts.nix;
-   forgejo = import ./forgejo.nix {
-     inherit runTest;
-+    pkgs = pkgsLinux;
-     forgejoPackage = pkgsLinux.forgejo;
-   };
-   forgejo-lts = import ./forgejo.nix {
-     inherit runTest;
-+    pkgs = pkgsLinux;
-     forgejoPackage = pkgsLinux.forgejo-lts;
-   };
-   freescout = import ./freescout {
-diff --git a/nixos/tests/forgejo.nix b/nixos/tests/forgejo.nix
-index 7c4a6f240bf2..e5325f525a45 100644
---- a/nixos/tests/forgejo.nix
-+++ b/nixos/tests/forgejo.nix
-@@ -1,4 +1,5 @@
- {
-+  pkgs,
-   runTest,
-   forgejoPackage,
- }:
-@@ -21,6 +22,13 @@ let
- 
-   metricSecret = "fakesecret";
- 
-+  inherit (import ./ssh-keys.nix pkgs)
-+    snakeOilEd25519PrivateKey
-+    snakeOilEd25519PublicKey
-+    snakeOilPrivateKey
-+    snakeOilPublicKey
-+    ;
-+
-   base =
-     {
-       lib,
-@@ -59,7 +67,15 @@ let
-               pkgs.file
-             ];
- 
--            services.openssh.enable = true;
-+            services.openssh = {
-+              enable = true;
-+              hostKeys = [
-+                {
-+                  type = "ed25519";
-+                  path = snakeOilEd25519PrivateKey;
-+                }
-+              ];
-+            };
- 
-             # "sshd-session[555]: User forgejo not allowed because account is locked"
-             # because NixOS container tests run with services.openssh.settings.UsePAM = false.
-@@ -109,20 +125,22 @@ let
-               };
-             };
- 
--            programs.ssh.extraConfig = ''
--              Host *
--                StrictHostKeyChecking no
--                IdentityFile ~/.ssh/privk
--            '';
--
--            # Bad owner or permissions on /nix/store/[...]-systemd-262.2/lib/systemd/ssh_config.d/20-systemd-ssh-proxy.conf
--            programs.ssh.systemd-ssh-proxy.enable = false;
-+            programs.ssh = {
-+              hosts.server = {
-+                order = 100;
-+                IdentityFile = toString snakeOilPrivateKey;
-+              };
-+              knownHosts.server = {
-+                publicKey = snakeOilEd25519PublicKey;
-+              };
-+              # Bad owner or permissions on /nix/store/[...]-systemd-262.2/lib/systemd/ssh_config.d/20-systemd-ssh-proxy.conf
-+              systemd-ssh-proxy.enable = false;
-+            };
-           };
-       };
- 
-       testScript =
-         let
--          inherit (import ./ssh-keys.nix pkgs) snakeOilPrivateKey snakeOilPublicKey;
-           remoteUri = "forgejo@server:test/repo";
-           remoteUriCheckoutAction = "forgejo@server:test/checkout";
- 
-@@ -151,9 +169,6 @@ let
- 
-           start_all()
- 
--          client.succeed("mkdir -p ~/.ssh")
--          client.succeed("(umask 0077; cat ${snakeOilPrivateKey} > ~/.ssh/privk)")
--
-           client.succeed("mkdir /tmp/repo")
-           client.succeed("git -C /tmp/repo init")
-           client.succeed("echo 'hello world' > /tmp/repo/testfile")
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
+  - :white_check_mark: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: iedame is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
+- :white_check_mark: iedame is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
