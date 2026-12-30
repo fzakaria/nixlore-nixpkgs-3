@@ -1,16 +1,15 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "leona-ya" <leona-ya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rusty-teams: 0.12.0 -> 0.13.0
-Date: Wed, 30 Dec 2026 16:37:23 +0000
-Message-ID: <609491.c8227619407@nixpkgs.nixlore.dev>
-In-Reply-To: <609491@nixpkgs.nixlore.dev>
-References: <609491@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] gitlab: 19.5.11 -> 19.6.4
+Date: Wed, 30 Dec 2026 16:58:30 +0000
+Message-ID: <602647.c8228198806@nixpkgs.nixlore.dev>
+In-Reply-To: <602647@nixpkgs.nixlore.dev>
+References: <602647@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609491#issuecomment-8227619407
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602647#issuecomment-8228198806
+X-GitHub-Login: leona-ya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261230163723.yg4ho7HsbYwnR1-nlccWS9dIld-qeTSMBOG1okVAWEA@z>
 
-Can you please run this PR through nixpkgs-review-gha so that we can get a build report posted here automatically and merge this faster ?
+I rebased the commits, squashed some of them (fixups should be squashed, also to ease bisections).
