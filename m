@@ -1,53 +1,63 @@
-From: "kybe236" <kybe236@users.noreply.github.com>
+From: "2kybe3" <kybe@kybe.xyz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] parallel: 20261022 -> 20261222, add updateScript
-Date: Wed, 30 Dec 2026 18:47:08 +0000
-Message-ID: <609532@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] parallel: 20261022 -> 20261222
+Date: Wed, 30 Dec 2026 18:47:09 +0000
+Message-ID: <609532.patch.6309f0fae68b@nixpkgs.nixlore.dev>
+In-Reply-To: <609532@nixpkgs.nixlore.dev>
+References: <609532@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609532
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609532/commits/6309f0fae68bbfc18aebd6b80ae7aabbe356997a
 X-GitHub-Login: kybe236
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261230184708.fusDcfAhnvPwnmDvH-saI5q_1YE_zAE7qRliymO17iQ@z>
-
-- **parallel: 20261022 -> 20261222**
-- **parallel: add updateScript**
-
-## Things done
-
-- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [X] Follows the [automation/AI policy].
-- Built on platform:
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+Message-ID: <20261230184709.RF8J33In79vdPOgo5jEW7HVoQqLjMo13h7stnQt6IWE@z>
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/609532
-base-commit: 2a4be9a25a087d890accb0897398fdbb73b93168
+ pkgs/by-name/pa/parallel/package.nix | 16 +++++-----------
+ 1 file changed, 5 insertions(+), 11 deletions(-)
+
+diff --git a/pkgs/by-name/pa/parallel/package.nix b/pkgs/by-name/pa/parallel/package.nix
+index 168c4927147a..a2c4396cbc15 100644
+--- a/pkgs/by-name/pa/parallel/package.nix
++++ b/pkgs/by-name/pa/parallel/package.nix
+@@ -12,11 +12,11 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "parallel";
+-  version = "20261022";
++  version = "20261222";
+ 
+   src = fetchurl {
+     url = "mirror://gnu/parallel/parallel-${finalAttrs.version}.tar.bz2";
+-    hash = "sha256-T7DS1NFKTvZEjHiMsrz96fvgC41L3GN6fkwI+MVFOlU=";
++    hash = "sha256-Ev/yTx540NfIrmiJeQUWIiYJhyPA5eWPqsvsBg6oTX8=";
+   };
+ 
+   outputs = [
+@@ -37,7 +37,7 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   postPatch = lib.optionalString (!stdenv.buildPlatform.canExecute stdenv.hostPlatform) ''
+     substituteInPlace Makefile.in \
+-      --replace '$(DESTDIR)$(bindir)/parallel --shell-completion' '${lib.getExe buildPackages.parallel} --shell-completion'
++      --replace-fail '$(DESTDIR)$(bindir)/parallel --shell-completion' '${lib.getExe buildPackages.parallel} --shell-completion'
+   '';
+ 
+   preInstall = ''
+@@ -56,14 +56,8 @@ stdenv.mkDerivation (finalAttrs: {
+       }"
+   '';
+ 
+-  # Force run `check` instead of the `tests` target, because the `test` target depends on a private testsuite.
+-  # The reason `check` isn't used by default is due to it failing when selecting the target to run. (due to stdenv not overriding the Makefiles SHELL variable from `/bin/bash`).
+-  #
+-  # See:
+-  #   https://github.com/NixOS/nixpkgs/blob/ef4f672aa2be8b268a4280e8e2a68cd97a4cf67b/pkgs/stdenv/generic/setup.sh#L1541
+-  #   https://github.com/NixOS/nixpkgs/blob/ef4f672aa2be8b268a4280e8e2a68cd97a4cf67b/pkgs/stdenv/generic/setup.sh#L1555
+-  checkTarget = "check";
+-  doCheck = true;
++  # There aren't any checks shipped.
++  doCheck = false;
+ 
+   meta = {
+     description = "Shell tool for executing jobs in parallel";
