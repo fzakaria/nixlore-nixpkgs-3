@@ -1,12 +1,12 @@
 From: "Anish Pallati" <i@anish.land>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/24] hyperfine: fix missing shell completions
-Date: Wed, 30 Dec 2026 13:22:39 +0000
-Message-ID: <609424.patch.585f39dfe2ff@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/24] libthai: drop unused installManPage
+Date: Wed, 30 Dec 2026 13:22:40 +0000
+Message-ID: <609424.patch.49d31a1a0db1@nixpkgs.nixlore.dev>
 In-Reply-To: <609424@nixpkgs.nixlore.dev>
 References: <609424@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609424/commits/585f39dfe2ffd30d86b11fa856466566d6fefe43
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609424/commits/49d31a1a0db1abd5c2489b66ed8130aca935271a
 X-GitHub-Login: ap-1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,21 +14,36 @@ Content-Transfer-Encoding: 8bit
 
 Signed-off-by: Anish Pallati <i@anish.land>
 ---
- pkgs/by-name/hy/hyperfine/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/li/libthai/package.nix | 6 ------
+ 1 file changed, 6 deletions(-)
 
-diff --git a/pkgs/by-name/hy/hyperfine/package.nix b/pkgs/by-name/hy/hyperfine/package.nix
-index 7a9a705fd2c7..346222a8ba4a 100644
---- a/pkgs/by-name/hy/hyperfine/package.nix
-+++ b/pkgs/by-name/hy/hyperfine/package.nix
-@@ -26,8 +26,8 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     installManPage doc/hyperfine.1
+diff --git a/pkgs/by-name/li/libthai/package.nix b/pkgs/by-name/li/libthai/package.nix
+index 346720d68a5c..1aabb9b2277d 100644
+--- a/pkgs/by-name/li/libthai/package.nix
++++ b/pkgs/by-name/li/libthai/package.nix
+@@ -2,7 +2,6 @@
+   lib,
+   stdenv,
+   fetchurl,
+-  installShellFiles,
+   pkg-config,
+   libdatrie,
+   testers,
+@@ -25,17 +24,12 @@ stdenv.mkDerivation (finalAttrs: {
+   strictDeps = true;
  
-     installShellCompletion \
--      $releaseDir/build/hyperfine-*/out/hyperfine.{bash,fish} \
--      --zsh $releaseDir/build/hyperfine-*/out/_hyperfine
-+      $releaseDir/build/hyperfine/*/out/hyperfine.{bash,fish} \
-+      --zsh $releaseDir/build/hyperfine/*/out/_hyperfine
-   '';
+   nativeBuildInputs = [
+-    installShellFiles
+     (lib.getBin libdatrie)
+     pkg-config
+   ];
  
-   passthru.updateScript = nix-update-script { };
+   buildInputs = [ libdatrie ];
+ 
+-  postInstall = ''
+-    installManPage man/man3/*.3
+-  '';
+-
+   passthru.tests.pkg-config = testers.testMetaPkgConfig finalAttrs.finalPackage;
+ 
+   __structuredAttrs = true;
