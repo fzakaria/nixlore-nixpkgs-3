@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kool: 3.11.0 -> 3.13.0
-Date: Wed, 30 Dec 2026 06:52:23 +0000
-Message-ID: <608587.c8212826019@nixpkgs.nixlore.dev>
-In-Reply-To: <608587@nixpkgs.nixlore.dev>
-References: <608587@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cadvisor: 0.61.1 -> 0.62.0
+Date: Wed, 30 Dec 2026 06:52:24 +0000
+Message-ID: <609040.c8212826300@nixpkgs.nixlore.dev>
+In-Reply-To: <609040@nixpkgs.nixlore.dev>
+References: <609040@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608587#issuecomment-8212826019
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609040#issuecomment-8212826300
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
