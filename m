@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 000/100] python3Packages.python-roborock: 7.26.1 -> 7.41.0
-Date: Wed, 30 Dec 2026 23:03:50 +0000
-Message-ID: <608326.closed.1798671830@nixpkgs.nixlore.dev>
+Date: Wed, 30 Dec 2026 23:03:51 +0000
+Message-ID: <608326.reopened.1798671831@nixpkgs.nixlore.dev>
 In-Reply-To: <608326@nixpkgs.nixlore.dev>
 References: <608326@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
