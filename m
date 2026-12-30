@@ -1,44 +1,74 @@
-From: "Kevin Amado" <kamadorueda@gmail.com>
+From: "Anish Pallati" <i@anish.land>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pinact: 5.0.0 -> 5.0.2
-Date: Wed, 30 Dec 2026 06:41:47 +0000
-Message-ID: <609316.patch.8d37756d82c8@nixpkgs.nixlore.dev>
-In-Reply-To: <609316@nixpkgs.nixlore.dev>
-References: <609316@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/15] openssh: share ssh-keysign patch between variants
+Date: Wed, 30 Dec 2026 06:41:48 +0000
+Message-ID: <609315.patch.55aa1033e51f@nixpkgs.nixlore.dev>
+In-Reply-To: <609315@nixpkgs.nixlore.dev>
+References: <609315@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609316/commits/8d37756d82c8257b652cb29b5aa663ecd7585af5
-X-GitHub-Login: kamadorueda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609315/commits/55aa1033e51f45699ce419f17344589a3ff8a8bc
+X-GitHub-Login: numinit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Assisted-by: Claude Code
+Signed-off-by: Anish Pallati <i@anish.land>
+(cherry picked from commit d36cc69c564409054c8e55635b116ada9e0b15a4)
 ---
- pkgs/by-name/pi/pinact/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/tools/networking/openssh/common.nix  |  6 ++++++
+ pkgs/tools/networking/openssh/default.nix | 11 -----------
+ 2 files changed, 6 insertions(+), 11 deletions(-)
 
-diff --git a/pkgs/by-name/pi/pinact/package.nix b/pkgs/by-name/pi/pinact/package.nix
-index 89d6d3527e0d..1d55c1a67396 100644
---- a/pkgs/by-name/pi/pinact/package.nix
-+++ b/pkgs/by-name/pi/pinact/package.nix
-@@ -15,17 +15,17 @@ in
- # go.mod for this package regularly requires a newer version than buildGoModule uses. See https://github.com/NixOS/nixpkgs/pull/472064 for details.
- buildGo127Module (finalAttrs: {
-   pname = "pinact";
--  version = "5.0.0";
-+  version = "5.0.2";
-   __structuredAttrs = true;
+diff --git a/pkgs/tools/networking/openssh/common.nix b/pkgs/tools/networking/openssh/common.nix
+index 7a03ef558477..1f1d314b9ba4 100644
+--- a/pkgs/tools/networking/openssh/common.nix
++++ b/pkgs/tools/networking/openssh/common.nix
+@@ -78,6 +78,12 @@ stdenv.mkDerivation (finalAttrs: {
  
-   src = fetchFromGitHub {
-     owner = "suzuki-shunsuke";
-     repo = "pinact";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-VmLQmZDFBweh8O6VHcDQsAc6Ojcriw0oQymO6SkAVpU=";
-+    hash = "sha256-jNG++cRlmJA14G97KATGbeKAo5a2H6CBVSvgkff66YQ=";
-   };
+     # See discussion in https://github.com/NixOS/nixpkgs/pull/16966
+     ./dont_create_privsep_path.patch
++
++    # Use ssh-keysign from PATH
++    # ssh-keysign is used for host-based authentication, and is designed to be used
++    # as SUID-root program. OpenSSH defaults to referencing it from libexec, which
++    # cannot be made SUID in Nix.
++    ./ssh-keysign-8.5.patch
+   ]
+   ++ lib.optionals (lib.versions.majorMinor finalAttrs.version == "10.6") [
+     # Fix the build with --without-openssl (linkOpenssl = false) in 10.6p2.
+diff --git a/pkgs/tools/networking/openssh/default.nix b/pkgs/tools/networking/openssh/default.nix
+index bafdfd6617da..1bb3b6733c17 100644
+--- a/pkgs/tools/networking/openssh/default.nix
++++ b/pkgs/tools/networking/openssh/default.nix
+@@ -12,13 +12,6 @@ in
+     version = "10.7p2";
+     hash = "sha256-FvkQB64LlzC6+qLV8uzwheA+gV0sQoPDJbS/uyDRJGA=";
  
--  vendorHash = "sha256-mAlwYacDZruLw9hMr77z6MYNPME+iPntJROK6Yd84uI=";
-+  vendorHash = "sha256-vL2bv9m8PDCe42T0rLuwDkpaKSPGTDWrnVVOC03/nRA=";
+-    extraPatches = [
+-      # Use ssh-keysign from PATH
+-      # ssh-keysign is used for host-based authentication, and is designed to be used
+-      # as SUID-root program. OpenSSH defaults to referencing it from libexec, which
+-      # cannot be made SUID in Nix.
+-      ./ssh-keysign-8.5.patch
+-    ];
+     extraMeta = {
+       maintainers = with lib.maintainers; [
+         das_j
+@@ -42,8 +35,6 @@ in
+         hpnPatch = "${urlBase}/extra-patch-hpn";
+       in
+       [
+-        ./ssh-keysign-8.5.patch
+-
+         # the blocklistd patch from FreeBSD ports is now required for HPN,
+         # unless we apply this HPN glue patch
+         (fetchpatch {
+@@ -84,8 +75,6 @@ in
+     extraDesc = " with GSSAPI support";
  
-   env.CGO_ENABLED = 0;
- 
+     extraPatches = [
+-      ./ssh-keysign-8.5.patch
+-
+       (fetchpatch {
+         name = "gssapi.patch";
+         url = "https://salsa.debian.org/ssh-team/openssh-gssapi/raw/debian/1%2510.6p1-1/debian/patches/gssapi.patch";
