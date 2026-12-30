@@ -1,33 +1,39 @@
 From: "Anish Pallati" <i@anish.land>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/23] deadbranch: fix missing man page
-Date: Wed, 30 Dec 2026 13:22:34 +0000
-Message-ID: <609424.patch.bf40fd048e27@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/23] dogedns: fix missing man page
+Date: Wed, 30 Dec 2026 13:22:35 +0000
+Message-ID: <609424.patch.8a6ad242adc4@nixpkgs.nixlore.dev>
 In-Reply-To: <609424@nixpkgs.nixlore.dev>
 References: <609424@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609424/commits/bf40fd048e27ede936ebc41eb4a1bd86abbf6549
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609424/commits/8a6ad242adc47a0c422a260f7e61662324c910d5
 X-GitHub-Login: ap-1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261230132234.BM8yEVGTY-WCQko0F_Llqv4t72hevIUsPxMqoG9ZjqY@z>
+Message-ID: <20261230132235.iO3lgTl6GYg7hhoXam_to5XxNSF97iWnRkKAW88dRLU@z>
 
 Signed-off-by: Anish Pallati <i@anish.land>
 ---
- pkgs/by-name/de/deadbranch/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/by-name/do/dogedns/package.nix | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/de/deadbranch/package.nix b/pkgs/by-name/de/deadbranch/package.nix
-index 6fb65f0445cb..781c43ff5193 100644
---- a/pkgs/by-name/de/deadbranch/package.nix
-+++ b/pkgs/by-name/de/deadbranch/package.nix
-@@ -35,7 +35,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
-   ];
+diff --git a/pkgs/by-name/do/dogedns/package.nix b/pkgs/by-name/do/dogedns/package.nix
+index 99f53b0c586e..6ba6c1fb7223 100644
+--- a/pkgs/by-name/do/dogedns/package.nix
++++ b/pkgs/by-name/do/dogedns/package.nix
+@@ -46,9 +46,13 @@ rustPlatform.buildRustPackage (finalAttrs: {
+   ++ lib.optionals stdenv.hostPlatform.isLinux [ pkg-config ];
+   buildInputs = lib.optionals stdenv.hostPlatform.isLinux [ openssl ];
  
++  postBuild = ''
++    pandoc --standalone -f markdown -t man man/doge.1.md > man/doge.1
++  '';
++
    postInstall = ''
--    installManPage $releaseDir/build/deadbranch-*/out/deadbranch.1
-+    installManPage $releaseDir/build/deadbranch/*/out/deadbranch.1
-     installShellCompletion --cmd deadbranch \
-       --bash <($out/bin/deadbranch completions bash) \
-       --fish <($out/bin/deadbranch completions fish) \
+     installShellCompletion completions/doge.{bash,fish,zsh}
+-    installManPage ./target/man/*.1
++    installManPage man/doge.1
+   '';
+ 
+   meta = {
