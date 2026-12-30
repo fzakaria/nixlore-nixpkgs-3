@@ -1,15 +1,15 @@
-From: "tebriel" <tebriel@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] navidrome-unwrapped: install completions
-Date: Wed, 30 Dec 2026 00:54:38 +0000
-Message-ID: <609219.c8205375895@nixpkgs.nixlore.dev>
-In-Reply-To: <609219@nixpkgs.nixlore.dev>
-References: <609219@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] railway-wallet: 5.24.21 -> 5.26.1
+Date: Wed, 30 Dec 2026 00:56:16 +0000
+Message-ID: <570615.merged.1798592176@nixpkgs.nixlore.dev>
+In-Reply-To: <570615@nixpkgs.nixlore.dev>
+References: <570615@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609219#issuecomment-8205375895
-X-GitHub-Login: tebriel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570615
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This feels like it should instead be related to https://github.com/kybe236/nixpkgs/blob/10fc0c229c2bff62c387a885b1f3daa8944dd6cd/nixos/modules/services/audio/navidrome.nix#L179 instead since this won't have the right config or user, right?
+Merged into master as c36288a57efd9b855225e4e74fa00476688688da.
