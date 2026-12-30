@@ -1,22 +1,15 @@
 From: "RossSmyth" <RossSmyth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] navidrome-unwrapped: install completions
-Date: Wed, 30 Dec 2026 20:05:42 +0000
-Message-ID: <609219.rc5102521673@nixpkgs.nixlore.dev>
-In-Reply-To: <609219.patch.10fc0c229c2b@nixpkgs.nixlore.dev>
-References: <609219@nixpkgs.nixlore.dev> <609219.patch.10fc0c229c2b@nixpkgs.nixlore.dev>
+Date: Wed, 30 Dec 2026 20:05:48 +0000
+Message-ID: <609219.r6565714240@nixpkgs.nixlore.dev>
+In-Reply-To: <609219@nixpkgs.nixlore.dev>
+References: <609219@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609219#discussion_r5102521673
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609219#pullrequestreview-6565714240
 X-GitHub-Login: RossSmyth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/na/navidrome-unwrapped/package.nix b/pkgs/by-name/na/navidrome-unwrapped/package.nix
-> @@ -86,6 +88,14 @@ buildGo127Module (finalAttrs: {
->      "sqlite_fts5"
->    ];
->  
-> +  preFixup = ''
-
-Currently as implemented this will fail in cross-compilation. Could you either gate this behind `stdenv.buildPlatform.canExecute stdenv.hostPlatform` or behind emulator availability & usage?
+Changes requested.
