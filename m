@@ -1,33 +1,19 @@
-From: "zowoq" <59103226+zowoq@users.noreply.github.com>
+From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] linux_6_1: 6.1.196 -> 6.1.197
-Date: Wed, 30 Dec 2026 13:28:01 +0000
-Message-ID: <609427.patch.3e80f3214eff@nixpkgs.nixlore.dev>
-In-Reply-To: <609427@nixpkgs.nixlore.dev>
-References: <609427@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/24] treewide: fix man pages and completions broken by cargo 1.100
+Date: Wed, 30 Dec 2026 13:28:23 +0000
+Message-ID: <609424.r6560847965@nixpkgs.nixlore.dev>
+In-Reply-To: <609424@nixpkgs.nixlore.dev>
+References: <609424@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609427/commits/3e80f3214effb19a76d64bc0cd5bd97fc27fdb7e
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609424#pullrequestreview-6560847965
+X-GitHub-Login: nixpkgs-branch-check
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/kernel/kernels-org.json | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Changes requested.
 
-diff --git a/pkgs/os-specific/linux/kernel/kernels-org.json b/pkgs/os-specific/linux/kernel/kernels-org.json
-index 1a0d0b3f222e..a1dbf100deb6 100644
---- a/pkgs/os-specific/linux/kernel/kernels-org.json
-+++ b/pkgs/os-specific/linux/kernel/kernels-org.json
-@@ -5,8 +5,8 @@
-         "lts": false
-     },
-     "6.1": {
--        "version": "6.1.196",
--        "hash": "sha256-s0SoCOvdCbX+M5XCHyaxHbdXnz1CTiaI5Jt12T0gLlw=",
-+        "version": "6.1.197",
-+        "hash": "sha256-vUR2m5FFZP8z3ORyuP0mW5P6MLiNTdvDnUp8knXLqyc=",
-         "lts": true
-     },
-     "6.6": {
+The PR's base branch is set to `master`, but this PR causes 16164 rebuilds.
+It is therefore considered a mass rebuild.
+Please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging`).
