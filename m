@@ -1,15 +1,15 @@
-From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
+From: "rycee" <rycee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] chromium: remove SUID sandbox
-Date: Wed, 30 Dec 2026 17:39:17 +0000
-Message-ID: <609078.c8229303007@nixpkgs.nixlore.dev>
-In-Reply-To: <609078@nixpkgs.nixlore.dev>
-References: <609078@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-26.11] ipfs-cluster: use Go 1.26 and start initialization with multi-user.target
+Date: Wed, 30 Dec 2026 17:39:41 +0000
+Message-ID: <609487.merged.1798652381@nixpkgs.nixlore.dev>
+In-Reply-To: <609487@nixpkgs.nixlore.dev>
+References: <609487@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609078#issuecomment-8229303007
-X-GitHub-Login: GrimmTheShrimp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609487
+X-GitHub-Login: rycee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I intend to merge this once @networkException gives a public approve here. Electron isn't maintained, and if the existing chromium maintainers are on board with dropping this wrapper that is what i care about.
+Merged into release-26.11 as f159d212cb043828503d2bde27f2295fd54b2968.
