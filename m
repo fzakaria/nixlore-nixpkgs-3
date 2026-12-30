@@ -1,67 +1,19 @@
-From: "Cameo007" <Cameo007@users.noreply.github.com>
+From: "EpicEric" <EpicEric@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/7] bulwark: 1.14.2 -> 1.26.4, nixos/bulwark: update & improve module, add themes support, bulwark-plugins: add missing plugins from extension store, update
-Date: Fri, 16 Oct 2026 17:47:11 +0000
-Message-ID: <574920@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] freehand: 0.2.1 -> 0.2.3
+Date: Wed, 30 Dec 2026 18:08:07 +0000
+Message-ID: <609518@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574920
-X-GitHub-Login: Cameo007
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609518
+X-GitHub-Login: EpicEric
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261016174711.a7MZP_97hJpv_RUrI8kIbwIeK2ZwWMhmp8x9Qf8-fM8@z>
+Message-ID: <20261230180807.CMpuO2qqVJyamnlhawRsgYe1Bq3OAbeCi7sb9WBhB6k@z>
 
-Update bulwark to 1.26.4
+Changelog: https://github.com/microsoft/FreeHand/blob/v0.2.3/CHANGELOG.md#023---2027-01-02
 
-[Changelog v1.15.0](https://github.com/bulwarkmail/webmail/releases/tag/1.15.0)
-[Changelog v1.16.0](https://github.com/bulwarkmail/webmail/releases/tag/1.16.0)
-[Changelog v1.17.0](https://github.com/bulwarkmail/webmail/releases/tag/1.17.0)
-[Changelog v1.17.1](https://github.com/bulwarkmail/webmail/releases/tag/1.17.1)
-[Changelog v1.17.2](https://github.com/bulwarkmail/webmail/releases/tag/1.17.2)
-[Changelog v1.18.0](https://github.com/bulwarkmail/webmail/releases/tag/1.18.0)
-[Changelog v1.19.0](https://github.com/bulwarkmail/webmail/releases/tag/1.19.0)
-[Changelog v1.19.1](https://github.com/bulwarkmail/webmail/releases/tag/1.19.1)
-[Changelog v1.20.0](https://github.com/bulwarkmail/webmail/releases/tag/1.20.0)
-[Changelog v1.21.0](https://github.com/bulwarkmail/webmail/releases/tag/1.21.0)
-[Changelog v1.21.1](https://github.com/bulwarkmail/webmail/releases/tag/1.21.1)
-[Changelog v1.21.2](https://github.com/bulwarkmail/webmail/releases/tag/1.21.2)
-[Changelog v1.21.3](https://github.com/bulwarkmail/webmail/releases/tag/1.21.3)
-[Changelog v1.22.0](https://github.com/bulwarkmail/webmail/releases/tag/1.22.0)
-[Changelog v1.22.1](https://github.com/bulwarkmail/webmail/releases/tag/1.22.1)
-[Changelog v1.22.2](https://github.com/bulwarkmail/webmail/releases/tag/1.22.2)
-[Changelog v1.23.0](https://github.com/bulwarkmail/webmail/releases/tag/1.23.0)
-[Changelog v1.24.0](https://github.com/bulwarkmail/webmail/releases/tag/1.24.0)
-[Changelog v1.25.0](https://github.com/bulwarkmail/webmail/releases/tag/1.25.0)
-[Changelog v1.25.1](https://github.com/bulwarkmail/webmail/releases/tag/1.25.1)
-[Changelog v1.25.2](https://github.com/bulwarkmail/webmail/releases/tag/1.25.2)
-[Changelog v1.26.0](https://github.com/bulwarkmail/webmail/releases/tag/1.26.0)
-[Changelog v1.26.1](https://github.com/bulwarkmail/webmail/releases/tag/1.26.1)
-[Changelog v1.26.2](https://github.com/bulwarkmail/webmail/releases/tag/1.26.2)
-[Changelog v1.26.3](https://github.com/bulwarkmail/webmail/releases/tag/1.26.3)
-[Changelog v1.26.4](https://github.com/bulwarkmail/webmail/releases/tag/1.26.4)
-
-Diff: [https://github.com/bulwarkmail/webmail/compare/1.14.2...1.26.4](https://github.com/bulwarkmail/webmail/compare/1.14.2...1.26.4)
-
-## Plugins
-
-### Official plugins
-
-Now mostly fetched from GitHub tags and some have been updated to newer versions, unfortunately, there is no changelog.
-
-### pgp-true-end-to-end
-
-Updated to  v2.1.1
-
-[Changelog v2.0.1](https://github.com/paulhenry46/pgp-plugin/releases/tag/2.0.1)
-[Changelog v2.0.2](https://github.com/paulhenry46/pgp-plugin/releases/tag/2.0.2)
-[Changelog v2.0.3](https://github.com/paulhenry46/pgp-plugin/releases/tag/2.0.3)
-[Changelog v2.1.0](https://github.com/paulhenry46/pgp-plugin/releases/tag/2.1.0)
-[Changelog v2.1.1](https://github.com/paulhenry46/pgp-plugin/releases/tag/2.1.1)
-Diff: [https://github.com/paulhenry46/pgp-plugin/compare/2.0.0...2.1.1](https://github.com/paulhenry46/pgp-plugin/compare/2.0.0...2.1.1)
-
-### New plugins
-
-I added all missing plugins from the official extension store
+This fixes python3Packages.anthropic_1 tests, and updates the pname to match `pyproject.toml`.
 
 ## Things done
 
@@ -73,13 +25,13 @@ I added all missing plugins from the official extension store
   - [ ] aarch64-darwin
 - Tested, as applicable:
   - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [x] [Package tests] at `passthru.tests`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
   - [ ] [NixOS tests] in [nixos/tests].
   - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
+- [Nixpkgs Release Notes]
   - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
+- [NixOS Release Notes]
   - [ ] Module addition: when adding a new NixOS module.
   - [ ] Module update: when the change is significant.
 
@@ -94,7 +46,9 @@ I added all missing plugins from the official extension store
 [nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
 [pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
 [pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/574920
-base-commit: c98d5cd9bbc7360eb1079bb00cb8cfe26cce65db
+GitHub: https://github.com/NixOS/nixpkgs/pull/609518
+base-commit: b7782e86d9a3c8ac1981a5efb2fbc4faaa957323
