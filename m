@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python3Packages.paramiko: 5.0.0 -> 5.1.0
-Date: Wed, 30 Dec 2026 05:27:57 +0000
-Message-ID: <609295.closed.1798608477@nixpkgs.nixlore.dev>
+Date: Wed, 30 Dec 2026 05:27:58 +0000
+Message-ID: <609295.reopened.1798608478@nixpkgs.nixlore.dev>
 In-Reply-To: <609295@nixpkgs.nixlore.dev>
 References: <609295@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
