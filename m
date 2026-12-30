@@ -1,39 +1,30 @@
-From: "Kieran Hannigan" <overyonderstudios@gmail.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] tree-sitter-grammars.tree-sitter-kambr: init at 0.8.0
-Date: Fri, 02 Oct 2026 02:46:17 +0000
-Message-ID: <569269.patch.e0fbd19cceed@nixpkgs.nixlore.dev>
-In-Reply-To: <569269@nixpkgs.nixlore.dev>
-References: <569269@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] museum: 1.3.72 -> 1.3.73
+Date: Wed, 30 Dec 2026 17:50:38 +0000
+Message-ID: <609327.c8229604593@nixpkgs.nixlore.dev>
+In-Reply-To: <609327@nixpkgs.nixlore.dev>
+References: <609327@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569269/commits/e0fbd19cceeda1aa12ab6c2d03e5d28c33a99f40
-X-GitHub-Login: KaiStarkk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609327#issuecomment-8229604593
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../tr/tree-sitter/grammars/grammar-sources.nix        | 10 ++++++++++
- 1 file changed, 10 insertions(+)
+@nicegamer7 wants to merge this PR.
 
-diff --git a/pkgs/by-name/tr/tree-sitter/grammars/grammar-sources.nix b/pkgs/by-name/tr/tree-sitter/grammars/grammar-sources.nix
-index 5a198f1213dd..277436d438ff 100644
---- a/pkgs/by-name/tr/tree-sitter/grammars/grammar-sources.nix
-+++ b/pkgs/by-name/tr/tree-sitter/grammars/grammar-sources.nix
-@@ -1584,6 +1584,16 @@
-     };
-   };
- 
-+  kambr = {
-+    version = "0.8.0";
-+    url = "github:overyonder/tree-sitter-kambr";
-+    hash = "sha256-0GhxCAquvm2OYzp47FhdccsaM/bz3bbV3mfLwtnt4AY=";
-+    meta = {
-+      license = lib.licenses.unfreeRedistributable; # MIT-SLOP
-+      maintainers = with lib.maintainers; [ kaistarkk ];
-+    };
-+  };
-+
-   kcl = {
-     version = "0.0.2";
-     url = "github:KittyCAD/tree-sitter-kcl";
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
+  - :white_check_mark: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: nicegamer7 is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
+- :white_check_mark: nicegamer7 is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
