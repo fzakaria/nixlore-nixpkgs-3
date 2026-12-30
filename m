@@ -1,49 +1,24 @@
-From: "ginkogruen" <ginkogruen@users.noreply.github.com>
+From: "thunze" <thunze@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gleam: 1.19.2 -> 1.20.0
-Date: Sun, 27 Dec 2026 23:28:00 +0000
-Message-ID: <605561.c8133182017@nixpkgs.nixlore.dev>
-In-Reply-To: <605561@nixpkgs.nixlore.dev>
-References: <605561@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport staging-26.11] glib: 2.90.1 -> 2.90.3
+Date: Wed, 30 Dec 2026 13:19:09 +0000
+Message-ID: <608282.r6560746652@nixpkgs.nixlore.dev>
+In-Reply-To: <608282@nixpkgs.nixlore.dev>
+References: <608282@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605561#issuecomment-8133182017
-X-GitHub-Login: ginkogruen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608282#pullrequestreview-6560746652
+X-GitHub-Login: thunze
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261227232800.c-mME3vMtU_vKUj8a-Wx5RuyQ-Y9KvPrGjWTFeM0kfA@z>
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+- Change should be acceptable for the release
+- After rebasing on the merge base between `release-26.11` and `staging-26.11` (98f27b1973ce7c64b52ef5279b443ac8ce8a93b1 at the time of writing):
+  - Verified that `glib` builds on all 3 major platforms
+  - Verified that `glib.tests` builds on all `x86_64-linux`
+  - Verified that `gtk4` (revdep) builds on `x86_64-linux`
+  - Verified basic functionality of all binary files of `glib` on `x86_64-linux`
 
-Command: `nixpkgs-review pr 605561`
-Commit: `e404b9514291f64a5cc061d9ac3b1fac4de2e1ce`
-
----
-
-### `aarch64-linux`
-
-  ✅ 1 package built:
-
-- gleam
-
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 605561`
-Commit: `651182c7249c16d78006034d7cee1e65867cee6d`
-
----
-### `x86_64-linux`
-
-  ✅ 1 package built:
-
-- gleam
-
-### `aarch64-darwin`
-
-  ✅ 1 package built:
-
-- gleam
+Reviewed-by: thunze <thunze@users.noreply.github.com>
