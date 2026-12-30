@@ -1,17 +1,26 @@
-From: "anund" <anund@users.noreply.github.com>
+From: "flyingpeakock" <flyingpeakock@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rocmPackages_10.hipsparse: cleanup cmake flags
-Date: Wed, 30 Dec 2026 09:09:08 +0000
-Message-ID: <609129.r6557852263@nixpkgs.nixlore.dev>
-In-Reply-To: <609129@nixpkgs.nixlore.dev>
-References: <609129@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/stash: allow running without authentication
+Date: Wed, 30 Dec 2026 09:09:17 +0000
+Message-ID: <606145.c8215974585@nixpkgs.nixlore.dev>
+In-Reply-To: <606145@nixpkgs.nixlore.dev>
+References: <606145@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609129#pullrequestreview-6557852263
-X-GitHub-Login: anund
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606145#issuecomment-8215974585
+X-GitHub-Login: flyingpeakock
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+I found a local workaround to run stash without authentication, so I'm closing this pull request.
 
-Reviewed-by: anund <anund@users.noreply.github.com>
+```
+services.stash = {
+  enable = true;
+  mutableSettings = true;
+  settings.username = "";
+  passwordFile = "/dev/null";
+  jwtSecretKeyFile = "/dev/null";
+  sessionStoreKeyFile = "/dev/null";
+};
+```
