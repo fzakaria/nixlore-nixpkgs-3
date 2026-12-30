@@ -1,16 +1,17 @@
-From: "kilianar" <kilianar@users.noreply.github.com>
+From: "Guelakais" <Guelakais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] python3Packages.numpy: 2.5.5 -> 2.6.0
-Date: Wed, 30 Dec 2026 11:38:11 +0000
-Message-ID: <608874.c8219623812@nixpkgs.nixlore.dev>
-In-Reply-To: <608874@nixpkgs.nixlore.dev>
-References: <608874@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mitos: init at 0.4.0
+Date: Wed, 30 Dec 2026 16:51:16 +0000
+Message-ID: <576743.r6563501399@nixpkgs.nixlore.dev>
+In-Reply-To: <576743@nixpkgs.nixlore.dev>
+References: <576743@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608874#issuecomment-8219623812
-X-GitHub-Login: kilianar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576743#pullrequestreview-6563501399
+X-GitHub-Login: Guelakais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261230113811.LAAE2-z_V4-vamMAVc5Ko3NSJrgTKx2rSnz0huN7Jw0@z>
 
-Thanks for incorporating my PR into this update! The changes themselves look good to me, but they break `numba`, which currently requires NumPy `<2.6.0` and also enforces this constraint at import time: https://github.com/numba/numba/blob/0.68.0/numba/__init__.py#L42-L45
+Changes requested.
+
+This won't work. You need to move the Helix changes into a separate commit. Besides, I don’t understand why you have to tinker with the Helix package just to get it running with Mitos. In nixpkgs, a clean git history is mandatory
