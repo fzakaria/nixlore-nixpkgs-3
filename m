@@ -1,60 +1,114 @@
-From: "gonsolo" <gonsolo@users.noreply.github.com>
+From: "Andreas Wendleder" <andreas.wendleder@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] librelane: 3.0.17 -> 3.1.1
-Date: Wed, 30 Dec 2026 13:33:00 +0000
-Message-ID: <609431@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] python3Packages.minitcl: init at 9.1.0
+Date: Wed, 30 Dec 2026 13:33:01 +0000
+Message-ID: <609431.patch.900295206b52@nixpkgs.nixlore.dev>
+In-Reply-To: <609431@nixpkgs.nixlore.dev>
+References: <609431@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609431
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609431/commits/900295206b52650d9f251c0cc6a99dc6528e040a
 X-GitHub-Login: gonsolo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261230133300.2EZE9_gj-lHtgmFuC3LUqnyAhNeHv1gJBLnQbFU_qW0@z>
 
- After fixing Librelane in https://github.com/NixOS/nixpkgs/pull/609399, I took a look and upgraded it; it needs a new package (minictl), and on my way I upgraded ciel and dropped a patch that's now in OpenROAD.
-
-https://github.com/librelane/librelane/releases/tag/3.1.1
-https://github.com/fossi-foundation/ciel/compare/3.2.0...3.3.0
-https://github.com/librelane/minitcl-python
-
-`librelane --smoke-test`:
-```
-Smoke test passed.
-```
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+Assisted-by: Claude Code (Claude Sonnet 5.6, claude-sonnet-5-6)
+Co-Authored-By: Claude Sonnet 5.6 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_015nagR3thVVbRLcqE9rSr6w
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/609431
-base-commit: 86722a8e195f452713b7931643c213f15fc78665
+ .../python-modules/minitcl/default.nix        | 72 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 74 insertions(+)
+ create mode 100644 pkgs/development/python-modules/minitcl/default.nix
+
+diff --git a/pkgs/development/python-modules/minitcl/default.nix b/pkgs/development/python-modules/minitcl/default.nix
+new file mode 100644
+index 000000000000..8400f30d93be
+--- /dev/null
++++ b/pkgs/development/python-modules/minitcl/default.nix
+@@ -0,0 +1,72 @@
++{
++  lib,
++  buildPythonPackage,
++  fetchFromGitHub,
++  tcl-9_1,
++
++  # build-system
++  pybind11,
++  pybind11-stubgen,
++  setuptools,
++
++  # tests
++  pytestCheckHook,
++}:
++
++buildPythonPackage (finalAttrs: {
++  pname = "minitcl";
++  version = "9.1.0";
++  pyproject = true;
++
++  src = fetchFromGitHub {
++    owner = "librelane";
++    repo = "minitcl-python";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-xWGzrN5k3pfUKC8nOaMCwWFU9Iu/bqSVemiB0b6RaLg=";
++  };
++
++  # use nixpkgs' Tcl instead of the tcl submodule
++  postPatch = ''
++    substituteInPlace setup.py \
++      --replace-fail \
++        '__file_dir__ / "tcl" / "generic" / "tcl.h"' \
++        'Path("${lib.getDev tcl-9_1}/include/tcl.h")' \
++      --replace-fail \
++        'include_dirs=[tcl / "generic"],' \
++        'include_dirs=["${lib.getDev tcl-9_1}/include"],' \
++      --replace-fail \
++        'extra_objects=[str(tcl / "libtcl9.1.a")],' \
++        "" \
++      --replace-fail \
++        'libraries=["z"]' \
++        'libraries=["${tcl-9_1.libPrefix}"]' \
++      --replace-fail \
++        '"build_ext": build_minitcl' \
++        '"build_ext": build_ext'
++  '';
++
++  build-system = [
++    pybind11
++    pybind11-stubgen
++    setuptools
++  ];
++
++  buildInputs = [ tcl-9_1 ];
++
++  nativeCheckInputs = [ pytestCheckHook ];
++
++  # test the installed module, which has the compiled extension
++  preCheck = ''
++    rm -r minitcl
++  '';
++
++  pythonImportsCheck = [ "minitcl" ];
++
++  meta = {
++    description = "Minimal Python bindings to the Tcl interpreter";
++    homepage = "https://github.com/librelane/minitcl-python";
++    changelog = "https://github.com/librelane/minitcl-python/releases/tag/${finalAttrs.src.tag}";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ gonsolo ];
++  };
++})
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index cdc115489fe4..668a31dc1961 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -11208,6 +11208,8 @@ self: super: with self; {
+ 
+   minisbd = callPackage ../development/python-modules/minisbd { };
+ 
++  minitcl = callPackage ../development/python-modules/minitcl { };
++
+   miniupnpc = callPackage ../development/python-modules/miniupnpc { };
+ 
+   mintotp = callPackage ../development/python-modules/mintotp { };
