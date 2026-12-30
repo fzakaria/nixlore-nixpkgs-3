@@ -1,23 +1,17 @@
-From: "jopejoe1" <jopejoe1@users.noreply.github.com>
+From: "attilaolah" <attilaolah@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] release.nix: restore devenv and cachix as channel blockers
-Date: Wed, 30 Dec 2026 11:19:20 +0000
-Message-ID: <609195.r6559342568@nixpkgs.nixlore.dev>
-In-Reply-To: <609195@nixpkgs.nixlore.dev>
-References: <609195@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] mcp-atlassian: init at 0.25.2
+Date: Wed, 30 Dec 2026 11:22:31 +0000
+Message-ID: <567590.c8219245858@nixpkgs.nixlore.dev>
+In-Reply-To: <567590@nixpkgs.nixlore.dev>
+References: <567590@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609195#pullrequestreview-6559342568
-X-GitHub-Login: jopejoe1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567590#issuecomment-8219245858
+X-GitHub-Login: attilaolah
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261230111920.hF0FHs8XBMSK4fV5jyYSoh11bKgCbUR9TDDrNY2FZpk@z>
 
-Changes requested.
+Updated to 0.25.2, along with dependencies.
 
-I would not classefy those 2 as core part of nixpkgs (the section you added them to) and I don't relealy see what addtional sanity checks this 2 bring us here.
-
-
-> I am going to fix this package if it breaks, please don't remove it from release and many many people depend on it.
-
-We have so many packages that also would qualify for this what makes this so special?
+I also added a copy of this to my NUR, to help keep this up to date: https://github.com/attilaolah/nur-packages/pull/50. I'll keep this PR updated as well in case there is more interest at merging.
