@@ -1,16 +1,16 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "kurogeek" <kurogeek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] inventree: remove coverage
-Date: Mon, 28 Dec 2026 19:29:36 +0000
-Message-ID: <521499.r6535393533@nixpkgs.nixlore.dev>
+Date: Wed, 30 Dec 2026 02:00:39 +0000
+Message-ID: <521499.reopened.1798596039@nixpkgs.nixlore.dev>
 In-Reply-To: <521499@nixpkgs.nixlore.dev>
 References: <521499@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521499#pullrequestreview-6535393533
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521499
+X-GitHub-Login: kurogeek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261228192936.p8fF2KKmaBRW-25FKyDrbvrOdcNAeGz0R4SnUJujAGU@z>
+Message-ID: <20261230020039.eO2DuV9YUTq7vaQXd0GQMQR7uLJeaNaIDn0zUBBXC7I@z>
 
-LGTM. Feel free to reopen and rebase.
+Reopened.
