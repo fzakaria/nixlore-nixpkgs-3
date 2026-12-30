@@ -1,15 +1,27 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "connor-grady" <connor-grady@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] thunar-archive-plugin: 0.6.0 -> 0.7.0
-Date: Wed, 30 Dec 2026 15:46:30 +0000
-Message-ID: <609354.merged.1798645590@nixpkgs.nixlore.dev>
-In-Reply-To: <609354@nixpkgs.nixlore.dev>
-References: <609354@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] unpackerr: 0.16.1 -> 1.1.1, nixos/unpackerr: configure via environment variables
+Date: Wed, 30 Dec 2026 15:46:52 +0000
+Message-ID: <581672.rc5100027916@nixpkgs.nixlore.dev>
+In-Reply-To: <581672.rc5096784906@nixpkgs.nixlore.dev>
+References: <581672@nixpkgs.nixlore.dev> <581672.rc5096784906@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609354
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581672#discussion_r5100027916
+X-GitHub-Login: connor-grady
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 68ef446bb1062e6f7d0ff89288bfb824a90b2191.
+> diff --git a/pkgs/by-name/un/unpackerr/package.nix b/pkgs/by-name/un/unpackerr/package.nix
+> @@ -29,12 +36,48 @@ buildGo127Module (finalAttrs: {
+> [...]
+> +      '';
+> +    };
+> +
+>      tests = { inherit (nixosTests) unpackerr; };
+> -    updateScript = nix-update-script { };
+> +
+> +    updateScript = nix-update-script {
+> +      extraArgs = lib.cli.toCommandLineGNU { } { subpackage = "frontend"; };
+
+Fair! Simplified it to just `"--subpackage=frontend"`.
