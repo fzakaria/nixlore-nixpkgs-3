@@ -1,15 +1,15 @@
-From: "Scrumplex" <Scrumplex@users.noreply.github.com>
+From: "UlyssesZh" <UlyssesZh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] unbound: drop bundled slim lib in favor of package variant
-Date: Wed, 30 Dec 2026 09:59:49 +0000
-Message-ID: <600514.c8217210047@nixpkgs.nixlore.dev>
-In-Reply-To: <600514@nixpkgs.nixlore.dev>
-References: <600514@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mpv: drop dev output from mpv-unwrapped
+Date: Wed, 30 Dec 2026 10:00:00 +0000
+Message-ID: <523500.c8217214738@nixpkgs.nixlore.dev>
+In-Reply-To: <523500@nixpkgs.nixlore.dev>
+References: <523500@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600514#issuecomment-8217210047
-X-GitHub-Login: Scrumplex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523500#issuecomment-8217214738
+X-GitHub-Login: UlyssesZh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Almost looks like it won't really need a staging cycle :O
+We may merge #596752 first so that `delfin` won't fail to build. Similarly for other depending packages (#596480).
