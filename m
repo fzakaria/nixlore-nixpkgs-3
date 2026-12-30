@@ -1,15 +1,27 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "folliehiyuki" <folliehiyuki@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] google-lighthouse: 13.9.0 -> 13.9.1
-Date: Wed, 30 Dec 2026 09:32:28 +0000
-Message-ID: <609268.merged.1798623148@nixpkgs.nixlore.dev>
-In-Reply-To: <609268@nixpkgs.nixlore.dev>
-References: <609268@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] maki: init at 0.8.3
+Date: Wed, 30 Dec 2026 09:33:18 +0000
+Message-ID: <608661.rc5096419761@nixpkgs.nixlore.dev>
+In-Reply-To: <608661.patch.a890ff7243ac@nixpkgs.nixlore.dev>
+References: <608661@nixpkgs.nixlore.dev> <608661.patch.a890ff7243ac@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609268
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608661#discussion_r5096419761
+X-GitHub-Login: folliehiyuki
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2a7deaf09d3ea43ae40079c6dbb69ad2105b280e.
+> diff --git a/pkgs/by-name/ma/maki/package.nix b/pkgs/by-name/ma/maki/package.nix
+> @@ -0,0 +1,52 @@
+> [...]
+> +  dontUseCmakeConfigure = true;
+> +
+> +  buildInputs = [
+> +    zstd
+> +    aws-lc
+> +  ];
+> +
+> +  env.MAKI_DISABLE_UPDATE = "1";
+
+The bin output should be wrapped with this env var set as well.
