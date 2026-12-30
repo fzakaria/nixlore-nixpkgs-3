@@ -1,27 +1,27 @@
 From: "ap-1" <ap-1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/26] sequoia-*: use OpenSSL backend for PQC support; sequoia-{wot,git}: update
-Date: Wed, 30 Dec 2026 06:25:53 +0000
-Message-ID: <598119.rc5095028305@nixpkgs.nixlore.dev>
-In-Reply-To: <598119.rc4816911526@nixpkgs.nixlore.dev>
-References: <598119@nixpkgs.nixlore.dev> <598119.rc4816911526@nixpkgs.nixlore.dev>
+Date: Wed, 30 Dec 2026 07:12:31 +0000
+Message-ID: <598119.rc5095326659@nixpkgs.nixlore.dev>
+In-Reply-To: <598119.rc4816904119@nixpkgs.nixlore.dev>
+References: <598119@nixpkgs.nixlore.dev> <598119.rc4816904119@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598119#discussion_r5095028305
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598119#discussion_r5095326659
 X-GitHub-Login: ap-1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261230062553.WcylUQADG9IEmmdt8Ll4xCWOUMtaaC0qIEuWeN_T2pk@z>
 
-> diff --git a/pkgs/by-name/se/sequoia-sop/package.nix b/pkgs/by-name/se/sequoia-sop/package.nix
-> @@ -56,10 +61,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
->    versionCheckProgramArg = "version";
->  
->    passthru.updateScript = nix-update-script {
-> -    # Skip "post quantum releases", see:
-> -    # - https://github.com/NixOS/nixpkgs/pull/589823
-> -    # - https://gitlab.com/sequoia-pgp/sequoia-sq/-/work_items/605
-> -    # - https://sequoia-pgp.org/blog/2025/11/15/202511-post-quantum-cryptography/
-> +    # skip -pqc pre-release tags
+> diff --git a/pkgs/by-name/se/sequoia-sq/package.nix b/pkgs/by-name/se/sequoia-sq/package.nix
+> @@ -40,7 +40,16 @@ rustPlatform.buildRustPackage (finalAttrs: {
+> [...]
+> +
+> +  # dev-dependencies force crypto-nettle for tests
+> +  checkInputs = [ nettle ];
+> +
+> +  # OpenSSL backend for PQC support
+> +  buildNoDefaultFeatures = true;
+> +  buildFeatures = [
+> +    "crypto-openssl"
 
-No reason, I figured it was clear what they were doing. I'll keep it as is
+I intended for this comment to explain the `buildNoDefaultFeatures` line, so I rewrote it to say that Nettle is being disabled here
