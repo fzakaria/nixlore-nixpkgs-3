@@ -1,41 +1,27 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "Wulfsta" <Wulfsta@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pytest-test-utils: fix build with pytest 9.2
-Date: Wed, 30 Dec 2026 20:08:16 +0000
-Message-ID: <609556.c8233193126@nixpkgs.nixlore.dev>
-In-Reply-To: <609556@nixpkgs.nixlore.dev>
-References: <609556@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] radiance: init at 2.13.0
+Date: Wed, 30 Dec 2026 20:08:31 +0000
+Message-ID: <606316.rc5102547786@nixpkgs.nixlore.dev>
+In-Reply-To: <606316.rc5037413049@nixpkgs.nixlore.dev>
+References: <606316@nixpkgs.nixlore.dev> <606316.rc5037413049@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609556#issuecomment-8233193126
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606316#discussion_r5102547786
+X-GitHub-Login: Wulfsta
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/ra/radiance/package.nix b/pkgs/by-name/ra/radiance/package.nix
+> @@ -0,0 +1,95 @@
+> [...]
+> +  rocmPackages,
+> +  rocmGpuTargets ? rocmPackages.clr.localGpuTargets or rocmPackages.clr.gpuTargets,
+> +
+> +  ffmpeg,
+> +  openssl,
+> +}:
+> +let
+> +  # Remove unsupported targets - maybe this should be an explicit list instead?
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 609556 --checkout commit`
-Commit: `f73f83256921f04744c196c077c5dbe3a4d9f4db`
-
----
-### `aarch64-darwin`
-
-  ❌ 2 packages failed to build:
-
-- python314Packages.mmcv
-- python314Packages.mmengine
-
-  ✅ 10 packages built:
-
-- dvc (python314Packages.dvc)
-- python314Packages.dvc-render
-- python314Packages.dvc-task
-- python314Packages.dvclive
-- python314Packages.gto
-- python314Packages.dvc-hdfs
-- python314Packages.pytest-test-utils
-- dvc-with-remotes
-- python315Packages.pytest-test-utils
-- python315Packages.dvc-render
+I'm happy to make this change - I was thinking I would follow it up with a helper as described above, but I am quite short on time for the next week. I will just apply this update, and make the tests a passthrough as suggested below. Thanks for the :eyes:
