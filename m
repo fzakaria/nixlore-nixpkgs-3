@@ -1,12 +1,12 @@
 From: "Anish Pallati" <i@anish.land>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 24/26] ndg: fix missing zsh completion
-Date: Wed, 30 Dec 2026 12:30:14 +0000
-Message-ID: <609411.patch.e4262784ffd0@nixpkgs.nixlore.dev>
+Subject: [PATCH 25/26] cargo: fix missing man pages
+Date: Wed, 30 Dec 2026 12:30:15 +0000
+Message-ID: <609411.patch.9136f9b1b0bd@nixpkgs.nixlore.dev>
 In-Reply-To: <609411@nixpkgs.nixlore.dev>
 References: <609411@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609411/commits/e4262784ffd047956dd7112a4fc746ec5c919712
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609411/commits/9136f9b1b0bdc8051dee7fe7f233f3faa8bec293
 X-GitHub-Login: ap-1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,21 +14,31 @@ Content-Transfer-Encoding: 8bit
 
 Signed-off-by: Anish Pallati <i@anish.land>
 ---
- pkgs/by-name/nd/ndg/package.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+ pkgs/development/compilers/rust/cargo.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/nd/ndg/package.nix b/pkgs/by-name/nd/ndg/package.nix
-index 5ece13d67cbd..f2b0fb05630b 100644
---- a/pkgs/by-name/nd/ndg/package.nix
-+++ b/pkgs/by-name/nd/ndg/package.nix
-@@ -45,7 +45,9 @@ rustPlatform.buildRustPackage (finalAttrs: {
-         ${emulator} $out/bin/xtask dist
+diff --git a/pkgs/development/compilers/rust/cargo.nix b/pkgs/development/compilers/rust/cargo.nix
+index 0fcdb265ea1c..bd42537ae024 100644
+--- a/pkgs/development/compilers/rust/cargo.nix
++++ b/pkgs/development/compilers/rust/cargo.nix
+@@ -72,7 +72,7 @@ rustPlatform.buildRustPackage.override
+     postInstall = ''
+       wrapProgram "$out/bin/cargo" --suffix PATH : "${rustc}/bin"
  
-         installManPage dist/man/*
--        installShellCompletion --cmd ${finalAttrs.meta.mainProgram} dist/completions/*.{bash,fish,zsh}
-+        installShellCompletion --cmd ${finalAttrs.meta.mainProgram} \
-+          dist/completions/ndg.{bash,fish} \
-+          --zsh dist/completions/_ndg
-       ''
-     )
-     + ''
+-      installManPage src/tools/cargo/src/etc/man/*
++      installManPage src/tools/cargo/etc/man/*
+ 
+     ''
+     + (
+@@ -86,9 +86,9 @@ rustPlatform.buildRustPackage.override
+       else
+         ''
+           installShellCompletion --cmd cargo \
+-            --bash src/tools/cargo/src/etc/cargo.bashcomp.sh \
++            --bash src/tools/cargo/etc/cargo.bashcomp.sh \
+             --fish ${pkgsBuildBuild.cargo}/share/fish/vendor_completions.d/*.fish \
+-            --zsh src/tools/cargo/src/etc/_cargo
++            --zsh src/tools/cargo/etc/_cargo
+         ''
+     );
+ 
