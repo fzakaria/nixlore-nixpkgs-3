@@ -1,41 +1,36 @@
-From: "Alexander Sieg" <alex@xanderio.de>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] kdePackages.qcoro: 0.12.0 -> 0.13.0
-Date: Wed, 30 Dec 2026 18:38:22 +0000
-Message-ID: <609529.patch.e20e930c8bad@nixpkgs.nixlore.dev>
-In-Reply-To: <609529@nixpkgs.nixlore.dev>
-References: <609529@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] unsynapsed: Add udev check hook
+Date: Wed, 30 Dec 2026 18:38:33 +0000
+Message-ID: <609514.c8230905431@nixpkgs.nixlore.dev>
+In-Reply-To: <609514@nixpkgs.nixlore.dev>
+References: <609514@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609529/commits/e20e930c8bad6a6b80d239b1925c91b416fa3828
-X-GitHub-Login: xanderio
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609514#issuecomment-8230905431
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/danvratil/qcoro/compare/v0.12.0...v0.13.0
----
- pkgs/development/libraries/qcoro/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/development/libraries/qcoro/default.nix b/pkgs/development/libraries/qcoro/default.nix
-index 5ced44fa62ba..9c35c6ff0adb 100644
---- a/pkgs/development/libraries/qcoro/default.nix
-+++ b/pkgs/development/libraries/qcoro/default.nix
-@@ -11,7 +11,7 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "qcoro";
--  version = "0.12.0";
-+  version = "0.13.0";
- 
-   __structureAttrs = true;
- 
-@@ -19,7 +19,7 @@ stdenv.mkDerivation (finalAttrs: {
-     owner = "danvratil";
-     repo = "qcoro";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-NF+va2pS2NJt4OE+yfN/jVnfkueBdjoyg2lQJhMRWe4=";
-+    hash = "sha256-+uArJ9wuq/Cu8/P81xktPLAs6GH13RFepqhdqOof0Jo=";
-   };
- 
-   outputs = [
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`f30609a`](https://github.com/Defelo/nixpkgs-review-gha/commit/f30609a21623c2f1c38db22c75e1982bf927f2fd))
+
+Command: `nixpkgs-review pr 609514`
+Commit: [`febad119a8f3a7979f0718450e9bad1c980d2fb6`](https://github.com/NixOS/nixpkgs/commit/febad119a8f3a7979f0718450e9bad1c980d2fb6) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/febad119a8f3a7979f0718450e9bad1c980d2fb6..pull/609514/head))
+Merge: [`e6e841794b40ef7673016b7e58aa5bc33bc344ea`](https://github.com/NixOS/nixpkgs/commit/e6e841794b40ef7673016b7e58aa5bc33bc344ea)
+
+Triggered by @keenanweaver (37268985)
+Logs: https://github.com/keenanweaver/nixpkgs-review-gha/actions/runs/52810575288/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: 1 package built:
+
+- unsynapsed
+
+---
+### `aarch64-linux`
+:white_check_mark: 1 package built:
+
+- unsynapsed
