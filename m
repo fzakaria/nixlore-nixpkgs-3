@@ -1,45 +1,23 @@
-From: "phanirithvij" <phanirithvij2000@gmail.com>
+From: "friedow" <friedow@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nixosTests.alps: update test
-Date: Sun, 27 Dec 2026 04:37:11 +0000
-Message-ID: <607911.patch.4e8f77cffc2c@nixpkgs.nixlore.dev>
-In-Reply-To: <607911@nixpkgs.nixlore.dev>
-References: <607911@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] doc/treewide: reword meta prose
+Date: Wed, 30 Dec 2026 10:43:03 +0000
+Message-ID: <576829.rc5097057138@nixpkgs.nixlore.dev>
+In-Reply-To: <576829.patch.e63fd3569cc1@nixpkgs.nixlore.dev>
+References: <576829@nixpkgs.nixlore.dev> <576829.patch.e63fd3569cc1@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607911/commits/4e8f77cffc2c3c1d9311044299e89581a4e40e34
-X-GitHub-Login: phanirithvij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576829#discussion_r5097057138
+X-GitHub-Login: friedow
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: phanirithvij <phanirithvij2000@gmail.com>
----
- nixos/tests/alps.nix | 8 ++++++--
- 1 file changed, 6 insertions(+), 2 deletions(-)
+> diff --git a/doc/build-helpers/fetchers.chapter.md b/doc/build-helpers/fetchers.chapter.md
+> @@ -899,7 +899,7 @@ However, `fetchFromGitHub` will automatically switch to using `fetchgit` in any
+>  - `sparseCheckout` contains any entries (is a non-empty list)
+>  - `rootDir` is set to a non-empty string
+>  
+> -When `fetchgit` is used, refer to the `fetchgit` section for documentation of its available options.
+> +When `fetchgit` is used, see [`fetchgit`](#fetchgit) for its available options.
 
-diff --git a/nixos/tests/alps.nix b/nixos/tests/alps.nix
-index b33428378bc2..a1c0a25eaa12 100644
---- a/nixos/tests/alps.nix
-+++ b/nixos/tests/alps.nix
-@@ -103,7 +103,7 @@ in
-             req = Request(
-                 urljoin(baseurl, "session"),
-                 data=data,
--                headers={"Content-Type": "application/json"},
-+                headers={"Content-Type": "application/json", "Origin": baseurl},
-                 method="POST",
-             )
-             with opener.open(req) as ret:
-@@ -120,7 +120,11 @@ in
-                 print(ret.url)
-                 assert ret.url != urljoin(baseurl, "#/login")
- 
--            req = Request(urljoin(baseurl, "session"), method="DELETE")
-+            req = Request(
-+                urljoin(baseurl, "session"),
-+                headers={"Origin": baseurl, "X-Requested-With": "XMLHttpRequest"},
-+                method="DELETE",
-+            )
-             with opener.open(req) as ret:
-                 # Check that the alps_session cookie is now gone
-                 print(cookiejar)
+I think this can be removed here.
