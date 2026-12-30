@@ -1,28 +1,33 @@
 From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] python3Packages.cvxopt: fix build on darwin
-Date: Tue, 29 Dec 2026 23:12:24 +0000
-Message-ID: <609197@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.datalad: 1.8.1 -> 1.9.0
+Date: Wed, 30 Dec 2026 00:56:28 +0000
+Message-ID: <609227@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609197
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609227
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261229231224.Uefy6NLVvnkm09boRtzOpy05kpnyl5noZr3FDHFujGQ@z>
+Message-ID: <20261230005628.H7sYC_PVsZgyFMziUND_3w0tJ4gws-V4vXlHUOH3oXE@z>
 
+
+Diff: https://github.com/datalad/datalad/compare/1.8.1...1.9.0
+Changelog: https://github.com/datalad/datalad/blob/1.9.0/CHANGELOG.md
+
+cc @renesat @malikwirin @sarahec
 
 ## Things done
 
 - [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 - [ ] Follows the [automation/AI policy].
 - Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] aarch64-darwin
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
 - Tested, as applicable:
   - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
   - [ ] [Package tests] at `passthru.tests`.
   - [ ] [NixOS tests] in [nixos/tests].
   - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
@@ -47,5 +52,5 @@ Message-ID: <20261229231224.Uefy6NLVvnkm09boRtzOpy05kpnyl5noZr3FDHFujGQ@z>
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/609197
-base-commit: 9f79e2c3ed9b141b30d115da55f72c3016b12fdc
+GitHub: https://github.com/NixOS/nixpkgs/pull/609227
+base-commit: 1dbd31dddcc0bf7368c5ce752eb17fba867d9534
