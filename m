@@ -1,28 +1,36 @@
 From: "Wekuz" <Wekuz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/7] unpackerr: 0.16.1 -> 1.1.1, nixos/unpackerr: configure via environment variables
-Date: Wed, 30 Dec 2026 16:25:30 +0000
-Message-ID: <581672.rc5100415104@nixpkgs.nixlore.dev>
+Date: Wed, 30 Dec 2026 17:06:55 +0000
+Message-ID: <581672.rc5100811020@nixpkgs.nixlore.dev>
 In-Reply-To: <581672.patch.8d38f80d8fd5@nixpkgs.nixlore.dev>
 References: <581672@nixpkgs.nixlore.dev> <581672.patch.8d38f80d8fd5@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581672#discussion_r5100415104
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581672#discussion_r5100811020
 X-GitHub-Login: Wekuz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261230162530.pKeIxccRphwR7q4VYdfjpTOv0Apq7NglEWWD4Y8_d1M@z>
+Message-ID: <20261230170655.04oAFRKCocavY6J_UKb7bm8-UtPB7WrQyHixotvW7Xo@z>
 
 > diff --git a/nixos/modules/services/misc/unpackerr.nix b/nixos/modules/services/misc/unpackerr.nix
 > @@ -1,102 +1,211 @@
 > [...]
-> -            "--config=${configFile}"
-> -          ];
-> +          ExecReload = "${getExe' pkgs.coreutils "kill"} -HUP $MAINPID";
-> +          ExecStart = "${getExe cfg.package} --config=%S/%N/unpackerr.toml";
-> +          LogsDirectory = mkIf (!isNull cfg.logDir) "%N";
-> +          StateDirectory = "%N";
->            Restart = "always";
-> -          RestartSec = 10;
+> +    if isAttrs value then
+> +      concatMapAttrs (
+> +        key: toEnv (!keepCase && elem key mapSettings) "${name}_${if keepCase then key else toUpper key}"
+> +      ) value
+> +    else if isList value then
+> +      mergeAttrsList (imap0 (index: toEnv false "${name}_${toString index}") value)
+> +    else
+> +      optionalAttrs (!isNull value) { ${name} = mkValueStringDefault { } value; };
 
-Could you explain, why was this removed? AFAIK RestartSec protects against automatic restart loops when Unpackerr when it fails to start.
+There is no environment variable name validation. AFAIK there are some rules what can be in a env var name. Maybe there is a Nix command for that. If not, I am not sure if actual validation would be realistic as the rules might be long and complex or whatever, but at least a comment or note somewhere would be useful.
+For example:
+$ ABC=123
+$ echo $ABC
+123
+$ CB-A=321
+zsh: command not found: CB-A=321
+$ echo $CB-A
+-A
