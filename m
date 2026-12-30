@@ -1,53 +1,36 @@
-From: "phanirithvij" <phanirithvij@users.noreply.github.com>
+From: "tomfitzhenry" <tomfitzhenry@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dutctl: 1.0.0-alpha.4-unstable-2026-09-29 -> 1.0.0-beta.2-unstable-2026-12-22
-Date: Fri, 18 Dec 2026 08:35:58 +0000
-Message-ID: <572778.c7835134891@nixpkgs.nixlore.dev>
-In-Reply-To: <572778@nixpkgs.nixlore.dev>
-References: <572778@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos: virtualisation: Add option to allow EFI firmware to be mutabable
+Date: Wed, 30 Dec 2026 11:12:27 +0000
+Message-ID: <589753.rc5097317537@nixpkgs.nixlore.dev>
+In-Reply-To: <589753.patch.5750374c090f@nixpkgs.nixlore.dev>
+References: <589753@nixpkgs.nixlore.dev> <589753.patch.5750374c090f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572778#issuecomment-7835134891
-X-GitHub-Login: phanirithvij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589753#discussion_r5097317537
+X-GitHub-Login: tomfitzhenry
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261218083558.HZmmG7FeAMpj0WOQnVKlgPX2nvPD4Nc8rh9468LvXPM@z>
 
-## :x: `npb` result for [#572778](https://github.com/NixOS/nixpkgs/pull/572778)
+> diff --git a/nixos/modules/virtualisation/qemu-vm.nix b/nixos/modules/virtualisation/qemu-vm.nix
+> @@ -225,6 +225,12 @@ let
+>        }
+>          chmod 0644 "$NIX_EFI_VARS"
+>        fi
+> +
+> +      ${lib.optionalString cfg.efi.mutableFirmware ''
+> +        NIX_EFI_FIRMWARE=$(readlink -f "''${NIX_EFI_FIRMWARE:-${config.system.name}-efi-fw.fd}")
+> +        cp ${cfg.efi.firmware} "$NIX_EFI_FIRMWARE"
+> +        chmod 0644 "$NIX_EFI_FIRMWARE"
 
-Logs: https://github.com/phanirithvij/nixpkgs-review-gha/actions/runs/50256344556/attempts/1
+This writes the firmware on every cold boot, and so your mutations in test will be wiped on shutdown/startup.
 
-#### [`npb`](https://github.com/samestep/npb/tree/v1.3.1) · bfadd2e41f9548b1dbd85da0cbbef2d58b472082 → f6ce1999ce5a6ff5fb7dc0ecaea325c306090c82 (`aarch64-linux`, `x86_64-linux`)
+The write should be guarded, as done with NIX_EFI_VARS above.
 
-Expand this for more info
-
-To reproduce this, run:
-```sh
-npb -s aarch64-linux -s x86_64-linux --base bfadd2e41f9548b1dbd85da0cbbef2d58b472082 --head f6ce1999ce5a6ff5fb7dc0ecaea325c306090c82
+```suggestion
+        NIX_EFI_FIRMWARE=$(readlink -f "''${NIX_EFI_FIRMWARE:-${config.system.name}-efi-fw.fd}")
+        if ! test -e "$NIX_EFI_FIRMWARE"; then
+          cp ${cfg.efi.firmware} "$NIX_EFI_FIRMWARE"
+          chmod 0644 "$NIX_EFI_FIRMWARE"
+        fi
 ```
-- ✅ = successfully built
-- ❌ = failed to build
-- 🚫 = dependency failed to build
-- ❔ = couldn't try to build
-- ⏩ = failed to evaluate
-- ➖ = doesn't exist
-
----
-### `aarch64-linux`
-
-✅ → ❌ · 1 package
-- `dutctl.tests`
-
-✅ → ✅ · 1 package
-- `dutctl`
-
----
-
----
-### `x86_64-linux`
-
-✅ → ❌ · 1 package
-- `dutctl.tests`
-
-✅ → ✅ · 1 package
-- `dutctl`
