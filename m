@@ -1,15 +1,15 @@
-From: "Chaostheorie" <Chaostheorie@users.noreply.github.com>
+From: "jopejoe1" <jopejoe1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] harfbuzz: disable harfbust shape test on CoreText
-Date: Wed, 30 Dec 2026 20:34:59 +0000
-Message-ID: <609544.c8233872764@nixpkgs.nixlore.dev>
-In-Reply-To: <609544@nixpkgs.nixlore.dev>
-References: <609544@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport staging-26.05] zvbi: 0.2.46 -> 0.2.47
+Date: Wed, 30 Dec 2026 20:35:05 +0000
+Message-ID: <609533.merged.1798662905@nixpkgs.nixlore.dev>
+In-Reply-To: <609533@nixpkgs.nixlore.dev>
+References: <609533@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609544#issuecomment-8233872764
-X-GitHub-Login: Chaostheorie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609533
+X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Lgtm, Thank you for taking care of this.
+Merged into staging-26.05 as ec6bdb7bf66e20c756a981935e7fe9179aa1a6ab.
