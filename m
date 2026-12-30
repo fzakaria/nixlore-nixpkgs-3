@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "amarshall" <amarshall@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] opencv: enable strictDeps, structuredAttrs, add {pkg,cmake}ConfigModules and tests
-Date: Wed, 30 Dec 2026 13:07:30 +0000
-Message-ID: <609401.reopened.1798636050@nixpkgs.nixlore.dev>
-In-Reply-To: <609401@nixpkgs.nixlore.dev>
-References: <609401@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] glibc: 2.44-94 -> 2.44-109
+Date: Wed, 30 Dec 2026 13:08:38 +0000
+Message-ID: <605053.c8221896465@nixpkgs.nixlore.dev>
+In-Reply-To: <605053@nixpkgs.nixlore.dev>
+References: <605053@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609401
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605053#issuecomment-8221896465
+X-GitHub-Login: amarshall
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+Note that, while this targets staging (and is not on master yet), there is a [temporary fix already on master for CVE-2026-136270](https://github.com/NixOS/nixpkgs/pull/599597).
