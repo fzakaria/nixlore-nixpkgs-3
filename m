@@ -1,15 +1,15 @@
-From: "RossSmyth" <RossSmyth@users.noreply.github.com>
+From: "keenanweaver" <keenanweaver@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] navidrome-unwrapped: install completions
-Date: Wed, 30 Dec 2026 20:05:48 +0000
-Message-ID: <609219.r6565714240@nixpkgs.nixlore.dev>
-In-Reply-To: <609219@nixpkgs.nixlore.dev>
-References: <609219@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pokeclicker-desktop: init at 1.2.0-unstable-2026-08-31
+Date: Wed, 30 Dec 2026 20:05:49 +0000
+Message-ID: <545651.merged.1798661149@nixpkgs.nixlore.dev>
+In-Reply-To: <545651@nixpkgs.nixlore.dev>
+References: <545651@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609219#pullrequestreview-6565714240
-X-GitHub-Login: RossSmyth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545651
+X-GitHub-Login: keenanweaver
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Merged into master as 2d93a9f0845c4988fbec1f71a64521f725e230c0.
