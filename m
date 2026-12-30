@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "andre4ik3" <andre4ik3@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] copperhound: init at 0.3.0
-Date: Wed, 30 Dec 2026 11:14:19 +0000
-Message-ID: <589707.merged.1798629259@nixpkgs.nixlore.dev>
-In-Reply-To: <589707@nixpkgs.nixlore.dev>
-References: <589707@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/{systemd,console}: fix `localectl list-keymaps` and `list-locales`
+Date: Wed, 30 Dec 2026 11:14:38 +0000
+Message-ID: <445146.c8219053436@nixpkgs.nixlore.dev>
+In-Reply-To: <445146@nixpkgs.nixlore.dev>
+References: <445146@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589707
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445146#issuecomment-8219053436
+X-GitHub-Login: andre4ik3
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 498c3a042ac34926cede9454bac4044efcd822f6.
+Well, it seems https://github.com/NixOS/nixpkgs/pull/588148 was merged and it also takes the approach of adding a global environment variable (the one from my patch to systemd from this PR!), just in i18n instead of systemd and console. So now only the two env vars for keymaps remain...
