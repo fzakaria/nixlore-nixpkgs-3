@@ -1,17 +1,15 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.11] tailscale: 1.106.3 -> 1.106.4
-Date: Wed, 30 Dec 2026 04:59:18 +0000
-Message-ID: <608729.r6555573017@nixpkgs.nixlore.dev>
-In-Reply-To: <608729@nixpkgs.nixlore.dev>
-References: <608729@nixpkgs.nixlore.dev>
+Subject: Re: HashiCorp supply-chain attack (HCSEC-2026-64)
+Date: Wed, 30 Dec 2026 05:00:20 +0000
+Message-ID: <599511.closed.1798606820@nixpkgs.nixlore.dev>
+In-Reply-To: <599511@nixpkgs.nixlore.dev>
+References: <599511@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608729#pullrequestreview-6555573017
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/599511
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: philiptaron <philiptaron@users.noreply.github.com>
+Closed.
