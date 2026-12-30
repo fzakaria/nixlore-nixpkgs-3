@@ -1,35 +1,30 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixos/authentik: init module, nixosTests/authentik: init tests
-Date: Tue, 04 Aug 2026 09:08:47 +0000
-Message-ID: <456491.c5176912071@nixpkgs.nixlore.dev>
-In-Reply-To: <456491@nixpkgs.nixlore.dev>
-References: <456491@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] git-graph: 0.9.1 -> 0.10.0
+Date: Wed, 30 Dec 2026 11:59:52 +0000
+Message-ID: <609280.c8220148297@nixpkgs.nixlore.dev>
+In-Reply-To: <609280@nixpkgs.nixlore.dev>
+References: <609280@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456491#issuecomment-5176912071
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609280#issuecomment-8220148297
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20260804090847.x3dPQLY_hltyT-6TVF8evb8mGJlxrhKCT8pK5Tl9APo@z>
 
-## :white_check_mark: `nixpkgs-review` result
+@matthiasbeyer wants to merge this PR.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`0d7e614`](https://github.com/Defelo/nixpkgs-review-gha/commit/0d7e614b5286627eae0066a4f4e6a4a3bd2555f3))
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_check_mark: Approved by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
+  - :white_large_square: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: matthiasbeyer is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
+- :white_check_mark: matthiasbeyer is a maintainer of all touched packages on the master branch.
 
-Command: `nixpkgs-review pr 456491 -a authentik.tests`
-Commit: [`bbfdf74d05fc473ea543c5b3d8484939865c2293`](https://github.com/NixOS/nixpkgs/commit/bbfdf74d05fc473ea543c5b3d8484939865c2293) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/bbfdf74d05fc473ea543c5b3d8484939865c2293..pull/456491/head))
-Merge: [`606648f909d528531f2b540a79b7562cd32c76f5`](https://github.com/NixOS/nixpkgs/commit/606648f909d528531f2b540a79b7562cd32c76f5)
-
-Triggered by @jvanbruegge (1529052)
-Logs: https://github.com/jvanbruegge/nixpkgs-review-gha/actions/runs/30893255255/attempts/1
-
----
-### `x86_64-linux`
-:fast_forward: 2 packages blacklisted:
-
-- nixos-install-tools
-- tests.nixos-functions.nixos-test
-:white_check_mark: 1 package built:
-
-- authentik.tests
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
