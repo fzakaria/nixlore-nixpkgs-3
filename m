@@ -1,52 +1,53 @@
-From: =?utf-8?q?Jo=C3=A3o_Santos_Reis?= <joao.reis@tweag.io>
+From: "arduinohatesme" <arduinohatesme@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.cometx: 3.6.11 -> 3.6.15
-Date: Wed, 30 Dec 2026 17:19:40 +0000
-Message-ID: <609508.patch.8aea6d0321f2@nixpkgs.nixlore.dev>
-In-Reply-To: <609508@nixpkgs.nixlore.dev>
-References: <609508@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/2]_vimPlugins.quickshell-completions-nvim:_init_at_0-u?= =?utf-8?q?nstable-2026-04-11_-_#609241=E2=81=A0?=
+Date: Wed, 30 Dec 2026 17:19:53 +0000
+Message-ID: <609509@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609508/commits/8aea6d0321f217c2b029590ffc44ecbbe5935c48
-X-GitHub-Login: joaosreis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609509
+X-GitHub-Login: arduinohatesme
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/cometx/default.nix | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+https://github.com/cushycush/quickshell-completions.nvim
 
-diff --git a/pkgs/development/python-modules/cometx/default.nix b/pkgs/development/python-modules/cometx/default.nix
-index 31eab739194c..add60e40bfc6 100644
---- a/pkgs/development/python-modules/cometx/default.nix
-+++ b/pkgs/development/python-modules/cometx/default.nix
-@@ -16,18 +16,19 @@
-   reportlab,
-   streamlit,
-   boto3,
-+  plotly,
- }:
- 
- buildPythonPackage (finalAttrs: {
-   pname = "cometx";
--  version = "3.6.11";
-+  version = "3.6.15";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "comet-ml";
-     repo = "cometx";
-     tag = finalAttrs.version;
--    hash = "sha256-NVgH0s/Fx4aetnLjKJYaUiuPXccr/YAfcya/ZcED2gU=";
-+    hash = "sha256-NG3lVpAAydxnm2COeQ6e6zZxb/5EDqm9qy3G/dLpuC0=";
-   };
- 
-   build-system = [ setuptools ];
-@@ -46,6 +47,7 @@ buildPythonPackage (finalAttrs: {
-     reportlab
-     streamlit
-     boto3
-+    plotly
-   ];
- 
-   # WARNING: Running the tests will create experiments, models, assets, etc.
+Adds Quickshell autocomplete and LSP support to neovim, batteries-included.
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/609509
+base-commit: f28a377acfe2f29c53394331f8519619f3a13b55
