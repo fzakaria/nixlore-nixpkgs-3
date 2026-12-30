@@ -1,19 +1,19 @@
-From: "KristijanZic" <KristijanZic@users.noreply.github.com>
+From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linecast: 2.14.1 -> 2.16.0
-Date: Wed, 30 Dec 2026 21:23:05 +0000
-Message-ID: <609484.r6566641366@nixpkgs.nixlore.dev>
-In-Reply-To: <609484@nixpkgs.nixlore.dev>
-References: <609484@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] devin-desktop: 3.16.16 -> 3.18.13
+Date: Wed, 30 Dec 2026 21:23:13 +0000
+Message-ID: <609576.r6566642578@nixpkgs.nixlore.dev>
+In-Reply-To: <609576@nixpkgs.nixlore.dev>
+References: <609576@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609484#pullrequestreview-6566641366
-X-GitHub-Login: KristijanZic
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609576#pullrequestreview-6566642578
+X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-@NixOS/nixpkgs-merge-bot merge
+LGTM!
 
-Reviewed-by: KristijanZic <KristijanZic@users.noreply.github.com>
+Reviewed-by: iedame <iedame@users.noreply.github.com>
