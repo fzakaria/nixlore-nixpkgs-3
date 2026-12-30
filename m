@@ -1,12 +1,12 @@
 From: "Anish Pallati" <i@anish.land>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/26] rnr: fix missing man pages and shell completions
-Date: Wed, 30 Dec 2026 12:30:01 +0000
-Message-ID: <609411.patch.79e1fbfe0b0c@nixpkgs.nixlore.dev>
+Subject: [PATCH 12/26] solo2-cli: fix missing shell completions
+Date: Wed, 30 Dec 2026 12:30:02 +0000
+Message-ID: <609411.patch.05967439b038@nixpkgs.nixlore.dev>
 In-Reply-To: <609411@nixpkgs.nixlore.dev>
 References: <609411@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609411/commits/79e1fbfe0b0ca7b2326db3edee5d3809e7c7ac02
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609411/commits/05967439b03821e452844a77c3e340c349f93c22
 X-GitHub-Login: ap-1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,23 +14,21 @@ Content-Transfer-Encoding: 8bit
 
 Signed-off-by: Anish Pallati <i@anish.land>
 ---
- pkgs/by-name/rn/rnr/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/so/solo2-cli/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/rn/rnr/package.nix b/pkgs/by-name/rn/rnr/package.nix
-index 299391432e05..53e689f6f012 100644
---- a/pkgs/by-name/rn/rnr/package.nix
-+++ b/pkgs/by-name/rn/rnr/package.nix
-@@ -21,9 +21,9 @@ rustPlatform.buildRustPackage (finalAttrs: {
-   nativeBuildInputs = [ installShellFiles ];
+diff --git a/pkgs/by-name/so/solo2-cli/package.nix b/pkgs/by-name/so/solo2-cli/package.nix
+index 90be93b4e2ea..7865dc7187a3 100644
+--- a/pkgs/by-name/so/solo2-cli/package.nix
++++ b/pkgs/by-name/so/solo2-cli/package.nix
+@@ -38,8 +38,8 @@ rustPlatform.buildRustPackage (finalAttrs: {
  
    postInstall = ''
--    installManPage "$releaseDir"/build/rnr-*/out/rnr*.1
--    installShellCompletion "$releaseDir"/build/rnr-*/out/rnr.{bash,fish} \
--      --zsh "$releaseDir"/build/rnr-*/out/_rnr
-+    installManPage "$releaseDir"/build/rnr/*/out/rnr*.1
-+    installShellCompletion "$releaseDir"/build/rnr/*/out/rnr.{bash,fish} \
-+      --zsh "$releaseDir"/build/rnr/*/out/_rnr
+     install -D cli/70-solo2.rules $out/lib/udev/rules.d/70-solo2.rules
+-    installShellCompletion target/*/release/solo2.{bash,fish}
+-    installShellCompletion --zsh target/*/release/_solo2
++    installShellCompletion target/*/release/build/solo2.{bash,fish}
++    installShellCompletion --zsh target/*/release/build/_solo2
    '';
  
-   meta = {
+   doCheck = true;
