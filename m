@@ -1,12 +1,12 @@
 From: "Anish Pallati" <i@anish.land>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 14/26] to-html: fix missing shell completions
-Date: Wed, 30 Dec 2026 12:30:04 +0000
-Message-ID: <609411.patch.68efcd3e6d8d@nixpkgs.nixlore.dev>
+Subject: [PATCH 15/26] voxtype: fix missing man pages
+Date: Wed, 30 Dec 2026 12:30:05 +0000
+Message-ID: <609411.patch.952d5b81eae1@nixpkgs.nixlore.dev>
 In-Reply-To: <609411@nixpkgs.nixlore.dev>
 References: <609411@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609411/commits/68efcd3e6d8dc819fdc4920deee05a6cd09be4e4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609411/commits/952d5b81eae15cdcb6d86c74bf0f4f56a08531f7
 X-GitHub-Login: ap-1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,21 +14,19 @@ Content-Transfer-Encoding: 8bit
 
 Signed-off-by: Anish Pallati <i@anish.land>
 ---
- pkgs/by-name/to/to-html/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/vo/voxtype/package.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/to/to-html/package.nix b/pkgs/by-name/to/to-html/package.nix
-index a99b69ccf2bd..4cbf0be06b84 100644
---- a/pkgs/by-name/to/to-html/package.nix
-+++ b/pkgs/by-name/to/to-html/package.nix
-@@ -31,8 +31,8 @@ rustPlatform.buildRustPackage (finalAttrs: {
- 
-   postInstall = ''
-     installShellCompletion \
--      $releaseDir/build/to-html-*/out/to-html.{bash,fish} \
--      --zsh $releaseDir/build/to-html-*/out/_to-html
-+      $releaseDir/build/to-html/*/out/to-html.{bash,fish} \
-+      --zsh $releaseDir/build/to-html/*/out/_to-html
- 
-     wrapProgram $out/bin/to-html \
-       --suffix PATH : ${
+diff --git a/pkgs/by-name/vo/voxtype/package.nix b/pkgs/by-name/vo/voxtype/package.nix
+index 1a0a0edc8c75..86ebb71db804 100644
+--- a/pkgs/by-name/vo/voxtype/package.nix
++++ b/pkgs/by-name/vo/voxtype/package.nix
+@@ -187,7 +187,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
+       ''}
+   ''
+   + lib.optionalString installManPages ''
+-    installManPage target/${stdenv.hostPlatform.rust.cargoShortTarget}/$cargoBuildType/build/voxtype-*/out/man/*
++    installManPage target/${stdenv.hostPlatform.rust.cargoShortTarget}/$cargoBuildType/build/voxtype/*/out/man/*
+   ''
+   + lib.optionalString installShellCompletions ''
+     installShellCompletion packaging/completions/voxtype.{bash,zsh,fish}
