@@ -1,30 +1,99 @@
-From: "n8henrie" <n8henrie@users.noreply.github.com>
+From: "kurogeek" <kurogeek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: `cxxbridge` related build failure: `taskwarrior3` & `katvan`
-Date: Tue, 29 Dec 2026 20:27:15 +0000
-Message-ID: <608140.c8198864517@nixpkgs.nixlore.dev>
-In-Reply-To: <608140@nixpkgs.nixlore.dev>
-References: <608140@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.django-oauth-toolkit: 3.4.1-unstable-2026-10-29 -> 3.4.2
+Date: Wed, 30 Dec 2026 09:54:38 +0000
+Message-ID: <609346.c8217085537@nixpkgs.nixlore.dev>
+In-Reply-To: <609346@nixpkgs.nixlore.dev>
+References: <609346@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/608140#issuecomment-8198864517
-X-GitHub-Login: n8henrie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609346#issuecomment-8217085537
+X-GitHub-Login: kurogeek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261229202715.svDZmPx0dwmRBeTnbajM_1d5c63vT2FeT3ojzIe6GgY@z>
 
-I'd like to improve my understanding of the issue; I think I need to review the nix-based rust build process. If you don't have time or interest in answering these I'll continue to explore on my own, but just in case you do...
+## `nixpkgs-review` result
 
-> That's probably a false observation - you need to test the build of taskwarrior from nixpkgs, with nix, and with the rust toolchain you wish to test with. That test seems to not use the Nix sandbox, which disallows Internet connection during build.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-The issue seems to stem from the upstream change in which `cargo install` now follows a committed lockfile (as if `--locked` had been specified, which is now a no-op). I thought demonstrating a broken upstream build with a >1.100 rust toolchain might demonstrate the same issue and thereby facilitate creating an upstream issue (since upstream is not using nix).
+Command: `nixpkgs-review pr 609346`
+Commit: `9650495e32ce5982425461e2fd446c570b47c581`
 
-I'm also confused at your comment:
-> Since Cargo 1.100, `cargo install` resolves against the `Cargo.lock` packaged
-> inside the crate, and `--locked` no longer disables that
+---
+### `x86_64-linux`
 
-Are you saying that `--locked` used to *disable* resolving with the included lockfile?
+  :x: 8 packages failed to build:
 
-I think my misunderstanding might hinge on the nix + cargo dependency vendoring process (does this create our own lockfile?). So much to learn.
+- authentik
+- froide
+- froide-govplan
+- inventree
+- lasuite-drive
+- paperless-ngx
+- peering-manager
+- weblate
 
-I'll follow your other issue as well: https://github.com/rust-lang/cargo/issues/17998
+  :white_check_mark: 38 packages built:
+
+- dispatcharr
+- lasuite-docs
+- lasuite-meet
+- netbox
+- netboxPlugins.netbox-attachments
+- netboxPlugins.netbox-bgp
+- netboxPlugins.netbox-cable-labels
+- netboxPlugins.netbox-config-backup
+- netboxPlugins.netbox-contract
+- netboxPlugins.netbox-custom-objects
+- netboxPlugins.netbox-data-flows
+- netboxPlugins.netbox-diode
+- netboxPlugins.netbox-documents
+- netboxPlugins.netbox-facts
+- netboxPlugins.netbox-floorplan-plugin
+- netboxPlugins.netbox-fms
+- netboxPlugins.netbox-interface-synchronization
+- netboxPlugins.netbox-inventory
+- netboxPlugins.netbox-lifecycle
+- netboxPlugins.netbox-lists
+- netboxPlugins.netbox-napalm-plugin
+- netboxPlugins.netbox-notices
+- netboxPlugins.netbox-peering-manager
+- netboxPlugins.netbox-plugin-prometheus-sd
+- netboxPlugins.netbox-qrcode
+- netboxPlugins.netbox-reorder-rack
+- netboxPlugins.netbox-rir-manager
+- netboxPlugins.netbox-routing
+- netboxPlugins.netbox-secrets
+- netboxPlugins.netbox-security
+- netboxPlugins.netbox-sqids
+- netboxPlugins.netbox-topology-views
+- netboxPlugins.netbox-wdm
+- pretalx
+- python314Packages.django-oauth-toolkit
+- python314Packages.drf-spectacular
+- python314Packages.drf-standardized-errors
+- tandoor-recipes
+
+---
+
+lasuite-drive
+<pre>wrapping `/nix/store/w3fz7j5yfcqdx49dnzn0b5s7jpczhny3-lasuite-drive-0.19.0/bin/.manage.py&#x27;...
+Executing pythonRemoveTestsDir
+Finished executing pythonRemoveTestsDir
+Running phase: installCheckPhase
+@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;installCheckPhase&quot; }
+no Makefile or custom installCheckPhase, doing nothing
+Running phase: pythonCatchConflictsPhase
+@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;pythonCatchConflictsPhase&quot; }
+Running phase: pythonRemoveBinBytecodePhase
+@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;pythonRemoveBinBytecodePhase&quot; }
+Running phase: pythonImportsCheckPhase
+@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;pythonImportsCheckPhase&quot; }
+Executing pythonImportsCheckPhase
+Running phase: pythonMetadataCheckPhase
+@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;pythonMetadataCheckPhase&quot; }
+Executing pythonMetadataCheckPhase
+No package metadata was found for lasuite-drive
+This usually means that the derivation&#x27;s pname does not correspond to the project name, as found on PyPI, in pyproject.toml, or in setup.{py,cfg}.
+Use the normalized name for the derivation&#x27;s pname and its attribute name in python3Packages.
+See https://packaging.python.org/en/latest/specifications/name-normalization/.</pre>
