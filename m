@@ -1,27 +1,19 @@
-From: "ZappD0S" <ZappD0S@users.noreply.github.com>
+From: "kdeldycke" <kdeldycke@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] feynman: init at 0.5.92
+Subject: Re: [PATCH 0/1] python3Packages.extra-platforms: 14.0.1 -> 15.1.0
 Date: Wed, 30 Dec 2026 15:18:18 +0000
-Message-ID: <593648.rc5099749820@nixpkgs.nixlore.dev>
-In-Reply-To: <593648.rc5086561510@nixpkgs.nixlore.dev>
-References: <593648@nixpkgs.nixlore.dev> <593648.rc5086561510@nixpkgs.nixlore.dev>
+Message-ID: <605972.rc5099749720@nixpkgs.nixlore.dev>
+In-Reply-To: <605972.rc5089006202@nixpkgs.nixlore.dev>
+References: <605972@nixpkgs.nixlore.dev> <605972.rc5089006202@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593648#discussion_r5099749820
-X-GitHub-Login: ZappD0S
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605972#discussion_r5099749720
+X-GitHub-Login: kdeldycke
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/fe/feynman/package.nix b/pkgs/by-name/fe/feynman/package.nix
-> @@ -0,0 +1,82 @@
-> [...]
-> +  ripgrep,
-> +  fd,
-> +  libxcb,
-> +}:
-> +
-> +buildNpmPackage (finalAttrs: {
-> +  pname = "feynman";
-> +  version = "0.5.74";
+> diff --git a/pkgs/development/python-modules/extra-platforms/default.nix b/pkgs/development/python-modules/extra-platforms/default.nix
 
-I've updated to 0.5.92
+> You can merge bot PRs yourself (look at the "Tip" section). If it's not breaking, I'd suggest merging this and do a follow-up PR.
+
+Thanks @keenanweaver for the merge! Just followed you advice and propose a cleanup PR at https://github.com/NixOS/nixpkgs/pull/609470 .
