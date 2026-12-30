@@ -1,17 +1,24 @@
-From: "ccicnce113424" <ccicnce113424@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] linuxPackages.nvidiaPackages: build each driver in a scope, expose the userspace tools without a kernel
-Date: Wed, 30 Dec 2026 00:48:07 +0000
-Message-ID: <570177.c8205231157@nixpkgs.nixlore.dev>
-In-Reply-To: <570177@nixpkgs.nixlore.dev>
-References: <570177@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] dovecot: fix loading plugins in doveadm
+Date: Wed, 30 Dec 2026 00:48:21 +0000
+Message-ID: <609224@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570177#issuecomment-8205231157
-X-GitHub-Login: ccicnce113424
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609224
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Kiskae #566223 is included because all three PRs target `master` as a stack; once merged in order, each diff shrinks to its own step.
+Bot-based backport to `release-26.05`, triggered by a label in #536678.
 
-The goal here is to fix the `passthru.open` UX issue from #498612 and keep the userspace driver out of `pkgsLLVM`'s kernel package set, rather than rewrite everything at once. All compatibility aliases sit behind `config.allowAliases` so they can be dropped later, and I agree those non-kernel packages shouldn't depend on a specific driver version in the long run.
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/609224
+base-commit: 78dfa1a444aacff3636fad0ac6f96c3eb3ff6017
