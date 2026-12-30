@@ -1,38 +1,34 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] qmapshack: 1.23.0 -> 1.24.0
-Date: Wed, 30 Dec 2026 08:50:54 +0000
-Message-ID: <609340.patch.496f1379f4b7@nixpkgs.nixlore.dev>
-In-Reply-To: <609340@nixpkgs.nixlore.dev>
-References: <609340@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] coal: fix out-of-bounds read in octree tobytes
+Date: Wed, 30 Dec 2026 08:51:13 +0000
+Message-ID: <609341@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609340/commits/496f1379f4b7780f9e449451559d33033a2f8f2f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609341
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/qm/qmapshack/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## Summary
 
-diff --git a/pkgs/by-name/qm/qmapshack/package.nix b/pkgs/by-name/qm/qmapshack/package.nix
-index b160505221c3..4ed9acc49c39 100644
---- a/pkgs/by-name/qm/qmapshack/package.nix
-+++ b/pkgs/by-name/qm/qmapshack/package.nix
-@@ -15,13 +15,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "qmapshack";
--  version = "1.23.0";
-+  version = "1.24.0";
- 
-   src = fetchFromGitHub {
-     owner = "Maproom";
-     repo = "qmapshack";
-     tag = "V_${finalAttrs.version}";
--    hash = "sha256-l13oKmsifcS27J++eHFVd/AWIIiVde75TFBMyvK5ODk=";
-+    hash = "sha256-EyXnG5mHLOcBQw9ySJGzKp4GeQG7raOfcczGm1YdwpU=";
-   };
- 
-   patches = [
+Fix an out-of-bounds read in `OcTree::tobytes()` that caused `coal-octree` to crash on Darwin. The code advanced a `CoalScalar *` by `sizeof(CoalScalar) * 3` elements instead of bytes. Reinterpret the pointer as `uint8_t *` before copying the intended byte range, and strengthen the regression test to check the output size and payload.
+
+Upstream issue: https://github.com/coal-library/coal/issues/835
+
+## Things done
+
+- [x] Fits the nixpkgs contribution and packaging guidelines.
+- [x] Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-darwin
+- [x] Tested, as applicable:
+  - [x] `nix-build -A coal` — 33/33 tests passed.
+  - [x] `nix-build -A coal --system aarch64-darwin` — 33/33 tests passed, also with `jrl-cmakemodules` 2.5.
+  - [x] `nix-build -A python3Packages.coal` — 5/5 tests passed; `coal` and `hppfcl` imports passed.
+  - [x] `nix-build -A python3Packages.coal --system aarch64-darwin` — 5/5 tests passed; `coal` and `hppfcl` imports passed.
+- [x] `nixfmt --check pkgs/by-name/co/coal/package.nix` and `git diff --check` passed.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/609341
+base-commit: 27a4fe2aacf69096b6c25c6505a15dfabaefca70
