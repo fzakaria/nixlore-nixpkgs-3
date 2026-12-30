@@ -1,42 +1,29 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "Moraxyc" <Moraxyc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.momonga: 0.7.0 -> 0.8.0
-Date: Wed, 30 Dec 2026 02:14:39 +0000
-Message-ID: <609244.patch.9b7dda9f792b@nixpkgs.nixlore.dev>
-In-Reply-To: <609244@nixpkgs.nixlore.dev>
-References: <609244@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mpvScripts.bdanmaku: 0-unstable-2025-01-15 -> 0-unstable-2026-12-29
+Date: Wed, 30 Dec 2026 02:17:55 +0000
+Message-ID: <609173.rc5093506574@nixpkgs.nixlore.dev>
+In-Reply-To: <609173.patch.cf1ab0b18441@nixpkgs.nixlore.dev>
+References: <609173@nixpkgs.nixlore.dev> <609173.patch.cf1ab0b18441@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609244/commits/9b7dda9f792b0da89d471a387b703c76031f736f
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609173#discussion_r5093506574
+X-GitHub-Login: Moraxyc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/nbtk/momonga/compare/v0.7.0...v0.8.0
+> diff --git a/pkgs/by-name/mp/mpv/scripts/bdanmaku.nix b/pkgs/by-name/mp/mpv/scripts/bdanmaku.nix
+> @@ -25,7 +26,9 @@ buildLua {
+>      (lib.makeBinPath [ biliass ])
+>    ];
+>  
+> -  passthru.updateScript = nix-update-script { };
+> +  passthru.updateScript = writeShellScript "update-bdanmaku" ''
+> +    exec ${lib.getExe nix-update} --version=branch=master mpvScripts.bdanmaku
+> +  '';
 
-Changelog: https://github.com/nbtk/momonga/releases/tag/v0.8.0
----
- pkgs/development/python-modules/momonga/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/momonga/default.nix b/pkgs/development/python-modules/momonga/default.nix
-index 95faf75fa29f..b3dfbcd6e1d1 100644
---- a/pkgs/development/python-modules/momonga/default.nix
-+++ b/pkgs/development/python-modules/momonga/default.nix
-@@ -8,14 +8,14 @@
- 
- buildPythonPackage rec {
-   pname = "momonga";
--  version = "0.7.0";
-+  version = "0.8.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "nbtk";
-     repo = "momonga";
-     tag = "v${version}";
--    hash = "sha256-3Ngm30Bo6hKeLLAOMyYxcgfiwOIessi5S0BB92Ye/rM=";
-+    hash = "sha256-xbchez4lYNKhO//WjTK9rB9yU37Mx6MJsTmdYcj2JpY=";
-   };
- 
-   build-system = [ setuptools ];
+```suggestion
+  passthru.updateScript = nix-update-script {
+    extraArgs = [ "--version=branch=master" ];
+  };
+```
