@@ -1,15 +1,24 @@
-From: "xanderio" <xanderio@users.noreply.github.com>
+From: "Wekuz" <Wekuz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] particle-cli: patch usb udev rules to not apply the `plugdev` group
-Date: Wed, 30 Dec 2026 16:44:28 +0000
-Message-ID: <483570.c8227812362@nixpkgs.nixlore.dev>
-In-Reply-To: <483570@nixpkgs.nixlore.dev>
-References: <483570@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] unpackerr: 0.16.1 -> 1.1.1, nixos/unpackerr: configure via environment variables
+Date: Wed, 30 Dec 2026 16:44:37 +0000
+Message-ID: <581672.rc5100597907@nixpkgs.nixlore.dev>
+In-Reply-To: <581672.rc5100351950@nixpkgs.nixlore.dev>
+References: <581672@nixpkgs.nixlore.dev> <581672.rc5100351950@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483570#issuecomment-8227812362
-X-GitHub-Login: xanderio
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581672#discussion_r5100597907
+X-GitHub-Login: Wekuz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ttrssreal Could you maybe look into upstreaming this patch, as it looks relevant to other distros as well.
+> diff --git a/nixos/doc/manual/release-notes/rl-2705.section.md b/nixos/doc/manual/release-notes/rl-2705.section.md
+> @@ -135,6 +128,10 @@
+>  
+>  - The `services.ocis` module and the `ocis_5-bin` package have been removed because they are outdated and no longer maintained in Nixpkgs.
+>  
+> +- `services.unpackerr` now passes [](#opt-services.unpackerr.settings) as `UN_*` environment variables, which take precedence over the config file saved by Unpackerr's new web UI.
+> +  Rename `passwords`, `exclude_paths`, and `wait_extensions` to `password`, `exclude_path`, and `wait_extension`, respectively, and set [](#opt-services.unpackerr.logDir) instead of `log_file`.
+> +  Unpackerr 1.1 removed the top-level `delete_delay`; set it on each Servarr instance instead.
+
+Yeah, I think removing your ones be would even better, so nobody would assume your notes have everything even though these never should, only be short descriptions
