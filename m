@@ -1,24 +1,29 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "taranarmo" <taranarmo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] rocmPackages_10.hipblas: enable __structuredAttrs and strictDeps
-Date: Tue, 29 Dec 2026 21:27:54 +0000
-Message-ID: <609130@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] julia_113: fix aarch64-linux build
+Date: Wed, 30 Dec 2026 15:46:28 +0000
+Message-ID: <609479@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609130
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609479
+X-GitHub-Login: taranarmo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261229212754.ptaNVQxJaBZ28DDOHTlrcqcSVjAQ8DizxyQuQni1S1Y@z>
+Message-ID: <20261230154628.BaaVwi2Phee842sVphS8qrSVcxwS7nFffM49NikXvX0@z>
 
+Fixes the `julia_113` build failure on `aarch64-linux` where linking `libLLVM.so.20.1jl` fails with undefined references to GCC's AArch64 outline-atomics helpers (`__aarch64_ldadd4_acq_rel`, `__aarch64_swp1_acq_rel`, `__aarch64_cas4_acq_rel`, etc.).
+
+Upstream fixed this in https://github.com/JuliaLang/julia/pull/61948 (resolving the upstream issue https://github.com/JuliaLang/julia/issues/61824), but it was not backported to `release-1.13`, this PR just fetches the upstream fix.
+
+Hydra builds on aarch64-linux are failing too for a while already https://hydra.nixos.org/job/nixpkgs/unstable/julia_113.aarch64-linux/all
 
 ## Things done
 
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
 - Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
+  - [ ] x86_64-linux
+  - [x] aarch64-linux
   - [ ] aarch64-darwin
 - Tested, as applicable:
   - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
@@ -35,7 +40,6 @@ Message-ID: <20261229212754.ptaNVQxJaBZ28DDOHTlrcqcSVjAQ8DizxyQuQni1S1Y@z>
 [Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
 [NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
 [nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
 [CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
 [automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
 [lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
@@ -46,8 +50,6 @@ Message-ID: <20261229212754.ptaNVQxJaBZ28DDOHTlrcqcSVjAQ8DizxyQuQni1S1Y@z>
 [Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
-Assisted-by: OpenCode (Mistral 5 Flash)
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/609130
-base-commit: 3bb2b246c4523ace424a95fad236b6d906d992ab
+GitHub: https://github.com/NixOS/nixpkgs/pull/609479
+base-commit: d7bdf6e5f3a8a7fab59434f347fcaf0f80fbce7f
