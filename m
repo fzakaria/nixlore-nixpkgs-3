@@ -1,15 +1,15 @@
-From: "SFrijters" <SFrijters@users.noreply.github.com>
+From: "thunze" <thunze@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] opencv: add {pkg,cmake}ConfigModules and tests
-Date: Wed, 30 Dec 2026 11:44:32 +0000
-Message-ID: <609401.patch.0310fa9161da@nixpkgs.nixlore.dev>
-In-Reply-To: <609401@nixpkgs.nixlore.dev>
-References: <609401@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport staging-26.11] gtk4: 4.24.1 -> 4.24.2
+Date: Wed, 30 Dec 2026 11:57:12 +0000
+Message-ID: <608194.merged.1798631832@nixpkgs.nixlore.dev>
+In-Reply-To: <608194@nixpkgs.nixlore.dev>
+References: <608194@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609401/commits/0310fa9161da40be63ce83b6efcb4ba0f3d33b4f
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608194
+X-GitHub-Login: thunze
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 0310fa9161da40be63ce83b6efcb4ba0f3d33b4f is not available, so this message has no patch.]
+Merged into staging-26.11 as b92545847a316204e487ef3d0d8f57cd5a460beb.
