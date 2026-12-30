@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixosTests.thunderbird: init
-Date: Wed, 30 Dec 2026 07:53:44 +0000
-Message-ID: <596874.c8214181668@nixpkgs.nixlore.dev>
-In-Reply-To: <596874@nixpkgs.nixlore.dev>
-References: <596874@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libstemmer: 3.1.1 -> 3.2.1
+Date: Wed, 30 Dec 2026 07:53:55 +0000
+Message-ID: <585429.merged.1798617235@nixpkgs.nixlore.dev>
+In-Reply-To: <585429@nixpkgs.nixlore.dev>
+References: <585429@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596874#issuecomment-8214181668
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585429
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I didn't mean to block this effort.
+Merged into staging as b4b56e0fcfdd42f24923be2c81b9b7e2a3eee77a.
