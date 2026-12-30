@@ -1,36 +1,29 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "jvanbruegge" <jvanbruegge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] keyguard: 3.11.0 -> 4.0.0
-Date: Wed, 30 Dec 2026 12:21:12 +0000
-Message-ID: <604029.c8220679402@nixpkgs.nixlore.dev>
-In-Reply-To: <604029@nixpkgs.nixlore.dev>
-References: <604029@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] authentik: 2026.5.6 -> 2026.8.7
+Date: Wed, 30 Dec 2026 12:21:51 +0000
+Message-ID: <580618.c8220695541@nixpkgs.nixlore.dev>
+In-Reply-To: <580618@nixpkgs.nixlore.dev>
+References: <580618@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604029#issuecomment-8220679402
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580618#issuecomment-8220695541
+X-GitHub-Login: jvanbruegge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
-
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`f30609a`](https://github.com/Defelo/nixpkgs-review-gha/commit/f30609a21623c2f1c38db22c75e1982bf927f2fd))
-
-Command: `nixpkgs-review pr 604029`
-Commit: [`93fd0f39bd64e7049894f47c6fbf09b6eb1b3f72`](https://github.com/NixOS/nixpkgs/commit/93fd0f39bd64e7049894f47c6fbf09b6eb1b3f72) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/93fd0f39bd64e7049894f47c6fbf09b6eb1b3f72..pull/604029/head))
-Merge: [`ed5b0a956a2a229be25a36c70c1241e42ef02957`](https://github.com/NixOS/nixpkgs/commit/ed5b0a956a2a229be25a36c70c1241e42ef02957)
-
-Triggered by @DarkGuibrine (112888817)
-Logs: https://github.com/DarkGuibrine/nixpkgs-review-gha/actions/runs/52742355784/attempts/1
-
----
-### `x86_64-linux`
-:white_check_mark: 1 package built:
-
-- keyguard
-
----
-### `aarch64-linux`
-:white_check_mark: 1 package built:
-
-- keyguard
+I had to add this patch to make this build on the current master:
+```diff
+Δ pkgs/development/python-modules/pyroscope-io/default.nix
+───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+@@ -35,7 +35,7 @@ buildPythonPackage (finalAttrs: {
+ 35 ⋮ 35 │
+ 36 ⋮ 36 │  postPatch = ''
+ 37 ⋮ 37 │    substituteInPlace pyproject.toml \
+ 38 ⋮    │      --replace-fail 'setuptools (>=84.0.0,<84.1.0)' 'setuptools (>=83.0.0,<84.1.0)'
+    ⋮ 38 │      --replace-fail 'setuptools (>=84.0.0,<84.1.0)' 'setuptools (>=83.0.0)'
+ 39 ⋮ 39 │    substituteInPlace dd-trace-py/CMakeLists.txt \
+ 40 ⋮ 40 │      --replace-fail 'FetchContent_MakeAvailable(absl)' "find_package(absl CONFIG REQUIRED)"
+ 41 ⋮ 41 │  '';
+ ```
+ But then I was able to rebase #456491 onto this and the VM test passes
