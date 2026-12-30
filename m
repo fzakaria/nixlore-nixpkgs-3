@@ -1,33 +1,34 @@
-From: "Anish Pallati" <i@anish.land>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/15] openssh: fix package used in passthru.tests
-Date: Wed, 30 Dec 2026 06:41:51 +0000
-Message-ID: <609315.patch.92041dcccbdf@nixpkgs.nixlore.dev>
-In-Reply-To: <609315@nixpkgs.nixlore.dev>
-References: <609315@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] _3beans: 0-unstable-2026-12-15 -> 0-unstable-2026-12-27
+Date: Wed, 30 Dec 2026 06:41:52 +0000
+Message-ID: <608890.c8212601426@nixpkgs.nixlore.dev>
+In-Reply-To: <608890@nixpkgs.nixlore.dev>
+References: <608890@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609315/commits/92041dcccbdfdd6196ce77a38f5eeac807e969fc
-X-GitHub-Login: numinit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608890#issuecomment-8212601426
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Anish Pallati <i@anish.land>
-(cherry picked from commit d584daf328911bcb747d399397fe4715e10be29f)
----
- pkgs/by-name/op/openssh/generic.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+@AnnoyingRain5 wants to merge this PR.
 
-diff --git a/pkgs/by-name/op/openssh/generic.nix b/pkgs/by-name/op/openssh/generic.nix
-index 617fecc77614..8c21d8e3b1c4 100644
---- a/pkgs/by-name/op/openssh/generic.nix
-+++ b/pkgs/by-name/op/openssh/generic.nix
-@@ -287,7 +287,7 @@ stdenv.mkDerivation (finalAttrs: {
-           test:
-           test.extendNixOS {
-             module = {
--              services.openssh.package = lib.mkForce finalAttrs.finalPackage;
-+              programs.ssh.package = lib.mkForce finalAttrs.finalPackage;
-             };
-           };
-       in
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
+  - :white_check_mark: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: AnnoyingRain5 is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
+- :white_check_mark: AnnoyingRain5 is a maintainer of all touched packages on the master branch.
+
+:x: Pull Request could not be merged: CI has failed (#305350).
+
+> [!TIP]
+> PRs cannot be merged while CI is failing.
+> Once CI is passing, comment `@NixOS/nixpkgs-merge-bot merge` again.
