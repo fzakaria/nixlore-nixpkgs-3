@@ -1,54 +1,51 @@
 From: "kinnrai" <me@kinnrai.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] swiftPackages.swift-build: fix codesign_allocate path on Darwin
-Date: Wed, 30 Dec 2026 08:46:12 +0000
-Message-ID: <609337.patch.d85bd524bea0@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] swiftPackages.swift-build: drop --verbose when signing Swift libraries
+Date: Wed, 30 Dec 2026 08:46:13 +0000
+Message-ID: <609337.patch.29ef6ecd526c@nixpkgs.nixlore.dev>
 In-Reply-To: <609337@nixpkgs.nixlore.dev>
 References: <609337@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609337/commits/d85bd524bea0166b7d15a07da4b672de6fd608c8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609337/commits/29ef6ecd526c4c91fc9ee81ba89912552af448d0
 X-GitHub-Login: kinnrai
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../swift/by-name/sw/swift-build/package.nix        |  4 ++++
- .../0007-use-cctools-codesign-allocate.patch        | 13 +++++++++++++
- 2 files changed, 17 insertions(+)
- create mode 100644 pkgs/development/compilers/swift/by-name/sw/swift-build/patches/0007-use-cctools-codesign-allocate.patch
+ .../swift/by-name/sw/swift-build/package.nix          |  3 +++
+ ...08-drop-verbose-when-signing-swift-libraries.patch | 11 +++++++++++
+ 2 files changed, 14 insertions(+)
+ create mode 100644 pkgs/development/compilers/swift/by-name/sw/swift-build/patches/0008-drop-verbose-when-signing-swift-libraries.patch
 
 diff --git a/pkgs/development/compilers/swift/by-name/sw/swift-build/package.nix b/pkgs/development/compilers/swift/by-name/sw/swift-build/package.nix
-index 5ebf3068f456..983e37e9c2f8 100644
+index 983e37e9c2f8..9e2cffc92d04 100644
 --- a/pkgs/development/compilers/swift/by-name/sw/swift-build/package.nix
 +++ b/pkgs/development/compilers/swift/by-name/sw/swift-build/package.nix
-@@ -120,6 +120,10 @@ stdenv.mkDerivation (finalAttrs: {
-       revert = true;
-       hash = "sha256-kO3ouwJ1nXmLsWXIw+5+Y6bMlvV5pYLB67VrnJKXuBk=";
-     })
-+  ]
-+  ++ lib.optionals stdenv.hostPlatform.isDarwin [
-+    # Both CodeSign and CopySwiftLibs set CODESIGN_ALLOCATE, overriding sigtool's default.
-+    (replaceVars ./patches/0007-use-cctools-codesign-allocate.patch { inherit cctools; })
+@@ -124,6 +124,9 @@ stdenv.mkDerivation (finalAttrs: {
+   ++ lib.optionals stdenv.hostPlatform.isDarwin [
+     # Both CodeSign and CopySwiftLibs set CODESIGN_ALLOCATE, overriding sigtool's default.
+     (replaceVars ./patches/0007-use-cctools-codesign-allocate.patch { inherit cctools; })
++    # FIXME: Drop once the sigtool version used here supports --verbose.
++    # https://github.com/nix-community/sigtool/pull/34
++    ./patches/0008-drop-verbose-when-signing-swift-libraries.patch
    ];
  
    # FIXME: Make this a patch
-diff --git a/pkgs/development/compilers/swift/by-name/sw/swift-build/patches/0007-use-cctools-codesign-allocate.patch b/pkgs/development/compilers/swift/by-name/sw/swift-build/patches/0007-use-cctools-codesign-allocate.patch
+diff --git a/pkgs/development/compilers/swift/by-name/sw/swift-build/patches/0008-drop-verbose-when-signing-swift-libraries.patch b/pkgs/development/compilers/swift/by-name/sw/swift-build/patches/0008-drop-verbose-when-signing-swift-libraries.patch
 new file mode 100644
-index 000000000000..e0458aece1f1
+index 000000000000..35ce97cb631b
 --- /dev/null
-+++ b/pkgs/development/compilers/swift/by-name/sw/swift-build/patches/0007-use-cctools-codesign-allocate.patch
-@@ -0,0 +1,13 @@
-+--- a/Sources/SWBCore/SpecImplementations/Tools/CodeSign.swift
-++++ b/Sources/SWBCore/SpecImplementations/Tools/CodeSign.swift
-+@@ -330,8 +330,8 @@
-+     ) -> [String: String] {
-+         // Use the path to the given codesign allocate tool or try to evaluate it.
-+         var codesignAllocate = Path(codesignAllocate ?? cbc.scope.evaluate(BuiltinMacros.CODESIGN_ALLOCATE))
-+-        if codesignAllocate.isEmpty {
-+-            codesignAllocate = Path("codesign_allocate")
-++        if codesignAllocate.isEmpty || codesignAllocate == Path("codesign_allocate") {
-++            codesignAllocate = Path("@cctools@/bin/codesign_allocate")
-+         }
-+         if !codesignAllocate.isAbsolute {
-+             // FIXME: Should we report an error/warning if we can't find the tool?
++++ b/pkgs/development/compilers/swift/by-name/sw/swift-build/patches/0008-drop-verbose-when-signing-swift-libraries.patch
+@@ -0,0 +1,11 @@
++--- a/Sources/SWBTaskExecution/TaskActions/EmbedSwiftStdLibTaskAction.swift
+++++ b/Sources/SWBTaskExecution/TaskActions/EmbedSwiftStdLibTaskAction.swift
++@@ -649,7 +649,7 @@
++             logV("Codesigning \(dst.str)")
++
++             // Build the codesign invocation.
++-            var arguments = ["--force", "--sign", codeSignIdentity!, "--verbose"]
+++            var arguments = ["--force", "--sign", codeSignIdentity!]
++
++             if let k = keychain {
++                 arguments.append(contentsOf: ["--keychain", k])
