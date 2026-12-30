@@ -1,21 +1,19 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "phanirithvij" <phanirithvij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/2]_lagrange:_2.0.5_=E2=86=92_2.0.7?=
-Date: Sat, 19 Dec 2026 08:25:42 +0000
-Message-ID: <604571@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] vacask: 0.3.4 -> 0.4; openvaf: 24.0.2 -> 24.0.3
+Date: Wed, 30 Dec 2026 18:30:15 +0000
+Message-ID: <609526@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604571
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609526
+X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261219082542.bu2fKqBukiHoBR-eaSxstvuQCn0R4h4JowrUkEtL9Rc@z>
 
-https://github.com/skyjake/lagrange/releases/tag/v2.0.6
-https://github.com/skyjake/lagrange/releases/tag/v2.0.7
-https://codeberg.org/skyjake/the_Foundation/compare/v1.14.1...v1.14.3
+https://codeberg.org/arpadbuermen/VACASK/releases/tag/_0.4
 
 ## Things done
+
 - [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 - [x] Follows the [automation/AI policy].
 - Built on platform:
@@ -23,8 +21,8 @@ https://codeberg.org/skyjake/the_Foundation/compare/v1.14.1...v1.14.3
   - [ ] aarch64-linux
   - [ ] aarch64-darwin
 - Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
   - [ ] [Package tests] at `passthru.tests`.
   - [ ] [NixOS tests] in [nixos/tests].
   - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
@@ -49,5 +47,5 @@ https://codeberg.org/skyjake/the_Foundation/compare/v1.14.1...v1.14.3
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/604571
-base-commit: 7ac8bf68ee181734116375fab2cf6cc79b3d0f07
+GitHub: https://github.com/NixOS/nixpkgs/pull/609526
+base-commit: afc62e43e1e0d5c33c89284d32995a94268d79fa
