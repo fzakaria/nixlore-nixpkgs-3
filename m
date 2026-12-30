@@ -1,16 +1,19 @@
-From: "Stebalien" <Stebalien@users.noreply.github.com>
+From: "Steven Allen" <steven@stebalien.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] llama-swap: 280 -> 287
-Date: Wed, 30 Dec 2026 00:18:04 +0000
-Message-ID: <609210@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] llama-swap: 280 -> 287
+Date: Wed, 30 Dec 2026 00:18:05 +0000
+Message-ID: <609210.patch.4e8bc06141a5@nixpkgs.nixlore.dev>
+In-Reply-To: <609210@nixpkgs.nixlore.dev>
+References: <609210@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609210
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609210/commits/4e8bc06141a56fbc69c6f18e3b95484a4fa8117d
 X-GitHub-Login: Stebalien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also exclude `cmd/svg-generator`, used upstream to generate animated SVGs for the README.
+Exclude `cmd/svg-generator`, used upstream to generate animated SVGs
+for the README.
 
 Release notes:
 
@@ -22,40 +25,54 @@ Release notes:
 - https://github.com/mostlygeek/llama-swap/blob/main/changelog/v286.md
 - https://github.com/mostlygeek/llama-swap/blob/main/changelog/v287.md
 
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [x] [Package tests] at `passthru.tests`.
-  - [x] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+Assisted-By: Qwen3.8-Flash-Next in pi/1.11.0.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/609210
-base-commit: 3cd365f4f59303a8ed73f0c2a1022e20977b185e
+ pkgs/by-name/ll/llama-swap/package.nix | 7 +++++--
+ pkgs/by-name/ll/llama-swap/ui.nix      | 2 +-
+ 2 files changed, 6 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/ll/llama-swap/package.nix b/pkgs/by-name/ll/llama-swap/package.nix
+index e8164c2d2742..b2a996d4f03d 100644
+--- a/pkgs/by-name/ll/llama-swap/package.nix
++++ b/pkgs/by-name/ll/llama-swap/package.nix
+@@ -21,7 +21,7 @@ let
+ in
+ buildGo127Module (finalAttrs: {
+   pname = "llama-swap";
+-  version = "280";
++  version = "287";
+ 
+   outputs = [
+     "out"
+@@ -35,7 +35,7 @@ buildGo127Module (finalAttrs: {
+     owner = "mostlygeek";
+     repo = "llama-swap";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-6rN/iTjQvxPFrZxHGfgh82dJowmumlG+hASr/HCMrj0=";
++    hash = "sha256-IrTSJAsmTYxhLrFQtGW8bJR0LEkM3L2SmVrX6OH5iZ4=";
+     # populate values that require us to use git. By doing this in postFetch we
+     # can delete .git afterwards and maintain better reproducibility of the src.
+     leaveDotGit = true;
+@@ -100,6 +100,9 @@ buildGo127Module (finalAttrs: {
+     "docbot/gensource"
+     # development tool run via `go generate ./docs`; not a user-facing binary
+     "docs/gen"
++    # development tool run via `go run ./cmd/svg-generator` to regenerate the
++    # animated README tour; not a user-facing binary
++    "cmd/svg-generator"
+   ]
+   ++ lib.optionals finalAttrs.doCheck [
+     # some tests expect to execute `simple-something`; if it can't be executed
+diff --git a/pkgs/by-name/ll/llama-swap/ui.nix b/pkgs/by-name/ll/llama-swap/ui.nix
+index eb5f71f725d1..2f57e8072ec3 100644
+--- a/pkgs/by-name/ll/llama-swap/ui.nix
++++ b/pkgs/by-name/ll/llama-swap/ui.nix
+@@ -7,7 +7,7 @@
+ buildNpmPackage (finalAttrs: {
+   pname = "${llama-swap.pname}-ui";
+   inherit (llama-swap) version src;
+-  npmDepsHash = "sha256-VDw00KHXSyShQgMXop4+3lSDcXMtQmdMeOak9HX8msk=";
++  npmDepsHash = "sha256-pd8HRJu0qW4CPKeGf6pbV05KinZwrZAvC8AbOMlcRjE=";
+ 
+   postPatch = ''
+     substituteInPlace vite.config.ts \
