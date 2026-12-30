@@ -1,22 +1,15 @@
-From: "mfairley" <mfairley@users.noreply.github.com>
+From: "RossSmyth" <RossSmyth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] fleet: 4.96.1 -> 5.0.1
-Date: Wed, 30 Dec 2026 20:21:19 +0000
-Message-ID: <605289.c8233526788@nixpkgs.nixlore.dev>
-In-Reply-To: <605289@nixpkgs.nixlore.dev>
-References: <605289@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mopidy-tidal: 0.3.12 -> 0.3.14
+Date: Wed, 30 Dec 2026 20:21:27 +0000
+Message-ID: <608092.merged.1798662087@nixpkgs.nixlore.dev>
+In-Reply-To: <608092@nixpkgs.nixlore.dev>
+References: <608092@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605289#issuecomment-8233526788
-X-GitHub-Login: mfairley
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608092
+X-GitHub-Login: RossSmyth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@LeSuisse Good catch, thanks! `yarnConfigHook` was still pulling in `yarn` built against default `nodejs` (now `nodejs_26`).
-
-I pushed three follow-up commits:
-- Pin `yarn` inside `yarnConfigHook` to `nodejs_24`
-- Pass `--offline` to `yarn` in `frontend.preBuild` to clear the offline warning
-- Skip `TestInitLicense/dev_license` via `checkFlags` — Fleet's hardcoded dev JWT in `cmd/fleet/serve.go` expired today (2026-12-30), and skipping that subtest avoids periodic time-bomb test failures on future rebuilds
-
-Verified both `fleet` and `fleetctl` build cleanly and pass `checkPhase` and `versionCheckPhase`.
+Merged into master as 56edf4384e0e94888e704605a6ec6dd1726c4241.
