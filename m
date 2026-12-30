@@ -1,62 +1,78 @@
 From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/6] python3Packages.datalad: fix directory completion on Darwin
-Date: Wed, 30 Dec 2026 00:56:31 +0000
-Message-ID: <609227.patch.7e012e061bc9@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/6] python3Packages.datalad-core: cleanup, fix on darwin
+Date: Wed, 30 Dec 2026 00:56:32 +0000
+Message-ID: <609227.patch.7a37ca1ca075@nixpkgs.nixlore.dev>
 In-Reply-To: <609227@nixpkgs.nixlore.dev>
 References: <609227@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609227/commits/7e012e061bc95decd2e9ce4dd2f777c8ac38189e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609227/commits/7a37ca1ca075c1aead7ac79289a08a483a1d7af3
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261230005631.90YpQvOGwlLoxeWmV_FjL5H0N7dscVmnKe644PExxsw@z>
+Message-ID: <20261230005632.ITHdNsOsddEX_W_fchfY7l4oynqhVazAHrH4UbtTKB0@z>
 
-Skip entries whose metadata cannot be read instead of discarding all completion candidates.
 ---
- .../datalad/complete-directories.patch         | 18 ++++++++++++++++++
- .../python-modules/datalad/default.nix         |  5 +++++
- 2 files changed, 23 insertions(+)
- create mode 100644 pkgs/development/python-modules/datalad/complete-directories.patch
+ .../python-modules/datalad-core/default.nix   | 26 ++++++++++++++-----
+ 1 file changed, 19 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/development/python-modules/datalad/complete-directories.patch b/pkgs/development/python-modules/datalad/complete-directories.patch
-new file mode 100644
-index 000000000000..0c1e7bb8301b
---- /dev/null
-+++ b/pkgs/development/python-modules/datalad/complete-directories.patch
-@@ -0,0 +1,18 @@
-+--- a/datalad/cli/completers.py
-++++ b/datalad/cli/completers.py
-+@@ -152,7 +152,14 @@
-+     try:
-+         with os.scandir(os.path.join(
-+                 _get_pwd(parsed_args), os.path.expanduser(dirname))) as it:
-+-            names = [e.name for e in it if e.is_dir()]
-++            names = []
-++            for entry in it:
-++                try:
-++                    if entry.is_dir():
-++                        names.append(entry.name)
-++                except OSError:
-++                    # Skip entries whose metadata cannot be read
-++                    continue
-+     except OSError as e:
-+         lgr.debug("No directories to complete: %s", CapturedException(e))
-+         return []
-diff --git a/pkgs/development/python-modules/datalad/default.nix b/pkgs/development/python-modules/datalad/default.nix
-index d58342d3f64c..c67db5486673 100644
---- a/pkgs/development/python-modules/datalad/default.nix
-+++ b/pkgs/development/python-modules/datalad/default.nix
-@@ -78,6 +78,11 @@ buildPythonPackage (finalAttrs: {
-     hash = "sha256-ry8Q5RjzG3QlwJ03btu4JWC5Kvm0kCyxTH+8eyN5Lh8=";
-   };
- 
-+  patches = [
-+    # Do not let one unreadable entry hide all other completion candidates
-+    ./complete-directories.patch
-+  ];
+diff --git a/pkgs/development/python-modules/datalad-core/default.nix b/pkgs/development/python-modules/datalad-core/default.nix
+index 462f0638334f..82bf23678633 100644
+--- a/pkgs/development/python-modules/datalad-core/default.nix
++++ b/pkgs/development/python-modules/datalad-core/default.nix
+@@ -1,15 +1,25 @@
+ {
++  lib,
+   buildPythonPackage,
+-  datalad,
+-  datasalad,
+   fetchgit,
+-  git,
+-  git-annex,
 +
-   # Remove vendorized versioneer.py
-   postPatch = ''
-     rm versioneer.py
++  # nativeBuildInputs
++  gitMinimal,
++
++  # build-system
+   hatch-vcs,
+   hatchling,
+-  lib,
++
++  # dependencies
++  datalad,
++  datasalad,
+   looseversion,
+   more-itertools,
++
++  # optional-dependencies
++  git-annex,
++
++  # tests
+   pytestCheckHook,
+ }:
+ 
+@@ -28,12 +38,12 @@ buildPythonPackage (finalAttrs: {
+   env.SETUPTOOLS_SCM_PRETEND_VERSION = "0.3.0";
+ 
+   nativeBuildInputs = [
+-    git
++    gitMinimal
+   ];
+ 
+   build-system = [
+-    hatchling
+     hatch-vcs
++    hatchling
+   ];
+ 
+   dependencies = [
+@@ -61,6 +71,8 @@ buildPythonPackage (finalAttrs: {
+ 
+   pythonImportsCheck = [ "datalad_core" ];
+ 
++  __darwinAllowLocalNetworking = true;
++
+   meta = {
+     description = "Core library for the datalad-framework";
+     homepage = "https://www.datalad.org";
