@@ -1,12 +1,12 @@
 From: "Anish Pallati" <i@anish.land>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/24] go-camo: fix missing man pages
-Date: Wed, 30 Dec 2026 13:22:37 +0000
-Message-ID: <609424.patch.c5c246f0035b@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/24] handlr-regex: fix missing man pages
+Date: Wed, 30 Dec 2026 13:22:38 +0000
+Message-ID: <609424.patch.d47b7bbedca6@nixpkgs.nixlore.dev>
 In-Reply-To: <609424@nixpkgs.nixlore.dev>
 References: <609424@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609424/commits/c5c246f0035b345bf6b5f2299d64b4629ba53b4c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609424/commits/d47b7bbedca656e984ad38e65ae667871dc1c2d0
 X-GitHub-Login: ap-1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,26 +14,19 @@ Content-Transfer-Encoding: 8bit
 
 Signed-off-by: Anish Pallati <i@anish.land>
 ---
- pkgs/by-name/go/go-camo/package.nix | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+ pkgs/by-name/ha/handlr-regex/package.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/go/go-camo/package.nix b/pkgs/by-name/go/go-camo/package.nix
-index 372064214336..980464147063 100644
---- a/pkgs/by-name/go/go-camo/package.nix
-+++ b/pkgs/by-name/go/go-camo/package.nix
-@@ -34,11 +34,13 @@ buildGo127Module rec {
-   ];
+diff --git a/pkgs/by-name/ha/handlr-regex/package.nix b/pkgs/by-name/ha/handlr-regex/package.nix
+index 6e6edb5a421a..f931330b4339 100644
+--- a/pkgs/by-name/ha/handlr-regex/package.nix
++++ b/pkgs/by-name/ha/handlr-regex/package.nix
+@@ -43,7 +43,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
+       --bash <(COMPLETE=bash $out/bin/handlr) \
+       --fish <(COMPLETE=fish $out/bin/handlr)
  
-   postBuild = ''
--    make man
-+    for file in man/*.scd; do
-+      scdoc < "$file" > "''${file%.scd}"
-+    done
+-    installManPage target/release-tmp/build/handlr-regex-*/out/manual/man1/*
++    installManPage target/release-tmp/build/handlr-regex/*/out/manual/man1/*
    '';
  
-   postInstall = ''
--    installManPage build/man/*
-+    installManPage man/*.[15]
-   '';
- 
-   preCheck = ''
+   passthru.updateScript = nix-update-script { };
