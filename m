@@ -1,27 +1,15 @@
-From: "rorosen" <rorosen@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/k3s: preserve string types in YAML manifests
-Date: Wed, 30 Dec 2026 17:56:30 +0000
-Message-ID: <608946.rc5101276248@nixpkgs.nixlore.dev>
-In-Reply-To: <608946.rc5088199695@nixpkgs.nixlore.dev>
-References: <608946@nixpkgs.nixlore.dev> <608946.rc5088199695@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] museum: 1.3.72 -> 1.3.73
+Date: Wed, 30 Dec 2026 17:56:47 +0000
+Message-ID: <609327.merged.1798653407@nixpkgs.nixlore.dev>
+In-Reply-To: <609327@nixpkgs.nixlore.dev>
+References: <609327@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608946#discussion_r5101276248
-X-GitHub-Login: rorosen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609327
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/cluster/rancher/default.nix b/nixos/modules/services/cluster/rancher/default.nix
-> @@ -30,7 +30,22 @@ let
-> [...]
-> +          in
-> +          format
-> +          // {
-> +            generate =
-> +              name: value:
-> +              pkgs.runCommand name { } ''
-> +                # K3s cannot parse the YAML 1.1 version directive.
-> +                sed '1{/^%YAML 1\.1$/d;}' ${format.generate name value} > "$out"
-
-This was fine, I prefer `format.generate` tbh
+Merged into master as 4c473164aee19809806d2a843ad07301b293ff97.
