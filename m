@@ -1,31 +1,33 @@
-From: "vk-hr" <vk-hr@users.noreply.github.com>
+From: "Vonfry" <Vonfry@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] zoes: init at 0.1.110
-Date: Wed, 30 Dec 2026 13:45:08 +0000
-Message-ID: <609436@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nyxt: 3.12.0 -> 5.4.0
+Date: Wed, 30 Dec 2026 14:22:15 +0000
+Message-ID: <609452@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609436
-X-GitHub-Login: vk-hr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609452
+X-GitHub-Login: Vonfry
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261230134508.KF-cuHjupkz5X-CHSM-BT6simaCIxWEo3Lt5t8Vpe3A@z>
+Message-ID: <20261230142215.riqXMWxZkhu4rEcx14ccC4pTrjCiiU82Xbcqo-Y3HEQ@z>
 
-https://zoes.dev
+## Package status
+nixosTests.nyxt for X11 is passed, but it cannot run on a pure wayland session due to upstream limitation.
+It can work on wayland with gamescope.
 
 ## Things done
 
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
+- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [X] Follows the [automation/AI policy].
 - Built on platform:
-  - [x] x86_64-linux
+  - [X] x86_64-linux
   - [ ] aarch64-linux
   - [ ] aarch64-darwin
 - Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
   - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
+  - [x] [Package tests] at `passthru.tests`.
+  - [x] [NixOS tests] in [nixos/tests].
   - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
 - [Nixpkgs Release Notes]
   - [ ] Package update: when the change is major or breaking.
@@ -48,5 +50,5 @@ https://zoes.dev
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/609436
-base-commit: b7eded77cbfb61f8b4b916cc9c8d51d481987d58
+GitHub: https://github.com/NixOS/nixpkgs/pull/609452
+base-commit: b499ae07238d17ca8c0eefe17a9b9e481fa2ecff
