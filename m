@@ -1,16 +1,15 @@
-From: "kurogeek" <kurogeek@users.noreply.github.com>
+From: "flaviut" <flaviut@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] inventree: remove coverage
-Date: Wed, 30 Dec 2026 02:00:39 +0000
-Message-ID: <521499.reopened.1798596039@nixpkgs.nixlore.dev>
-In-Reply-To: <521499@nixpkgs.nixlore.dev>
-References: <521499@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.11] clion: 2026.3.2 -> 2026.3.2.1
+Date: Wed, 30 Dec 2026 03:41:55 +0000
+Message-ID: <608948.c8208926656@nixpkgs.nixlore.dev>
+In-Reply-To: <608948@nixpkgs.nixlore.dev>
+References: <608948@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521499
-X-GitHub-Login: kurogeek
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608948#issuecomment-8208926656
+X-GitHub-Login: flaviut
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261230020039.eO2DuV9YUTq7vaQXd0GQMQR7uLJeaNaIDn0zUBBXC7I@z>
 
-Reopened.
+@NixOS/nixpkgs-merge-bot merge
