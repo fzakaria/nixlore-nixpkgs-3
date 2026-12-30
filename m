@@ -1,39 +1,32 @@
 From: "Rimapus" <matthias.y@outlook.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] octo: fix file modes
-Date: Wed, 30 Dec 2026 13:23:58 +0000
-Message-ID: <609425.patch.2126270e4a7f@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] octo: enable structured attributes
+Date: Wed, 30 Dec 2026 13:23:59 +0000
+Message-ID: <609425.patch.fc1072985398@nixpkgs.nixlore.dev>
 In-Reply-To: <609425@nixpkgs.nixlore.dev>
 References: <609425@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609425/commits/2126270e4a7f385844f7d758ce0c9568eec24239
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609425/commits/fc10729853981d5bb9a7f15ee47499043b3b209c
 X-GitHub-Login: Rimapus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261230132358.eM_E9ZtiZnCahsUsFt63x5Qm745VjG2GlxxrqiitYPM@z>
 
 Assisted-by: OpenCode (hy4-flash-free)
 ---
- nixos/modules/services/audio/octo.nix        | 0
- pkgs/by-name/oc/octo-yt-dlp-shim/package.nix | 0
- pkgs/by-name/oc/octo/Cargo.lock              | 0
- pkgs/by-name/oc/octo/package.nix             | 0
- 4 files changed, 0 insertions(+), 0 deletions(-)
- mode change 100755 => 100644 nixos/modules/services/audio/octo.nix
- mode change 100755 => 100644 pkgs/by-name/oc/octo-yt-dlp-shim/package.nix
- mode change 100755 => 100644 pkgs/by-name/oc/octo/Cargo.lock
- mode change 100755 => 100644 pkgs/by-name/oc/octo/package.nix
+ pkgs/by-name/oc/octo/package.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/nixos/modules/services/audio/octo.nix b/nixos/modules/services/audio/octo.nix
-old mode 100755
-new mode 100644
-diff --git a/pkgs/by-name/oc/octo-yt-dlp-shim/package.nix b/pkgs/by-name/oc/octo-yt-dlp-shim/package.nix
-old mode 100755
-new mode 100644
-diff --git a/pkgs/by-name/oc/octo/Cargo.lock b/pkgs/by-name/oc/octo/Cargo.lock
-old mode 100755
-new mode 100644
 diff --git a/pkgs/by-name/oc/octo/package.nix b/pkgs/by-name/oc/octo/package.nix
-old mode 100755
-new mode 100644
+index d7915a6811ab..a99ac466ff64 100644
+--- a/pkgs/by-name/oc/octo/package.nix
++++ b/pkgs/by-name/oc/octo/package.nix
+@@ -8,6 +8,8 @@
+ }:
+ 
+ rustPlatform.buildRustPackage (finalAttrs: {
++  __structuredAttrs = true;
++
+   pname = "octo";
+   version = "2026.12.18";
+ 
