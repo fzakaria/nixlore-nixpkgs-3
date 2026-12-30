@@ -1,52 +1,56 @@
-From: "Dawoox" <Dawoox@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bonsai-disk-usage: init at 2.3.1
-Date: Wed, 23 Dec 2026 22:41:29 +0000
-Message-ID: <590588.c8011664744@nixpkgs.nixlore.dev>
-In-Reply-To: <590588@nixpkgs.nixlore.dev>
-References: <590588@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.qpsolvers: 4.13.0 -> 4.14.0
+Date: Wed, 30 Dec 2026 00:01:02 +0000
+Message-ID: <609204@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590588#issuecomment-8011664744
-X-GitHub-Login: Dawoox
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609204
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261223224129.ZkGzOKawY4pPZlzT-lXU8qC-X3oFS4WGDVZTwb-bgX0@z>
+Message-ID: <20261230000102.4d9vViCcaPxE59b4MdJoYw-aahI5HlVNIRX5YYDZS-0@z>
 
-> I run `nix run 'nixpkgs#nixpkgs-review' pr 590588` and `bonsai-tui` fails to build.
-> 
-> ```
-> [...several lines omitted...]
-> -- Configuring done (0.5s)
-> -- Generating done (0.0s)
-> CMake Warning (unused-cli):
->   Manually-specified variables were not used by the project:
-> 
->     BUILD_TESTING
->     CMAKE_EXPORT_NO_PACKAGE_REGISTRY
->     CMAKE_INSTALL_BINDIR
->     CMAKE_INSTALL_DOCDIR
->     CMAKE_INSTALL_INCLUDEDIR
->     CMAKE_INSTALL_INFODIR
->     CMAKE_INSTALL_LIBDIR
->     CMAKE_INSTALL_LIBEXECDIR
->     CMAKE_INSTALL_LOCALEDIR
->     CMAKE_INSTALL_MANDIR
->     CMAKE_INSTALL_SBINDIR
-> 
-> 
-> -- Build files have been written to: /build/source/build
-> cmake: enabled parallel building
-> cmake: enabled parallel installing
-> Running phase: buildPhase
-> @nix { "action": "setPhase", "phase": "buildPhase" }
-> build flags: -j24 SHELL=/nix/store/0pyz2yqh3dicxn8sgiqgbvp052rxm42h-bash-5.3p20/bin/bash
-> [  9%] Embedding default config into /build/source/build/gen/defaults.hpp
-> /nix/store/0pyz2yqh3dicxn8sgiqgbvp052rxm42h-bash-5.3p20/bin/bash: line 1: xxd: command not found
-> make[2]: *** [CMakeFiles/generate_bonsai_conf_header.dir/build.make:76: gen/defaults.hpp] Error 127
-> make[2]: *** Deleting file 'gen/defaults.hpp'
-> make[1]: *** [CMakeFiles/Makefile2:93: CMakeFiles/generate_bonsai_conf_header.dir/all] Error 2
-> make: *** [Makefile:139: all] Error 2
-> ```
 
-That's now fixed and the package build, not sure how I missed that sorry
+Diff: https://github.com/qpsolvers/qpsolvers/compare/v4.13.0...v4.14.0
+Changelog: https://github.com/qpsolvers/qpsolvers/blob/v4.14.0/CHANGELOG.md
+
+cc @renesat
+
+## Things done
+
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/609204
+base-commit: 3ddf41a65d99f43e62601d69ff5b4fccec65e1b8
