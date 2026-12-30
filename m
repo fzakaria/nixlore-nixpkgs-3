@@ -1,17 +1,24 @@
-From: "DESPsyched" <DESPsyched@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nginxModules.spnego-http-auth: 1.1.1-unstable-2023-04-14 -> 1.1.4
-Date: Wed, 30 Dec 2026 09:42:01 +0000
-Message-ID: <551442.rc5096490554@nixpkgs.nixlore.dev>
-In-Reply-To: <551442.rc3759361710@nixpkgs.nixlore.dev>
-References: <551442@nixpkgs.nixlore.dev> <551442.rc3759361710@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/1]_[Backport_staging-next-26.11]_nixVersions.{nix=5F2?= =?utf-8?q?=5F34,nix=5F2=5F35,nix=5F2=5F36}:_backport_patches_for_compat?= =?utf-8?q?=E2=80=A6?=
+Date: Wed, 30 Dec 2026 09:42:50 +0000
+Message-ID: <609364@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551442#discussion_r5096490554
-X-GitHub-Login: DESPsyched
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609364
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/http/nginx/modules/spnego-http-auth/package.nix b/pkgs/servers/http/nginx/modules/spnego-http-auth/package.nix
+Bot-based backport to `staging-next-26.11`, triggered by a label in #605200.
 
-I've raised #609363
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/609364
+base-commit: 6d6703a72b9afda6575410104a835afeaa3ee038
