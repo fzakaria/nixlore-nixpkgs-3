@@ -1,12 +1,12 @@
 From: "Anish Pallati" <i@anish.land>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 23/26] ndg: fix missing zsh completion
-Date: Wed, 30 Dec 2026 12:30:13 +0000
-Message-ID: <609411.patch.ac3f45e3c2c9@nixpkgs.nixlore.dev>
+Subject: [PATCH 24/26] libthai: drop unused installManPage
+Date: Wed, 30 Dec 2026 12:30:14 +0000
+Message-ID: <609411.patch.cf07c794a319@nixpkgs.nixlore.dev>
 In-Reply-To: <609411@nixpkgs.nixlore.dev>
 References: <609411@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609411/commits/ac3f45e3c2c964efad9e241825fd77ad80185143
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609411/commits/cf07c794a31931d6c87bf56f015d216d15615ba7
 X-GitHub-Login: ap-1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,21 +14,36 @@ Content-Transfer-Encoding: 8bit
 
 Signed-off-by: Anish Pallati <i@anish.land>
 ---
- pkgs/by-name/nd/ndg/package.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+ pkgs/by-name/li/libthai/package.nix | 6 ------
+ 1 file changed, 6 deletions(-)
 
-diff --git a/pkgs/by-name/nd/ndg/package.nix b/pkgs/by-name/nd/ndg/package.nix
-index 5ece13d67cbd..f2b0fb05630b 100644
---- a/pkgs/by-name/nd/ndg/package.nix
-+++ b/pkgs/by-name/nd/ndg/package.nix
-@@ -45,7 +45,9 @@ rustPlatform.buildRustPackage (finalAttrs: {
-         ${emulator} $out/bin/xtask dist
+diff --git a/pkgs/by-name/li/libthai/package.nix b/pkgs/by-name/li/libthai/package.nix
+index 346720d68a5c..1aabb9b2277d 100644
+--- a/pkgs/by-name/li/libthai/package.nix
++++ b/pkgs/by-name/li/libthai/package.nix
+@@ -2,7 +2,6 @@
+   lib,
+   stdenv,
+   fetchurl,
+-  installShellFiles,
+   pkg-config,
+   libdatrie,
+   testers,
+@@ -25,17 +24,12 @@ stdenv.mkDerivation (finalAttrs: {
+   strictDeps = true;
  
-         installManPage dist/man/*
--        installShellCompletion --cmd ${finalAttrs.meta.mainProgram} dist/completions/*.{bash,fish,zsh}
-+        installShellCompletion --cmd ${finalAttrs.meta.mainProgram} \
-+          dist/completions/ndg.{bash,fish} \
-+          --zsh dist/completions/_ndg
-       ''
-     )
-     + ''
+   nativeBuildInputs = [
+-    installShellFiles
+     (lib.getBin libdatrie)
+     pkg-config
+   ];
+ 
+   buildInputs = [ libdatrie ];
+ 
+-  postInstall = ''
+-    installManPage man/man3/*.3
+-  '';
+-
+   passthru.tests.pkg-config = testers.testMetaPkgConfig finalAttrs.finalPackage;
+ 
+   __structuredAttrs = true;
