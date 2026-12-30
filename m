@@ -1,17 +1,24 @@
-From: "numinit" <numinit@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/15] openssh: clean up and move to by-name
-Date: Wed, 30 Dec 2026 00:27:06 +0000
-Message-ID: <608718.c8204720143@nixpkgs.nixlore.dev>
-In-Reply-To: <608718@nixpkgs.nixlore.dev>
-References: <608718@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.11] rethinkdb: fix build with GCC 16 by using system jemalloc
+Date: Wed, 30 Dec 2026 00:27:27 +0000
+Message-ID: <609214@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608718#issuecomment-8204720143
-X-GitHub-Login: numinit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609214
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I added both, we can possibly backport https://github.com/NixOS/nixpkgs/commit/8a7b1a6c4ffc89975c96dbf743a02d8d6c77af9d and leave https://github.com/NixOS/nixpkgs/commit/ef3c0d97ef8d4992cf79ee1908353414144f04c0 for 27.05
+Bot-based backport to `release-26.11`, triggered by a label in #588163.
 
-Perfect. Thank you a ton!
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/609214
+base-commit: 98f27b1973ce7c64b52ef5279b443ac8ce8a93b1
