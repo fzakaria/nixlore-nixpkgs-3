@@ -1,15 +1,17 @@
-From: "reckenrode" <reckenrode@users.noreply.github.com>
+From: "mmfallacy" <mmfallacy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] swiftPackages.swift-certificates: 1.23.0 -> 1.23.1
-Date: Wed, 30 Dec 2026 14:40:54 +0000
-Message-ID: <608817.merged.1798641654@nixpkgs.nixlore.dev>
-In-Reply-To: <608817@nixpkgs.nixlore.dev>
-References: <608817@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] omniwm: 0.9.5 -> 0.9.7
+Date: Wed, 30 Dec 2026 14:41:18 +0000
+Message-ID: <608836.r6561821623@nixpkgs.nixlore.dev>
+In-Reply-To: <608836@nixpkgs.nixlore.dev>
+References: <608836@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608817
-X-GitHub-Login: reckenrode
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608836#pullrequestreview-6561821623
+X-GitHub-Login: mmfallacy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 894a32fbcc5062e45696f4aed14747f60c4afa85.
+Approved.
+
+Reviewed-by: mmfallacy <mmfallacy@users.noreply.github.com>
