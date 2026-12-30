@@ -1,44 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] qsv: 28.0.0 -> 30.0.0
-Date: Wed, 30 Dec 2026 05:54:43 +0000
-Message-ID: <609299.patch.7dcd45636e1f@nixpkgs.nixlore.dev>
-In-Reply-To: <609299@nixpkgs.nixlore.dev>
-References: <609299@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jetring: add a version-regex to the update script
+Date: Wed, 30 Dec 2026 05:55:10 +0000
+Message-ID: <605896.r6556064126@nixpkgs.nixlore.dev>
+In-Reply-To: <605896@nixpkgs.nixlore.dev>
+References: <605896@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609299/commits/7dcd45636e1f877e78b4891cf37f6ce33fe4f82f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605896#pullrequestreview-6556064126
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/qs/qsv/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Approved.
 
-diff --git a/pkgs/by-name/qs/qsv/package.nix b/pkgs/by-name/qs/qsv/package.nix
-index 4df9ffc6d1fb..f0ec8aac95af 100644
---- a/pkgs/by-name/qs/qsv/package.nix
-+++ b/pkgs/by-name/qs/qsv/package.nix
-@@ -35,7 +35,7 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "qsv";
--  version = "28.0.0";
-+  version = "30.0.0";
- 
-   inherit buildFeatures;
- 
-@@ -43,10 +43,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     owner = "dathere";
-     repo = "qsv";
-     rev = finalAttrs.version;
--    hash = "sha256-cEahgrsV04ZK17j8fIU3NgKcC2VFTG4xnVvFXseVIs4=";
-+    hash = "sha256-bVJHKuyYV8bZurGHB2DubZ4h178hpodSP/NzehiLDJM=";
-   };
- 
--  cargoHash = "sha256-Pm4VilMxVcm/BiZ3dZw3YJnhSsdrcmu4oSz7y1WiijM=";
-+  cargoHash = "sha256-Xhi+/5hrRCztpajU9e6HVXsqCCRfIfaJ+wWVQWxdoJ8=";
- 
-   buildInputs = [
-     aws-lc
+Reviewed-by: ethancedwards8 <ethancedwards8@users.noreply.github.com>
