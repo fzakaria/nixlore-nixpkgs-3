@@ -1,42 +1,22 @@
-From: "OPNA2608" <opna2608@protonmail.com>
+From: "attilaolah" <attilaolah@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rsync: Make test parallelism follow enableParallelChecking & NIX_BUILD_CORES
-Date: Wed, 30 Dec 2026 11:35:20 +0000
-Message-ID: <609398.patch.fe480dc3f5d4@nixpkgs.nixlore.dev>
-In-Reply-To: <609398@nixpkgs.nixlore.dev>
-References: <609398@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] mcp-atlassian: init at 0.25.2
+Date: Wed, 30 Dec 2026 11:36:53 +0000
+Message-ID: <567590.c8219592581@nixpkgs.nixlore.dev>
+In-Reply-To: <567590@nixpkgs.nixlore.dev>
+References: <567590@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609398/commits/fe480dc3f5d4357f37f0af4f3aa93c1b899ab3b7
-X-GitHub-Login: OPNA2608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567590#issuecomment-8219592581
+X-GitHub-Login: attilaolah
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Before, the test runner was always running 8 tests in parallel. Caused some tests to time out on weak hardware with < 8 cores,
-and builds with NIX_BUILD_CORES > 8 to not utilise all of the allocated CPU cores.
----
- pkgs/by-name/rs/rsync/package.nix | 11 +++++++++++
- 1 file changed, 11 insertions(+)
+The Darwin failure is due to `fastmcp` failing tests on Darwin.
 
-diff --git a/pkgs/by-name/rs/rsync/package.nix b/pkgs/by-name/rs/rsync/package.nix
-index bd87f5db1979..518d69c57a66 100644
---- a/pkgs/by-name/rs/rsync/package.nix
-+++ b/pkgs/by-name/rs/rsync/package.nix
-@@ -159,6 +159,17 @@ stdenv.mkDerivation (finalAttrs: {
-         ]
-       )
-     }
-+  ''
-+  # Test execution defaults to 8 cores
-+  + ''
-+    export CHECK_J=1
-+    if [ "''${enableParallelChecking-1}" ]; then
-+      export CHECK_J=$NIX_BUILD_CORES
-+    fi
-+
-+    checkFlagsArray+=(
-+      "CHECK_J=$CHECK_J"
-+    )
-   '';
- 
-   doCheck = true;
+```
+> =========================== short test summary info ============================
+> FAILED tests/server/http/test_sse_host_origin_protection.py::TestSSEMessageEndpoint::test_rejects_unlisted_host_or_origin_for_open_session[hea…
+> FAILED tests/server/http/test_sse_host_origin_protection.py::TestSSEMessageEndpoint::test_rejects_unlisted_host_or_origin_for_open_session[hea…
+> ===== 2 failed, 6877 passed, 10 skipped, 14 xfailed, 42 warnings in 40.31s =====
+```
