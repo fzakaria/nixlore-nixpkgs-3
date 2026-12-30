@@ -1,19 +1,19 @@
 From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.filelock: 4.3.3 -> 4.7.0
-Date: Wed, 30 Dec 2026 03:16:11 +0000
-Message-ID: <609254@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.joserfc: 1.7.7 -> 1.8.0
+Date: Wed, 30 Dec 2026 03:21:04 +0000
+Message-ID: <609255@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609254
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609255
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261230031611.5iidgZJ8PPa-qra97Nyhr7fHQq9uZBIJD91SBoDGhe0@z>
+Message-ID: <20261230032104.iRZ0EkVXTQY4-h7ODVHuV7sSXEnS54Mtl3pdnfa4keo@z>
 
-Diff: https://github.com/tox-dev/filelock/compare/4.3.3...4.7.0
+Diff: https://github.com/authlib/joserfc/compare/1.7.7...1.8.0
 
-Changelog: https://github.com/tox-dev/filelock/blob/4.7.0/docs/changelog.rst
+Changelog: https://github.com/authlib/joserfc/blob/1.8.0/docs/changelog.rst
 
 ## Things done
 
@@ -50,5 +50,5 @@ Changelog: https://github.com/tox-dev/filelock/blob/4.7.0/docs/changelog.rst
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/609254
-base-commit: 2db26c53ecdcdef0168728a981e1b8f938f0c9d4
+GitHub: https://github.com/NixOS/nixpkgs/pull/609255
+base-commit: 2c53085c4543e38e9694e9c34756f203435b053c
