@@ -1,25 +1,28 @@
 From: "Wekuz" <Wekuz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] unpackerr: 0.16.1 -> 1.1.1, nixos/unpackerr: configure via environment variables
-Date: Wed, 30 Dec 2026 17:27:06 +0000
-Message-ID: <581672.rc5101006092@nixpkgs.nixlore.dev>
-In-Reply-To: <581672.rc5100351950@nixpkgs.nixlore.dev>
-References: <581672@nixpkgs.nixlore.dev> <581672.rc5100351950@nixpkgs.nixlore.dev>
+Date: Wed, 30 Dec 2026 17:27:40 +0000
+Message-ID: <581672.rc5101011497@nixpkgs.nixlore.dev>
+In-Reply-To: <581672.rc5100468588@nixpkgs.nixlore.dev>
+References: <581672@nixpkgs.nixlore.dev> <581672.rc5100468588@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581672#discussion_r5101006092
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581672#discussion_r5101011497
 X-GitHub-Login: Wekuz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261230172706.H1n7Y2rKsyKdJLFqgGm5CQuzWFyxMvq_gQ_xESuxjts@z>
+Message-ID: <20261230172740.Oe7XLDDN2eC2eeHkUM1ewG8mlz_o63pmdS_H9PEtss4@z>
 
-> diff --git a/nixos/doc/manual/release-notes/rl-2705.section.md b/nixos/doc/manual/release-notes/rl-2705.section.md
-> @@ -135,6 +128,10 @@
->  
->  - The `services.ocis` module and the `ocis_5-bin` package have been removed because they are outdated and no longer maintained in Nixpkgs.
->  
-> +- `services.unpackerr` now passes [](#opt-services.unpackerr.settings) as `UN_*` environment variables, which take precedence over the config file saved by Unpackerr's new web UI.
-> +  Rename `passwords`, `exclude_paths`, and `wait_extensions` to `password`, `exclude_path`, and `wait_extension`, respectively, and set [](#opt-services.unpackerr.logDir) instead of `log_file`.
-> +  Unpackerr 1.1 removed the top-level `delete_delay`; set it on each Servarr instance instead.
+> diff --git a/pkgs/by-name/un/unpackerr/package.nix b/pkgs/by-name/un/unpackerr/package.nix
+> @@ -29,12 +39,46 @@ buildGo127Module (finalAttrs: {
+> [...]
+> +  checkFlags =
+> +    let
+> +      skippedTests = [
+> +        "TestExtractCompletedDownloadQueuesWhenRARSetCompletes"
+> +        "TestExtractCompletedDownloadRetryQueuesWholeRAR"
+> +        "TestExtractCompletedDownloadRetryWaitsOnShortRAR"
+> +        "TestRescanExtractsLateRARSet"
+> +      ];
 
 Resolved
