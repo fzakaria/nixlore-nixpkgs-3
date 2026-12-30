@@ -1,26 +1,29 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "GZGavinZhao" <GZGavinZhao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/test-driver: limit the duration of Tesseract runs in wait_for_text
-Date: Wed, 30 Dec 2026 19:30:24 +0000
-Message-ID: <609542.r6565342928@nixpkgs.nixlore.dev>
-In-Reply-To: <609542@nixpkgs.nixlore.dev>
-References: <609542@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] radiance: init at 2.13.0
+Date: Wed, 30 Dec 2026 19:30:34 +0000
+Message-ID: <606316.rc5102209637@nixpkgs.nixlore.dev>
+In-Reply-To: <606316.rc5037413049@nixpkgs.nixlore.dev>
+References: <606316@nixpkgs.nixlore.dev> <606316.rc5037413049@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609542#pullrequestreview-6565342928
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606316#discussion_r5102209637
+X-GitHub-Login: GZGavinZhao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for contributing to the documentation.
+> diff --git a/pkgs/by-name/ra/radiance/package.nix b/pkgs/by-name/ra/radiance/package.nix
+> @@ -0,0 +1,95 @@
+> [...]
+> +  rocmPackages,
+> +  rocmGpuTargets ? rocmPackages.clr.localGpuTargets or rocmPackages.clr.gpuTargets,
+> +
+> +  ffmpeg,
+> +  openssl,
+> +}:
+> +let
+> +  # Remove unsupported targets - maybe this should be an explicit list instead?
 
-Follow the [documentation style guide](https://github.com/NixOS/nixpkgs/blob/master/doc/styleguide.md), especially:
+Sorry for the delay. Opinion not strongly held but I still think list/set intersection is the right approach. Plus, since we already have the `meta.broken = supportedRocmGpuTargets == [ ];` check in place, I think @Wulfsta's `lib.intersectLists` change above is the correct one to have.
 
-- Show, don’t tell. Start with a minimal working example. Explain after the code.
-- Avoid meta-commentary. Don’t write "This section explains how to…".
-- Use present tense, imperative mood, and active voice. For example: "Run the command," not "The user should run the following command."
-- Avoid vague references like "this" when the referent is unclear. Write "This command creates a folder," not "This will create a folder."
-- Be direct. Avoid "should", "might", "typically", and "usually".
-- Cut filler words like "simply", "just", "easily", and "basically". Use "to" instead of "in order to".
-
-For larger changes, such as adding or removing whole sections, ask the NixOS documentation team for review.
+There is a `selectGpuTargets` helper function from `clr` but currently it's not being used anywhere and it intersects against `clr.localGpuTargets`, which is by default / oftentimes null 😅 Even if it works, we still need to include the `radianceGpuTargets` list either way. Maybe we'll find a better API in the future, but I think after applying @Wulfsta's change above `radiance` is already working and we don't need perfect to be the enemy of good.
