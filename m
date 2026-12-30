@@ -1,31 +1,27 @@
-From: "ilkecan" <ilkecan@users.noreply.github.com>
+From: "ZappD0S" <ZappD0S@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vulkan-tools: RPATH XCB/X11/wayland for vkcube dlopen
-Date: Mon, 21 Dec 2026 12:37:13 +0000
-Message-ID: <589648.rc5001187054@nixpkgs.nixlore.dev>
-In-Reply-To: <589648.patch.72f1c3ee59aa@nixpkgs.nixlore.dev>
-References: <589648@nixpkgs.nixlore.dev> <589648.patch.72f1c3ee59aa@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] feynman: init at 0.5.92
+Date: Wed, 30 Dec 2026 15:10:29 +0000
+Message-ID: <593648.rc5099667094@nixpkgs.nixlore.dev>
+In-Reply-To: <593648.rc5086558442@nixpkgs.nixlore.dev>
+References: <593648@nixpkgs.nixlore.dev> <593648.rc5086558442@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589648#discussion_r5001187054
-X-GitHub-Login: ilkecan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593648#discussion_r5099667094
+X-GitHub-Login: ZappD0S
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261221123713.g3jhLsB8kYY58EkYpnavEpsUv05sCE0yEoEbWB6ct-U@z>
 
-> diff --git a/pkgs/by-name/vu/vulkan-tools/package.nix b/pkgs/by-name/vu/vulkan-tools/package.nix
-> @@ -63,7 +63,12 @@ stdenv.mkDerivation rec {
+> diff --git a/pkgs/by-name/fe/feynman/package.nix b/pkgs/by-name/fe/feynman/package.nix
+> @@ -0,0 +1,82 @@
 > [...]
->    ];
->  
-> -  libraryPath = lib.strings.makeLibraryPath [ vulkan-loader ];
-> +  libraryPath = lib.strings.makeLibraryPath [
-> +    vulkan-loader
-> +    libx11
-> +    libxcb
-> +    wayland
+> +
+> +  passthru.updateScript = nix-update-script { };
+> +
+> +  meta = {
+> +    description = "Open source AI research agent";
+> +    homepage = "https://feynman.is/";
+> +    downloadPage = "https://www.npmjs.com/package/@companion-ai/feynman";
+> +    changelog = "https://github.com/Companion-Inc/feynman/blob/v${finalAttrs.version}/RELEASES.md";
 
-This breaks `vulkan-tools` on Darwin, since `wayland` is not supported there. https://github.com/NixOS/nixpkgs/actions/runs/44184763535?pr=589648 shows the evaluation failed:
-> "Removed: linux 0, darwin 2"
-
-I opened #605492, which avoids this by adding the libraries with `patchelf` on ELF platforms only. That also gets rid of `dontPatchELF = true;`.
+Fixed!
