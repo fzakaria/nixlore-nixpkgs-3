@@ -1,19 +1,27 @@
-From: "Majiir" <Majiir@users.noreply.github.com>
+From: "reckenrode" <reckenrode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/wireguard-networkd: fix endpoint refresh with immutable /etc
-Date: Wed, 30 Dec 2026 14:42:11 +0000
-Message-ID: <608378.r6561820966@nixpkgs.nixlore.dev>
-In-Reply-To: <608378@nixpkgs.nixlore.dev>
-References: <608378@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] fex: build DLLs for ARM64 Wine
+Date: Wed, 30 Dec 2026 14:42:48 +0000
+Message-ID: <596488.rc5099302560@nixpkgs.nixlore.dev>
+In-Reply-To: <596488.patch.30c23bcf2172@nixpkgs.nixlore.dev>
+References: <596488@nixpkgs.nixlore.dev> <596488.patch.30c23bcf2172@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608378#pullrequestreview-6561820966
-X-GitHub-Login: Majiir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596488#discussion_r5099302560
+X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/fe/fex/package.nix b/pkgs/by-name/fe/fex/package.nix
+> @@ -278,15 +328,20 @@ llvmPackages.stdenv.mkDerivation (finalAttrs: {
+>    };
+>  
+>    meta = {
+> -    description = "Fast usermode x86 and x86-64 emulator for Arm64 Linux";
+> +    description = "A fast usermode x86 and x86-64 emulator for Arm64";
 
-LGTM. Thanks for the fix! Just want to make sure the test change isn't paving over a real issue.
+```suggestion
+    description = "Fast usermode x86 and x86-64 emulator for Arm64";
+```
 
-Reviewed-by: Majiir <Majiir@users.noreply.github.com>
+The preferred style is not using an article at the start of a description. There was an attempt to enforce this in CI (see https://github.com/NixOS/nixpkgs/issues/410468), but it stalled out.
