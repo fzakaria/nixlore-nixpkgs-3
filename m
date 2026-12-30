@@ -1,15 +1,15 @@
-From: "lunagl" <lunagl@users.noreply.github.com>
+From: "diogotcorreia" <diogotcorreia@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: nitrokey-app2
-Date: Wed, 30 Dec 2026 19:45:25 +0000
-Message-ID: <607440.c8232615990@nixpkgs.nixlore.dev>
-In-Reply-To: <607440@nixpkgs.nixlore.dev>
-References: <607440@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/flaresolverr: Add assertion for fontconfig
+Date: Wed, 30 Dec 2026 19:46:10 +0000
+Message-ID: <606969.merged.1798659970@nixpkgs.nixlore.dev>
+In-Reply-To: <606969@nixpkgs.nixlore.dev>
+References: <606969@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/607440#issuecomment-8232615990
-X-GitHub-Login: lunagl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606969
+X-GitHub-Login: diogotcorreia
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Will be fixed by #604466
+Merged into master as d799fc2ffa6f07a2cfc4fcd3633109e0076a3ebd.
