@@ -1,15 +1,15 @@
-From: "ncfavier" <ncfavier@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] steam: unset GDK_PIXBUF_MODULE_FILE
-Date: Wed, 30 Dec 2026 23:01:58 +0000
-Message-ID: <609586.c8237394251@nixpkgs.nixlore.dev>
-In-Reply-To: <609586@nixpkgs.nixlore.dev>
-References: <609586@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tone3000: 0.0.12 -> 0.0.14
+Date: Wed, 30 Dec 2026 23:02:04 +0000
+Message-ID: <603443.merged.1798671724@nixpkgs.nixlore.dev>
+In-Reply-To: <603443@nixpkgs.nixlore.dev>
+References: <603443@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609586#issuecomment-8237394251
-X-GitHub-Login: ncfavier
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603443
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Can't see anything about that. Run `GDK_PIXBUF_MODULE_FILE=$(nix-build '<nixpkgs>' -A librsvg)/lib/gdk-pixbuf-2.0/2.10.0/loaders.cache steam` to reproduce.
+Merged into master as aea8a82ed4332a5dd3a99c08a0351e9d1adc1c31.
