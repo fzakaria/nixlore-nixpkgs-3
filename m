@@ -1,25 +1,60 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "ErrorTeaPot" <ErrorTeaPot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] systemd: set udev /dev/kvm default mode to 0660
-Date: Mon, 10 Aug 2026 17:06:58 +0000
-Message-ID: <550583.rc3751676991@nixpkgs.nixlore.dev>
-In-Reply-To: <550583@nixpkgs.nixlore.dev>
-References: <550583@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] seamly2d: 2025.8.4.217 -> 2026.12.28.131
+Date: Wed, 30 Dec 2026 13:36:03 +0000
+Message-ID: <609432@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550583#discussion_r3751676991
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609432
+X-GitHub-Login: ErrorTeaPot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20260810170658.fzMeYB-9gSEAiyMlaINz6rooYk-67UfCNA-H3S36ZiA@z>
+Message-ID: <20261230133603.dOrW6BImoEqLSDlpnZGl3NYfHZhakfOKZ92PEIOUQlY@z>
 
-> diff --git a/nixos/doc/manual/release-notes/rl-2611.section.md b/nixos/doc/manual/release-notes/rl-2611.section.md
-> @@ -106,6 +106,8 @@
->  
->  - Support for the legacy U‐Boot image format has been removed from the initrd generators, as it is deprecated upstream and no longer used by any platform in Nixpkgs.
->  
-> +- `systemd` default udev rules now sets the mode of `/dev/kvm` to `0660`, requiring the `kvm` group to use KVM
+QT5 to QT6 migration, add xerces dependency as it replaces libsForQt5.qtxmlpatterns upstream and patch translations. Diff between versions :
+https://github.com/FashionFreedom/Seamly2D/compare/v2025.8.4.217...v2026.12.28.131.
 
-```suggestion
-- `systemd` default udev rules now sets the mode of `/dev/kvm` to `0660`, requiring membership in the `kvm` group to use KVM
-```
+Assisted-by: opencode glm-5.3-Flash
+
+It is my first contribution, I hope that I have done things the right way.
+If not, do not hesitate to point out mistakes !
+
+Resolves #609086
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/609432
+base-commit: 57e30233eab55479e4c183c76517a8b3fa9f7c3e
