@@ -1,17 +1,21 @@
 From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] coal: fix out-of-bounds read in octree tobytes
-Date: Wed, 30 Dec 2026 08:51:13 +0000
-Message-ID: <609341@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.mhcflurry: 2.5.45 -> 2.5.46
+Date: Wed, 30 Dec 2026 09:36:32 +0000
+Message-ID: <609360@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609341
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609360
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261230085113.5_5xKxYPq90ju0hMKOibtrjBlyJfVpLSVQgBJFsqelA@z>
+Message-ID: <20261230093632.vcaE3cyw1Uaj1HgSmkDUyGDM_M40e3aIaV1o0NDhXhk@z>
 
-Fix `coal` on `aarch64-darwin`: https://github.com/coal-library/coal/issues/835
+
+Diff: https://github.com/openvax/mhcflurry/compare/2.5.45...2.5.46
+Changelog: https://github.com/openvax/mhcflurry/releases/tag/2.5.46
+
+cc @samuela
 
 ## Things done
 
@@ -20,10 +24,10 @@ Fix `coal` on `aarch64-darwin`: https://github.com/coal-library/coal/issues/835
 - Built on platform:
   - [x] x86_64-linux
   - [x] aarch64-linux
-  - [x] aarch64-darwin
+  - [ ] aarch64-darwin
 - Tested, as applicable:
   - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
   - [ ] [Package tests] at `passthru.tests`.
   - [ ] [NixOS tests] in [nixos/tests].
   - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
@@ -48,5 +52,5 @@ Fix `coal` on `aarch64-darwin`: https://github.com/coal-library/coal/issues/835
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/609341
-base-commit: 2dd056a8f31f0e0197f2d7472b9b35ba1abf1a89
+GitHub: https://github.com/NixOS/nixpkgs/pull/609360
+base-commit: 2a7deaf09d3ea43ae40079c6dbb69ad2105b280e
