@@ -1,52 +1,47 @@
-From: "xanderio" <xanderio@users.noreply.github.com>
+From: "Alexander Sieg" <alex@xanderio.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] kdePackages.qcoro: 0.12.0 -> 0.13.0
-Date: Wed, 30 Dec 2026 18:38:20 +0000
-Message-ID: <609529@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] kdePackages.qcoro: refactor
+Date: Wed, 30 Dec 2026 18:38:21 +0000
+Message-ID: <609529.patch.405ad7268559@nixpkgs.nixlore.dev>
+In-Reply-To: <609529@nixpkgs.nixlore.dev>
+References: <609529@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609529
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609529/commits/405ad726855943f2a1cb85f9db4e423381aebc02
 X-GitHub-Login: xanderio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closes: #490292
-Closes: #491035
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/609529
-base-commit: d60ce09545b43677059d85288791cca4969c6f4b
+ pkgs/development/libraries/qcoro/default.nix | 8 +++++---
+ 1 file changed, 5 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/libraries/qcoro/default.nix b/pkgs/development/libraries/qcoro/default.nix
+index 761107d10118..5ced44fa62ba 100644
+--- a/pkgs/development/libraries/qcoro/default.nix
++++ b/pkgs/development/libraries/qcoro/default.nix
+@@ -9,14 +9,16 @@
+   wrapQtAppsHook,
+ }:
+ 
+-stdenv.mkDerivation rec {
++stdenv.mkDerivation (finalAttrs: {
+   pname = "qcoro";
+   version = "0.12.0";
+ 
++  __structureAttrs = true;
++
+   src = fetchFromGitHub {
+     owner = "danvratil";
+     repo = "qcoro";
+-    rev = "v${version}";
++    rev = "v${finalAttrs.version}";
+     hash = "sha256-NF+va2pS2NJt4OE+yfN/jVnfkueBdjoyg2lQJhMRWe4=";
+   };
+ 
+@@ -43,4 +45,4 @@ stdenv.mkDerivation rec {
+     maintainers = with lib.maintainers; [ smitop ];
+     platforms = lib.platforms.linux;
+   };
+-}
++})
