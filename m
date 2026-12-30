@@ -1,46 +1,29 @@
-From: "Alex Martens" <alex@thinglab.org>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.pyipp: fix build
-Date: Wed, 30 Dec 2026 19:41:05 +0000
-Message-ID: <609546.patch.a21b7f647a9f@nixpkgs.nixlore.dev>
-In-Reply-To: <609546@nixpkgs.nixlore.dev>
-References: <609546@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python315Packages.pymupdf: disable test_4392
+Date: Wed, 30 Dec 2026 19:41:20 +0000
+Message-ID: <609060.c8232513493@nixpkgs.nixlore.dev>
+In-Reply-To: <609060@nixpkgs.nixlore.dev>
+References: <609060@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609546/commits/a21b7f647a9fbf7cd6424c93300217532e5e74eb
-X-GitHub-Login: newAM
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609060#issuecomment-8232513493
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pyipp/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/pyipp/default.nix b/pkgs/development/python-modules/pyipp/default.nix
-index 47ddb9033b3f..5d86c33cbcf1 100644
---- a/pkgs/development/python-modules/pyipp/default.nix
-+++ b/pkgs/development/python-modules/pyipp/default.nix
-@@ -8,9 +8,9 @@
-   deepmerge,
-   fetchFromGitHub,
-   poetry-core,
--  pytest-asyncio,
-+  pytest-asyncio_0,
-   pytest-cov-stub,
--  pytestCheckHook,
-+  pytest9_1CheckHook,
-   syrupy,
-   yarl,
- }:
-@@ -44,9 +44,9 @@ buildPythonPackage rec {
- 
-   nativeCheckInputs = [
-     aresponses
--    pytest-asyncio
-+    pytest-asyncio_0
-     pytest-cov-stub
--    pytestCheckHook
-+    pytest9_1CheckHook
-     syrupy
-   ];
- 
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 609060 --checkout commit`
+Commit: `dfebb68af410c028da3b41b82a7d30bde3dda8ce`
+
+---
+### `aarch64-darwin`
+
+  ✅ 3 packages built:
+
+- python315Packages.pymupdf
+- python315Packages.cardimpose
+- python315Packages.pymupdf4llm
