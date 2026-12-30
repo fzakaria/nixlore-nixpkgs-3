@@ -1,39 +1,23 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.xiaomi-ble: 1.25.0 -> 1.30.0
-Date: Wed, 30 Dec 2026 06:49:51 +0000
-Message-ID: <609322.patch.a4cd84a6dc10@nixpkgs.nixlore.dev>
-In-Reply-To: <609322@nixpkgs.nixlore.dev>
-References: <609322@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.google-auth: 2.57.0 -> 2.63.7
+Date: Wed, 30 Dec 2026 06:50:36 +0000
+Message-ID: <584613.c8212788150@nixpkgs.nixlore.dev>
+In-Reply-To: <584613@nixpkgs.nixlore.dev>
+References: <584613@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609322/commits/a4cd84a6dc10b13d8c3a39fd3857224064414498
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584613#issuecomment-8212788150
+X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/xiaomi-ble/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+IDK what's wrong with GitHub actions recently. nixpkgs-review-gha jobs often get canceled mid-run.
 
-diff --git a/pkgs/development/python-modules/xiaomi-ble/default.nix b/pkgs/development/python-modules/xiaomi-ble/default.nix
-index f880890add0d..3b4d726a2af3 100644
---- a/pkgs/development/python-modules/xiaomi-ble/default.nix
-+++ b/pkgs/development/python-modules/xiaomi-ble/default.nix
-@@ -18,14 +18,14 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "xiaomi-ble";
--  version = "1.25.0";
-+  version = "1.30.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "Bluetooth-Devices";
-     repo = "xiaomi-ble";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-PnyqLv6Gqrztt2lszS4RUleG62Nix8WCL1zPnfwhqIM=";
-+    hash = "sha256-SChcda71JuVj6Gayr1NuLJ1qEe57Ws8SO2wg8mjCg20=";
-   };
- 
-   build-system = [ poetry-core ];
+Could someone help running nixpkgs-review, ideally on some different platforms?
+
+```bash
+nixpkgs-review pr 584613 --package-regex="python31[345]Packages.google-auth"
+```
+
+(You may want to provide `GITHUB_TOKEN` to use the CI eval result artifacts.)
