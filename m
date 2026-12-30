@@ -1,55 +1,38 @@
-From: "Nikita Denissov" <n.denissov@proton.me>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] viber: 27.3.0.2 -> 29.7.0.15
-Date: Wed, 30 Dec 2026 16:46:40 +0000
-Message-ID: <609495.patch.7e2457fae855@nixpkgs.nixlore.dev>
-In-Reply-To: <609495@nixpkgs.nixlore.dev>
-References: <609495@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fosrl-newt: 1.20.1 -> 1.23.0
+Date: Wed, 30 Dec 2026 16:47:06 +0000
+Message-ID: <604108.c8227885984@nixpkgs.nixlore.dev>
+In-Reply-To: <604108@nixpkgs.nixlore.dev>
+References: <604108@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609495/commits/7e2457fae855da095dcce32766db843b1a5d76c2
-X-GitHub-Login: ndenissov
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604108#issuecomment-8227885984
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/vi/viber/package.nix | 8 +++++---
- 1 file changed, 5 insertions(+), 3 deletions(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/vi/viber/package.nix b/pkgs/by-name/vi/viber/package.nix
-index bbac9131d3fa..3be00d351b87 100644
---- a/pkgs/by-name/vi/viber/package.nix
-+++ b/pkgs/by-name/vi/viber/package.nix
-@@ -38,6 +38,7 @@
-   libmng,
-   libopenmpt,
-   libopus,
-+  libpng,
-   libpulseaudio,
-   librsvg,
-   libssh,
-@@ -96,13 +97,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "viber";
--  version = "27.3.0.2";
-+  version = "29.7.0.15";
- 
-   src = fetchurl {
-     # Taking Internet Archive snapshot of a specific version to avoid breakage
-     # on new versions
--    url = "https://web.archive.org/web/20260518041738/https://download.cdn.viber.com/cdn/desktop/Linux/viber.deb";
--    hash = "sha256-lhU03Ay5IABux66BCLDhugmkdu7x4TtLNwp5zVLdIPM=";
-+    url = "https://web.archive.org/web/20261230164107/https://download.cdn.viber.com/cdn/desktop/Linux/viber.deb";
-+    hash = "sha256-dAJMfxvsum8Ng4ZB65QomzzcToQLTLWDpvTsXpWCW8s=";
-   };
- 
-   nativeBuildInputs = [
-@@ -147,6 +148,7 @@ stdenv.mkDerivation (finalAttrs: {
-     libmng
-     libopenmpt
-     libopus
-+    libpng
-     libpulseaudio
-     librsvg
-     libssh
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`b0cc51e`](https://github.com/Defelo/nixpkgs-review-gha/commit/b0cc51ee0f6c9184a573102f314ccaf77a8321a6))
+
+Command: `nixpkgs-review pr 604108`
+Commit: [`0ebd4c20f8bbe7e1ff8ee663a18ff36c2102a1c2`](https://github.com/NixOS/nixpkgs/commit/0ebd4c20f8bbe7e1ff8ee663a18ff36c2102a1c2) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/0ebd4c20f8bbe7e1ff8ee663a18ff36c2102a1c2..pull/604108/head))
+Merge: [`f932cb7dcb4b7ba41f85852ca8909f99ad4f23a8`](https://github.com/NixOS/nixpkgs/commit/f932cb7dcb4b7ba41f85852ca8909f99ad4f23a8)
+
+Triggered by @lukasgierth (18207828)
+Logs: https://github.com/lukasgierth/nixpkgs-review-gha/actions/runs/52793923608/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: 2 packages built:
+
+- fosrl-newt
+- pangolin-cli
+
+---
+### `aarch64-linux`
+:white_check_mark: 2 packages built:
+
+- pangolin-cli
+- fosrl-newt
