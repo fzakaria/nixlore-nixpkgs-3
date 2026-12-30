@@ -11,9 +11,10 @@ X-GitHub-Login: ninelore
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261230121220.d2bUMDTRPZ9jqlOUnGYt9LkVbWl5NQJXu9Qj-2F0fUs@z>
 
 Changes requested.
 
 IMO channel blockers should only be stuff that could actually result in bricked NixOS installs or similar serious headaches. 
 
-More channels blockers mean more reasons that can delay channel updates and by extension security patches...
+More channels blockers mean more reasons that can delay channel updates and by extension security patches... in this age and timeline? No thanks
