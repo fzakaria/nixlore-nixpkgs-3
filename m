@@ -1,24 +1,45 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Dustin Frisch" <fooker@lab.sh>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.05] dovecot: fix loading plugins in doveadm
-Date: Wed, 30 Dec 2026 00:48:21 +0000
-Message-ID: <609224@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] dovecot: fix loading plugins in doveadm
+Date: Wed, 30 Dec 2026 00:48:22 +0000
+Message-ID: <609224.patch.ab8494060a91@nixpkgs.nixlore.dev>
+In-Reply-To: <609224@nixpkgs.nixlore.dev>
+References: <609224@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609224
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609224/commits/ab8494060a911bee3dec107a7e1cdfcccb869003
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #536678.
+doveadm does not respect the plugin path from configuration.
+This patch sets the plugin search path to the current environment
+allowing plugins to be found.
 
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 5ac341e9395967be85a8d5004cf64a584d6d50f6)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/609224
-base-commit: 78dfa1a444aacff3636fad0ac6f96c3eb3ff6017
+ .../by-name/do/dovecot/load-extended-modules.patch | 14 ++++++++++++++
+ 1 file changed, 14 insertions(+)
+
+diff --git a/pkgs/by-name/do/dovecot/load-extended-modules.patch b/pkgs/by-name/do/dovecot/load-extended-modules.patch
+index b568a2661e53..66cfe2bbb207 100644
+--- a/pkgs/by-name/do/dovecot/load-extended-modules.patch
++++ b/pkgs/by-name/do/dovecot/load-extended-modules.patch
+@@ -10,3 +10,17 @@ index e0a0a5b..a7fd725 100644
+ +#define CONFIG_MODULE_DIR "/run/current-system/sw/lib/dovecot/modules/settings"
+  
+  #define IS_WHITE(c) ((c) == ' ' || (c) == '\t')
++
++diff --git a/src/doveadm/doveadm-util.c
++ib/src/doveadm/doveadm-util.cndex e0a0a5b..a7fd725 100644
++--- a/src/doveadm/doveadm-util.c
+++++ b/src/doveadm/doveadm-util.c
++@@ -19,6 +19,8 @@
++ #include <sys/stat.h>
++ #include <ctype.h>
++ 
+++#define DOVEADM_MODULEDIR "/run/current-system/sw/lib/dovecot/modules/doveadm"
+++
++ bool doveadm_verbose = FALSE, doveadm_debug = FALSE, doveadm_server = FALSE;
++ static struct module *modules = NULL;
++ 
