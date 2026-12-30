@@ -1,41 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "anund" <anund@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.kagglehub: 1.0.3 -> 1.0.4
-Date: Wed, 30 Dec 2026 09:10:40 +0000
-Message-ID: <609250.c8216008564@nixpkgs.nixlore.dev>
-In-Reply-To: <609250@nixpkgs.nixlore.dev>
-References: <609250@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_Request:_rocmPackages_7.2.3_=E2=86=92_10.1?=
+Date: Wed, 30 Dec 2026 09:10:46 +0000
+Message-ID: <563157.c8216011211@nixpkgs.nixlore.dev>
+In-Reply-To: <563157@nixpkgs.nixlore.dev>
+References: <563157@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609250#issuecomment-8216008564
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/563157#issuecomment-8216011211
+X-GitHub-Login: anund
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 609250`
-Commit: `8aabb609883307138e31d6ad94ca7fcc6b21bf6f`
-
----
-### `x86_64-linux`
-
-  ✅ 1 package built:
-
-- python314Packages.kagglehub
-
----
-### `aarch64-linux`
-
-  ✅ 1 package built:
-
-- python314Packages.kagglehub
-
----
-### `aarch64-darwin`
-
-  ✅ 1 package built:
-
-- python314Packages.kagglehub
+- https://github.com/NixOS/nixpkgs/pull/598757 merged
