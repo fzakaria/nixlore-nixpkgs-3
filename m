@@ -1,44 +1,26 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] databricks-cli: 1.32.0 -> 1.34.0
-Date: Wed, 30 Dec 2026 09:29:39 +0000
-Message-ID: <609356.patch.c3dbccfdbeb0@nixpkgs.nixlore.dev>
-In-Reply-To: <609356@nixpkgs.nixlore.dev>
-References: <609356@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] rktpb: init at 1.0.0-unstable-2024-08-18; nixos/rktpb: init module
+Date: Wed, 30 Dec 2026 09:29:42 +0000
+Message-ID: <609355.r6558114689@nixpkgs.nixlore.dev>
+In-Reply-To: <609355@nixpkgs.nixlore.dev>
+References: <609355@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609356/commits/c3dbccfdbeb00bd3aeaefac654e91cf28db1d26c
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609355#pullrequestreview-6558114689
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/da/databricks-cli/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Thanks for contributing to the documentation.
 
-diff --git a/pkgs/by-name/da/databricks-cli/package.nix b/pkgs/by-name/da/databricks-cli/package.nix
-index 39bc427af751..ca16b31322f6 100644
---- a/pkgs/by-name/da/databricks-cli/package.nix
-+++ b/pkgs/by-name/da/databricks-cli/package.nix
-@@ -9,7 +9,7 @@
- }:
- buildGoLatestModule (finalAttrs: {
-   pname = "databricks-cli";
--  version = "1.32.0";
-+  version = "1.34.0";
- 
-   __structuredAttrs = true;
- 
-@@ -17,10 +17,10 @@ buildGoLatestModule (finalAttrs: {
-     owner = "databricks";
-     repo = "cli";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-Gp8cFt+p/u71McPiDkV9Du9bl5NgeBjX5dJ7eifCabs=";
-+    hash = "sha256-/1cMXF4NjgHEs305Iu/tnzq1UOeYvZHmxh3X15jr70s=";
-   };
- 
--  vendorHash = "sha256-Zc2Ms7mZkToTJI4NQMbTn+iJgMsi4RUCsB0w3DMV6J4=";
-+  vendorHash = "sha256-Yf+DcBWhaNbm0Bn9oqeHJnlKNqkqj0DrgQHJ516S7Ro=";
- 
-   subPackages = [ "." ];
- 
+Follow the [documentation style guide](https://github.com/NixOS/nixpkgs/blob/master/doc/styleguide.md), especially:
+
+- Show, don’t tell. Start with a minimal working example. Explain after the code.
+- Avoid meta-commentary. Don’t write "This section explains how to…".
+- Use present tense, imperative mood, and active voice. For example: "Run the command," not "The user should run the following command."
+- Avoid vague references like "this" when the referent is unclear. Write "This command creates a folder," not "This will create a folder."
+- Be direct. Avoid "should", "might", "typically", and "usually".
+- Cut filler words like "simply", "just", "easily", and "basically". Use "to" instead of "in order to".
+
+For larger changes, such as adding or removing whole sections, ask the NixOS documentation team for review.
