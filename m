@@ -1,15 +1,17 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/{rustus,tusd}: remove non-existent ProtectHostUserNamespaces
-Date: Wed, 30 Dec 2026 08:42:42 +0000
-Message-ID: <609004.c8215333092@nixpkgs.nixlore.dev>
-In-Reply-To: <609004@nixpkgs.nixlore.dev>
-References: <609004@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jellyfin-mpv-shim: switch dependency on mpv to mpv-unwrapped
+Date: Wed, 30 Dec 2026 08:42:57 +0000
+Message-ID: <596761.r6557573172@nixpkgs.nixlore.dev>
+In-Reply-To: <596761@nixpkgs.nixlore.dev>
+References: <596761@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609004#issuecomment-8215333092
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596761#pullrequestreview-6557573172
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Good catch, thank you !
+Approved.
+
+Reviewed-by: kirillrdy <kirillrdy@users.noreply.github.com>
