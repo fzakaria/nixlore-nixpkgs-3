@@ -1,37 +1,31 @@
-From: "attilaolah" <attilaolah@users.noreply.github.com>
+From: "phanirithvij" <phanirithvij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] mcp-atlassian: init at 0.25.2
-Date: Wed, 30 Dec 2026 11:27:32 +0000
-Message-ID: <567590.c8219367404@nixpkgs.nixlore.dev>
-In-Reply-To: <567590@nixpkgs.nixlore.dev>
-References: <567590@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] alps: 1.4.2 -> 1.5.5
+Date: Wed, 30 Dec 2026 11:27:43 +0000
+Message-ID: <607911.c8219371586@nixpkgs.nixlore.dev>
+In-Reply-To: <607911@nixpkgs.nixlore.dev>
+References: <607911@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567590#issuecomment-8219367404
-X-GitHub-Login: attilaolah
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607911#issuecomment-8219371586
+X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+## [`npb`](https://github.com/samestep/npb/tree/v1.3.1) · a7e960d44114841b6ce67269611b0eeb7f0b5470 → 4e8f77cffc2c3c1d9311044299e89581a4e40e34
+```sh
+npb -s aarch64-darwin --base a7e960d44114841b6ce67269611b0eeb7f0b5470 --head c2031885432260230eaf637c823f4973c2799138 --patch c2031885432260230eaf637c823f4973c2799138...4e8f77cffc2c3c1d9311044299e89581a4e40e34
+```
+Expand this for a legend of all symbols below.
+- ✅ = successfully built
+- ❌ = failed to build
+- 🚫 = dependency failed to build
+- ❔ = couldn't try to build
+- ⏩ = failed to evaluate
+- ➖ = doesn't exist
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 567590`
-Commit: `8e6fcb3334edf8ddfb9b09dcbec67d24d4dc44f9`
-
----
 ### `aarch64-darwin`
 
-  ❌ 1 package failed to build:
-
-- mcp-atlassian
-
-  ✅ 7 packages built:
-
-- dukpy (python314Packages.dukpy)
-- markdown-to-confluence (python314Packages.markdown-to-confluence)
-- python314Packages.pyobjc-framework-SystemConfiguration
-- python314Packages.pypac
-- python315Packages.dukpy
-- python315Packages.pyobjc-framework-SystemConfiguration
-- python315Packages.pypac
+✅ → ✅ · 2 packages
+- `alps.tests.alps`
+- `alps`
