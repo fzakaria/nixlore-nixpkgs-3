@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Mistyttm" <Mistyttm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cockpit-files: 47 -> 48
-Date: Wed, 30 Dec 2026 12:25:02 +0000
-Message-ID: <601911.merged.1798633502@nixpkgs.nixlore.dev>
-In-Reply-To: <601911@nixpkgs.nixlore.dev>
-References: <601911@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] obs-studio-plugins.obs-aitum-stream-suite: 1.2.6 -> 1.2.7
+Date: Wed, 30 Dec 2026 12:25:22 +0000
+Message-ID: <609332.c8220782120@nixpkgs.nixlore.dev>
+In-Reply-To: <609332@nixpkgs.nixlore.dev>
+References: <609332@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601911
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609332#issuecomment-8220782120
+X-GitHub-Login: Mistyttm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8ea7548b151c3cf05f0c90c4a3304b729b00232c.
+it works on both linux versions, GHA can't run darwin atm
