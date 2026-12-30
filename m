@@ -1,15 +1,15 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "imincik" <imincik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/19] Xfce updates 2026-12-27
+Subject: Re: [PATCH 0/1] blint: fix build on darwin
 Date: Wed, 30 Dec 2026 15:37:00 +0000
-Message-ID: <608103.merged.1798645020@nixpkgs.nixlore.dev>
-In-Reply-To: <608103@nixpkgs.nixlore.dev>
-References: <608103@nixpkgs.nixlore.dev>
+Message-ID: <608792.merged.1798645020@nixpkgs.nixlore.dev>
+In-Reply-To: <608792@nixpkgs.nixlore.dev>
+References: <608792@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608103
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608792
+X-GitHub-Login: imincik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2dd946c25221c6c3c5eb581367efc9ae7f735570.
+Merged into master as 3819a87edd93686aac88c79b209abee489370ab3.
