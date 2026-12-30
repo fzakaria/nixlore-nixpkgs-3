@@ -1,51 +1,63 @@
-From: "phanirithvij" <phanirithvij@users.noreply.github.com>
+From: "phanirithvij" <phanirithvij2000@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] vacask: 0.3.4 -> 0.4; openvaf: 24.0.2 -> 24.0.3
-Date: Wed, 30 Dec 2026 18:30:15 +0000
-Message-ID: <609526@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] openvaf: 24.0.2 -> 24.0.3
+Date: Wed, 30 Dec 2026 18:30:16 +0000
+Message-ID: <609526.patch.caaa0710f4bf@nixpkgs.nixlore.dev>
+In-Reply-To: <609526@nixpkgs.nixlore.dev>
+References: <609526@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609526
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609526/commits/caaa0710f4bf935abfa17cc38cd43c42ce200c2b
 X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://codeberg.org/arpadbuermen/VACASK/releases/tag/_0.4
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+Signed-off-by: phanirithvij <phanirithvij2000@gmail.com>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/609526
-base-commit: afc62e43e1e0d5c33c89284d32995a94268d79fa
+ pkgs/by-name/op/openvaf/package.nix | 11 ++++++++---
+ 1 file changed, 8 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/op/openvaf/package.nix b/pkgs/by-name/op/openvaf/package.nix
+index 82801879b972..fbce0df2ad46 100644
+--- a/pkgs/by-name/op/openvaf/package.nix
++++ b/pkgs/by-name/op/openvaf/package.nix
+@@ -4,6 +4,7 @@
+   fetchFromGitHub,
+   nix-update-script,
+   llvmPackages_22,
++  writableTmpDirAsHomeHook,
+ }:
+ 
+ let
+@@ -11,17 +12,17 @@ let
+ in
+ rustPlatform.buildRustPackage.override { inherit (llvmPackages) stdenv; } (finalAttrs: {
+   pname = "openvaf";
+-  version = "24.0.2";
++  version = "24.0.3";
+   __structuredAttrs = true;
+ 
+   src = fetchFromGitHub {
+     owner = "OpenVAF";
+     repo = "OpenVAF-Reloaded";
+     rev = "v${finalAttrs.version}mob";
+-    hash = "sha256-XTfi2hxPLT3tWdudrKOJ5VnvyUTfACirMgItmxJ9yjo=";
++    hash = "sha256-LA2qzz7Vuk1h/beqnvpyiJ4TOG8PQnd4sNbEi/VGTPY=";
+   };
+ 
+-  cargoHash = "sha256-+jvaiBCmjd3RrlES+Sc1SskEMOtO1ykOdInMTH/Gazo=";
++  cargoHash = "sha256-YTNeQygrwyyqawvqWUNKeHS4qX2HKoy36spVNSeDe0w=";
+ 
+   nativeBuildInputs = [
+     llvmPackages.llvm
+@@ -41,6 +42,10 @@ rustPlatform.buildRustPackage.override { inherit (llvmPackages) stdenv; } (final
+     "openvaf-driver"
+   ];
+ 
++  nativeCheckInputs = [
++    writableTmpDirAsHomeHook
++  ];
++
+   # This is required or else nothing will build
+   hardeningDisable = [
+     "pic"
