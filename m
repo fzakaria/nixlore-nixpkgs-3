@@ -1,52 +1,173 @@
-From: "dstark" <dstark@users.noreply.github.com>
+From: "J. David Stark" <david@jdavidstark.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pkg-name: dangerzone
-Date: Wed, 30 Dec 2026 15:31:58 +0000
-Message-ID: <609475@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pkg-name: dangerzone
+Date: Wed, 30 Dec 2026 15:31:59 +0000
+Message-ID: <609475.patch.0a72c00c5b53@nixpkgs.nixlore.dev>
+In-Reply-To: <609475@nixpkgs.nixlore.dev>
+References: <609475@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609475
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609475/commits/0a72c00c5b53485c73d0743cba152950cc9b06cb
 X-GitHub-Login: dstark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261230153158.BBdr_JelIZsS_zWz15tL9am5iwZfQy-VOVFVdVz319U@z>
-
-Add [dangerzone](https://dangerzone.rocks/) to convert to safe PDFs potentially dangerous PDFs, office documents, or images.
-
-## Things done
-
-- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [X] Follows the [automation/AI policy].
-- Built on platform:
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [X] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/609475
-base-commit: 2dd946c25221c6c3c5eb581367efc9ae7f735570
+ maintainers/maintainer-list.nix        |   6 ++
+ pkgs/by-name/da/dangerzone/package.nix | 130 +++++++++++++++++++++++++
+ 2 files changed, 136 insertions(+)
+ create mode 100644 pkgs/by-name/da/dangerzone/package.nix
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 75a49c3e9fdc..744d4ccd8126 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -8090,6 +8090,12 @@
+     github = "dsluijk";
+     githubId = 8537327;
+   };
++  dstark = {
++    name = "J. David Stark";
++    email = "david@jdavidstark.com";
++    github = "dstark";
++    githubId = 205528;
++  };
+   dstathis = {
+     email = "dylan.stephano-shachter@canonical.com";
+     github = "dstathis";
+diff --git a/pkgs/by-name/da/dangerzone/package.nix b/pkgs/by-name/da/dangerzone/package.nix
+new file mode 100644
+index 000000000000..34c22082fffb
+--- /dev/null
++++ b/pkgs/by-name/da/dangerzone/package.nix
+@@ -0,0 +1,130 @@
++# Prepared with Lumo (https://lumo.proton.me/)
++# Requires `virtualisation.podman.enable = true;`
++{
++  lib,
++  fetchFromGitHub,
++  python3Packages,
++  icoutils,
++  cosign,
++  podman,
++  tesseract,
++  nix-update-script,
++}:
++
++python3Packages.buildPythonApplication (finalAttrs: {
++  pname = "dangerzone";
++  version = "0.11.2";
++
++  pyproject = true;
++
++  src = fetchFromGitHub {
++    owner = "freedomofpress";
++    repo = "dangerzone";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-iRNl5HCHGGLQNxTU09yda4jN5Z+ZUPNG1POISKYeRv8=";
++  };
++
++  build-system = [ python3Packages.poetry-core ];
++
++  nativeBuildInputs = [
++    icoutils
++  ];
++
++  # [tool.poetry.dependencies] in pyproject.toml
++  dependencies = with python3Packages; [
++    click
++    colorama
++    packaging
++    platformdirs
++    pymupdf
++    pyside6
++    pyxdg
++    requests
++    shiboken6
++  ];
++
++  # Dangerzone shells out to `podman` and expects a working rootless Podman.
++  # Making the binary resolvable here is all a package can do; NixOS users
++  # still need `virtualisation.podman.enable = true;` (and
++  # `virtualisation.containers.enable = true;`), which a package cannot set.
++  makeWrapperArgs = [
++    "--prefix"
++    "PATH"
++    ":"
++    (lib.makeBinPath [ podman ])
++  ];
++
++  # The test suite needs Podman, a container image and a Qt display, none of
++  # which are available in the build sandbox. Uncomment if the default check
++  # phase fails in OfBorg:
++  # doCheck = false;
++
++  postPatch = ''
++    # Upstream's metadata declares "PySide6-Essentials", which nixpkgs does
++    # not ship (there is no Essentials/Addons split). Strip it so
++    # pythonRuntimeDepsCheckHook passes; pyside6 provides the modules.
++    sed -i '/^PySide6-Essentials[[:space:]]*=/d' pyproject.toml
++
++    # Two Linux assumptions that break under Nix:
++    #   1. get_resource_path() uses Path(sys.prefix) / "share" / "dangerzone"
++    #   2. get_tessdata_dir() only probes /usr/share/tessdata, etc.
++    substituteInPlace dangerzone/util.py \
++      --replace-fail 'prefix = Path(sys.prefix) / "share" / "dangerzone"' \
++                     "prefix = Path(\"$out/share/dangerzone\")" \
++      --replace-fail 'tessdata_dirs = [' \
++                     "tessdata_dirs = [ Path(\"${tesseract}/share/tessdata\"),"
++  '';
++
++  # Upstream's `poetry run mazette install` populates share/vendor with cosign
++  # (and podman/gvproxy on macOS only) and share/tessdata. On Linux tessdata
++  # comes from tesseract and podman from the wrapper above, but cosign is
++  # required to download and verify the sandbox image signatures
++  # (dangerzone/updater/cosign.py), so install it into share/vendor/cosign.
++  # Upstream pins cosign 3.1.6; nixpkgs currently ships 3.1.7.
++  postInstall = ''
++    mkdir -p $out/share/dangerzone/vendor
++
++    # Verify this directory exists in the source tarball. If share/ is only
++    # created by `mazette install` (not run here), build the icon instead.
++    if [ -d share ]; then
++      cp -r share/. $out/share/dangerzone/
++    fi
++
++    ln -s ${lib.getExe cosign} $out/share/dangerzone/vendor/cosign
++
++    # Desktop entry, same file the .deb ships (install/linux/).
++    # The entry's Exec=dangerzone %F resolves via $out/bin on PATH.
++    install -Dm644 install/linux/press.freedom.dangerzone.desktop \
++      $out/share/applications/press.freedom.dangerzone.desktop
++
++    # Icons: share/dangerzone.ico bundles every raster size upstream has.
++    # Extract each size with icotool (filenames NAME_<W>x<H>x<bpp>.png)
++    # and install into the matching hicolor directory, so GNOME never has
++    # to scale an icon up.
++    if [ -f $out/share/dangerzone/dangerzone.ico ]; then
++      rm -rf icon-extract && mkdir icon-extract
++      icotool -x -o icon-extract $out/share/dangerzone/dangerzone.ico
++      for f in icon-extract/*.png; do
++        dim=$(basename "$f" | sed -E 's/.*_([0-9]+x[0-9]+)x[0-9]+\.png/\1/')
++        install -Dm644 "$f" \
++          "$out/share/icons/hicolor/$dim/apps/press.freedom.dangerzone.png"
++      done
++
++      # Legacy fallback for non-hicolor consumers: the largest extracted size.
++      largest=$(ls -S icon-extract/*.png | head -n1)
++      install -Dm644 "$largest" \
++        $out/share/pixmaps/press.freedom.dangerzone.png
++    fi
++  '';
++
++  passthru.updateScript = nix-update-script { };
++
++  meta = {
++    description = "Take potentially dangerous PDFs, office documents, or images and convert them to safe PDFs";
++    homepage = "https://dangerzone.rocks";
++    license = lib.licenses.agpl3Only;
++    maintainers = with lib.maintainers; [ dstark ];
++    mainProgram = "dangerzone";
++    platforms = lib.platforms.linux;
++  };
++})
