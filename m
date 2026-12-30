@@ -1,17 +1,41 @@
-From: "DerGrumpf" <DerGrumpf@users.noreply.github.com>
+From: "wrbbz" <wrbbz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pumpkin: Fix misconfigured source version
-Date: Wed, 30 Dec 2026 14:59:40 +0000
-Message-ID: <604293.r6562125674@nixpkgs.nixlore.dev>
-In-Reply-To: <604293@nixpkgs.nixlore.dev>
-References: <604293@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] n8n: 2.39.6 -> 2.50.20
+Date: Wed, 30 Dec 2026 15:00:28 +0000
+Message-ID: <607452.c8224935072@nixpkgs.nixlore.dev>
+In-Reply-To: <607452@nixpkgs.nixlore.dev>
+References: <607452@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604293#pullrequestreview-6562125674
-X-GitHub-Login: DerGrumpf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607452#issuecomment-8224935072
+X-GitHub-Login: wrbbz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Reviewed-by: DerGrumpf <DerGrumpf@users.noreply.github.com>
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 607452`
+Commit: `0bba452ab98630a5990f1f530061bd3bd4ba9cb8`
+
+---
+### `x86_64-linux`
+
+  ✅ 1 package built:
+
+- n8n
+
+---
+### `aarch64-linux`
+
+  ✅ 1 package built:
+
+- n8n
+
+---
+### `aarch64-darwin`
+
+  ✅ 1 package built:
+
+- n8n
