@@ -1,112 +1,51 @@
-From: "Savyasachee Jha" <genghizkhan91@hawkradius.com>
+From: "jokesper" <jokesper@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nixosTests.systemd-networkd-wait-online: init
-Date: Wed, 30 Dec 2026 16:54:20 +0000
-Message-ID: <609499.patch.5f5958a98b2a@nixpkgs.nixlore.dev>
-In-Reply-To: <609499@nixpkgs.nixlore.dev>
-References: <609499@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] plymouth: fix logo not shown when started outside of initrd
+Date: Wed, 30 Dec 2026 16:48:54 +0000
+Message-ID: <609496@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609499/commits/5f5958a98b2a291f2098e3a3834b3103912bd275
-X-GitHub-Login: savyajha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609496
+X-GitHub-Login: jokesper
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261230164854.Z2P_-_ncvwHOgYiPxOzgmXyfDElElBI8QCPP8Et3AJc@z>
+
+Rebased #318642. Use the initrd theme environment also on the main system.
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
- nixos/tests/all-tests.nix                    |  1 +
- nixos/tests/systemd-networkd-wait-online.nix | 74 ++++++++++++++++++++
- 2 files changed, 75 insertions(+)
- create mode 100644 nixos/tests/systemd-networkd-wait-online.nix
-
-diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
-index e2249d8211a6..1919fd5de103 100644
---- a/nixos/tests/all-tests.nix
-+++ b/nixos/tests/all-tests.nix
-@@ -1885,6 +1885,7 @@ in
-       { };
-   systemd-networkd-netdev-reload = runTest ./systemd-networkd-netdev-reload.nix;
-   systemd-networkd-vrf = runTest ./systemd-networkd-vrf.nix;
-+  systemd-networkd-wait-online = runTest ./systemd-networkd-wait-online.nix;
-   systemd-no-tainted = runTest ./systemd-no-tainted.nix;
-   systemd-nspawn = runTest ./systemd-nspawn.nix;
-   systemd-nsresourced-mountfsd = runTest ./systemd-nsresourced-mountfsd.nix;
-diff --git a/nixos/tests/systemd-networkd-wait-online.nix b/nixos/tests/systemd-networkd-wait-online.nix
-new file mode 100644
-index 000000000000..7877c0709f74
---- /dev/null
-+++ b/nixos/tests/systemd-networkd-wait-online.nix
-@@ -0,0 +1,74 @@
-+{ lib, ... }:
-+{
-+  name = "systemd-networkd-wait-online";
-+
-+  defaults.systemd.targets.network-online.wantedBy = [ "multi-user.target" ];
-+
-+  nodes = {
-+    internal = {
-+      systemd.network = {
-+        enable = true;
-+        wait-online.timeout = 30;
-+        netdevs."10-internal".netdevConfig = {
-+          Name = "internal0";
-+          Kind = "dummy";
-+        };
-+        networks."10-internal" = {
-+          matchConfig.Name = "internal0";
-+          address = [ "10.10.0.1/24" ];
-+          linkConfig.RequiredForOnline = "no";
-+        };
-+      };
-+    };
-+
-+    uplink = {
-+      networking.useNetworkd = true;
-+      systemd.network.wait-online.timeout = 30;
-+    };
-+
-+    runtime = {
-+      networking.interfaces = lib.mkForce { };
-+      systemd.network = {
-+        enable = true;
-+        wait-online = {
-+          enable = true;
-+          timeout = 30;
-+        };
-+      };
-+      systemd.services.write-network = {
-+        wantedBy = [ "systemd-networkd.service" ];
-+        before = [ "systemd-networkd.service" ];
-+        unitConfig.DefaultDependencies = false;
-+        serviceConfig.Type = "oneshot";
-+        script = ''
-+          mkdir -p /run/systemd/network
-+          cat > /run/systemd/network/10-eth1.network <<EOT
-+          [Match]
-+          Name=eth1
-+          [Network]
-+          Address=192.168.1.100/24
-+          EOT
-+        '';
-+      };
-+    };
-+  };
-+
-+  testScript = ''
-+    WAIT_ONLINE = "systemd-networkd-wait-online.service"
-+
-+    start_all()
-+
-+    with subtest("wait-online is disabled when networkd has no uplink"):
-+        internal.wait_for_unit("network-online.target")
-+        internal.fail(f"systemctl is-active {WAIT_ONLINE}")
-+        internal.fail(f"systemctl is-failed {WAIT_ONLINE}")
-+
-+    with subtest("wait-online runs when an uplink is configured"):
-+        uplink.wait_for_unit("network-online.target")
-+        uplink.succeed(f"systemctl is-active {WAIT_ONLINE}")
-+
-+    with subtest("wait-online runs when a network file is written at runtime"):
-+        runtime.wait_for_unit("network-online.target")
-+        runtime.succeed(f"systemctl is-active {WAIT_ONLINE}")
-+  '';
-+}
+GitHub: https://github.com/NixOS/nixpkgs/pull/609496
+base-commit: 3365816fc5c37dbbbc0421bbd19301b7d37dcbab
