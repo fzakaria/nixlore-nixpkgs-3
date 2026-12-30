@@ -1,55 +1,85 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] cve-mcp-server: init at 0.2.0
-Date: Wed, 30 Dec 2026 19:44:39 +0000
-Message-ID: <609550@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] cve-mcp-server: init at 0.2.0
+Date: Wed, 30 Dec 2026 19:44:40 +0000
+Message-ID: <609550.patch.7c1b4e322453@nixpkgs.nixlore.dev>
+In-Reply-To: <609550@nixpkgs.nixlore.dev>
+References: <609550@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609550
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609550/commits/7c1b4e32245392ca5921aac8eed84c82fe4a464b
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-MCP server giving Claude security intelligence tools across multiple sources
+MCP server giving Claude security intelligence tools across multiple
+sources
 
 https://github.com/mukul975/cve-mcp-server
-
-Related to https://github.com/NixOS/nixpkgs/issues/81418
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/609550
-base-commit: 4f915f6ce5b14f405f770bff47dc2fe3f9724904
+ pkgs/by-name/cv/cve-mcp-server/package.nix | 56 ++++++++++++++++++++++
+ 1 file changed, 56 insertions(+)
+ create mode 100644 pkgs/by-name/cv/cve-mcp-server/package.nix
+
+diff --git a/pkgs/by-name/cv/cve-mcp-server/package.nix b/pkgs/by-name/cv/cve-mcp-server/package.nix
+new file mode 100644
+index 000000000000..f0a87c7d1e07
+--- /dev/null
++++ b/pkgs/by-name/cv/cve-mcp-server/package.nix
+@@ -0,0 +1,56 @@
++{
++  lib,
++  python3Packages,
++  fetchFromGitHub,
++  nix-update-script,
++}:
++
++python3Packages.buildPythonApplication (finalAttrs: {
++  pname = "cve-mcp-server";
++  version = "0.2.0";
++  pyproject = true;
++
++  src = fetchFromGitHub {
++    owner = "mukul975";
++    repo = "cve-mcp-server";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-PoPSveI3bgsTVn2WS4LlSMBan3YZfsr1agUlEeFMrAo=";
++  };
++
++  build-system = with python3Packages; [ hatchling ];
++
++  dependencies = with python3Packages; [
++    aiosqlite
++    cvss
++    defusedxml
++    httpx
++    mcp
++    pydantic
++    pydantic-settings
++    python-dotenv
++  ];
++
++  nativeCheckInputs = with python3Packages; [
++    anyio
++    pytestCheckHook
++    pytest-asyncio
++    pytest-httpx
++    respx
++  ];
++
++  disabledTestPaths = [
++    # Tests require network access
++    "tests/test_tools.py"
++  ];
++
++  passthru.updateScript = nix-update-script { };
++
++  meta = {
++    description = "MCP server giving Claude security intelligence tools across multiple sources";
++    homepage = "https://github.com/mukul975/cve-mcp-server";
++    changelog = "https://github.com/mukul975/cve-mcp-server/blob/${finalAttrs.src.rev}/CHANGELOG.md";
++    license = lib.licenses.asl20;
++    maintainers = with lib.maintainers; [ fab ];
++    mainProgram = "cve-mcp-server";
++  };
++})
