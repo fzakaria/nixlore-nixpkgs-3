@@ -1,20 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "tomberek" <tomberek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] staging-next-26.11 iteration 2 - 2026-12-24
-Date: Tue, 29 Dec 2026 06:10:07 +0000
-Message-ID: <606832.c8176343823@nixpkgs.nixlore.dev>
-In-Reply-To: <606832@nixpkgs.nixlore.dev>
-References: <606832@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] parallel: 20261022 -> 20261222, add updateScript
+Date: Wed, 30 Dec 2026 20:59:19 +0000
+Message-ID: <609532.c8234495751@nixpkgs.nixlore.dev>
+In-Reply-To: <609532@nixpkgs.nixlore.dev>
+References: <609532@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606832#issuecomment-8176343823
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609532#issuecomment-8234495751
+X-GitHub-Login: tomberek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261229061007.6KzHdxxtaFIKT8beG0bRty7IThU_Mv5CqgwRnHTHL4s@z>
 
-- [ ] `harfbuzz` fails a test on darwin (only; and retrying won't help)
-  https://hydra.nixos.org/build/358722705#tabs-buildsteps
-  Maintainers: @Chaostheorie
-  ~10k jobs has been blocked by that
-  #609566
+Did the existing automation stop working?
