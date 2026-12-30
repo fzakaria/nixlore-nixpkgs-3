@@ -1,15 +1,41 @@
-From: "AshamedConsequence" <AshamedConsequence@users.noreply.github.com>
+From: "PerchunPak" <PerchunPak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] waypaper: 2.8 -> 2.9
-Date: Wed, 30 Dec 2026 21:33:03 +0000
-Message-ID: <607469.c8235323015@nixpkgs.nixlore.dev>
-In-Reply-To: <607469@nixpkgs.nixlore.dev>
-References: <607469@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins.quickshell-completions-nvim: init at 0-unstable-2026-04-11
+Date: Wed, 30 Dec 2026 21:33:08 +0000
+Message-ID: <609522.c8235325021@nixpkgs.nixlore.dev>
+In-Reply-To: <609522@nixpkgs.nixlore.dev>
+References: <609522@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607469#issuecomment-8235323015
-X-GitHub-Login: AshamedConsequence
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609522#issuecomment-8235325021
+X-GitHub-Login: PerchunPak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixed the nit @Prince213.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 609522 --package vimPlugins.quickshell-completions-nvim`
+Commit: `5a426dbffe4c1124c45c67afecbbdb6a8f7742e5`
+
+---
+### `x86_64-linux`
+
+  ✅ 1 package built:
+
+- vimPlugins.quickshell-completions-nvim
+
+---
+### `aarch64-linux`
+
+  ✅ 1 package built:
+
+- vimPlugins.quickshell-completions-nvim
+
+---
+### `aarch64-darwin`
+
+  ✅ 1 package built:
+
+- vimPlugins.quickshell-completions-nvim
