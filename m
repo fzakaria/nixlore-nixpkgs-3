@@ -1,29 +1,15 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python315Packages.pymupdf: disable test_4392
-Date: Wed, 30 Dec 2026 19:36:39 +0000
-Message-ID: <609060.c8232394563@nixpkgs.nixlore.dev>
-In-Reply-To: <609060@nixpkgs.nixlore.dev>
-References: <609060@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] harfbuzz: disable harfbust shape test on CoreText
+Date: Wed, 30 Dec 2026 19:36:56 +0000
+Message-ID: <609544.c8232402114@nixpkgs.nixlore.dev>
+In-Reply-To: <609544@nixpkgs.nixlore.dev>
+References: <609544@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609060#issuecomment-8232394563
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609544#issuecomment-8232402114
+X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 609060 --checkout commit`
-Commit: `dfebb68af410c028da3b41b82a7d30bde3dda8ce`
-
----
-### `x86_64-linux`
-
-  ✅ 3 packages built:
-
-- python315Packages.pymupdf
-- python315Packages.cardimpose
-- python315Packages.pymupdf4llm
+Can't we use `disabledTest` since #552282?
