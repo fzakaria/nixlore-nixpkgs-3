@@ -1,53 +1,55 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "taranarmo" <taranarmo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.google-adk: init at 2.17.1
-Date: Tue, 29 Dec 2026 01:30:23 +0000
-Message-ID: <589160.c8170506800@nixpkgs.nixlore.dev>
-In-Reply-To: <589160@nixpkgs.nixlore.dev>
-References: <589160@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] julia_113: fix aarch64-linux build
+Date: Wed, 30 Dec 2026 15:46:28 +0000
+Message-ID: <609479@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589160#issuecomment-8170506800
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609479
+X-GitHub-Login: taranarmo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261229013023.q_i2S9b8PWVb-t4OWvQKp6jc0xtR5HiZdrCZM5pK4aU@z>
+Message-ID: <20261230154628.QDmRrYtHRfbpWyNKjlI1HnykkHSW6hoXrbx2GIhryB4@z>
 
-## :x: `nixpkgs-review` result
+Fixes the `julia_113` build failure on `aarch64-linux` where linking `libLLVM.so.20.1jl` fails with undefined references to GCC's AArch64 outline-atomics helpers (`__aarch64_ldadd4_acq_rel`, `__aarch64_swp1_acq_rel`, `__aarch64_cas4_acq_rel`, etc.).
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`f30609a`](https://github.com/Defelo/nixpkgs-review-gha/commit/f30609a21623c2f1c38db22c75e1982bf927f2fd))
+Upstream fixed this in https://github.com/JuliaLang/julia/pull/61948 (resolving the upstream issue https://github.com/JuliaLang/julia/issues/61824), but it was not backported to `release-1.13`, this PR just fetches the upstream fix.
 
-Command: `nixpkgs-review pr 589160`
-Commit: [`cfdddaafa7ebe52dac656ee101f6008ee2d4c90b`](https://github.com/NixOS/nixpkgs/commit/cfdddaafa7ebe52dac656ee101f6008ee2d4c90b) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/cfdddaafa7ebe52dac656ee101f6008ee2d4c90b..pull/589160/head))
-Merge: [`da64b62f3aebb273575b04f5329a798a688424a9`](https://github.com/NixOS/nixpkgs/commit/da64b62f3aebb273575b04f5329a798a688424a9)
+Hydra builds on aarch64-linux are failing too for a while already https://hydra.nixos.org/job/nixpkgs/unstable/julia_113.aarch64-linux/all
 
-Triggered by @dshatz (23437798)
-Logs: https://github.com/dshatz/nixpkgs-review-gha/actions/runs/52423543250/attempts/1
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-### `x86_64-linux`
-:x: 2 packages failed to build:
-
-- python314Packages.openai-agents
-- agentic-radar
-:white_check_mark: 5 packages built:
-
-- python314Packages.connectrpc
-- python314Packages.e2b
-- python314Packages.e2b-code-interpreter
-- python315Packages.connectrpc
-- python314Packages.google-adk
-
----
-### `aarch64-linux`
-:x: 2 packages failed to build:
-
-- python314Packages.openai-agents
-- agentic-radar
-:white_check_mark: 5 packages built:
-
-- python314Packages.connectrpc
-- python314Packages.e2b
-- python314Packages.e2b-code-interpreter
-- python315Packages.connectrpc
-- python314Packages.google-adk
+GitHub: https://github.com/NixOS/nixpkgs/pull/609479
+base-commit: d03620059790458378de27cb3a0330e0edc74fcd
