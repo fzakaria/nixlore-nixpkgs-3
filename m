@@ -1,28 +1,26 @@
-From: "sinavir" <sinavir@users.noreply.github.com>
+From: "kybe236" <kybe236@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] qucs-s: add wrapGAppsHook3
-Date: Sat, 26 Dec 2026 15:49:33 +0000
-Message-ID: <607681@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] navidrome-unwrapped: install completions
+Date: Wed, 30 Dec 2026 00:42:56 +0000
+Message-ID: <609219@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607681
-X-GitHub-Login: sinavir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609219
+X-GitHub-Login: kybe236
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261226154933.HNr2c9X0dWCYlofzL-WxJcJjdiP7-c0wmt6JfvTX0kU@z>
 
-I'm not sure it is the right way to do but currently a lot of Qt apps are broken on gnome when opening filepicker
 
 ## Things done
 
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
+- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [X] Follows the [automation/AI policy].
 - Built on platform:
-  - [x] x86_64-linux
+  - [X] x86_64-linux
   - [ ] aarch64-linux
   - [ ] aarch64-darwin
 - Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
   - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
   - [ ] [Package tests] at `passthru.tests`.
   - [ ] [NixOS tests] in [nixos/tests].
@@ -48,5 +46,5 @@ I'm not sure it is the right way to do but currently a lot of Qt apps are broken
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/607681
-base-commit: 7b48695a89c20195ae4dfa9aa017e8d2fa4680b2
+GitHub: https://github.com/NixOS/nixpkgs/pull/609219
+base-commit: 9f79e2c3ed9b141b30d115da55f72c3016b12fdc
