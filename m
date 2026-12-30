@@ -1,17 +1,15 @@
-From: "Dietr1ch" <Dietr1ch@users.noreply.github.com>
+From: "ncfavier" <ncfavier@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] deepseek-harness: 0.3.0-rc.4 -> 0.4.0-rc.1
-Date: Wed, 30 Dec 2026 23:01:33 +0000
-Message-ID: <607731.c8237384472@nixpkgs.nixlore.dev>
-In-Reply-To: <607731@nixpkgs.nixlore.dev>
-References: <607731@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] steam: unset GDK_PIXBUF_MODULE_FILE
+Date: Wed, 30 Dec 2026 23:01:58 +0000
+Message-ID: <609586.c8237394251@nixpkgs.nixlore.dev>
+In-Reply-To: <609586@nixpkgs.nixlore.dev>
+References: <609586@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607731#issuecomment-8237384472
-X-GitHub-Login: Dietr1ch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609586#issuecomment-8237394251
+X-GitHub-Login: ncfavier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-FYI: `deepseek-harness` sits 2609th in the [update queue](https://nixpkgs-update-logs.nixos.org/~supervisor/queue.html), cycle time slightly up to 12.4 days.
-
-At this rate it might get updated in ~24h, so this year at least in my TZ.
+Can't see anything about that. Run `GDK_PIXBUF_MODULE_FILE=$(nix-build '<nixpkgs>' -A librsvg)/lib/gdk-pixbuf-2.0/2.10.0/loaders.cache steam` to reproduce.
