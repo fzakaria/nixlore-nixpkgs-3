@@ -1,35 +1,55 @@
-From: "Wekuz" <Wekuz@users.noreply.github.com>
+From: "DeltaCalcium" <DeltaCalcium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] unpackerr: 0.16.1 -> 1.1.1, nixos/unpackerr: configure via environment variables
-Date: Wed, 30 Dec 2026 17:06:55 +0000
-Message-ID: <581672.rc5100811020@nixpkgs.nixlore.dev>
-In-Reply-To: <581672.patch.b801ab6256d9@nixpkgs.nixlore.dev>
-References: <581672@nixpkgs.nixlore.dev> <581672.patch.b801ab6256d9@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ghostfolio: add APP_VERSION to wrapper
+Date: Wed, 30 Dec 2026 17:07:08 +0000
+Message-ID: <609504@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581672#discussion_r5100811020
-X-GitHub-Login: Wekuz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609504
+X-GitHub-Login: DeltaCalcium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/misc/unpackerr.nix b/nixos/modules/services/misc/unpackerr.nix
-> @@ -1,102 +1,211 @@
-> [...]
-> +    if isAttrs value then
-> +      concatMapAttrs (
-> +        key: toEnv (!keepCase && elem key mapSettings) "${name}_${if keepCase then key else toUpper key}"
-> +      ) value
-> +    else if isList value then
-> +      mergeAttrsList (imap0 (index: toEnv false "${name}_${toString index}") value)
-> +    else
-> +      optionalAttrs (!isNull value) { ${name} = mkValueStringDefault { } value; };
+Adds `APP_VERSION` to the ghostfolio package wrapper, which allows the app to show the correct version in admin data instead of the `dev` fallback.
 
-There is no environment variable name validation. AFAIK there are some rules what can be in a env var name. Maybe there is a Nix command for that. If not, I am not sure if actual validation would be realistic as the rules might be long and complex or whatever, but at least a comment or note somewhere would be useful.
-For example:
-$ ABC=123
-$ echo $ABC
-123
-$ CB-A=321
-zsh: command not found: CB-A=321
-$ echo $CB-A
--A
+See https://github.com/ghostfolio/ghostfolio/blob/main/apps/api/src/environments/environment.prod.ts
+
+Tested manually.
+
+## Things done
+
+- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [X] Follows the [automation/AI policy].
+- Built on platform:
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [X] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/609504
+base-commit: eced64c8c61d09d4326af4c3124098bc711a0ed9
