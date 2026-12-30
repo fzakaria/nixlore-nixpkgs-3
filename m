@@ -1,15 +1,15 @@
-From: "Dawoox" <Dawoox@users.noreply.github.com>
+From: "Malix-Labs" <Malix-Labs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bonsai-disk-usage: init at 2.2.1-unstable-2026-10-09
-Date: Wed, 30 Dec 2026 00:16:13 +0000
-Message-ID: <590588.c8204459616@nixpkgs.nixlore.dev>
-In-Reply-To: <590588@nixpkgs.nixlore.dev>
-References: <590588@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.fastmcp: 3.4.7 -> 3.4.18
+Date: Wed, 30 Dec 2026 00:16:36 +0000
+Message-ID: <609134.c8204468529@nixpkgs.nixlore.dev>
+In-Reply-To: <609134@nixpkgs.nixlore.dev>
+References: <609134@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590588#issuecomment-8204459616
-X-GitHub-Login: Dawoox
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609134#issuecomment-8204468529
+X-GitHub-Login: Malix-Labs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Package author created a release a GitHub and added the missing license so I did the relevant necessary changes.
+@keenanweaver hindsight-api-slim is an unrelated pre-existing failure on master
