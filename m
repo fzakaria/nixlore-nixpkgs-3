@@ -1,35 +1,32 @@
-From: "ap-1" <ap-1@users.noreply.github.com>
+From: "Rimapus" <Rimapus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/26] installShellFiles: fail when no paths are given; cargo: fix missing man pages
-Date: Wed, 30 Dec 2026 12:29:50 +0000
-Message-ID: <609411@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] octo, octo-yt-dlp-shim: init at 2026.12.18; nixos/octo: init module
+Date: Wed, 30 Dec 2026 13:23:55 +0000
+Message-ID: <609425@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609411
-X-GitHub-Login: ap-1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609425
+X-GitHub-Login: Rimapus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261230122950.5RP2G-v3g01DNjZVpdahBcSjT965TKAUDhPaqX1jU8Q@z>
+Message-ID: <20261230132355.MR1YNqO1TUznSQU4NoBBfzqOjNk4f8315MsrlQU5Kjg@z>
 
-Depends on https://github.com/NixOS/nixpkgs/pull/609424
+Init [Octo](https://github.com/winters27/octo), a self-hosted music server with discovery, instant streaming and heart-triggered downloads, plus its `yt-dlp-shim` sidecar and a `services.octo` NixOS module.
 
-`installManPage` and `installShellCompletion` now fail when given no files, which would have caught most of these (ed38bc99ac398fdd198917f86ba001023e095df3). This also caught the same error in an existing test.
-
-* Like `dmd` and `pyradio`, `cargo` was also looking for its man pages in the wrong directory (627c1be2905b034e0c1f9b0c49a69a1038d6bb84).
-* `libthai` doesn't have man pages, so I removed `installManPage` (cf07c794a31931d6c87bf56f015d216d15615ba7)
+Assisted-by: OpenCode (hy4-flash-free)
 
 ## Things done
 
 - [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 - [x] Follows the [automation/AI policy].
 - Built on platform:
-  - [x] x86_64-linux
+  - [ ] x86_64-linux
   - [ ] aarch64-linux
   - [ ] aarch64-darwin
 - Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
   - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [x] [Package tests] at `passthru.tests`.
+  - [ ] [Package tests] at `passthru.tests`.
   - [ ] [NixOS tests] in [nixos/tests].
   - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
 - [Nixpkgs Release Notes]
@@ -53,5 +50,5 @@ Depends on https://github.com/NixOS/nixpkgs/pull/609424
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/609411
-base-commit: 65af2a4bf46ed21929d5011e757f0adfe22f4d67
+GitHub: https://github.com/NixOS/nixpkgs/pull/609425
+base-commit: d6788d86ed4ecba620b6d472b72503d8de429f7a
