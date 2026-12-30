@@ -1,40 +1,36 @@
-From: "Alex Martens" <alex@thinglab.org>
+From: "EpicEric" <EpicEric@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libmediainfo: fix with libzen 0.4.42
-Date: Wed, 30 Dec 2026 19:02:06 +0000
-Message-ID: <609535.patch.ca0ed1766b02@nixpkgs.nixlore.dev>
-In-Reply-To: <609535@nixpkgs.nixlore.dev>
-References: <609535@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] freehand: 0.2.1 -> 0.2.2
+Date: Wed, 30 Dec 2026 19:02:17 +0000
+Message-ID: <609518.c8231521226@nixpkgs.nixlore.dev>
+In-Reply-To: <609518@nixpkgs.nixlore.dev>
+References: <609518@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609535/commits/ca0ed1766b02bd59a56e17db0819e5ebc3f9f61b
-X-GitHub-Login: newAM
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609518#issuecomment-8231521226
+X-GitHub-Login: EpicEric
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The public field BufferUnderRun was turned into a private with an
-accessor function of the same name.
----
- pkgs/by-name/li/libmediainfo/package.nix | 9 ++++++++-
- 1 file changed, 8 insertions(+), 1 deletion(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/li/libmediainfo/package.nix b/pkgs/by-name/li/libmediainfo/package.nix
-index d563cb7ab009..2b7405963614 100644
---- a/pkgs/by-name/li/libmediainfo/package.nix
-+++ b/pkgs/by-name/li/libmediainfo/package.nix
-@@ -30,7 +30,14 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   sourceRoot = "MediaInfoLib/Project/GNU/Library";
- 
--  postPatch = lib.optionalString (stdenv.cc.targetPrefix != "") ''
-+  postPatch = ''
-+    # libzen 0.4.42 turned BitStream_Fast::BufferUnderRun from a public
-+    # field into a const accessor method.
-+    substituteInPlace ../../../Source/MediaInfo/File__Analyze.cpp \
-+      --replace-fail 'BS->BufferUnderRun' 'BS->BufferUnderRun()'
-+    substituteInPlace ../../../Source/MediaInfo/Video/File_Ffv1.cpp \
-+      --replace-fail 'BS->BufferUnderRun' 'BS->BufferUnderRun()'
-+  '' + lib.optionalString (stdenv.cc.targetPrefix != "") ''
-     substituteInPlace configure.ac \
-       --replace "pkg-config " "${stdenv.cc.targetPrefix}pkg-config "
-   '';
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 609518`
+Commit: `cdb0b3e6eaa37c9f995a5719cc28430dda48bdd6`
+
+---
+### `x86_64-linux`
+
+  ✅ 2 packages built:
+
+- freehand
+- python314Packages.anthropic_1
+
+---
+### `aarch64-linux`
+
+  ✅ 2 packages built:
+
+- python314Packages.anthropic_1
+- freehand
