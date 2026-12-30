@@ -1,31 +1,33 @@
-From: "eleinah" <eleinah@users.noreply.github.com>
+From: "niklaskorz" <niklaskorz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] base16-schemes: 0-unstable-2026-01-15 -> 0-unstable-2026-11-30
-Date: Tue, 29 Dec 2026 22:33:13 +0000
-Message-ID: <609179@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] harfbuzz: disable harfbust shape test on CoreText
+Date: Wed, 30 Dec 2026 19:33:59 +0000
+Message-ID: <609544@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609179
-X-GitHub-Login: eleinah
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609544
+X-GitHub-Login: niklaskorz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261229223313.wUWfA2H7tlFZxY4qPqD6Oz1PEIYDAiZhiYCEHEl8K5U@z>
+Message-ID: <20261230193359.Gg7gmp0M71hMtGXfKW_APwt8gKU8TWyAR8Ke8CHnpJI@z>
 
-[See the changes upstream](https://github.com/tinted-theming/schemes/compare/43dd14f6466a782bd57419fdfb5f398c74d6ac53...6f92e2d42f1ecff784a7a7b2e1dc9da00a97b8b6)
+This test relies on the assumption that CoreText is unable to handle
+specifically crafted font offsets, tested through a font called HarfBust.
+Handling of these in CoreText has been fixed in macOS 27.2,
+so the test result depends on the macOS version the tests are run on.
 
-Other than a version bump, other things this PR introduces are as follows:
-- Enables `__structuredAttrs` -- I do understand this package is grandfathered in and doesn't necessarily need this change, however, I thought it'd be nice to opt-in to this since this is becoming the standard in nixpkgs.
-- Uses `stdenvNoCC` instead of `stdenv` since no compiler toolchain is required for this package.
-- Skips `configurePhase` and `buildPhase` (which are unused for this package), as well as `fixupPhase` to avoid needlessly scanning several hundred YAML files.
+Upstream issue: https://github.com/harfbuzz/harfbuzz/issues/7102
+
+More information about HarfBust on https://behdad.github.io/harfbust/
 
 ## Things done
 
 - [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 - [x] Follows the [automation/AI policy].
 - Built on platform:
-  - [x] x86_64-linux
+  - [ ] x86_64-linux
   - [ ] aarch64-linux
-  - [ ] aarch64-darwin
+  - [x] aarch64-darwin
 - Tested, as applicable:
   - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
   - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
@@ -53,5 +55,5 @@ Other than a version bump, other things this PR introduces are as follows:
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/609179
-base-commit: 684559bdf1ea40a6cac9e0d416984657601cc6b6
+GitHub: https://github.com/NixOS/nixpkgs/pull/609544
+base-commit: b94974ee658d3bb7bb094def39b4b5a8eb87ef7d
