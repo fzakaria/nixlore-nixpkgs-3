@@ -1,12 +1,12 @@
 From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.jsonpath-ng: 1.15.0 -> 1.18.0
-Date: Wed, 30 Dec 2026 02:38:10 +0000
-Message-ID: <608287.c8207594853@nixpkgs.nixlore.dev>
-In-Reply-To: <608287@nixpkgs.nixlore.dev>
-References: <608287@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.coverage: 7.18.0 -> 7.18.1
+Date: Wed, 30 Dec 2026 02:40:36 +0000
+Message-ID: <608171.c8207645071@nixpkgs.nixlore.dev>
+In-Reply-To: <608171@nixpkgs.nixlore.dev>
+References: <608171@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608287#issuecomment-8207594853
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608171#issuecomment-8207645071
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,12 +16,12 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 608287 --package python3Packages.jsonpath-ng`
-Commit: `c175f507e625ac67137895d6d39c43995883852b`
+Command: `nixpkgs-review pr 608171 --package python3Packages.coverage`
+Commit: `84c5383dab6baf1efaef051e2c3baa54945521fd`
 
 ---
 ### `x86_64-linux`
 
   ✅ 1 package built:
 
-- python3Packages.jsonpath-ng
+- python3Packages.coverage
