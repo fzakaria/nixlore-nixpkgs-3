@@ -1,61 +1,43 @@
 From: "Anish Pallati" <i@anish.land>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 12/15] openssh: rename withLdns to withExperimentalLdns
-Date: Wed, 30 Dec 2026 06:41:55 +0000
-Message-ID: <609315.patch.975743a67227@nixpkgs.nixlore.dev>
+Subject: [PATCH 13/15] openssh_gssapi: 10.6p2 -> 10.7p2
+Date: Wed, 30 Dec 2026 06:41:56 +0000
+Message-ID: <609315.patch.60da882536de@nixpkgs.nixlore.dev>
 In-Reply-To: <609315@nixpkgs.nixlore.dev>
 References: <609315@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609315/commits/975743a67227c7c8d46ddc2fac1d057a3bcb2f43
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609315/commits/60da882536de83970a29d1e79d08d9bfa6b489c9
 X-GitHub-Login: numinit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Signed-off-by: Anish Pallati <i@anish.land>
-(cherry picked from commit b4876b5722e4a1e8547b442f275b5a9f98ac8096)
+(cherry picked from commit 528a90c3243df79a6a1ba243789f790046690309)
 ---
- pkgs/by-name/op/openssh/generic.nix | 9 ++++++---
- 1 file changed, 6 insertions(+), 3 deletions(-)
+ pkgs/by-name/op/openssh/gssapi.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/by-name/op/openssh/generic.nix b/pkgs/by-name/op/openssh/generic.nix
-index f4a17b7d0ecd..be0aa4676dd9 100644
---- a/pkgs/by-name/op/openssh/generic.nix
-+++ b/pkgs/by-name/op/openssh/generic.nix
-@@ -32,6 +32,9 @@
-   etcDir ? "/etc/ssh",
-   withKerberos ? false,
-   withLdns ? false,
-+  withExperimentalLdns ?
-+    lib.warnIf withLdns "openssh: `withLdns` has been renamed to `withExperimentalLdns`"
-+      withLdns,
-   withSelinux ? false,
-   libselinux,
-   bashNonInteractive,
-@@ -123,7 +126,7 @@ stdenv.mkDerivation (finalAttrs: {
-   ++ [ (if linkOpenssl then openssl else libxcrypt) ]
-   ++ lib.optional withFIDO libfido2
-   ++ lib.optional withKerberos krb5
--  ++ lib.optional withLdns ldns
-+  ++ lib.optional withExperimentalLdns ldns
-   ++ lib.optional withPAM pam
-   ++ lib.optional withSelinux libselinux
-   ++ lib.optional (lib.meta.availableOn stdenv.hostPlatform bashNonInteractive) bashNonInteractive
-@@ -147,7 +150,7 @@ stdenv.mkDerivation (finalAttrs: {
-     // lib.optionalAttrs stdenv.hostPlatform.isStatic {
-       NIX_LDFLAGS = lib.concatStringsSep " " (
-         lib.optional withKerberos "-lkeyutils"
--        ++ lib.optional withLdns "-lcrypto"
-+        ++ lib.optional withExperimentalLdns "-lcrypto"
-         ++ lib.optionals withAudit [
-           "-laudit"
-           "-lcap-ng"
-@@ -175,7 +178,7 @@ stdenv.mkDerivation (finalAttrs: {
-   )
-   ++ lib.optional stdenv.hostPlatform.isDarwin "--disable-libutil"
-   ++ lib.optional (!linkOpenssl) "--without-openssl"
--  ++ lib.optional withLdns (
-+  ++ lib.optional withExperimentalLdns (
-     if lib.versionAtLeast finalAttrs.version "10.7" then "--with-experimental-ldns" else "--with-ldns"
-   )
-   ++ lib.optional stdenv.hostPlatform.isOpenBSD "--with-bsd-auth"
+diff --git a/pkgs/by-name/op/openssh/gssapi.nix b/pkgs/by-name/op/openssh/gssapi.nix
+index 2a1736022141..63292adccb69 100644
+--- a/pkgs/by-name/op/openssh/gssapi.nix
++++ b/pkgs/by-name/op/openssh/gssapi.nix
+@@ -1,14 +1,14 @@
+ import ./generic.nix {
+   pname = "openssh-with-gssapi";
+-  version = "10.6p2";
+-  hash = "sha256-muRIcgkM8vBrPPn/FH5/FvMJZxNAdj7S+ZJIOYrinVs=";
++  version = "10.7p2";
++  hash = "sha256-FvkQB64LlzC6+qLV8uzwheA+gV0sQoPDJbS/uyDRJGA=";
+   extraDesc = " with GSSAPI support";
+ 
+   extraPatches = fetchpatch: [
+     (fetchpatch {
+       name = "gssapi.patch";
+-      url = "https://salsa.debian.org/ssh-team/openssh-gssapi/raw/debian/1%2510.6p1-1/debian/patches/gssapi.patch";
+-      hash = "sha256-/gxGxXHyXo4xJXdoZiGSvKfej3Uws1vuzZUZXgZ2UwY=";
++      url = "https://salsa.debian.org/ssh-team/openssh-gssapi/raw/debian/1%2510.7p2-1/debian/patches/gssapi.patch";
++      hash = "sha256-WdXBUczGGSmM2fmr72+2wUtOEB2/1PpSbORoCzMxzvY=";
+     })
+   ];
+ }
