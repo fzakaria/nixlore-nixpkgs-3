@@ -1,136 +1,27 @@
-From: =?utf-8?q?Daniels_=C5=A0atcs?= <dev@dshatz.com>
+From: "TheLimifiedLime" <TheLimifiedLime@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] immich-go-gui: init at 1.7.0
-Date: Wed, 30 Dec 2026 00:44:41 +0000
-Message-ID: <609221.patch.fff822fbf810@nixpkgs.nixlore.dev>
-In-Reply-To: <609221@nixpkgs.nixlore.dev>
-References: <609221@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] betaflight-app: 2026.12.1 -> 2026.12.2
+Date: Wed, 30 Dec 2026 02:09:59 +0000
+Message-ID: <608828.c8206993056@nixpkgs.nixlore.dev>
+In-Reply-To: <608828@nixpkgs.nixlore.dev>
+References: <608828@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609221/commits/fff822fbf8108b78fd5e903c39fa80fbe62dd9f4
-X-GitHub-Login: dshatz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608828#issuecomment-8206993056
+X-GitHub-Login: TheLimifiedLime
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/im/immich-go-gui/package.nix | 111 ++++++++++++++++++++++
- 1 file changed, 111 insertions(+)
- create mode 100644 pkgs/by-name/im/immich-go-gui/package.nix
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/im/immich-go-gui/package.nix b/pkgs/by-name/im/immich-go-gui/package.nix
-new file mode 100644
-index 000000000000..93b485c03189
---- /dev/null
-+++ b/pkgs/by-name/im/immich-go-gui/package.nix
-@@ -0,0 +1,111 @@
-+{
-+  stdenv,
-+  lib,
-+  qt6,
-+  fetchFromGitHub,
-+  python3Packages,
-+  immich-go,
-+  rustPlatform,
-+  desktopToDarwinBundle,
-+}:
-+let
-+  version = "1.7.0";
-+  src = fetchFromGitHub {
-+    owner = "shitan198u";
-+    repo = "immich-go-gui";
-+    tag = "v${version}";
-+    hash = "sha256-KY2BLK3POfS7h65g82AbPau+itZF/JwCjV19bx3lTxQ=";
-+  };
-+  alacritty-pty = python3Packages.buildPythonPackage (finalAttrs: {
-+    pname = "alacritty-pty";
-+    version = "0.1.0"; # from crates/alacritty_pty/pyproject.toml
-+    pyproject = true;
-+    inherit src;
-+    sourceRoot = "${finalAttrs.src.name}/crates/alacritty_pty";
-+
-+    cargoDeps = rustPlatform.fetchCargoVendor {
-+      inherit (finalAttrs)
-+        pname
-+        version
-+        src
-+        sourceRoot
-+        ;
-+      hash = "sha256-zzo5VXn73MKrFB/DXnDUEpXjNAGww4txqggN9rIv5ZQ=";
-+    };
-+
-+    nativeBuildInputs = [
-+      rustPlatform.cargoSetupHook
-+      rustPlatform.maturinBuildHook
-+    ];
-+
-+    pythonImportsCheck = [ "alacritty_pty" ];
-+  });
-+in
-+python3Packages.buildPythonApplication {
-+  pname = "immich-go-gui";
-+  inherit src version;
-+  pyproject = false;
-+
-+  postPatch = ''
-+    # The app only looks for immich-go in its own download directory, never in PATH
-+    substituteInPlace core/binary_manager.py \
-+      --replace-fail 'legacy = os.path.join(base_dir, binary_filename)' 'legacy = "${lib.getExe immich-go}"'
-+    substituteInPlace packaging/linux/immich-go-gui.desktop \
-+      --replace-fail /opt/immich-go-gui/Immich-Go-GUI immich-go-gui
-+    # app.py has no shebang, which the Python wrapper hook needs
-+    sed -i '1i #!/usr/bin/env python3' app.py
-+  '';
-+
-+  nativeBuildInputs = [
-+    qt6.wrapQtAppsHook
-+  ]
-+  ++ lib.optionals stdenv.hostPlatform.isDarwin [ desktopToDarwinBundle ];
-+
-+  buildInputs = [
-+    qt6.qtbase
-+    qt6.qtsvg
-+  ]
-+  ++ lib.optionals stdenv.hostPlatform.isLinux [ qt6.qtwayland ];
-+
-+  dependencies = [
-+    alacritty-pty
-+  ]
-+  ++ (with python3Packages; [
-+    idna
-+    keyring
-+    packaging
-+    psutil
-+    pyside6
-+    requests
-+    tomli-w
-+    urllib3
-+    watchdog
-+  ]);
-+
-+  installPhase = ''
-+    runHook preInstall
-+
-+    install -Dm755 app.py $out/bin/immich-go-gui
-+    mkdir -p $out/${python3Packages.python.sitePackages}
-+    cp -r core gui assets theme.py immich-go-gui.png $out/${python3Packages.python.sitePackages}
-+    install -Dm644 packaging/linux/immich-go-gui.desktop -t $out/share/applications
-+    install -Dm644 immich-go-gui.png -t $out/share/icons/hicolor/512x512/apps
-+
-+    runHook postInstall
-+  '';
-+
-+  dontWrapQtApps = true;
-+  preFixup = ''
-+    makeWrapperArgs+=("''${qtWrapperArgs[@]}")
-+  '';
-+
-+  meta = {
-+    description = "Desktop GUI for immich-go bulk media operations";
-+    homepage = "https://github.com/shitan198u/immich-go-gui";
-+    changelog = "https://github.com/shitan198u/immich-go-gui/releases/tag/v${version}";
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ dshatz ];
-+    mainProgram = "immich-go-gui";
-+    platforms = lib.platforms.linux ++ lib.platforms.darwin;
-+  };
-+}
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 608828`
+Commit: `a60202eb677f2e4d68dc37b598eb9834a46ae687`
+
+---
+### `x86_64-linux`
+
+  ✅ 1 package built:
+
+- betaflight-app
