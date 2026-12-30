@@ -1,29 +1,35 @@
-From: "phanirithvij" <phanirithvij@users.noreply.github.com>
+From: "eraserhd" <eraserhd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] vacask: 0.3.4 -> 0.4; openvaf: 24.0.2 -> 24.0.3
-Date: Wed, 30 Dec 2026 18:30:15 +0000
-Message-ID: <609526@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] lastpass-cli: add meta.mainProgram
+Date: Wed, 30 Dec 2026 19:14:30 +0000
+Message-ID: <609537@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609526
-X-GitHub-Login: phanirithvij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609537
+X-GitHub-Login: eraserhd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261230183015.k4bUDzPprbHgq0mYWIDj_KLSv9UpMV4FedxcFKtYUls@z>
 
-https://codeberg.org/arpadbuermen/VACASK/releases/tag/_0.4
+This allows `nix run nixpkgs#lastpass-cli -- login foo@bar`, for example.
+Which is useful.  Before doing so:
+
+```
+13:50:54 127 jfelice@chlmp-jfelice1 airflow-dags (feat/image-tags-in-variables)
+ᐅ nix run nixpkgs#lastpass-cli -- ls
+error: unable to execute '/nix/store/cyq2bvxphv4i84vabxgz8fx08az46j19-lastpass-cli-1.6.1/bin/lastpass-cli': No such file or directory
+```
 
 ## Things done
 
 - [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 - [x] Follows the [automation/AI policy].
 - Built on platform:
-  - [x] x86_64-linux
+  - [ ] x86_64-linux
   - [ ] aarch64-linux
-  - [ ] aarch64-darwin
+  - [x] aarch64-darwin
 - Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
   - [ ] [Package tests] at `passthru.tests`.
   - [ ] [NixOS tests] in [nixos/tests].
   - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
@@ -32,6 +38,8 @@ https://codeberg.org/arpadbuermen/VACASK/releases/tag/_0.4
 - [NixOS Release Notes]
   - [ ] Module addition: when adding a new NixOS module.
   - [ ] Module update: when the change is significant.
+
+Assisted-by: Claude Code (Claude Opus 5.5)
 
 [Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
 [NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
@@ -48,5 +56,5 @@ https://codeberg.org/arpadbuermen/VACASK/releases/tag/_0.4
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/609526
-base-commit: afc62e43e1e0d5c33c89284d32995a94268d79fa
+GitHub: https://github.com/NixOS/nixpkgs/pull/609537
+base-commit: 7dff70f1038d4ef4e267cf3de40101ee2dd06a67
