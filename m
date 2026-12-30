@@ -1,19 +1,24 @@
-From: "giomf" <giomf@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] mitos: init at 0.4.0
-Date: Wed, 30 Dec 2026 17:43:14 +0000
-Message-ID: <576743.c8229408514@nixpkgs.nixlore.dev>
-In-Reply-To: <576743@nixpkgs.nixlore.dev>
-References: <576743@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] seamly2d: 2025.8.4.217 -> 2026.12.28.131
+Date: Wed, 30 Dec 2026 17:43:49 +0000
+Message-ID: <609432.rc5101158637@nixpkgs.nixlore.dev>
+In-Reply-To: <609432.patch.9126adb1a2df@nixpkgs.nixlore.dev>
+References: <609432@nixpkgs.nixlore.dev> <609432.patch.9126adb1a2df@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576743#issuecomment-8229408514
-X-GitHub-Login: giomf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609432#discussion_r5101158637
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Im fine with the split. Here you go!
+> diff --git a/pkgs/by-name/se/seamly2d/package.nix b/pkgs/by-name/se/seamly2d/package.nix
+> @@ -67,6 +68,7 @@ stdenv.mkDerivation (finalAttrs: {
+>      "-r"
+>      "CONFIG+=noDebugSymbols"
+>      "CONFIG+=no_ccache"
+> +    "QT_TOOL.lrelease.binary=${qt6Packages.qttools}/bin/lrelease"
 
-Split into three commits: mitos-unwrapped, helix, mitos.
-
-The helix package itself doesnt change, only its update tooling, which steelix already shares. mitos needs two things from it: the exact grammar name from languages.toml (the script replaced _ with -, which cant be reversed), and --exclude for grammars that are disabled upstream or cant be fetched. The alternative would be a copy of the script in mitos.
+```suggestion
+    "QT_TOOL.lrelease.binary=${lib.getExe' qt6Packages.qttools "lrelease"}"
+```
