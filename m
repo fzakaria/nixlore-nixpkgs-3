@@ -1,15 +1,63 @@
-From: "marcusramberg" <marcusramberg@users.noreply.github.com>
+From: "Dietr1ch" <Dietr1ch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [release-26.11] dux-shell: patch security fixes from 2.2.0
-Date: Wed, 30 Dec 2026 16:15:26 +0000
-Message-ID: <608090.merged.1798647326@nixpkgs.nixlore.dev>
-In-Reply-To: <608090@nixpkgs.nixlore.dev>
-References: <608090@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/programs/unsynapsed: init
+Date: Wed, 30 Dec 2026 16:15:39 +0000
+Message-ID: <609488@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608090
-X-GitHub-Login: marcusramberg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609488
+X-GitHub-Login: Dietr1ch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.11 as c3bf263890eacf8bf3eeba924e664a72b482c914.
+## Things done
+
+Add `programs.unsynapsed` module to configure the [new UnSynapsed package](https://github.com/NixOS/nixpkgs/pull/608687).
+
+
+Typical configuration,
+
+```nix
+programs = {
+  unsynapsed = {
+    enable = true;
+
+    devices = [
+      { productId = "00b4"; interface = 0; } # Mouse: Razer Naga V2 Hyperspeed
+    ];
+  };
+};
+```
+
+#### AI disclosure
+I directed  DeepSeek Harness 0.2.3-alpha.4 using deepseek-flash 1214 to draft the initial commit, but recreated it hunk by hunk investigating when in doubt.
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+- Tested, as applicable:
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/609488
+base-commit: 78de2a09ceeae6c495c0e00197f5b6b73bf99458
