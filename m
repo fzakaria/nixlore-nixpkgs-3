@@ -1,36 +1,24 @@
-From: =?utf-8?q?Jo=C3=A3o_Santos_Reis?= <joao.reis@tweag.io>
+From: "connor-grady" <connor-grady@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] geos: disable failing test on darwin
-Date: Wed, 30 Dec 2026 16:59:58 +0000
-Message-ID: <609501.patch.dcb44a67b25f@nixpkgs.nixlore.dev>
-In-Reply-To: <609501@nixpkgs.nixlore.dev>
-References: <609501@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] unpackerr: 0.16.1 -> 1.1.1, nixos/unpackerr: configure via environment variables
+Date: Wed, 30 Dec 2026 17:00:18 +0000
+Message-ID: <581672.rc5100748089@nixpkgs.nixlore.dev>
+In-Reply-To: <581672.rc5100351950@nixpkgs.nixlore.dev>
+References: <581672@nixpkgs.nixlore.dev> <581672.rc5100351950@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609501/commits/dcb44a67b25f5162f78f940c8240b3b66d112d0c
-X-GitHub-Login: joaosreis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581672#discussion_r5100748089
+X-GitHub-Login: connor-grady
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ge/geos/package.nix | 7 +++++++
- 1 file changed, 7 insertions(+)
+> diff --git a/nixos/doc/manual/release-notes/rl-2705.section.md b/nixos/doc/manual/release-notes/rl-2705.section.md
+> @@ -135,6 +128,10 @@
+>  
+>  - The `services.ocis` module and the `ocis_5-bin` package have been removed because they are outdated and no longer maintained in Nixpkgs.
+>  
+> +- `services.unpackerr` now passes [](#opt-services.unpackerr.settings) as `UN_*` environment variables, which take precedence over the config file saved by Unpackerr's new web UI.
+> +  Rename `passwords`, `exclude_paths`, and `wait_extensions` to `password`, `exclude_path`, and `wait_extension`, respectively, and set [](#opt-services.unpackerr.logDir) instead of `log_file`.
+> +  Unpackerr 1.1 removed the top-level `delete_delay`; set it on each Servarr instance instead.
 
-diff --git a/pkgs/by-name/ge/geos/package.nix b/pkgs/by-name/ge/geos/package.nix
-index 7d34f8ee7afb..cb6adf8ec124 100644
---- a/pkgs/by-name/ge/geos/package.nix
-+++ b/pkgs/by-name/ge/geos/package.nix
-@@ -25,6 +25,13 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   doCheck = true;
- 
-+  checkFlags =
-+    # Floating point exceptions (FE_INVALID) on MacOS
-+    # https://github.com/libgeos/geos/issues/1492
-+    lib.optionals stdenv.hostPlatform.isDarwin [
-+      "ARGS=-E unit-geom-Envelope"
-+    ];
-+
-   passthru.tests = {
-     pkg-config = testers.testMetaPkgConfig finalAttrs.finalPackage;
-     geos = callPackage ./tests.nix { geos = finalAttrs.finalPackage; };
+Updated. Let me know what you think of the wording. I kept the `passwords`, `exclude_paths`, and `wait_extensions` notes because they come from the implementation details here, so they aren't in the upstream upgrade guide. But hopefully the wording is clear that they are extra.
