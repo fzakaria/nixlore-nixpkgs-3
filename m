@@ -1,18 +1,19 @@
-From: "VuiMuich" <VuiMuich@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nushell: 0.117.0 -> 0.118.0
-Date: Wed, 30 Dec 2026 21:08:27 +0000
-Message-ID: <609102.c8234722520@nixpkgs.nixlore.dev>
-In-Reply-To: <609102@nixpkgs.nixlore.dev>
-References: <609102@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.gevent: no longer depends on importlib-metadata
+Date: Wed, 30 Dec 2026 21:08:40 +0000
+Message-ID: <609570.r6566500356@nixpkgs.nixlore.dev>
+In-Reply-To: <609570@nixpkgs.nixlore.dev>
+References: <609570@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609102#issuecomment-8234722520
-X-GitHub-Login: VuiMuich
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609570#pullrequestreview-6566500356
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> the `eval::eval_rendered_matches::*` tests work properly since [nushell/nushell#19045](https://github.com/nushell/nushell/pull/19045), could you remove them from `skippedTests` too?
+Approved.
 
-Good catch, thank you!
-I just ran `nix bulid .#nushell` from the worktree for confirmation, since I wanted to avoid the lengthy build of `nushelPlugins.polars` at this point.
+LGTM.
+
+Reviewed-by: bjornfor <bjornfor@users.noreply.github.com>
