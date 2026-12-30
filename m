@@ -1,62 +1,103 @@
-From: "l4l4l4l4" <l4l4l4l4@users.noreply.github.com>
+From: "Tim" <l@lalala.ing>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] open-bamboo-networking: init at 2.4.1; orca-slicer: add withOpenBambooNetworking option
-Date: Wed, 30 Dec 2026 15:27:41 +0000
-Message-ID: <609474@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] open-bamboo-networking: init at 2.4.1
+Date: Wed, 30 Dec 2026 15:27:43 +0000
+Message-ID: <609474.patch.5a0a46c37a32@nixpkgs.nixlore.dev>
+In-Reply-To: <609474@nixpkgs.nixlore.dev>
+References: <609474@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609474
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609474/commits/5a0a46c37a32e1a5ccaf064e5eba81ab334ec4ed
 X-GitHub-Login: l4l4l4l4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261230152741.uk9tePGOea_Mq7qGTIeL-OuCK6b9dfsADbI1bRi-KbU@z>
 
-This PR adds [`open-bamboo-networking`](https://github.com/ClusterM/open-bamboo-networking) `2.4.1` - an open-source drop-in replacement for Bambu Studio / OrcaSlicer's proprietary `bambu_networking` plugin + wiring into `orca-slicer` behind an opt-in `withOpenBambooNetworking ? false` option.
-
-## Things done
-
-- maintainers: add l4l4l4l4
-- open-bamboo-networking: init at 2.4.1 (update of stale draft #539750)
-- orca-slicer: add withOpenBambooNetworking option (patches plugin lookup to honor `ORCA_NETWORK_PLUGIN_DIR` and sets it via `--set-default` when enabled)
-
-All commits are atomic, so please welcome these changes in a single PR for simplicity's sake.
-
-AI assistance was used, but all changes were reviewed and tested locally. All upstream unit tests passed.
-
-## Checkboxes
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+Assisted-by: Antigravity (Google Gemini)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/609474
-base-commit: 2dd946c25221c6c3c5eb581367efc9ae7f735570
+ .../op/open-bamboo-networking/package.nix     | 77 +++++++++++++++++++
+ 1 file changed, 77 insertions(+)
+ create mode 100644 pkgs/by-name/op/open-bamboo-networking/package.nix
+
+diff --git a/pkgs/by-name/op/open-bamboo-networking/package.nix b/pkgs/by-name/op/open-bamboo-networking/package.nix
+new file mode 100644
+index 000000000000..db9a9b076baa
+--- /dev/null
++++ b/pkgs/by-name/op/open-bamboo-networking/package.nix
+@@ -0,0 +1,77 @@
++{
++  lib,
++  stdenv,
++  fetchFromGitHub,
++  cmake,
++  pkg-config,
++  curl,
++  openssl,
++  uthash,
++  zlib,
++  mosquitto,
++  cjson,
++  nix-update-script,
++  clientType ? "bambu_studio",
++  obnVersion ? (if clientType == "orca_slicer" then "02.08.04.99" else "02.08.00.99"),
++}:
++
++stdenv.mkDerivation (finalAttrs: {
++  pname = "open-bamboo-networking";
++  version = "2.4.1";
++
++  src = fetchFromGitHub {
++    owner = "ClusterM";
++    repo = "open-bamboo-networking";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-f7xwbuqFEzZsYstTqdQaUMvZniMeBuTrW6vU8Ibns2k=";
++  };
++
++  __structuredAttrs = true;
++  strictDeps = true;
++
++  nativeBuildInputs = [
++    cmake
++    pkg-config
++  ];
++
++  buildInputs = [
++    curl
++    openssl
++    uthash
++    zlib
++  ];
++
++  # VendorMosquitto.cmake patches mosquitto sources in-place during configure
++  # and builds static PIC libraries for embedding into libbambu_networking.so.
++  preConfigure = ''
++    cp -r ${mosquitto.src} _mosquitto
++    chmod -R u+w _mosquitto
++    # Mosquitto >= 2.1.4 passes CONFIG to find_package(cJSON), bypassing OBN's FindcJSON.cmake.
++    substituteInPlace _mosquitto/CMakeLists.txt \
++      --replace-quiet "find_package(cJSON CONFIG REQUIRED)" "find_package(cJSON REQUIRED)"
++    cmakeFlags+=("-DFETCHCONTENT_SOURCE_DIR_ECLIPSE_MOSQUITTO=$PWD/_mosquitto")
++  '';
++
++  cmakeFlags = [
++    (lib.cmakeFeature "OBN_CLIENT_TYPE" clientType)
++    (lib.cmakeFeature "OBN_VERSION" obnVersion)
++    (lib.cmakeBool "OBN_RELEASE" true)
++    (lib.cmakeBool "OBN_PATCH_CLIENT_CONF" false)
++    (lib.cmakeBool "OBN_BUILD_TESTS" finalAttrs.finalPackage.doCheck)
++    (lib.cmakeBool "FETCHCONTENT_FULLY_DISCONNECTED" true)
++    (lib.cmakeFeature "FETCHCONTENT_SOURCE_DIR_CJSON" "${cjson.src}")
++  ];
++
++  doCheck = true;
++
++  passthru.updateScript = nix-update-script { };
++
++  meta = {
++    description = "Open-source drop-in replacement for Bambu Studio / OrcaSlicer's bambu_networking plugin";
++    homepage = "https://github.com/ClusterM/open-bamboo-networking";
++    changelog = "https://github.com/ClusterM/open-bamboo-networking/releases/tag/v${finalAttrs.version}";
++    license = lib.licenses.agpl3Only;
++    maintainers = with lib.maintainers; [ l4l4l4l4 ];
++    platforms = lib.platforms.linux;
++  };
++})
