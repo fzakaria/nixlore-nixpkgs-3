@@ -1,40 +1,42 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] obs-studio-plugins.obs-aitum-stream-suite: 1.2.6 -> 1.2.7
-Date: Wed, 30 Dec 2026 15:32:00 +0000
-Message-ID: <609475.patch.f2cd43c3a913@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] terragrunt-atlantis-config: 1.26.7 -> 1.26.8
+Date: Wed, 30 Dec 2026 15:32:01 +0000
+Message-ID: <609475.patch.ad480b9617a6@nixpkgs.nixlore.dev>
 In-Reply-To: <609475@nixpkgs.nixlore.dev>
 References: <609475@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609475/commits/f2cd43c3a91367f5c464066eb570776e2b25d0f3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609475/commits/ad480b9617a6fa5a5cb054659314a19bd4662de0
 X-GitHub-Login: dstark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../plugins/obs-aitum-stream-suite/package.nix                | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/te/terragrunt-atlantis-config/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/ob/obs-studio-plugin-set/plugins/obs-aitum-stream-suite/package.nix b/pkgs/by-name/ob/obs-studio-plugin-set/plugins/obs-aitum-stream-suite/package.nix
-index 831d5947ea5f..f949fa9eacf4 100644
---- a/pkgs/by-name/ob/obs-studio-plugin-set/plugins/obs-aitum-stream-suite/package.nix
-+++ b/pkgs/by-name/ob/obs-studio-plugin-set/plugins/obs-aitum-stream-suite/package.nix
-@@ -11,7 +11,7 @@
+diff --git a/pkgs/by-name/te/terragrunt-atlantis-config/package.nix b/pkgs/by-name/te/terragrunt-atlantis-config/package.nix
+index fedea7b7989d..4f58f828b636 100644
+--- a/pkgs/by-name/te/terragrunt-atlantis-config/package.nix
++++ b/pkgs/by-name/te/terragrunt-atlantis-config/package.nix
+@@ -6,16 +6,16 @@
+ }:
+ buildGoModule (finalAttrs: {
+   pname = "terragrunt-atlantis-config";
+-  version = "1.26.7";
++  version = "1.26.8";
  
- stdenv.mkDerivation (finalAttrs: {
-   pname = "obs-aitum-stream-suite";
--  version = "1.2.6";
-+  version = "1.2.7";
- 
-   __structuredAttrs = true;
-   strictDeps = true;
-@@ -20,7 +20,7 @@ stdenv.mkDerivation (finalAttrs: {
-     owner = "Aitum";
-     repo = "obs-aitum-stream-suite";
-     tag = finalAttrs.version;
--    hash = "sha256-d+fOj3LGKRlqK3gGZ8qrdVl3uaIC3ViGedUfs7VlsFQ=";
-+    hash = "sha256-jIdqrLqXA9IKn0x5H6qSc2XMVgTmiP5aT9Q1VPg15E4=";
+   src = fetchFromGitHub {
+     owner = "dbccompany";
+     repo = "terragrunt-atlantis-config";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-Dxjz4UpzAotFhLZ9zjZA5tWRmQXPDLib4aSGl1cxJMs=";
++    hash = "sha256-aZ5iojVGdSnM5ZrmnJlvRpj+IQJmy8GiJdf/jcJ317M=";
    };
  
-   nativeBuildInputs = [ cmake ];
+-  vendorHash = "sha256-WuRRj57tNkuMoo3+aWSGeQGaru9ijQ4zKf9jnjYEECI=";
++  vendorHash = "sha256-qbxGDj94EuYhg97wl/jKqmWcprmLkNm5dFkMhi/iqQ8=";
+ 
+   env.CGO_ENABLED = 0;
+ 
