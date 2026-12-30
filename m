@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "schembriaiden" <schembriaiden@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/security.wrappers: deny more env vars
-Date: Wed, 30 Dec 2026 13:16:32 +0000
-Message-ID: <599597.c8222103200@nixpkgs.nixlore.dev>
-In-Reply-To: <599597@nixpkgs.nixlore.dev>
-References: <599597@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] dux-*: 2.2.0 -> 2.2.1
+Date: Wed, 30 Dec 2026 13:17:13 +0000
+Message-ID: <604588.c8222121125@nixpkgs.nixlore.dev>
+In-Reply-To: <604588@nixpkgs.nixlore.dev>
+References: <604588@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599597#issuecomment-8222103200
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604588#issuecomment-8222121125
+X-GitHub-Login: schembriaiden
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.05`:
-- #609422
+@MuntasirSZN unfortunately I am abroad right now for the holidays so I want be able to do it yet ﻿﻿🙏
