@@ -1,36 +1,49 @@
-From: "kamadorueda" <kamadorueda@users.noreply.github.com>
+From: "Kevin Amado" <kamadorueda@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] zpaqfranz: build with the upstream Makefile
-Date: Wed, 30 Dec 2026 06:43:41 +0000
-Message-ID: <609319@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] zpaqfranz: build with the upstream Makefile
+Date: Wed, 30 Dec 2026 06:43:42 +0000
+Message-ID: <609319.patch.37ce5719a0d7@nixpkgs.nixlore.dev>
+In-Reply-To: <609319@nixpkgs.nixlore.dev>
+References: <609319@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609319
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609319/commits/37ce5719a0d715486d17fc293d34e57d7c8feccf
 X-GitHub-Login: kamadorueda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/NixOS/nixpkgs/pull/490485
-
-Assisted-by: Claude Code (model: Claude Sonnet 5.6)
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
+Assisted-by: Claude Code
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/609319
-base-commit: 81dec27f63cf4eb5e1d9808fd0a79baaccedccf6
+ pkgs/by-name/zp/zpaqfranz/package.nix | 17 ++++-------------
+ 1 file changed, 4 insertions(+), 13 deletions(-)
+
+diff --git a/pkgs/by-name/zp/zpaqfranz/package.nix b/pkgs/by-name/zp/zpaqfranz/package.nix
+index e9d323733fbe..e4aa972a6881 100644
+--- a/pkgs/by-name/zp/zpaqfranz/package.nix
++++ b/pkgs/by-name/zp/zpaqfranz/package.nix
+@@ -24,21 +24,12 @@ stdenv.mkDerivation (finalAttrs: {
+   nativeInstallCheckInputs = [ versionCheckHook ];
+   doInstallCheck = true;
+ 
+-  buildPhase = ''
+-    runHook preBuild
++  makeFlags = [ "PREFIX=${placeholder "out"}" ];
+ 
+-    eval $CXX $CXXFLAGS $CPPFLAGS $LDFLAGS -Dunix zpaqfranz.cpp -o zpaqfranz -pthread
+-
+-    runHook postBuild
+-  '';
+-
+-  installPhase = ''
+-    runHook preInstall
+-
+-    install -Dm755 zpaqfranz -t $out/bin/
++  postInstall = ''
++    # The "dir" alias collides with coreutils.
++    rm $out/bin/dir
+     installManPage man/zpaqfranz.1
+-
+-    runHook postInstall
+   '';
+ 
+   meta = {
