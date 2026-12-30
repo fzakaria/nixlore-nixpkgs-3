@@ -1,38 +1,33 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "naderhaj" <naderhaj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 9/9] python3Packages.boto3-stubs: 1.45.8 -> 1.45.10
-Date: Wed, 30 Dec 2026 08:51:29 +0000
-Message-ID: <609342.patch.44a64295372b@nixpkgs.nixlore.dev>
-In-Reply-To: <609342@nixpkgs.nixlore.dev>
-References: <609342@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sgdboop: add darwin support
+Date: Wed, 30 Dec 2026 08:51:47 +0000
+Message-ID: <609245.r6557660653@nixpkgs.nixlore.dev>
+In-Reply-To: <609245@nixpkgs.nixlore.dev>
+References: <609245@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609342/commits/44a64295372b1c085f6178cb9e73267e1f5e81cd
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609245#pullrequestreview-6557660653
+X-GitHub-Login: naderhaj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/boto3-stubs/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/development/python-modules/boto3-stubs/default.nix b/pkgs/development/python-modules/boto3-stubs/default.nix
-index 08ab07d87894..91f1d22d2ae8 100644
---- a/pkgs/development/python-modules/boto3-stubs/default.nix
-+++ b/pkgs/development/python-modules/boto3-stubs/default.nix
-@@ -358,13 +358,13 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "boto3-stubs";
--  version = "1.45.8";
-+  version = "1.45.10";
-   pyproject = true;
- 
-   src = fetchPypi {
-     pname = "boto3_stubs";
-     inherit (finalAttrs) version;
--    hash = "sha256-tvbR7w8tXvmMvWzJ34/nJkKCkJMrwbjEctIOmwykj1I=";
-+    hash = "sha256-M64FyWrb2vl5rp9bQCOkm47c20zKDS2dRVQXN5Qwxjo=";
-   };
- 
-   build-system = [ setuptools ];
+I built on `aarch64-darwin` and ran the package.
+
+```
+$ nix run nixpkgs#nixpkgs-review -- pr 609245
+1 package built:
+sgdboop
+
+$ lipo -archs $APP/Contents/MacOS/SGDBoop
+arm64
+
+$ defaults read $APP/Contents/Info.plist CFBundleURLTypes
+CFBundleURLSchemes = ( sgdb );
+
+$ open $APP && tail -2 ~/Library/Logs/sgdboop.log
+```
+
+Reviewed-by: naderhaj <naderhaj@users.noreply.github.com>
