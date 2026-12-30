@@ -1,17 +1,24 @@
-From: "attilaolah" <attilaolah@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] mcp-atlassian: init at 0.25.2
-Date: Wed, 30 Dec 2026 11:22:31 +0000
-Message-ID: <567590.c8219245858@nixpkgs.nixlore.dev>
-In-Reply-To: <567590@nixpkgs.nixlore.dev>
-References: <567590@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.11] niri: 26.04 -> 26.12
+Date: Wed, 30 Dec 2026 11:22:48 +0000
+Message-ID: <609396@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567590#issuecomment-8219245858
-X-GitHub-Login: attilaolah
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609396
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Updated to 0.25.2, along with dependencies.
+Bot-based backport to `release-26.11`, triggered by a label in #608936.
 
-I also added a copy of this to my NUR, to help keep this up to date: https://github.com/attilaolah/nur-packages/pull/50. I'll keep this PR updated as well in case there is more interest at merging.
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/609396
+base-commit: 73b4526bc1a8470b659bec020483c7db67a524a6
