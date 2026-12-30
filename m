@@ -1,33 +1,19 @@
-From: "M0streng0" <M0streng0@users.noreply.github.com>
+From: "kilianar" <kilianar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] rcu: 5.1.1 -> 5.1.3
-Date: Wed, 30 Dec 2026 15:03:55 +0000
-Message-ID: <609466@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] verapdf: 1.30.2 -> 1.30.4
+Date: Wed, 30 Dec 2026 15:14:30 +0000
+Message-ID: <609468@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609466
-X-GitHub-Login: M0streng0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609468
+X-GitHub-Login: kilianar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261230150355.Xl8iF7RvkNkF5mNt_0rFefDnDOuyBNSMlVfpI-4qp4s@z>
+Message-ID: <20261230151430.VHl2htkUU4GFZ5pqSTVfrQBybGxlaBRTL3Jddv8FZdI@z>
 
-Version update; rebased the SyntaxWarnings patch for 5.1.3 and fixed a couple of factual errors in the patch comment.
-
-## Upstream changes
-
-_December 22, 2026_
-A new version, v5.1.3, was posted to the RCU-Announce mailing list. It improves compatibility with system software 3.29).
-
-_October 30, 2026_
-A new compatibility table was posted for system software 3.29 and RCU v5.1.1. To get it, press the Fetch Compatibility button in the About RCU pane.
-
-https://github.com/user-attachments/assets/2aa28f17-7959-463b-8326-b06e5e727e3f
-
-The paramiko 5.x port and urllib cafile patches are unchanged; the SyntaxWarnings patch needed a rebase for 5.1.3, and the patch-explanation comment got a few factual corrections.
-All three compatibility patches have already been submitted upstream to the RCU developer.
+https://github.com/veraPDF/veraPDF-library/releases/tag/v1.30.4
 
 ## Things done
-
 - [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 - [x] Follows the [automation/AI policy].
 - Built on platform:
@@ -36,8 +22,8 @@ All three compatibility patches have already been submitted upstream to the RCU 
   - [ ] aarch64-darwin
 - Tested, as applicable:
   - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [x] [Package tests] at `passthru.tests`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
   - [ ] [NixOS tests] in [nixos/tests].
   - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
 - [Nixpkgs Release Notes]
@@ -61,5 +47,5 @@ All three compatibility patches have already been submitted upstream to the RCU 
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/609466
-base-commit: be8af2d8da31fd1e3b247733c60574368781f5b4
+GitHub: https://github.com/NixOS/nixpkgs/pull/609468
+base-commit: 97dbf1ab43aface2b29229a129b2b0ba75d963c2
