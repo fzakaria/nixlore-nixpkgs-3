@@ -1,45 +1,34 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Rhys-T" <Rhys-T@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] dux-greeter: 2.2.1 -> 2.2.2
-Date: Wed, 30 Dec 2026 23:47:49 +0000
-Message-ID: <609621.patch.f8b5c6889bcf@nixpkgs.nixlore.dev>
-In-Reply-To: <609621@nixpkgs.nixlore.dev>
-References: <609621@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Openttd license & add myself as maintainer
+Date: Wed, 30 Dec 2026 23:48:18 +0000
+Message-ID: <608788.rc5104286259@nixpkgs.nixlore.dev>
+In-Reply-To: <608788.patch.2a196d7ea201@nixpkgs.nixlore.dev>
+References: <608788@nixpkgs.nixlore.dev> <608788.patch.2a196d7ea201@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609621/commits/f8b5c6889bcf0f1f5175a6b77934bfe6f4740561
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608788#discussion_r5104286259
+X-GitHub-Login: Rhys-T
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/du/dux-greeter/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/by-name/op/openttd/package.nix b/pkgs/by-name/op/openttd/package.nix
+> @@ -187,8 +187,24 @@ stdenv.mkDerivation (finalAttrs: {
+> [...]
+> +        mit # src/3rdparty/fmt, src/3rdparty/nlohmann, src/3rdparty/opengl, src/3rdparty/openttd_social_integration_api
+> +        boost # src/3rdparty/catch2
+> +        unicodeTOU # src/3rdparty/icu
+> +        OR
+> +        [
+> +          bsd2
+> +          cc0
+> +        ] # src/3rdparty/monocypher
 
-diff --git a/pkgs/by-name/du/dux-greeter/package.nix b/pkgs/by-name/du/dux-greeter/package.nix
-index 223221a6a283..7a2824db6708 100644
---- a/pkgs/by-name/du/dux-greeter/package.nix
-+++ b/pkgs/by-name/du/dux-greeter/package.nix
-@@ -10,7 +10,7 @@
- }:
- buildGo127Module (finalAttrs: {
-   pname = "dux-greeter";
--  version = "2.2.1";
-+  version = "2.2.2";
- 
-   __structuredAttrs = true;
- 
-@@ -18,11 +18,11 @@ buildGo127Module (finalAttrs: {
-     owner = "duxlabs-dev";
-     repo = "dux-greeter";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-LWb1Pz5Ns6rwtGbxheZhI+N1RnOUrGzf51T1PtKphRY=";
-+    hash = "sha256-o3S+3Av0MBvf6g1IGv64QZvFyFRRB55vqmLsSqzbgU4=";
-     fetchSubmodules = true;
-   };
- 
--  vendorHash = "sha256-MTl6SVQQ24cOLMUSINdCFwD/XmaI4jGDexLl3vDLbQ0=";
-+  vendorHash = "sha256-woqG5FkLqVUeZt1dmdCAtrSf616WAaYAIsLX3meGjzc=";
- 
-   modRoot = "core";
-   subPackages = [ "cmd/dms-greeter" ];
+Since you're inside a list at this point, you'll need parentheses here to make sure that `OR` actually gets called properly:
+```suggestion
+        (OR [
+          bsd2
+          cc0
+        ]) # src/3rdparty/monocypher
+```
+Otherwise you'll end up passing the `OR` function itself and the nested list into the outer `AND` as 'licenses'.
