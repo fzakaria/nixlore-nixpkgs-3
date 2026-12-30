@@ -1,22 +1,20 @@
-From: "phanirithvij" <phanirithvij@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] libgnurl: drop
-Date: Wed, 30 Dec 2026 18:04:08 +0000
-Message-ID: <609516@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] valentina: fix FileChooser error, fix rpath
+Date: Wed, 30 Dec 2026 18:12:36 +0000
+Message-ID: <609520@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609516
-X-GitHub-Login: phanirithvij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609520
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261230180408.J6fYtJKZne05szC0JafRNoO6xdLEzB18Yw_ARAkgWps@z>
 
-`libgnurl` is discontinued upstream from `2020-09-16`, and they are looking [for a maintainer](https://gnunet.org/en/gnurl.html#maintainer) (GNUnet moved back to `curl` in [`0.17.6`](https://bugs.gnunet.org/view?id=5084#c19114), and broken with recent update of nettle to 4.0 https://hydra.nixos.org/build/358249140/log).
-
-`gnunet` and `taler-challenger` already use `curl` and only had `libgnurl` left over as an unused `buildInputs` entry.
+* fix FileChooser error
+* fix rpath (puzzle, tape binaries)
+* fix translations path
 
 ## Things done
-
 - [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 - [x] Follows the [automation/AI policy].
 - Built on platform:
@@ -24,7 +22,7 @@ Message-ID: <20261230180408.J6fYtJKZne05szC0JafRNoO6xdLEzB18Yw_ARAkgWps@z>
   - [ ] aarch64-linux
   - [ ] aarch64-darwin
 - Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
   - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
   - [ ] [Package tests] at `passthru.tests`.
   - [ ] [NixOS tests] in [nixos/tests].
@@ -50,5 +48,5 @@ Message-ID: <20261230180408.J6fYtJKZne05szC0JafRNoO6xdLEzB18Yw_ARAkgWps@z>
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/609516
-base-commit: 4c473164aee19809806d2a843ad07301b293ff97
+GitHub: https://github.com/NixOS/nixpkgs/pull/609520
+base-commit: 78105ce1f208f3903033fa0c3a400d89ad7b48b6
