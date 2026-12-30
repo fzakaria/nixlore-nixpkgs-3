@@ -1,114 +1,30 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] python3Packages.datalad-next: cleanup, fix on darwin
-Date: Wed, 30 Dec 2026 00:56:33 +0000
-Message-ID: <609227.patch.de371e8dcd74@nixpkgs.nixlore.dev>
-In-Reply-To: <609227@nixpkgs.nixlore.dev>
-References: <609227@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.11] nest-cli: 12.0.15 -> 12.1.0
+Date: Wed, 30 Dec 2026 10:53:10 +0000
+Message-ID: <609370.c8218525350@nixpkgs.nixlore.dev>
+In-Reply-To: <609370@nixpkgs.nixlore.dev>
+References: <609370@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609227/commits/de371e8dcd748a0d2621159fa9eb99a984a8f974
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609370#issuecomment-8218525350
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/datalad-next/default.nix   | 46 +++++++++++++------
- 1 file changed, 31 insertions(+), 15 deletions(-)
+@phanirithvij wants to merge this PR.
 
-diff --git a/pkgs/development/python-modules/datalad-next/default.nix b/pkgs/development/python-modules/datalad-next/default.nix
-index aa66b2447cd7..ee78363f2bc3 100644
---- a/pkgs/development/python-modules/datalad-next/default.nix
-+++ b/pkgs/development/python-modules/datalad-next/default.nix
-@@ -1,26 +1,36 @@
- {
-   lib,
--  annexremote,
-   buildPythonPackage,
--  datalad-core,
--  datasalad,
--  distutils,
-   fetchFromGitHub,
--  git-annex,
--  git,
-+
-+  # nativeBuildInputs
-+  gitMinimal,
-+
-+  # build-system
-   hatch-vcs,
-   hatchling,
-+
-+  # dependencies
-+  annexremote,
-+  datalad-core,
-+  datasalad,
-   humanize,
-   more-itertools,
-+
-+  # optional-dependencies
-+  # httpsupport:
-+  requests,
-+  requests-toolbelt,
-+
-+  # tests
-+  git-annex,
-   openssh,
-   psutil,
-   pytestCheckHook,
--  pythonAtLeast,
--  requests-toolbelt,
--  requests,
-   unzip,
-   webdavclient3,
-   writableTmpDirAsHomeHook,
-+  pythonAtLeast,
- }:
- 
- buildPythonPackage {
-@@ -35,26 +45,29 @@ buildPythonPackage {
-     hash = "sha256-uuLempOqrEVuDkb8Bzut+kjH27NdRK0vpXDoPZmcNsY=";
-   };
- 
--  env.SETUPTOOLS_SCM_PRETEND_VERSION = "1.6.0";
--
-   # add "flaky" as marker, since `strict-markers` is enabled
-   postPatch = ''
--    substituteInPlace pyproject.toml --replace-fail \
-+    substituteInPlace pyproject.toml \
-+      --replace-fail \
-         '"without_http_proxy",' \
-         '"without_http_proxy",  "flaky",'
-   '';
- 
--  nativeBuildInputs = [ git ];
-+  nativeBuildInputs = [
-+    gitMinimal
-+  ];
-+
-+  env.SETUPTOOLS_SCM_PRETEND_VERSION = "1.6.0";
- 
-   build-system = [
--    hatchling
-     hatch-vcs
-+    hatchling
-   ];
- 
-   dependencies = [
-     annexremote
--    datasalad
-     datalad-core
-+    datasalad
-     humanize
-     more-itertools
-   ];
-@@ -135,6 +148,9 @@ buildPythonPackage {
-     "test_tree_with_broken_symlinks"
-   ];
- 
-+  # Tests use ports on localhost
-+  __darwinAllowLocalNetworking = true;
-+
-   pythonImportsCheck = [ "datalad_next" ];
- 
-   meta = {
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
+  - :white_check_mark: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
+  - :white_large_square: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: phanirithvij is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
+- :white_check_mark: phanirithvij is a maintainer of all touched packages on the release-26.11 branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/release-26.11) for merge (#306934)
