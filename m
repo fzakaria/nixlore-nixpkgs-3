@@ -1,29 +1,30 @@
-From: "TheToddLuci0" <TheToddLuci0@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] opencryptoki: 3.26.0-unstable-2026-04-09 -> 3.28.0
-Date: Wed, 30 Dec 2026 04:39:30 +0000
-Message-ID: <609275.c8210098336@nixpkgs.nixlore.dev>
-In-Reply-To: <609275@nixpkgs.nixlore.dev>
-References: <609275@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] photoprism: 261029-963b58c50 -> 261223-0b3d1d45a
+Date: Wed, 30 Dec 2026 04:40:23 +0000
+Message-ID: <606989.c8210116347@nixpkgs.nixlore.dev>
+In-Reply-To: <606989@nixpkgs.nixlore.dev>
+References: <606989@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609275#issuecomment-8210098336
-X-GitHub-Login: TheToddLuci0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606989#issuecomment-8210116347
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+@ipetkov wants to merge this PR.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
+  - :white_check_mark: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: ipetkov is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
+- :white_check_mark: ipetkov is a maintainer of all touched packages on the master branch.
 
-Command: `nixpkgs-review pr 609275`
-Commit: `780e41bde072f7529c05fb889da2822ff9092d76`
-
----
-### `x86_64-linux`
-
-  ✅ 3 packages built:
-
-- opencryptoki
-- simple-tpm-pk11
-- tpm-tools
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
