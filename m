@@ -1,121 +1,46 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "SFrijters" <SFrijters@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.datalad: cosmetic cleanup
-Date: Wed, 30 Dec 2026 00:56:30 +0000
-Message-ID: <609227.patch.e94a3df1a3a1@nixpkgs.nixlore.dev>
-In-Reply-To: <609227@nixpkgs.nixlore.dev>
-References: <609227@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] arrow-cpp: enable strictDeps, add cmakeConfigModules and test, use tag
+Date: Wed, 30 Dec 2026 09:33:55 +0000
+Message-ID: <608021.c8216581404@nixpkgs.nixlore.dev>
+In-Reply-To: <608021@nixpkgs.nixlore.dev>
+References: <608021@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609227/commits/e94a3df1a3a196f7049b71ff7042ce188de3fe50
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608021#issuecomment-8216581404
+X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/datalad/default.nix        | 52 +++++++++++--------
- 1 file changed, 31 insertions(+), 21 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/datalad/default.nix b/pkgs/development/python-modules/datalad/default.nix
-index 781be52dcbe5..d58342d3f64c 100644
---- a/pkgs/development/python-modules/datalad/default.nix
-+++ b/pkgs/development/python-modules/datalad/default.nix
-@@ -1,16 +1,25 @@
- {
--  buildPythonPackage,
-   lib,
--  setuptools,
-   stdenv,
-+  buildPythonPackage,
-   fetchFromGitHub,
--  installShellFiles,
--  versionCheckHook,
-+
-+  # nativeBuildInputs
-   gitMinimal,
-+  installShellFiles,
-+
-+  # build-system
-+  setuptools,
-   versioneer,
--  # core
-+
-+  # dependencies
-+  argcomplete,
-+
-+  # optional-dependencies
-+  # core:
-   platformdirs,
-   chardet,
-+  distro,
-   iso8601,
-   humanize,
-   fasteners,
-@@ -19,34 +28,35 @@
-   tqdm,
-   annexremote,
-   looseversion,
--  git-annex,
-   giturlparse,
--  # downloaders
-+  colorama,
-+  # downloaders:
-   boto3,
-   keyrings-alt,
-   keyring,
-   msgpack,
-   requests,
--  # publish
-+  # publish:
-   python-gitlab,
--  # misc
--  argcomplete,
-+  # misc:
-   pyperclip,
-   python-dateutil,
--  # duecredit
-+  # duecredit:
-   duecredit,
--  distro,
--  # win
--  colorama,
-+
-+  # postInstall
-+  git-annex,
-+
-   # tests
-   addBinToPathHook,
-   bashInteractive,
-+  curl,
-+  httpretty,
-+  p7zip,
-   pytest-retry,
-   pytest-xdist,
-   pytestCheckHook,
--  p7zip,
--  curl,
--  httpretty,
-+  versionCheckHook,
-   writableTmpDirAsHomeHook,
- }:
- 
-@@ -181,15 +191,15 @@ buildPythonPackage (finalAttrs: {
-   nativeCheckInputs = [
-     addBinToPathHook
-     bashInteractive
-+    curl
-+    git-annex
-+    httpretty
-     p7zip
-     pytest-retry
-     pytest-xdist
-     pytestCheckHook
--    git-annex
--    curl
--    httpretty
--    writableTmpDirAsHomeHook
-     versionCheckHook
-+    writableTmpDirAsHomeHook
-   ];
- 
-   pytestFlags = [
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 608021 --package gdal --package arrow-cpp.tests --package aws-sdk-cpp --package ceph --package arrow-glib --package zstd --package rerun --package python3Packages.pyarrow --package sumo --package turingdb --package utf8proc --package nanoarrow --package grpc --package arrow-cpp`
+Commit: `6bc628b441794eedaff4e2570e8430478f93944d`
+
+---
+### `x86_64-linux`
+
+  ✅ 2 tests built:
+
+- arrow-cpp.tests.pkg-config
+- arrow-cpp.tests.cmake-config
+
+  ✅ 13 packages built:
+
+- aws-sdk-cpp
+- grpc
+- arrow-cpp
+- nanoarrow
+- arrow-glib
+- utf8proc
+- zstd
+- rerun
+- python3Packages.pyarrow
+- turingdb
+- gdal
+- sumo
+- ceph
+
+Built most of the direct revdeps...
