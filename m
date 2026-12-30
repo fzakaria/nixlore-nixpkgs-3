@@ -1,18 +1,18 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] silo: 2026-12-07T07-00-00Z -> 2026-12-26T00-00-00Z
-Date: Wed, 30 Dec 2026 14:02:47 +0000
-Message-ID: <609310.c8223312746@nixpkgs.nixlore.dev>
-In-Reply-To: <609310@nixpkgs.nixlore.dev>
-References: <609310@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libzen: 0.4.41 -> 0.4.42
+Date: Wed, 30 Dec 2026 14:02:48 +0000
+Message-ID: <604047.c8223313193@nixpkgs.nixlore.dev>
+In-Reply-To: <604047@nixpkgs.nixlore.dev>
+References: <604047@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609310#issuecomment-8223312746
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604047#issuecomment-8223313193
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@randoneering wants to merge this PR.
+@devhell wants to merge this PR.
 
 Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
 - :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
@@ -24,7 +24,7 @@ Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
   - :white_check_mark: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
 - :white_check_mark: PR is not a draft
 - :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-- :white_check_mark: randoneering is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
-- :white_check_mark: randoneering is a maintainer of all touched packages on the master branch.
+- :white_check_mark: devhell is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
+- :white_check_mark: devhell is a maintainer of all touched packages on the master branch.
 
 :heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
