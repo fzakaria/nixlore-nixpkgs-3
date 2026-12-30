@@ -1,19 +1,42 @@
-From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] [Backport release-26.11] vim: 9.2.1252 -> 9.2.1628
-Date: Wed, 30 Dec 2026 04:26:46 +0000
-Message-ID: <609270.r6555343102@nixpkgs.nixlore.dev>
-In-Reply-To: <609270@nixpkgs.nixlore.dev>
-References: <609270@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zapfast: 0.22.1 -> 0.23.0
+Date: Wed, 30 Dec 2026 04:51:28 +0000
+Message-ID: <608968.c8210339907@nixpkgs.nixlore.dev>
+In-Reply-To: <608968@nixpkgs.nixlore.dev>
+References: <608968@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609270#pullrequestreview-6555343102
-X-GitHub-Login: nixpkgs-branch-check
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608968#issuecomment-8210339907
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261230042646.nfB7BU0PMs8LjSig83ofEbuPX1mAKv7jZb16x4Mzqa0@z>
 
-The PR's base branch is set to `release-26.11`, and this PR causes 503 rebuilds.
-Please consider whether this PR causes a mass rebuild according to [our conventions](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions).
-If it does cause a mass rebuild, please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging-26.11`).
-If it does not cause a mass rebuild, this message can be ignored.
+## :white_check_mark: `nixpkgs-review` result
+
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`f30609a`](https://github.com/Defelo/nixpkgs-review-gha/commit/f30609a21623c2f1c38db22c75e1982bf927f2fd))
+
+Command: `nixpkgs-review pr 608968 --tests`
+Commit: [`eadce9e283a6098467ae2426da6261eb44c32193`](https://github.com/NixOS/nixpkgs/commit/eadce9e283a6098467ae2426da6261eb44c32193) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/eadce9e283a6098467ae2426da6261eb44c32193..pull/608968/head))
+Merge: [`c7d847a04d0dea61610a2d4ce8ae25fbe92afc4f`](https://github.com/NixOS/nixpkgs/commit/c7d847a04d0dea61610a2d4ce8ae25fbe92afc4f)
+
+Triggered by @MuntasirSZN (161931072)
+Logs: https://github.com/MuntasirSZN/nixpkgs-review-gha/actions/runs/52572292274/attempts/3
+
+---
+### `x86_64-linux`
+:white_check_mark: 1 package built:
+
+- zapfast
+
+---
+### `aarch64-linux`
+:white_check_mark: 1 package built:
+
+- zapfast
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:white_check_mark: 1 package built:
+
+- zapfast
