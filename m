@@ -1,30 +1,25 @@
-From: "connor-grady" <connor-grady@users.noreply.github.com>
+From: "Wekuz" <Wekuz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] unpackerr: 0.16.1 -> 1.1.1, nixos/unpackerr: configure via environment variables
-Date: Wed, 30 Dec 2026 16:43:53 +0000
-Message-ID: <581672.rc5100590980@nixpkgs.nixlore.dev>
-In-Reply-To: <581672.rc5100468588@nixpkgs.nixlore.dev>
-References: <581672@nixpkgs.nixlore.dev> <581672.rc5100468588@nixpkgs.nixlore.dev>
+Date: Wed, 30 Dec 2026 16:44:37 +0000
+Message-ID: <581672.rc5100597907@nixpkgs.nixlore.dev>
+In-Reply-To: <581672.rc5100351950@nixpkgs.nixlore.dev>
+References: <581672@nixpkgs.nixlore.dev> <581672.rc5100351950@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581672#discussion_r5100590980
-X-GitHub-Login: connor-grady
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581672#discussion_r5100597907
+X-GitHub-Login: Wekuz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261230164353.mZrem7zldD2By59HacPfLneeUTcf6gw5UskNhSuxU3g@z>
+Message-ID: <20261230164437.5B2XEMQuQU1ZKwDru6MFKLqcfOD4VLEM5BJh_CtDJzA@z>
 
-> diff --git a/pkgs/by-name/un/unpackerr/package.nix b/pkgs/by-name/un/unpackerr/package.nix
-> @@ -29,12 +39,46 @@ buildGo127Module (finalAttrs: {
-> [...]
-> +  checkFlags =
-> +    let
-> +      skippedTests = [
-> +        "TestExtractCompletedDownloadQueuesWhenRARSetCompletes"
-> +        "TestExtractCompletedDownloadRetryQueuesWholeRAR"
-> +        "TestExtractCompletedDownloadRetryWaitsOnShortRAR"
-> +        "TestRescanExtractsLateRARSet"
-> +      ];
+> diff --git a/nixos/doc/manual/release-notes/rl-2705.section.md b/nixos/doc/manual/release-notes/rl-2705.section.md
+> @@ -135,6 +128,10 @@
+>  
+>  - The `services.ocis` module and the `ocis_5-bin` package have been removed because they are outdated and no longer maintained in Nixpkgs.
+>  
+> +- `services.unpackerr` now passes [](#opt-services.unpackerr.settings) as `UN_*` environment variables, which take precedence over the config file saved by Unpackerr's new web UI.
+> +  Rename `passwords`, `exclude_paths`, and `wait_extensions` to `password`, `exclude_path`, and `wait_extension`, respectively, and set [](#opt-services.unpackerr.logDir) instead of `log_file`.
+> +  Unpackerr 1.1 removed the top-level `delete_delay`; set it on each Servarr instance instead.
 
-They read xtractr's RAR fixtures through `go list -m`, which doesn't work in vendor mode. It was either skip these or add `proxyVendor` to the package, but I didn't want to bloat it. I'll add a comment explaining the skips.
-
-Also, happy to add you as a package maintainer too!
+Yeah, I think removing your ones be would even better, so nobody would assume your notes have everything even though these never should, only be short descriptions
