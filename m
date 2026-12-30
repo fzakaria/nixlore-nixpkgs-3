@@ -1,16 +1,15 @@
-From: "mattchrist" <mattchrist@users.noreply.github.com>
+From: "marcusramberg" <marcusramberg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] nixos/freshrss: add Apache and OIDC support
-Date: Wed, 30 Dec 2026 15:22:02 +0000
-Message-ID: <595963.r6562387546@nixpkgs.nixlore.dev>
-In-Reply-To: <595963@nixpkgs.nixlore.dev>
-References: <595963@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [release-26.11] dux-shell: patch security fixes from 2.2.0
+Date: Wed, 30 Dec 2026 16:15:26 +0000
+Message-ID: <608090.merged.1798647326@nixpkgs.nixlore.dev>
+In-Reply-To: <608090@nixpkgs.nixlore.dev>
+References: <608090@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595963#pullrequestreview-6562387546
-X-GitHub-Login: mattchrist
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608090
+X-GitHub-Login: marcusramberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261230152202.hedh-a6Q2AVRWAIHtZnrTjLSYUHKEPibP-8_zkNYXN4@z>
 
-Changes requested.
+Merged into release-26.11 as c3bf263890eacf8bf3eeba924e664a72b482c914.
