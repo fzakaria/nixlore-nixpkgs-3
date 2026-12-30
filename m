@@ -1,23 +1,56 @@
-From: "lunagl" <lunagl@users.noreply.github.com>
+From: "niklaskorz" <niklaskorz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] llvm: enable zstd support
-Date: Wed, 30 Dec 2026 19:33:57 +0000
-Message-ID: <543183.rc5102239042@nixpkgs.nixlore.dev>
-In-Reply-To: <543183.rc4779672506@nixpkgs.nixlore.dev>
-References: <543183@nixpkgs.nixlore.dev> <543183.rc4779672506@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] harfbuzz: disable harfbust shape test on CoreText
+Date: Wed, 30 Dec 2026 19:33:59 +0000
+Message-ID: <609544@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543183#discussion_r5102239042
-X-GitHub-Login: lunagl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609544
+X-GitHub-Login: niklaskorz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/llvm/common/llvm/default.nix b/pkgs/development/compilers/llvm/common/llvm/default.nix
-> @@ -522,6 +524,10 @@ stdenv.mkDerivation (
->          # multiple targets.
->          (lib.cmakeFeature "LLVM_BINUTILS_INCDIR" "${libbfd.plugin-api-header}/include")
->        ]
-> +      ++ optionals (zstd != null) [
-> +        (lib.cmakeFeature "LLVM_ENABLE_ZSTD" "FORCE_ON")
+This test relies on the assumption that CoreText is unable to handle non-standard OpenType features supported by harfbuzz, tested through a specially crafted font called HarfBust.
+Support for these apparently has been added to CoreText in macOS 27.2, so the test result depends on the macOS version the tests are run on.
 
-sorry for being absent for so long. I've updated the change, does it match what you where thinking of?
+Upstream issue: https://github.com/harfbuzz/harfbuzz/issues/7102
+
+More information about HarfBust on https://behdad.github.io/harfbust/
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/609544
+base-commit: fd8f7feeae55d5fa5cf2ddf6b9e439e1dd1fad5e
