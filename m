@@ -1,27 +1,27 @@
 From: "abanksss" <abanksss@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/7] nixos/freshrss: add Apache and OIDC support
-Date: Wed, 30 Dec 2026 04:55:24 +0000
-Message-ID: <595963.rc5094455462@nixpkgs.nixlore.dev>
-In-Reply-To: <595963.rc4811692083@nixpkgs.nixlore.dev>
-References: <595963@nixpkgs.nixlore.dev> <595963.rc4811692083@nixpkgs.nixlore.dev>
+Date: Wed, 30 Dec 2026 04:55:44 +0000
+Message-ID: <595963.rc5094457352@nixpkgs.nixlore.dev>
+In-Reply-To: <595963.rc4811740950@nixpkgs.nixlore.dev>
+References: <595963@nixpkgs.nixlore.dev> <595963.rc4811740950@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595963#discussion_r5094455462
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595963#discussion_r5094457352
 X-GitHub-Login: abanksss
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-apps/freshrss.nix b/nixos/modules/services/web-apps/freshrss.nix
-> @@ -306,6 +339,71 @@ in
+> diff --git a/pkgs/by-name/mo/mod_auth_openidc/package.nix b/pkgs/by-name/mo/mod_auth_openidc/package.nix
+> @@ -0,0 +1,64 @@
 > [...]
-> +            OIDCProviderMetadataURL "${removeSuffix "/" cfg.oidc.issuer}/.well-known/openid-configuration"
-> +            OIDCClientID "${cfg.oidc.clientId}"
-> +            OIDCClientSecret "exec:${pkgs.coreutils}/bin/cat /run/credentials/httpd.service/freshrss-oidc-client-secret"
-> +            OIDCCryptoPassphrase "exec:${pkgs.coreutils}/bin/cat /run/credentials/httpd.service/freshrss-oidc-crypto"
-> +            OIDCRedirectURI /i/oidc/
-> +            OIDCDefaultURL /i/
-> +            OIDCRemoteUserClaim preferred_username
-> +            OIDCScope "openid profile"
+> +    rev = "v${finalAttrs.version}";
+> +    hash = "sha256-7OABctSDC3ex7t3m5inMARPZ3TDvYI4Qei3CHQnYez0=";
+> +  };
+> +
+> +  nativeBuildInputs = [
+> +    autoreconfHook
+> +    pkg-config
+> +    libtool
 
-Made both configurable, preserving the defaults.
+Removed and successfully rebuilt the package.
