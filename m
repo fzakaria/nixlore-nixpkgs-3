@@ -1,72 +1,44 @@
-From: "Anish Pallati" <i@anish.land>
+From: "Kevin Amado" <kamadorueda@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/15] openssh: drop redundant inputs
+Subject: [PATCH 1/1] pinact: 5.0.0 -> 5.0.2
 Date: Wed, 30 Dec 2026 06:41:47 +0000
-Message-ID: <609315.patch.df0b7df389b8@nixpkgs.nixlore.dev>
-In-Reply-To: <609315@nixpkgs.nixlore.dev>
-References: <609315@nixpkgs.nixlore.dev>
+Message-ID: <609316.patch.8d37756d82c8@nixpkgs.nixlore.dev>
+In-Reply-To: <609316@nixpkgs.nixlore.dev>
+References: <609316@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609315/commits/df0b7df389b897959af1e6d418ab8e5942edcf5e
-X-GitHub-Login: numinit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609316/commits/8d37756d82c8257b652cb29b5aa663ecd7585af5
+X-GitHub-Login: kamadorueda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Anish Pallati <i@anish.land>
-(cherry picked from commit 7c2a551159cfa55d241cbcc23d72759ec9a3debb)
+Assisted-by: Claude Code
 ---
- pkgs/tools/networking/openssh/common.nix  | 4 +---
- pkgs/tools/networking/openssh/default.nix | 5 -----
- 2 files changed, 1 insertion(+), 8 deletions(-)
+ pkgs/by-name/pi/pinact/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/tools/networking/openssh/common.nix b/pkgs/tools/networking/openssh/common.nix
-index 6eb97973deed..7a03ef558477 100644
---- a/pkgs/tools/networking/openssh/common.nix
-+++ b/pkgs/tools/networking/openssh/common.nix
-@@ -4,7 +4,6 @@
-   hash,
-   extraDesc ? "",
-   extraPatches ? [ ],
--  extraNativeBuildInputs ? [ ],
-   extraConfigureFlags ? [ ],
-   extraMeta ? { },
- }:
-@@ -108,8 +107,7 @@ stdenv.mkDerivation (finalAttrs: {
-   # This is not the same as the krb5 from the inputs! pkgs.krb5 is
-   # needed here to access krb5-config in order to cross compile. See:
-   # https://github.com/NixOS/nixpkgs/pull/107606
--  ++ lib.optional withKerberos pkgs.krb5
--  ++ extraNativeBuildInputs;
-+  ++ lib.optional withKerberos pkgs.krb5;
-   buildInputs = [
-     zlib
-     libedit
-diff --git a/pkgs/tools/networking/openssh/default.nix b/pkgs/tools/networking/openssh/default.nix
-index 737ba4c24967..bafdfd6617da 100644
---- a/pkgs/tools/networking/openssh/default.nix
-+++ b/pkgs/tools/networking/openssh/default.nix
-@@ -2,7 +2,6 @@
-   callPackage,
-   lib,
-   fetchpatch,
--  autoreconfHook,
- }:
- let
-   common = opts: callPackage (import ./common.nix opts) { };
-@@ -72,8 +71,6 @@ in
-         })
-       ];
+diff --git a/pkgs/by-name/pi/pinact/package.nix b/pkgs/by-name/pi/pinact/package.nix
+index 89d6d3527e0d..1d55c1a67396 100644
+--- a/pkgs/by-name/pi/pinact/package.nix
++++ b/pkgs/by-name/pi/pinact/package.nix
+@@ -15,17 +15,17 @@ in
+ # go.mod for this package regularly requires a newer version than buildGoModule uses. See https://github.com/NixOS/nixpkgs/pull/472064 for details.
+ buildGo127Module (finalAttrs: {
+   pname = "pinact";
+-  version = "5.0.0";
++  version = "5.0.2";
+   __structuredAttrs = true;
  
--    extraNativeBuildInputs = [ autoreconfHook ];
--
-     extraConfigureFlags = [ "--with-hpn" ];
-     extraMeta = {
-       maintainers = with lib.maintainers; [ abbe ];
-@@ -95,7 +92,5 @@ in
-         hash = "sha256-/gxGxXHyXo4xJXdoZiGSvKfej3Uws1vuzZUZXgZ2UwY=";
-       })
-     ];
--
--    extraNativeBuildInputs = [ autoreconfHook ];
+   src = fetchFromGitHub {
+     owner = "suzuki-shunsuke";
+     repo = "pinact";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-VmLQmZDFBweh8O6VHcDQsAc6Ojcriw0oQymO6SkAVpU=";
++    hash = "sha256-jNG++cRlmJA14G97KATGbeKAo5a2H6CBVSvgkff66YQ=";
    };
- }
+ 
+-  vendorHash = "sha256-mAlwYacDZruLw9hMr77z6MYNPME+iPntJROK6Yd84uI=";
++  vendorHash = "sha256-vL2bv9m8PDCe42T0rLuwDkpaKSPGTDWrnVVOC03/nRA=";
+ 
+   env.CGO_ENABLED = 0;
+ 
