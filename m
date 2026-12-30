@@ -1,26 +1,42 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "OPNA2608" <opna2608@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linuxPackages.xpad-noone, nixos/xpad-noone: drop
-Date: Wed, 30 Dec 2026 11:47:26 +0000
-Message-ID: <609402.r6559732873@nixpkgs.nixlore.dev>
-In-Reply-To: <609402@nixpkgs.nixlore.dev>
-References: <609402@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] rsync: Make test parallelism follow enableParallelChecking & NIX_BUILD_CORES
+Date: Wed, 30 Dec 2026 11:35:20 +0000
+Message-ID: <609398.patch.21d80b04f1c0@nixpkgs.nixlore.dev>
+In-Reply-To: <609398@nixpkgs.nixlore.dev>
+References: <609398@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609402#pullrequestreview-6559732873
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609398/commits/21d80b04f1c0616a4fab9c11ec692b0b031fca72
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for contributing to the documentation.
+Before, the test runner was always running 8 tests in parallel. Caused some tests to time out on weak hardware with < 8 cores,
+and builds with NIX_BUILD_CORES > 8 to not utilise all of the allocated CPU cores.
+---
+ pkgs/by-name/rs/rsync/package.nix | 11 +++++++++++
+ 1 file changed, 11 insertions(+)
 
-Follow the [documentation style guide](https://github.com/NixOS/nixpkgs/blob/master/doc/styleguide.md), especially:
-
-- Show, don’t tell. Start with a minimal working example. Explain after the code.
-- Avoid meta-commentary. Don’t write "This section explains how to…".
-- Use present tense, imperative mood, and active voice. For example: "Run the command," not "The user should run the following command."
-- Avoid vague references like "this" when the referent is unclear. Write "This command creates a folder," not "This will create a folder."
-- Be direct. Avoid "should", "might", "typically", and "usually".
-- Cut filler words like "simply", "just", "easily", and "basically". Use "to" instead of "in order to".
-
-For larger changes, such as adding or removing whole sections, ask the NixOS documentation team for review.
+diff --git a/pkgs/by-name/rs/rsync/package.nix b/pkgs/by-name/rs/rsync/package.nix
+index bd87f5db1979..86a80802bd25 100644
+--- a/pkgs/by-name/rs/rsync/package.nix
++++ b/pkgs/by-name/rs/rsync/package.nix
+@@ -159,6 +159,17 @@ stdenv.mkDerivation (finalAttrs: {
+         ]
+       )
+     }
++  ''
++  # Test execution defaults to 8 cores
++  + ''
++    export CHECK_J=1
++    if [ "''${enableParallelChecking-1}" ]; then
++      export CHECK_J=$NIX_BUILD_CORES
++    fi
++
++    checkFlags+=(
++      "CHECK_J=$CHECK_J"
++    )
+   '';
+ 
+   doCheck = true;
