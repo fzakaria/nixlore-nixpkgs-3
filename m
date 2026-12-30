@@ -1,15 +1,15 @@
-From: "unclechu" <unclechu@users.noreply.github.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_psi-plus:_1.5.2140_=E2=86=92_2.1.47?=
-Date: Wed, 30 Dec 2026 00:51:04 +0000
-Message-ID: <608384.c8205296657@nixpkgs.nixlore.dev>
-In-Reply-To: <608384@nixpkgs.nixlore.dev>
-References: <608384@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/goatcounter: Always run with `-automigrate` flag
+Date: Wed, 30 Dec 2026 00:51:23 +0000
+Message-ID: <514110.merged.1798591883@nixpkgs.nixlore.dev>
+In-Reply-To: <514110@nixpkgs.nixlore.dev>
+References: <514110@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608384#issuecomment-8205296657
-X-GitHub-Login: unclechu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514110
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Merged into master as 6dd9a755a2f2fff5e426217c41dd900ed39a161b.
