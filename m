@@ -1,51 +1,44 @@
-From: "NeuralModder" <NeuralModder@users.noreply.github.com>
+From: "Youser Nayme" <7685106-NeuralModder@users.noreply.gitlab.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] neovim-unwrapped: fix `wasmSupport = true`
-Date: Wed, 30 Dec 2026 15:54:03 +0000
-Message-ID: <609483@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] neovim-unwrapped: fix `wasmSupport = true`
+Date: Wed, 30 Dec 2026 15:54:04 +0000
+Message-ID: <609483.patch.d96c4a7e8b17@nixpkgs.nixlore.dev>
+In-Reply-To: <609483@nixpkgs.nixlore.dev>
+References: <609483@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609483
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609483/commits/d96c4a7e8b17b5da2d3f77bb7111735dc56fa053
 X-GitHub-Login: NeuralModder
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Some simple things, some ugly things. Suggestions welcome.
+This new version updates the version expected to 48, which is the same
+we currently provide, so this patch is not needed. We can add it back if
+it's ever needed again.
 
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [~] [Package tests] at `passthru.tests`.
-  - [~] [NixOS tests] in [nixos/tests].
-  - [~] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [~] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [~] Module addition: when adding a new NixOS module.
-  - [~] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+Though, the checkPhase still fails, seems like it needs the wasm
+treesitter modules.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/609483
-base-commit: 01c64485930fa79d12d560f386476be583bea4c7
+ pkgs/by-name/ne/neovim-unwrapped/package.nix | 8 +-------
+ 1 file changed, 1 insertion(+), 7 deletions(-)
+
+diff --git a/pkgs/by-name/ne/neovim-unwrapped/package.nix b/pkgs/by-name/ne/neovim-unwrapped/package.nix
+index 7129b9c375e2..41ff2121d5e1 100644
+--- a/pkgs/by-name/ne/neovim-unwrapped/package.nix
++++ b/pkgs/by-name/ne/neovim-unwrapped/package.nix
+@@ -195,14 +195,8 @@ stdenv.mkDerivation (
+     ];
+ 
+     postPatch =
+-      lib.optionalString wasmSupport ''
+-        substituteInPlace src/nvim/CMakeLists.txt \
+-          --replace-fail \
+-            'find_package(Wasmtime 36.0 EXACT REQUIRED)' \
+-            'find_package(Wasmtime REQUIRED)'
+-      ''
+       # nvim --version output retains compilation flags and references to build tools
+-      + lib.optionalString (!stdenv.buildPlatform.canExecute stdenv.hostPlatform) ''
++      lib.optionalString (!stdenv.buildPlatform.canExecute stdenv.hostPlatform) ''
+         sed -i runtime/CMakeLists.txt \
+           -e "s|\".*/bin/nvim|\${stdenv.hostPlatform.emulator buildPackages} &|g"
+         sed -i src/nvim/po/CMakeLists.txt \
