@@ -1,70 +1,51 @@
-From: "Niklas Korz" <niklas@niklaskorz.de>
+From: "dasJ" <dasJ@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] harfbuzz: skip CoreText in harfbust shape test
-Date: Wed, 30 Dec 2026 20:41:53 +0000
-Message-ID: <609566.patch.9a3c8cddbbbf@nixpkgs.nixlore.dev>
-In-Reply-To: <609566@nixpkgs.nixlore.dev>
-References: <609566@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [26.11] exim: Fix GCVE-25-2026-12-93-1
+Date: Wed, 30 Dec 2026 20:44:04 +0000
+Message-ID: <609568@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609566/commits/9a3c8cddbbbf572c85b563707c5cb4d27aea89db
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609568
+X-GitHub-Login: dasJ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This test relies on the assumption that CoreText is unable to handle
-non-standard OpenType features supported by harfbuzz, tested through a
-specially crafted font called HarfBust.
-Support for these apparently has been added to CoreText in macOS 27.2,
-so the test result depends on the macOS version the tests are run on.
+This is a manual backport of the change from #608775. I didn't want to bump from 4.100.1 to 4.100.4 and the patch did not apply so it was altered to apply to the 4.100.1 release.
 
-Upstream issue: https://github.com/harfbuzz/harfbuzz/issues/7102
+## Things done
 
-More information about HarfBust on https://behdad.github.io/harfbust/
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
 
-(cherry picked from commit 6a6fa4de08aac5b1aad4ce01cb9dca4d7ddf50f6)
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
 ---
- .../by-name/ha/harfbuzz/harfbust-skip-coretext.patch | 12 ++++++++++++
- pkgs/by-name/ha/harfbuzz/package.nix                 | 10 ++++++++++
- 2 files changed, 22 insertions(+)
- create mode 100644 pkgs/by-name/ha/harfbuzz/harfbust-skip-coretext.patch
-
-diff --git a/pkgs/by-name/ha/harfbuzz/harfbust-skip-coretext.patch b/pkgs/by-name/ha/harfbuzz/harfbust-skip-coretext.patch
-new file mode 100644
-index 000000000000..b42764f388bd
---- /dev/null
-+++ b/pkgs/by-name/ha/harfbuzz/harfbust-skip-coretext.patch
-@@ -0,0 +1,12 @@
-+diff --git a/test/shape/data/in-house/tests/harfbust.tests b/test/shape/data/in-house/tests/harfbust.tests
-+index ecccd452e..89c12d81a 100644
-+--- a/test/shape/data/in-house/tests/harfbust.tests
-++++ b/test/shape/data/in-house/tests/harfbust.tests
-+@@ -1,6 +1,6 @@
-+ ../fonts/HarfBust.ttf;;U+0048,U+0061,U+0072,U+0066,U+0042,U+0075,U+007A,U+007A;[H=0+1022|a=1+990|r=2+710|f=3+574|B=4+980|u=5+1022|z=6+790|z=7+790]
-+ ../fonts/HarfBust.ttf;;U+0048,U+0061,U+0072,U+0066,U+0052,U+0075,U+0073,U+0074;[H=0+1022|a=1+990|r=2+710|f=3+574|R=4+976|u=5+1022|s=6+972|t=7+625]
-+-@shapers=ot,coretext
-++@shapers=ot
-+ ../fonts/HarfBust.ttf;;U+0048,U+0061,U+0072,U+0066,U+0042,U+0075,U+0073,U+0074;[H=0+1022|a=1+990|r=2+710|f=3+574|B=4+980|u=5+1022|s=6+972|t=7+625]
-+ @shapers=harfrust,uniscribe,directwrite
-+ ../fonts/HarfBust.ttf;;U+0048,U+0061,U+0072,U+0066,U+0042,U+0075,U+0073,U+0074;[harfbuzz=0+1671]
-diff --git a/pkgs/by-name/ha/harfbuzz/package.nix b/pkgs/by-name/ha/harfbuzz/package.nix
-index 6cf181365a8e..67f801dc87af 100644
---- a/pkgs/by-name/ha/harfbuzz/package.nix
-+++ b/pkgs/by-name/ha/harfbuzz/package.nix
-@@ -51,6 +51,16 @@ stdenv.mkDerivation (finalAttrs: {
-   patches = [
-     ./disable-check-symbols-test.patch
-     ./fix-disabled-vector-tests.patch
-+  ]
-+  ++ lib.optionals withCoreText [
-+    # This test relies on the assumption that CoreText is unable to handle
-+    # specifically crafted font offsets, tested through a font called HarfBust.
-+    # Handling of these in CoreText has been fixed in macOS 27.2,
-+    # so the test result depends on the macOS version the tests are run on.
-+    #
-+    # Upstream issue: https://github.com/harfbuzz/harfbuzz/issues/7102
-+    # More information about HarfBust on https://behdad.github.io/harfbust/
-+    ./harfbust-skip-coretext.patch
-   ];
- 
-   postPatch = ''
+GitHub: https://github.com/NixOS/nixpkgs/pull/609568
+base-commit: 235f55a2b71123cf6f63672115f4dcd7f9e7283a
