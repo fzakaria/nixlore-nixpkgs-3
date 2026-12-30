@@ -1,18 +1,17 @@
-From: "DerGrumpf" <DerGrumpf@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pumpkin: Fix misconfigured source version
-Date: Wed, 30 Dec 2026 20:53:28 +0000
-Message-ID: <604293.c8234350103@nixpkgs.nixlore.dev>
-In-Reply-To: <604293@nixpkgs.nixlore.dev>
-References: <604293@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] buildVscode: skip absent Copilot SDK runtime
+Date: Wed, 30 Dec 2026 20:53:53 +0000
+Message-ID: <609569.r6566306302@nixpkgs.nixlore.dev>
+In-Reply-To: <609569@nixpkgs.nixlore.dev>
+References: <609569@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604293#issuecomment-8234350103
-X-GitHub-Login: DerGrumpf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609569#pullrequestreview-6566306302
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We need to skip all test that can't be run in sandbox mode, its (from all I understand) something we deal with. 
-Don't take things personally, every entry to something well established is new and I personally have a strick conduct on how I write code, thats why I'm so intrigued on not removing the comments. But you did a great job, hope to see more PRs of you in the Future :)
+Approved.
 
-If you like to Discuss more you can write me on matrix: @dergrumpf:cyperpunk.de
+Reviewed-by: JohnRTitor <JohnRTitor@users.noreply.github.com>
