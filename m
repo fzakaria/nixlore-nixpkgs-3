@@ -1,54 +1,111 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "Adam C. Stephens" <adam@valkor.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] paseo: 0.22.4 -> 0.23.2
-Date: Wed, 30 Dec 2026 19:57:25 +0000
-Message-ID: <609555@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] paseo: 0.22.4 -> 0.23.2
+Date: Wed, 30 Dec 2026 19:57:26 +0000
+Message-ID: <609555.patch.bbc712d4488c@nixpkgs.nixlore.dev>
+In-Reply-To: <609555@nixpkgs.nixlore.dev>
+References: <609555@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609555
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609555/commits/bbc712d4488c28ffb3abe5564b4aab45aaa16b65
 X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261230195725.e11qTP7-CrhV6X05p2g1oMil8JLI8fh5B1v7iZGc5Ns@z>
 
 Diff: https://github.com/getpaseo/paseo/compare/v0.22.4...v0.23.2
 
 Changelog: https://github.com/getpaseo/paseo/blob/refs/tags/v0.23.2/CHANGELOG.md
 
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+Assisted-By: GPT-6.2 Sol medium in pi/1.12.0
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/609555
-base-commit: 63167b9a8646c0db33bd6906fe57e5f791022ec5
+ pkgs/by-name/pa/paseo/desktop.nix | 10 ++++++++--
+ pkgs/by-name/pa/paseo/package.nix | 22 ++++++++++++----------
+ 2 files changed, 20 insertions(+), 12 deletions(-)
+
+diff --git a/pkgs/by-name/pa/paseo/desktop.nix b/pkgs/by-name/pa/paseo/desktop.nix
+index 3548e76a7846..b1541050eae3 100644
+--- a/pkgs/by-name/pa/paseo/desktop.nix
++++ b/pkgs/by-name/pa/paseo/desktop.nix
+@@ -70,8 +70,14 @@ buildNpmPackage {
+ 
+     npm run postinstall
+ 
+-    npm_config_build_from_source=true npm_config_nodedir=${nodejs} \
+-      npm rebuild node-pty --workspace @getpaseo/server
++    # Bypass npm's install-script policy and prevent fallback to a bundled binary.
++    (
++      nodePty=$(node -p 'require("node:path").dirname(require.resolve("node-pty/package.json", { paths: ["./packages/server"] }))')
++      cd "$nodePty"
++      rm -rf prebuilds
++      node "$npm_config_node_gyp" rebuild
++      node scripts/post-install.js
++    )
+ 
+     npm run build:server
+     npm run build --workspace @getpaseo/expo-two-way-audio
+diff --git a/pkgs/by-name/pa/paseo/package.nix b/pkgs/by-name/pa/paseo/package.nix
+index 4facbcf423ba..7e509c02ec67 100644
+--- a/pkgs/by-name/pa/paseo/package.nix
++++ b/pkgs/by-name/pa/paseo/package.nix
+@@ -14,7 +14,7 @@
+ 
+ buildNpmPackage (finalAttrs: {
+   pname = "paseo";
+-  version = "0.22.4";
++  version = "0.23.2";
+ 
+   __structuredAttrs = true;
+   strictDeps = true;
+@@ -23,13 +23,13 @@ buildNpmPackage (finalAttrs: {
+     owner = "getpaseo";
+     repo = "paseo";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-VAvPVEfpJxt+1iOPOGrpZCbGtD+1HdnvSl5Li3sTR3c=";
++    hash = "sha256-zWVibxqoNFmB2qrE+LRzcb/JHlO5qkfyBDjbjTF4AQw=";
+   };
+ 
+   nodejs = nodejs_26;
+ 
+   npmDepsFetcherVersion = 2;
+-  npmDepsHash = "sha256-aOguiIDlmPC1+qQ5M8bsI3ZKpRCo/G4eX9/FRwcQCBA=";
++  npmDepsHash = "sha256-PpmmLe2yIOEi50VavueDGnPzsPeJVquwjs4N9UT2KwE=";
+ 
+   npmRebuildFlags = [ "--ignore-scripts" ];
+ 
+@@ -53,8 +53,14 @@ buildNpmPackage (finalAttrs: {
+ 
+     npm run postinstall
+ 
+-    npm_config_build_from_source=true npm_config_nodedir=${finalAttrs.nodejs} \
+-      npm rebuild node-pty --workspace @getpaseo/server
++    # Bypass npm's install-script policy and prevent fallback to a bundled binary.
++    (
++      nodePty=$(node -p 'require("node:path").dirname(require.resolve("node-pty/package.json", { paths: ["./packages/server"] }))')
++      cd "$nodePty"
++      rm -rf prebuilds
++      node "$npm_config_node_gyp" rebuild
++      node scripts/post-install.js
++    )
+ 
+     npm run build:server
+     npm run build:daemon-web-ui
+@@ -65,7 +71,7 @@ buildNpmPackage (finalAttrs: {
+   installPhase = ''
+     runHook preInstall
+ 
+-    # Compute the daemon's runtime closure by static module-graph tracing
++    # The trace also includes node-pty's selected native addon and helper files.
+     mkdir -p $out/lib/paseo
+     node scripts/trace-daemon.mjs > daemon-files.txt
+ 
+@@ -79,10 +85,6 @@ buildNpmPackage (finalAttrs: {
+     cp packages/server/dist/server/server/exports.js \
+       $out/lib/paseo/packages/server/dist/server/server/
+ 
+-    nodePty=packages/server/node_modules/node-pty
+-    mkdir -p "$out/lib/paseo/$nodePty/build"
+-    cp -a "$nodePty/build/Release" "$out/lib/paseo/$nodePty/build/"
+-
+     # Root package.json lets node resolve the workspace layout when the
+     # CLI/server bin starts from $out.
+     cp package.json $out/lib/paseo/
