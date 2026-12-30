@@ -1,51 +1,46 @@
-From: "newAM" <newAM@users.noreply.github.com>
+From: "Alex Martens" <alex@thinglab.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.pyipp: fix build
-Date: Wed, 30 Dec 2026 19:41:04 +0000
-Message-ID: <609546@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.pyipp: fix build
+Date: Wed, 30 Dec 2026 19:41:05 +0000
+Message-ID: <609546.patch.a21b7f647a9f@nixpkgs.nixlore.dev>
+In-Reply-To: <609546@nixpkgs.nixlore.dev>
+References: <609546@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609546
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609546/commits/a21b7f647a9fbf7cd6424c93300217532e5e74eb
 X-GitHub-Login: newAM
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes the pyipp build after the update to pytest 9.2.0
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/609546
-base-commit: 30d021e675dca42f62ee545c5b60b95c7ae8a44d
+ pkgs/development/python-modules/pyipp/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/development/python-modules/pyipp/default.nix b/pkgs/development/python-modules/pyipp/default.nix
+index 47ddb9033b3f..5d86c33cbcf1 100644
+--- a/pkgs/development/python-modules/pyipp/default.nix
++++ b/pkgs/development/python-modules/pyipp/default.nix
+@@ -8,9 +8,9 @@
+   deepmerge,
+   fetchFromGitHub,
+   poetry-core,
+-  pytest-asyncio,
++  pytest-asyncio_0,
+   pytest-cov-stub,
+-  pytestCheckHook,
++  pytest9_1CheckHook,
+   syrupy,
+   yarl,
+ }:
+@@ -44,9 +44,9 @@ buildPythonPackage rec {
+ 
+   nativeCheckInputs = [
+     aresponses
+-    pytest-asyncio
++    pytest-asyncio_0
+     pytest-cov-stub
+-    pytestCheckHook
++    pytest9_1CheckHook
+     syrupy
+   ];
+ 
