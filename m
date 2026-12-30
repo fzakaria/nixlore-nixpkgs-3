@@ -1,16 +1,30 @@
-From: "Allsimon" <Allsimon@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.python-roborock: 7.26.1 -> 7.41.0
-Date: Wed, 30 Dec 2026 14:54:27 +0000
-Message-ID: <608326.c8224765585@nixpkgs.nixlore.dev>
-In-Reply-To: <608326@nixpkgs.nixlore.dev>
-References: <608326@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/2]_lagrange:_2.0.5_=E2=86=92_2.0.7?=
+Date: Wed, 30 Dec 2026 20:10:04 +0000
+Message-ID: <604571.c8233238814@nixpkgs.nixlore.dev>
+In-Reply-To: <604571@nixpkgs.nixlore.dev>
+References: <604571@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608326#issuecomment-8224765585
-X-GitHub-Login: Allsimon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604571#issuecomment-8233238814
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261230145427.JKNNUd7KaweNtUzS_lFRVEX_SZ4SXBZvSrww8vW2cSk@z>
 
-https://github.com/home-assistant/core/pull/200440 is merged :rocket:
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 604571`
+Commit: `a8fb343b3bb450999eae5fc130c018a959ce3979`
+
+---
+### `aarch64-darwin`
+
+  ✅ 4 packages built:
+
+- sealcurses
+- the-foundation
+- lagrange
+- lagrange-tui
