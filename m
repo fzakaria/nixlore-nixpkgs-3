@@ -1,143 +1,49 @@
-From: "Pol Dellaiera" <pol.dellaiera@protonmail.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] zword-gui: init at 0.2.7
-Date: Sun, 27 Dec 2026 21:27:48 +0000
-Message-ID: <608227.patch.ce733a527d8a@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] zword: init at 0.2.7
+Date: Wed, 30 Dec 2026 19:04:59 +0000
+Message-ID: <608227.c8231590998@nixpkgs.nixlore.dev>
 In-Reply-To: <608227@nixpkgs.nixlore.dev>
 References: <608227@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608227/commits/ce733a527d8a2019267e4d5662d398f00cb4c7ce
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608227#issuecomment-8231590998
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261230190459.CZroyVh4rScsUNBm2ookX-GjB9PCEUyiKLm3vXAbCOI@z>
+
+## :white_check_mark: `nixpkgs-review` result
+
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`f30609a`](https://github.com/Defelo/nixpkgs-review-gha/commit/f30609a21623c2f1c38db22c75e1982bf927f2fd))
+
+Command: `nixpkgs-review pr 608227`
+Commit: [`33ab5ecf330f062c867775a37ab4d519ee4c2dbf`](https://github.com/NixOS/nixpkgs/commit/33ab5ecf330f062c867775a37ab4d519ee4c2dbf) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/33ab5ecf330f062c867775a37ab4d519ee4c2dbf..pull/608227/head))
+Merge: [`c16d8bc8927ac8331282e40e85c81c94c0f7cf31`](https://github.com/NixOS/nixpkgs/commit/c16d8bc8927ac8331282e40e85c81c94c0f7cf31)
+
+Logs: https://github.com/drupol/nixpkgs-review-gha/actions/runs/52815440286/attempts/1
 
 ---
- pkgs/by-name/zw/zword-gui/package.nix | 118 ++++++++++++++++++++++++++
- 1 file changed, 118 insertions(+)
- create mode 100644 pkgs/by-name/zw/zword-gui/package.nix
+### `x86_64-linux`
 
-diff --git a/pkgs/by-name/zw/zword-gui/package.nix b/pkgs/by-name/zw/zword-gui/package.nix
-new file mode 100644
-index 000000000000..70d7a031a06d
---- /dev/null
-+++ b/pkgs/by-name/zw/zword-gui/package.nix
-@@ -0,0 +1,118 @@
-+{
-+  lib,
-+  stdenv,
-+  rustPlatform,
-+  fetchFromGitHub,
-+  copyDesktopItems,
-+  coreutils,
-+  desktopToDarwinBundle,
-+  makeBinaryWrapper,
-+  makeDesktopItem,
-+  pkg-config,
-+  fontconfig,
-+  libGL,
-+  libx11,
-+  libxcursor,
-+  libxi,
-+  libxkbcommon,
-+  libxrandr,
-+  wayland,
-+  writableTmpDirAsHomeHook,
-+  zword,
-+  nix-update-script,
-+}:
-+
-+rustPlatform.buildRustPackage (finalAttrs: {
-+  pname = "zword-gui";
-+  __structuredAttrs = true;
-+  strictDeps = true;
-+
-+  inherit (zword) src version;
-+
-+  cargoRoot = "gui";
-+  buildAndTestSubdir = finalAttrs.cargoRoot;
-+
-+  cargoHash = "sha256-hFq+e/hAckBTs5i6C2BqcHKOGFnJIYxxIjg5chU00C8=";
-+
-+  postPatch = ''
-+    substituteInPlace gui/src/mcp/client.rs \
-+      --replace-fail '"/bin/sleep"' '"${lib.getExe' coreutils "sleep"}"' \
-+      --replace-fail '"/bin/cat"' '"${lib.getExe' coreutils "cat"}"' \
-+      --replace-fail '"/usr/bin/true"' '"${lib.getExe' coreutils "true"}"'
-+    substituteInPlace gui/src/views/settings.rs \
-+      --replace-fail '"/bin/ls"' '"/bin/sh"'
-+  '';
-+
-+  nativeCheckInputs = [
-+    writableTmpDirAsHomeHook
-+  ];
-+
-+  nativeBuildInputs = [
-+    copyDesktopItems
-+    makeBinaryWrapper
-+    pkg-config
-+  ]
-+  ++ lib.optionals stdenv.hostPlatform.isDarwin [ desktopToDarwinBundle ];
-+
-+  buildInputs = lib.optionals stdenv.hostPlatform.isLinux [
-+    fontconfig
-+  ];
-+
-+  postInstall = ''
-+    install -Dm444 gui/assets/zword-window.png $out/share/icons/hicolor/256x256/apps/zword-gui.png
-+  '';
-+
-+  postFixup =
-+    lib.optionalString stdenv.hostPlatform.isLinux ''
-+      patchelf --add-rpath "${
-+        lib.makeLibraryPath [
-+          fontconfig
-+          libGL
-+          libx11
-+          libxcursor
-+          libxi
-+          libxkbcommon
-+          libxrandr
-+          wayland
-+        ]
-+      }" "$out/bin/zword-gui"
-+    ''
-+    + ''
-+      wrapProgram "$out/bin/zword-gui" \
-+        --prefix PATH : "${lib.makeBinPath [ zword ]}"
-+    '';
-+
-+  desktopItems = [
-+    (makeDesktopItem {
-+      name = "zword-gui";
-+      exec = "zword-gui %F";
-+      icon = "zword-gui";
-+      desktopName = "Zword";
-+      genericName = "Reverse Engineering Client";
-+      comment = finalAttrs.meta.description;
-+      categories = [
-+        "Development"
-+        "Debugger"
-+      ];
-+      startupWMClass = "zword-gui";
-+    })
-+  ];
-+
-+  passthru.updateScript = nix-update-script { };
-+
-+  meta = {
-+    description = "Desktop client for the Zword reverse engineering engine";
-+    homepage = "https://github.com/sai2fast/zword";
-+    changelog = "https://github.com/sai2fast/zword/blob/${finalAttrs.src.tag}/CHANGELOG.md";
-+    license =
-+      with lib.licenses;
-+      AND [
-+        asl20
-+        ofl
-+      ];
-+    maintainers = with lib.maintainers; [ drupol ];
-+    mainProgram = "zword-gui";
-+    mainDarwinApp = "Zword.app";
-+    platforms = lib.platforms.linux ++ lib.platforms.darwin;
-+  };
-+})
+  :white_check_mark: 1 package built:
+
+- zword
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- zword
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- zword
