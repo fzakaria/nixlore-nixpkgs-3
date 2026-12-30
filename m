@@ -1,63 +1,20 @@
-From: "Muhammad Talal Anwar" <noreply@talal.dev>
+From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] ia-writer-duospace: 0-unstable-2018-07-21 -> 0-unstable-2023-06-16
-Date: Sun, 20 Dec 2026 21:12:40 +0000
-Message-ID: <605214.patch.4699add5bf93@nixpkgs.nixlore.dev>
-In-Reply-To: <605214@nixpkgs.nixlore.dev>
-References: <605214@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] [Backport release-26.11] vim: 9.2.1252 -> 9.2.1628
+Date: Wed, 30 Dec 2026 04:26:46 +0000
+Message-ID: <609270.r6555343102@nixpkgs.nixlore.dev>
+In-Reply-To: <609270@nixpkgs.nixlore.dev>
+References: <609270@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605214/commits/4699add5bf93f1a5aea0986982f9c0238507f389
-X-GitHub-Login: talal
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609270#pullrequestreview-6555343102
+X-GitHub-Login: nixpkgs-branch-check
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- doc/release-notes/rl-2705.section.md           |  3 +++
- pkgs/by-name/ia/ia-writer-duospace/package.nix | 10 +++++-----
- 2 files changed, 8 insertions(+), 5 deletions(-)
+Changes requested.
 
-diff --git a/doc/release-notes/rl-2705.section.md b/doc/release-notes/rl-2705.section.md
-index 7fd0d874ca28..a7ffda83c735 100644
---- a/doc/release-notes/rl-2705.section.md
-+++ b/doc/release-notes/rl-2705.section.md
-@@ -134,6 +134,9 @@
-   This matches the name used by the upstream project.
-   See [upstream release notes](https://abhinav.github.io/git-spice/changelog/#v0250-2026-04-06) for details.
- 
-+- `ia-writer-duospace` has been updated from 0-unstable-2018-07-21 to 0-unstable-2023-06-16, matching upstream's rename to iA Writer Duo.
-+  It now installs static (`iA Writer Duo S`) and variable (`iA Writer Duo V`) TrueType fonts instead of OpenType `iA Writer Duospace` fonts, so font configurations referencing `iA Writer Duospace` need to be updated.
-+
- - `gpaste` has been updated from 45.5 to [51.3](https://github.com/Keruspe/GPaste/blob/v51.3/NEWS).
-   It is now a GTK 4 and libadwaita application, which drops the GTK 3 `libgpaste-gtk3` library, and its D-Bus interface moved to `org.gnome.GPaste3`, so third-party clients need updating.
-   The GNOME Shell extension requires GNOME Shell 51.
-diff --git a/pkgs/by-name/ia/ia-writer-duospace/package.nix b/pkgs/by-name/ia/ia-writer-duospace/package.nix
-index 422f2bbb036e..6ef45f8a05c2 100644
---- a/pkgs/by-name/ia/ia-writer-duospace/package.nix
-+++ b/pkgs/by-name/ia/ia-writer-duospace/package.nix
-@@ -6,20 +6,20 @@
- 
- stdenvNoCC.mkDerivation {
-   pname = "ia-writer-duospace";
--  version = "0-unstable-2018-07-21";
-+  version = "0-unstable-2023-06-16";
- 
-   src = fetchFromGitHub {
-     owner = "iaolo";
-     repo = "iA-Fonts";
--    rev = "55edf60f544078ab1e14987bc67e9029a200e0eb";
--    hash = "sha256-/ifzOScILLuFkjFIgpy0ArCcelgealbpypKvZ46xApU=";
-+    rev = "f32c04c3058a75d7ce28919ce70fe8800817491b";
-+    hash = "sha256-2T165nFfCzO65/PIHauJA//S+zug5nUwPcg8NUEydfc=";
-   };
- 
-   installPhase = ''
-     runHook preInstall
- 
--    mkdir -p $out/share/fonts/opentype
--    cp "iA Writer Duospace/OTF (Mac)/"*.otf $out/share/fonts/opentype/
-+    install -Dm644 "iA Writer Duo/Static/"*.ttf -t $out/share/fonts/truetype
-+    install -Dm644 "iA Writer Duo/Variable/"*.ttf -t $out/share/fonts/truetype
- 
-     runHook postInstall
-   '';
+The PR's base branch is set to `release-26.11`, and this PR causes 503 rebuilds.
+Please consider whether this PR causes a mass rebuild according to [our conventions](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions).
+If it does cause a mass rebuild, please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging-26.11`).
+If it does not cause a mass rebuild, this message can be ignored.
