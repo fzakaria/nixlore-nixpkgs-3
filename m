@@ -1,53 +1,36 @@
-From: "kevinchannon" <kevinchannon@users.noreply.github.com>
+From: "kevinchannon" <kevinchannon@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] Tasktree init
-Date: Wed, 30 Dec 2026 21:28:44 +0000
-Message-ID: <609582@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: add kevinchannon
+Date: Wed, 30 Dec 2026 21:28:45 +0000
+Message-ID: <609582.patch.537c9751d2b3@nixpkgs.nixlore.dev>
+In-Reply-To: <609582@nixpkgs.nixlore.dev>
+References: <609582@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609582
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609582/commits/537c9751d2b3048f99540ec9ac082b86979d856f
 X-GitHub-Login: kevinchannon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Tasktree is a task automation tool that allows users to replace ad hoc scripts with a structured file encapsulating the inputs, outputs and dependencies of the task, as well as the task definition itself. This submission allows Nix users to easily use Tasktree in their Nix environments.
-
-I used Claude Code to help generate this package, but I have reviewed the content manually as part of this PR.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+Assisted-by: Claude Code (Claude Opus 5.6)
+Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/609582
-base-commit: 19d40059555d94a0d9f6742f876ab6519c216be5
+ maintainers/maintainer-list.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 75a49c3e9fdc..e64ba13967c6 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -15589,6 +15589,11 @@
+     githubId = 1234915;
+     name = "Kevin Stone";
+   };
++  kevinchannon = {
++    github = "kevinchannon";
++    githubId = 994062;
++    name = "Kevin Channon";
++  };
+   kevincox = {
+     email = "kevincox@kevincox.ca";
+     matrix = "@kevincox:kevincox.ca";
