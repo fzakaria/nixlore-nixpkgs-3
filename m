@@ -1,35 +1,31 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "nikstur" <nikstur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/6] python3Packages.datalad: 1.8.1 -> 1.9.0
-Date: Wed, 30 Dec 2026 00:56:28 +0000
-Message-ID: <609227@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/tests/qemu-vm-external-disk-image: make-disk-image -> repart
+Date: Wed, 30 Dec 2026 01:36:03 +0000
+Message-ID: <609232@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609227
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609232
+X-GitHub-Login: nikstur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261230005628.r_cQGWbW16u455-boh-7E-nE6SZtq53-HWDsB72yj8c@z>
+Message-ID: <20261230013603.rarKK07K9WPib-CZ6BzgCIozZ5rm_Vc7fGaEw0PwtGM@z>
 
-
-Diff: https://github.com/datalad/datalad/compare/1.8.1...1.9.0
-Changelog: https://github.com/datalad/datalad/blob/1.9.0/CHANGELOG.md
-
-cc @renesat @malikwirin @sarahec
+Image size 1.2GiB -> 500MiB
 
 ## Things done
 
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
 - Built on platform:
   - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] aarch64-darwin
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
 - Tested, as applicable:
   - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
   - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
+  - [x] [NixOS tests] in [nixos/tests].
   - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
 - [Nixpkgs Release Notes]
   - [ ] Package update: when the change is major or breaking.
@@ -52,5 +48,5 @@ cc @renesat @malikwirin @sarahec
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/609227
-base-commit: 977a3862930689f2ffab09a43b659511d3b89ae3
+GitHub: https://github.com/NixOS/nixpkgs/pull/609232
+base-commit: 7de0b0fd2d75ee929169c7f39f8c8d47c0bb0a4e
