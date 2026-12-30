@@ -1,27 +1,17 @@
-From: "coolcuber" <coolcuber@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sage: 10.9 -> 10.10
-Date: Wed, 30 Dec 2026 03:10:07 +0000
-Message-ID: <597062.rc5093823315@nixpkgs.nixlore.dev>
-In-Reply-To: <597062.rc5092169264@nixpkgs.nixlore.dev>
-References: <597062@nixpkgs.nixlore.dev> <597062.rc5092169264@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.filelock: Fix tests on powerpc64-linux
+Date: Wed, 30 Dec 2026 03:11:11 +0000
+Message-ID: <601616.c8208283114@nixpkgs.nixlore.dev>
+In-Reply-To: <601616@nixpkgs.nixlore.dev>
+References: <601616@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597062#discussion_r5093823315
-X-GitHub-Login: coolcuber
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601616#issuecomment-8208283114
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/sa/sage/sage-src.nix b/pkgs/by-name/sa/sage/sage-src.nix
-> @@ -71,11 +65,10 @@ stdenv.mkDerivation (finalAttrs: {
-> [...]
->      # docbuilding.
-> -    (fetchpatch2 {
-> -      url = "https://github.com/sagemath/sage/commit/854ea0e546ee24ff09072ee77550b944b54f697c.patch?full_index=1";
-> -      revert = true;
-> -      hash = "sha256-j5evAmOtKEG4OVFb/w/SVY2vvP5BSkqHBDmnroh8XY0=";
-> -    })
-> +    ./patches/remove-pyi-references.patch
-> +
+> now that both of them are merged upstream and tags with them have been pushed
 
-Rebasing addressed this `¯\_(ツ)_/¯`
+Why didn't you just update the version?
