@@ -1,19 +1,17 @@
-From: "attilaolah" <attilaolah@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] mcp-atlassian: init at 0.25.2
-Date: Sat, 26 Dec 2026 23:56:00 +0000
-Message-ID: <567590.c8106868722@nixpkgs.nixlore.dev>
-In-Reply-To: <567590@nixpkgs.nixlore.dev>
-References: <567590@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rio: 0.6.0 -> 0.6.1
+Date: Wed, 30 Dec 2026 11:15:35 +0000
+Message-ID: <609349.r6559304657@nixpkgs.nixlore.dev>
+In-Reply-To: <609349@nixpkgs.nixlore.dev>
+References: <609349@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567590#issuecomment-8106868722
-X-GitHub-Login: attilaolah
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609349#pullrequestreview-6559304657
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261226235600.lsS5f498DPm_AO95a4uoqOSmOInx5kNn_dqsFnaO69M@z>
 
-I'd bump this to `0.24.11` but merging it would be blocked by failed dependencies. There are some PRs already that attempted a fix but were closed.
+Approved.
 
-- https://github.com/NixOS/nixpkgs/pull/607791
-- https://github.com/NixOS/nixpkgs/pull/607794
+Reviewed-by: thiagokokada <thiagokokada@users.noreply.github.com>
