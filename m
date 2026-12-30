@@ -1,52 +1,31 @@
-From: "ImSapphire" <ImSapphire@users.noreply.github.com>
+From: "attilaolah" <attilaolah@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ntfs2btrfs: 20250616 -> 20260810
-Date: Wed, 30 Dec 2026 08:53:28 +0000
-Message-ID: <609343@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] python3Packages.qrcode: 8.2 -> 8.3.1
+Date: Wed, 30 Dec 2026 09:11:48 +0000
+Message-ID: <607676.rc5096235024@nixpkgs.nixlore.dev>
+In-Reply-To: <607676.rc5094986368@nixpkgs.nixlore.dev>
+References: <607676@nixpkgs.nixlore.dev> <607676.rc5094986368@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609343
-X-GitHub-Login: ImSapphire
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607676#discussion_r5096235024
+X-GitHub-Login: attilaolah
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261230085328.w6bqHZnpuqJzwZetofP3_49JcRjnevri4seL4BthvRk@z>
 
-https://github.com/maharmstone/ntfs2btrfs/compare/20250616...20260810
+> diff --git a/pkgs/development/python-modules/qrcode/default.nix b/pkgs/development/python-modules/qrcode/default.nix
+> @@ -19,26 +17,19 @@
+> [...]
+>    };
+>  
+>    build-system = [ poetry-core ];
+>  
+> -  optional-dependencies = {
+> -    pil = [ pillow ];
+> -    png = [ pypng ];
+> -    all = [
 
-## Things done
+My mistake: I was looking at the wrong revision of upstream `pyproject.toml`.
 
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
+Upstream will remove the `pypng` dependency for 9.0, but [they are still there in 8.3.1](https://github.com/lincolnloop/python-qrcode/blob/v8.3.1/pyproject.toml#L36-L39).
 
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/609343
-base-commit: 27a4fe2aacf69096b6c25c6505a15dfabaefca70
+I'll revert.
