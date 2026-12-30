@@ -1,17 +1,17 @@
-From: "jopejoe1" <jopejoe1@users.noreply.github.com>
+From: "schonfinkel" <schonfinkel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] release.nix: restore devenv and cachix as channel blockers
-Date: Wed, 30 Dec 2026 11:19:20 +0000
-Message-ID: <609195.r6559342568@nixpkgs.nixlore.dev>
-In-Reply-To: <609195@nixpkgs.nixlore.dev>
-References: <609195@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] libretls: drop
+Date: Wed, 30 Dec 2026 11:19:23 +0000
+Message-ID: <608741.c8219169219@nixpkgs.nixlore.dev>
+In-Reply-To: <608741@nixpkgs.nixlore.dev>
+References: <608741@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609195#pullrequestreview-6559342568
-X-GitHub-Login: jopejoe1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608741#issuecomment-8219169219
+X-GitHub-Login: schonfinkel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> The last upstream commit is from 2023....
 
-I would not classefy those 2 as core part of nixpkgs (the section you added them to) and I don't relealy see what addtional sanity checks this 2 bring us here.
+@Letgamer the last release was from 3 years ago, but there is still work going on their [upstream branch](https://git.causal.agency/libretls/log/?h=upstream) from 7 months ago.
