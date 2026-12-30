@@ -1,19 +1,32 @@
-From: "keenanweaver" <keenanweaver@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] vulkan-tools: fix runtime library loading and vkcubepp on Wayland, add mock driver output and test
-Date: Wed, 30 Dec 2026 19:52:06 +0000
-Message-ID: <605492.r6565566148@nixpkgs.nixlore.dev>
-In-Reply-To: <605492@nixpkgs.nixlore.dev>
-References: <605492@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] poetry: 2.5.3 -> 2.5.4
+Date: Wed, 30 Dec 2026 19:52:20 +0000
+Message-ID: <608626.c8232788974@nixpkgs.nixlore.dev>
+In-Reply-To: <608626@nixpkgs.nixlore.dev>
+References: <608626@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605492#pullrequestreview-6565566148
-X-GitHub-Login: keenanweaver
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608626#issuecomment-8232788974
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-LGTM. Thanks.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Reviewed-by: keenanweaver <keenanweaver@users.noreply.github.com>
+Command: `nixpkgs-review pr 608626`
+Commit: `508d250ec44c792c0c372f222731d6cca935a849`
+
+---
+### `x86_64-linux`
+
+  ✅ 6 packages built:
+
+- poetry
+- poetryPlugins.poetry-plugin-shell
+- poetryPlugins.poeblix
+- poetryPlugins.poetry-plugin-export
+- poetryPlugins.poetry-plugin-migrate
+- poetryPlugins.poetry-plugin-up
