@@ -1,12 +1,12 @@
 From: "Anish Pallati" <i@anish.land>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 18/26] dmd: fix missing man pages
-Date: Wed, 30 Dec 2026 12:30:08 +0000
-Message-ID: <609411.patch.b3cb113abaf2@nixpkgs.nixlore.dev>
+Subject: [PATCH 19/26] infisical: fix missing man page and shell completions
+Date: Wed, 30 Dec 2026 12:30:09 +0000
+Message-ID: <609411.patch.8d205382d239@nixpkgs.nixlore.dev>
 In-Reply-To: <609411@nixpkgs.nixlore.dev>
 References: <609411@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609411/commits/b3cb113abaf2db7eac305291246c87ac934b35aa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609411/commits/8d205382d23970745971c35a30078e1dd5d828e0
 X-GitHub-Login: ap-1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,19 +14,32 @@ Content-Transfer-Encoding: 8bit
 
 Signed-off-by: Anish Pallati <i@anish.land>
 ---
- pkgs/by-name/dm/dmd/generic.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/by-name/in/infisical/package.nix | 15 +++++++--------
+ 1 file changed, 7 insertions(+), 8 deletions(-)
 
-diff --git a/pkgs/by-name/dm/dmd/generic.nix b/pkgs/by-name/dm/dmd/generic.nix
-index 4d033bbba9f3..359e4c46566b 100644
---- a/pkgs/by-name/dm/dmd/generic.nix
-+++ b/pkgs/by-name/dm/dmd/generic.nix
-@@ -191,7 +191,7 @@ stdenv.mkDerivation (finalAttrs: {
+diff --git a/pkgs/by-name/in/infisical/package.nix b/pkgs/by-name/in/infisical/package.nix
+index cc03d12e340a..27d8515ba8b0 100644
+--- a/pkgs/by-name/in/infisical/package.nix
++++ b/pkgs/by-name/in/infisical/package.nix
+@@ -58,14 +58,13 @@ stdenv.mkDerivation (finalAttrs: {
+   buildPhase = "chmod +x ./infisical";
+   checkPhase = "./infisical --version";
+   installPhase = ''
+-    mkdir -p $out/bin/ $out/share/completions/ $out/share/man/
+-    cp infisical $out/bin
+-    cp completions/* $out/share/completions/
+-    cp manpages/* $out/share/man/
+-  '';
+-  postInstall = ''
+-    installManPage share/man/infisical.1.gz
+-    installShellCompletion share/completions/infisical.{bash,fish,zsh}
++    runHook preInstall
++
++    installBin infisical
++    installManPage manpages/infisical.1.gz
++    installShellCompletion completions/infisical.{bash,fish,zsh}
++
++    runHook postInstall
+   '';
  
-     install -Dm755 ${pathToDmd} $out/bin/dmd
- 
--    installManPage dmd/docs/man/man*/*
-+    installManPage dmd/compiler/docs/man/man*/*
- 
-     mkdir -p $out/include/dmd
-     cp -r {dmd/druntime/import/*,phobos/{std,etc}} $out/include/dmd/
+   passthru = {
