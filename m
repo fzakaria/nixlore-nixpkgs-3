@@ -1,34 +1,20 @@
-From: "Anish Pallati" <i@anish.land>
+From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 23/23] ndg: fix missing zsh completion
-Date: Wed, 30 Dec 2026 13:22:54 +0000
-Message-ID: <609424.patch.ac3f45e3c2c9@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/23] treewide: fix man pages and completions broken by cargo 1.100
+Date: Wed, 30 Dec 2026 13:28:23 +0000
+Message-ID: <609424.r6560847965@nixpkgs.nixlore.dev>
 In-Reply-To: <609424@nixpkgs.nixlore.dev>
 References: <609424@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609424/commits/ac3f45e3c2c964efad9e241825fd77ad80185143
-X-GitHub-Login: ap-1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609424#pullrequestreview-6560847965
+X-GitHub-Login: nixpkgs-branch-check
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261230132823.5Q7FemvEaiLvKFi4XTIJGowZJEXWJvEkBeELZ1wSxws@z>
 
-Signed-off-by: Anish Pallati <i@anish.land>
----
- pkgs/by-name/nd/ndg/package.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+Changes requested.
 
-diff --git a/pkgs/by-name/nd/ndg/package.nix b/pkgs/by-name/nd/ndg/package.nix
-index 5ece13d67cbd..f2b0fb05630b 100644
---- a/pkgs/by-name/nd/ndg/package.nix
-+++ b/pkgs/by-name/nd/ndg/package.nix
-@@ -45,7 +45,9 @@ rustPlatform.buildRustPackage (finalAttrs: {
-         ${emulator} $out/bin/xtask dist
- 
-         installManPage dist/man/*
--        installShellCompletion --cmd ${finalAttrs.meta.mainProgram} dist/completions/*.{bash,fish,zsh}
-+        installShellCompletion --cmd ${finalAttrs.meta.mainProgram} \
-+          dist/completions/ndg.{bash,fish} \
-+          --zsh dist/completions/_ndg
-       ''
-     )
-     + ''
+The PR's base branch is set to `master`, but this PR causes 16164 rebuilds.
+It is therefore considered a mass rebuild.
+Please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging`).
