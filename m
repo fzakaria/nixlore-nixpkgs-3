@@ -1,61 +1,48 @@
-From: "ToasterUwU" <ToasterUwU@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] basalt-monado: fix build with lz4 1.11
-Date: Wed, 30 Dec 2026 23:35:47 +0000
-Message-ID: <609617@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] rocmPackages_10.hipblas: enable __structuredAttrs and strictDeps
+Date: Wed, 30 Dec 2026 23:57:55 +0000
+Message-ID: <609130.c8238654771@nixpkgs.nixlore.dev>
+In-Reply-To: <609130@nixpkgs.nixlore.dev>
+References: <609130@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609617
-X-GitHub-Login: ToasterUwU
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609130#issuecomment-8238654771
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261230233547.HerU6iDJkjVqPn974n5JgAKoW1NyMtSFIXHyFO6soRs@z>
 
-Assisted-by: Claude Code (Claude Opus 5.6)
-
-Upstream uses an ancient version of ros_comm as a submodule in its code, it relies on a now removed part of lz4. A recent lz4 package update had the side effect that basalt-monado broke since the deprecated header was removed which this package relies on.
-The fix here is a temporary one until upstream updates their submodule for ros_comm, but since they havent updated in years, i dont feel like its sensible to wait for it to fix it upstream.
-
-This fixes #607493
-
-The open update PR needs to be rebased after this is merged, it also need this fix. #583820
-
-Claude Code was used to research the cause and find references in the upstream repo and things like that.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/609617
-base-commit: 73b8f559995d5612a113631cb6a305501adac263
+```
+error: Cannot build '/nix/store/qqyqcaqfs3yw34vb44vhy6l6n5icaa32-hipblas-10.0.drv'.
+       Reason: builder failed with exit code 1.
+       Output paths:
+         /nix/store/dry7kjqvl3niwd2qjqj61ls1c3p8sdwc-hipblas-10.0
+       Last 25 log lines:
+       >   CMake.
+       >
+       >   Update the VERSION argument <min> value.  Or, use the <min>...<max> syntax
+       >   to tell CMake that the project requires at least <min> but has been updated
+       >   to work with policies introduced by <max> or earlier.
+       > This warning is for project developers.  Use -Wno-author or -Wno-deprecated
+       > to suppress it.
+       > 
+       > -- The CXX compiler identification is Clang 23.0.0
+       > -- Detecting CXX compiler ABI info
+       > -- Detecting CXX compiler ABI info - done
+       > -- Check for working CXX compiler: /nix/store/cwy5g4jvqgkxnyn1ny3b96ik8qz7mbsw-clr-10.0/bin/amdclang++ - skipped
+       > -- Detecting CXX compile features
+       > -- Detecting CXX compile features - done
+       > CMake Error at /nix/store/qx62rvc5zdmfg4dq0a9rxgmj493rh688-cmake-4.5.1/share/cmake-4.5/Modules/FindPackageHandleStandardArgs.cmake:290 (message):
+       >   Could NOT find Python3 (missing: Python3_EXECUTABLE Interpreter) (Required
+       >   is at least version "3.9")
+       > Call Stack (most recent call first):
+       >   /nix/store/qx62rvc5zdmfg4dq0a9rxgmj493rh688-cmake-4.5.1/share/cmake-4.5/Modules/FindPackageHandleStandardArgs.cmake:654 (_FPHSA_FAILURE_MESSAGE)
+       >   /nix/store/qx62rvc5zdmfg4dq0a9rxgmj493rh688-cmake-4.5.1/share/cmake-4.5/Modules/FindPython/Support.cmake:4450 (find_package_handle_standard_args)
+       >   /nix/store/qx62rvc5zdmfg4dq0a9rxgmj493rh688-cmake-4.5.1/share/cmake-4.5/Modules/FindPython3.cmake:727 (include)
+       >   CMakeLists.txt:47 (find_package)
+       >
+       > 
+       > -- Configuring incomplete, errors occurred!
+       For full logs, run:
+         nix log /nix/store/qqyqcaqfs3yw34vb44vhy6l6n5icaa32-hipblas-10.0.drv
+```
