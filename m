@@ -1,98 +1,59 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/7] python3Packages.frostwork: init at 0.2.2
-Date: Wed, 30 Dec 2026 08:09:14 +0000
-Message-ID: <609331.patch.30848c3b1665@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/7] python3Packages.w3lib: 2.5.0 -> 2.6.0
+Date: Wed, 30 Dec 2026 08:09:15 +0000
+Message-ID: <609331.patch.4a293b2143df@nixpkgs.nixlore.dev>
 In-Reply-To: <609331@nixpkgs.nixlore.dev>
 References: <609331@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609331/commits/30848c3b166512b4fa26010d0f3ae815b6db2284
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609331/commits/4a293b2143df3cd63580eed6a99e199fff474d3a
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261230080914.xR4mYu0UNoR8Z3fxvnfef_htXQMGSlZ_2v5vuXt3yxQ@z>
+Message-ID: <20261230080915.MVRaOz6VUvy4KsQJ4KYAo6cwAUG4zD-1g2r0yDjmB5I@z>
 
+Diff: https://github.com/scrapy/w3lib/compare/v2.5.0...v2.6.0
+
+Changelog: https://github.com/scrapy/w3lib/blob/v2.6.0/NEWS
 ---
- .../python-modules/frostwork/default.nix      | 58 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 60 insertions(+)
- create mode 100644 pkgs/development/python-modules/frostwork/default.nix
+ pkgs/development/python-modules/w3lib/default.nix | 9 +++++++--
+ 1 file changed, 7 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/frostwork/default.nix b/pkgs/development/python-modules/frostwork/default.nix
-new file mode 100644
-index 000000000000..018dc84df6f4
---- /dev/null
-+++ b/pkgs/development/python-modules/frostwork/default.nix
-@@ -0,0 +1,58 @@
-+{
-+  buildPythonPackage,
-+  fetchFromGitHub,
-+  lib,
-+  pytestCheckHook,
-+  rustPlatform,
-+  typing-extensions,
-+}:
-+
-+buildPythonPackage (finalAttrs: {
-+  pname = "frostwork";
-+  version = "0.2.2";
-+  pyproject = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "scrapy";
-+    repo = "frostwork";
-+    tag = finalAttrs.version;
-+    hash = "sha256-3MSNwwn9VJlGnPk9xKHuedblaDONOEdQ0GualN9Mz6Q=";
-+  };
-+
-+  cargoDeps = rustPlatform.fetchCargoVendor {
-+    inherit (finalAttrs) pname version src;
-+    hash = "sha256-NmL0U9j5GMuRJdv9EFSSz6Ynlw1Al11YcB7WH8wVVco=";
-+  };
-+
-+  nativeBuildInputs = [
-+    rustPlatform.cargoSetupHook
-+    rustPlatform.maturinBuildHook
-+  ];
-+
+diff --git a/pkgs/development/python-modules/w3lib/default.nix b/pkgs/development/python-modules/w3lib/default.nix
+index 40e66962902d..db57ec096a9c 100644
+--- a/pkgs/development/python-modules/w3lib/default.nix
++++ b/pkgs/development/python-modules/w3lib/default.nix
+@@ -2,6 +2,7 @@
+   lib,
+   buildPythonPackage,
+   fetchFromGitHub,
++  frostwork,
+   hatchling,
+   hypothesis,
+   pytestCheckHook,
+@@ -9,18 +10,22 @@
+ 
+ buildPythonPackage (finalAttrs: {
+   pname = "w3lib";
+-  version = "2.5.0";
++  version = "2.6.0";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "scrapy";
+     repo = "w3lib";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-FaH3NrQ1qAH3tJbIiAVeJXxiTjF7861kl3U5Ux3HrlU=";
++    hash = "sha256-/U5UOsvfjn56kGK7Ed1xRSLwaGUbHOtjYq2zRXE4ZPA=";
+   };
+ 
+   build-system = [ hatchling ];
+ 
 +  dependencies = [
-+    typing-extensions
++    frostwork
 +  ];
 +
-+  pythonImportsCheck = [ "frostwork" ];
-+
-+  nativeCheckInputs = [
-+    pytestCheckHook
-+  ];
-+
-+  disabledTestPaths = [
-+    # recursive dependency on parsel
-+    "tests/test_migration.py"
-+    "tests/test_composition.py"
-+    # depends on unpackaged web_poet
-+    "tests/test_python.py"
-+    "tests/test_audit_context.py::test_scan_covers_every_public_field_modifier"
-+  ];
-+
-+  meta = {
-+    changelog = "https://github.com/scrapy/frostwork/blob/${finalAttrs.src.tag}/CHANGELOG.md";
-+    description = "Streaming HTML parser: CSS/XPath selectors answered in one pass over the page, with no fallback";
-+    homepage = "https://github.com/scrapy/frostwork";
-+    license = lib.licenses.asl20;
-+    maintainers = [ ];
-+  };
-+})
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index fabd596a4f6b..d515d08a3a42 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -6736,6 +6736,8 @@ self: super: with self; {
- 
-   fronius-solarapi = callPackage ../development/python-modules/fronius-solarapi { };
- 
-+  frostwork = callPackage ../development/python-modules/frostwork { };
-+
-   frozendict = callPackage ../development/python-modules/frozendict { };
- 
-   frozenlist = callPackage ../development/python-modules/frozenlist { };
+   nativeCheckInputs = [
+     hypothesis
+     pytestCheckHook
