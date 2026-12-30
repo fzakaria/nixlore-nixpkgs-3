@@ -1,91 +1,65 @@
-From: "Anish Pallati" <i@anish.land>
+From: "ap-1" <ap-1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 26/26] installShellFiles: fail when no paths are given
-Date: Wed, 30 Dec 2026 12:30:16 +0000
-Message-ID: <609411.patch.b390397953a7@nixpkgs.nixlore.dev>
-In-Reply-To: <609411@nixpkgs.nixlore.dev>
-References: <609411@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/23] treewide: fix man pages and completions broken by cargo 1.100
+Date: Wed, 30 Dec 2026 13:22:31 +0000
+Message-ID: <609424@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609411/commits/b390397953a7f28d557e1a3f405e209bc1916751
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609424
 X-GitHub-Login: ap-1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261230132231.gNIMn5V_2c6g8BcfOq-Ous1IJqjTHJ147GxBi1gF_HM@z>
 
-Signed-off-by: Anish Pallati <i@anish.land>
+Cargo 1.100 moved build script output from `build/<crate>-<hash>/out` to `build/<crate>/<hash>/out`; packages that install man pages or completions from there with a glob stopped finding them. All of these now install the same ones as before the update.
+
+* `passless` also needed a patch so its tests can find the binary in the new layout (3c6ee141a73a2cf4cdb10d111418e386dcd4bbc3).
+* `sequoia-sqv` and `sequoia-wot` have the same problem, but are fixed in #598119.
+
+These were already broken before 1.100 for other reasons:
+* `dmd`, and `pyradio` looked for their man pages in the wrong directory (b3cb113abaf2db7eac305291246c87ac934b35aa, f5c8fcfe617e0fd8c1195f9344b43e527a80f1ae)
+* `dogedns` and `go-camo` didn't generate their man pages (8a6ad242adc47a0c422a260f7e61662324c910d5, c5c246f0035b345bf6b5f2299d64b4629ba53b4c)
+* `infisical` and `nuttcp` never ran `postInstall` (8d205382d23970745971c35a30078e1dd5d828e0, 9384f08ac8c31f4d81c56f9194960ae0d3ded31a)
+* `ndg` used the wrong filename for its zsh completion (e4262784ffd047956dd7112a4fc746ec5c919712)
+
+I found these packages by checking every package that uses `installShellFiles` for man pages and completions that were in its cache.nixos.org build before cargo 1.100 but not after, and by grepping for `build/<crate>-*/out` paths.
+
+See also: https://github.com/NixOS/nixpkgs/pull/609411
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [x] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
 ---
- pkgs/by-name/in/installShellFiles/setup-hook.sh  | 16 ++++++++++++++--
- .../tests/install-manpage-fifo.nix               |  2 --
- 2 files changed, 14 insertions(+), 4 deletions(-)
-
-diff --git a/pkgs/by-name/in/installShellFiles/setup-hook.sh b/pkgs/by-name/in/installShellFiles/setup-hook.sh
-index 48b791c58e19..ed3fa3402d45 100644
---- a/pkgs/by-name/in/installShellFiles/setup-hook.sh
-+++ b/pkgs/by-name/in/installShellFiles/setup-hook.sh
-@@ -27,7 +27,7 @@
- #
- # installManPage --name foobar.1 <($out/bin/foobar --manpage)
- installManPage() {
--    local arg name='' continueParsing=1
-+    local arg name='' continueParsing=1 installed=0
-     while { arg=$1; shift; }; do
-         if (( continueParsing )); then
-             case "$arg" in
-@@ -95,9 +95,16 @@ installManPage() {
-           install -D --mode=644 --no-target-directory -- "$arg" "$outPath/$basename"
-         fi
- 
-+        installed=1
-+
-         # Reset the name for the next page
-         name=
-     done
-+
-+    if (( ! installed )); then
-+        nixErrorLog "${FUNCNAME[0]}: no paths given"
-+        return 1
-+    fi
- }
- 
- # installShellCompletion [--cmd <name>] ([--bash|--fish|--nushell|--powershell|--zsh] [--name <name>] <path>)...
-@@ -151,7 +158,7 @@ installManPage() {
- #
- # If any argument is `--` the remaining arguments will be treated as paths.
- installShellCompletion() {
--    local shell='' name='' cmdname='' retval=0 parseArgs=1 arg
-+    local shell='' name='' cmdname='' retval=0 parseArgs=1 installed=0 arg
-     while { arg=$1; shift; }; do
-         # Parse arguments
-         if (( parseArgs )); then
-@@ -289,6 +296,7 @@ installShellCompletion() {
-             nixErrorLog "${FUNCNAME[0]}: installed shell completion file \`$outPath' does not exist or has zero size"
-             return 1
-         fi
-+        installed=1
-         # Clear the per-path flags
-         name=
-     done
-@@ -296,6 +304,10 @@ installShellCompletion() {
-         nixErrorLog "${FUNCNAME[0]}: --name flag given with no path" >&2
-         return 1
-     fi
-+    if (( ! installed && ! retval )); then
-+        nixErrorLog "${FUNCNAME[0]}: no paths given"
-+        return 1
-+    fi
-     return $retval
- }
- 
-diff --git a/pkgs/by-name/in/installShellFiles/tests/install-manpage-fifo.nix b/pkgs/by-name/in/installShellFiles/tests/install-manpage-fifo.nix
-index b0b50ad709d6..d66128cb635a 100644
---- a/pkgs/by-name/in/installShellFiles/tests/install-manpage-fifo.nix
-+++ b/pkgs/by-name/in/installShellFiles/tests/install-manpage-fifo.nix
-@@ -10,8 +10,6 @@ runCommandLocal "install-shell-files--install-manpage-fifo"
-     meta.platforms = lib.platforms.all;
-   }
-   ''
--    installManPage doc/*
--
-     installManPage \
-       --name foo.1 <(echo foo) \
-       --name=bar.2 <(echo bar) \
+GitHub: https://github.com/NixOS/nixpkgs/pull/609424
+base-commit: 446e3ca6d64a6ef9ef6cc2548e11ae4334ccea4f
