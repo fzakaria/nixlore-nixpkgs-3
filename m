@@ -1,27 +1,15 @@
-From: "ErrorTeaPot" <ErrorTeaPot@users.noreply.github.com>
+From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] seamly2d: 2025.8.4.217 -> 2026.12.28.131
-Date: Wed, 30 Dec 2026 15:02:59 +0000
-Message-ID: <609432.c8225005424@nixpkgs.nixlore.dev>
-In-Reply-To: <609432@nixpkgs.nixlore.dev>
-References: <609432@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] release.nix: restore devenv and cachix as channel blockers
+Date: Wed, 30 Dec 2026 15:03:28 +0000
+Message-ID: <609195.c8225018878@nixpkgs.nixlore.dev>
+In-Reply-To: <609195@nixpkgs.nixlore.dev>
+References: <609195@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609432#issuecomment-8225005424
-X-GitHub-Login: ErrorTeaPot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609195#issuecomment-8225018878
+X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 609432`
-Commit: `9126adb1a2dfb66626926905f32c2cf06be4ba38`
-
----
-### `x86_64-linux`
-
-  ✅ 1 package built:
-
-- seamly2d
+I tend to agree with @jopejoe1, but we can/should figure out a discussion for core packages. I opened [#Nixpkgs core 2027 > definition of core packages](https://nixpkgs.zulipchat.com/#narrow/channel/662121-Nixpkgs-core-2027/topic/definition.20of.20core.20packages/with/656841281) to figure this out.
