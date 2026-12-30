@@ -1,63 +1,26 @@
-From: "andir" <andir@users.noreply.github.com>
+From: "Frontear" <Frontear@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] bulwark: 1.14.2 -> 1.26.3, nixos/bulwark: update & improve module, add themes support, bulwark-plugins: add missing plugins from extension store, update
-Date: Fri, 27 Nov 2026 17:03:01 +0000
-Message-ID: <574920.rc4721977738@nixpkgs.nixlore.dev>
-In-Reply-To: <574920.patch.32bbe1345683@nixpkgs.nixlore.dev>
-References: <574920@nixpkgs.nixlore.dev> <574920.patch.32bbe1345683@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] release.nix: restore devenv and cachix as channel blockers
+Date: Wed, 30 Dec 2026 22:31:18 +0000
+Message-ID: <609195.c8236697181@nixpkgs.nixlore.dev>
+In-Reply-To: <609195@nixpkgs.nixlore.dev>
+References: <609195@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574920#discussion_r4721977738
-X-GitHub-Login: andir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609195#issuecomment-8236697181
+X-GitHub-Login: Frontear
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261127170301.A71jmaR23W-Qt2TSd_XUOfRM0Da41PiZlCVhVkmc0sE@z>
+Message-ID: <20261230223118.jHHKbFPdqerLbUD65tu8XUGyB27r07Opc-9f5OTeFp0@z>
 
-> diff --git a/nixos/modules/services/web-apps/bulwark.nix b/nixos/modules/services/web-apps/bulwark.nix
-> @@ -28,23 +39,54 @@ let
-> [...]
-> +
-> +  merge_level =
-> +    parent_name: v:
-> +    mapAttrs' (child_name: child_value: nameValuePair "${parent_name}_${child_name}" child_value) v;
-> +  flatten =
-> +    attrs: concatMapAttrs (n: v: if isAttrs v then flatten (merge_level n v) else { ${n} = v; }) attrs;
-> +
-> +  credentials = filterAttrsRecursive (n: v: isAttrs v || (hasSuffix "File" n && v != null)) {
+> 1. does not ship a broken package part of release channel that is considered important
 
-This filter here is causing your inifinite recursion issue with the `signingKeyFile`. 
+I agree and that's what we already have. I don't think your product deserves this level of importance, no offense. I'm sure for lots of people `devenv` is important, but for many others it's completely irrelevant. It's simply not what I would describe as "necessary" to the extent that it blocks channel advancement.
 
-If you filter out derivations it doesn't recurse anymore:
+EDIT: Okay I really don't want to sound like a prick here, so maybe I'll offer more context.
 
-```shell
-nix-repl> :p lib.filterAttrsRecursive (n: v: (lib.isAttrs v && !lib.isDerivation v)  || (lib.hasSuffix "File" n && v != null)) { settings = systemEval.config.services.bulwark.settings; } 
-{
-  settings = {
-    branding = { };
-    domainBranding = «repeated»;
-    jmapServers = «repeated»;
-    oauth = «error: The option `services.bulwark.settings.oauth.clientId' was accessed but has no value defined. Try setting the option.»;
-    pluginSigningKeyFile = {
-      drvAttrs = {
-        passAsFile = [ "buildCommand" ];
-      };
-      meta = {
-        identifiers = {
-          cpeParts = «repeated»;
-          purlParts = «repeated»;
-          v1 = {
-            cpeParts = «repeated»;
-          };
-        };
-        problems = «repeated»;
-      };
-      passAsFile = [ "buildCommand" ];
-      passthru = «repeated»;
-    };
-  };
-}
-```
+I respect the work you're doing and I respect the commitment of quality you have to your users to ensure that your product works for them. I think we absolutely should have better infrastructure to make resolving broken packages a bit more discoverable. Right now, the best hope we have is _someone else_ reporting the build failure and pinging the maintainers. Ideally, we'd have an automated system that could make this work faster, giving maintainers an earlier heads-up that something needs their attention.
 
-But as you can see it doesn't do what is expected. It spits out the attributes attached to the derivation instead.
+Something cool about Nixpkgs that you're never gonna see somewhere else is the easy rollback of broken packages. If a devenv user updates and realizes it doesn't work, it takes literally the same amount of time to revert their channel advancement/flake update as it did to initially do them. Suddenly they have no more broken devenv.
 
-Perhaps that option shouldn't be in `settings`. As far as I understand that keyfile doesn't have to be exposed to the application?
+With that being said, while I respect your commitment to pushing a working product, I simply don't believe arbitrary packages have any business blocking channel advancement. You might disagree and again, perhaps there is some wiggle room to discuss what packages are "important" enough to block channel advancement, but I'm sure I see a case for devenv here. It's important to some, it's invisible to others. Maybe those of us who don't use it are missing out. Who knows. I still don't see a strong reason for why devenv gets special treatment to be a blocker when it fails to build.
