@@ -1,15 +1,15 @@
-From: "niklaskorz" <niklaskorz@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] harfbuzz: disable harfbust shape test on CoreText
-Date: Wed, 30 Dec 2026 19:50:38 +0000
-Message-ID: <609544.c8232746135@nixpkgs.nixlore.dev>
-In-Reply-To: <609544@nixpkgs.nixlore.dev>
-References: <609544@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.uncertainties: 3.2.4 -> 3.3.0
+Date: Wed, 30 Dec 2026 19:50:39 +0000
+Message-ID: <609503.closed.1798660239@nixpkgs.nixlore.dev>
+In-Reply-To: <609503@nixpkgs.nixlore.dev>
+References: <609503@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609544#issuecomment-8232746135
-X-GitHub-Login: niklaskorz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609503
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've removed just the CoreText shaper from the test now, instead of disabling the test altogether
+Closed without merging.
