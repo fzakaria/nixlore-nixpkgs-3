@@ -1,40 +1,55 @@
-From: "jon" <jon.garmilla.dev@gmail.com>
+From: "JackeyDragon" <JackeyDragon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] thunar-archive-plugin: 0.6.0 -> 0.7.0
-Date: Wed, 30 Dec 2026 09:28:26 +0000
-Message-ID: <609354.patch.286831e88615@nixpkgs.nixlore.dev>
-In-Reply-To: <609354@nixpkgs.nixlore.dev>
-References: <609354@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] rktpb: init at 1.0.0-unstable-2024-08-18; nixos/rktpb: init module
+Date: Wed, 30 Dec 2026 09:28:49 +0000
+Message-ID: <609355@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609354/commits/286831e88615c206e05fa7449f87897bcebca536
-X-GitHub-Login: jon-garmilla-dev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609355
+X-GitHub-Login: JackeyDragon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://gitlab.xfce.org/thunar-plugins/thunar-archive-plugin/-/compare/thunar-archive-plugin-0.6.0...thunar-archive-plugin-0.7.0
----
- pkgs/by-name/th/thunar-archive-plugin/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Added rktpb service and standalone package. rktpb is a self-hosted pastebin website. The github repo can be found at https://github.com/SergioBenitez/rktpb is written in Rust and build using Rocket.
 
-diff --git a/pkgs/by-name/th/thunar-archive-plugin/package.nix b/pkgs/by-name/th/thunar-archive-plugin/package.nix
-index 0a544de1728c..48db446b9549 100644
---- a/pkgs/by-name/th/thunar-archive-plugin/package.nix
-+++ b/pkgs/by-name/th/thunar-archive-plugin/package.nix
-@@ -15,14 +15,14 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "thunar-archive-plugin";
--  version = "0.6.0";
-+  version = "0.7.0";
- 
-   src = fetchFromGitLab {
-     domain = "gitlab.xfce.org";
-     owner = "thunar-plugins";
-     repo = "thunar-archive-plugin";
-     tag = "thunar-archive-plugin-${finalAttrs.version}";
--    hash = "sha256-/WLkEqzFAKpB7z8mWSgufo4Qbj6KP3Ax8MWVZxIwDs0=";
-+    hash = "sha256-Cp7SGbufNv6qAk3ocEluj3WOlGwTh7q1evgWfaTwNtE=";
-   };
- 
-   strictDeps = true;
+The github repo does not include a Cargo.lock, hence i included it here
+
+This is my first time contributing so id be happy to implement changes and get feed back if possible :)
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [x] [Package tests] at `passthru.tests`.
+  - [x] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [x] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/609355
+base-commit: b0c6ee7507dd4230f90b370693916304523aa741
