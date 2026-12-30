@@ -1,57 +1,42 @@
 From: "Keenan Weaver" <keenanweaver@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] gpu-screen-recorder: 6.2.4 -> 6.2.5
-Date: Wed, 30 Dec 2026 22:43:52 +0000
-Message-ID: <609595.patch.33083abed801@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] gpu-screen-recorder-ui: 2.0.4 -> 2.0.6
+Date: Wed, 30 Dec 2026 22:43:53 +0000
+Message-ID: <609595.patch.b2b309a38e9c@nixpkgs.nixlore.dev>
 In-Reply-To: <609595@nixpkgs.nixlore.dev>
 References: <609595@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609595/commits/33083abed801975c7cdce34763d5d0e0ee142347
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609595/commits/b2b309a38e9c49aa80e0825106a570a350871073
 X-GitHub-Login: keenanweaver
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://git.dec05eba.com/gpu-screen-recorder/log/?h=6.2.5&qt=range&q=6.2.4..6.2.5
-Diff: https://git.dec05eba.com/gpu-screen-recorder/diff/?id=6.2.5&id2=6.2.4
+Changelog: https://git.dec05eba.com/gpu-screen-recorder-ui/log/?h=2.0.6&qt=range&q=2.0.4..2.0.6
+Diff: https://git.dec05eba.com/gpu-screen-recorder-ui/diff/?id=2.0.6&id2=2.0.4
 ---
- pkgs/by-name/gp/gpu-screen-recorder/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ pkgs/by-name/gp/gpu-screen-recorder-ui/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/gp/gpu-screen-recorder/package.nix b/pkgs/by-name/gp/gpu-screen-recorder/package.nix
-index ae84cafb2ff8..2864b3baa82d 100644
---- a/pkgs/by-name/gp/gpu-screen-recorder/package.nix
-+++ b/pkgs/by-name/gp/gpu-screen-recorder/package.nix
-@@ -32,7 +32,7 @@
+diff --git a/pkgs/by-name/gp/gpu-screen-recorder-ui/package.nix b/pkgs/by-name/gp/gpu-screen-recorder-ui/package.nix
+index 9ae4e672dc57..a30328575e71 100644
+--- a/pkgs/by-name/gp/gpu-screen-recorder-ui/package.nix
++++ b/pkgs/by-name/gp/gpu-screen-recorder-ui/package.nix
+@@ -40,7 +40,7 @@
  
  stdenv.mkDerivation (finalAttrs: {
-   pname = "gpu-screen-recorder";
--  version = "6.2.4";
-+  version = "6.2.5";
+   pname = "gpu-screen-recorder-ui";
+-  version = "2.0.4";
++  version = "2.0.6";
  
    __structuredAttrs = true;
    strictDeps = true;
-@@ -40,7 +40,7 @@ stdenv.mkDerivation (finalAttrs: {
+@@ -48,7 +48,7 @@ stdenv.mkDerivation (finalAttrs: {
    src = fetchgit {
-     url = "https://repo.dec05eba.com/gpu-screen-recorder";
+     url = "https://repo.dec05eba.com/gpu-screen-recorder-ui";
      tag = finalAttrs.version;
--    hash = "sha256-/ggiKbzUNR1Ca/4MC1jzfrsDRhKpHCb//sAaytWcMtA=";
-+    hash = "sha256-RJyXi+foogRNQPlc1T6j+DygmIYSy/dqCCX2LO7iUCg=";
+-    hash = "sha256-YOzEkHt+to5WJyoAlVBMhnCKozZTD7BHNiQ73/ctvFw=";
++    hash = "sha256-6XbdOlGuXuvd7+5FDYRgkTV/1m+jAOuzle/mKJxPjnU=";
    };
  
-   postPatch = ''
-@@ -115,12 +115,12 @@ stdenv.mkDerivation (finalAttrs: {
-     # Upstream's NVENC patch expects the versions in subprojects/{ffmpeg,nv-codec-headers}.wrap
-     nv-codec-headers = nv-codec-headers-13.overrideAttrs (
-       final: _: {
--        version = "13.0.19.0";
-+        version = "13.1.15.0";
-         src = fetchFromGitHub {
-           owner = "FFmpeg";
-           repo = "nv-codec-headers";
-           tag = "n${final.version}";
--          hash = "sha256-nDlRBedssEiQ7WGtswFxER531jAcAmd1YA6a+pZc5gY=";
-+          hash = "sha256-Kr+V64F4cnfprTC9mUqClabGcH2iwWWT9wbqLbmKV4c=";
-         };
-       }
-     );
+   depsBuildBuild = [ pkg-config ];
