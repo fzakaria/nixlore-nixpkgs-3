@@ -1,17 +1,23 @@
-From: "Scrumplex" <Scrumplex@users.noreply.github.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openxr-loader: 1.1.65 -> 1.1.67
-Date: Wed, 30 Dec 2026 09:46:56 +0000
-Message-ID: <608423.r6558328747@nixpkgs.nixlore.dev>
-In-Reply-To: <608423@nixpkgs.nixlore.dev>
-References: <608423@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.flash-attn-4: 4.0.0.beta45 -> 4.0.0.beta46
+Date: Wed, 30 Dec 2026 09:47:00 +0000
+Message-ID: <609361.rc5096536781@nixpkgs.nixlore.dev>
+In-Reply-To: <609361.patch.4a460fc2798f@nixpkgs.nixlore.dev>
+References: <609361@nixpkgs.nixlore.dev> <609361.patch.4a460fc2798f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608423#pullrequestreview-6558328747
-X-GitHub-Login: Scrumplex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609361#discussion_r5096536781
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/python-modules/flash-attn-4/default.nix b/pkgs/development/python-modules/flash-attn-4/default.nix
+> @@ -21,7 +21,7 @@
+>  }:
+>  buildPythonPackage (finalAttrs: {
+>    pname = "flash-attn-4";
+> -  version = "4.0.0.beta45";
+> +  version = "4.0.0.beta46";
 
-Reviewed-by: Scrumplex <Scrumplex@users.noreply.github.com>
+no hash update ?
