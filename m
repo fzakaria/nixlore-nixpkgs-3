@@ -1,42 +1,15 @@
-From: "Sefa Eyeoglu" <contact@scrumplex.net>
+From: "toastal" <toastal@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] pounce: add NixOS test to passthru
-Date: Tue, 29 Dec 2026 12:05:27 +0000
-Message-ID: <608903.patch.655f4522aa50@nixpkgs.nixlore.dev>
-In-Reply-To: <608903@nixpkgs.nixlore.dev>
-References: <608903@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] fetchtorrent: add flatten argument for rqbit
+Date: Wed, 30 Dec 2026 18:28:15 +0000
+Message-ID: <432330.c8230622094@nixpkgs.nixlore.dev>
+In-Reply-To: <432330@nixpkgs.nixlore.dev>
+References: <432330@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608903/commits/655f4522aa5058c77d225697d5698c2df08cef60
-X-GitHub-Login: Scrumplex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432330#issuecomment-8230622094
+X-GitHub-Login: toastal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Sefa Eyeoglu <contact@scrumplex.net>
----
- pkgs/by-name/po/pounce/package.nix | 5 +++++
- 1 file changed, 5 insertions(+)
-
-diff --git a/pkgs/by-name/po/pounce/package.nix b/pkgs/by-name/po/pounce/package.nix
-index a75a20d04953..e0f96d43b675 100644
---- a/pkgs/by-name/po/pounce/package.nix
-+++ b/pkgs/by-name/po/pounce/package.nix
-@@ -2,6 +2,7 @@
-   lib,
-   stdenv,
-   libretls,
-+  nixosTests,
-   openssl,
-   fetchzip,
-   pkg-config,
-@@ -39,6 +40,10 @@ stdenv.mkDerivation (finalAttrs: {
-     "PREFIX=$(out)"
-   ];
- 
-+  passthru.tests = {
-+    nixos = nixosTests.pounce;
-+  };
-+
-   meta = {
-     homepage = "https://code.causal.agency/june/pounce";
-     description = "Simple multi-client TLS-only IRC bouncer";
+I actually have a use case for this. I want to be able to fetch a torrent & then seed it from the readonly store as is, as the the torrent is expected to be. Other fetchers have toggles to say keep the VCS directory. Unflattened keeps all those piece hash are ready to be served. This makes it easy to use a torrent in one’s Nix configuration without having a duplicate of another very large file on the system. Instead a daemon should be able to just be pointed to a `/nix/store/$HASH-the-torrent`.
