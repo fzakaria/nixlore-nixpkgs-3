@@ -1,15 +1,15 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "Br1ght0ne" <Br1ght0ne@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] upsies: 2026.10.14 -> 2026.11.30
-Date: Wed, 30 Dec 2026 00:58:35 +0000
-Message-ID: <600663.c8205464377@nixpkgs.nixlore.dev>
-In-Reply-To: <600663@nixpkgs.nixlore.dev>
-References: <600663@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ente-desktop: 1.7.27 -> 2.0.0
+Date: Wed, 30 Dec 2026 00:59:08 +0000
+Message-ID: <605720.merged.1798592348@nixpkgs.nixlore.dev>
+In-Reply-To: <605720@nixpkgs.nixlore.dev>
+References: <605720@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600663#issuecomment-8205464377
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605720
+X-GitHub-Login: Br1ght0ne
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/darwin-maintainers any chance one of y'all might know how this could have happened?
+Merged into master as d30782f03356b30152399654cb0095f4828af347.
