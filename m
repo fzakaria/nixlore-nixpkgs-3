@@ -1,53 +1,45 @@
-From: "toastal" <toastal@users.noreply.github.com>
+From: =?utf-8?q?=C2=B7=F0=90=91=91=F0=90=91=B4=F0=90=91=95=F0=90=91=91?= =?utf-8?q?=F0=90=91=A9=F0=90=91=A4?= <toastal@posteo.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/movim: move tests to systemd-nspawn
-Date: Wed, 30 Dec 2026 04:29:20 +0000
-Message-ID: <609273@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/movim: move to systemd-nspawn
+Date: Wed, 30 Dec 2026 04:29:21 +0000
+Message-ID: <609273.patch.dbce94337863@nixpkgs.nixlore.dev>
+In-Reply-To: <609273@nixpkgs.nixlore.dev>
+References: <609273@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609273
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609273/commits/dbce9433786368dad57dd151bb2657e7005acc98
 X-GitHub-Login: toastal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
-[^1]
-
-[^1]: Please consider [giving up MS GitHub](https://sfconservancy.org/GiveUpGitHub/) or offering a non-proprietary, non-US-corporate-controlled mirror for this free software project. I wish to delete this Microsoft account in the future, but I need more projects like this to support alternative methods to send patches & contribute.
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/609273
-base-commit: cb1c8c7a26b2a3a6447ce7804f65aa389b4e9322
+ nixos/tests/web-apps/movim/ejabberd-h2o.nix  | 2 +-
+ nixos/tests/web-apps/movim/prosody-nginx.nix | 2 +-
+ 2 files changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/nixos/tests/web-apps/movim/ejabberd-h2o.nix b/nixos/tests/web-apps/movim/ejabberd-h2o.nix
+index e6f4a83c1b2b..04a1b5dccab1 100644
+--- a/nixos/tests/web-apps/movim/ejabberd-h2o.nix
++++ b/nixos/tests/web-apps/movim/ejabberd-h2o.nix
+@@ -182,7 +182,7 @@ in
+     maintainers = with lib.maintainers; [ toastal ];
+   };
+ 
+-  nodes = {
++  containers = {
+     server =
+       { pkgs, ... }:
+       {
+diff --git a/nixos/tests/web-apps/movim/prosody-nginx.nix b/nixos/tests/web-apps/movim/prosody-nginx.nix
+index 65aa66f2676e..b917e7a0733f 100644
+--- a/nixos/tests/web-apps/movim/prosody-nginx.nix
++++ b/nixos/tests/web-apps/movim/prosody-nginx.nix
+@@ -23,7 +23,7 @@ in
+     maintainers = with lib.maintainers; [ toastal ];
+   };
+ 
+-  nodes = {
++  containers = {
+     server =
+       { pkgs, ... }:
+       {
