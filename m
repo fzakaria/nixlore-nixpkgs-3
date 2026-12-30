@@ -1,117 +1,50 @@
-From: "sempiternal-aurora" <78790545+sempiternal-aurora@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] calibre: 9.17.0 -> 9.19.0
-Date: Wed, 09 Dec 2026 06:20:44 +0000
-Message-ID: <599705.patch.6005b4f357d4@nixpkgs.nixlore.dev>
-In-Reply-To: <599705@nixpkgs.nixlore.dev>
-References: <599705@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] font-smc-raghumalayalamsans: use installFonts
+Date: Wed, 30 Dec 2026 22:59:16 +0000
+Message-ID: <609599@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599705/commits/6005b4f357d47209860f04b9e75677ea21b522a9
-X-GitHub-Login: sempiternal-aurora
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609599
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261230225916.KUlX2cEAmXnobGpLEXvvJ0jqA3LPMhHyAxcafzctU74@z>
 
-Add new dependency, refactor to use fetchDebianPatch, explicitly note what the
-extra number in the debian tag is, and use python3Packages now that 3.14 is the
-default
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
 ---
- pkgs/by-name/ca/calibre/package.nix | 41 +++++++++++++++++------------
- 1 file changed, 24 insertions(+), 17 deletions(-)
-
-diff --git a/pkgs/by-name/ca/calibre/package.nix b/pkgs/by-name/ca/calibre/package.nix
-index 9586d3b82814..a5fc4998d4a0 100644
---- a/pkgs/by-name/ca/calibre/package.nix
-+++ b/pkgs/by-name/ca/calibre/package.nix
-@@ -4,7 +4,7 @@
-   fetchurl,
-   cmake,
-   espeak-ng,
--  fetchpatch,
-+  fetchDebianPatch,
-   ffmpeg,
-   fontconfig,
-   hunspell,
-@@ -28,7 +28,7 @@
-   pkg-config,
-   podofo,
-   poppler-utils,
--  python314Packages,
-+  python3Packages,
-   qt6,
-   speechd-minimal,
-   sqlite,
-@@ -39,37 +39,37 @@
-   speechSupport ? true,
-   unrarSupport ? false,
- }:
--let
--  python3Packages = python314Packages; # Calibre 9.0+ requires python3.14+
--in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "calibre";
--  version = "9.17.0";
-+  version = "9.21.0";
- 
-   __structuredAttrs = true;
-   strictDeps = true;
- 
-   src = fetchurl {
-     url = "https://download.calibre-ebook.com/${finalAttrs.version}/calibre-${finalAttrs.version}.tar.xz";
--    hash = "sha256-B1B+qKzl+KD3aME6/beZrWhaY2wc29ixEWLdtBl0O+U=";
-+    hash = "sha256-dYpzDLV9yOTz4OCrNC5s2OEQKP22nQwloFGB4WAqzzM=";
-   };
- 
-   patches =
-     let
--      debian-source = "ds+_1.1.2-1";
--      debian-tag = "${finalAttrs.version}+${debian-source}";
-+      version = "${finalAttrs.version}+ds+~${podofo.version}";
-+      debianRevision = "3";
-     in
-     [
-       #  allow for plugin update check, but no calibre version check
--      (fetchpatch {
--        name = "0001-only-plugin-update-${debian-tag}.patch";
--        url = "https://github.com/debian-calibre/calibre/raw/refs/tags/debian/${debian-tag}/debian/patches/0001-only-plugin-update.patch";
--        hash = "sha256-2QhNf9CBxvoMiK9ZqBWnA/zdcIYpY+HGG0uguUZbinw=";
-+      (fetchDebianPatch {
-+        inherit (finalAttrs) pname;
-+        inherit version debianRevision;
-+        patch = "0001-only-plugin-update.patch";
-+        hash = "";
-       })
--      (fetchpatch {
--        name = "0007-Hardening-Qt-code-${debian-tag}.patch";
--        url = "https://github.com/debian-calibre/calibre/raw/refs/tags/debian/${debian-tag}/debian/patches/hardening/0007-Hardening-Qt-code.patch";
--        hash = "sha256-IMrk//WCn3rvriBuivnYrurRdLc7R7XBCpaWgHmMcHY=";
-+      (fetchDebianPatch {
-+        inherit (finalAttrs) pname;
-+        inherit version debianRevision;
-+        patch = "hardening/0007-Hardening-Qt-code.patch";
-+        name = "0007-Hardening-Qt-code.patch";
-+        hash = "";
-       })
-     ];
- 
-@@ -170,6 +170,7 @@ stdenv.mkDerivation (finalAttrs: {
-         jeepney
-         pycryptodome
-         xxhash
-+        kovidgoyal-langtool
-         # the following are distributed with calibre, but we use upstream instead
-         odfpy
-       ]
-@@ -207,6 +208,12 @@ stdenv.mkDerivation (finalAttrs: {
-     PIPER_TTS_DIR = "${lib.getBin piper-tts}/bin";
-   };
- 
-+  buildPhase = ''
-+    runHook preBuild
-+    python setup.py build
-+    runHook postBuild
-+  '';
-+
-   installPhase = ''
-     runHook preInstall
- 
+GitHub: https://github.com/NixOS/nixpkgs/pull/609599
+base-commit: 09234c1d25aa4e9e5e4c6a14f053b25b50afd774
