@@ -1,12 +1,12 @@
 From: "Anish Pallati" <i@anish.land>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 23/26] passless: fix build with rust 1.100
-Date: Wed, 30 Dec 2026 12:30:13 +0000
-Message-ID: <609411.patch.3c6ee141a73a@nixpkgs.nixlore.dev>
+Subject: [PATCH 24/26] ndg: fix missing zsh completion
+Date: Wed, 30 Dec 2026 12:30:14 +0000
+Message-ID: <609411.patch.e4262784ffd0@nixpkgs.nixlore.dev>
 In-Reply-To: <609411@nixpkgs.nixlore.dev>
 References: <609411@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609411/commits/3c6ee141a73a2cf4cdb10d111418e386dcd4bbc3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609411/commits/e4262784ffd047956dd7112a4fc746ec5c919712
 X-GitHub-Login: ap-1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,28 +14,21 @@ Content-Transfer-Encoding: 8bit
 
 Signed-off-by: Anish Pallati <i@anish.land>
 ---
- pkgs/by-name/pa/passless/package.nix | 7 ++++++-
- 1 file changed, 6 insertions(+), 1 deletion(-)
+ pkgs/by-name/nd/ndg/package.nix | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/pa/passless/package.nix b/pkgs/by-name/pa/passless/package.nix
-index 1e262ec1d87f..25aebf234299 100644
---- a/pkgs/by-name/pa/passless/package.nix
-+++ b/pkgs/by-name/pa/passless/package.nix
-@@ -34,11 +34,16 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     udev
-   ];
+diff --git a/pkgs/by-name/nd/ndg/package.nix b/pkgs/by-name/nd/ndg/package.nix
+index 5ece13d67cbd..f2b0fb05630b 100644
+--- a/pkgs/by-name/nd/ndg/package.nix
++++ b/pkgs/by-name/nd/ndg/package.nix
+@@ -45,7 +45,9 @@ rustPlatform.buildRustPackage (finalAttrs: {
+         ${emulator} $out/bin/xtask dist
  
-+  postPatch = ''
-+    substituteInPlace cmd/passless/tests/cli_integration.rs \
-+      --replace-fail 'let bin = passless_bin();' 'let bin = env!("CARGO_BIN_EXE_passless");'
-+  '';
-+
-   postInstall = ''
-     mkdir -p $out/etc/udev/rules.d
-     install -Dm644 contrib/udev/* $out/etc/udev/rules.d
- 
--    export COMPLETIONS="target/${stdenv.targetPlatform.config}/$cargoBuildType/build/passless-rs-*/out/completions"
-+    export COMPLETIONS="target/${stdenv.targetPlatform.config}/$cargoBuildType/build/passless-rs/*/out/completions"
- 
-     installShellCompletion --cmd passless \
-       --bash $COMPLETIONS/passless.bash \
+         installManPage dist/man/*
+-        installShellCompletion --cmd ${finalAttrs.meta.mainProgram} dist/completions/*.{bash,fish,zsh}
++        installShellCompletion --cmd ${finalAttrs.meta.mainProgram} \
++          dist/completions/ndg.{bash,fish} \
++          --zsh dist/completions/_ndg
+       ''
+     )
+     + ''
