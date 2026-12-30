@@ -1,12 +1,12 @@
 From: "jack" <jack@non.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] nixos/rktpb: init module
-Date: Wed, 30 Dec 2026 09:28:52 +0000
-Message-ID: <609355.patch.06ae49bb10c1@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] nixos/tests/rktpb: init
+Date: Wed, 30 Dec 2026 09:28:53 +0000
+Message-ID: <609355.patch.5ca84cc7d3b4@nixpkgs.nixlore.dev>
 In-Reply-To: <609355@nixpkgs.nixlore.dev>
 References: <609355@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609355/commits/06ae49bb10c1c662b3cb1de9a1281ac05ff69595
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609355/commits/5ca84cc7d3b406dfa27e79e3fc8d2e282e1a17b3
 X-GitHub-Login: JackeyDragon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,131 +14,95 @@ Content-Transfer-Encoding: 8bit
 
 Assisted-by: OpenCode (OpenAI GPT-6.3 Astra)
 ---
- .../manual/release-notes/rl-2705.section.md   |  2 +
- nixos/modules/module-list.nix                 |  1 +
- nixos/modules/services/web-apps/rktpb.nix     | 91 +++++++++++++++++++
- 3 files changed, 94 insertions(+)
- create mode 100644 nixos/modules/services/web-apps/rktpb.nix
+ nixos/tests/all-tests.nix         |  1 +
+ nixos/tests/rktpb.nix             | 45 +++++++++++++++++++++++++++++++
+ pkgs/by-name/rk/rktpb/package.nix |  5 ++++
+ 3 files changed, 51 insertions(+)
+ create mode 100644 nixos/tests/rktpb.nix
 
-diff --git a/nixos/doc/manual/release-notes/rl-2705.section.md b/nixos/doc/manual/release-notes/rl-2705.section.md
-index 07db879c92e4..c35f771fb71a 100644
---- a/nixos/doc/manual/release-notes/rl-2705.section.md
-+++ b/nixos/doc/manual/release-notes/rl-2705.section.md
-@@ -30,6 +30,8 @@
- 
- - [makima](https://github.com/cyber-sushi/makima), a daemon to remap keyboards, mice, controllers and tablets. Available as [services.makima](#opt-services.makima.enable).
- 
-+- [rktpb](https://github.com/SergioBenitez/rktpb), a self-hosted pastebin powered by Rocket. Available as [services.rktpb](#opt-services.rktpb.enable).
-+
- ## Backward Incompatibilities {#sec-release-27.05-incompatibilities}
- 
- <!-- To avoid merge conflicts, consider adding your item at an arbitrary place in the list instead. -->
-diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
-index 27a7e6fa98b7..60e260b079aa 100644
---- a/nixos/modules/module-list.nix
-+++ b/nixos/modules/module-list.nix
-@@ -1880,6 +1880,7 @@
-   ./services/web-apps/remark42.nix
-   ./services/web-apps/reposilite.nix
-   ./services/web-apps/rimgo.nix
-+  ./services/web-apps/rktpb.nix
-   ./services/web-apps/romm.nix
-   ./services/web-apps/rss-bridge.nix
-   ./services/web-apps/rsshub.nix
-diff --git a/nixos/modules/services/web-apps/rktpb.nix b/nixos/modules/services/web-apps/rktpb.nix
+diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
+index 7a49c26188bd..8dfa3a8c72b5 100644
+--- a/nixos/tests/all-tests.nix
++++ b/nixos/tests/all-tests.nix
+@@ -1661,6 +1661,7 @@ in
+     ];
+     rancherDistro = "rke2";
+   };
++  rktpb = runTest ./rktpb.nix;
+   rkvm = handleTest ./rkvm { };
+   rmfakecloud = runTest ./rmfakecloud.nix;
+   rnsd = runTest ./networking/rnsd.nix;
+diff --git a/nixos/tests/rktpb.nix b/nixos/tests/rktpb.nix
 new file mode 100644
-index 000000000000..a7fc5c02292d
+index 000000000000..89908c97a663
 --- /dev/null
-+++ b/nixos/modules/services/web-apps/rktpb.nix
-@@ -0,0 +1,91 @@
++++ b/nixos/tests/rktpb.nix
+@@ -0,0 +1,45 @@
++{ lib, ... }:
++
 +{
-+  pkgs,
-+  config,
-+  lib,
-+  ...
-+}:
-+let
-+  cfg = config.services.rktpb;
-+  uploadDir = "/var/lib/rktpb";
-+  defaultPort = 6900;
-+  defaultIp = "127.0.0.1";
-+  defaultUrl = "http://127.0.0.1:6900";
-+in
-+{
++  name = "rktpb";
 +  meta.maintainers = with lib.maintainers; [ JackeyDragon ];
 +
-+  options.services.rktpb = {
-+    enable = lib.mkEnableOption "the rktpb pastebin service";
-+
-+    ip = lib.mkOption {
-+      type = lib.types.str;
-+      default = defaultIp;
-+      description = "IP address on which rktpb listens. Defaults to ${defaultIp}.";
-+    };
-+
-+    port = lib.mkOption {
-+      type = lib.types.port;
-+      default = defaultPort;
-+      description = "Port on which rktpb listens. Defaults to ${toString defaultPort}.";
-+    };
-+
-+    url = lib.mkOption {
-+      type = lib.types.str;
-+      default = defaultUrl;
-+      description = ''
-+        Public URL used to generate paste links. Defaults to ${defaultUrl}.
-+        Changing `services.rktpb.port` does not update this URL automatically.
-+        Set it to the address and port clients use to reach the service.
-+      '';
-+    };
-+
-+    openFirewall = lib.mkOption {
-+      type = lib.types.bool;
-+      default = false;
-+      description = "Whether to open the configured TCP port in the firewall.";
-+    };
-+
-+    package = lib.mkPackageOption pkgs "rktpb" { };
++  nodes.machine = {
++    services.rktpb.enable = true;
 +  };
 +
-+  config = lib.mkIf cfg.enable {
-+    networking.firewall.allowedTCPPorts = if cfg.openFirewall then [ cfg.port ] else [ ];
++  testScript = ''
++    machine.wait_for_unit("rktpb.service")
++    machine.wait_for_open_port(6900)
 +
-+    systemd.services.rktpb = {
-+      description = "rktpb service";
-+      wantedBy = [ "multi-user.target" ];
++    with subtest("Homepage"):
++        machine.succeed("curl -fsS http://127.0.0.1:6900/")
 +
-+      environment = {
-+        PASTE_ADDRESS = cfg.ip;
-+        PASTE_PORT = lib.toString cfg.port;
-+        PASTE_SERVER_URL = cfg.url;
-+        PASTE_UPLOAD_DIR = uploadDir;
++    with subtest("Web interface"):
++        machine.succeed("curl -fsS http://127.0.0.1:6900/web")
 +
-+        PASTE_ID_LENGTH = "8";
-+        PASTE_MAX_AGE = "30 days";
-+        PASTE_CLI_COLORS = "false";
-+      };
++    with subtest("Create paste"):
++        url = machine.succeed(
++            "curl -fsS --data-binary 'ma boiiiiiiiii' http://127.0.0.1:6900/"
++        ).strip()
++        assert url.startswith("http://127.0.0.1:6900/")
 +
-+      after = [ "network-online.target" ];
-+      wants = [ "network-online.target" ];
++    with subtest("Retrieve paste"):
++        content = machine.succeed(f"curl -fsS {url}")
++        assert content == "ma boiiiiiiiii"
 +
-+      serviceConfig = {
-+        ExecStart = lib.getExe cfg.package;
-+        WorkingDirectory = "${cfg.package}/share/rktpb";
++    with subtest("Persistence"):
++        machine.succeed("systemctl restart rktpb.service")
++        machine.wait_for_unit("rktpb.service")
++        machine.wait_for_open_port(6900)
++        content = machine.succeed(f"curl -fsS {url}")
++        assert content == "ma boiiiiiiiii"
 +
-+        DynamicUser = true;
-+        StateDirectory = "rktpb";
-+        StateDirectoryMode = "0700";
-+        UMask = "0077";
-+
-+        Restart = "on-failure";
-+        RestartSec = "5s";
-+
-+        NoNewPrivileges = true;
-+        ProtectSystem = "strict";
-+        ProtectHome = true;
-+        PrivateTmp = true;
-+      };
-+    };
-+  };
++    with subtest("Delete paste"):
++        machine.succeed(f"curl -fsS -X DELETE {url}")
++        status = machine.succeed(
++            f"curl -sS -o /dev/null -w '%{{http_code}}' {url}"
++        )
++        assert status == "404"
++  '';
 +}
+diff --git a/pkgs/by-name/rk/rktpb/package.nix b/pkgs/by-name/rk/rktpb/package.nix
+index 720c195967f5..e73b1918e600 100644
+--- a/pkgs/by-name/rk/rktpb/package.nix
++++ b/pkgs/by-name/rk/rktpb/package.nix
+@@ -4,6 +4,7 @@
+   fetchFromGitHub,
+   pkg-config,
+   oniguruma,
++  nixosTests,
+ }:
+ 
+ rustPlatform.buildRustPackage {
+@@ -30,6 +31,10 @@ rustPlatform.buildRustPackage {
+   '';
+   cargoLock.lockFile = ./Cargo.lock;
+ 
++  passthru.tests = {
++    inherit (nixosTests) rktpb;
++  };
++
+   meta = {
+     description = "Rocket Powered Pastebin";
+     homepage = "https://github.com/SergioBenitez/rktpb";
