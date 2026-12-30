@@ -1,15 +1,17 @@
-From: "arduinohatesme" <arduinohatesme@users.noreply.github.com>
+From: "mattchrist" <mattchrist@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] Merge branch 'NixOS:master' into master
-Date: Wed, 30 Dec 2026 17:19:55 +0000
-Message-ID: <609509.patch.eed02d1e4da9@nixpkgs.nixlore.dev>
-In-Reply-To: <609509@nixpkgs.nixlore.dev>
-References: <609509@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] nixos/freshrss: add Apache and OIDC support
+Date: Wed, 30 Dec 2026 17:20:26 +0000
+Message-ID: <595963.r6563843414@nixpkgs.nixlore.dev>
+In-Reply-To: <595963@nixpkgs.nixlore.dev>
+References: <595963@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609509/commits/eed02d1e4da991238b3e7747a463ccb5ce30520d
-X-GitHub-Login: arduinohatesme
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595963#pullrequestreview-6563843414
+X-GitHub-Login: mattchrist
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit eed02d1e4da991238b3e7747a463ccb5ce30520d is a merge and has no patch of its own.]
+Approved.
+
+Reviewed-by: mattchrist <mattchrist@users.noreply.github.com>
