@@ -1,38 +1,85 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] fuzzel: 1.15.0 -> 1.15.1
-Date: Wed, 30 Dec 2026 19:44:40 +0000
-Message-ID: <609550.patch.9447df2c6539@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] cve-mcp-server: init at 0.2.0
+Date: Wed, 30 Dec 2026 19:44:41 +0000
+Message-ID: <609550.patch.f575e53feb10@nixpkgs.nixlore.dev>
 In-Reply-To: <609550@nixpkgs.nixlore.dev>
 References: <609550@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609550/commits/9447df2c653966d44d1e90376ed8ef5bc765388d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609550/commits/f575e53feb10b3cb2d60b101c88df2f4ed82c25b
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/fu/fuzzel/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+MCP server giving Claude security intelligence tools across multiple
+sources
 
-diff --git a/pkgs/by-name/fu/fuzzel/package.nix b/pkgs/by-name/fu/fuzzel/package.nix
-index 300305cfaf3d..3f8e3723e17f 100644
---- a/pkgs/by-name/fu/fuzzel/package.nix
-+++ b/pkgs/by-name/fu/fuzzel/package.nix
-@@ -28,13 +28,13 @@ assert (svgSupport && svgBackend == "nanosvg") -> enableCairo;
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "fuzzel";
--  version = "1.15.0";
-+  version = "1.15.1";
- 
-   src = fetchFromCodeberg {
-     owner = "dnkl";
-     repo = "fuzzel";
-     rev = finalAttrs.version;
--    hash = "sha256-krlBdIu/WhIep5YyhkGiq0csb/Z2bf6sQWTxqOP1j14=";
-+    hash = "sha256-BtA5w2sNHMs7wPVrQgWJupwDflmaqPMYxwif4mXItyM=";
-   };
- 
-   depsBuildBuild = [
+https://github.com/mukul975/cve-mcp-server
+---
+ pkgs/by-name/cv/cve-mcp-server/package.nix | 56 ++++++++++++++++++++++
+ 1 file changed, 56 insertions(+)
+ create mode 100644 pkgs/by-name/cv/cve-mcp-server/package.nix
+
+diff --git a/pkgs/by-name/cv/cve-mcp-server/package.nix b/pkgs/by-name/cv/cve-mcp-server/package.nix
+new file mode 100644
+index 000000000000..83f0a19a063c
+--- /dev/null
++++ b/pkgs/by-name/cv/cve-mcp-server/package.nix
+@@ -0,0 +1,56 @@
++{
++  lib,
++  python3Packages,
++  fetchFromGitHub,
++  nix-update-script,
++}:
++
++python3Packages.buildPythonApplication (finalAttrs: {
++  pname = "cve-mcp-server";
++  version = "0.2.0";
++  pyproject = true;
++
++  src = fetchFromGitHub {
++    owner = "mukul975";
++    repo = "cve-mcp-server";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-PoPSveI3bgsTVn2WS4LlSMBan3YZfsr1agUlEeFMrAo=";
++  };
++
++  build-system = with python3Packages; [ hatchling ];
++
++  dependencies = with python3Packages; [
++    aiosqlite
++    cvss
++    defusedxml
++    httpx
++    mcp_1
++    pydantic
++    pydantic-settings
++    python-dotenv
++  ];
++
++  nativeCheckInputs = with python3Packages; [
++    anyio
++    pytestCheckHook
++    pytest-asyncio
++    pytest-httpx
++    respx
++  ];
++
++  disabledTestPaths = [
++    # Tests require network access
++    "tests/test_tools.py"
++  ];
++
++  passthru.updateScript = nix-update-script { };
++
++  meta = {
++    description = "MCP server giving Claude security intelligence tools across multiple sources";
++    homepage = "https://github.com/mukul975/cve-mcp-server";
++    changelog = "https://github.com/mukul975/cve-mcp-server/blob/${finalAttrs.src.rev}/CHANGELOG.md";
++    license = lib.licenses.asl20;
++    maintainers = with lib.maintainers; [ fab ];
++    mainProgram = "cve-mcp";
++  };
++})
