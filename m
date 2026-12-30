@@ -1,84 +1,55 @@
-From: "dish" <pyrox@pyrox.dev>
+From: "taranarmo" <taranarmo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] linuxPackages.xone: 0.6.0 -> 0.6.2, add changelog link
-Date: Thu, 31 Dec 2026 00:35:01 +0000
-Message-ID: <609642.patch.31ca6419cb78@nixpkgs.nixlore.dev>
-In-Reply-To: <609642@nixpkgs.nixlore.dev>
-References: <609642@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] julia: move full testsuite to passthru.tests and bound build/test resources
+Date: Wed, 30 Dec 2026 20:43:44 +0000
+Message-ID: <609567@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609642/commits/31ca6419cb7872eb28fa33c29a54e42c7d09f8e5
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609567
+X-GitHub-Login: taranarmo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261230204344.4NJ43lbMhSkgWUsaDsfDl9rlKiVZ6CDJBtPcBFXxEjg@z>
 
-https://github.com/dlundqvist/xone/releases/tag/v0.6.1
-https://github.com/dlundqvist/xone/releases/tag/v0.6.2
+Improves Julia source build times, determinism, and memory usage on CI runners (e.g. 16 GiB GitHub Actions runners):
 
-Changelog link allows r-ryantm to auto-link changelogs when updating
+- move the full `runtests.jl` suite from `installCheckPhase` to `passthru.tests.testsuite` and keep a fast smoke check in `installCheckPhase` (enabled on all platforms including Darwin)
+- bound `passthru.tests.testsuite` workers to `NIX_BUILD_CORES` via `JULIA_CPU_THREADS` and set `JULIA_TEST_MAXRSS_MB=2048`
+- bound sysimage build memory usage with `JULIA_IMAGE_THREADS` (`1` on aarch64, `2` elsewhere) and `JULIA_SYSIMG_BUILD_FLAGS=--heap-size-hint=1000M` on aarch64 to avoid OOM kills during `sysbase-o.a` on 16 GiB aarch64 builders
 
-Patch prevents build failures specifically on kernel 6.6
+## Things done
 
-(cherry picked from commit 2bcc7c5db7f288a7cef90900cbd4b399cfb37fc7)
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://nixos.org/manual/nixos/unstable/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
 ---
- pkgs/os-specific/linux/xone/default.nix     | 12 ++++++++++--
- pkgs/os-specific/linux/xone/linux-6.6.patch | 13 +++++++++++++
- 2 files changed, 23 insertions(+), 2 deletions(-)
- create mode 100644 pkgs/os-specific/linux/xone/linux-6.6.patch
-
-diff --git a/pkgs/os-specific/linux/xone/default.nix b/pkgs/os-specific/linux/xone/default.nix
-index e56a1b86d8f7..163516390003 100644
---- a/pkgs/os-specific/linux/xone/default.nix
-+++ b/pkgs/os-specific/linux/xone/default.nix
-@@ -7,15 +7,22 @@
- }:
- stdenv.mkDerivation (finalAttrs: {
-   pname = "xone";
--  version = "0.6.0";
-+  version = "0.6.2";
- 
-   src = fetchFromGitHub {
-     owner = "dlundqvist";
-     repo = "xone";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-arvxHaUL+yWB49eBUOlB4JUhpAFCTSdx5QsLqLl7VkY=";
-+    hash = "sha256-rBGXDXx3PkuN+qSsl/oWJrqsdaUtoxowxe4OB6w3hFw=";
-   };
- 
-+  # The existing version guard catches our kernel 6.6 builds, and this fixes it
-+  # The error:
-+  # /build/source/transport/dongle.c:2288:10: error: 'struct usb_driver' has no member named 'drvwrap'
-+  patches = lib.optionals (lib.versionOlder kernel.version "6.8") [
-+    ./linux-6.6.patch
-+  ];
-+
-   setSourceRoot = ''
-     export sourceRoot=$(pwd)/${finalAttrs.src.name}
-   '';
-@@ -35,6 +42,7 @@ stdenv.mkDerivation (finalAttrs: {
-   installTargets = [ "modules_install" ];
- 
-   meta = {
-+    changelog = "https://github.com/dlundqvist/xone/releases/tag/${finalAttrs.src.tag}";
-     description = "Linux kernel driver for Xbox One and Xbox Series X|S accessories";
-     homepage = "https://github.com/dlundqvist/xone";
-     license = lib.licenses.gpl2Plus;
-diff --git a/pkgs/os-specific/linux/xone/linux-6.6.patch b/pkgs/os-specific/linux/xone/linux-6.6.patch
-new file mode 100644
-index 000000000000..8bf9f85feefb
---- /dev/null
-+++ b/pkgs/os-specific/linux/xone/linux-6.6.patch
-@@ -0,0 +1,13 @@
-+diff --git i/transport/dongle.c w/transport/dongle.c
-+index 156dec2..93682d7 100644
-+--- i/transport/dongle.c
-++++ w/transport/dongle.c
-+@@ -2284,7 +2284,7 @@ static struct usb_driver xone_dongle_driver = {
-+ 	.resume = xone_dongle_resume,
-+ 	.reset_resume = xone_dongle_reset_resume,
-+ 
-+-#if LINUX_VERSION_CODE < KERNEL_VERSION(6, 8, 0)
-++#if LINUX_VERSION_CODE < KERNEL_VERSION(6, 6, 0)
-+ 	.drvwrap.driver.shutdown = xone_dongle_shutdown,
-+ #elif LINUX_VERSION_CODE < KERNEL_VERSION(6, 11, 0)
-+ 	.driver.shutdown = xone_dongle_shutdown,
+GitHub: https://github.com/NixOS/nixpkgs/pull/609567
+base-commit: 01e48b64bf646583fa0dce322ba22aa6be966032
