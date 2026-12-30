@@ -1,30 +1,15 @@
-From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
+From: "arduinohatesme" <arduinohatesme@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openssl: add FIPS feature for openssl
-Date: Fri, 09 Oct 2026 23:11:10 +0000
-Message-ID: <571493.rc4235300034@nixpkgs.nixlore.dev>
-In-Reply-To: <571493.patch.f615d60299c4@nixpkgs.nixlore.dev>
-References: <571493@nixpkgs.nixlore.dev> <571493.patch.f615d60299c4@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins.quickshell-completions-nvim: init at 0-unstable-2026-04-11
+Date: Wed, 30 Dec 2026 17:18:18 +0000
+Message-ID: <609241.closed.1798651098@nixpkgs.nixlore.dev>
+In-Reply-To: <609241@nixpkgs.nixlore.dev>
+References: <609241@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571493#discussion_r4235300034
-X-GitHub-Login: ShamrockLee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609241
+X-GitHub-Login: arduinohatesme
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261009231110.RfzuAxuMt7R9mXbxKkFRXM_qJgcU3e4SOgzmmKdWNgQ@z>
 
-> diff --git a/pkgs/development/libraries/openssl/default.nix b/pkgs/development/libraries/openssl/default.nix
-> @@ -375,6 +415,11 @@ let
-> [...]
-> +        ''
-> +        + lib.optionalString enableFIPS ''
-> +          OPENSSL_CONF=/dev/null $bin/bin/openssl fipsinstall \
-> +            -out $etc/etc/ssl/fipsmodule.cnf \
-> +            -module $out/lib/ossl-modules/fips.so
->          '';
->  
->        passthru.tests.pkg-config = testers.testMetaPkgConfig finalAttrs.finalPackage;
-
-Could we add the openssl packages with FIPS to `passthru.tests`? I would like to be sure that they at least build successfully.
-
-(I'm unfamiliar with the tooling around FIPS. You could also incorporate it with the checks here or in future changes.)
+Closed without merging.
