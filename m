@@ -1,19 +1,17 @@
-From: "imincik" <imincik@users.noreply.github.com>
+From: "anund" <anund@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pgp-dump: init at 0.3.0
-Date: Wed, 30 Dec 2026 09:13:08 +0000
-Message-ID: <609334.r6557893114@nixpkgs.nixlore.dev>
-In-Reply-To: <609334@nixpkgs.nixlore.dev>
-References: <609334@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rocmPackages_7.migraphx: namespace TensorFlow protobuf descriptors
+Date: Wed, 30 Dec 2026 09:13:22 +0000
+Message-ID: <604847.r6557895457@nixpkgs.nixlore.dev>
+In-Reply-To: <604847@nixpkgs.nixlore.dev>
+References: <604847@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609334#pullrequestreview-6557893114
-X-GitHub-Login: imincik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604847#pullrequestreview-6557895457
+X-GitHub-Login: anund
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Changes requested.
 
-Thanks, looks good.
-
-Reviewed-by: imincik <imincik@users.noreply.github.com>
+Looks like this change is similar to https://github.com/ROCm/AMDMIGraphX/pull/5333 upstream. Please identify if that PR fixes your issue or is still missing something.
