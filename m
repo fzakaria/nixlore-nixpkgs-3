@@ -1,23 +1,18 @@
-From: "r-vdp" <r-vdp@users.noreply.github.com>
+From: "PatrickShaw" <PatrickShaw@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nixos/etc: Deterministic NixOS rw-etc mount ordering
-Date: Wed, 30 Dec 2026 12:59:45 +0000
-Message-ID: <570131.r6560530724@nixpkgs.nixlore.dev>
+Date: Wed, 30 Dec 2026 23:33:12 +0000
+Message-ID: <570131.c8238103359@nixpkgs.nixlore.dev>
 In-Reply-To: <570131@nixpkgs.nixlore.dev>
 References: <570131@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570131#pullrequestreview-6560530724
-X-GitHub-Login: r-vdp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570131#issuecomment-8238103359
+X-GitHub-Login: PatrickShaw
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261230125945.OQPj0MEFX-Rw9S8RTY6C3Gnu84k2o2wLDH3CHGdJTFs@z>
+Message-ID: <20261230233312.PQGKqLZXvAtYyFmAzzeN2hfngKz106TGmqXkt-nFJwI@z>
 
-Approved.
+> we should probably add /.rw-etc to pathsNeededForBoot
 
-LGTM.
-
-The only thing I was thinking, is that we should probably add `/.rw-etc` to `pathsNeededForBoot` in `nixos/lib/utils.nix`, next to `/etc`, to make sure that it always gets mounted in initrd if it exists.
-Could you add that as a separate commit?
-
-Reviewed-by: r-vdp <r-vdp@users.noreply.github.com>
+Ah true - I've got it declared in my own config which and the test anyway and the fix wouldn't work without it anyway. Will make that commit 👍
