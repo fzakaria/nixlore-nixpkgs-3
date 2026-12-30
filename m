@@ -1,21 +1,17 @@
-From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
+From: "keenanweaver" <keenanweaver@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: documentation: General advice on handling package name conflicts
-Date: Wed, 30 Dec 2026 03:22:21 +0000
-Message-ID: <443984.c8208518549@nixpkgs.nixlore.dev>
-In-Reply-To: <443984@nixpkgs.nixlore.dev>
-References: <443984@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] epic-games-launcher: 0.136.1 -> 0.139.0
+Date: Wed, 30 Dec 2026 03:22:29 +0000
+Message-ID: <608211.r6554849520@nixpkgs.nixlore.dev>
+In-Reply-To: <608211@nixpkgs.nixlore.dev>
+References: <608211@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/443984#issuecomment-8208518549
-X-GitHub-Login: eclairevoyant
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608211#pullrequestreview-6554849520
+X-GitHub-Login: keenanweaver
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-There's always the disgustingly verbose way that go handles it: (host-owner-repo)
+Approved.
 
-If we omitted host and put the repo first, that'd be e.g. `lux_iawia002` and `lux_lumen-oss`
-Not particularly descriptive names, but at least they're differentiable.
-
-
-What do other distros do, by the way?
+Reviewed-by: keenanweaver <keenanweaver@users.noreply.github.com>
