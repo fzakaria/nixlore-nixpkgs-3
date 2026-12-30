@@ -1,12 +1,12 @@
 From: "Keenan Weaver" <keenanweaver@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/6] gearlynx: init at 1.2.43
-Date: Wed, 30 Dec 2026 18:26:28 +0000
-Message-ID: <609523.patch.2af61c40a1dd@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/6] gearsystem: init at 3.9.28
+Date: Wed, 30 Dec 2026 18:26:29 +0000
+Message-ID: <609523.patch.b8272731328e@nixpkgs.nixlore.dev>
 In-Reply-To: <609523@nixpkgs.nixlore.dev>
 References: <609523@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609523/commits/2af61c40a1dd328476aff86e2583d7506ec8145c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609523/commits/b8272731328e38cffae5c7ccd5e9dacfe1989a6c
 X-GitHub-Login: keenanweaver
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,16 +14,16 @@ Content-Transfer-Encoding: 8bit
 
 Assisted-by: Claude Code (Claude Opus 5.6)
 ---
- pkgs/by-name/ge/gearlynx/package.nix | 96 ++++++++++++++++++++++++++++
- 1 file changed, 96 insertions(+)
- create mode 100644 pkgs/by-name/ge/gearlynx/package.nix
+ pkgs/by-name/ge/gearsystem/package.nix | 101 +++++++++++++++++++++++++
+ 1 file changed, 101 insertions(+)
+ create mode 100644 pkgs/by-name/ge/gearsystem/package.nix
 
-diff --git a/pkgs/by-name/ge/gearlynx/package.nix b/pkgs/by-name/ge/gearlynx/package.nix
+diff --git a/pkgs/by-name/ge/gearsystem/package.nix b/pkgs/by-name/ge/gearsystem/package.nix
 new file mode 100644
-index 000000000000..52466b574f81
+index 000000000000..57adaf4185b4
 --- /dev/null
-+++ b/pkgs/by-name/ge/gearlynx/package.nix
-@@ -0,0 +1,96 @@
++++ b/pkgs/by-name/ge/gearsystem/package.nix
+@@ -0,0 +1,101 @@
 +{
 +  lib,
 +  stdenv,
@@ -38,22 +38,22 @@ index 000000000000..52466b574f81
 +}:
 +
 +stdenv.mkDerivation (finalAttrs: {
-+  pname = "gearlynx";
-+  version = "1.2.43";
++  pname = "gearsystem";
++  version = "3.9.28";
 +
 +  __structuredAttrs = true;
 +  strictDeps = true;
 +
 +  src = fetchFromGitHub {
 +    owner = "drhelius";
-+    repo = "Gearlynx";
++    repo = "Gearsystem";
 +    tag = finalAttrs.version;
-+    hash = "sha256-38g8CEDfqtMZeqWIWW0GMCUiZbWktFyZ57Bq+s14vQ4=";
++    hash = "sha256-VIOFtK6+UN070urnJ09+s1mcWyYviwf855h33ZB/NmY=";
 +  };
 +
 +  postPatch = ''
-+    substituteInPlace platforms/linux/debian/gearlynx.desktop \
-+      --replace-fail /usr/games/gearlynx gearlynx
++    substituteInPlace platforms/linux/debian/gearsystem.desktop \
++      --replace-fail /usr/games/gearsystem gearsystem
 +  '';
 +
 +  nativeBuildInputs = [
@@ -76,28 +76,28 @@ index 000000000000..52466b574f81
 +    runHook preInstall
 +  ''
 +  + lib.optionalString stdenv.hostPlatform.isLinux ''
-+    install -Dm755 platforms/linux/gearlynx -t $out/lib/gearlynx
-+    install -Dm644 platforms/shared/gamecontrollerdb.txt -t $out/lib/gearlynx
-+    cp -r platforms/shared/desktop/shaders $out/lib/gearlynx/
-+    mkdir -p $out/lib/gearlynx/mcp $out/bin
-+    cp -r platforms/shared/desktop/mcp/resources $out/lib/gearlynx/mcp/
-+    ln -s ../lib/gearlynx/gearlynx $out/bin/gearlynx
++    install -Dm755 platforms/linux/gearsystem -t $out/lib/gearsystem
++    install -Dm644 platforms/shared/gamecontrollerdb.txt -t $out/lib/gearsystem
++    cp -r platforms/shared/desktop/shaders $out/lib/gearsystem/
++    mkdir -p $out/lib/gearsystem/mcp $out/bin
++    cp -r platforms/shared/desktop/mcp/resources $out/lib/gearsystem/mcp/
++    ln -s ../lib/gearsystem/gearsystem $out/bin/gearsystem
 +
-+    install -Dm644 platforms/linux/debian/gearlynx.desktop -t $out/share/applications
-+    install -Dm644 platforms/linux/debian/gearlynx.xml -t $out/share/mime/packages
++    install -Dm644 platforms/linux/debian/gearsystem.desktop -t $out/share/applications
++    install -Dm644 platforms/linux/debian/gearsystem.xml -t $out/share/mime/packages
 +    for size in 16 24 32 48 64 128 256 512; do
-+      install -Dm644 platforms/shared/desktop/icons/gearlynx-$size.png \
-+        $out/share/icons/hicolor/''${size}x''${size}/apps/gearlynx.png
++      install -Dm644 platforms/shared/desktop/icons/gearsystem-$size.png \
++        $out/share/icons/hicolor/''${size}x''${size}/apps/gearsystem.png
 +    done
 +  ''
 +  + lib.optionalString stdenv.hostPlatform.isDarwin ''
 +    make "''${makeFlags[@]}" bundle
 +    mkdir -p $out/Applications
-+    cp -r platforms/macos/Gearlynx.app $out/Applications/
-+    makeWrapper $out/Applications/Gearlynx.app/Contents/MacOS/gearlynx $out/bin/gearlynx
++    cp -r platforms/macos/Gearsystem.app $out/Applications/
++    makeWrapper $out/Applications/Gearsystem.app/Contents/MacOS/gearsystem $out/bin/gearsystem
 +  ''
 +  + ''
-+    installManPage platforms/linux/debian/gearlynx.6
++    installManPage platforms/linux/debian/gearsystem.6
 +
 +    runHook postInstall
 +  '';
@@ -110,13 +110,18 @@ index 000000000000..52466b574f81
 +  passthru.updateScript = nix-update-script { };
 +
 +  meta = {
-+    description = "Atari Lynx emulator and debugger";
-+    homepage = "https://github.com/drhelius/Gearlynx";
-+    changelog = "https://github.com/drhelius/Gearlynx/releases/tag/${finalAttrs.src.tag}";
-+    license = lib.licenses.gpl3Plus;
++    description = "Sega Master System, Game Gear and SG-1000 emulator and debugger";
++    homepage = "https://github.com/drhelius/Gearsystem";
++    changelog = "https://github.com/drhelius/Gearsystem/releases/tag/${finalAttrs.src.tag}";
++    license =
++      with lib.licenses;
++      AND [
++        gpl3Plus
++        unfreeRedistributable
++      ];
 +    maintainers = with lib.maintainers; [ keenanweaver ];
 +    platforms = lib.platforms.linux ++ lib.platforms.darwin;
-+    mainProgram = "gearlynx";
-+    mainDarwinApp = "Gearlynx.app";
++    mainProgram = "gearsystem";
++    mainDarwinApp = "Gearsystem.app";
 +  };
 +})
