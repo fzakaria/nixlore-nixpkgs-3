@@ -1,66 +1,27 @@
-From: "phanirithvij" <phanirithvij@users.noreply.github.com>
+From: "theCapypara" <theCapypara@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mailpit: 1.34.1 -> 1.35.1
+Subject: Re: [PATCH 0/1] google-lighthouse: 13.9.0 -> 13.9.1
 Date: Wed, 30 Dec 2026 09:20:58 +0000
-Message-ID: <600965.c8216267858@nixpkgs.nixlore.dev>
-In-Reply-To: <600965@nixpkgs.nixlore.dev>
-References: <600965@nixpkgs.nixlore.dev>
+Message-ID: <609268.c8216267633@nixpkgs.nixlore.dev>
+In-Reply-To: <609268@nixpkgs.nixlore.dev>
+References: <609268@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600965#issuecomment-8216267858
-X-GitHub-Login: phanirithvij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609268#issuecomment-8216267633
+X-GitHub-Login: theCapypara
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `npb` result for [#600965](https://github.com/NixOS/nixpkgs/pull/600965)
+## `nixpkgs-review` result
 
-Logs: https://github.com/phanirithvij/nixpkgs-review-gha/actions/runs/52717918484/attempts/1
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-#### [`npb`](https://github.com/samestep/npb/tree/v1.3.1) · 2dd056a8f31f0e0197f2d7472b9b35ba1abf1a89 → 2dd056a8f31f0e0197f2d7472b9b35ba1abf1a89\* (`aarch64-linux`, `x86_64-linux`)
-
-Expand this for more info
-
-To reproduce this, run:
-```sh
-npb -s aarch64-linux -s x86_64-linux --base 2dd056a8f31f0e0197f2d7472b9b35ba1abf1a89 --head 2dd056a8f31f0e0197f2d7472b9b35ba1abf1a89 --patch /dev/stdin <<'PATCH'
-diff --git a/pkgs/by-name/ma/mailpit/source.nix b/pkgs/by-name/ma/mailpit/source.nix
-index 19768c9287400df74443fd94d94d932fc03270ec..33462e761c441b81df28602b0991706f14514115 100644
---- a/pkgs/by-name/ma/mailpit/source.nix
-+++ b/pkgs/by-name/ma/mailpit/source.nix
-@@ -1,6 +1,6 @@
- {
--  version = "1.34.1";
--  hash = "sha256-SsocGvF2KAUBk0ZnR2s20ohhDnSLQSFkmzjJCnHSCI8=";
--  npmDepsHash = "sha256-Vq2VFvSRXwqn3WRBKkCZ36xPXx2ry7gsAK1A7aj/fkg=";
--  vendorHash = "sha256-E2WWBqZ9lEtFLsOxbKTpzfPs8W2VVwOHl4YHariIaYs=";
-+  version = "1.35.1";
-+  hash = "sha256-8IkaBRbas9TnW65zVpZ0eLMH7rrzVCpH316+/e8fFjU=";
-+  npmDepsHash = "sha256-4Q6u6w0ZbkaLzqTZ8mdvnOSLxX2t3yslQwUAxXZSpsA=";
-+  vendorHash = "sha256-EmTnDGUHRdfDq162epuo4ZjOW32Szbg+0WxR9ArpSyY=";
- }
-PATCH
-```
-- ✅ = successfully built
-- ❌ = failed to build
-- 🚫 = dependency failed to build
-- ❔ = couldn't try to build
-- ⏩ = failed to evaluate
-- ➖ = doesn't exist
-
----
-### `aarch64-linux`
-
-✅ → ✅ · 3 packages
-- `mailpit.tests.mailpit`
-- `mailpit.tests.version`
-- `mailpit`
-
----
+Command: `nixpkgs-review pr 609268`
+Commit: `9ea0f3280b22b43681079816d43f3b4883d26afe`
 
 ---
 ### `x86_64-linux`
 
-✅ → ✅ · 3 packages
-- `mailpit.tests.mailpit`
-- `mailpit.tests.version`
-- `mailpit`
+  ✅ 1 package built:
+
+- google-lighthouse
