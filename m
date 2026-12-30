@@ -1,15 +1,15 @@
-From: "AshamedConsequence" <AshamedConsequence@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] waypaper: 2.8 -> 2.9
-Date: Wed, 30 Dec 2026 01:06:56 +0000
-Message-ID: <607469.c8205649837@nixpkgs.nixlore.dev>
-In-Reply-To: <607469@nixpkgs.nixlore.dev>
-References: <607469@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pytest-xdist: 3.8.0 -> 3.9.0
+Date: Wed, 30 Dec 2026 01:08:00 +0000
+Message-ID: <608331.merged.1798592880@nixpkgs.nixlore.dev>
+In-Reply-To: <608331@nixpkgs.nixlore.dev>
+References: <608331@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607469#issuecomment-8205649837
-X-GitHub-Login: AshamedConsequence
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608331
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Just curious, how long does it usually take for a change to be merged?
+Merged into staging as 14ce82baefae6ea980883ed89b71719589a9dcc7.
