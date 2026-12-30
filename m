@@ -1,17 +1,15 @@
-From: "Kupac" <Kupac@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] rPackages.Rhdf5lib: avoid vendored libraries
-Date: Wed, 30 Dec 2026 11:40:26 +0000
-Message-ID: <609123.r6559634044@nixpkgs.nixlore.dev>
-In-Reply-To: <609123@nixpkgs.nixlore.dev>
-References: <609123@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] torch-mlir: 0-unstable-2026-12-28 -> 20261101-unstable-2026-12-30
+Date: Wed, 30 Dec 2026 11:40:37 +0000
+Message-ID: <609366.merged.1798630837@nixpkgs.nixlore.dev>
+In-Reply-To: <609366@nixpkgs.nixlore.dev>
+References: <609366@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609123#pullrequestreview-6559634044
-X-GitHub-Login: Kupac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609366
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: Kupac <Kupac@users.noreply.github.com>
+Merged into master as 56674eb8b39f0ff0135e17e80eb31db964743cd1.
