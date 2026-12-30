@@ -1,15 +1,17 @@
-From: "vifino" <vifino@users.noreply.github.com>
+From: "Dietr1ch" <Dietr1ch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] watchdogd: 4.1 -> 4.2
-Date: Wed, 30 Dec 2026 22:16:29 +0000
-Message-ID: <609357.c8236353230@nixpkgs.nixlore.dev>
-In-Reply-To: <609357@nixpkgs.nixlore.dev>
-References: <609357@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] unsynapsed: 0.6.0 -> 0.7.1
+Date: Wed, 30 Dec 2026 22:16:34 +0000
+Message-ID: <609543.r6567133792@nixpkgs.nixlore.dev>
+In-Reply-To: <609543@nixpkgs.nixlore.dev>
+References: <609543@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609357#issuecomment-8236353230
-X-GitHub-Login: vifino
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609543#pullrequestreview-6567133792
+X-GitHub-Login: Dietr1ch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Approved.
+
+Reviewed-by: Dietr1ch <Dietr1ch@users.noreply.github.com>
