@@ -1,66 +1,62 @@
-From: "XYenon" <XYenon@users.noreply.github.com>
+From: "M0streng0" <M0streng0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] usque: 4.2.1 -> 5.0.0
-Date: Wed, 30 Dec 2026 15:25:59 +0000
-Message-ID: <609380.c8225647896@nixpkgs.nixlore.dev>
-In-Reply-To: <609380@nixpkgs.nixlore.dev>
-References: <609380@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] rcu: 5.1.1 -> 5.1.3
+Date: Wed, 30 Dec 2026 15:03:55 +0000
+Message-ID: <609466@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609380#issuecomment-8225647896
-X-GitHub-Login: XYenon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609466
+X-GitHub-Login: M0streng0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261230150355.dc50_ADwsc3711bXt524yFaDLWEXMrTyFsC5U5WQASw@z>
 
-## :x: `nixpkgs-review` result
+Version update; rebased the SyntaxWarnings patch for 5.1.3 and fixed a couple of factual errors in the patch comment.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`f30609a`](https://github.com/Defelo/nixpkgs-review-gha/commit/f30609a21623c2f1c38db22c75e1982bf927f2fd))
+## Upstream changes
 
-Command: `nixpkgs-review pr 609380`
-Commit: [`747926c79ff7dcb8fe0d4aa5d17cd00729ab983a`](https://github.com/NixOS/nixpkgs/commit/747926c79ff7dcb8fe0d4aa5d17cd00729ab983a) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/747926c79ff7dcb8fe0d4aa5d17cd00729ab983a..pull/609380/head))
-Merge: [`9c52b87e9c1f14dd8edd61e9b6eed71b514e4dff`](https://github.com/NixOS/nixpkgs/commit/9c52b87e9c1f14dd8edd61e9b6eed71b514e4dff)
+_December 22, 2026_
+A new version, v5.1.3, was posted to the RCU-Announce mailing list. It improves compatibility with system software 3.29).  [https://www.davisr.me/projects/rcu/](https://www.davisr.me/projects/rcu/)
 
-Logs: https://github.com/XYenon/nixpkgs-review-gha/actions/runs/52732519946/attempts/15
+https://github.com/user-attachments/assets/2aa28f17-7959-463b-8326-b06e5e727e3f
 
-Download packages from cache:
+The paramiko 5.x port and urllib cafile patches are unchanged; the SyntaxWarnings patch needed a rebase for 5.1.3, and the patch-explanation comment got a few factual corrections.
+All three compatibility patches have already been submitted upstream to the RCU developer.
 
-- `x86_64-linux`
-```shell
-nix-store -r \
-  --option binary-caches 'https://cache.nixos.org/ https://xyenon.cachix.org' \
-  --option trusted-public-keys '
-    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-    xyenon.cachix.org-1:gH84PRzrUvoIv9Pl472D95LRzFN7E/kXoExqAm2c6Dk=
-  ' \
-  /nix/store/g2ihwyl598mv7pxaipnr6rnrfvlzbg7c-usque-5.0.0
-```
-- `aarch64-linux`
-```shell
-nix-store -r \
-  --option binary-caches 'https://cache.nixos.org/ https://xyenon.cachix.org' \
-  --option trusted-public-keys '
-    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-    xyenon.cachix.org-1:gH84PRzrUvoIv9Pl472D95LRzFN7E/kXoExqAm2c6Dk=
-  ' \
-  /nix/store/8r0j90ip2i5cy14djdaaz9fsdxhrzj64-usque-5.0.0
-```
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [x] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
 ---
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- usque
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- usque
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :x: 1 package failed to build:
-
-- usque
+GitHub: https://github.com/NixOS/nixpkgs/pull/609466
+base-commit: be8af2d8da31fd1e3b247733c60574368781f5b4
