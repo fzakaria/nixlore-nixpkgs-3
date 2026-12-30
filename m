@@ -1,39 +1,24 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] terraform-providers.aliyun_alicloud: 2.7.0 -> 2.8.0
-Date: Wed, 30 Dec 2026 16:44:05 +0000
-Message-ID: <609493.patch.42e3041ad883@nixpkgs.nixlore.dev>
-In-Reply-To: <609493@nixpkgs.nixlore.dev>
-References: <609493@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.11] nodejs_27: nodejs-27.0.0-alpha.0.5.0 -> nodejs-27.0.0-alpha.0.6.0
+Date: Wed, 30 Dec 2026 16:44:17 +0000
+Message-ID: <609494@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609493/commits/42e3041ad883630b93e560e5b1265528d5126194
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609494
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/cluster/terraform-providers/providers.json   | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Bot-based backport to `release-26.11`, triggered by a label in #609448.
 
-diff --git a/pkgs/applications/networking/cluster/terraform-providers/providers.json b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-index f1f9ec5582ff..e2e254b2e960 100644
---- a/pkgs/applications/networking/cluster/terraform-providers/providers.json
-+++ b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-@@ -45,13 +45,13 @@
-     "vendorHash": "sha256-P6PRpRNFPUhChZtQribHHG01eiMTytRuWDJu1mKi42k="
-   },
-   "aliyun_alicloud": {
--    "hash": "sha256-kH4pAMfMur+OXC8YBeFWJrjXhfCEjfZcwom7tE5mj7Y=",
-+    "hash": "sha256-vzoIioQQNknGttb3SC0XxwtmBYQ6ptCkMTdzvxFsbh8=",
-     "homepage": "https://registry.terraform.io/providers/aliyun/alicloud",
-     "owner": "aliyun",
-     "repo": "terraform-provider-alicloud",
--    "rev": "v2.7.0",
-+    "rev": "v2.8.0",
-     "spdx": "MPL-2.0",
--    "vendorHash": "sha256-bnd1bilN5pf3detQMgnfklAXl4WsNUQIR0ULwktT63s="
-+    "vendorHash": "sha256-qbCyhuNPyAq1YVMlISN6pxlJg5Z9gCCA9O5PkX+ZA+U="
-   },
-   "aminueza_minio": {
-     "hash": "sha256-qCR6P//RWs2aiD6O3Lkbr0tqZyZ9+3p88+Z+Nf5kn4w=",
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/609494
+base-commit: 2f92ddc825cc41d23d0df183a21b4edf06340954
