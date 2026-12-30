@@ -1,10 +1,12 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python3Packages.trustme: 1.2.1 -> 1.3.0
-Date: Wed, 30 Dec 2026 03:29:49 +0000
-Message-ID: <609259@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.trustme: 1.2.1 -> 1.3.0
+Date: Wed, 30 Dec 2026 03:29:50 +0000
+Message-ID: <609259.patch.180535c1bef5@nixpkgs.nixlore.dev>
+In-Reply-To: <609259@nixpkgs.nixlore.dev>
+References: <609259@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609259
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609259/commits/180535c1bef5aaf716b0066f45a4ec1458497d8f
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,41 +15,50 @@ Content-Transfer-Encoding: 8bit
 Diff: https://github.com/python-trio/trustme/compare/v1.2.1...v1.3.0
 
 Changelog: https://trustme.readthedocs.io/en/latest/#change-history
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/609259
-base-commit: 847bc3be0aa37a25b0453ec418c4647e3dcd6fb1
+ .../python-modules/trustme/default.nix          | 17 ++++++++++-------
+ 1 file changed, 10 insertions(+), 7 deletions(-)
+
+diff --git a/pkgs/development/python-modules/trustme/default.nix b/pkgs/development/python-modules/trustme/default.nix
+index 950103d9058e..8d47b117590f 100644
+--- a/pkgs/development/python-modules/trustme/default.nix
++++ b/pkgs/development/python-modules/trustme/default.nix
+@@ -2,7 +2,7 @@
+   lib,
+   buildPythonPackage,
+   cryptography,
+-  fetchPypi,
++  fetchFromGitHub,
+   hatchling,
+   idna,
+   pyopenssl,
+@@ -10,14 +10,16 @@
+   service-identity,
+ }:
+ 
+-buildPythonPackage rec {
++buildPythonPackage (finalAttrs: {
+   pname = "trustme";
+-  version = "1.2.1";
++  version = "1.3.0";
+   pyproject = true;
+ 
+-  src = fetchPypi {
+-    inherit pname version;
+-    hash = "sha256-ZSi6K7x/LbQfM4JcjdE+Pj650zS6D5CXE8jDE59K5H8=";
++  src = fetchFromGitHub {
++    owner = "python-trio";
++    repo = "trustme";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-frHFg6/gAzopJNKOkdF8K13YQnt9cK8oqmFsov90GQM=";
+   };
+ 
+   build-system = [ hatchling ];
+@@ -46,5 +48,6 @@ buildPythonPackage rec {
+       mit
+       asl20
+     ];
++    mainProgram = "trustme";
+   };
+-}
++})
