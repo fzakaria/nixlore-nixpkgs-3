@@ -1,15 +1,15 @@
-From: "rschulman" <rschulman@users.noreply.github.com>
+From: "Chaostheorie" <Chaostheorie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] yoke: init at 0.24.0
-Date: Wed, 30 Dec 2026 20:33:43 +0000
-Message-ID: <577127.c8233837747@nixpkgs.nixlore.dev>
-In-Reply-To: <577127@nixpkgs.nixlore.dev>
-References: <577127@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] harfbuzz: disable harfbust shape test on CoreText
+Date: Wed, 30 Dec 2026 20:34:59 +0000
+Message-ID: <609544.c8233872764@nixpkgs.nixlore.dev>
+In-Reply-To: <609544@nixpkgs.nixlore.dev>
+References: <609544@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577127#issuecomment-8233837747
-X-GitHub-Login: rschulman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609544#issuecomment-8233872764
+X-GitHub-Login: Chaostheorie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've updated to the latest version (0.24.0) as well as changed the PR title, description, and the commit description. Thanks!
+Lgtm, Thank you for taking care of this.
