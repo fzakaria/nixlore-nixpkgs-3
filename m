@@ -1,26 +1,27 @@
-From: "Letgamer" <Letgamer@users.noreply.github.com>
+From: "ap-1" <ap-1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/26] sequoia-*: use OpenSSL backend for PQC support; sequoia-{wot,git}: update
-Date: Tue, 29 Dec 2026 14:37:27 +0000
-Message-ID: <598119.c8189016338@nixpkgs.nixlore.dev>
-In-Reply-To: <598119@nixpkgs.nixlore.dev>
-References: <598119@nixpkgs.nixlore.dev>
+Date: Wed, 30 Dec 2026 06:25:53 +0000
+Message-ID: <598119.rc5095028305@nixpkgs.nixlore.dev>
+In-Reply-To: <598119.rc4816911526@nixpkgs.nixlore.dev>
+References: <598119@nixpkgs.nixlore.dev> <598119.rc4816911526@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598119#issuecomment-8189016338
-X-GitHub-Login: Letgamer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598119#discussion_r5095028305
+X-GitHub-Login: ap-1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261229143727.2Z2NARHcQeC-maIfZTaBNUsYyS4l55fWWFQusG5YQwo@z>
+Message-ID: <20261230062553.WcylUQADG9IEmmdt8Ll4xCWOUMtaaC0qIEuWeN_T2pk@z>
 
-hey there, any update on that? @ap-1 
-I looked a bit into the remaining nettle_3 removal blockers and there are several sequoia packages:
-sequoia-chameleon-gnupg
-sequoia-git
-sequoia-sop
-sequoia-sqv
-sequoia-wot
-sequoia-sq
+> diff --git a/pkgs/by-name/se/sequoia-sop/package.nix b/pkgs/by-name/se/sequoia-sop/package.nix
+> @@ -56,10 +61,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
+>    versionCheckProgramArg = "version";
+>  
+>    passthru.updateScript = nix-update-script {
+> -    # Skip "post quantum releases", see:
+> -    # - https://github.com/NixOS/nixpkgs/pull/589823
+> -    # - https://gitlab.com/sequoia-pgp/sequoia-sq/-/work_items/605
+> -    # - https://sequoia-pgp.org/blog/2025/11/15/202511-post-quantum-cryptography/
+> +    # skip -pqc pre-release tags
 
-The list can be seen here:
-https://nixpkgs.fyi/package/nettle_3
+No reason, I figured it was clear what they were doing. I'll keep it as is
