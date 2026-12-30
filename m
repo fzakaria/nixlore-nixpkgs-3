@@ -1,47 +1,30 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "kclejeune" <kclejeune@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gitlab-ci-local: 4.78.0 -> 4.79.1
-Date: Wed, 30 Dec 2026 23:58:02 +0000
-Message-ID: <609623.patch.be51f5b1d477@nixpkgs.nixlore.dev>
-In-Reply-To: <609623@nixpkgs.nixlore.dev>
-References: <609623@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] release.nix: restore devenv and cachix as channel blockers
+Date: Wed, 30 Dec 2026 23:58:15 +0000
+Message-ID: <609195.c8238661622@nixpkgs.nixlore.dev>
+In-Reply-To: <609195@nixpkgs.nixlore.dev>
+References: <609195@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609623/commits/be51f5b1d4779966e533482f5925b29a776746d1
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609195#issuecomment-8238661622
+X-GitHub-Login: kclejeune
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/gi/gitlab-ci-local/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> I would not classefy those 2 as core part of nixpkgs (the section you added them to) and I don't relealy see what addtional sanity checks this 2 bring us here.
+> 
+> > I am going to fix this package if it breaks, please don't remove it from release and many many people depend on it.
+> 
+> We have so many packages that also would qualify for this what makes this so special?
 
-diff --git a/pkgs/by-name/gi/gitlab-ci-local/package.nix b/pkgs/by-name/gi/gitlab-ci-local/package.nix
-index f927ad7f9c5b..81112319fd36 100644
---- a/pkgs/by-name/gi/gitlab-ci-local/package.nix
-+++ b/pkgs/by-name/gi/gitlab-ci-local/package.nix
-@@ -15,13 +15,13 @@
- 
- let
-   pname = "gitlab-ci-local";
--  version = "4.78.0";
-+  version = "4.79.1";
- 
-   src = fetchFromGitHub {
-     owner = "firecow";
-     repo = "gitlab-ci-local";
-     rev = version;
--    hash = "sha256-yOZgEX1ETUPmZAygV36auxzpUpMZCEMAf+TssH06nXU=";
-+    hash = "sha256-KGrCCQ1PluybQ1GyhEMGGzGH05BMdp+w3EN6M1FacCU=";
-   };
- 
-   node_modules = stdenv.mkDerivation {
-@@ -57,7 +57,7 @@ let
-       runHook postInstall
-     '';
- 
--    outputHash = "sha256-J7JpjojLdWK2uJRJ5ut0yPvIOvITS0I5U7CO7BHey7Q=";
-+    outputHash = "sha256-axxfjo3xCmb06F4TDz1QUt6iyI+Srr24jQMdR4UfZzk=";
- 
-     outputHashAlgo = "sha256";
-     outputHashMode = "recursive";
+hi there @jopejoe1 -- I'm not an active `devenv` user, but nonetheless I'm an individual who who relies extensively on nixpkgs and cares about its future success, both personally and professionally, and...I have some questions?
+
+can you elaborate on what specific motivation led to this point? as far as I understand, you: 
+1. opened [release.nix: clean up channel blockers and add reasons](https://github.com/NixOS/nixpkgs/pull/588573/changes/2733a44bbd5bc983da21111a37d9c8689778c0fa)
+2. took no real feedback, nor did you provide time to address feedback even if there had been any, and provided no reasons for the removal of `devenv`?
+3. you...seemingly also the removal of `cachix`, which is one of the primary public free caching mechanisms within the entire nixOS community 
+3. denied restoring `devenv` based on...seemingly nothing? grounded in current NixOS governance / nixpkgs maintenance policies?
+4. notably, you also left programs like `audacity` in the blocking changeset, despite `devenv` affecting a considerably larger portion of the target NixOS audience than a program like `audacity`
+
+respectfully, what is going through your head right now? do you *want* users who trust your package set? and your releases? and if so...what on earth are you thinking?
