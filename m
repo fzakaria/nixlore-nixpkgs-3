@@ -1,53 +1,72 @@
-From: "kamadorueda" <kamadorueda@users.noreply.github.com>
+From: "Anish Pallati" <i@anish.land>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pinact: 5.0.0 -> 5.0.2
-Date: Wed, 30 Dec 2026 06:41:46 +0000
-Message-ID: <609316@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/15] openssh: drop redundant inputs
+Date: Wed, 30 Dec 2026 06:41:47 +0000
+Message-ID: <609315.patch.df0b7df389b8@nixpkgs.nixlore.dev>
+In-Reply-To: <609315@nixpkgs.nixlore.dev>
+References: <609315@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609316
-X-GitHub-Login: kamadorueda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609315/commits/df0b7df389b897959af1e6d418ab8e5942edcf5e
+X-GitHub-Login: numinit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/suzuki-shunsuke/pinact/releases/tag/v5.0.2
-
-Assisted-by: Claude Code (model: Claude Sonnet 5.6)
-## Things done
-
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+Signed-off-by: Anish Pallati <i@anish.land>
+(cherry picked from commit 7c2a551159cfa55d241cbcc23d72759ec9a3debb)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/609316
-base-commit: 81dec27f63cf4eb5e1d9808fd0a79baaccedccf6
+ pkgs/tools/networking/openssh/common.nix  | 4 +---
+ pkgs/tools/networking/openssh/default.nix | 5 -----
+ 2 files changed, 1 insertion(+), 8 deletions(-)
+
+diff --git a/pkgs/tools/networking/openssh/common.nix b/pkgs/tools/networking/openssh/common.nix
+index 6eb97973deed..7a03ef558477 100644
+--- a/pkgs/tools/networking/openssh/common.nix
++++ b/pkgs/tools/networking/openssh/common.nix
+@@ -4,7 +4,6 @@
+   hash,
+   extraDesc ? "",
+   extraPatches ? [ ],
+-  extraNativeBuildInputs ? [ ],
+   extraConfigureFlags ? [ ],
+   extraMeta ? { },
+ }:
+@@ -108,8 +107,7 @@ stdenv.mkDerivation (finalAttrs: {
+   # This is not the same as the krb5 from the inputs! pkgs.krb5 is
+   # needed here to access krb5-config in order to cross compile. See:
+   # https://github.com/NixOS/nixpkgs/pull/107606
+-  ++ lib.optional withKerberos pkgs.krb5
+-  ++ extraNativeBuildInputs;
++  ++ lib.optional withKerberos pkgs.krb5;
+   buildInputs = [
+     zlib
+     libedit
+diff --git a/pkgs/tools/networking/openssh/default.nix b/pkgs/tools/networking/openssh/default.nix
+index 737ba4c24967..bafdfd6617da 100644
+--- a/pkgs/tools/networking/openssh/default.nix
++++ b/pkgs/tools/networking/openssh/default.nix
+@@ -2,7 +2,6 @@
+   callPackage,
+   lib,
+   fetchpatch,
+-  autoreconfHook,
+ }:
+ let
+   common = opts: callPackage (import ./common.nix opts) { };
+@@ -72,8 +71,6 @@ in
+         })
+       ];
+ 
+-    extraNativeBuildInputs = [ autoreconfHook ];
+-
+     extraConfigureFlags = [ "--with-hpn" ];
+     extraMeta = {
+       maintainers = with lib.maintainers; [ abbe ];
+@@ -95,7 +92,5 @@ in
+         hash = "sha256-/gxGxXHyXo4xJXdoZiGSvKfej3Uws1vuzZUZXgZ2UwY=";
+       })
+     ];
+-
+-    extraNativeBuildInputs = [ autoreconfHook ];
+   };
+ }
