@@ -1,19 +1,19 @@
 From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.tornado: 6.6.1 -> 6.6.2
-Date: Wed, 30 Dec 2026 03:37:38 +0000
-Message-ID: <609261@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.paramiko: 5.0.0 -> 5.1.0
+Date: Wed, 30 Dec 2026 05:27:33 +0000
+Message-ID: <609295@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609261
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609295
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261230033738.SPP_eM4SXw-Af7xa6pR3VAqPX4m5s-K9Ww7AP7RvQ7g@z>
+Message-ID: <20261230052733.EA9RyJV8CYjQq21OiPeeQn0NeaKfXb1RA6rgTa_O5oA@z>
 
-Diff: https://github.com/tornadoweb/tornado/compare/v6.6.1...v6.6.2
+Diff: https://github.com/paramiko/paramiko/compare/5.0.0...5.1.0
 
-Changelog: https://www.tornadoweb.org/en/stable/releases/v6.6.2.html
+Changelog: https://github.com/paramiko/paramiko/blob/5.1.0/sites/www/changelog.rst
 
 ## Things done
 
@@ -50,5 +50,5 @@ Changelog: https://www.tornadoweb.org/en/stable/releases/v6.6.2.html
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/609261
+GitHub: https://github.com/NixOS/nixpkgs/pull/609295
 base-commit: ef2f0b356694eda6983671299940d477834a4dfe
