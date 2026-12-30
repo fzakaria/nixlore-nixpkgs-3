@@ -1,15 +1,28 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "keenanweaver" <keenanweaver@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] llvm: doesn't depend on psutil
-Date: Wed, 09 Dec 2026 18:42:58 +0000
-Message-ID: <599967@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/6] gearcoleco: init at 1.8.3; geardox: init at 1.1.0; geargrafx: init at 1.9.1; gearlynx: init at 1.2.43; gearsystem: init at 3.9.28; geartowns: init at 1.0.16
+Date: Wed, 30 Dec 2026 18:26:25 +0000
+Message-ID: <609523@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599967
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609523
+X-GitHub-Login: keenanweaver
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261209184258.IpxiAsIZh9ABFDysFVzzvMaEzPxUh9AqvU-pu8paYas@z>
+Message-ID: <20261230182625.QdO3VWcppHXPVHCNzbhLnymo1St-8gWdOCSMf-M_k8E@z>
+
+Init "gear" series of emulators:
+
+https://github.com/drhelius/Gearcoleco
+https://github.com/drhelius/Geardox
+https://github.com/drhelius/Geargrafx
+https://github.com/drhelius/Gearlynx
+https://github.com/drhelius/Gearsystem
+https://github.com/drhelius/Geartowns
+
+### LLM Disclosure
+
+I used Claude Code to add (untested) Darwin support to the packages, ~and it assisted with the Gearlynx checkPhase~.
 
 ## Things done
 
@@ -18,11 +31,11 @@ Message-ID: <20261209184258.IpxiAsIZh9ABFDysFVzzvMaEzPxUh9AqvU-pu8paYas@z>
 - Built on platform:
   - [x] x86_64-linux
   - [ ] aarch64-linux
-  - [x] aarch64-darwin
+  - [ ] aarch64-darwin
 - Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [x] [Package tests] at `passthru.tests`.
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
   - [ ] [NixOS tests] in [nixos/tests].
   - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
 - [Nixpkgs Release Notes]
@@ -46,5 +59,5 @@ Message-ID: <20261209184258.IpxiAsIZh9ABFDysFVzzvMaEzPxUh9AqvU-pu8paYas@z>
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/599967
-base-commit: 921dfaf6e42b641df0c46202eabe187006c74390
+GitHub: https://github.com/NixOS/nixpkgs/pull/609523
+base-commit: 5b761becde69e151dd09e12ef969e929d912afc2
