@@ -1,16 +1,19 @@
-From: "marcusramberg" <marcusramberg@users.noreply.github.com>
+From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/20] phosh: fixes & new programs
-Date: Wed, 23 Dec 2026 04:33:04 +0000
-Message-ID: <602501.c7979452343@nixpkgs.nixlore.dev>
-In-Reply-To: <602501@nixpkgs.nixlore.dev>
-References: <602501@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] opencv: enable strictDeps, structuredAttrs, add {pkg,cmake}ConfigModules and tests
+Date: Wed, 30 Dec 2026 12:01:51 +0000
+Message-ID: <609401.r6559881013@nixpkgs.nixlore.dev>
+In-Reply-To: <609401@nixpkgs.nixlore.dev>
+References: <609401@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602501#issuecomment-7979452343
-X-GitHub-Login: marcusramberg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609401#pullrequestreview-6559881013
+X-GitHub-Login: nixpkgs-branch-check
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261223043304.qrUCyuDsZhN-EMUPnpkEywpXRmKMixA5QVii00a1qmk@z>
+Message-ID: <20261230120151.cM6jjsA4l6L2YoPaohUXsOVpqFdIKmtLiypBGEPHoaw@z>
 
-Am on vacation in china atm but will try to get this reviewed asap
+The PR's base branch is set to `master`, and this PR causes 555 rebuilds.
+Please consider whether this PR causes a mass rebuild according to [our conventions](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions).
+If it does cause a mass rebuild, please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging`).
+If it does not cause a mass rebuild, this message can be ignored.
