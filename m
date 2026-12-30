@@ -1,39 +1,57 @@
-From: "Mynacol" <git@mynacol.xyz>
+From: "Invizory" <Invizory@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] zotero: 11.0.0 -> 11.0.1
-Date: Tue, 29 Dec 2026 23:51:20 +0000
-Message-ID: <609202.patch.7d9b1e625d86@nixpkgs.nixlore.dev>
-In-Reply-To: <609202@nixpkgs.nixlore.dev>
-References: <609202@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] zotero: 10.0.10 -> 11.0.1
+Date: Wed, 30 Dec 2026 12:30:08 +0000
+Message-ID: <609202.rc5098003553@nixpkgs.nixlore.dev>
+In-Reply-To: <609202.patch.7d9b1e625d86@nixpkgs.nixlore.dev>
+References: <609202@nixpkgs.nixlore.dev> <609202.patch.7d9b1e625d86@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609202/commits/7d9b1e625d86bc79b174f1a9619918a24e472d3e
-X-GitHub-Login: Mynacol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609202#discussion_r5098003553
+X-GitHub-Login: Invizory
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261230123008.lB5hIvaQrgDa7HIPYjs0WUSvgF8D9QtTDTvNGAmf62I@z>
 
----
- pkgs/by-name/zo/zotero/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/zo/zotero/package.nix b/pkgs/by-name/zo/zotero/package.nix
+> @@ -32,30 +33,30 @@
+> [...]
+>    oneCrl = fetchurl {
+>      # https://firefox.settings.services.mozilla.com/v1/buckets/security-state/collections/onecrl/changeset?_expected=0 is probably mutable
+> -    url = "https://web.archive.org/web/20261107133341/https://firefox.settings.services.mozilla.com/v1/buckets/security-state/collections/onecrl/changeset?_expected=0";
+> +    url = "https://web.archive.org/web/20261222103533/https://firefox.settings.services.mozilla.com/v1/buckets/security-state/collections/onecrl/changeset?_expected=0";
+>      name = "firefox-onecrl";
+> -    hash = "sha256-dcYd2cPIGHZKqDBYOQra8i866wh4Owl17k7WYoDKbM4=";
+> +    hash = "sha256-EBV2EqLrW5UtPkgitQnJU+0RGaIFMlENItwX9L3oCp8=";
+>    };
 
-diff --git a/pkgs/by-name/zo/zotero/package.nix b/pkgs/by-name/zo/zotero/package.nix
-index 5017efe5df1f..1f5d2ee1dd58 100644
---- a/pkgs/by-name/zo/zotero/package.nix
-+++ b/pkgs/by-name/zo/zotero/package.nix
-@@ -42,14 +42,14 @@ let
-   };
- 
-   pname = "zotero";
--  version = "11.0.0";
-+  version = "11.0.1";
- 
-   src = fetchFromGitHub {
-     owner = "zotero";
-     repo = "zotero";
-     tag = version;
-     fetchSubmodules = true;
--    hash = "sha256-3ymKPeW+X8qRPk+o5Kv6f9zj1e1A9JYxR3f+W2BHz9Y=";
-+    hash = "sha256-OMW8UyMlAR67ZPNZQqi/A69pMgzsKqvYnTNCGJKBOfo=";
-   };
- 
-   pdf-js = buildNpmPackage {
+I ran into Wayback Machine rate limits (HTTP 429) when fetching `firefox-onecrl`, which caused the Zotero build to fail.
+
+Could we use the [OneCRL dump from Mozilla's repository](https://github.com/mozilla-firefox/firefox/blob/e9c1f763ce22d38b855a22930e120be0f1300225/services/settings/dumps/security-state/onecrl.json), pinned to a specific commit, instead?
+
+Something along these lines:
+
+```nix
+oneCrlDump = fetchurl {
+  name = "firefox-onecrl.json";
+  url = "https://raw.githubusercontent.com/mozilla-firefox/firefox/e9c1f763ce22d38b855a22930e120be0f1300225/services/settings/dumps/security-state/onecrl.json";
+  hash = "sha256-6OWvs+1IpbmMjjEzF8hNliZgVDHvado4oBX6xvwNkSk=";
+};
+
+oneCrl = runCommandLocal "firefox-onecrl" { } ''
+  ${jq}/bin/jq '{changes: .data, timestamp}' ${oneCrlDump} > "$out"
+'';
+```
+
+If keeping the snapshot date visible in the package definition is desirable, we could also use `jq` with an explicit date check:
+
+```nix
+oneCrl = runCommandLocal "firefox-onecrl" { } ''
+  ${jq}/bin/jq -e '
+    if (.timestamp / 1000 | strftime("%Y-%m-%d")) == "2026-12-21"
+    then {changes: .data, timestamp}
+    else error("Unexpected OneCRL snapshot date")
+    end
+  ' ${oneCrlDump} > "$out"
+'';
+```
