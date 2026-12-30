@@ -1,37 +1,15 @@
-From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/etc: Deterministic NixOS rw-etc mount ordering
-Date: Sun, 27 Dec 2026 01:50:20 +0000
-Message-ID: <570131.rc5063949817@nixpkgs.nixlore.dev>
-In-Reply-To: <570131.patch.4276d5a5feb9@nixpkgs.nixlore.dev>
-References: <570131@nixpkgs.nixlore.dev> <570131.patch.4276d5a5feb9@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] todo-tree: init at 5.0.0
+Date: Wed, 30 Dec 2026 23:43:25 +0000
+Message-ID: <544510.merged.1798674205@nixpkgs.nixlore.dev>
+In-Reply-To: <544510@nixpkgs.nixlore.dev>
+References: <544510@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570131#discussion_r5063949817
-X-GitHub-Login: ElvishJerricco
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544510
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261227015020.6wB6dHFwNVjwCMFyDcE5fCIC3zCblL-Ve8G1u0wwH6A@z>
 
-> diff --git a/nixos/tests/activation/etc-overlay-mutable.nix b/nixos/tests/activation/etc-overlay-mutable.nix
-> @@ -53,6 +53,21 @@
-> [...]
-> +
-> +    virtualisation.emptyDiskImages = [ 64 ];
-> +    virtualisation.fileSystems."/.rw-etc" = {
-> +      device = "/dev/vdb";
-> +      fsType = "ext4";
-> +      autoFormat = true;
-> +      neededForBoot = true;
-> +    };
-
-Any reason for this not to just be a bind mount, just to avoid the FS / block device machinery? Like maybe:
-
-```suggestion
-    virtualisation.fileSystems."/.rw-etc" = {
-      device = "/.rw-etc-source";
-      fsType = "none";
-      options = [ "bind" ];
-      neededForBoot = true;
-    };
-```
+Merged into master as ff56b4bb293b7c2837e13edc74dbf749373d6472.
