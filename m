@@ -1,15 +1,26 @@
-From: "xanderio" <xanderio@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] particle-cli: patch usb udev rules to not apply the `plugdev` group
-Date: Wed, 30 Dec 2026 16:55:01 +0000
-Message-ID: <483570.merged.1798649701@nixpkgs.nixlore.dev>
-In-Reply-To: <483570@nixpkgs.nixlore.dev>
-References: <483570@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/networkd: disable wait-online without an uplink
+Date: Wed, 30 Dec 2026 16:55:03 +0000
+Message-ID: <609499.r6563547209@nixpkgs.nixlore.dev>
+In-Reply-To: <609499@nixpkgs.nixlore.dev>
+References: <609499@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483570
-X-GitHub-Login: xanderio
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609499#pullrequestreview-6563547209
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3365816fc5c37dbbbc0421bbd19301b7d37dcbab.
+Thanks for contributing to the documentation.
+
+Follow the [documentation style guide](https://github.com/NixOS/nixpkgs/blob/master/doc/styleguide.md), especially:
+
+- Show, don’t tell. Start with a minimal working example. Explain after the code.
+- Avoid meta-commentary. Don’t write "This section explains how to…".
+- Use present tense, imperative mood, and active voice. For example: "Run the command," not "The user should run the following command."
+- Avoid vague references like "this" when the referent is unclear. Write "This command creates a folder," not "This will create a folder."
+- Be direct. Avoid "should", "might", "typically", and "usually".
+- Cut filler words like "simply", "just", "easily", and "basically". Use "to" instead of "in order to".
+
+For larger changes, such as adding or removing whole sections, ask the NixOS documentation team for review.
