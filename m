@@ -1,36 +1,16 @@
-From: =?utf-8?q?Jo=C3=A3o_Santos_Reis?= <joao.reis@tweag.io>
+From: "Parry-97" <Parry-97@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] geos: disable failing test on darwin
-Date: Wed, 30 Dec 2026 16:59:58 +0000
-Message-ID: <609501.patch.884f88927ea6@nixpkgs.nixlore.dev>
-In-Reply-To: <609501@nixpkgs.nixlore.dev>
-References: <609501@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] but: 0.23.7 -> 0.23.8
+Date: Wed, 30 Dec 2026 09:09:56 +0000
+Message-ID: <608861.c8215990484@nixpkgs.nixlore.dev>
+In-Reply-To: <608861@nixpkgs.nixlore.dev>
+References: <608861@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609501/commits/884f88927ea663906daffb9db7e3752dfd58bddf
-X-GitHub-Login: joaosreis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608861#issuecomment-8215990484
+X-GitHub-Login: Parry-97
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261230090956.kSDTM1sxa7nmcZwNu_RhlZas-V26LmXmHFmtqkRX854@z>
 
----
- pkgs/by-name/ge/geos/package.nix | 7 +++++++
- 1 file changed, 7 insertions(+)
-
-diff --git a/pkgs/by-name/ge/geos/package.nix b/pkgs/by-name/ge/geos/package.nix
-index 7d34f8ee7afb..cb6adf8ec124 100644
---- a/pkgs/by-name/ge/geos/package.nix
-+++ b/pkgs/by-name/ge/geos/package.nix
-@@ -25,6 +25,13 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   doCheck = true;
- 
-+  checkFlags =
-+    # Floating point exceptions (FE_INVALID) on MacOS
-+    # https://github.com/libgeos/geos/issues/1492
-+    lib.optionals stdenv.hostPlatform.isDarwin [
-+      "ARGS=-E unit-geom-Envelope"
-+    ];
-+
-   passthru.tests = {
-     pkg-config = testers.testMetaPkgConfig finalAttrs.finalPackage;
-     geos = callPackage ./tests.nix { geos = finalAttrs.finalPackage; };
+Actually I'm not a committer, so if one could merge it, it would be great, otherwise we have to wait for a ryantm PR, which would be merge-bot eligible but let me try. @Sigmanificient Could you maybe assist us?
