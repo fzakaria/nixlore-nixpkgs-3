@@ -1,39 +1,37 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "attilaolah" <attilaolah@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.photutils: 3.1.1 -> 3.2.0
-Date: Wed, 30 Dec 2026 11:27:12 +0000
-Message-ID: <609397.patch.9dabf9d628ba@nixpkgs.nixlore.dev>
-In-Reply-To: <609397@nixpkgs.nixlore.dev>
-References: <609397@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] mcp-atlassian: init at 0.25.2
+Date: Wed, 30 Dec 2026 11:27:32 +0000
+Message-ID: <567590.c8219367404@nixpkgs.nixlore.dev>
+In-Reply-To: <567590@nixpkgs.nixlore.dev>
+References: <567590@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609397/commits/9dabf9d628ba695291c513f68861754189e978f6
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567590#issuecomment-8219367404
+X-GitHub-Login: attilaolah
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/photutils/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/photutils/default.nix b/pkgs/development/python-modules/photutils/default.nix
-index c845122a3ceb..49c45325097c 100644
---- a/pkgs/development/python-modules/photutils/default.nix
-+++ b/pkgs/development/python-modules/photutils/default.nix
-@@ -21,14 +21,14 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "photutils";
--  version = "3.1.1";
-+  version = "3.2.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "astropy";
-     repo = "photutils";
-     tag = finalAttrs.version;
--    hash = "sha256-+du91hxC9/bI2Qkgw9G+dwxl5orBX109H01mvm2fQ/s=";
-+    hash = "sha256-M6qyiJrhbdmZ32f744xDypcHJTKQFNj7ERrvndlY1NM=";
-   };
- 
-   build-system = [
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 567590`
+Commit: `8e6fcb3334edf8ddfb9b09dcbec67d24d4dc44f9`
+
+---
+### `aarch64-darwin`
+
+  ❌ 1 package failed to build:
+
+- mcp-atlassian
+
+  ✅ 7 packages built:
+
+- dukpy (python314Packages.dukpy)
+- markdown-to-confluence (python314Packages.markdown-to-confluence)
+- python314Packages.pyobjc-framework-SystemConfiguration
+- python314Packages.pypac
+- python315Packages.dukpy
+- python315Packages.pyobjc-framework-SystemConfiguration
+- python315Packages.pypac
