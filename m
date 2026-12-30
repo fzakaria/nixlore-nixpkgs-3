@@ -1,56 +1,30 @@
-From: "numinit" <numinit@users.noreply.github.com>
+From: "kamadorueda" <kamadorueda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/15] [Backport staging-26.11] openssh: clean up and move to by-name; {gssapi,hpn}: 10.6p2 -> 10.7p2
-Date: Wed, 30 Dec 2026 06:41:43 +0000
-Message-ID: <609315@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cadvisor: 0.61.1 -> 0.62.0
+Date: Wed, 30 Dec 2026 06:42:39 +0000
+Message-ID: <609040.r6556444059@nixpkgs.nixlore.dev>
+In-Reply-To: <609040@nixpkgs.nixlore.dev>
+References: <609040@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609315
-X-GitHub-Login: numinit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609040#pullrequestreview-6556444059
+X-GitHub-Login: kamadorueda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261230064143.Ywx9UcH8ez-SMXydUDR5u7beT2uWNyIbSZyJZyJt3xY@z>
 
-From #608718.
+Approved.
 
-Had to cherry pick e84782da7542e8cc8b73dc523516cce06cef682f to support a new updater parameter at e8d4179ecc14b4196f4ab93b1d495e4c70499265.
+Run: https://github.com/kamadorueda/nixpkgs-review-gha/actions/runs/52641853924
 
-Credit to @ap-1 for taking the initiative to improve this!
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
 - Built on platform:
   - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
+  - [x] aarch64-linux
 - Tested, as applicable:
   - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
 
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
 [nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+@NixOS/nixpkgs-merge-bot merge
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/609315
-base-commit: 472cbe766f4086a1cece379643d79238da8c5350
+Reviewed-by: kamadorueda <kamadorueda@users.noreply.github.com>
