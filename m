@@ -1,27 +1,17 @@
-From: "ap-1" <ap-1@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/26] sequoia-*: use OpenSSL backend for PQC support; sequoia-{wot,git,chameleon-gnupg}: update
-Date: Wed, 30 Dec 2026 06:25:53 +0000
-Message-ID: <598119.rc5095028305@nixpkgs.nixlore.dev>
-In-Reply-To: <598119.rc4816911526@nixpkgs.nixlore.dev>
-References: <598119@nixpkgs.nixlore.dev> <598119.rc4816911526@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] release.nix: restore devenv and cachix as channel blockers
+Date: Wed, 30 Dec 2026 07:06:47 +0000
+Message-ID: <609195.c8213138347@nixpkgs.nixlore.dev>
+In-Reply-To: <609195@nixpkgs.nixlore.dev>
+References: <609195@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598119#discussion_r5095028305
-X-GitHub-Login: ap-1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609195#issuecomment-8213138347
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261230062553.-hR8mjhoWUycXAzInLCISwJ1uujAOcwZuKgpWE_fI14@z>
 
-> diff --git a/pkgs/by-name/se/sequoia-sop/package.nix b/pkgs/by-name/se/sequoia-sop/package.nix
-> @@ -56,10 +61,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
->    versionCheckProgramArg = "version";
->  
->    passthru.updateScript = nix-update-script {
-> -    # Skip "post quantum releases", see:
-> -    # - https://github.com/NixOS/nixpkgs/pull/589823
-> -    # - https://gitlab.com/sequoia-pgp/sequoia-sq/-/work_items/605
-> -    # - https://sequoia-pgp.org/blog/2025/11/15/202511-post-quantum-cryptography/
-> +    # skip -pqc pre-release tags
+Sounds OK _to me_, as historically you (and your colleagues) have reacted quite fast and fixed breakages in cachix+devenv.
 
-No reason, I figured it was clear what they were doing. I'll keep it as is
+But I really want to avoid reverting each other in a cycle, so I believe more people are needed to approve than just me.
