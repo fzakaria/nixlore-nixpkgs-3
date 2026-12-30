@@ -1,51 +1,81 @@
-From: "iedame" <iedame@users.noreply.github.com>
+From: "Rafael Ieda" <git@ieda.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] libretro.amiberry: init at 8.6.1
-Date: Wed, 30 Dec 2026 12:53:47 +0000
-Message-ID: <609416@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] libretro.amiberry: init at 8.6.1
+Date: Wed, 30 Dec 2026 12:53:48 +0000
+Message-ID: <609416.patch.1adb972ced57@nixpkgs.nixlore.dev>
+In-Reply-To: <609416@nixpkgs.nixlore.dev>
+References: <609416@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609416
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609416/commits/1adb972ced57d6834ad933b4f0b379496a195cba
 X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-init [libretro.amiberry](https://github.com/BlitterStudio/amiberry), Port of Amiberry to libretro
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+Assisted-by: Claude Code (claude-opus-5-6)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/609416
-base-commit: 0adb31eb5bb6fd88388a0d81c2fde49a9440579d
+ .../li/libretroPackages/cores/amiberry.nix    | 41 +++++++++++++++++++
+ pkgs/by-name/li/libretroPackages/packages.nix |  2 +
+ 2 files changed, 43 insertions(+)
+ create mode 100644 pkgs/by-name/li/libretroPackages/cores/amiberry.nix
+
+diff --git a/pkgs/by-name/li/libretroPackages/cores/amiberry.nix b/pkgs/by-name/li/libretroPackages/cores/amiberry.nix
+new file mode 100644
+index 000000000000..b27622b25bd1
+--- /dev/null
++++ b/pkgs/by-name/li/libretroPackages/cores/amiberry.nix
+@@ -0,0 +1,41 @@
++{
++  lib,
++  fetchFromGitHub,
++  mkLibretroCore,
++  nix-update-script,
++  nlohmann_json,
++  pkg-config,
++}:
++mkLibretroCore (finalAttrs: {
++  core = "amiberry";
++  version = "8.6.1";
++
++  src = fetchFromGitHub {
++    owner = "BlitterStudio";
++    repo = "amiberry";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-SMfCwyssdRbuVqsm+nrNMup9YgJ+fmCKLAUxhwF+tzA=";
++    fetchSubmodules = true;
++  };
++
++  # Don't embed the build date
++  postPatch = ''
++    substituteInPlace libretro/Makefile \
++      --replace-fail '$(shell date ' '$(shell date -u -d @$(SOURCE_DATE_EPOCH) '
++  '';
++
++  extraNativeBuildInputs = [ pkg-config ];
++
++  makefile = "Makefile";
++  makeFlags = [ "NLOHMANN_JSON_INCLUDE=${nlohmann_json}/include" ];
++  preBuild = "cd libretro";
++
++  passthru.updateScript = nix-update-script { };
++
++  meta = {
++    description = "Port of Amiberry to libretro";
++    homepage = "https://github.com/BlitterStudio/amiberry";
++    changelog = "https://github.com/BlitterStudio/amiberry/releases/tag/v${finalAttrs.version}";
++    license = lib.licenses.gpl3Plus;
++  };
++})
+diff --git a/pkgs/by-name/li/libretroPackages/packages.nix b/pkgs/by-name/li/libretroPackages/packages.nix
+index 90d9b0a125b9..076d3959264e 100644
+--- a/pkgs/by-name/li/libretroPackages/packages.nix
++++ b/pkgs/by-name/li/libretroPackages/packages.nix
+@@ -6,6 +6,8 @@
+ lib.makeScope newScope (self: {
+   mkLibretroCore = self.callPackage ./mkLibretroCore.nix { };
+ 
++  amiberry = self.callPackage ./cores/amiberry.nix { };
++
+   applewin = self.callPackage ./cores/applewin.nix { };
+ 
+   atari800 = self.callPackage ./cores/atari800.nix { };
