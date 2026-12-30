@@ -1,15 +1,15 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "reckenrode" <reckenrode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] erlang: add dedicated epmd output and nixos test for epmd service
-Date: Wed, 30 Dec 2026 14:52:56 +0000
-Message-ID: <609107.c8224722507@nixpkgs.nixlore.dev>
-In-Reply-To: <609107@nixpkgs.nixlore.dev>
-References: <609107@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] swiftPackages.swift-crypto: 5.3.0 -> 5.4.0
+Date: Wed, 30 Dec 2026 14:53:43 +0000
+Message-ID: <608813.merged.1798642423@nixpkgs.nixlore.dev>
+In-Reply-To: <608813@nixpkgs.nixlore.dev>
+References: <608813@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609107#issuecomment-8224722507
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608813
+X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I will, but I also checked the boxes indicating I'd built erlang and the tests.
+Merged into master as a510959c1e2cc6d191e691ba1a04d0eb12e8bad0.
