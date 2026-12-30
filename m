@@ -1,19 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.ssdp: 1.4.0 -> 1.5.0
-Date: Wed, 30 Dec 2026 11:08:42 +0000
-Message-ID: <609336.r6559233827@nixpkgs.nixlore.dev>
-In-Reply-To: <609336@nixpkgs.nixlore.dev>
-References: <609336@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] yb: 0.7.2 -> 0.9.0
+Date: Wed, 30 Dec 2026 11:08:48 +0000
+Message-ID: <609323.merged.1798628928@nixpkgs.nixlore.dev>
+In-Reply-To: <609323@nixpkgs.nixlore.dev>
+References: <609323@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609336#pullrequestreview-6559233827
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609323
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Change looks good to me.
-
-Reviewed-by: fabaff <fabaff@users.noreply.github.com>
+Merged into master as 22a56c460a0046f1f5c219446dc49772e0b72767.
