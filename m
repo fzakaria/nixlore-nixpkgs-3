@@ -1,10 +1,12 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "Sarah Clark" <seclark@nextquestion.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.pytest-test-utils: fix build with pytest 9.2
-Date: Wed, 30 Dec 2026 19:57:57 +0000
-Message-ID: <609556@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.pytest-test-utils: fix build with pytest 9.2
+Date: Wed, 30 Dec 2026 19:57:58 +0000
+Message-ID: <609556.patch.f73f83256921@nixpkgs.nixlore.dev>
+In-Reply-To: <609556@nixpkgs.nixlore.dev>
+References: <609556@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609556
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609556/commits/f73f83256921f04744c196c077c5dbe3a4d9f4db
 X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,41 +15,52 @@ Content-Transfer-Encoding: 8bit
 Use pytest's public Approx class when available.
 
 Assisted-by: Devin SWE2.1
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [x] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/609556
-base-commit: 12e9d194421bbf4391e98afcd3aff431c364ea9b
+ .../pytest-test-utils/default.nix             |  2 ++
+ .../pytest-test-utils/pytest-9.2-compat.patch | 24 +++++++++++++++++++
+ 2 files changed, 26 insertions(+)
+ create mode 100644 pkgs/development/python-modules/pytest-test-utils/pytest-9.2-compat.patch
+
+diff --git a/pkgs/development/python-modules/pytest-test-utils/default.nix b/pkgs/development/python-modules/pytest-test-utils/default.nix
+index 06e59b2b087c..288c19a49177 100644
+--- a/pkgs/development/python-modules/pytest-test-utils/default.nix
++++ b/pkgs/development/python-modules/pytest-test-utils/default.nix
+@@ -20,6 +20,8 @@ buildPythonPackage rec {
+     hash = "sha256-19oNAFff++7ntMdlnMXYc2w5I+EzGwWJh+rB1IjNZGk=";
+   };
+ 
++  patches = [ ./pytest-9.2-compat.patch ];
++
+   build-system = [
+     setuptools
+     setuptools-scm
+diff --git a/pkgs/development/python-modules/pytest-test-utils/pytest-9.2-compat.patch b/pkgs/development/python-modules/pytest-test-utils/pytest-9.2-compat.patch
+new file mode 100644
+index 000000000000..13148f42065a
+--- /dev/null
++++ b/pkgs/development/python-modules/pytest-test-utils/pytest-9.2-compat.patch
+@@ -0,0 +1,24 @@
++diff --git a/pytest_test_utils/_approx.py b/pytest_test_utils/_approx.py
++--- a/pytest_test_utils/_approx.py
+++++ b/pytest_test_utils/_approx.py
++@@ -1,7 +1,10 @@
++ from datetime import datetime, timedelta
++ from typing import Optional
++ 
++-from _pytest.python_api import ApproxBase
+++try:
+++    from pytest import Approx as ApproxBase
+++except ImportError:
+++    from _pytest.python_api import ApproxBase
++ 
++ # pylint: disable=invalid-name
++ 
++@@ -22,7 +25,7 @@ class approx_datetime(ApproxBase):  # pylint: disable=abstract-method
++         assert isinstance(expected, datetime)
++         abs = abs or self.default_tolerance
++         assert abs >= timedelta(0), f"absolute tolerance can't be negative: {abs}"
++-        super().__init__(expected, abs=abs)
+++        super().__init__(expected, rel=None, abs=abs, nan_ok=False)
++ 
++     def __repr__(self) -> str:  # pragma: no cover
++         """String repr for approx_datetime, shown during failure."""
