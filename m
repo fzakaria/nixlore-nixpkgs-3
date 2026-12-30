@@ -1,29 +1,30 @@
-From: "iedame" <iedame@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] libretro.boytacean: init at 0.16.1
-Date: Wed, 30 Dec 2026 16:23:27 +0000
-Message-ID: <609489@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] globalplatform: 3.0.0 -> 3.1.0
+Date: Wed, 30 Dec 2026 16:23:30 +0000
+Message-ID: <609490@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609489
-X-GitHub-Login: iedame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609490
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261230162327.h8hr85f1K0eIc75oXmfuRrNX9sDkYnFKTd8L2rLgEHo@z>
-
-init [libretro.boytacean](https://github.com/joamag/boytacean), Game Boy, Game Boy Color and Game Boy Advance emulator core for libretro
 
 ## Things done
 
+Update to the latest release.
+
+https://github.com/kaoh/globalplatform/releases/tag/3.1.0
+
 - [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
+- [ ] Follows the [automation/AI policy].
 - Built on platform:
   - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] aarch64-darwin
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
 - Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
   - [ ] [Package tests] at `passthru.tests`.
   - [ ] [NixOS tests] in [nixos/tests].
   - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
@@ -48,5 +49,5 @@ init [libretro.boytacean](https://github.com/joamag/boytacean), Game Boy, Game B
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/609489
+GitHub: https://github.com/NixOS/nixpkgs/pull/609490
 base-commit: 5f94d50ef45272ec58469993d51726cd9f976d7d
