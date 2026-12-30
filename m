@@ -1,17 +1,17 @@
-From: "Cryolitia" <Cryolitia@users.noreply.github.com>
+From: "fractuscontext" <fractuscontext@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/xone: add wired.enable option
-Date: Wed, 30 Dec 2026 12:31:30 +0000
-Message-ID: <609410.r6560190109@nixpkgs.nixlore.dev>
-In-Reply-To: <609410@nixpkgs.nixlore.dev>
-References: <609410@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] fex: build DLLs for ARM64 Wine
+Date: Wed, 30 Dec 2026 12:32:23 +0000
+Message-ID: <596488.c8220956867@nixpkgs.nixlore.dev>
+In-Reply-To: <596488@nixpkgs.nixlore.dev>
+References: <596488@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609410#pullrequestreview-6560190109
-X-GitHub-Login: Cryolitia
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596488#issuecomment-8220956867
+X-GitHub-Login: fractuscontext
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> Also, this comments and code smells very AI assisted. I do not mean to be rude, but just reminder, in case you are using AI, that [Assisted-by commit trailer is required](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#transparency) as per the policy you confirmed you have read and agreed to in the PR description.
 
-Reviewed-by: Cryolitia <Cryolitia@users.noreply.github.com>
+The new comments aren't AI-assisted or generated, I wrote them. Most of the "derivation format" / "code" comes from me following how the existing derivation was written.
