@@ -1,58 +1,23 @@
-From: "Alice.B" <boyeralice0@gmail.com>
+From: "thunze" <thunze@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] stu: 0.7.6 -> 0.8.0, fix build
-Date: Wed, 30 Dec 2026 12:16:45 +0000
-Message-ID: <609409.patch.8ed346528fda@nixpkgs.nixlore.dev>
-In-Reply-To: <609409@nixpkgs.nixlore.dev>
-References: <609409@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport staging-26.11] gjs: 1.90.1 -> 1.90.2
+Date: Wed, 30 Dec 2026 12:16:51 +0000
+Message-ID: <608242.r6560037558@nixpkgs.nixlore.dev>
+In-Reply-To: <608242@nixpkgs.nixlore.dev>
+References: <608242@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609409/commits/8ed346528fda0b5ab1b1aa1956095a606d69791a
-X-GitHub-Login: alice-dops
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608242#pullrequestreview-6560037558
+X-GitHub-Login: thunze
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/st/stu/package.nix | 16 +++++++++++++---
- 1 file changed, 13 insertions(+), 3 deletions(-)
+Approved.
 
-diff --git a/pkgs/by-name/st/stu/package.nix b/pkgs/by-name/st/stu/package.nix
-index 16283b5e0375..264dc3567a77 100644
---- a/pkgs/by-name/st/stu/package.nix
-+++ b/pkgs/by-name/st/stu/package.nix
-@@ -2,22 +2,32 @@
-   lib,
-   fetchFromGitHub,
-   rustPlatform,
-+  aws-lc,
-+  pkg-config,
-   stu,
-   testers,
- }:
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "stu";
--  version = "0.7.6";
-+  version = "0.8.0";
- 
-   src = fetchFromGitHub {
-     owner = "lusingander";
-     repo = "stu";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-DLZQq/pLvRQizjTWbGHqDkOW1iKDICun54Ku1i+kOB0=";
-+    hash = "sha256-bWhHNWOTgnIDcsB/ug4J9zbLTB5lpqJ3VZV2EbBG1lk=";
-   };
- 
--  cargoHash = "sha256-nbHSrILQT4541cPGUpqKmTLKnXnXYCAHBjkC4vIbT9g=";
-+  cargoHash = "sha256-hyKHbJXWf2WVCGr5F9pU/jMeA7IemqOzUkTyDRT9MV0=";
-+
-+  nativeBuildInputs = [ pkg-config ];
-+
-+  buildInputs = [ aws-lc ];
-+
-+  # The terminal E2E tests require Docker to run LocalStack,
-+  # which is not available in the Nix build sandbox.
-+  cargoTestFlags = [ "--bins" ];
- 
-   passthru.tests.version = testers.testVersion { package = stu; };
- 
+- Change should be acceptable for the release
+- After rebasing on the merge base between `release-26.11` and `staging-26.11` (98f27b1973ce7c64b52ef5279b443ac8ce8a93b1 at the time of writing):
+  - Verified that `gjs` builds on all 3 major platforms
+  - Verified that `gjs.tests` builds on `x86_64-linux`
+  - Verified basic functionality of the `gjs` binary on `x86_64-linux`
+
+Reviewed-by: thunze <thunze@users.noreply.github.com>
