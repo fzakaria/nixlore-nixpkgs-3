@@ -1,24 +1,23 @@
-From: "giorgiga" <giorgiga@users.noreply.github.com>
+From: "gonsolo" <gonsolo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] watchexec: 2.5.1 -> 2.10.0
-Date: Sat, 28 Nov 2026 21:29:39 +0000
-Message-ID: <594731@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] librelane: relax deprecated dependency
+Date: Wed, 30 Dec 2026 11:37:35 +0000
+Message-ID: <609399@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594731
-X-GitHub-Login: giorgiga
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609399
+X-GitHub-Login: gonsolo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261128212939.nv9cc7miIuM2XFuJ0eq0X42vn9wqgrKZ-uTbsYB0gK8@z>
 
-This bumps the version of watchexec to 2.10.0 and also:
-
-* On darwin, disables three tests that fail (I have no idea why, but I wouldn't worry given what whatchexec does and the nix sandbox - in 2.8.0 a few tests would fail on linux too when building via nix and pass with "regular" cargo builds).
-* add completions for nushell and powershell
-* add `versionCheckHook`
-
-I don't think the `versionCheckHook` and completion changes are significant enough to deserve their own revisions; let me know if I should move them to separate commits.
-
+`librelane` build on master:
+```
+  - deprecated<2,>=1.2.10 not satisfied by version 3.0.1
+```
+With this PR, `librelane --smoke-test`:
+```
+Smoke test passed.
+```
 ## Things done
 
 - [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
@@ -26,10 +25,10 @@ I don't think the `versionCheckHook` and completion changes are significant enou
 - Built on platform:
   - [x] x86_64-linux
   - [ ] aarch64-linux
-  - [x] aarch64-darwin
+  - [ ] aarch64-darwin
 - Tested, as applicable:
   - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
   - [ ] [Package tests] at `passthru.tests`.
   - [ ] [NixOS tests] in [nixos/tests].
   - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
@@ -54,5 +53,5 @@ I don't think the `versionCheckHook` and completion changes are significant enou
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/594731
-base-commit: 56845c2019520c4f3c11e4db1d6714af9711d677
+GitHub: https://github.com/NixOS/nixpkgs/pull/609399
+base-commit: bdf5d93ae85a5299725f40ea37b824f5d5d0e58f
