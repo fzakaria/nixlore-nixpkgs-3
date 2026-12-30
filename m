@@ -1,57 +1,69 @@
 From: "DerGrumpf" <phil.keier@hotmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] xrcon: init at 1.0.2
-Date: Wed, 30 Dec 2026 21:14:08 +0000
-Message-ID: <609578.patch.01de27891c6b@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python3Packages.xrcon-rs: init at 1.0.2
+Date: Wed, 30 Dec 2026 21:14:09 +0000
+Message-ID: <609578.patch.c5fee038e1ae@nixpkgs.nixlore.dev>
 In-Reply-To: <609578@nixpkgs.nixlore.dev>
 References: <609578@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609578/commits/01de27891c6b433e39dc49ed1c74dd391b73266e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609578/commits/c5fee038e1aeb3a382bc397183d21256b6dd3488
 X-GitHub-Login: DerGrumpf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/xr/xrcon/package.nix | 32 +++++++++++++++++++++++++++++++
- 1 file changed, 32 insertions(+)
- create mode 100644 pkgs/by-name/xr/xrcon/package.nix
+ .../python-modules/xrcon-rs/default.nix       | 30 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 32 insertions(+)
+ create mode 100644 pkgs/development/python-modules/xrcon-rs/default.nix
 
-diff --git a/pkgs/by-name/xr/xrcon/package.nix b/pkgs/by-name/xr/xrcon/package.nix
+diff --git a/pkgs/development/python-modules/xrcon-rs/default.nix b/pkgs/development/python-modules/xrcon-rs/default.nix
 new file mode 100644
-index 000000000000..26b9207547cb
+index 000000000000..f24575f9798d
 --- /dev/null
-+++ b/pkgs/by-name/xr/xrcon/package.nix
-@@ -0,0 +1,32 @@
++++ b/pkgs/development/python-modules/xrcon-rs/default.nix
+@@ -0,0 +1,30 @@
 +{
-+  lib,
++  buildPythonPackage,
 +  rustPlatform,
-+  fetchFromGitHub,
-+  nix-update-script,
++  xrcon,
 +}:
 +
-+rustPlatform.buildRustPackage (finalAttrs: {
-+  pname = "xrcon";
-+  version = "1.0.2";
++buildPythonPackage {
++  pname = "xrcon-rs";
++  inherit (xrcon) version src cargoDeps;
++  pyproject = true;
 +
-+  src = fetchFromGitHub {
-+    owner = "DerGrumpf";
-+    repo = "xrcon-rs";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-qmimFNGISQYLMeNptFduemkHjc1miH0Iaz0Tohs3ovU=";
-+  };
++  buildAndTestSubdir = "python";
 +
-+  cargoHash = "sha256-ZTOr60HgKDrZEHENdL1XJATEel5/OROZxYjYN1LcvlQ=";
++  nativeBuildInputs = [
++    rustPlatform.cargoSetupHook
++    rustPlatform.maturinBuildHook
++  ];
 +
-+  __structuredAttrs = true;
++  # Rust tests run in the xrcon package; there are no Python tests
++  doCheck = false;
 +
-+  passthru.updateScript = nix-update-script { };
++  pythonImportsCheck = [ "xrcon" ];
++
++  passthru.skipBulkUpdate = true;
 +
 +  meta = {
-+    description = "Rcon client for Xonotic (DarkPlaces rcon protocol)";
-+    homepage = "https://github.com/DerGrumpf/xrcon-rs";
-+    license = lib.licenses.gpl3Plus;
-+    maintainers = with lib.maintainers; [ DerGrumpf ];
-+    mainProgram = "xrcon";
++    inherit (xrcon.meta) homepage license maintainers;
++    description = "Python bindings for xrcon, a Xonotic rcon client";
 +  };
-+})
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 1990af046332..f12a63ca4660 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -23463,6 +23463,8 @@ self: super: with self; {
+ 
+   xpybutil = callPackage ../development/python-modules/xpybutil { };
+ 
++  xrcon-rs = callPackage ../development/python-modules/xrcon-rs { };
++
+   xrootd = callPackage ../development/python-modules/xrootd { inherit (pkgs) xrootd; };
+ 
+   xs1-api-client = callPackage ../development/python-modules/xs1-api-client { };
