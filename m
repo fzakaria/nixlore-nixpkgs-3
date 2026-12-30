@@ -1,15 +1,17 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: HashiCorp supply-chain attack (HCSEC-2026-64)
-Date: Wed, 30 Dec 2026 05:00:20 +0000
-Message-ID: <599511.closed.1798606820@nixpkgs.nixlore.dev>
-In-Reply-To: <599511@nixpkgs.nixlore.dev>
-References: <599511@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.11] tailscale: 1.106.3 -> 1.106.4
+Date: Wed, 30 Dec 2026 05:01:13 +0000
+Message-ID: <608729.c8210532134@nixpkgs.nixlore.dev>
+In-Reply-To: <608729@nixpkgs.nixlore.dev>
+References: <608729@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/599511
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608729#issuecomment-8210532134
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+> Looks like the pipeline failed because of some github transient. How do we restart?
+
+I did it
