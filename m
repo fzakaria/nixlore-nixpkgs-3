@@ -1,40 +1,54 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "EpicEric" <EpicEric@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] ludusavi: 0.31.0 -> 0.32.2, modernize
-Date: Wed, 30 Dec 2026 18:59:18 +0000
-Message-ID: <609515.c8231444766@nixpkgs.nixlore.dev>
-In-Reply-To: <609515@nixpkgs.nixlore.dev>
-References: <609515@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] freehand: 0.2.1 -> 0.2.2
+Date: Wed, 30 Dec 2026 18:08:07 +0000
+Message-ID: <609518@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609515#issuecomment-8231444766
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609518
+X-GitHub-Login: EpicEric
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261230180807.sZTemlL5InrzjyFdtiB0U1M6bcK-FywtwfoTopFZEeU@z>
 
-## :white_check_mark: `nixpkgs-review` result
+Changelog: https://github.com/microsoft/FreeHand/blob/v0.2.2/CHANGELOG.md#022---2027-01-01
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`f30609a`](https://github.com/Defelo/nixpkgs-review-gha/commit/f30609a21623c2f1c38db22c75e1982bf927f2fd))
+This fixes python3Packages.anthropic_1 tests, and updates the pname to match `pyproject.toml`.
 
-Command: `nixpkgs-review pr 609515`
-Commit: [`d38e6e59d880a76c946898ea70a793d66410a24f`](https://github.com/NixOS/nixpkgs/commit/d38e6e59d880a76c946898ea70a793d66410a24f) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/d38e6e59d880a76c946898ea70a793d66410a24f..pull/609515/head))
-Merge: [`db0f92dbd28d98c8542a002ccc0990194699ee51`](https://github.com/NixOS/nixpkgs/commit/db0f92dbd28d98c8542a002ccc0990194699ee51)
+## Things done
 
-Triggered by @keenanweaver (37268985)
-Logs: https://github.com/keenanweaver/nixpkgs-review-gha/actions/runs/52808886437/attempts/1
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-### `x86_64-linux`
-:white_check_mark: 3 packages built:
-
-- ludusavi
-- irori-unwrapped
-- irori
-
----
-### `aarch64-linux`
-:white_check_mark: 3 packages built:
-
-- ludusavi
-- irori-unwrapped
-- irori
+GitHub: https://github.com/NixOS/nixpkgs/pull/609518
+base-commit: 78105ce1f208f3903033fa0c3a400d89ad7b48b6
