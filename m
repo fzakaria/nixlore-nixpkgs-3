@@ -1,15 +1,42 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] surrealdb: 3.3.5 -> 4.0.2; surrealdb-surrealkv: drop package; surrealdb-rocksdb: drop package
-Date: Wed, 30 Dec 2026 08:00:21 +0000
-Message-ID: <609135.c8214333000@nixpkgs.nixlore.dev>
-In-Reply-To: <609135@nixpkgs.nixlore.dev>
-References: <609135@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] funzzy: 1.5.0 -> 2.0.1
+Date: Wed, 30 Dec 2026 08:00:58 +0000
+Message-ID: <604052.c8214347454@nixpkgs.nixlore.dev>
+In-Reply-To: <604052@nixpkgs.nixlore.dev>
+References: <604052@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609135#issuecomment-8214333000
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604052#issuecomment-8214347454
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hey thanks a lot for this !
+## :x: `nixpkgs-review` result
+
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`248a013`](https://github.com/Defelo/nixpkgs-review-gha/commit/248a013a1e60cb18f6897786390361906cec2404))
+
+Command: `nixpkgs-review pr 604052`
+Commit: [`18ebaa71d5e41c904dff3fdd4272ff7d62b4245a`](https://github.com/NixOS/nixpkgs/commit/18ebaa71d5e41c904dff3fdd4272ff7d62b4245a) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/18ebaa71d5e41c904dff3fdd4272ff7d62b4245a..pull/604052/head))
+Merge: [`858689fa087306a3716d1a9c3877c94df2b1e612`](https://github.com/NixOS/nixpkgs/commit/858689fa087306a3716d1a9c3877c94df2b1e612)
+
+Triggered by @kamadorueda (47480384)
+Logs: https://github.com/kamadorueda/nixpkgs-review-gha/actions/runs/52705470854/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: 1 package built:
+
+- funzzy
+
+---
+### `aarch64-linux`
+:white_check_mark: 1 package built:
+
+- funzzy
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:x: 1 package failed to build:
+
+- funzzy
