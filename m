@@ -1,52 +1,26 @@
-From: "GZGavinZhao" <GZGavinZhao@users.noreply.github.com>
+From: "aesxsc" <aesxsc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] radiance: init at 2.13.0
-Date: Wed, 30 Dec 2026 19:32:51 +0000
-Message-ID: <606316.r6565367938@nixpkgs.nixlore.dev>
-In-Reply-To: <606316@nixpkgs.nixlore.dev>
-References: <606316@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] fulgur: init at 0.1.0
+Date: Wed, 30 Dec 2026 19:26:18 +0000
+Message-ID: <609541@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606316#pullrequestreview-6565367938
-X-GitHub-Login: GZGavinZhao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609541
+X-GitHub-Login: aesxsc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261230192618.9TwUp0FkuLNI-QDnTJ2d2HU0Xcx56qmQO4-J7ByOaX4@z>
 
-Changes requested.
+## Description of changes
+Initial packaging of [Fulgur](https://github.com/aesxsc/fulgur) `0.1.0` under `pkgs/by-name/fu/fulgur/package.nix` — lossless compressor for files, streams, and directories (CPU build with `FULGUR_CUDA=OFF` for portable Unix/Hydra builds).
 
-Adding a review just for status tracking purposes.
+- Release tarball: https://github.com/aesxsc/fulgur/releases/tag/v0.1.0
+- Includes `passthru.tests.version` (`testers.testVersion`) and `passthru.updateScript` (`nix-update-script`).
 
-Suggest applying @Wulfsta's diff to have (what *I* think is) the correct behavior for calculating the list of GPU targets to build and mark derivation as broken if that list is empty.
+## Things done
+- [x] Built and tested upstream release tarball on Linux with CMake + Ninja + libarchive
+- [x] Follows `pkgs/by-name` layout and RFC 166 formatting
 
-```diff
-diff --git a/pkgs/by-name/ra/radiance/package.nix b/pkgs/by-name/ra/radiance/package.nix
-index 110dd1098e97..7b360ee68e6d 100644
---- a/pkgs/by-name/ra/radiance/package.nix
-+++ b/pkgs/by-name/ra/radiance/package.nix
-@@ -15,8 +15,23 @@
-   openssl,
- }:
- let
--  # Remove unsupported targets - maybe this should be an explicit list instead?
--  supportedRocmGpuTargets = lib.subtractLists [ "gfx900" "gfx1010" ] rocmGpuTargets;
-+  # Supported targets extracted from upstream README
-+  # https://codeberg.org/StillDeadcode/radiance
-+  radianceGpuTargets = lib.forEach [
-+    "906"
-+    "908"
-+    "1030"
-+    "1036"
-+    "1100"
-+    "1101"
-+    "1102"
-+    "1103"
-+    "1150"
-+    "1151"
-+    "1200"
-+    "1201"
-+  ] (target: "gfx${target}");
-+  supportedRocmGpuTargets = lib.intersectLists radianceGpuTargets rocmGpuTargets;
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "radiance";
-```
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/609541
+base-commit: 57fb524b4ff664b9ade9cc8252a3f48b429c7ab7
