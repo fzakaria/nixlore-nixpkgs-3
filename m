@@ -1,35 +1,38 @@
 From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/6] python3Packages.datalad-core: cleanup, fix on darwin
-Date: Wed, 30 Dec 2026 00:56:32 +0000
-Message-ID: <609227.patch.7a37ca1ca075@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/6] python3Packages.datalad-next: cleanup, fix on darwin
+Date: Wed, 30 Dec 2026 00:56:33 +0000
+Message-ID: <609227.patch.ba8f21771b29@nixpkgs.nixlore.dev>
 In-Reply-To: <609227@nixpkgs.nixlore.dev>
 References: <609227@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609227/commits/7a37ca1ca075c1aead7ac79289a08a483a1d7af3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609227/commits/ba8f21771b293e14f3f48824c17db7342ca591be
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261230005632.ITHdNsOsddEX_W_fchfY7l4oynqhVazAHrH4UbtTKB0@z>
+Message-ID: <20261230005633.vcFlabaXox14Cxxfv2gFoYSo5wWyrBNNXvBANs61obg@z>
 
 ---
- .../python-modules/datalad-core/default.nix   | 26 ++++++++++++++-----
- 1 file changed, 19 insertions(+), 7 deletions(-)
+ .../python-modules/datalad-next/default.nix   | 55 ++++++++++++++-----
+ 1 file changed, 40 insertions(+), 15 deletions(-)
 
-diff --git a/pkgs/development/python-modules/datalad-core/default.nix b/pkgs/development/python-modules/datalad-core/default.nix
-index 462f0638334f..82bf23678633 100644
---- a/pkgs/development/python-modules/datalad-core/default.nix
-+++ b/pkgs/development/python-modules/datalad-core/default.nix
-@@ -1,15 +1,25 @@
+diff --git a/pkgs/development/python-modules/datalad-next/default.nix b/pkgs/development/python-modules/datalad-next/default.nix
+index aa66b2447cd7..2f643033068b 100644
+--- a/pkgs/development/python-modules/datalad-next/default.nix
++++ b/pkgs/development/python-modules/datalad-next/default.nix
+@@ -1,26 +1,37 @@
  {
-+  lib,
+   lib,
+-  annexremote,
++  stdenv,
    buildPythonPackage,
--  datalad,
+-  datalad-core,
 -  datasalad,
-   fetchgit,
--  git,
+-  distutils,
+   fetchFromGitHub,
 -  git-annex,
+-  git,
 +
 +  # nativeBuildInputs
 +  gitMinimal,
@@ -37,28 +40,55 @@ index 462f0638334f..82bf23678633 100644
 +  # build-system
    hatch-vcs,
    hatchling,
--  lib,
 +
 +  # dependencies
-+  datalad,
++  annexremote,
++  datalad-core,
 +  datasalad,
-   looseversion,
+   humanize,
    more-itertools,
 +
 +  # optional-dependencies
-+  git-annex,
++  # httpsupport:
++  requests,
++  requests-toolbelt,
 +
 +  # tests
++  git-annex,
+   openssh,
+   psutil,
    pytestCheckHook,
+-  pythonAtLeast,
+-  requests-toolbelt,
+-  requests,
+   unzip,
+   webdavclient3,
+   writableTmpDirAsHomeHook,
++  pythonAtLeast,
  }:
  
-@@ -28,12 +38,12 @@ buildPythonPackage (finalAttrs: {
-   env.SETUPTOOLS_SCM_PRETEND_VERSION = "0.3.0";
+ buildPythonPackage {
+@@ -35,26 +46,29 @@ buildPythonPackage {
+     hash = "sha256-uuLempOqrEVuDkb8Bzut+kjH27NdRK0vpXDoPZmcNsY=";
+   };
  
-   nativeBuildInputs = [
--    git
+-  env.SETUPTOOLS_SCM_PRETEND_VERSION = "1.6.0";
+-
+   # add "flaky" as marker, since `strict-markers` is enabled
+   postPatch = ''
+-    substituteInPlace pyproject.toml --replace-fail \
++    substituteInPlace pyproject.toml \
++      --replace-fail \
+         '"without_http_proxy",' \
+         '"without_http_proxy",  "flaky",'
+   '';
+ 
+-  nativeBuildInputs = [ git ];
++  nativeBuildInputs = [
 +    gitMinimal
-   ];
++  ];
++
++  env.SETUPTOOLS_SCM_PRETEND_VERSION = "1.6.0";
  
    build-system = [
 -    hatchling
@@ -67,12 +97,30 @@ index 462f0638334f..82bf23678633 100644
    ];
  
    dependencies = [
-@@ -61,6 +71,8 @@ buildPythonPackage (finalAttrs: {
+     annexremote
+-    datasalad
+     datalad-core
++    datasalad
+     humanize
+     more-itertools
+   ];
+@@ -133,8 +147,19 @@ buildPythonPackage {
+   ++ lib.optionals (pythonAtLeast "3.13") [
+     # RuntimeError
+     "test_tree_with_broken_symlinks"
++  ]
++  ++ lib.optionals stdenv.hostPlatform.isDarwin [
++    # /etc/passwd is unreadable and /etc/shells is absent in the Darwin sandbox
++    "test_download_local_bash"
++    "test_upload_local_bash"
++    "test_upload_local_bash_error"
++    "test_download_length_error"
++    "test_download_error"
+   ];
  
-   pythonImportsCheck = [ "datalad_core" ];
- 
++  # Tests use ports on localhost
 +  __darwinAllowLocalNetworking = true;
 +
+   pythonImportsCheck = [ "datalad_next" ];
+ 
    meta = {
-     description = "Core library for the datalad-framework";
-     homepage = "https://www.datalad.org";
