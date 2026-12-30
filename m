@@ -1,34 +1,53 @@
-From: "Rafael Ieda" <git@ieda.me>
+From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] brutalmaze: add iedame to maintainers
-Date: Wed, 30 Dec 2026 00:03:41 +0000
-Message-ID: <609206.patch.8a6944a56ab7@nixpkgs.nixlore.dev>
-In-Reply-To: <609206@nixpkgs.nixlore.dev>
-References: <609206@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/5] brutalmaze, alure2: add darwin support
+Date: Wed, 30 Dec 2026 00:03:36 +0000
+Message-ID: <609206@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609206/commits/8a6944a56ab7df21de254cdd431d1da0754a1956
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609206
 X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261230000336.jfjUkUGF8ztJXrVEPRx06uJSWH1iQVp2NsrPvGzGa-M@z>
 
-Assisted-by: Claude Code (claude-opus-5-6)
+Follow-up to #608869, which fixed the build with Python 3.14.
+`alure2` is updated from its 2020 version to the latest commit, and now builds on darwin with C++17 and `openal`.
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
 ---
- pkgs/by-name/br/brutalmaze/package.nix | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
-
-diff --git a/pkgs/by-name/br/brutalmaze/package.nix b/pkgs/by-name/br/brutalmaze/package.nix
-index 1eeca2838e57..acdd7bd68ea9 100644
---- a/pkgs/by-name/br/brutalmaze/package.nix
-+++ b/pkgs/by-name/br/brutalmaze/package.nix
-@@ -65,6 +65,9 @@ python3Packages.buildPythonApplication (finalAttrs: {
-     mainProgram = "brutalmaze";
-     homepage = "https://brutalmaze.readthedocs.io";
-     license = lib.licenses.agpl3Plus;
--    maintainers = [ lib.maintainers.McSinyx ];
-+    maintainers = with lib.maintainers; [
-+      iedame
-+      McSinyx
-+    ];
-   };
- })
+GitHub: https://github.com/NixOS/nixpkgs/pull/609206
+base-commit: 3ddf41a65d99f43e62601d69ff5b4fccec65e1b8
