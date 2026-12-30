@@ -1,27 +1,25 @@
-From: "tgarea" <tgarea@users.noreply.github.com>
+From: "toastal" <toastal@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] hyprcalc: init at 0-unstable-2026-12-23
-Date: Wed, 30 Dec 2026 04:24:33 +0000
-Message-ID: <609272@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/movim: move tests to systemd-nspawn
+Date: Wed, 30 Dec 2026 04:29:20 +0000
+Message-ID: <609273@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609272
-X-GitHub-Login: tgarea
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609273
+X-GitHub-Login: toastal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261230042433.MfO_cLb2mEV0XbeBc6z5zcw8f1-980xD0RTu5T0Qy6k@z>
 
 ## Things done
-Pretty much just copied the files from nix/ in the original repo https://github.com/hyprwm/hyprcalc
 
 - [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 - [x] Follows the [automation/AI policy].
 - Built on platform:
   - [x] x86_64-linux
-  - [x] aarch64-linux
+  - [ ] aarch64-linux
   - [ ] aarch64-darwin
 - Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
   - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
   - [ ] [Package tests] at `passthru.tests`.
   - [ ] [NixOS tests] in [nixos/tests].
@@ -46,6 +44,10 @@ Pretty much just copied the files from nix/ in the original repo https://github.
 [Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
+[^1]
+
+[^1]: Please consider [giving up MS GitHub](https://sfconservancy.org/GiveUpGitHub/) or offering a non-proprietary, non-US-corporate-controlled mirror for this free software project. I wish to delete this Microsoft account in the future, but I need more projects like this to support alternative methods to send patches & contribute.
+
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/609272
+GitHub: https://github.com/NixOS/nixpkgs/pull/609273
 base-commit: cb1c8c7a26b2a3a6447ce7804f65aa389b4e9322
