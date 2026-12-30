@@ -1,29 +1,24 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.flash-attn-4: 4.0.0.beta45 -> 4.0.0.beta46
-Date: Wed, 30 Dec 2026 10:12:05 +0000
-Message-ID: <609361.rc5096770360@nixpkgs.nixlore.dev>
-In-Reply-To: <609361.rc5096536781@nixpkgs.nixlore.dev>
-References: <609361@nixpkgs.nixlore.dev> <609361.rc5096536781@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport staging-next-26.11] nodejs_24: skip flaky test on i686
+Date: Wed, 30 Dec 2026 10:12:23 +0000
+Message-ID: <609377@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609361#discussion_r5096770360
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609377
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/flash-attn-4/default.nix b/pkgs/development/python-modules/flash-attn-4/default.nix
-> @@ -21,7 +21,7 @@
->  }:
->  buildPythonPackage (finalAttrs: {
->    pname = "flash-attn-4";
-> -  version = "4.0.0.beta45";
-> +  version = "4.0.0.beta46";
+Bot-based backport to `staging-next-26.11`, triggered by a label in #609372.
 
-> right, it points to same commit ? 
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-Yes: https://github.com/Dao-AILab/flash-attention/compare/fa4-v4.0.0.beta45...fa4-v4.0.0.beta46
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
 
-> whats the point of release then ?
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
 
-Probably some automated workflow. But pretty useless I agree.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/609377
+base-commit: 6d6703a72b9afda6575410104a835afeaa3ee038
