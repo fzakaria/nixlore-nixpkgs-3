@@ -1,36 +1,29 @@
-From: "thanegill" <thanegill@users.noreply.github.com>
+From: "ap-1" <ap-1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] changedetection-io: 0.70.4 -> 0.71.5, pyppeteer-ng: rc13 -> 2.0.1
-Date: Wed, 30 Dec 2026 07:16:48 +0000
-Message-ID: <606669.c8213365763@nixpkgs.nixlore.dev>
-In-Reply-To: <606669@nixpkgs.nixlore.dev>
-References: <606669@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/26] sequoia-*: use OpenSSL backend for PQC support; sequoia-{wot,git}: update
+Date: Wed, 30 Dec 2026 07:18:21 +0000
+Message-ID: <598119.rc5095367572@nixpkgs.nixlore.dev>
+In-Reply-To: <598119.rc4816938118@nixpkgs.nixlore.dev>
+References: <598119@nixpkgs.nixlore.dev> <598119.rc4816938118@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606669#issuecomment-8213365763
-X-GitHub-Login: thanegill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598119#discussion_r5095367572
+X-GitHub-Login: ap-1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/se/sequoia-chameleon-gnupg/package.nix b/pkgs/by-name/se/sequoia-chameleon-gnupg/package.nix
+> @@ -15,30 +16,38 @@
+> [...]
+>      sqlite
+>    ];
+>  
+> +  # OpenSSL backend for PQC support
+> +  buildNoDefaultFeatures = true;
+> +  buildFeatures = [
+> +    "crypto-openssl"
+> +    "dane"
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+This one actually already had `dane` enabled by default, I'm listing it manually now because of `buildNoDefaultFeatures`. I can't remember, but I think I originally wanted to turn it on for the others so that they'd match chameleon.
 
-Command: `nixpkgs-review pr 606669`
-Commit: `2d4694ddc82251cad9f6187a143b42b0d96ac5b8`
-
----
-### `x86_64-linux`
-
-  ✅ 2 packages built:
-
-- python314Packages.pyppeteer-ng
-- changedetection-io
-
----
-### `aarch64-darwin`
-
-  ✅ 2 packages built:
-
-- python314Packages.pyppeteer-ng
-- changedetection-io
+Updated the OpenSSL comment to the same one as sq
