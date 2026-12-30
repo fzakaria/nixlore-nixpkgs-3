@@ -1,36 +1,89 @@
 From: "ScribblerCoder" <silvercryptor@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] maintainers: add ScribblerCoder
-Date: Wed, 30 Dec 2026 15:33:54 +0000
-Message-ID: <609477.patch.84283e7c7f38@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] cozypkg: init at 1.8.1
+Date: Wed, 30 Dec 2026 15:33:55 +0000
+Message-ID: <609477.patch.d3fba23e59e1@nixpkgs.nixlore.dev>
 In-Reply-To: <609477@nixpkgs.nixlore.dev>
 References: <609477@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609477/commits/84283e7c7f3824583c9c114dcb91240e7ca95b72
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609477/commits/d3fba23e59e1872fcfa6047b9bb1fa3757f39c58
 X-GitHub-Login: ScribblerCoder
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Assisted-by: Cursor
 ---
- maintainers/maintainer-list.nix | 7 +++++++
- 1 file changed, 7 insertions(+)
+ pkgs/by-name/co/cozypkg/package.nix | 63 +++++++++++++++++++++++++++++
+ 1 file changed, 63 insertions(+)
+ create mode 100644 pkgs/by-name/co/cozypkg/package.nix
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 75a49c3e9fdc..93a3f520f744 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -27284,6 +27284,13 @@
-     githubId = 254296947;
-     name = "screwy";
-   };
-+  ScribblerCoder = {
-+    email = "silvercryptor@proton.me";
-+    github = "ScribblerCoder";
-+    githubId = 35840617;
-+    name = "ScribblerCoder";
-+    keys = [ { fingerprint = "A929 517E 7B84 BFBF 2F64  02A1 95CF A798 5E1D 4DD3"; } ];
+diff --git a/pkgs/by-name/co/cozypkg/package.nix b/pkgs/by-name/co/cozypkg/package.nix
+new file mode 100644
+index 000000000000..e3d532f8cbaf
+--- /dev/null
++++ b/pkgs/by-name/co/cozypkg/package.nix
+@@ -0,0 +1,63 @@
++{
++  lib,
++  stdenv,
++  buildGoModule,
++  fetchFromGitHub,
++  git,
++  installShellFiles,
++  nix-update-script,
++  versionCheckHook,
++  writableTmpDirAsHomeHook,
++}:
++
++buildGoModule (finalAttrs: {
++  pname = "cozypkg";
++  version = "1.8.1";
++
++  src = fetchFromGitHub {
++    owner = "cozystack";
++    repo = "cozystack";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-k0c68ierW2BGUvWGVW58K2r6UiWiEQzppSyvjp6TsRo=";
 +  };
-   Scriptkiddi = {
-     email = "nixos@scriptkiddi.de";
-     matrix = "@fritz.otlinghaus:helsinki-systems.de";
++
++  vendorHash = "sha256-fd0AS/gxcqRJnnEFdfI9Itq3Jp5cqdK+VwD8cYDAaPA=";
++
++  subPackages = [ "cmd/cozypkg" ];
++
++  ldflags = [
++    "-s"
++    "-w"
++    "-X github.com/cozystack/cozystack/cmd/cozypkg/cmd.Version=v${finalAttrs.version}"
++  ];
++
++  nativeBuildInputs = [ installShellFiles ];
++
++  # Unit tests create throwaway git repos and expect a writable HOME.
++  nativeCheckInputs = [
++    git
++    writableTmpDirAsHomeHook
++  ];
++
++  nativeInstallCheckInputs = [ versionCheckHook ];
++  doInstallCheck = true;
++
++  postInstall = lib.optionalString (stdenv.buildPlatform.canExecute stdenv.hostPlatform) ''
++    installShellCompletion --cmd cozypkg \
++      --bash <($out/bin/cozypkg completion bash) \
++      --fish <($out/bin/cozypkg completion fish) \
++      --zsh <($out/bin/cozypkg completion zsh)
++  '';
++
++  passthru.updateScript = nix-update-script { };
++
++  meta = {
++    description = "CLI for authoring, publishing, and managing Cozystack marketplace packages";
++    homepage = "https://github.com/cozystack/cozystack";
++    changelog = "https://github.com/cozystack/cozystack/releases/tag/${finalAttrs.src.tag}";
++    license = lib.licenses.asl20;
++    maintainers = with lib.maintainers; [ ScribblerCoder ];
++    mainProgram = "cozypkg";
++    platforms = lib.platforms.unix;
++  };
++})
