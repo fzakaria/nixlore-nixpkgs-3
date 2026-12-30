@@ -1,28 +1,26 @@
-From: "ambroisie" <ambroisie@users.noreply.github.com>
+From: "Wekuz" <Wekuz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/7] unpackerr: 0.16.1 -> 1.1.1, nixos/unpackerr: configure via environment variables
-Date: Wed, 30 Dec 2026 10:18:30 +0000
-Message-ID: <581672.rc5096828185@nixpkgs.nixlore.dev>
-In-Reply-To: <581672.patch.b801ab6256d9@nixpkgs.nixlore.dev>
-References: <581672@nixpkgs.nixlore.dev> <581672.patch.b801ab6256d9@nixpkgs.nixlore.dev>
+Date: Wed, 30 Dec 2026 16:18:54 +0000
+Message-ID: <581672.rc5100351950@nixpkgs.nixlore.dev>
+In-Reply-To: <581672.patch.7bd405ff7b67@nixpkgs.nixlore.dev>
+References: <581672@nixpkgs.nixlore.dev> <581672.patch.7bd405ff7b67@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581672#discussion_r5096828185
-X-GitHub-Login: ambroisie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581672#discussion_r5100351950
+X-GitHub-Login: Wekuz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261230101830.z83ngHbpiABTO1FxAhw0w-sQdbbMYD0mHsaWwIooP4k@z>
+Message-ID: <20261230161854.f3pJ1Ruv-PYn3Yp-tMUr81_KCiTsA5jiMusSXkyfR50@z>
 
-> diff --git a/nixos/modules/services/misc/unpackerr.nix b/nixos/modules/services/misc/unpackerr.nix
-> @@ -67,15 +121,16 @@ in
-> [...]
->            Group = cfg.group;
->            ExecReload = "${getExe' pkgs.coreutils "kill"} -HUP $MAINPID";
-> -          ExecStart = utils.escapeSystemdExecArgs [
-> -            (getExe cfg.package)
-> -            "--config=${configFile}"
-> -          ];
-> +          ExecStart = "${getExe cfg.package} ${
-> +            toCommandLineShellGNU { } { config = "%S/%N/unpackerr.toml"; }
+> diff --git a/nixos/doc/manual/release-notes/rl-2705.section.md b/nixos/doc/manual/release-notes/rl-2705.section.md
+> @@ -135,6 +128,10 @@
+>  
+>  - The `services.ocis` module and the `ocis_5-bin` package have been removed because they are outdated and no longer maintained in Nixpkgs.
+>  
+> +- `services.unpackerr` now passes [](#opt-services.unpackerr.settings) as `UN_*` environment variables, which take precedence over the config file saved by Unpackerr's new web UI.
+> +  Rename `passwords`, `exclude_paths`, and `wait_extensions` to `password`, `exclude_path`, and `wait_extension`, respectively, and set [](#opt-services.unpackerr.logDir) instead of `log_file`.
+> +  Unpackerr 1.1 removed the top-level `delete_delay`; set it on each Servarr instance instead.
 
-Nit: similarly, this is a longer spelling of something that would probably be simpler if written explicitly.
+I think it should include the link to the upstream upgrading announcement/guide: https://unpackerr.zip/docs/install/upgrading.
+It would enable people to read the changes themselves, as your release notes don't go that deep and see what they would need to change in their configs. Additionally your release notes don't mention the removal of folders.interval / UN_FOLDERS_INTERVAL.
