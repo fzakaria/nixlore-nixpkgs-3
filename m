@@ -1,38 +1,27 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "connor-grady" <connor-grady@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fosrl-newt: 1.20.1 -> 1.23.0
-Date: Wed, 30 Dec 2026 16:47:06 +0000
-Message-ID: <604108.c8227885984@nixpkgs.nixlore.dev>
-In-Reply-To: <604108@nixpkgs.nixlore.dev>
-References: <604108@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] unpackerr: 0.16.1 -> 1.1.1, nixos/unpackerr: configure via environment variables
+Date: Wed, 30 Dec 2026 16:48:24 +0000
+Message-ID: <581672.rc5100633756@nixpkgs.nixlore.dev>
+In-Reply-To: <581672.rc5100415104@nixpkgs.nixlore.dev>
+References: <581672@nixpkgs.nixlore.dev> <581672.rc5100415104@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604108#issuecomment-8227885984
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581672#discussion_r5100633756
+X-GitHub-Login: connor-grady
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+> diff --git a/nixos/modules/services/misc/unpackerr.nix b/nixos/modules/services/misc/unpackerr.nix
+> @@ -1,102 +1,211 @@
+> [...]
+> -            "--config=${configFile}"
+> -          ];
+> +          ExecReload = "${getExe' pkgs.coreutils "kill"} -HUP $MAINPID";
+> +          ExecStart = "${getExe cfg.package} --config=%S/%N/unpackerr.toml";
+> +          LogsDirectory = mkIf (!isNull cfg.logDir) "%N";
+> +          StateDirectory = "%N";
+>            Restart = "always";
+> -          RestartSec = 10;
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`b0cc51e`](https://github.com/Defelo/nixpkgs-review-gha/commit/b0cc51ee0f6c9184a573102f314ccaf77a8321a6))
-
-Command: `nixpkgs-review pr 604108`
-Commit: [`0ebd4c20f8bbe7e1ff8ee663a18ff36c2102a1c2`](https://github.com/NixOS/nixpkgs/commit/0ebd4c20f8bbe7e1ff8ee663a18ff36c2102a1c2) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/0ebd4c20f8bbe7e1ff8ee663a18ff36c2102a1c2..pull/604108/head))
-Merge: [`f932cb7dcb4b7ba41f85852ca8909f99ad4f23a8`](https://github.com/NixOS/nixpkgs/commit/f932cb7dcb4b7ba41f85852ca8909f99ad4f23a8)
-
-Triggered by @lukasgierth (18207828)
-Logs: https://github.com/lukasgierth/nixpkgs-review-gha/actions/runs/52793923608/attempts/1
-
----
-### `x86_64-linux`
-:white_check_mark: 2 packages built:
-
-- fosrl-newt
-- pangolin-cli
-
----
-### `aarch64-linux`
-:white_check_mark: 2 packages built:
-
-- pangolin-cli
-- fosrl-newt
+I would assume both past and current you are quite competent haha. IIRC the line comes from upstream's example unit file, and, to be fair to upstream. it is a bit counter-intuitive.
