@@ -1,107 +1,48 @@
 From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/19] petsc: 3.25.5 -> 3.26.2; bulk upgrade of petsc related packages
-Date: Wed, 23 Dec 2026 12:45:47 +0000
-Message-ID: <605994.c7993077904@nixpkgs.nixlore.dev>
-In-Reply-To: <605994@nixpkgs.nixlore.dev>
-References: <605994@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dux-qt-runtime: 0.4.88 -> 0.4.93
+Date: Wed, 30 Dec 2026 10:43:17 +0000
+Message-ID: <609359.c8218285357@nixpkgs.nixlore.dev>
+In-Reply-To: <609359@nixpkgs.nixlore.dev>
+References: <609359@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605994#issuecomment-7993077904
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609359#issuecomment-8218285357
 X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261223124547.PRg3xlol2G9PG01SkWGBgEzsFMn_6x8XYOkKIqTtfGA@z>
 
 ## :white_check_mark: `nixpkgs-review` result
 
 Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`f30609a`](https://github.com/Defelo/nixpkgs-review-gha/commit/f30609a21623c2f1c38db22c75e1982bf927f2fd))
 
-Command: `nixpkgs-review pr 605994`
-Commit: [`f42b1f99fa7d154de88a218d2b8378627c549c44`](https://github.com/NixOS/nixpkgs/commit/f42b1f99fa7d154de88a218d2b8378627c549c44) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/f42b1f99fa7d154de88a218d2b8378627c549c44..pull/605994/head))
-Merge: [`0c432bc79cef5bbf3945be6b63cafdb91de81ac2`](https://github.com/NixOS/nixpkgs/commit/0c432bc79cef5bbf3945be6b63cafdb91de81ac2)
+Command: `nixpkgs-review pr 609359`
+Commit: [`f6ad4318c6146424fbc1b296d1a2e3a79ef772c1`](https://github.com/NixOS/nixpkgs/commit/f6ad4318c6146424fbc1b296d1a2e3a79ef772c1) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/f6ad4318c6146424fbc1b296d1a2e3a79ef772c1..pull/609359/head))
+Merge: [`7c97b4afdd33c013c9245e31488497759c73e5d0`](https://github.com/NixOS/nixpkgs/commit/7c97b4afdd33c013c9245e31488497759c73e5d0)
 
-Triggered by @qbisi (84267544)
-Logs: https://github.com/qbisi/nixpkgs-review-gha/actions/runs/51320898117/attempts/1
+Triggered by @MishowHD (84620724)
+Logs: https://github.com/MishowHD/nixpkgs-review-gha/actions/runs/52723899684/attempts/3
 
 ---
 ### `x86_64-linux`
-:white_check_mark: 36 packages built:
+:white_check_mark: 5 packages built:
 
-- kahip
-- petsc
-- precice
-- getdp
-- dolfinx
-- python313Packages.fenics-basix
-- python313Packages.fenics-ufl
-- python313Packages.fenics-ffcx
-- python313Packages.firedrake-fiat
-- python313Packages.firedrake-rtree
-- python313Packages.firedrake-ufl
-- python313Packages.kahip
-- python313Packages.mpi-pytest
-- python313Packages.fenics-dolfinx
-- python313Packages.petsctools
-- python313Packages.pyadjoint-ad
-- python313Packages.petsc4py
-- python313Packages.slepc4py
-- python314Packages.fenics-basix
-- python314Packages.fenics-dolfinx
-- python314Packages.fenics-ffcx
-- python314Packages.fenics-ufl
-- python313Packages.pyprecice
-- python314Packages.firedrake-fiat
-- python314Packages.firedrake-rtree
-- python314Packages.firedrake-ufl
-- python314Packages.kahip
-- python314Packages.mpi-pytest
-- python314Packages.petsc4py
-- python314Packages.petsctools
-- python314Packages.pyadjoint-ad
-- python313Packages.firedrake
-- python314Packages.slepc4py
-- slepc
-- python314Packages.pyprecice
-- python314Packages.firedrake
+- dux-calendar
+- dux-qt-runtime
+- dux-greeter
+- dux-shell
+- dux-files
 
 ---
 ### `aarch64-linux`
-:white_check_mark: 36 packages built:
+:white_check_mark: 5 packages built:
 
-- kahip
-- petsc
-- getdp
-- precice
-- python313Packages.fenics-basix
-- python313Packages.fenics-ffcx
-- python313Packages.fenics-ufl
-- dolfinx
-- python313Packages.fenics-dolfinx
-- python313Packages.firedrake-rtree
-- python313Packages.firedrake-ufl
-- python313Packages.kahip
-- python313Packages.mpi-pytest
-- python313Packages.petsc4py
-- python313Packages.petsctools
-- python313Packages.pyadjoint-ad
-- python313Packages.firedrake-fiat
-- python313Packages.slepc4py
-- python314Packages.fenics-basix
-- python313Packages.pyprecice
-- python314Packages.fenics-dolfinx
-- python314Packages.fenics-ufl
-- python314Packages.fenics-ffcx
-- python314Packages.firedrake-fiat
-- python314Packages.firedrake-rtree
-- python314Packages.firedrake-ufl
-- python314Packages.kahip
-- python314Packages.mpi-pytest
-- python314Packages.petsc4py
-- python314Packages.petsctools
-- python313Packages.firedrake
-- python314Packages.pyadjoint-ad
-- python314Packages.firedrake
-- python314Packages.slepc4py
-- slepc
-- python314Packages.pyprecice
+- dux-greeter
+- dux-qt-runtime
+- dux-calendar
+- dux-shell
+- dux-files
+
+---
+### `aarch64-darwin`
+:white_check_mark: *No rebuilds*
