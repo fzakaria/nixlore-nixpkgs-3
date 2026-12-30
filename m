@@ -1,48 +1,43 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "magicquark" <magicquark@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.cryptography: 50.0.2 -> 51.0.1
-Date: Sun, 13 Dec 2026 21:59:18 +0000
-Message-ID: <602068.patch.c754edb641d1@nixpkgs.nixlore.dev>
-In-Reply-To: <602068@nixpkgs.nixlore.dev>
-References: <602068@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hunspellDicts.ca-es: init at 6.3.0.4
+Date: Wed, 30 Dec 2026 02:24:03 +0000
+Message-ID: <609165.rc5093541728@nixpkgs.nixlore.dev>
+In-Reply-To: <609165.patch.f135c82e8427@nixpkgs.nixlore.dev>
+References: <609165@nixpkgs.nixlore.dev> <609165.patch.f135c82e8427@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602068/commits/c754edb641d15ef7a0f4aeefe8599f337f3fd869
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609165#discussion_r5093541728
+X-GitHub-Login: magicquark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/pyca/cryptography/compare/50.0.2...51.0.1
+> diff --git a/pkgs/by-name/hu/hunspell/dictionaries.nix b/pkgs/by-name/hu/hunspell/dictionaries.nix
+> @@ -592,6 +592,22 @@ let
+> [...]
+> +      srcFileName = "ca";
+> +      sourceRoot = "ca/dictionaries";
+> +      readmeFile = "ca/README_ca.txt";
+> +      shortDescription = "Catalan (Spain)";
+> +      license = with lib.licenses; [
+> +        gpl2Plus
+> +        lgpl21Plus
+> +      ];
 
-Changelog: https://cryptography.io/en/latest/changelog/#v51-0-1
----
- pkgs/development/python-modules/cryptography/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+```suggestion
+      license =
+        with lib.licenses;
+        OR [
+          gpl2Plus
+          lgpl21Plus
+        ];
+```
+The included doc file states:
+> Llicència (a la vostra elecció):
+                LGPL v. 2.1 o superior --  http://www.gnu.org/licenses/lgpl-2.1.html
+                GPL v. 2.0 superior --  http://www.gnu.org/licenses/gpl-2.0.html
 
-diff --git a/pkgs/development/python-modules/cryptography/default.nix b/pkgs/development/python-modules/cryptography/default.nix
-index 275e5446b0ed..62e28260880e 100644
---- a/pkgs/development/python-modules/cryptography/default.nix
-+++ b/pkgs/development/python-modules/cryptography/default.nix
-@@ -21,19 +21,19 @@
- 
- buildPythonPackage rec {
-   pname = "cryptography";
--  version = "50.0.2";
-+  version = "51.0.1";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "pyca";
-     repo = "cryptography";
-     tag = version;
--    hash = "sha256-FbJ3dCur3P7tf6Y617KuX0Gp9ptIlxIlZ7C9GYCoCe0=";
-+    hash = "sha256-NEh34HBwPTOPZ5mZIS0Z846oeIOuUApioP3GYpr1p3s=";
-   };
- 
-   cargoDeps = rustPlatform.fetchCargoVendor {
-     inherit pname version src;
--    hash = "sha256-OUfcs3MIoEwUx1BQV1ZYnAx9IDEbQUWEaeddwK0LLmQ=";
-+    hash = "sha256-+yTF8NYIBZzeQY2DdHeQWKLHNGq3y0ZpZGStXvfzKI4=";
-   };
- 
-   postPatch = ''
+As per the [Nixpkgs manual](https://nixos.org/manual/nixpkgs/stable/#sec-meta-license-multiple):
+> If the package is covered under multiple licenses, use license operators to produce compound licenses. These operators model the structure of SPDX license expressions, and their semantics are defined in the [SPDX specification](https://spdx.github.io/spdx-spec/v3.0.1/annexes/spdx-license-expressions/).
+
+> If the user is able to choose between two or more licenses, use OR.
