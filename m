@@ -1,39 +1,52 @@
-From: "naderhaj" <naderhaj@users.noreply.github.com>
+From: "dstark" <dstark@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] iterm2: 3.7.4 -> 3.7.11
-Date: Tue, 29 Dec 2026 14:27:56 +0000
-Message-ID: <606218.r6546306767@nixpkgs.nixlore.dev>
-In-Reply-To: <606218@nixpkgs.nixlore.dev>
-References: <606218@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Add dangerzone.
+Date: Wed, 30 Dec 2026 15:31:58 +0000
+Message-ID: <609475@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606218#pullrequestreview-6546306767
-X-GitHub-Login: naderhaj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609475
+X-GitHub-Login: dstark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261229142756.SlK_eLLf5S06FdDnWtW5o5foVEj9V3jK_9sh3mCsUHU@z>
+Message-ID: <20261230153158.BWOO9nmMMQxLb0G_OnYxTdm1YEQQqt-K-tHvdVG7l44@z>
 
-Approved.
+Add [dangerzone](https://dangerzone.rocks/) to convert to safe PDFs potentially dangerous PDFs, office documents, or images.
 
-I built on `aarch64-darwin`. The package opens correctly.
-nit: the PR title still says 3.7.4 -> 3.7.10 even though the force-pushed commit is 3.7.11.
+## Things done
 
-```
-$ nix run nixpkgs#nixpkgs-review -- pr 606218 -p iterm2
-1 package built:
-iterm2
+- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [X] Follows the [automation/AI policy].
+- Built on platform:
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [X] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
 
-$ APP=./results/iterm2-aarch64-darwin/Applications/iTerm2.app
-$ defaults read "$PWD/$APP/Contents/Info.plist" CFBundleShortVersionString
-3.7.11
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-$ codesign --verify --deep --strict --verbose=2 "$APP"
-iTerm2.app: valid on disk
-iTerm2.app: satisfies its Designated Requirement
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
-$ spctl -a -vv "$APP"
-iTerm2.app: accepted
-source=Notarized Developer ID
-```
-
-Reviewed-by: naderhaj <naderhaj@users.noreply.github.com>
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/609475
+base-commit: 2dd946c25221c6c3c5eb581367efc9ae7f735570
