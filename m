@@ -1,15 +1,29 @@
-From: "keenanweaver" <keenanweaver@users.noreply.github.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] vulkan-tools: fix runtime library loading and vkcubepp on Wayland, add mock driver output and test
-Date: Wed, 30 Dec 2026 19:36:16 +0000
-Message-ID: <605492.c8232385178@nixpkgs.nixlore.dev>
-In-Reply-To: <605492@nixpkgs.nixlore.dev>
-References: <605492@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python315Packages.pymupdf: disable test_4392
+Date: Wed, 30 Dec 2026 19:36:39 +0000
+Message-ID: <609060.c8232394563@nixpkgs.nixlore.dev>
+In-Reply-To: <609060@nixpkgs.nixlore.dev>
+References: <609060@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605492#issuecomment-8232385178
-X-GitHub-Login: keenanweaver
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609060#issuecomment-8232394563
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Is there a reason to stay on this old version? I see they've made a lot of new tags since this release. If not, I'd suggest bumping it and adding `nix-update-script`
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 609060 --checkout commit`
+Commit: `dfebb68af410c028da3b41b82a7d30bde3dda8ce`
+
+---
+### `x86_64-linux`
+
+  ✅ 3 packages built:
+
+- python315Packages.pymupdf
+- python315Packages.cardimpose
+- python315Packages.pymupdf4llm
