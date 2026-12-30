@@ -1,26 +1,16 @@
-From: "ScribblerCoder" <ScribblerCoder@users.noreply.github.com>
+From: "kuflierl" <kuflierl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] cozypkg: init at 1.8.1
-Date: Wed, 30 Dec 2026 15:33:53 +0000
-Message-ID: <609477@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] shh: 2026.3.8 -> 2026.12.27
+Date: Wed, 30 Dec 2026 16:29:45 +0000
+Message-ID: <609492@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609477
-X-GitHub-Login: ScribblerCoder
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609492
+X-GitHub-Login: kuflierl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261230153353.eegQKfKsd8luvf6hw09Lb0VIs9VShcaHHaXD_c08SU4@z>
 
-
-
-Add `cozypkg` 1.8.1, a CLI for authoring, publishing, and managing Cozystack marketplace repositories. Cozystack is a Kubernetes-based framework for building a cloud environment
-
-Homepage: https://github.com/cozystack/cozystack
-Docs: https://cozystack.io/docs/marketplace/cozypkg/
-
-This PR also adds `ScribblerCoder` to the maintainer list.
-
-AI assistance: Cursor was used to draft the package. I reviewed the result before submitting.
+release: https://github.com/desbma/shh/releases/tag/v2026.12.27
 
 ## Things done
 
@@ -28,11 +18,11 @@ AI assistance: Cursor was used to draft the package. I reviewed the result befor
 - [x] Follows the [automation/AI policy].
 - Built on platform:
   - [x] x86_64-linux
-  - [x] aarch64-linux
+  - [ ] aarch64-linux
   - [ ] aarch64-darwin
 - Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
   - [ ] [Package tests] at `passthru.tests`.
   - [ ] [NixOS tests] in [nixos/tests].
   - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
@@ -57,5 +47,5 @@ AI assistance: Cursor was used to draft the package. I reviewed the result befor
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/609477
-base-commit: b81e9f8b143b78e7e088b77540d808d900dcaf88
+GitHub: https://github.com/NixOS/nixpkgs/pull/609492
+base-commit: 5f94d50ef45272ec58469993d51726cd9f976d7d
