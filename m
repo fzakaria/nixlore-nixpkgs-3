@@ -1,53 +1,44 @@
-From: "semi710" <semi710@users.noreply.github.com>
+From: "Nikhil Singh" <nikhil@semi.sh>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] tmuxPlugins.minimal-tmux-status: 0-unstable-2026-09-07 -> 0-unstable-2026-10-30
-Date: Wed, 30 Dec 2026 13:06:40 +0000
-Message-ID: <609419@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] tmuxPlugins.minimal-tmux-status: 0-unstable-2026-09-07 -> 0-unstable-2026-10-30
+Date: Wed, 30 Dec 2026 13:06:41 +0000
+Message-ID: <609419.patch.58b3f44ed1c6@nixpkgs.nixlore.dev>
+In-Reply-To: <609419@nixpkgs.nixlore.dev>
+References: <609419@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609419
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609419/commits/58b3f44ed1c679f42a3e3375226bf1e300e9b18e
 X-GitHub-Login: semi710
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Updates to include https://github.com/semi710/minimal-tmux-status/pull/28: resets `window-status-current-style`, which tmux 3.8 defaults to `underscore` (underlines the active window pill).
+Resets window-status-current-style, which tmux 3.8 defaults to underscore
+(underlines the active window pill).
 
 Diff: https://github.com/semi710/minimal-tmux-status/compare/4e6fa27...55476bf
 
-## Things done
-
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+Assisted-by: OpenCode (glm-latest)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/609419
-base-commit: 0adb31eb5bb6fd88388a0d81c2fde49a9440579d
+ pkgs/misc/tmux-plugins/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/misc/tmux-plugins/default.nix b/pkgs/misc/tmux-plugins/default.nix
+index 715f7bd5f6a2..35e220b10db5 100644
+--- a/pkgs/misc/tmux-plugins/default.nix
++++ b/pkgs/misc/tmux-plugins/default.nix
+@@ -522,12 +522,12 @@ in
+   minimal-tmux-status = mkTmuxPlugin {
+     pluginName = "minimal-tmux-status";
+     rtpFilePath = "minimal.tmux";
+-    version = "0-unstable-2026-09-07";
++    version = "0-unstable-2026-10-30";
+     src = fetchFromGitHub {
+       owner = "semi710";
+       repo = "minimal-tmux-status";
+-      rev = "4e6fa277e6e3aa0bd7849012ecd6b70258627920";
+-      hash = "sha256-4JE+08Ppb/OcIWKWeH0mjp7bO2SCosVHWTJ/fEwt1QU=";
++      rev = "55476bf82e57002d4790754321fe8c87cd6829f0";
++      hash = "sha256-M21OnqXAFQ+L6kdnsf8Eu/ELvJk0blXpZfNsJw2P3VE=";
+     };
+     meta = {
+       description = "Minimal tmux status line plugin with prefix key indicator";
