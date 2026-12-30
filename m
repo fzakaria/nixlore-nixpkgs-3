@@ -1,16 +1,15 @@
-From: "delafthi" <delafthi@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] samba4: fix darwin build
-Date: Wed, 30 Dec 2026 19:26:20 +0000
-Message-ID: <609521.c8232133042@nixpkgs.nixlore.dev>
-In-Reply-To: <609521@nixpkgs.nixlore.dev>
-References: <609521@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.aiovodafone: 3.3.15 -> 3.3.16
+Date: Wed, 30 Dec 2026 19:26:55 +0000
+Message-ID: <609434.merged.1798658815@nixpkgs.nixlore.dev>
+In-Reply-To: <609434@nixpkgs.nixlore.dev>
+References: <609434@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609521#issuecomment-8232133042
-X-GitHub-Login: delafthi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609434
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261230192620.7oHNRQsP4zO-JJPkF261fQ4ttXK0Djf72PcBqbPURTI@z>
 
-the failing `legba` build is also present in [hydra](https://hydra.nixos.org/build/358250215)
+Merged into master as a4cb122a9c50259d836b661c8cf735ea987461ac.
