@@ -1,12 +1,12 @@
 From: "Anish Pallati" <i@anish.land>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 19/26] infisical: fix missing man page and shell completions
-Date: Wed, 30 Dec 2026 12:30:09 +0000
-Message-ID: <609411.patch.8d205382d239@nixpkgs.nixlore.dev>
+Subject: [PATCH 20/26] lucida-downloader: fix missing shell completions
+Date: Wed, 30 Dec 2026 12:30:10 +0000
+Message-ID: <609411.patch.7e8c833dc9e2@nixpkgs.nixlore.dev>
 In-Reply-To: <609411@nixpkgs.nixlore.dev>
 References: <609411@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609411/commits/8d205382d23970745971c35a30078e1dd5d828e0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609411/commits/7e8c833dc9e25b81601e709a79539e6a189440ca
 X-GitHub-Login: ap-1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,32 +14,19 @@ Content-Transfer-Encoding: 8bit
 
 Signed-off-by: Anish Pallati <i@anish.land>
 ---
- pkgs/by-name/in/infisical/package.nix | 15 +++++++--------
- 1 file changed, 7 insertions(+), 8 deletions(-)
+ pkgs/by-name/lu/lucida-downloader/package.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/in/infisical/package.nix b/pkgs/by-name/in/infisical/package.nix
-index cc03d12e340a..27d8515ba8b0 100644
---- a/pkgs/by-name/in/infisical/package.nix
-+++ b/pkgs/by-name/in/infisical/package.nix
-@@ -58,14 +58,13 @@ stdenv.mkDerivation (finalAttrs: {
-   buildPhase = "chmod +x ./infisical";
-   checkPhase = "./infisical --version";
-   installPhase = ''
--    mkdir -p $out/bin/ $out/share/completions/ $out/share/man/
--    cp infisical $out/bin
--    cp completions/* $out/share/completions/
--    cp manpages/* $out/share/man/
--  '';
--  postInstall = ''
--    installManPage share/man/infisical.1.gz
--    installShellCompletion share/completions/infisical.{bash,fish,zsh}
-+    runHook preInstall
-+
-+    installBin infisical
-+    installManPage manpages/infisical.1.gz
-+    installShellCompletion completions/infisical.{bash,fish,zsh}
-+
-+    runHook postInstall
-   '';
+diff --git a/pkgs/by-name/lu/lucida-downloader/package.nix b/pkgs/by-name/lu/lucida-downloader/package.nix
+index 51aa4b6401cb..17c46288ad02 100644
+--- a/pkgs/by-name/lu/lucida-downloader/package.nix
++++ b/pkgs/by-name/lu/lucida-downloader/package.nix
+@@ -32,7 +32,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
  
-   passthru = {
+   postInstall =
+     let
+-      path = "target/*/release/build/lucida-downloader-*/out";
++      path = "target/*/release/build/lucida-downloader/*/out";
+     in
+     ''
+       installShellCompletion \
