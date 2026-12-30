@@ -1,12 +1,12 @@
 From: "Anish Pallati" <i@anish.land>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 19/26] lucida-downloader: fix missing shell completions
-Date: Wed, 30 Dec 2026 12:30:09 +0000
-Message-ID: <609411.patch.59352b10f01b@nixpkgs.nixlore.dev>
+Subject: [PATCH 20/26] mdevctl: fix build with rust 1.100
+Date: Wed, 30 Dec 2026 12:30:10 +0000
+Message-ID: <609411.patch.d5b412b0e744@nixpkgs.nixlore.dev>
 In-Reply-To: <609411@nixpkgs.nixlore.dev>
 References: <609411@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609411/commits/59352b10f01b370d4ea23a51d3229fa5e6392e4b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609411/commits/d5b412b0e744094fb85b25e6b7610bf76bd74fad
 X-GitHub-Login: ap-1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,19 +14,23 @@ Content-Transfer-Encoding: 8bit
 
 Signed-off-by: Anish Pallati <i@anish.land>
 ---
- pkgs/by-name/lu/lucida-downloader/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/by-name/md/mdevctl/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/lu/lucida-downloader/package.nix b/pkgs/by-name/lu/lucida-downloader/package.nix
-index 51aa4b6401cb..17c46288ad02 100644
---- a/pkgs/by-name/lu/lucida-downloader/package.nix
-+++ b/pkgs/by-name/lu/lucida-downloader/package.nix
-@@ -32,7 +32,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
+diff --git a/pkgs/by-name/md/mdevctl/package.nix b/pkgs/by-name/md/mdevctl/package.nix
+index 2ab57c55cbb0..75bcadee47c1 100644
+--- a/pkgs/by-name/md/mdevctl/package.nix
++++ b/pkgs/by-name/md/mdevctl/package.nix
+@@ -36,10 +36,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
  
-   postInstall =
-     let
--      path = "target/*/release/build/lucida-downloader-*/out";
-+      path = "target/*/release/build/lucida-downloader/*/out";
-     in
-     ''
-       installShellCompletion \
+     install -Dm444 60-mdevctl.rules -t $out/lib/udev/rules.d
+ 
+-    installManPage $releaseDir/build/mdevctl-*/out/mdevctl.8
++    installManPage $releaseDir/build/mdevctl/*/out/mdevctl.8
+     ln -s mdevctl.8 $out/share/man/man8/lsmdev.8
+ 
+-    installShellCompletion $releaseDir/build/mdevctl-*/out/{lsmdev,mdevctl}.bash
++    installShellCompletion $releaseDir/build/mdevctl/*/out/{lsmdev,mdevctl}.bash
+   '';
+ 
+   meta = {
