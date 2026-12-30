@@ -1,15 +1,15 @@
-From: "tomfitzhenry" <tomfitzhenry@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Raspberry Pi: Latest kernel grew larger (again) than U-Boot allows
-Date: Wed, 30 Dec 2026 13:50:32 +0000
-Message-ID: <300328.closed.1798638632@nixpkgs.nixlore.dev>
-In-Reply-To: <300328@nixpkgs.nixlore.dev>
-References: <300328@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] nixos/security.wrappers: deny more env vars
+Date: Wed, 30 Dec 2026 13:51:23 +0000
+Message-ID: <609422.closed.1798638683@nixpkgs.nixlore.dev>
+In-Reply-To: <609422@nixpkgs.nixlore.dev>
+References: <609422@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/300328
-X-GitHub-Login: tomfitzhenry
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609422
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Closed without merging.
