@@ -1,18 +1,15 @@
-From: "i-love-lean" <i-love-lean@users.noreply.github.com>
+From: "Prince213" <Prince213@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] libkrunfw: 5.5.0 -> 6.0.0
-Date: Wed, 30 Dec 2026 18:16:52 +0000
-Message-ID: <599472.c8230302609@nixpkgs.nixlore.dev>
-In-Reply-To: <599472@nixpkgs.nixlore.dev>
-References: <599472@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fuzzel: 1.15.0 -> 1.15.1
+Date: Wed, 30 Dec 2026 18:18:55 +0000
+Message-ID: <604638.merged.1798654735@nixpkgs.nixlore.dev>
+In-Reply-To: <604638@nixpkgs.nixlore.dev>
+References: <604638@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599472#issuecomment-8230302609
-X-GitHub-Login: i-love-lean
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604638
+X-GitHub-Login: Prince213
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261230181652.kgFbgkys0544H9g5HxSRjYbww_NRBv5xpEzeuzLKerQ@z>
 
-6.1.1 has also been released: https://github.com/libkrun/libkrunfw/releases#release-v6.1.1
-
-libkrunfw 6.x has a new TSI implementation that needs libkrun 2.0 and isn't compatible with libkrun 1.19, so I think we should either make this a new package or wait until crun and other packages that use libkrun all support libkrun 2.0, and then update both libkrun and libkrunfw in a single PR.
+Merged into master as 7ac8bf68ee181734116375fab2cf6cc79b3d0f07.
