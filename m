@@ -1,41 +1,52 @@
 From: "whispers" <vcs@whispers.systems>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] openexr: use ninja
-Date: Wed, 30 Dec 2026 21:18:22 +0000
-Message-ID: <609579.patch.f0422b2c98e4@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] openexr: use system openjph and zstd
+Date: Wed, 30 Dec 2026 21:18:23 +0000
+Message-ID: <609579.patch.847ad97f7ccd@nixpkgs.nixlore.dev>
 In-Reply-To: <609579@nixpkgs.nixlore.dev>
 References: <609579@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609579/commits/f0422b2c98e4b5ca5bf9f66fc2f42c060377be73
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609579/commits/847ad97f7ccd60a7a6c5dcb51e3ceceba1bfed49
 X-GitHub-Login: whispersofthedawn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-the ninja build backend for cmake is marginally faster and provides
-better build progress reporting than make, which was useful for me while
-staring at these logs while devendoring and investigating the build.
+we generally prefer that packages use our system versions of libraries
+instead of the vendored versions, as that allows us to ship security
+updates in one place rather than waiting for each user to update on
+their own. see, for example, the recent zstd 1.6.0 release which we
+shipped very quickly but would have had to wait for openexr to cut a
+release to patch.
 ---
- pkgs/by-name/op/openexr/package.nix | 2 ++
- 1 file changed, 2 insertions(+)
+ pkgs/by-name/op/openexr/package.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
 diff --git a/pkgs/by-name/op/openexr/package.nix b/pkgs/by-name/op/openexr/package.nix
-index 3416c6132f36..0a2ac6ecbef1 100644
+index 0a2ac6ecbef1..5bcfca786eff 100644
 --- a/pkgs/by-name/op/openexr/package.nix
 +++ b/pkgs/by-name/op/openexr/package.nix
-@@ -3,6 +3,7 @@
-   stdenv,
-   fetchFromGitHub,
-   cmake,
-+  ninja,
+@@ -7,6 +7,8 @@
    ctestCheckHook,
    imath,
    libdeflate,
-@@ -46,6 +47,7 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   nativeBuildInputs = [
-     cmake
-+    ninja
++  openjph,
++  zstd,
+   pkg-config,
+   libjxl,
+   pkgsCross,
+@@ -50,10 +52,14 @@ stdenv.mkDerivation (finalAttrs: {
+     ninja
      pkg-config
    ];
++
    propagatedBuildInputs = [
+     imath
+     libdeflate
++    openjph
++    zstd
+   ];
++
+   nativeCheckInputs = [
+     ctestCheckHook
+   ];
