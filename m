@@ -1,38 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "ToasterUwU" <ToasterUwU@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] scalingo: 1.54.0 -> 1.55.0
-Date: Wed, 30 Dec 2026 23:23:46 +0000
-Message-ID: <609612.patch.9e5e90cf17f8@nixpkgs.nixlore.dev>
-In-Reply-To: <609612@nixpkgs.nixlore.dev>
-References: <609612@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: basalt-monado
+Date: Wed, 30 Dec 2026 23:23:53 +0000
+Message-ID: <607493.c8237891726@nixpkgs.nixlore.dev>
+In-Reply-To: <607493@nixpkgs.nixlore.dev>
+References: <607493@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609612/commits/9e5e90cf17f81d03e0664f849f59ddcfc3996860
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/607493#issuecomment-8237891726
+X-GitHub-Login: ToasterUwU
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/sc/scalingo/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Checked a bit more closely, the issue is that the lz4 package was updated on nixpkgs, specifically to lz4 1.11, which dropped the deprecated LZ4_compress_limitedOutput from its headers.
 
-diff --git a/pkgs/by-name/sc/scalingo/package.nix b/pkgs/by-name/sc/scalingo/package.nix
-index 3bfbb0931da0..d634f2093ebb 100644
---- a/pkgs/by-name/sc/scalingo/package.nix
-+++ b/pkgs/by-name/sc/scalingo/package.nix
-@@ -8,13 +8,13 @@
- 
- buildGoModule rec {
-   pname = "scalingo";
--  version = "1.54.0";
-+  version = "1.55.0";
- 
-   src = fetchFromGitHub {
-     owner = "scalingo";
-     repo = "cli";
-     rev = version;
--    hash = "sha256-q8isetRXppwZH86Ri7W9BCyxzCx5zuPdq3fTHBJNTZU=";
-+    hash = "sha256-s1PJrx9P59+bOczRfOuYvcYHyCwCIdZNdBN8sVe4qt4=";
-   };
- 
-   vendorHash = null;
+The reason the basalt package needs those is because it uses a ros_comm version from 2019.
+
+So either we patch the package here with something like this:
+```nix
+# lz4 1.11 dropped the deprecated LZ4_compress_limitedOutput from its headers
+postPatch = ''
+  substituteInPlace thirdparty/ros/ros_comm/utilities/roslz4/src/lz4s.c --replace-fail LZ4_compress_limitedOutput LZ4_compress_default
+'';
+```
+
+Or upstream updates their dependencies and therefor stops relying on the ancient submodule dependency.
