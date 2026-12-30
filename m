@@ -1,28 +1,51 @@
-From: "mattchrist" <mattchrist@users.noreply.github.com>
+From: "tgarea" <tgarea@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] nixos/freshrss: add Apache and OIDC support
-Date: Sat, 05 Dec 2026 15:38:43 +0000
-Message-ID: <595963.rc4811740950@nixpkgs.nixlore.dev>
-In-Reply-To: <595963.patch.b0fadd4ce894@nixpkgs.nixlore.dev>
-References: <595963@nixpkgs.nixlore.dev> <595963.patch.b0fadd4ce894@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] hyprcalc: init at 0-unstable-2026-12-23
+Date: Wed, 30 Dec 2026 04:24:33 +0000
+Message-ID: <609272@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595963#discussion_r4811740950
-X-GitHub-Login: mattchrist
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609272
+X-GitHub-Login: tgarea
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261205153843.TplDkJ2X0HPS5wiiilPTCYl76qHpFm6Orc5mSMeOlTw@z>
+Message-ID: <20261230042433.ChDpHU54sfYcqSH0RMCRSf44FuIFz_82Ibi6J7cK4VM@z>
 
-> diff --git a/pkgs/by-name/mo/mod_auth_openidc/package.nix b/pkgs/by-name/mo/mod_auth_openidc/package.nix
-> @@ -0,0 +1,64 @@
-> [...]
-> +    rev = "v${finalAttrs.version}";
-> +    hash = "sha256-7OABctSDC3ex7t3m5inMARPZ3TDvYI4Qei3CHQnYez0=";
-> +  };
-> +
-> +  nativeBuildInputs = [
-> +    autoreconfHook
-> +    pkg-config
-> +    libtool
+## Things done
+Pretty much just copied the files from nix/ in the original repo https://github.com/hyprwm/hyprcalc
 
-libtool can be dropped here and the arguments. autoreconfHook already provides what the build needs. (Confirmed by building without it.)
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/609272
+base-commit: bff8cb3e3e338a94e2417c701cc01e8178a49a20
