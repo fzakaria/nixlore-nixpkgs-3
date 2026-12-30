@@ -1,24 +1,44 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "whispers" <whispersofthedawn@duck.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport staging-26.11] s2n-tls: 1.7.14 -> 1.7.17
-Date: Wed, 30 Dec 2026 03:03:12 +0000
-Message-ID: <609252@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] s2n-tls: 1.7.14 -> 1.7.17
+Date: Wed, 30 Dec 2026 03:03:13 +0000
+Message-ID: <609252.patch.13c010d8bc98@nixpkgs.nixlore.dev>
+In-Reply-To: <609252@nixpkgs.nixlore.dev>
+References: <609252@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609252
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609252/commits/13c010d8bc985846528cc172da0dff5659dd9615
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `staging-26.11`, triggered by a label in #601637.
+changelog 1.7.15: https://github.com/aws/s2n-tls/releases/tag/v1.7.15
+changelog 1.7.16: https://github.com/aws/s2n-tls/releases/tag/v1.7.16
+changelog 1.7.17: https://github.com/aws/s2n-tls/releases/tag/v1.7.17
+diff: https://github.com/aws/s2n-tls/compare/v1.7.14...v1.7.17
 
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit e125e55b28ef2c13a7dd53e34693f70b569ff750)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/609252
-base-commit: 89c41756c3abf787aea4e3e551e0f100d4c3eda6
+ pkgs/by-name/s2/s2n-tls/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/s2/s2n-tls/package.nix b/pkgs/by-name/s2/s2n-tls/package.nix
+index 4a36940a7f59..733938d5290f 100644
+--- a/pkgs/by-name/s2/s2n-tls/package.nix
++++ b/pkgs/by-name/s2/s2n-tls/package.nix
+@@ -9,13 +9,13 @@
+ }:
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "s2n-tls";
+-  version = "1.7.14";
++  version = "1.7.17";
+ 
+   src = fetchFromGitHub {
+     owner = "aws";
+     repo = "s2n-tls";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-GkRkhfOZsUn35A7S0EExxNcsVN5nudhdgKuEhfJto+w=";
++    hash = "sha256-AZ9LLyZeRT75DNszWrtlduDQNXhM3EXDyVREsaGUnFA=";
+   };
+ 
+   outputs = [
