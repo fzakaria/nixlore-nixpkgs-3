@@ -11,6 +11,9 @@ X-GitHub-Login: andrewzah
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261230154225.glLc2L69PYi4dYMvL1PtwpsuM3r0iq9xoGpYcwTB3mQ@z>
+
+edit: ran on x86-64_linux. I have an aarch64-linux box, I can probably get that set up again by this weekend for testing.
 
 ## `nixpkgs-review` result
 
