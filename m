@@ -1,15 +1,15 @@
-From: "rycee" <rycee@users.noreply.github.com>
+From: "xanderio" <xanderio@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] grav_2: 2.2.47 -> 2.2.48
-Date: Wed, 30 Dec 2026 17:00:33 +0000
-Message-ID: <609463.c8228254560@nixpkgs.nixlore.dev>
-In-Reply-To: <609463@nixpkgs.nixlore.dev>
-References: <609463@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] particle-cli: 3.45.0 -> 3.52.6
+Date: Wed, 30 Dec 2026 17:00:36 +0000
+Message-ID: <483307.merged.1798650036@nixpkgs.nixlore.dev>
+In-Reply-To: <483307@nixpkgs.nixlore.dev>
+References: <483307@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609463#issuecomment-8228254560
-X-GitHub-Login: rycee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483307
+X-GitHub-Login: xanderio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Merged into master as d98b24d31a575ea98e4ef18d9285b3511cfe6195.
