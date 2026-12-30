@@ -1,42 +1,50 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "kurogeek" <kurogeek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] home-assistant-custom-lovelace-modules.material-you-utilities: 2.2.3 -> 2.2.7
-Date: Wed, 30 Dec 2026 09:51:52 +0000
-Message-ID: <609369.patch.938deafaf220@nixpkgs.nixlore.dev>
-In-Reply-To: <609369@nixpkgs.nixlore.dev>
-References: <609369@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.django-structlog: 10.1.0 -> 11.0.0
+Date: Wed, 30 Dec 2026 09:17:26 +0000
+Message-ID: <609350@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609369/commits/938deafaf2204eec50b776bc0b2dc0c3ee1601b2
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609350
+X-GitHub-Login: kurogeek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261230091726.Mse-K1j57eixbUaHgnwXxiKu3QO0c0er4DyrhPQUsao@z>
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ x Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
- .../material-you-utilities/package.nix                      | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/servers/home-assistant/custom-lovelace-modules/material-you-utilities/package.nix b/pkgs/servers/home-assistant/custom-lovelace-modules/material-you-utilities/package.nix
-index 52cec1c17e4d..0b5b9522fd95 100644
---- a/pkgs/servers/home-assistant/custom-lovelace-modules/material-you-utilities/package.nix
-+++ b/pkgs/servers/home-assistant/custom-lovelace-modules/material-you-utilities/package.nix
-@@ -6,16 +6,16 @@
- 
- buildNpmPackage rec {
-   pname = "material-you-utilities";
--  version = "2.2.3";
-+  version = "2.2.7";
- 
-   src = fetchFromGitHub {
-     owner = "Nerwyn";
-     repo = "material-you-utilities";
-     tag = version;
--    hash = "sha256-hMo3+21DFzz+KxoYIJc/s1/XnFd7VKV6pxiXa2A8tMw=";
-+    hash = "sha256-H004v3oaZweguIM+oLdXbTlrAs9XOv3O4rOkk5odw4U=";
-   };
- 
--  npmDepsHash = "sha256-MYaftr3mwkJupZg5GkiauQW7CaS3uIfpzoPkm7jk5ys=";
-+  npmDepsHash = "sha256-MW95Bn2Tz35+OVQ/BPiVql9ia7vwh8fL/jyZJDWUpng=";
- 
-   installPhase = ''
-     runHook preInstall
+GitHub: https://github.com/NixOS/nixpkgs/pull/609350
+base-commit: 6d16c9e39b1acb7a7e0be7b4087dd9434188fc23
