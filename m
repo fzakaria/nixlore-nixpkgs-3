@@ -1,19 +1,19 @@
-From: "Moraxyc" <Moraxyc@users.noreply.github.com>
+From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ghostfolio: add APP_VERSION to wrapper
-Date: Thu, 31 Dec 2026 04:04:54 +0000
-Message-ID: <609504.r6570027748@nixpkgs.nixlore.dev>
-In-Reply-To: <609504@nixpkgs.nixlore.dev>
-References: <609504@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] musl: add patch for OVE-20261229-0001
+Date: Thu, 31 Dec 2026 04:07:04 +0000
+Message-ID: <609704.r6570040283@nixpkgs.nixlore.dev>
+In-Reply-To: <609704@nixpkgs.nixlore.dev>
+References: <609704@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609504#pullrequestreview-6570027748
-X-GitHub-Login: Moraxyc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609704#pullrequestreview-6570040283
+X-GitHub-Login: nixpkgs-branch-check
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Changes requested.
 
-LGTM, thank you!
+The PR's base branch is set to `master`, but this PR rebuilds all NixOS tests.
 
-Reviewed-by: Moraxyc <Moraxyc@users.noreply.github.com>
+Please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging-nixos`).
