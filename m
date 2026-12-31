@@ -1,21 +1,24 @@
-From: "0x61nas" <0x61nas@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] md-tui: 0.13.1 -> 0.13.2
-Date: Thu, 31 Dec 2026 11:35:33 +0000
-Message-ID: <609791.r6573639131@nixpkgs.nixlore.dev>
-In-Reply-To: <609791@nixpkgs.nixlore.dev>
-References: <609791@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.11] robotframework-robocop: 9.5.1 -> 9.6.0
+Date: Thu, 31 Dec 2026 11:36:02 +0000
+Message-ID: <609793@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609791#pullrequestreview-6573639131
-X-GitHub-Login: 0x61nas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609793
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Bot-based backport to `release-26.11`, triggered by a label in #609748.
 
-LGTM
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-thanks for your help 🙌🏻
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
 
-Reviewed-by: 0x61nas <0x61nas@users.noreply.github.com>
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/609793
+base-commit: 7706dbc4e987f17b37351d01440bb88560430391
