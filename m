@@ -1,19 +1,15 @@
-From: "faukah" <faukah@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] teams/manic-systems: init and adopt packages
-Date: Thu, 31 Dec 2026 16:40:23 +0000
-Message-ID: <609856.r6576410486@nixpkgs.nixlore.dev>
-In-Reply-To: <609856@nixpkgs.nixlore.dev>
-References: <609856@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.lxml: 6.1.3 -> 6.2.1
+Date: Thu, 31 Dec 2026 16:40:34 +0000
+Message-ID: <609251.closed.1798735234@nixpkgs.nixlore.dev>
+In-Reply-To: <609251@nixpkgs.nixlore.dev>
+References: <609251@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609856#pullrequestreview-6576410486
-X-GitHub-Login: faukah
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609251
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-lgtm to me 👍
-
-Reviewed-by: faukah <faukah@users.noreply.github.com>
+Closed without merging.
