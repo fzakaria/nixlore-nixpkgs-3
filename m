@@ -1,41 +1,54 @@
-From: "iedame" <iedame@users.noreply.github.com>
+From: "dmfrpro" <dmfrpro@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libretro.mesen2: init at 0-unstable-2026-12-20
-Date: Thu, 31 Dec 2026 10:01:41 +0000
-Message-ID: <609764.c8250813745@nixpkgs.nixlore.dev>
-In-Reply-To: <609764@nixpkgs.nixlore.dev>
-References: <609764@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] stubble: init at 0-unstable-2026-12-13
+Date: Thu, 31 Dec 2026 00:44:44 +0000
+Message-ID: <609649@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609764#issuecomment-8250813745
-X-GitHub-Login: iedame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609649
+X-GitHub-Login: dmfrpro
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261231004444.8RUCrxVU2C3YrTMH9z_lNf7oQFwpXwLI-DcX0paB9bc@z>
 
-## `nixpkgs-review` result
+This package is used in Ubuntu and Fedora distros for automatic DTB discovery, I decided to split https://github.com/NixOS/nixpkgs/pull/608396 onto several PRs for simplification
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+P.S. Unstable branch was chosen because I'd like to ship new devices support ASAP (while current v14 tag is old enouh and has critical bugs)
 
-Command: `nixpkgs-review pr 609764 --package libretro.mesen2`
-Commit: `75440b4e251537e721e91ae5b62a422baf17b197`
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-### `x86_64-linux`
-
-  ✅ 1 package built:
-
-- libretro.mesen2
-
----
-### `aarch64-linux`
-
-  ✅ 1 package built:
-
-- libretro.mesen2
-
----
-### `aarch64-darwin`
-
-  ✅ 1 package built:
-
-- libretro.mesen2
+GitHub: https://github.com/NixOS/nixpkgs/pull/609649
+base-commit: 4cd8bc23a113a85c022ce05aa77ac9dc062d56d1
