@@ -1,12 +1,12 @@
 From: "phanirithvij" <phanirithvij2000@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 12/14] edga: init at 0.4.2
-Date: Thu, 31 Dec 2026 09:48:57 +0000
-Message-ID: <609763.patch.076a0a524241@nixpkgs.nixlore.dev>
+Subject: [PATCH 13/14] python3Packages.ds-analysis-lib: enable full test suite
+Date: Thu, 31 Dec 2026 09:48:58 +0000
+Message-ID: <609763.patch.b81621042e3b@nixpkgs.nixlore.dev>
 In-Reply-To: <609763@nixpkgs.nixlore.dev>
 References: <609763@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609763/commits/076a0a5242417b014e1d25aba4d594ea43f355a2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609763/commits/b81621042e3bc1f21e8e4541f756afa0fbe17f79
 X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,75 +14,41 @@ Content-Transfer-Encoding: 8bit
 
 Signed-off-by: phanirithvij <phanirithvij2000@gmail.com>
 ---
- pkgs/by-name/ed/edga/package.nix | 62 ++++++++++++++++++++++++++++++++
- 1 file changed, 62 insertions(+)
- create mode 100644 pkgs/by-name/ed/edga/package.nix
+ .../python-modules/ds-analysis-lib/default.nix       | 12 ++----------
+ 1 file changed, 2 insertions(+), 10 deletions(-)
 
-diff --git a/pkgs/by-name/ed/edga/package.nix b/pkgs/by-name/ed/edga/package.nix
-new file mode 100644
-index 000000000000..1c40e2105adc
---- /dev/null
-+++ b/pkgs/by-name/ed/edga/package.nix
-@@ -0,0 +1,62 @@
-+{
-+  lib,
-+  stdenv,
-+  fetchFromGitHub,
-+  cmake,
-+  python3,
-+  versionCheckHook,
-+}:
-+
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "edga";
-+  version = "0.4.2";
-+
-+  strictDeps = true;
-+  __structuredAttrs = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "AppThreat";
-+    repo = "edga";
-+    tag = "v${finalAttrs.version}";
-+    fetchSubmodules = true;
-+    hash = "sha256-eK0+37x04QlqPdcpPN3H812nIolwqCA4FggQS/LR8iA=";
-+  };
-+
-+  postPatch = ''
-+    substituteInPlace CMakeLists.txt \
-+      --replace-fail 'add_link_options("$<$<CONFIG:Release>:-static>" "$<$<CONFIG:Release>:-s>")' ""
-+  '';
-+
-+  nativeBuildInputs = [
-+    cmake
-+    python3
-+  ];
-+
-+  nativeCheckInputs = [
-+    (python3.withPackages (ps: [ ps.jsonschema ]))
-+  ];
-+
-+  doCheck = true;
-+
-+  checkPhase = ''
-+    runHook preCheck
-+
-+    python3 ../tests/run.py --edga ./bin/edga
-+
-+    runHook postCheck
-+  '';
-+
-+  # edga_main.cpp uses --edga-version rather than --version
-+  nativeInstallCheckInputs = [ versionCheckHook ];
-+  doInstallCheck = true;
-+  versionCheckProgramArg = "--edga-version";
-+
-+  meta = {
-+    description = "EDG C/C++ front end with a JSON back end for AppThreat static analysis";
-+    homepage = "https://github.com/AppThreat/edga";
-+    changelog = "https://github.com/AppThreat/edga/releases/tag/${finalAttrs.src.tag}";
-+    license = with lib.licenses; [ asl20 ];
-+    teams = with lib.teams; [ ngi ];
-+    mainProgram = "edga";
-+  };
-+})
+diff --git a/pkgs/development/python-modules/ds-analysis-lib/default.nix b/pkgs/development/python-modules/ds-analysis-lib/default.nix
+index 00db24b225fe..5294e94dfff3 100644
+--- a/pkgs/development/python-modules/ds-analysis-lib/default.nix
++++ b/pkgs/development/python-modules/ds-analysis-lib/default.nix
+@@ -19,6 +19,7 @@
+   toml,
+ 
+   # test
++  atom-tools,
+   writableTmpDirAsHomeHook,
+   pytestCheckHook,
+   pytest-cov-stub,
+@@ -57,21 +58,12 @@ buildPythonPackage (finalAttrs: {
+   pythonImportsCheck = [ "analysis_lib" ];
+ 
+   nativeCheckInputs = [
++    atom-tools
+     writableTmpDirAsHomeHook
+     pytestCheckHook
+     pytest-cov-stub
+   ];
+ 
+-  disabledTests = [
+-    # Requires unpackaged atom-tools
+-    "test_golem_package_join_names_the_package_and_the_grain"
+-    "test_golem_package_on_a_flow_that_reaches_an_endpoint_answers_likely"
+-    "test_golem_package_without_flows_answers_unknown_not_unreachable"
+-    "test_golem_weakness_finding_reads_the_join_answer"
+-    "test_rusi_function_join_states_the_grain"
+-    "test_rusi_material_in_no_endpoint_closure_answers_unknown_with_callers"
+-  ];
+-
+   meta = {
+     description = "Analysis library for owasp depscan";
+     inherit (dep-scan.meta)
