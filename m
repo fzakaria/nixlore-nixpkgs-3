@@ -1,153 +1,96 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.requests-cache: 1.3.3 -> 1.4.0
-Date: Thu, 31 Dec 2026 18:30:51 +0000
-Message-ID: <609832.c8262309584@nixpkgs.nixlore.dev>
-In-Reply-To: <609832@nixpkgs.nixlore.dev>
-References: <609832@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] python3Packages.litex, python3Packages.litedram: init at 2026.08
+Date: Thu, 31 Dec 2026 18:31:48 +0000
+Message-ID: <590718.c8262329626@nixpkgs.nixlore.dev>
+In-Reply-To: <590718@nixpkgs.nixlore.dev>
+References: <590718@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609832#issuecomment-8262309584
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590718#issuecomment-8262329626
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :x: `nixpkgs-review` result
+## `nixpkgs-review` result
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`f30609a`](https://github.com/Defelo/nixpkgs-review-gha/commit/f30609a21623c2f1c38db22c75e1982bf927f2fd))
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 609832`
-Commit: [`79d73187fce27af5c98a1472a24f4ac7c64cd88b`](https://github.com/NixOS/nixpkgs/commit/79d73187fce27af5c98a1472a24f4ac7c64cd88b) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/79d73187fce27af5c98a1472a24f4ac7c64cd88b..pull/609832/head))
-Merge: [`a3ab57444d050fdcdf0cea17c0ba89b99373eb09`](https://github.com/NixOS/nixpkgs/commit/a3ab57444d050fdcdf0cea17c0ba89b99373eb09)
-
-Triggered by @sikmir (688044)
-Logs: https://github.com/sikmir/nixpkgs-review-gha/actions/runs/53005654793/attempts/1
+Command: `nixpkgs-review pr 590718`
+Commit: `ceb7d498f8d329dd418466f04980cdf58c2d107f`
 
 ---
 ### `x86_64-linux`
-:x: 3 packages failed to build:
 
-- aider-chat-full
-- aider-chat-with-help
-- python314Packages.tvdb-api
-:white_check_mark: 56 packages built:
+  ✅ 4 packages built:
 
-- beets-minimal (python314Packages.beets-minimal)
-- conkeyscan
-- cryptop
-- beets (python314Packages.beets)
-- faraday-agent-dispatcher
-- intersphinx-registry (python314Packages.intersphinx-registry)
-- mnamer
-- open-web-calendar
-- headroom
-- pandera
-- alpaca
-- phonemizer (python314Packages.phonemizer)
-- open-webui
-- piston-cli
-- plover (plover_5, python314Packages.plover, python314Packages.plover_5)
-- pyfa
-- python314Packages.beetcamp
-- python314Packages.beets-audible
-- python314Packages.beets-filetote
-- python314Packages.beets-importreplace
-- python314Packages.beets-ytimport
-- python314Packages.csvw
-- python314Packages.beets-alternatives
-- python314Packages.e3-core
-- python314Packages.frictionless
-- python314Packages.kokoro
-- python314Packages.langchain-huggingface
-- python314Packages.llama-index-embeddings-huggingface
-- python314Packages.llm-sentence-transformers
-- python314Packages.manifest-ml
-- python314Packages.misaki
-- python314Packages.daft
-- python314Packages.plover-combo
-- python314Packages.plover-dict-commands
-- python314Packages.plover-lapwing-aio
-- python314Packages.plover-last-translation
-- python314Packages.plover-modal-dictionary
-- python314Packages.plover-python-dictionary
-- python314Packages.plover-stitching
-- python314Packages.pysychonaut
-- python314Packages.requests-cache
-- python314Packages.requests-ratelimiter
-- python314Packages.segments
-- python314Packages.sentence-transformers
-- python314Packages.pandera
-- python314Packages.svgdigitizer
-- sphinx-gallery (python314Packages.sphinx-gallery)
-- radio-active
-- redlist
-- supergee
-- tiddl
-- sbomnix
-- paperless-ngx
-- visidata
-- vectorcode
-- vimPlugins.vectorcode-nvim
+- python314Packages.litex
+- python313Packages.litex
+- python314Packages.litedram
+- python313Packages.litedram
 
 ---
 ### `aarch64-linux`
-:x: 3 packages failed to build:
 
-- aider-chat-with-help
-- aider-chat-full
-- python314Packages.tvdb-api
-:white_check_mark: 53 packages built:
+  ✅ 4 packages built:
 
-- beets-minimal (python314Packages.beets-minimal)
-- conkeyscan
-- cryptop
-- beets (python314Packages.beets)
-- intersphinx-registry (python314Packages.intersphinx-registry)
-- mnamer
-- faraday-agent-dispatcher
-- open-web-calendar
-- pandera
-- alpaca
-- phonemizer (python314Packages.phonemizer)
-- piston-cli
-- open-webui
-- plover (plover_5, python314Packages.plover, python314Packages.plover_5)
-- pyfa
-- python314Packages.beets-alternatives
-- python314Packages.beets-audible
-- python314Packages.beets-filetote
-- python314Packages.beets-importreplace
-- python314Packages.beetcamp
-- python314Packages.beets-ytimport
-- python314Packages.csvw
-- python314Packages.e3-core
-- python314Packages.frictionless
-- python314Packages.kokoro
-- python314Packages.langchain-huggingface
-- python314Packages.daft
-- python314Packages.llama-index-embeddings-huggingface
-- python314Packages.manifest-ml
-- python314Packages.misaki
-- python314Packages.pandera
-- python314Packages.plover-combo
-- python314Packages.plover-dict-commands
-- python314Packages.plover-lapwing-aio
-- python314Packages.plover-last-translation
-- python314Packages.plover-modal-dictionary
-- python314Packages.plover-python-dictionary
-- python314Packages.plover-stitching
-- python314Packages.pysychonaut
-- python314Packages.requests-cache
-- python314Packages.requests-ratelimiter
-- python314Packages.segments
-- python314Packages.sentence-transformers
-- python314Packages.llm-sentence-transformers
-- python314Packages.svgdigitizer
-- radio-active
-- redlist
-- sphinx-gallery (python314Packages.sphinx-gallery)
-- supergee
-- tiddl
-- visidata
-- sbomnix
-- paperless-ngx
+- python313Packages.litex
+- python313Packages.litedram
+- python314Packages.litex
+- python314Packages.litedram
+
+---
+### `aarch64-darwin`
+
+  ❌ 4 packages failed to build:
+
+- python314Packages.litex
+- python314Packages.litedram
+- python313Packages.litedram
+- python313Packages.litex
+
+---
+
+python314Packages.litex
+<pre>=========================== short test summary info ============================
+FAILED test/software/test_bios_boot.py::test_bios_boot_helpers_host_coverage - FileNotFoundError: [Errno 2] No such file or directory: &#x27;gcc&#x27;
+FAILED test/software/test_bios_boot.py::test_bios_flashboot_host_coverage - FileNotFoundError: [Errno 2] No such file or directory: &#x27;gcc&#x27;
+FAILED test/software/test_bios_boot.py::test_bios_storage_loads[sdcard-CSR_SDCARD_BASE] - FileNotFoundError: [Errno 2] No such file or directory: &#x27;gcc&#x27;
+FAILED test/software/test_bios_boot.py::test_bios_storage_loads[sata-CSR_SATA_SECTOR2MEM_BASE] - FileNotFoundError: [Errno 2] No such file or directory: &#x27;gcc&#x27;
+FAILED test/software/test_bios_commands.py::test_checked_unsigned_arguments - FileNotFoundError: [Errno 2] No such file or directory: &#x27;gcc&#x27;
+FAILED test/software/test_bios_commands.py::test_memory_and_flash_arguments - FileNotFoundError: [Errno 2] No such file or directory: &#x27;gcc&#x27;
+FAILED test/software/test_bios_commands.py::test_dispatch_help_and_completion - FileNotFoundError: [Errno 2] No such file or directory: &#x27;gcc&#x27;
+FAILED test/software/test_bios_console.py::test_bios_readline_host_coverage - FileNotFoundError: [Errno 2] No such file or directory: &#x27;gcc&#x27;
+FAILED test/software/test_bios_console.py::test_lite_console_controls_and_bounds - FileNotFoundError: [Errno 2] No such file or directory: &#x27;gcc&#x27;
+FAILED test/software/test_bios_network.py::test_liteeth_tftp_receive_bounds_host_coverage - FileNotFoundError: [Errno 2] No such file or directory: &#x27;gcc&#x27;
+FAILED test/software/test_bios_network.py::test_liteeth_arp_cache_update_host_coverage - FileNotFoundError: [Errno 2] No such file or directory: &#x27;gcc&#x27;
+FAILED test/software/test_litedram_accessors.py::test_delay_reset_and_scan[False-False] - FileNotFoundError: [Errno 2] No such file or directory: &#x27;gcc&#x27;
+FAILED test/software/test_litedram_accessors.py::test_delay_reset_and_scan[False-True] - FileNotFoundError: [Errno 2] No such file or directory: &#x27;gcc&#x27;
+FAILED test/software/test_litedram_accessors.py::test_delay_reset_and_scan[True-False] - FileNotFoundError: [Errno 2] No such file or directory: &#x27;gcc&#x27;
+FAILED test/software/test_litedram_accessors.py::test_delay_reset_and_scan[True-True] - FileNotFoundError: [Errno 2] No such file or directory: &#x27;gcc&#x27;
+FAILED test/software/test_spisdcard.py::test_spi_transfer_failures_reach_storage_callers - FileNotFoundError: [Errno 2] No such file or directory: &#x27;gcc&#x27;
+FAILED test/software/test_timeout.py::test_nested_deadlines_and_counter_wrap[False] - FileNotFoundError: [Errno 2] No such file or directory: &#x27;gcc&#x27;
+FAILED test/software/test_timeout.py::test_nested_deadlines_and_counter_wrap[True] - FileNotFoundError: [Errno 2] No such file or directory: &#x27;gcc&#x27;
+= 18 failed, 1350 passed, 5 skipped, 10 deselected, 62106 warnings in 291.86s (0:04:51) =</pre>
+
+python313Packages.litex
+<pre>=========================== short test summary info ============================
+FAILED test/software/test_bios_boot.py::test_bios_boot_helpers_host_coverage - FileNotFoundError: [Errno 2] No such file or directory: &#x27;gcc&#x27;
+FAILED test/software/test_bios_boot.py::test_bios_flashboot_host_coverage - FileNotFoundError: [Errno 2] No such file or directory: &#x27;gcc&#x27;
+FAILED test/software/test_bios_boot.py::test_bios_storage_loads[sdcard-CSR_SDCARD_BASE] - FileNotFoundError: [Errno 2] No such file or directory: &#x27;gcc&#x27;
+FAILED test/software/test_bios_boot.py::test_bios_storage_loads[sata-CSR_SATA_SECTOR2MEM_BASE] - FileNotFoundError: [Errno 2] No such file or directory: &#x27;gcc&#x27;
+FAILED test/software/test_bios_commands.py::test_checked_unsigned_arguments - FileNotFoundError: [Errno 2] No such file or directory: &#x27;gcc&#x27;
+FAILED test/software/test_bios_commands.py::test_memory_and_flash_arguments - FileNotFoundError: [Errno 2] No such file or directory: &#x27;gcc&#x27;
+FAILED test/software/test_bios_commands.py::test_dispatch_help_and_completion - FileNotFoundError: [Errno 2] No such file or directory: &#x27;gcc&#x27;
+FAILED test/software/test_bios_console.py::test_bios_readline_host_coverage - FileNotFoundError: [Errno 2] No such file or directory: &#x27;gcc&#x27;
+FAILED test/software/test_bios_console.py::test_lite_console_controls_and_bounds - FileNotFoundError: [Errno 2] No such file or directory: &#x27;gcc&#x27;
+FAILED test/software/test_bios_network.py::test_liteeth_tftp_receive_bounds_host_coverage - FileNotFoundError: [Errno 2] No such file or directory: &#x27;gcc&#x27;
+FAILED test/software/test_bios_network.py::test_liteeth_arp_cache_update_host_coverage - FileNotFoundError: [Errno 2] No such file or directory: &#x27;gcc&#x27;
+FAILED test/software/test_litedram_accessors.py::test_delay_reset_and_scan[False-False] - FileNotFoundError: [Errno 2] No such file or directory: &#x27;gcc&#x27;
+FAILED test/software/test_litedram_accessors.py::test_delay_reset_and_scan[False-True] - FileNotFoundError: [Errno 2] No such file or directory: &#x27;gcc&#x27;
+FAILED test/software/test_litedram_accessors.py::test_delay_reset_and_scan[True-False] - FileNotFoundError: [Errno 2] No such file or directory: &#x27;gcc&#x27;
+FAILED test/software/test_litedram_accessors.py::test_delay_reset_and_scan[True-True] - FileNotFoundError: [Errno 2] No such file or directory: &#x27;gcc&#x27;
+FAILED test/software/test_spisdcard.py::test_spi_transfer_failures_reach_storage_callers - FileNotFoundError: [Errno 2] No such file or directory: &#x27;gcc&#x27;
+FAILED test/software/test_timeout.py::test_nested_deadlines_and_counter_wrap[False] - FileNotFoundError: [Errno 2] No such file or directory: &#x27;gcc&#x27;
+FAILED test/software/test_timeout.py::test_nested_deadlines_and_counter_wrap[True] - FileNotFoundError: [Errno 2] No such file or directory: &#x27;gcc&#x27;
+= 18 failed, 1350 passed, 5 skipped, 10 deselected, 62109 warnings in 510.30s (0:08:30) =</pre>
