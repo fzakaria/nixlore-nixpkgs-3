@@ -1,69 +1,32 @@
-From: =?utf-8?q?=C2=B7=F0=90=91=91=F0=90=91=B4=F0=90=91=95=F0=90=91=91?= =?utf-8?q?=F0=90=91=A9=F0=90=91=A4?= <toastal@posteo.net>
+From: "ap-1" <ap-1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nix-prefetch-script: add nix-prefetch-torrent
-Date: Sat, 12 Dec 2026 17:56:11 +0000
-Message-ID: <601444.patch.50171fd0c84e@nixpkgs.nixlore.dev>
-In-Reply-To: <601444@nixpkgs.nixlore.dev>
-References: <601444@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nix-prefetch-torrent: init; nix-prefetch-script: add nix-prefetch-torrent
+Date: Thu, 31 Dec 2026 20:59:40 +0000
+Message-ID: <601444.rc5112705993@nixpkgs.nixlore.dev>
+In-Reply-To: <601444.patch.d03cfb15ccd6@nixpkgs.nixlore.dev>
+References: <601444@nixpkgs.nixlore.dev> <601444.patch.d03cfb15ccd6@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601444/commits/50171fd0c84ee66e5113d67e5813231db1bca8de
-X-GitHub-Login: toastal
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601444#discussion_r5112705993
+X-GitHub-Login: ap-1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261231205940.fbxNT1tagwNvQsJh9ej_hWHHcLDNJbCvyQglSPtDG68@z>
 
----
- .../nix-prefetch-scripts/default.nix                 | 12 ++++++++++++
- pkgs/top-level/all-packages.nix                      |  1 +
- 2 files changed, 13 insertions(+)
+> diff --git a/pkgs/build-support/fetchtorrent/nix-prefetch-torrent b/pkgs/build-support/fetchtorrent/nix-prefetch-torrent
+> @@ -0,0 +1,279 @@
+> [...]
+> +		# Choose a random port & assert it’s free
+> +		# WARNING: technically could port could be taken in a race with something
+> +		# else, but let’s be practical
+> +		port="$(shuf -n 1 -i 49152-65535)"
+> +		if ! ss -H -lntu | awk '{print $5}' | grep -qE "[:.]$port$"; then
+> +			break
+> +		fi
+> +	done
 
-diff --git a/pkgs/tools/package-management/nix-prefetch-scripts/default.nix b/pkgs/tools/package-management/nix-prefetch-scripts/default.nix
-index 979552321d2d..2dd22ff68caf 100644
---- a/pkgs/tools/package-management/nix-prefetch-scripts/default.nix
-+++ b/pkgs/tools/package-management/nix-prefetch-scripts/default.nix
-@@ -19,7 +19,9 @@
-   jq,
-   mercurial,
-   pijul,
-+  rqbit,
-   subversion,
-+  transmission_4,
- }:
- 
- let
-@@ -98,6 +100,15 @@ rec {
-     cacert
-     jq
-   ];
-+  nix-prefetch-torrent =
-+    mkPrefetchScript "torrent" ../../../build-support/fetchtorrent/nix-prefetch-torrent
-+      [
-+        cacert
-+        gnused
-+        jq
-+        rqbit
-+        transmission_4
-+      ];
- 
-   nix-prefetch-scripts = buildEnv {
-     name = "nix-prefetch-scripts";
-@@ -111,6 +122,7 @@ rec {
-       nix-prefetch-hg
-       nix-prefetch-svn
-       nix-prefetch-pijul
-+      nix-prefetch-torrent
-     ];
- 
-     meta = {
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index ef01b5678298..e6b5a604b892 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -9519,6 +9519,7 @@ with pkgs;
-     nix-prefetch-hg
-     nix-prefetch-pijul
-     nix-prefetch-svn
-+    nix-prefetch-torrent
-     nix-prefetch-scripts
-     ;
- 
+could we pick a random port like `fetchtorrent` does?
+```suggestion
+	port="$(shuf -n 1 -i 49152-65535)"
+```
+this lets us drop `gawk`, `gnugrep`, and most importantly `iproute2` (see comment belwo)
