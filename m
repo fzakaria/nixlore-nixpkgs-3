@@ -1,48 +1,18 @@
-From: "jon" <jon.garmilla.dev@gmail.com>
+From: "folliehiyuki" <folliehiyuki@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] super-productivity: 20.4.0 -> 21.0.0
-Date: Thu, 31 Dec 2026 09:31:02 +0000
-Message-ID: <609757.patch.f8ace20e181e@nixpkgs.nixlore.dev>
-In-Reply-To: <609757@nixpkgs.nixlore.dev>
-References: <609757@nixpkgs.nixlore.dev>
+Subject: Re: flacon 12.0.0 does not include sox utility
+Date: Thu, 31 Dec 2026 09:27:58 +0000
+Message-ID: <555522.c8250095447@nixpkgs.nixlore.dev>
+In-Reply-To: <555522@nixpkgs.nixlore.dev>
+References: <555522@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609757/commits/f8ace20e181e37f958b5dcb8352255314bbcaec9
-X-GitHub-Login: jon-garmilla-dev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/555522#issuecomment-8250095447
+X-GitHub-Login: folliehiyuki
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261231092758.mMJ4OkvFJsmc2tID8ukOrkXhtWTtrCdw4OqSyTTCd9o@z>
 
-Diff: https://github.com/super-productivity/super-productivity/compare/v20.4.0...v21.0.0
----
- pkgs/by-name/su/super-productivity/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+flacon doesn't seem to update the program paths in `~/.config/flacon/flacon.conf` on a new startup once the file was already written. The flacon derivation prefixes those programs directly to flacon PATH, so if any of them are updated while the old ones were garbage-collected, the paths won't match anymore (flacon still stores the old `/nix/store/...` path for each program).
 
-diff --git a/pkgs/by-name/su/super-productivity/package.nix b/pkgs/by-name/su/super-productivity/package.nix
-index f8b2f25b96c4..1370cf03447e 100644
---- a/pkgs/by-name/su/super-productivity/package.nix
-+++ b/pkgs/by-name/su/super-productivity/package.nix
-@@ -19,13 +19,13 @@ let
- in
- buildNpmPackage (finalAttrs: {
-   pname = "super-productivity";
--  version = "20.4.0";
-+  version = "21.0.0";
- 
-   src = fetchFromGitHub {
-     owner = "super-productivity";
-     repo = "super-productivity";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-ogBzAPG5QmI6FJO9DkyHMulhEIGVhFYAGqcr+p2KQf0=";
-+    hash = "sha256-EYhn2gVZMyPAkrWV9UOkxl3L8QnsApI7/+kCF/mhD3o=";
-   };
- 
-   # Use custom fetcher for deps because super-productivity uses multiple
-@@ -72,7 +72,7 @@ buildNpmPackage (finalAttrs: {
-       dontInstall = true;
- 
-       outputHashMode = "recursive";
--      hash = "sha256-2NVYDQemSy9TZ7Tz9a8IzD3CY8+OobILOYuP/pYF+l0=";
-+      hash = "sha256-asRlAadJ3yB0BBQDttnOVdmL41A591KqB3OSAGUXlPQ=";
-     }
-   );
- 
+As a workaround, just delete `[Program]` block in the config file when the derivation changes, so flacon can record new paths to the file on the next start. It can also be done by opening Flacon, **Settings > Preferences > Program** and press **Rescan**.
