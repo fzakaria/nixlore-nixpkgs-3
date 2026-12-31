@@ -1,15 +1,16 @@
-From: "keenanweaver" <keenanweaver@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rgbds: 1.0.4 -> 1.0.5
-Date: Fri, 01 Jan 2027 12:57:12 +0000
-Message-ID: <607200.merged.1798808232@nixpkgs.nixlore.dev>
-In-Reply-To: <607200@nixpkgs.nixlore.dev>
-References: <607200@nixpkgs.nixlore.dev>
+Subject: [PATCH 001/100] at-spi2-core: 2.62.1 -> 2.62.2 (#600536)
+Date: Thu, 31 Dec 2026 11:24:19 +0000
+Message-ID: <609787.patch.a81ee46903a3@nixpkgs.nixlore.dev>
+In-Reply-To: <609787@nixpkgs.nixlore.dev>
+References: <609787@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607200
-X-GitHub-Login: keenanweaver
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609787/commits/a81ee46903a33867837cfe95a1a0fc22ba7a449e
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261231112419.IlUqrGLuguc07HvVlIekuTgFcVZ5zPl7jWZ-lOGPx60@z>
 
-Merged into master as 7392950102233595cc76dc69d4952b1566fcf7e7.
+[nixlore: commit a81ee46903a33867837cfe95a1a0fc22ba7a449e is a merge and has no patch of its own.]
