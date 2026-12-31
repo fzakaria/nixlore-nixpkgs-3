@@ -1,31 +1,54 @@
 From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 045/100] libmemcached: use cmakeBool
-Date: Thu, 31 Dec 2026 04:00:43 +0000
-Message-ID: <609704.patch.64f921353510@nixpkgs.nixlore.dev>
+Subject: [PATCH 046/100] libmemcached: add {cmake,pkg}ConfigModules and tests
+Date: Thu, 31 Dec 2026 04:00:44 +0000
+Message-ID: <609704.patch.c62d4ab8cbc8@nixpkgs.nixlore.dev>
 In-Reply-To: <609704@nixpkgs.nixlore.dev>
 References: <609704@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609704/commits/64f92135351063ddc9aec8786069cdd731408b0c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609704/commits/c62d4ab8cbc80901233cbc89a7aa47d19edac8cc
 X-GitHub-Login: evanwporter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/li/libmemcached/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/by-name/li/libmemcached/package.nix | 12 ++++++++++++
+ 1 file changed, 12 insertions(+)
 
 diff --git a/pkgs/by-name/li/libmemcached/package.nix b/pkgs/by-name/li/libmemcached/package.nix
-index 2816df5ca7ce..f38d2e938a88 100644
+index f38d2e938a88..23d2f39d2cf6 100644
 --- a/pkgs/by-name/li/libmemcached/package.nix
 +++ b/pkgs/by-name/li/libmemcached/package.nix
-@@ -40,7 +40,7 @@ stdenv.mkDerivation (finalAttrs: {
+@@ -10,6 +10,7 @@
+   libevent,
+   ctestCheckHook,
+   memcached,
++  testers,
+ }:
  
-   cmakeFlags = [
-     (lib.cmakeBool "BUILD_TESTING" finalAttrs.finalPackage.doCheck)
--    "-DENABLE_SASL=ON"
-+    (lib.cmakeBool "ENABLE_SASL" true)
+ stdenv.mkDerivation (finalAttrs: {
+@@ -60,6 +61,15 @@ stdenv.mkDerivation (finalAttrs: {
+     "memcached_regression_lp583031"
    ];
  
-   buildInputs = [ libevent ];
++  passthru.tests = {
++    pkg-config = testers.hasPkgConfigModules {
++      package = finalAttrs.finalPackage;
++    };
++    cmake-config = testers.hasCmakeConfigModules {
++      package = finalAttrs.finalPackage;
++    };
++  };
++
+   __structuredAttrs = true;
+ 
+   meta = {
+@@ -68,5 +78,7 @@ stdenv.mkDerivation (finalAttrs: {
+     description = "Open source C/C++ client library and tools for the memcached server";
+     license = lib.licenses.bsd3;
+     platforms = lib.platforms.linux ++ lib.platforms.darwin;
++    pkgConfigModules = [ "libmemcached" ];
++    cmakeConfigModules = [ "libmemcached" ];
+   };
+ })
