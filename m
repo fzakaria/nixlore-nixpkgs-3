@@ -1,17 +1,24 @@
-From: "Guelakais" <Guelakais@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] swayward: init at 26.12.2
-Date: Thu, 31 Dec 2026 15:20:45 +0000
-Message-ID: <608924.r6575610361@nixpkgs.nixlore.dev>
-In-Reply-To: <608924@nixpkgs.nixlore.dev>
-References: <608924@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.11] wowup-cf: 2.25.5 -> 2.26.0
+Date: Thu, 31 Dec 2026 15:20:58 +0000
+Message-ID: <609865@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608924#pullrequestreview-6575610361
-X-GitHub-Login: Guelakais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609865
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Bot-based backport to `release-26.11`, triggered by a label in #600955.
 
-2 small things
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/609865
+base-commit: 5fb460035b00c44ec4d0c170d1ede390dad33ef5
