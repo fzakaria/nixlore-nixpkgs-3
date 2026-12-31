@@ -1,54 +1,27 @@
-From: "Fernando Rodrigues" <alpha@sigmasquadron.net>
+From: "tebriel" <tebriel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 14/14] xen: patch with XSA-553
-Date: Thu, 31 Dec 2026 14:38:56 +0000
-Message-ID: <609847.patch.97427491ef55@nixpkgs.nixlore.dev>
-In-Reply-To: <609847@nixpkgs.nixlore.dev>
-References: <609847@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] unpackerr: 0.16.1 -> 1.1.1, nixos/unpackerr: configure via environment variables
+Date: Thu, 31 Dec 2026 14:31:20 +0000
+Message-ID: <581672.rc5109986054@nixpkgs.nixlore.dev>
+In-Reply-To: <581672.patch.14cd77f3231a@nixpkgs.nixlore.dev>
+References: <581672@nixpkgs.nixlore.dev> <581672.patch.14cd77f3231a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609847/commits/97427491ef5524072ddcc87b8f23ba21100341aa
-X-GitHub-Login: SigmaSquadron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581672#discussion_r5109986054
+X-GitHub-Login: tebriel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-           Xen Security Advisory CVE-2026-161219 / XSA-553
+> diff --git a/nixos/modules/services/misc/unpackerr.nix b/nixos/modules/services/misc/unpackerr.nix
+> @@ -1,102 +1,183 @@
+> [...]
+>      };
+>    };
+>  
+>    config = mkIf cfg.enable {
+> -    # Upstream service: https://github.com/Unpackerr/unpackerr/blob/main/init/systemd/unpackerr.service
+>      systemd = {
+> +      mounts =
+> +        optional (cfg.dataDir != "/var/lib/unpackerr") {
 
-            x86: PV emulation may invoke NULL put-FPU hook
-
-PV guests are typically permitted to write to their page tables, with
-those writes being emulated by the hypervisor.  Use of Floating Point Unit
-(FPU, aka x87) instructions to write to page tables is supposed to be
-rejected.  The internal ordering of operations, unfortunately, would then
-result in FPU usage to nevertheless be ended by invoking the respective
-hook.  That hook, for PV page table emulation, is NULL, allowing the guest
-to have code of its own (when placed at the very start of the address
-space) invoked when the SMEP feature is not in use.
-
-An unprivileged guest may be able to elevate its privileges to that of
-the host.
-
-https://xenbits.xen.org/xsa/advisory-553.html
-
-(cherry picked from commit 7ab60957768924720e57c8b84fee582b734d805f)
-
-Signed-off-by: Fernando Rodrigues <alpha@sigmasquadron.net>
----
- pkgs/by-name/xe/xen/package.nix | 4 ++++
- 1 file changed, 4 insertions(+)
-
-diff --git a/pkgs/by-name/xe/xen/package.nix b/pkgs/by-name/xe/xen/package.nix
-index 95125897188b..2f3a4a528064 100644
---- a/pkgs/by-name/xe/xen/package.nix
-+++ b/pkgs/by-name/xe/xen/package.nix
-@@ -242,6 +242,10 @@ stdenv.mkDerivation (finalAttrs: {
-       url = "https://xenbits.xenproject.org/xsa/xsa552/xsa552-4.20-2.patch";
-       hash = "sha256-X8CSFz6bEFAl+GEYsVKT4FbcJnjvT14zdzUE/GWlw6M=";
-     })
-+    (fetchpatch {
-+      url = "https://xenbits.xenproject.org/xsa/xsa553.patch";
-+      hash = "sha256-0qq0x0ETuRJq2jxibZQSLjxDPCYQt2M+tEt1SehBJbk=";
-+    })
-     (fetchpatch {
-       url = "https://xenbits.xenproject.org/xsa/xsa542-4.22.patch";
-       hash = "sha256-Qmwer2CHMlKe1SSFiyC48dpgBlhM0ViFkfWgtNITX5g=";
+I've not seen this pattern before, I'm used to [ReadWritePaths=](https://www.freedesktop.org/software/systemd/man/latest/systemd.exec.html#ReadWritePaths=), is this already a common pattern?
