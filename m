@@ -9,7 +9,7 @@ X-GitHub-Login: fraggerfox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261231205338.ZoMorToSnnUxo1Gc4bgbsp2OZDndaFM7B01gBOYQ-_o@z>
+Message-ID: <20261231205338.2s7nj5gkAixWorjLktH1YOggQvkQQ8Ml6RuidumrfLU@z>
 
 The current `zitadel` package is outdated and behind by a couple of major versions.
 
@@ -77,7 +77,7 @@ Upstream, for the vendored patch: zitadel/zitadel#13039, zitadel/zitadel#13040
   - [x] [NixOS tests] in [nixos/tests].
   - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
 - [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
+  - [x] Package update: when the change is major or breaking.
 - [NixOS Release Notes]
   - [ ] Module addition: when adding a new NixOS module.
   - [x] Module update: when the change is significant.
