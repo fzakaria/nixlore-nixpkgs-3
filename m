@@ -1,15 +1,44 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "bddvlpr" <bddvlpr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.oelint-data: 1.7.2 -> 1.7.5
-Date: Thu, 31 Dec 2026 10:35:41 +0000
-Message-ID: <609742.merged.1798713341@nixpkgs.nixlore.dev>
-In-Reply-To: <609742@nixpkgs.nixlore.dev>
-References: <609742@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nightscout: init at 15.0.9, nixos/nightscout: init
+Date: Thu, 31 Dec 2026 10:36:32 +0000
+Message-ID: <609765.c8251569185@nixpkgs.nixlore.dev>
+In-Reply-To: <609765@nixpkgs.nixlore.dev>
+References: <609765@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609742
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609765#issuecomment-8251569185
+X-GitHub-Login: bddvlpr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as df2921101561c357e5742625ff868ac9e78acfd9.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 609765`
+Commit: `a9b93e28210f6376ce256d82f7891af5fab69011`
+
+---
+### `x86_64-linux`
+
+  ⏩ 2 packages blacklisted:
+
+- nixos-install-tools
+- tests.nixos-functions.nixos-test
+
+  ✅ 1 package built:
+
+- nightscout
+
+---
+### `aarch64-linux`
+
+  ⏩ 2 packages blacklisted:
+
+- nixos-install-tools
+- tests.nixos-functions.nixos-test
+
+  ✅ 1 package built:
+
+- nightscout
