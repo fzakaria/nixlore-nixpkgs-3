@@ -1,41 +1,28 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "Deric-W" <Deric-W@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nerva: 1.94.16 -> 1.94.23
-Date: Thu, 31 Dec 2026 00:41:18 +0000
-Message-ID: <609646.patch.c68eac740711@nixpkgs.nixlore.dev>
-In-Reply-To: <609646@nixpkgs.nixlore.dev>
-References: <609646@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mbuild: fix version mismatch
+Date: Thu, 31 Dec 2026 00:41:25 +0000
+Message-ID: <609640.c8239605466@nixpkgs.nixlore.dev>
+In-Reply-To: <609640@nixpkgs.nixlore.dev>
+References: <609640@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609646/commits/c68eac74071176188c22830c5d73b1e69209fab2
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609640#issuecomment-8239605466
+X-GitHub-Login: Deric-W
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/praetorian-inc/nerva/compare/v1.94.16...v1.94.23
+## `nixpkgs-review` result
 
-Changelog: https://github.com/praetorian-inc/nerva/blob/v1.94.23/CHANGELOG.md
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 609640 --tests`
+Commit: `2f553c9af6675f276b442afdf390edf67dcc36dd`
+
 ---
- pkgs/by-name/ne/nerva/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### `x86_64-linux`
 
-diff --git a/pkgs/by-name/ne/nerva/package.nix b/pkgs/by-name/ne/nerva/package.nix
-index 84adb0ebc31c..109475a6df07 100644
---- a/pkgs/by-name/ne/nerva/package.nix
-+++ b/pkgs/by-name/ne/nerva/package.nix
-@@ -6,13 +6,13 @@
- 
- buildGo127Module (finalAttrs: {
-   pname = "nerva";
--  version = "1.94.16";
-+  version = "1.94.23";
- 
-   src = fetchFromGitHub {
-     owner = "praetorian-inc";
-     repo = "nerva";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-hRsfPsOrXlBRWYS5kwvMS0thoo8RlFWOfJYYmSX66zo=";
-+    hash = "sha256-ONu0iXbLHdXuOX9tdIBMTwVBb6GGlSAYsSBJhmAiD0E=";
-   };
- 
-   vendorHash = "sha256-kViiNlP3IaHyTQ/WqlV+CfJ7fdyhl1YtPONZYFOVcMw=";
+  ✅ 2 packages built:
+
+- mbuild
+- xed
