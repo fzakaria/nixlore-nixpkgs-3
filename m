@@ -1,52 +1,65 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python3Packages.pystemmer: 3.1.0 -> 3.2.1
-Date: Thu, 31 Dec 2026 06:30:55 +0000
-Message-ID: <609717@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.pystemmer: 3.1.0 -> 3.2.1
+Date: Thu, 31 Dec 2026 06:30:56 +0000
+Message-ID: <609717.patch.4797c43c41f3@nixpkgs.nixlore.dev>
+In-Reply-To: <609717@nixpkgs.nixlore.dev>
+References: <609717@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609717
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609717/commits/4797c43c41f367542faa9908d0b22f2fafda9a2f
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261231063055.3rSUrRvec44hZ9H7SDjXVuq5umdqS6G8o7H0cc7kBbM@z>
+Message-ID: <20261231063056.9ft1TLPdxujV5os6GOcDegpuuT0xdQcb8Tr6VysQFXw@z>
 
 Diff: https://github.com/snowballstem/pystemmer/compare/v3.1.0...v3.2.1
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/609717
-base-commit: fa6913cabf10df711c97f20c4a943753011053f7
+ .../python-modules/pystemmer/default.nix      | 19 ++-----------------
+ 1 file changed, 2 insertions(+), 17 deletions(-)
+
+diff --git a/pkgs/development/python-modules/pystemmer/default.nix b/pkgs/development/python-modules/pystemmer/default.nix
+index bacebb41627b..3c16a81fddaf 100644
+--- a/pkgs/development/python-modules/pystemmer/default.nix
++++ b/pkgs/development/python-modules/pystemmer/default.nix
+@@ -2,7 +2,6 @@
+   lib,
+   python,
+   fetchFromGitHub,
+-  fetchpatch2,
+   buildPythonPackage,
+   cython,
+   setuptools,
+@@ -11,30 +10,16 @@
+ 
+ buildPythonPackage (finalAttrs: {
+   pname = "pystemmer";
+-  version = "3.1.0";
++  version = "3.2.1";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "snowballstem";
+     repo = "pystemmer";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-GPPl6ioB9sB2y8G2hYfu2ksR+D9xNJjK6glMADLnr7M=";
++    hash = "sha256-N32cOiuzS2NEBkeuW7gLLVUclgL5EExPVEBW0DAtEDQ=";
+   };
+ 
+-  patches = [
+-    # These 2 patches should be removed on the next version bump after 3.1.0
+-    (fetchpatch2 {
+-      name = "libstemmer-3.1-algorithms.patch";
+-      url = "https://github.com/snowballstem/pystemmer/commit/301c074791708ab2c479808b410480c34183cd9a.patch?full_index=1";
+-      hash = "sha256-830nep2gjlVuVaepsHIkzL/U4fejwK0jH+WujLrOfUs=";
+-    })
+-    (fetchpatch2 {
+-      name = "dont-hard-code-algorithms-doctest.patch";
+-      url = "https://github.com/snowballstem/pystemmer/commit/77ee7b34fdcd61c78146ae4c6e536a63755db0e6.patch?full_index=1";
+-      hash = "sha256-eEfNFpD6T+prokVnpAOx4rABCPS5YXdbG3xKdJzb48M=";
+-    })
+-  ];
+-
+   build-system = [
+     cython
+     setuptools
