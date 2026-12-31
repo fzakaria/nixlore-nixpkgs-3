@@ -1,129 +1,16 @@
-From: "Skye Soss" <skye@soss.website>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ublksrv: init at 1.10
-Date: Sat, 26 Dec 2026 09:36:39 +0000
-Message-ID: <607570.patch.08ccd2a4fede@nixpkgs.nixlore.dev>
-In-Reply-To: <607570@nixpkgs.nixlore.dev>
-References: <607570@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gprojector: 3.4.8 -> 3.4.9, add updateScript, add mainProgram, use finalAttrs
+Date: Thu, 31 Dec 2026 11:45:05 +0000
+Message-ID: <520914.r6573717594@nixpkgs.nixlore.dev>
+In-Reply-To: <520914@nixpkgs.nixlore.dev>
+References: <520914@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607570/commits/08ccd2a4fede2554722dca5f85f9d9f73f3538c5
-X-GitHub-Login: Skyb0rg007
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520914#pullrequestreview-6573717594
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261231114505.eMIFrTDKOtFZlQx4u3YpePeC3r8G9yi5eDZWvUfDjvo@z>
 
----
- pkgs/by-name/ub/ublksrv/package.nix | 104 ++++++++++++++++++++++++++++
- 1 file changed, 104 insertions(+)
- create mode 100644 pkgs/by-name/ub/ublksrv/package.nix
-
-diff --git a/pkgs/by-name/ub/ublksrv/package.nix b/pkgs/by-name/ub/ublksrv/package.nix
-new file mode 100644
-index 000000000000..cb6f2faa8275
---- /dev/null
-+++ b/pkgs/by-name/ub/ublksrv/package.nix
-@@ -0,0 +1,104 @@
-+{
-+  lib,
-+  fetchFromGitHub,
-+  stdenv,
-+  pkg-config,
-+  liburing,
-+  testers,
-+  autoreconfHook,
-+  validatePkgConfig,
-+  udevCheckHook,
-+  versionCheckHook,
-+  coreutils,
-+  libnfs,
-+  libiscsi,
-+  gnutls,
-+  bashNonInteractive,
-+  nix-update-script,
-+}:
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "ublksrv";
-+  version = "1.10";
-+  __structuredAttrs = true;
-+  strictDeps = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "ublk-org";
-+    repo = "ublksrv";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-hlGVS+6+X1Jht729wkxfRD5yRFjD9SRdnbMyNmZZNqY=";
-+  };
-+
-+  nativeBuildInputs = [
-+    autoreconfHook
-+    pkg-config
-+  ];
-+
-+  buildInputs = [
-+    liburing
-+    libnfs
-+    libiscsi
-+    gnutls
-+    bashNonInteractive
-+  ];
-+
-+  configureFlags = [
-+    (lib.withFeature true "libnfs")
-+    (lib.withFeature true "libiscsi")
-+    (lib.withFeature true "gnutls")
-+  ];
-+
-+  postPatch = ''
-+    echo "${finalAttrs.version}" > VERSION
-+  '';
-+
-+  postInstall = ''
-+    mkdir -p $out/libexec $out/lib/udev/rules.d
-+
-+    mv $out/sbin/ublk_{chown{,_docker}.sh,user_id} $out/libexec
-+    substituteInPlace $out/libexec/ublk_chown{,_docker}.sh \
-+      --replace-fail /usr/bin/chown ${lib.getExe' coreutils "chown"}
-+
-+    install -m644 -t $out/lib/udev/rules.d utils/ublk_dev.rules
-+    substituteInPlace $out/lib/udev/rules.d/ublk_dev.rules \
-+      --replace-fail /usr/local/sbin/ublk_chown.sh $out/libexec/ublk_chown.sh
-+  '';
-+
-+  nativeInstallCheckInputs = [
-+    validatePkgConfig
-+    udevCheckHook
-+    versionCheckHook
-+  ];
-+  doInstallCheck = true;
-+
-+  passthru = {
-+    updateScript = nix-update-script { };
-+    tests = {
-+      pkg-config = testers.hasPkgConfigModules {
-+        package = finalAttrs.finalPackage;
-+      };
-+    };
-+  };
-+
-+  meta = {
-+    description = "Userspace daemon of the ublk framework";
-+    homepage = "https://github.com/ublk-org/ublksrv";
-+    mainProgram = "ublk";
-+    platforms = lib.platforms.linux;
-+    license =
-+      with lib.licenses;
-+      AND [
-+        (OR [
-+          mit
-+          gpl2Only
-+        ])
-+        (OR [
-+          mit
-+          lgpl21Only
-+        ])
-+        gpl2Only
-+      ];
-+    pkgConfigModules = [ "ublksrv" ];
-+    maintainers = [ lib.maintainers.skyesoss ];
-+  };
-+})
+Can you rebase to take account of https://github.com/NixOS/nixpkgs/commit/2aad8f2d7378630f9f935842e4f0b876fe503c60 ?
