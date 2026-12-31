@@ -1,36 +1,31 @@
-From: "EpicEric" <EpicEric@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] freehand: 0.2.1 -> 0.2.3
-Date: Sat, 02 Jan 2027 10:16:40 +0000
-Message-ID: <609518.c8304564065@nixpkgs.nixlore.dev>
-In-Reply-To: <609518@nixpkgs.nixlore.dev>
-References: <609518@nixpkgs.nixlore.dev>
+Subject: [PATCH 000/100] staging-next 2026-12-31
+Date: Thu, 31 Dec 2026 11:24:18 +0000
+Message-ID: <609787@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609518#issuecomment-8304564065
-X-GitHub-Login: EpicEric
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609787
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261231112418.UK9KXWCFqjY-Vdf44bK1GU2pAnW1MpDV9sjf1AwSE48@z>
 
-## `nixpkgs-review` result
+##### Helpful links
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+- workflow docs: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#staging
+- important jobs:
+  https://hydra.nixos.org/job/nixpkgs/staging-next/tested#tabs-constituents
+  https://hydra.nixos.org/job/nixos/staging-next-small/tested
+- jobsets:
+  https://hydra.nixos.org/jobset/nixpkgs/staging-next
+  https://hydra.nixos.org/jobset/nixos/staging-next-small
+- nix-review reports: https://malob.github.io/nix-review-tools-reports/
+- previous staging-next: https://github.com/NixOS/nixpkgs/pull/601400
 
-Command: `nixpkgs-review pr 609518`
-Commit: `14852cbbd665114bfe0637fa00ac124ab68850ee`
+##### Important breakages
+_nothing so far :-)_
 
 ---
-### `x86_64-linux`
-
-  ✅ 2 packages built:
-
-- freehand
-- python314Packages.anthropic_1
-
----
-### `aarch64-linux`
-
-  ✅ 2 packages built:
-
-- python314Packages.anthropic_1
-- freehand
+GitHub: https://github.com/NixOS/nixpkgs/pull/609787
+base-commit: b7782e86d9a3c8ac1981a5efb2fbc4faaa957323
