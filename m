@@ -1,31 +1,16 @@
 From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 000/100] staging-next 2026-12-31
-Date: Thu, 31 Dec 2026 11:24:18 +0000
-Message-ID: <609787@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_001/100]_nixos/{containers,dm-verity,systemd,networkd}:_?= =?utf-8?q?check_/_assert_systemd=E2=80=A6?=
+Date: Thu, 31 Dec 2026 11:24:19 +0000
+Message-ID: <609787.patch.8921a5cda8ca@nixpkgs.nixlore.dev>
+In-Reply-To: <609787@nixpkgs.nixlore.dev>
+References: <609787@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609787
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609787/commits/8921a5cda8ca92ccde319deb22c5715d03c5c6d4
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261231112418.y5NyYv0o-97p3w8oaTEw9tDSip10JhWZYHBtzeNZZG4@z>
+Message-ID: <20261231112419.C8sXBSmmUpraDIHLfg4gTNuHo7iqMhegr_67hhfZxFo@z>
 
-##### Helpful links
-
-- workflow docs: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#staging
-- important jobs:
-  https://hydra.nixos.org/job/nixpkgs/staging-next/tested#tabs-constituents
-  https://hydra.nixos.org/job/nixos/staging-next-small/tested
-- jobsets:
-  https://hydra.nixos.org/jobset/nixpkgs/staging-next
-  https://hydra.nixos.org/jobset/nixos/staging-next-small
-- nix-review reports: https://malob.github.io/nix-review-tools-reports/
-- previous staging-next: https://github.com/NixOS/nixpkgs/pull/601400
-
-##### Important breakages
-_nothing so far :-)_
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/609787
-base-commit: 2538553d50f6d6889775b8101524a74026277ed9
+[nixlore: commit 8921a5cda8ca92ccde319deb22c5715d03c5c6d4 is a merge and has no patch of its own.]
