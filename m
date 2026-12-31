@@ -1,41 +1,17 @@
-From: "iedame" <iedame@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libretro.cemu: init at 0-unstable-2026-12-28
-Date: Thu, 31 Dec 2026 21:18:48 +0000
-Message-ID: <609960.c8265671115@nixpkgs.nixlore.dev>
-In-Reply-To: <609960@nixpkgs.nixlore.dev>
-References: <609960@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] melos: 8.10.1 -> 8.10.2
+Date: Thu, 31 Dec 2026 21:19:58 +0000
+Message-ID: <601915.c8265692654@nixpkgs.nixlore.dev>
+In-Reply-To: <601915@nixpkgs.nixlore.dev>
+References: <601915@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609960#issuecomment-8265671115
-X-GitHub-Login: iedame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601915#issuecomment-8265692654
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 609960 --package libretro.cemu`
-Commit: `997332a9de446945453571ecbb97ba5591069438`
-
----
-### `x86_64-linux`
-
-  ✅ 1 package built:
-
-- libretro.cemu
-
----
-### `aarch64-linux`
-
-  ✅ 1 package built:
-
-- libretro.cemu
-
----
-### `aarch64-darwin`
-
-  ✅ 1 package built:
-
-- libretro.cemu
+https://discourse.nixos.org/t/prs-ready-for-review/3032/8308
