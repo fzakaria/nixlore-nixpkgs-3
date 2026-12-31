@@ -1,53 +1,40 @@
-From: "nim65s" <nim65s@users.noreply.github.com>
+From: "Guilhem Saurel" <guilhem.saurel@laas.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] scotch: 7.0.12 -> 7.0.19, fix passthru.tests
-Date: Thu, 31 Dec 2026 03:41:01 +0000
-Message-ID: <609699@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] scotch: 7.0.12 -> 7.0.19
+Date: Thu, 31 Dec 2026 03:41:02 +0000
+Message-ID: <609699.patch.f889a4fb6772@nixpkgs.nixlore.dev>
+In-Reply-To: <609699@nixpkgs.nixlore.dev>
+References: <609699@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609699
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609699/commits/f889a4fb6772e60ddbbaf44e419c42c216cfffbe
 X-GitHub-Login: nim65s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Diff: https://gitlab.inria.fr/scotch/scotch/-/compare/v7.0.12...v7.0.19
-
-replace https://github.com/NixOS/nixpkgs/pull/550863 and fix passthru.tests
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/609699
-base-commit: 4c87f47598375eb745f77380c6140ee000213dff
+ pkgs/by-name/sc/scotch/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/sc/scotch/package.nix b/pkgs/by-name/sc/scotch/package.nix
+index 86ae29ea25a3..622387e8d307 100644
+--- a/pkgs/by-name/sc/scotch/package.nix
++++ b/pkgs/by-name/sc/scotch/package.nix
+@@ -19,14 +19,14 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "scotch";
+-  version = "7.0.12";
++  version = "7.0.19";
+ 
+   src = fetchFromGitLab {
+     domain = "gitlab.inria.fr";
+     owner = "scotch";
+     repo = "scotch";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-DE0VCGCSOOeSRIz/LQPCBNSBTNmXQtYAUKm3EeqnDBs=";
++    hash = "sha256-HpdxWJTtaQuIi/w7aEusT+/Qxe0YV6T6uJPLqRDUWLk=";
+   };
+ 
+   outputs = [
