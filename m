@@ -1,39 +1,24 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.oelint-data: 1.7.2 -> 1.7.5
-Date: Thu, 31 Dec 2026 08:14:18 +0000
-Message-ID: <609742.patch.8a0ea766b7dd@nixpkgs.nixlore.dev>
-In-Reply-To: <609742@nixpkgs.nixlore.dev>
-References: <609742@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gopass: 1.16.1 -> 1.17.3
+Date: Thu, 31 Dec 2026 08:15:22 +0000
+Message-ID: <566141.c8248569227@nixpkgs.nixlore.dev>
+In-Reply-To: <566141@nixpkgs.nixlore.dev>
+References: <566141@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609742/commits/8a0ea766b7ddf215cae92643af57716075d0d8d5
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566141#issuecomment-8248569227
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/oelint-data/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Backport failed for `release-26.11`, because it was unable to cherry-pick the commit(s).
 
-diff --git a/pkgs/development/python-modules/oelint-data/default.nix b/pkgs/development/python-modules/oelint-data/default.nix
-index e8c7ca0c0130..fcb24aa57090 100644
---- a/pkgs/development/python-modules/oelint-data/default.nix
-+++ b/pkgs/development/python-modules/oelint-data/default.nix
-@@ -8,14 +8,14 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "oelint-data";
--  version = "1.7.2";
-+  version = "1.7.5";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "priv-kweihmann";
-     repo = "oelint-data";
-     tag = finalAttrs.version;
--    hash = "sha256-3KlUUEc7VWemZ/qfXoG6t/Mds90jgfMv6CVWh5SRyZU=";
-+    hash = "sha256-MHJi+7A4jA476VWo9eseNybz3jNNq7DfKOo0vsaQ/xg=";
-   };
- 
-   build-system = [
+Please cherry-pick the changes locally and resolve any conflicts.
+```bash
+git fetch origin release-26.11
+git worktree add -d .worktree/backport-566141-to-release-26.11 origin/release-26.11
+cd .worktree/backport-566141-to-release-26.11
+git switch --create backport-566141-to-release-26.11
+git cherry-pick -x 899a095590c6f0420fc3bfd64de79c72003e1f8c
+```
