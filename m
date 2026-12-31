@@ -1,34 +1,17 @@
-From: "fraggerfox" <fraggerfox@users.noreply.github.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/12] zitadel: 2.71.7 -> 4.23.2
-Date: Thu, 31 Dec 2026 21:44:05 +0000
-Message-ID: <609953.c8266156881@nixpkgs.nixlore.dev>
-In-Reply-To: <609953@nixpkgs.nixlore.dev>
-References: <609953@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jellyfin-mpv-shim: support darwin
+Date: Thu, 31 Dec 2026 22:58:33 +0000
+Message-ID: <604033.r6579516398@nixpkgs.nixlore.dev>
+In-Reply-To: <604033@nixpkgs.nixlore.dev>
+References: <604033@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609953#issuecomment-8266156881
-X-GitHub-Login: fraggerfox
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604033#pullrequestreview-6579516398
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261231214405.YLdp45gEsIE8Mex2tFbeWrkGDyGTpb-5uaKSSUIQTOM@z>
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 609953`
-Commit: `dcf6890f846ea60d719bedbc0df18902ed0355fb`
-
----
-### `x86_64-linux`
-
-  ⏩ 2 packages blacklisted:
-
-- nixos-install-tools
-- tests.nixos-functions.nixos-test
-
-  ✅ 2 packages built:
-
-- zitadel
-- zitadel-login
+Reviewed-by: kirillrdy <kirillrdy@users.noreply.github.com>
