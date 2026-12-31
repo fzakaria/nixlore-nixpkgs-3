@@ -11,5 +11,7 @@ X-GitHub-Login: TornaxO7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261231224003.m20lnOs048B4pZ9qHPWbQC4w4F5dUyA9x1UBGnweZlk@z>
 
 Welcome to `nixpkgs`! Please adjust the commit message (and PR title) to the [commit conventions](https://github.com/NixOS/nixpkgs/blob/master/doc/README.md#commit-conventions).
+In this case it should be `dangerzone: init at 0.11.2`
