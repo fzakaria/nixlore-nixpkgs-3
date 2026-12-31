@@ -1,31 +1,23 @@
-From: "Sigmanificient" <edhyjox@gmail.com>
+From: "tomfitzhenry" <tomfitzhenry@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] _86box-with-roms: fix hash mismatch
-Date: Thu, 31 Dec 2026 01:47:35 +0000
-Message-ID: <609676.patch.82e1ee658ba3@nixpkgs.nixlore.dev>
-In-Reply-To: <609676@nixpkgs.nixlore.dev>
-References: <609676@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] riemann-dash: 0.2.14 -> 0.2.14-unstable-2026-04-05
+Date: Thu, 31 Dec 2026 01:47:43 +0000
+Message-ID: <602646.r6568981186@nixpkgs.nixlore.dev>
+In-Reply-To: <602646@nixpkgs.nixlore.dev>
+References: <602646@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609676/commits/82e1ee658ba3d5c3cbb6f226626161627f3faa1d
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602646#pullrequestreview-6568981186
+X-GitHub-Login: tomfitzhenry
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/_8/_86box/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Changes requested.
 
-diff --git a/pkgs/by-name/_8/_86box/package.nix b/pkgs/by-name/_8/_86box/package.nix
-index 8ced07d0f7ef..f2ecfa7aeb15 100644
---- a/pkgs/by-name/_8/_86box/package.nix
-+++ b/pkgs/by-name/_8/_86box/package.nix
-@@ -132,7 +132,7 @@ stdenv.mkDerivation (finalAttrs: {
-       owner = "86Box";
-       repo = "roms";
-       tag = "v${finalAttrs.version}";
--      hash = "sha256-AjFxyxW6Op4w637k5AXPtibqablVoPK03Axh2h2JWdI=";
-+      hash = "sha256-yXo7Rjpzgdfe8p9yyw97YhDW+wkhjL3yPk0fUy8Vx6I=";
-     };
-     updateScript = ./update.sh;
-   };
+It feels risky to jump from a tagged release that depends on Sinatra 1.4 to an untagged main commit that depends on Sinatra 4? I'm not that familiar with Ruby though?
+
+Could we ask upstream to:
+* add `rackup` to riemann-dash.gemspec
+* tag a release
+
+That would also help avoid the awkward override that AFAIK breaks the bundlerUpdateScript.
