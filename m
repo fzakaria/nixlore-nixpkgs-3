@@ -1,12 +1,12 @@
 From: "ap-1" <ap-1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nix-prefetch-torrent: init; nix-prefetch-script: add nix-prefetch-torrent
-Date: Thu, 31 Dec 2026 21:05:08 +0000
-Message-ID: <601444.rc5112742371@nixpkgs.nixlore.dev>
+Date: Thu, 31 Dec 2026 21:06:12 +0000
+Message-ID: <601444.rc5112747856@nixpkgs.nixlore.dev>
 In-Reply-To: <601444.patch.586ba266aad4@nixpkgs.nixlore.dev>
 References: <601444@nixpkgs.nixlore.dev> <601444.patch.586ba266aad4@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601444#discussion_r5112742371
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601444#discussion_r5112747856
 X-GitHub-Login: ap-1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,13 +15,13 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/build-support/fetchtorrent/nix-prefetch-torrent b/pkgs/build-support/fetchtorrent/nix-prefetch-torrent
 > @@ -0,0 +1,279 @@
 > [...]
-> +		*)
-> +			echo "Error: invalid backend “$backend”" >&2
 > +			exit 1
 > +			;;
 > +	esac
 > +
 > +	hash="$(nix-hash --type "$hash_algo" "$hash_format" "$tmp_torrent")"
 > +	final_path=$(nix-store --add-fixed "${recursive_hash:+--recursive}" "$hash_algo" "$tmp_torrent")
+> +
+> +	if [ -n "$exp_hash" ] && [ "$exp_hash" != "$hash" ]; then
 
-same issue as 113 with `--flat-hash`
+`nix-prefetch-git` converts both of these with `nix-hash --to-sri` before checking iirc
