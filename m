@@ -1,38 +1,39 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/74] python3Packages.jsonrpclib-pelix: 1.2.0 -> 1.2.1
-Date: Thu, 31 Dec 2026 04:00:00 +0000
-Message-ID: <609704.patch.0c586e212db5@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/74] python3Packages.prometheus-fastapi-instrumentator: 8.1.0 -> 8.1.1
+Date: Thu, 31 Dec 2026 04:00:01 +0000
+Message-ID: <609704.patch.4fcb361b4b3b@nixpkgs.nixlore.dev>
 In-Reply-To: <609704@nixpkgs.nixlore.dev>
 References: <609704@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609704/commits/0c586e212db567fb2631be4e7857218d8c9fd446
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609704/commits/4fcb361b4b3bb0842862ec7b9917cd6e7e2f0ebd
 X-GitHub-Login: evanwporter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/jsonrpclib-pelix/default.nix | 4 ++--
+ .../prometheus-fastapi-instrumentator/default.nix             | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/jsonrpclib-pelix/default.nix b/pkgs/development/python-modules/jsonrpclib-pelix/default.nix
-index 8a83cfda81a9..a0ee9056e707 100644
---- a/pkgs/development/python-modules/jsonrpclib-pelix/default.nix
-+++ b/pkgs/development/python-modules/jsonrpclib-pelix/default.nix
-@@ -7,13 +7,13 @@
+diff --git a/pkgs/development/python-modules/prometheus-fastapi-instrumentator/default.nix b/pkgs/development/python-modules/prometheus-fastapi-instrumentator/default.nix
+index 96d547d74173..54110805458f 100644
+--- a/pkgs/development/python-modules/prometheus-fastapi-instrumentator/default.nix
++++ b/pkgs/development/python-modules/prometheus-fastapi-instrumentator/default.nix
+@@ -22,14 +22,14 @@
  
- buildPythonPackage rec {
-   pname = "jsonrpclib-pelix";
--  version = "1.2.0";
-+  version = "1.2.1";
+ buildPythonPackage (finalAttrs: {
+   pname = "prometheus-fastapi-instrumentator";
+-  version = "8.1.0";
++  version = "8.1.1";
    pyproject = true;
  
-   src = fetchPypi {
-     pname = "jsonrpclib_pelix";
-     inherit version;
--    hash = "sha256-NTtmcHwPxCY+3I/Wu9Rxt67egjqD5NvxYUsMg67iDxg=";
-+    hash = "sha256-9nNFQUSxVP+BToaY8yyIaFtVH1yU7It3xNqwcovvpa4=";
+   src = fetchFromGitHub {
+     owner = "trallnag";
+     repo = "prometheus-fastapi-instrumentator";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-oSP0KH5niST0MICTxVyAdZmH08RTx3cgXQrOT83qBsM=";
++    hash = "sha256-b18YfUP/aPrpg5fT5/OEp5cVQQwT7UZm0AXT5AeAyeY=";
    };
  
-   build-system = [ setuptools ];
+   build-system = [
