@@ -1,42 +1,24 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "Luvrok" <Luvrok@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] checkov: 3.4.14 -> 3.4.20
-Date: Thu, 31 Dec 2026 13:06:18 +0000
-Message-ID: <609812.patch.08cb23c9dc06@nixpkgs.nixlore.dev>
-In-Reply-To: <609812@nixpkgs.nixlore.dev>
-References: <609812@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] opencode-desktop: pin browser and office engine trust hashes on Linux
+Date: Thu, 31 Dec 2026 13:04:14 +0000
+Message-ID: <609798.c8254752672@nixpkgs.nixlore.dev>
+In-Reply-To: <609798@nixpkgs.nixlore.dev>
+References: <609798@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609812/commits/08cb23c9dc062243180f816737e07918d329a243
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609798#issuecomment-8254752672
+X-GitHub-Login: Luvrok
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261231130414.JXgaydoXxbXjzbTYRhxLIwMCEt1d9XIwl7qjU3WXwc4@z>
 
-Diff: https://github.com/bridgecrewio/checkov/compare/3.4.14...3.4.20
+To the question above: they are bumped when upstream changes the engine versions:
 
-Changelog: https://github.com/bridgecrewio/checkov/releases/tag/3.4.20
----
- pkgs/by-name/ch/checkov/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+- `OPENCODE_BROWSER_ENGINE_TRUST` when `ENGINE_REVISION` in `packages/desktop/crates/browser-pane/src/installer.rs` changes;
+- `OPENCODE_BROWSER_CEF_TRUST` when the CEF version in `packages/desktop/apps/browser-engine/Cargo.lock` changes;
+- `OPENCODE_OFFICE_ENGINE_TRUST` when `OFFICE_ENGINE_REVISION` in `packages/desktop/features/office/src/engine/installer.rs` changes.
 
-diff --git a/pkgs/by-name/ch/checkov/package.nix b/pkgs/by-name/ch/checkov/package.nix
-index 8ab383804647..48f9d6aad055 100644
---- a/pkgs/by-name/ch/checkov/package.nix
-+++ b/pkgs/by-name/ch/checkov/package.nix
-@@ -7,14 +7,14 @@
- 
- python3.pkgs.buildPythonApplication (finalAttrs: {
-   pname = "checkov";
--  version = "3.4.14";
-+  version = "3.4.20";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "bridgecrewio";
-     repo = "checkov";
-     tag = finalAttrs.version;
--    hash = "sha256-epOQaldx8l396GQkXPzuYY75aqxS8CrztS/hNMcMPEA=";
-+    hash = "sha256-QySBV2R/q0HeYI1lPs9ArwyjFkl0QZvcJTEN0n5H2Zo=";
-   };
- 
-   pythonRelaxDeps = [
+None of these change on every release, only when the browser/office engines are rebuilt. The new versions are published in the two engine indexes, so an updater can pick up the values by running `.github/release/engine-feed.sh --resolve-linux-pins x64|arm64` from `${opencode.src}` (with `OPENCODE_CHANNEL=latest`) and writing them into the JSON.
+
+About `engine-pins.json`, sounds good, I'll move the pins to `engine-pins.json` and add the updater.
