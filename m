@@ -1,16 +1,16 @@
 From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 072/100] nixos/nsswitch: fix subid handling, add gshadow database (#566612)
-Date: Thu, 31 Dec 2026 11:25:30 +0000
-Message-ID: <609787.patch.13838ebfd0fe@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_073/100]_nixos/{containers,dm-verity,systemd,networkd}:_?= =?utf-8?q?check_/_assert_systemd=E2=80=A6?=
+Date: Thu, 31 Dec 2026 11:25:31 +0000
+Message-ID: <609787.patch.8921a5cda8ca@nixpkgs.nixlore.dev>
 In-Reply-To: <609787@nixpkgs.nixlore.dev>
 References: <609787@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609787/commits/13838ebfd0fe8f781783e3de3e055a66b227c6cd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609787/commits/8921a5cda8ca92ccde319deb22c5715d03c5c6d4
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261231112530.oD1h3cwXOIMteoQSdeodqGo5sZlvwsFcZSUFuXQfZBE@z>
+Message-ID: <20261231112531.qJqxIeM5h-3LdD1FGtfuRB4Z2Nj3sTA3Rqy13lgskvg@z>
 
-[nixlore: commit 13838ebfd0fe8f781783e3de3e055a66b227c6cd is a merge and has no patch of its own.]
+[nixlore: commit 8921a5cda8ca92ccde319deb22c5715d03c5c6d4 is a merge and has no patch of its own.]
