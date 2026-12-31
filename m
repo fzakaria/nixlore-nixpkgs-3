@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python3Packages.pikepdf: 10.19.0 -> 10.20.0
-Date: Thu, 31 Dec 2026 16:44:55 +0000
-Message-ID: <609305.closed.1798735495@nixpkgs.nixlore.dev>
+Date: Thu, 31 Dec 2026 16:44:57 +0000
+Message-ID: <609305.reopened.1798735497@nixpkgs.nixlore.dev>
 In-Reply-To: <609305@nixpkgs.nixlore.dev>
 References: <609305@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
