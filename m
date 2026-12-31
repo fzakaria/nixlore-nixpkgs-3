@@ -1,38 +1,38 @@
 From: "faukah" <fau@faukah.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 014/100] go-mockery_2: enable version check
-Date: Thu, 31 Dec 2026 11:24:32 +0000
-Message-ID: <609787.patch.7903ddeb438e@nixpkgs.nixlore.dev>
+Subject: [PATCH 015/100] gocatcli: enable version check
+Date: Thu, 31 Dec 2026 11:24:33 +0000
+Message-ID: <609787.patch.593f1bcc1bce@nixpkgs.nixlore.dev>
 In-Reply-To: <609787@nixpkgs.nixlore.dev>
 References: <609787@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609787/commits/7903ddeb438e39a561ed0f268595ad7758081b70
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609787/commits/593f1bcc1bce4781dd4bcec06c5577e04f019c0f
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261231112432.2SkBdGjGvEyn95iYOTjGfllsJDCeMII9vvbNpFj4aXU@z>
+Message-ID: <20261231112433.czmc_XVuo7ZHgygvIWZ0jbyOE920cPL5xX6V6cjeciM@z>
 
 Signed-off-by: faukah <fau@faukah.com>
-Change-Id: I69bbfa2ff29049c8509b10ae8cdfb6146a6a6964
+Change-Id: Ieafd63793eb96a69dce3b3ce0f0983796a6a6964
 ---
- pkgs/by-name/go/go-mockery_2/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/go/gocatcli/package.nix | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/go/go-mockery_2/package.nix b/pkgs/by-name/go/go-mockery_2/package.nix
-index 01cf7991d71c..4ec6bfa89cb9 100644
---- a/pkgs/by-name/go/go-mockery_2/package.nix
-+++ b/pkgs/by-name/go/go-mockery_2/package.nix
-@@ -36,9 +36,9 @@ buildGo127Module (finalAttrs: {
+diff --git a/pkgs/by-name/go/gocatcli/package.nix b/pkgs/by-name/go/gocatcli/package.nix
+index 20722fd48008..24222154cfc2 100644
+--- a/pkgs/by-name/go/gocatcli/package.nix
++++ b/pkgs/by-name/go/gocatcli/package.nix
+@@ -30,9 +30,11 @@ buildGoModule (finalAttrs: {
+       --zsh <($out/bin/gocatcli completion zsh)
+   '';
  
-   subPackages = [ "." ];
+-  nativeCheckInputs = [ versionCheckHook ];
+   doCheck = true;
  
--  nativeCheckInputs = [
--    versionCheckHook
--  ];
 +  doInstallCheck = true;
 +  nativeInstallCheckInputs = [ versionCheckHook ];
-+  versionCheckKeepEnvironment = [ "HOME" ];
++
+   passthru.updateScript = nix-update-script { };
  
    meta = {
-     homepage = "https://github.com/vektra/mockery";
