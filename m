@@ -1,15 +1,34 @@
-From: "evanwporter" <evanwporter@users.noreply.github.com>
+From: "Benjamin Sparks" <b.sparks@alugha.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_006/100]_djvulibre:_enable_structuredAttrs,_fix_version,?= =?utf-8?q?_use_bashNonInteractiv=E2=80=A6?=
-Date: Thu, 31 Dec 2026 04:00:04 +0000
-Message-ID: <609704.patch.64bed886f074@nixpkgs.nixlore.dev>
+Subject: [PATCH 007/100] python3Packages.aiomultiprocess: substituteInPlace -> pythonRelaxBuildSystem for flit_core
+Date: Thu, 31 Dec 2026 04:00:05 +0000
+Message-ID: <609704.patch.d1b8d6349bf4@nixpkgs.nixlore.dev>
 In-Reply-To: <609704@nixpkgs.nixlore.dev>
 References: <609704@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609704/commits/64bed886f074f8096583cc91a89cef8763f9acec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609704/commits/d1b8d6349bf46e4710e4d86d2ad11337316b4c8f
 X-GitHub-Login: evanwporter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 64bed886f074f8096583cc91a89cef8763f9acec is a merge and has no patch of its own.]
+---
+ pkgs/development/python-modules/aiomultiprocess/default.nix | 5 +----
+ 1 file changed, 1 insertion(+), 4 deletions(-)
+
+diff --git a/pkgs/development/python-modules/aiomultiprocess/default.nix b/pkgs/development/python-modules/aiomultiprocess/default.nix
+index 0cb0b07c33ca..e276bb767f79 100644
+--- a/pkgs/development/python-modules/aiomultiprocess/default.nix
++++ b/pkgs/development/python-modules/aiomultiprocess/default.nix
+@@ -23,10 +23,7 @@ buildPythonPackage rec {
+     ./python314-compat.patch
+   ];
+ 
+-  postPatch = ''
+-    substituteInPlace pyproject.toml \
+-      --replace-fail 'flit_core >=2,<4' flit_core
+-  '';
++  pythonRelaxBuildSystem = [ "flit_core" ];
+ 
+   build-system = [ flit-core ];
+ 
