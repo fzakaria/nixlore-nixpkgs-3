@@ -1,17 +1,32 @@
-From: "phanirithvij" <phanirithvij@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.11] gogup: 1.11.0 -> 1.12.3
-Date: Thu, 31 Dec 2026 13:37:42 +0000
-Message-ID: <609781.r6574620982@nixpkgs.nixlore.dev>
-In-Reply-To: <609781@nixpkgs.nixlore.dev>
-References: <609781@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.justnimbus: 0.7.4 -> 0.8.0
+Date: Thu, 31 Dec 2026 13:37:43 +0000
+Message-ID: <609821.c8255492574@nixpkgs.nixlore.dev>
+In-Reply-To: <609821@nixpkgs.nixlore.dev>
+References: <609821@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609781#pullrequestreview-6574620982
-X-GitHub-Login: phanirithvij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609821#issuecomment-8255492574
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Reviewed-by: phanirithvij <phanirithvij@users.noreply.github.com>
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 609821`
+Commit: `8282128efa4e201f7a619d87192613aea1e0b921`
+
+---
+### `x86_64-linux`
+
+  ⏩ 1 package marked as broken and skipped:
+
+- python315Packages.justnimbus
+
+  ✅ 2 packages built:
+
+- python314Packages.justnimbus
+- tests.home-assistant-components.justnimbus
