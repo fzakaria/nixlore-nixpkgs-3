@@ -1,57 +1,45 @@
-From: "Guy Chronister" <guychronister@outlook.com>
+From: "whispers" <vcs@whispers.systems>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] retroarch-full: migrate wrapper to by-name
-Date: Thu, 31 Dec 2026 17:38:09 +0000
-Message-ID: <609909.patch.348f37c15883@nixpkgs.nixlore.dev>
-In-Reply-To: <609909@nixpkgs.nixlore.dev>
-References: <609909@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] leancrypto: disable performance test suite
+Date: Thu, 31 Dec 2026 17:37:20 +0000
+Message-ID: <609908.patch.a9399cb57320@nixpkgs.nixlore.dev>
+In-Reply-To: <609908@nixpkgs.nixlore.dev>
+References: <609908@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609909/commits/348f37c158831ff3b77644d94217953edeb8c486
-X-GitHub-Login: guylamar2006
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609908/commits/a9399cb573205c925a54ff76d8a55d49a2e8e0be
+X-GitHub-Login: whispersofthedawn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/re/retroarch-full/package.nix | 12 ++++++++++++
- pkgs/top-level/all-packages.nix            |  8 --------
- 2 files changed, 12 insertions(+), 8 deletions(-)
- create mode 100644 pkgs/by-name/re/retroarch-full/package.nix
+the performance test suite in leancrypto is *painfully* slow to run.
+this is because it has many many expensive tests and it disables
+parallelism for these tests, presumably so that multiple jobs dont fight
+over cpu. however, we
 
-diff --git a/pkgs/by-name/re/retroarch-full/package.nix b/pkgs/by-name/re/retroarch-full/package.nix
-new file mode 100644
-index 000000000000..8b3317c97f7e
---- /dev/null
-+++ b/pkgs/by-name/re/retroarch-full/package.nix
-@@ -0,0 +1,12 @@
-+{
-+  stdenv,
-+  lib,
-+  retroarch,
-+}:
-+
-+retroarch.withCores (
-+  cores:
-+  lib.filter (c: (c ? libretroCore) && (lib.meta.availableOn stdenv.hostPlatform c)) (
-+    lib.attrValues cores
-+  )
-+)
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 5638a3d66412..b781e2dbe734 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -1102,14 +1102,6 @@ with pkgs;
+a) have higher parallelism from nix builds running in the background, so
+   this is a bit silly, and
+b) really dont want to take the several hours it takes to run this suite
+   locally.
+
+we can get 90% of the benefit with a build time in the minutes instead
+of hours if we skip the performance test suite and only run the
+regression suite. that should still find most issues with the nix
+packaging and actually makes this package not-hell to build locally.
+---
+ pkgs/by-name/le/leancrypto/package.nix | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/pkgs/by-name/le/leancrypto/package.nix b/pkgs/by-name/le/leancrypto/package.nix
+index e68fc7a05cde..9754f3952299 100644
+--- a/pkgs/by-name/le/leancrypto/package.nix
++++ b/pkgs/by-name/le/leancrypto/package.nix
+@@ -79,6 +79,8 @@ stdenv.mkDerivation rec {
+   ];
  
-   retroarch = wrapRetroArch { };
+   doCheck = true;
++  # runs very expensive tests serially, taking obscenely long to run
++  mesonCheckFlags = [ "--no-suite=performance" ];
  
--  # includes all cores for platform (including ones with non-free licenses)
--  retroarch-full = retroarch.withCores (
--    cores:
--    lib.filter (c: (c ? libretroCore) && (lib.meta.availableOn stdenv.hostPlatform c)) (
--      lib.attrValues cores
--    )
--  );
--
-   tw = ocamlPackages.tw;
+   __structuredAttrs = true;
  
-   wrapRetroArch = retroarch-bare.wrapper;
