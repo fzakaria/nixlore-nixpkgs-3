@@ -1,17 +1,32 @@
-From: "tomfitzhenry" <tomfitzhenry@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sure: 0.7.5-hotfix.2 -> 2026.12.9
-Date: Thu, 31 Dec 2026 05:44:45 +0000
-Message-ID: <602645.r6570795510@nixpkgs.nixlore.dev>
-In-Reply-To: <602645@nixpkgs.nixlore.dev>
-References: <602645@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] home-assistant-custom-components.homematicip_local: 2.14.0 -> 2.15.0
+Date: Thu, 31 Dec 2026 05:46:51 +0000
+Message-ID: <609552.c8245642363@nixpkgs.nixlore.dev>
+In-Reply-To: <609552@nixpkgs.nixlore.dev>
+References: <609552@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602645#pullrequestreview-6570795510
-X-GitHub-Login: tomfitzhenry
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609552#issuecomment-8245642363
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Reviewed-by: tomfitzhenry <tomfitzhenry@users.noreply.github.com>
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 609552`
+Commit: `455839bea190e41449af1415bad93b2e147be79f`
+
+---
+### `x86_64-linux`
+
+  ✅ 6 packages built:
+
+- python314Packages.aiohomematic-test-support
+- python315Packages.aiohomematic-test-support
+- python314Packages.aiohomematic-config
+- python314Packages.aiohomematic
+- python314Packages.openccu-loom-client
+- home-assistant-custom-components.homematicip_local
