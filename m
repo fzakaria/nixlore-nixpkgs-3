@@ -1,56 +1,46 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] mistral-vibe: 3.2.9 -> 3.2.10
-Date: Thu, 31 Dec 2026 11:33:59 +0000
-Message-ID: <609792@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] iscc: 6.4.1 -> 7.1.1, modernize
+Date: Thu, 31 Dec 2026 17:55:24 +0000
+Message-ID: <609604.c8261539636@nixpkgs.nixlore.dev>
+In-Reply-To: <609604@nixpkgs.nixlore.dev>
+References: <609604@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609792
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609604#issuecomment-8261539636
+X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261231113359.1vkYjoW9n2w5pzE2SFT6zdc96Kn7x5k9O23GWSDpTK4@z>
 
+## [`npb`](https://github.com/samestep/npb/tree/v1.3.1) · b4899bf1e3e5e70595f1761ad5b057dca260c46a → 9e81f80bb8082b4471633ca632d3b57afe652716
 
-Diff: https://github.com/mistralai/mistral-vibe/compare/v3.2.9...v3.2.10
-Changelog: https://github.com/mistralai/mistral-vibe/blob/refs/tags/v3.2.10/CHANGELOG.md
+Generated using [`npb-gha`](https://github.com/iedame/npb-gha)
+```sh
+npb --no-merge -s x86_64-linux -s aarch64-linux -s aarch64-darwin --base b4899bf1e3e5e70595f1761ad5b057dca260c46a --head 9e81f80bb8082b4471633ca632d3b57afe652716
+```
+Logs: https://github.com/iedame/npb-gha/actions/runs/53006165537/attempts/1
 
-cc @shikanime @mana-byte
+Expand this for a legend of all symbols below.
+- ✅ = successfully built
+- ❌ = failed to build
+- 🚫 = dependency failed to build
+- ❔ = couldn't try to build
+- ⏩ = failed to evaluate
+- ➖ = doesn't exist
 
-## Things done
+### `x86_64-linux`
 
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
+✅ → ✅ · 1 package
+- `iscc`
 
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+➖ → ✅ · 1 package
+- `iscc.tests.compile`
 
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+### `aarch64-linux`
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/609792
-base-commit: 54e1091c25299949eb0f41b423740f917d9bb92e
+🚫 → ⏩ · 1 package
+- `iscc`
+
+### `aarch64-darwin`
+
+No changes.
