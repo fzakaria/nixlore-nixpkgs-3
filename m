@@ -1,17 +1,22 @@
-From: "Guelakais" <Guelakais@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/duckling: overhaul module and add test
-Date: Thu, 31 Dec 2026 22:17:00 +0000
-Message-ID: <609864.r6579296319@nixpkgs.nixlore.dev>
-In-Reply-To: <609864@nixpkgs.nixlore.dev>
-References: <609864@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] smartcrop: fix version
+Date: Thu, 31 Dec 2026 22:18:04 +0000
+Message-ID: <609949.rc5113152866@nixpkgs.nixlore.dev>
+In-Reply-To: <609949.rc5113117291@nixpkgs.nixlore.dev>
+References: <609949@nixpkgs.nixlore.dev> <609949.rc5113117291@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609864#pullrequestreview-6579296319
-X-GitHub-Login: Guelakais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609949#discussion_r5113152866
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/sm/smartcrop/package.nix b/pkgs/by-name/sm/smartcrop/package.nix
+> @@ -6,7 +6,7 @@
+>  
+>  buildGoModule {
+>    pname = "smartcrop";
+> -  version = "unstable-2023-03-16";
 
-Reviewed-by: Guelakais <Guelakais@users.noreply.github.com>
+because it's not the same commit?
