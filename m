@@ -1,31 +1,19 @@
-From: "nulvox" <38874956+nulvox@users.noreply.github.com>
+From: "sachin-sankar" <sachin-sankar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] doc: document msi-ec fan speed reporting change
-Date: Thu, 31 Dec 2026 07:32:04 +0000
-Message-ID: <609733.patch.02beef18ae12@nixpkgs.nixlore.dev>
-In-Reply-To: <609733@nixpkgs.nixlore.dev>
-References: <609733@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] basedpyright: 1.40.2 -> 1.40.3
+Date: Thu, 31 Dec 2026 16:32:34 +0000
+Message-ID: <609329.r6576348082@nixpkgs.nixlore.dev>
+In-Reply-To: <609329@nixpkgs.nixlore.dev>
+References: <609329@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609733/commits/02beef18ae12228faaf21c2a5ec8f79fba554ef7
-X-GitHub-Login: nulvox
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609329#pullrequestreview-6576348082
+X-GitHub-Login: sachin-sankar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- doc/release-notes/rl-2705.section.md | 2 ++
- 1 file changed, 2 insertions(+)
+Approved.
 
-diff --git a/doc/release-notes/rl-2705.section.md b/doc/release-notes/rl-2705.section.md
-index 6089ab7701dc..edadc053fb33 100644
---- a/doc/release-notes/rl-2705.section.md
-+++ b/doc/release-notes/rl-2705.section.md
-@@ -154,6 +154,8 @@
- 
- - `renode-bin` and `renode-unstable-bin` have been removed. Use `renode` and `renode-unstable`, which are built from source and also support `aarch64-linux`. The old names are deprecated aliases.
- 
-+- `msi-ec` now exposes an estimated RPM value rather than a raw EC reference value reading in sysfs.
-+
- ## Nixpkgs Library {#sec-nixpkgs-release-27.05-lib}
- 
- <!-- To avoid merge conflicts, consider adding your item at an arbitrary place in the list instead. -->
+built it on my own machine and tested basic func, LGTM
+
+Reviewed-by: sachin-sankar <sachin-sankar@users.noreply.github.com>
