@@ -1,39 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "koffydrop" <koffydrop@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.recipe-scrapers: 15.14.0 -> 15.15.1
-Date: Thu, 31 Dec 2026 17:38:44 +0000
-Message-ID: <609910.patch.da0d70fb9f39@nixpkgs.nixlore.dev>
-In-Reply-To: <609910@nixpkgs.nixlore.dev>
-References: <609910@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nushellPlugins.skim: 0.32.0 -> 0.33.0
+Date: Thu, 31 Dec 2026 17:39:54 +0000
+Message-ID: <609216.c8261203332@nixpkgs.nixlore.dev>
+In-Reply-To: <609216@nixpkgs.nixlore.dev>
+References: <609216@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609910/commits/da0d70fb9f3944adbf735ea677f014766756a032
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609216#issuecomment-8261203332
+X-GitHub-Login: koffydrop
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/recipe-scrapers/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/recipe-scrapers/default.nix b/pkgs/development/python-modules/recipe-scrapers/default.nix
-index bdff16b3f636..402ad6256fe1 100644
---- a/pkgs/development/python-modules/recipe-scrapers/default.nix
-+++ b/pkgs/development/python-modules/recipe-scrapers/default.nix
-@@ -16,14 +16,14 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "recipe-scrapers";
--  version = "15.14.0";
-+  version = "15.15.1";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "hhursev";
-     repo = "recipe-scrapers";
-     tag = finalAttrs.version;
--    hash = "sha256-vnV+zWHIUIVzOEj0dK6SZt0+9+kUngbjFFW9aiy5MqA=";
-+    hash = "sha256-1F/nYpM132WVqUTkt5wa/3PKtHsH7AJaplNttd3AT1Q=";
-   };
- 
-   build-system = [ setuptools ];
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 609216`
+Commit: `0a7b07497e8c5ed579397d96e3c633cb66bb341f`
+
+---
+### `x86_64-linux`
+
+  ✅ 1 package built:
+
+- nushellPlugins.skim
