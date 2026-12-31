@@ -1,12 +1,12 @@
 From: "Dmitry Alekhine" <dmfr2021y@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] nixos/grokmirror: init
-Date: Thu, 31 Dec 2026 01:03:11 +0000
-Message-ID: <609662.patch.3432ff717432@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] nixosTests.grokmirror: init
+Date: Thu, 31 Dec 2026 01:03:12 +0000
+Message-ID: <609662.patch.9ef8ca52823a@nixpkgs.nixlore.dev>
 In-Reply-To: <609662@nixpkgs.nixlore.dev>
 References: <609662@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609662/commits/3432ff717432b2f9bc85ffb44384997aef9b8931
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609662/commits/9ef8ca52823a623329239150d4e6a1da7e13eed8
 X-GitHub-Login: dmfrpro
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,318 +14,173 @@ Content-Transfer-Encoding: 8bit
 
 Signed-off-by: Dmitry Alekhine <dmfr2021y@gmail.com>
 ---
- .../manual/release-notes/rl-2705.section.md   |   2 +
- nixos/modules/module-list.nix                 |   1 +
- nixos/modules/services/misc/grokmirror.nix    | 278 ++++++++++++++++++
- 3 files changed, 281 insertions(+)
- create mode 100644 nixos/modules/services/misc/grokmirror.nix
+ nixos/tests/all-tests.nix  |   1 +
+ nixos/tests/grokmirror.nix | 147 +++++++++++++++++++++++++++++++++++++
+ 2 files changed, 148 insertions(+)
+ create mode 100644 nixos/tests/grokmirror.nix
 
-diff --git a/nixos/doc/manual/release-notes/rl-2705.section.md b/nixos/doc/manual/release-notes/rl-2705.section.md
-index ff718959e39f..f456bf8151e0 100644
---- a/nixos/doc/manual/release-notes/rl-2705.section.md
-+++ b/nixos/doc/manual/release-notes/rl-2705.section.md
-@@ -30,6 +30,8 @@
- 
- - [makima](https://github.com/cyber-sushi/makima), a daemon to remap keyboards, mice, controllers and tablets. Available as [services.makima](#opt-services.makima.enable).
- 
-+- [Grokmirror](https://github.com/mricon/grokmirror), a framework for efficiently mirroring collections of Git repositories. Available as [services.grokmirror](#opt-services.grokmirror.enable).
-+
- ## Backward Incompatibilities {#sec-release-27.05-incompatibilities}
- 
- <!-- To avoid merge conflicts, consider adding your item at an arbitrary place in the list instead. -->
-diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
-index 27a7e6fa98b7..bc6e5770f659 100644
---- a/nixos/modules/module-list.nix
-+++ b/nixos/modules/module-list.nix
-@@ -944,6 +944,7 @@
-   ./services/misc/gpsd.nix
-   ./services/misc/graphical-desktop.nix
-   ./services/misc/greenclip.nix
-+  ./services/misc/grokmirror.nix
-   ./services/misc/guix
-   ./services/misc/headphones.nix
-   ./services/misc/heisenbridge.nix
-diff --git a/nixos/modules/services/misc/grokmirror.nix b/nixos/modules/services/misc/grokmirror.nix
+diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
+index 7a49c26188bd..057904a1f670 100644
+--- a/nixos/tests/all-tests.nix
++++ b/nixos/tests/all-tests.nix
+@@ -821,6 +821,7 @@ in
+   grimmory = runTest ./grimmory.nix;
+   grist = runTest ./grist.nix;
+   grocy = runTest ./grocy.nix;
++  grokmirror = runTest ./grokmirror.nix;
+   grow-partition = runTest ./grow-partition.nix;
+   grub = {
+     basic = runTest ./grub/basic.nix;
+diff --git a/nixos/tests/grokmirror.nix b/nixos/tests/grokmirror.nix
 new file mode 100644
-index 000000000000..10d498a457c7
+index 000000000000..186fd56ae5fc
 --- /dev/null
-+++ b/nixos/modules/services/misc/grokmirror.nix
-@@ -0,0 +1,278 @@
++++ b/nixos/tests/grokmirror.nix
+@@ -0,0 +1,147 @@
++{ pkgs, ... }:
++
 +{
-+  config,
-+  lib,
-+  pkgs,
-+  utils,
-+  ...
-+}:
++  name = "grokmirror";
 +
-+let
-+  cfg = config.services.grokmirror;
-+
-+  iniAtom =
-+    with lib.types;
-+    oneOf [
-+      bool
-+      int
-+      str
-+      path
-+      package
-+    ];
-+  iniValue = with lib.types; either iniAtom (listOf iniAtom);
-+
-+  formatIniValue =
-+    value:
-+    if lib.isList value then
-+      lib.concatStringsSep "\n\t" (map formatIniValue value)
-+    else if lib.isBool value then
-+      if value then "yes" else "no"
-+    else
-+      toString value;
-+
-+  toINI = lib.generators.toINI {
-+    mkKeyValue = name: value: "${name} = ${formatIniValue value}";
-+  };
-+
-+  configFile =
-+    name: instance:
-+    let
-+      withDefaults = lib.recursiveUpdate {
-+        pull.refresh = 900;
-+        fsck.statusfile = "${instance.stateDir}/fsck.status.js";
-+      } instance.settings;
-+      settings = lib.recursiveUpdate withDefaults {
-+        core.toplevel = instance.stateDir;
-+      };
-+    in
-+    pkgs.writeText "grokmirror-${name}.conf" (toINI settings);
-+
-+  commonServiceConfig = instance: {
-+    User = cfg.user;
-+    Group = cfg.group;
-+    WorkingDirectory = instance.stateDir;
-+    EnvironmentFile = instance.environmentFiles;
-+    ReadWritePaths = [ instance.stateDir ];
-+    PrivateTmp = true;
-+    NoNewPrivileges = true;
-+    ProtectSystem = "strict";
-+    ProtectHome = true;
-+    ProtectKernelTunables = true;
-+    ProtectKernelModules = true;
-+    ProtectControlGroups = true;
-+    RestrictAddressFamilies = [
-+      "AF_UNIX"
-+      "AF_INET"
-+      "AF_INET6"
-+    ];
-+    RestrictRealtime = true;
-+    RestrictSUIDSGID = true;
-+  };
-+in
-+{
-+  options.services.grokmirror = {
-+    enable = lib.mkEnableOption "Grokmirror repository replication";
-+
-+    package = lib.mkPackageOption pkgs "grokmirror" { };
-+
-+    user = lib.mkOption {
-+      type = lib.types.str;
-+      default = "grokmirror";
-+      description = "User account under which Grokmirror runs.";
-+    };
-+
-+    group = lib.mkOption {
-+      type = lib.types.str;
-+      default = "grokmirror";
-+      description = "Group under which Grokmirror runs.";
-+    };
-+
-+    instances = lib.mkOption {
-+      default = { };
-+      description = "Grokmirror replica instances.";
-+      example = lib.literalExpression ''
-+        {
-+          kernel = {
-+            settings = {
-+              remote = {
-+                site = "https://git.kernel.org";
-+                manifest = "https://git.kernel.org/manifest.js.gz";
-+              };
-+              pull.include = [ "/pub/scm/linux/kernel/git/torvalds/linux.git" ];
-+            };
-+          };
-+        }
-+      '';
-+      type = lib.types.attrsOf (
-+        lib.types.submodule (
-+          { name, ... }:
-+          {
-+            options = {
-+              stateDir = lib.mkOption {
-+                type = lib.types.str;
-+                default = "/var/lib/grokmirror/${name}";
-+                defaultText = lib.literalExpression "/var/lib/grokmirror/\${name}";
-+                description = "Directory in which this instance stores its repositories and metadata.";
-+              };
-+
-+              environmentFiles = lib.mkOption {
-+                type = lib.types.listOf lib.types.str;
-+                default = [ ];
-+                example = [ "/run/secrets/grokmirror-environment" ];
-+                description = ''
-+                  Environment files loaded by this instance's services.
-+                  These can be used to set {env}`NETRC` to a file containing
-+                  credentials without placing them in the Nix store.
-+                '';
-+              };
-+
-+              settings = lib.mkOption {
-+                type = lib.types.attrsOf (lib.types.attrsOf iniValue);
-+                default = { };
-+                description = ''
-+                  Grokmirror INI settings. Booleans are written as `yes` and `no`,
-+                  and lists are written as multiline values. See the upstream
-+                  [example configuration](https://github.com/mricon/grokmirror/blob/master/grokmirror.conf)
-+                  for all available settings.
-+
-+                  `core.toplevel` is managed through `stateDir`. The pull refresh
-+                  interval defaults to 900 seconds, and the fsck status file
-+                  defaults to a file inside `stateDir`.
-+                '';
-+              };
-+
-+              pull.extraArgs = lib.mkOption {
-+                type = lib.types.listOf lib.types.str;
-+                default = [ ];
-+                description = "Extra command-line arguments passed to `grok-pull`.";
-+              };
-+
-+              fsck = {
-+                enable = lib.mkEnableOption "periodic repository maintenance with `grok-fsck`" // {
-+                  default = true;
-+                  example = false;
-+                };
-+
-+                extraArgs = lib.mkOption {
-+                  type = lib.types.listOf lib.types.str;
-+                  default = [ ];
-+                  description = "Extra command-line arguments passed to `grok-fsck`.";
-+                };
-+
-+                timerConfig = lib.mkOption {
-+                  type = lib.types.attrs;
-+                  default = {
-+                    OnCalendar = "Sat 04:00";
-+                    Persistent = true;
-+                  };
-+                  example = {
-+                    OnCalendar = "weekly";
-+                    RandomizedDelaySec = "1h";
-+                  };
-+                  description = "Systemd timer configuration for this instance's fsck service.";
-+                };
-+              };
-+            };
-+          }
-+        )
-+      );
-+    };
-+  };
-+
-+  config = lib.mkIf cfg.enable {
-+    assertions =
-+      lib.mapAttrsToList (name: instance: {
-+        assertion = instance.settings ? remote && instance.settings.remote ? site;
-+        message = "services.grokmirror.instances.${name}.settings.remote.site must be set.";
-+      }) cfg.instances
-+      ++ lib.mapAttrsToList (name: instance: {
-+        assertion =
-+          instance.settings ? remote
-+          && (instance.settings.remote ? manifest || instance.settings.remote ? manifest_command);
-+        message = ''
-+          services.grokmirror.instances.${name} must set either
-+          settings.remote.manifest or settings.remote.manifest_command.
-+        '';
-+      }) cfg.instances;
-+
-+    users.users = lib.optionalAttrs (cfg.user == "grokmirror") {
-+      grokmirror = {
-+        isSystemUser = true;
-+        group = cfg.group;
-+        home = "/var/lib/grokmirror";
-+        createHome = true;
-+      };
-+    };
-+
-+    users.groups = lib.optionalAttrs (cfg.group == "grokmirror") {
-+      grokmirror = { };
-+    };
-+
-+    systemd.tmpfiles.rules = lib.mapAttrsToList (
-+      name: instance: "d ${instance.stateDir} 0750 ${cfg.user} ${cfg.group} - -"
-+    ) cfg.instances;
-+
-+    systemd.services =
-+      lib.mapAttrs' (
-+        name: instance:
-+        let
-+          unitName = utils.escapeSystemdPath name;
-+          instanceConfig = configFile name instance;
-+        in
-+        lib.nameValuePair "grok-pull@${unitName}" {
-+          description = "Grokmirror pull service for ${name}";
-+          documentation = [ "https://github.com/mricon/grokmirror" ];
-+          wantedBy = [ "multi-user.target" ];
-+          after = [ "network-online.target" ];
-+          wants = [ "network-online.target" ];
-+          path = [
-+            cfg.package
-+            pkgs.git
-+            pkgs.openssh
-+          ];
-+          serviceConfig = commonServiceConfig instance // {
-+            ExecStart = ''
-+              ${lib.getExe' cfg.package "grok-pull"} --continuous --config ${instanceConfig} ${lib.escapeShellArgs instance.pull.extraArgs}
-+            '';
-+            Restart = "on-failure";
-+            RestartSec = 5;
-+          };
-+        }
-+      ) cfg.instances
-+      // lib.mapAttrs' (
-+        name: instance:
-+        let
-+          unitName = utils.escapeSystemdPath name;
-+          instanceConfig = configFile name instance;
-+        in
-+        lib.nameValuePair "grok-fsck@${unitName}" {
-+          description = "Grokmirror fsck service for ${name}";
-+          documentation = [ "https://github.com/mricon/grokmirror" ];
-+          path = [
-+            cfg.package
-+            pkgs.git
-+          ];
-+          serviceConfig = commonServiceConfig instance // {
-+            Type = "oneshot";
-+            ExecStart = ''
-+              ${lib.getExe' cfg.package "grok-fsck"} --config ${instanceConfig} ${lib.escapeShellArgs instance.fsck.extraArgs}
-+            '';
-+            CPUSchedulingPolicy = "batch";
-+          };
-+        }
-+      ) cfg.instances;
-+
-+    systemd.timers = lib.mapAttrs' (
-+      name: instance:
-+      lib.nameValuePair "grok-fsck@${utils.escapeSystemdPath name}" {
-+        description = "Grokmirror fsck timer for ${name}";
-+        wantedBy = [ "timers.target" ];
-+        inherit (instance.fsck) timerConfig;
-+      }
-+    ) (lib.filterAttrs (_: instance: instance.fsck.enable) cfg.instances);
-+  };
-+
-+  meta.maintainers = with lib.maintainers; [
++  meta.maintainers = with pkgs.lib.maintainers; [
 +    dmfrpro
 +    maxmosk
 +  ];
++
++  nodes.machine = {
++    environment.systemPackages = [
++      pkgs.git
++      pkgs.grokmirror
++      pkgs.socat
++    ];
++
++    services.grokmirror = {
++      enable = true;
++      instances.test = {
++        fsck.extraArgs = [ "--force" ];
++        settings = {
++          remote = {
++            site = "file:///srv/grokmirror-origin";
++            manifest = "file:///srv/grokmirror-origin/manifest.js.gz";
++          };
++          pull = {
++            refresh = 600;
++            include = [
++              "/repo.git"
++              "/fork.git"
++            ];
++            purge = false;
++            projectslist = "/var/lib/grokmirror/test/projects.list";
++            socket = "/var/lib/grokmirror/test/.updater.socket";
++          };
++        };
++      };
++    };
++
++    systemd.services.grokmirror-origin = {
++      description = "Create a Grokmirror test origin";
++      wantedBy = [ "multi-user.target" ];
++      path = [
++        pkgs.git
++        pkgs.grokmirror
++      ];
++      serviceConfig = {
++        Type = "oneshot";
++        RemainAfterExit = true;
++      };
++      script = ''
++        set -euo pipefail
++
++        install -d /srv/grokmirror-origin /tmp/grokmirror-origin-work
++        git init --initial-branch=main /tmp/grokmirror-origin-work
++        git -C /tmp/grokmirror-origin-work config user.name "Grokmirror Test"
++        git -C /tmp/grokmirror-origin-work config user.email grokmirror@example.test
++        echo initial > /tmp/grokmirror-origin-work/README.md
++        git -C /tmp/grokmirror-origin-work add README.md
++        git -C /tmp/grokmirror-origin-work commit -m "Initial commit"
++
++        git init --bare --initial-branch=main /srv/grokmirror-origin/repo.git
++        git -C /tmp/grokmirror-origin-work push /srv/grokmirror-origin/repo.git main
++
++        git clone /srv/grokmirror-origin/repo.git /tmp/grokmirror-origin-fork-work
++        git -C /tmp/grokmirror-origin-fork-work config user.name "Grokmirror Test"
++        git -C /tmp/grokmirror-origin-fork-work config user.email grokmirror@example.test
++        echo fork > /tmp/grokmirror-origin-fork-work/FORK.md
++        git -C /tmp/grokmirror-origin-fork-work add FORK.md
++        git -C /tmp/grokmirror-origin-fork-work commit -m "Fork commit"
++        git clone --bare /tmp/grokmirror-origin-fork-work /srv/grokmirror-origin/fork.git
++
++        grok-manifest \
++          --manifest /srv/grokmirror-origin/manifest.js.gz \
++          --toplevel /srv/grokmirror-origin \
++          --pretty
++      '';
++    };
++
++    systemd.services."grok-pull@test" = {
++      requires = [ "grokmirror-origin.service" ];
++      after = [ "grokmirror-origin.service" ];
++    };
++  };
++
++  testScript = ''
++    machine.wait_for_unit("grokmirror-origin.service")
++    machine.wait_for_unit("grok-pull@test.service")
++
++    with subtest("mirror repositories from the origin manifest"):
++        machine.wait_until_succeeds(
++            "for repo in repo.git fork.git; do "
++            "runuser -u grokmirror -- git --git-dir=/var/lib/grokmirror/test/$repo "
++            "rev-parse --verify refs/heads/main || exit 1; done",
++            timeout=30,
++        )
++        machine.wait_until_succeeds(
++            "test -s /var/lib/grokmirror/test/projects.list",
++            timeout=30,
++        )
++        machine.succeed(
++            "runuser -u grokmirror -- git --git-dir=/var/lib/grokmirror/test/repo.git "
++            "log -1 --format=%s | grep -qx 'Initial commit'",
++            "runuser -u grokmirror -- git --git-dir=/var/lib/grokmirror/test/fork.git "
++            "log -1 --format=%s | grep -qx 'Fork commit'",
++            "grep -Fxq repo.git /var/lib/grokmirror/test/projects.list",
++            "grep -Fxq fork.git /var/lib/grokmirror/test/projects.list",
++        )
++
++    with subtest("run repository maintenance and set up object storage"):
++        machine.wait_for_unit("grok-fsck@test.timer")
++        machine.succeed("systemctl start grok-fsck@test.service")
++        machine.succeed(
++            "grep -A 1 '\"/var/lib/grokmirror/test/repo.git\": {' "
++            "/var/lib/grokmirror/test/fsck.status.js | "
++            "grep -Eq '\"lastcheck\": \"[0-9]{4}-'",
++            "for repo in repo.git fork.git; do "
++            "grep -Eq '^/var/lib/grokmirror/test/objstore/.+/objects$' "
++            "/var/lib/grokmirror/test/$repo/objects/info/alternates || exit 1; done",
++            "find /var/lib/grokmirror/test/objstore -name grokmirror.objstore | grep -q .",
++        )
++
++    with subtest("fetch new commits after a socket notification"):
++        machine.wait_until_succeeds(
++            "test -S /var/lib/grokmirror/test/.updater.socket",
++            timeout=30,
++        )
++        machine.succeed(
++            "git clone /srv/grokmirror-origin/repo.git /tmp/grokmirror-update",
++            "git -C /tmp/grokmirror-update config user.name 'Grokmirror Test'",
++            "git -C /tmp/grokmirror-update config user.email grokmirror@example.test",
++            "echo updated >> /tmp/grokmirror-update/README.md",
++            "git -C /tmp/grokmirror-update add README.md",
++            "git -C /tmp/grokmirror-update commit -m 'Update README'",
++            "git -C /tmp/grokmirror-update push",
++            "grok-manifest --manifest /srv/grokmirror-origin/manifest.js.gz "
++            "--toplevel /srv/grokmirror-origin --use-now /srv/grokmirror-origin/repo.git",
++            "echo /repo.git | socat - UNIX-CONNECT:/var/lib/grokmirror/test/.updater.socket",
++        )
++        machine.wait_until_succeeds(
++            "runuser -u grokmirror -- git --git-dir=/var/lib/grokmirror/test/repo.git "
++            "log -1 --format=%s | grep -qx 'Update README'",
++            timeout=30,
++        )
++  '';
 +}
