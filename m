@@ -1,41 +1,18 @@
-From: "Luvrok" <Luvrok@users.noreply.github.com>
+From: "phanirithvij" <phanirithvij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] opencode-desktop: pin browser and office engine trust hashes on Linux
-Date: Thu, 31 Dec 2026 12:01:21 +0000
-Message-ID: <609798@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ironcalc: 0.9.1 -> 0.10.0
+Date: Thu, 31 Dec 2026 12:35:50 +0000
+Message-ID: <609803@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609798
-X-GitHub-Login: Luvrok
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609803
+X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261231120121.oHjUCqsWpRDugN2N5aJI3UUty-70a5iBkPl3NCOQ5B8@z>
+Message-ID: <20261231123550.-LjQ9G0dW26LvQ9Q72ktkNeAXFjVVupUwOylXoo2uYI@z>
 
-## Description of changes
-
-The browser/office engine does not work: the build doesn't set the trust env vars, without which the browser is disabled in opencode-desktop.
-
-Added three env vars with hashes to `opencode-desktop/package.nix` for x86_64 and aarch64 Linux; macOS and Windows don't need them.
-
-The hashes come from the official opencode.ai indexes (for 2.7.0: `158.0.7-77`, `ENGINE_REVISION = 77`, and `0.5.1-15`, `OFFICE_ENGINE_REVISION = 15`):
-
-- https://opencode.ai/update/api/latest/browser-engine/opencode
-- https://opencode.ai/update/api/latest/office-engine/opencode
-
-When bumping opencode, the hashes must be bumped together with the engine revisions. In a checkout of the opencode tag, run:
-
-```sh
-OPENCODE_CHANNEL=latest bash .github/release/engine-feed.sh --resolve-linux-pins x64
-OPENCODE_CHANNEL=latest bash .github/release/engine-feed.sh --resolve-linux-pins arm64
-```
-
-The script reads `ENGINE_REVISION` / `OFFICE_ENGINE_REVISION` from the opencode sources and the engine versions from `Cargo.lock`, prints `browser_wrapper_sha256`, `browser_cef_sha256` and `office_sha256` for the env vars. Older revisions can be found in `metadata.history` of both indexes.
-
-Built and ran with a local override on 2.7.0; the browser works.
-
-Discussed in #609510; the author of that PR suggested opening a separate PR for this.
-
-AI assistance: used opencode/DeepSeek V4.1 Flash 1214 for the code; checked the hashes myself. The text was written by me in Russian and machine-translated.
+Changelog: https://github.com/ironcalc/IronCalc/releases/tag/v0.10.0
+Diff: https://github.com/ironcalc/IronCalc/compare/v0.9.1...v0.10.0
 
 ## Things done
 
@@ -46,7 +23,7 @@ AI assistance: used opencode/DeepSeek V4.1 Flash 1214 for the code; checked the 
   - [ ] aarch64-linux
   - [ ] aarch64-darwin
 - Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
   - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
   - [ ] [Package tests] at `passthru.tests`.
   - [ ] [NixOS tests] in [nixos/tests].
@@ -72,5 +49,5 @@ AI assistance: used opencode/DeepSeek V4.1 Flash 1214 for the code; checked the 
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/609798
-base-commit: f757402e8e788b1244ece4473d52876e97bb2e1f
+GitHub: https://github.com/NixOS/nixpkgs/pull/609803
+base-commit: 6ee93eda4c7f129830b950c3c15b6af6cc5c9c31
