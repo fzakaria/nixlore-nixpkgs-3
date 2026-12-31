@@ -1,40 +1,44 @@
-From: =?utf-8?q?Jo=C3=A3o_Santos_Reis?= <joao.reis@tweag.io>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 087/100] geos: disable failing test on darwin
-Date: Thu, 31 Dec 2026 19:51:49 +0000
-Message-ID: <609932.patch.e9e7e1f88a0c@nixpkgs.nixlore.dev>
+Subject: [PATCH 088/100] lucida-downloader: 0.10.0 -> 0.10.1
+Date: Thu, 31 Dec 2026 19:51:50 +0000
+Message-ID: <609932.patch.2dfe077c716e@nixpkgs.nixlore.dev>
 In-Reply-To: <609932@nixpkgs.nixlore.dev>
 References: <609932@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609932/commits/e9e7e1f88a0c5868a197cf74c6baf9dbfc4acfe0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609932/commits/2dfe077c716e1aa5c304101cd8c3a4665a1890c6
 X-GitHub-Login: bratfizyk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ge/geos/package.nix | 11 +++++++++++
- 1 file changed, 11 insertions(+)
+ pkgs/by-name/lu/lucida-downloader/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/ge/geos/package.nix b/pkgs/by-name/ge/geos/package.nix
-index 7d34f8ee7afb..18f5205b59a9 100644
---- a/pkgs/by-name/ge/geos/package.nix
-+++ b/pkgs/by-name/ge/geos/package.nix
-@@ -25,6 +25,17 @@ stdenv.mkDerivation (finalAttrs: {
+diff --git a/pkgs/by-name/lu/lucida-downloader/package.nix b/pkgs/by-name/lu/lucida-downloader/package.nix
+index 51aa4b6401cb..b38616177c90 100644
+--- a/pkgs/by-name/lu/lucida-downloader/package.nix
++++ b/pkgs/by-name/lu/lucida-downloader/package.nix
+@@ -10,18 +10,18 @@
  
-   doCheck = true;
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "lucida-downloader";
+-  version = "0.10.0";
++  version = "0.10.1";
  
-+  checkFlags =
-+    # Floating point exceptions (FE_INVALID) on MacOS
-+    # https://github.com/libgeos/geos/issues/1492
-+    if stdenv.hostPlatform.isDarwin then
-+      [
-+        "ARGS=-E unit-geom-Envelope"
-+      ]
-+    else
-+      # avoid rebuild on non-Darwin platforms
-+      null;
-+
-   passthru.tests = {
-     pkg-config = testers.testMetaPkgConfig finalAttrs.finalPackage;
-     geos = callPackage ./tests.nix { geos = finalAttrs.finalPackage; };
+   src = fetchFromGitHub {
+     owner = "jelni";
+     repo = "lucida-downloader";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-OALy97PDLonwhk9SGSlrjfr1qSSQ6kxgfpWDWgJhl9Q=";
++    hash = "sha256-o+0RlhB52ucb4FJ+9Ys4SBtUM3xOV9AbCAgN2dIIpt8=";
+   };
+ 
+   passthru.updateScript = nix-update-script { };
+ 
+-  cargoHash = "sha256-ndm66VMnGeIitDKslsIq8C5H3x6bgV6BuG1DYXHeVv8=";
++  cargoHash = "sha256-d+qcemalUNytMlj7ynbMccv7EcLyJicrcSa8gfC6DyI=";
+ 
+   nativeBuildInputs = [
+     installShellFiles
