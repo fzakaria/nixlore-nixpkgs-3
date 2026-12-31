@@ -1,34 +1,31 @@
-From: "Wolfgang Walther" <walther@technowledgy.de>
+From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 001/100] libpq: fix cross-compilation
-Date: Thu, 31 Dec 2026 03:59:59 +0000
-Message-ID: <609704.patch.95a88eb45619@nixpkgs.nixlore.dev>
+Subject: [PATCH 002/100] closureInfo: enable strictDeps
+Date: Thu, 31 Dec 2026 04:00:00 +0000
+Message-ID: <609704.patch.7b65d619d119@nixpkgs.nixlore.dev>
 In-Reply-To: <609704@nixpkgs.nixlore.dev>
 References: <609704@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609704/commits/95a88eb45619baaadf7003a192a955a152b0538f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609704/commits/7b65d619d119e8517e5703df7b3e432de50a0334
 X-GitHub-Login: evanwporter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We already have this same flag in generic.nix with a condition on PG 19.
-Now that we have bumped libpq to v19 as well, we need the flag there to
-keep cross compilation working.
 ---
- pkgs/servers/sql/postgresql/libpq.nix | 2 ++
+ pkgs/build-support/closure-info.nix | 2 ++
  1 file changed, 2 insertions(+)
 
-diff --git a/pkgs/servers/sql/postgresql/libpq.nix b/pkgs/servers/sql/postgresql/libpq.nix
-index 989e0bc59028..c106ae74d13e 100644
---- a/pkgs/servers/sql/postgresql/libpq.nix
-+++ b/pkgs/servers/sql/postgresql/libpq.nix
-@@ -123,6 +123,8 @@ stdenv.mkDerivation (finalAttrs: {
-     "--without-icu"
-     "--without-perl"
-     "--without-readline"
-+    # Configure needs a little help to find `nm` when cross-compiling.
-+    "NM=${stdenv.cc}/bin/${stdenv.cc.targetPrefix}nm"
-   ]
-   ++ lib.optionals curlSupport [ "--with-libcurl" ]
-   ++ lib.optionals gssSupport [ "--with-gssapi" ]
+diff --git a/pkgs/build-support/closure-info.nix b/pkgs/build-support/closure-info.nix
+index c255d2feaf13..2c676ba14ccb 100644
+--- a/pkgs/build-support/closure-info.nix
++++ b/pkgs/build-support/closure-info.nix
+@@ -55,6 +55,8 @@ stdenvNoCC.mkDerivation {
+     jq
+   ];
+ 
++  strictDeps = true;
++
+   empty = rootPaths == [ ];
+ 
+   buildCommand = ''
