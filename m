@@ -1,24 +1,15 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "no-mood" <no-mood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.mkdocs-awesome-nav: fix build
-Date: Thu, 31 Dec 2026 02:02:17 +0000
-Message-ID: <609242.rc5105216220@nixpkgs.nixlore.dev>
-In-Reply-To: <609242.patch.4827e0d0c946@nixpkgs.nixlore.dev>
-References: <609242@nixpkgs.nixlore.dev> <609242.patch.4827e0d0c946@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/27] nixos/kopia: init module
+Date: Thu, 31 Dec 2026 02:04:00 +0000
+Message-ID: <494870.c8241350380@nixpkgs.nixlore.dev>
+In-Reply-To: <494870@nixpkgs.nixlore.dev>
+References: <494870@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609242#discussion_r5105216220
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494870#issuecomment-8241350380
+X-GitHub-Login: no-mood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/mkdocs-awesome-nav/default.nix b/pkgs/development/python-modules/mkdocs-awesome-nav/default.nix
-> @@ -46,6 +46,10 @@ buildPythonPackage rec {
->      pytestCheckHook
->    ];
->  
-> +  pytestFlags = [
-> +    "--deselect=tests/test_config.py::test_nav_item_arbitrary_dict"
-> +  ];
-
-Why not use `disabledTests` here?
+Been using this for a few weeks now and it works well. I added repository server support on top of it (both client and server side) plus a few small fixes. I can send a PR to your fork if you're interested.
