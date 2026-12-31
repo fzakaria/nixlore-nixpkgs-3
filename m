@@ -1,19 +1,34 @@
-From: "keenanweaver" <keenanweaver@users.noreply.github.com>
+From: "surfaceflinger" <surfaceflinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] opengym: init at 1.4.7, nixos/opengym: init
-Date: Thu, 31 Dec 2026 15:54:17 +0000
-Message-ID: <566279.r6575996348@nixpkgs.nixlore.dev>
-In-Reply-To: <566279@nixpkgs.nixlore.dev>
-References: <566279@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] electrum-ltc: switch to a maintained fork
+Date: Thu, 31 Dec 2026 15:55:03 +0000
+Message-ID: <592169.c8258816648@nixpkgs.nixlore.dev>
+In-Reply-To: <592169@nixpkgs.nixlore.dev>
+References: <592169@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566279#pullrequestreview-6575996348
-X-GitHub-Login: keenanweaver
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592169#issuecomment-8258816648
+X-GitHub-Login: surfaceflinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Force pushed with 4.9.0 update, and fixes like avoiding double-wrapping.
 
-LGTM. Thanks.
+Currently blocked by #607741
 
-Reviewed-by: keenanweaver <keenanweaver@users.noreply.github.com>
+For review, use:
+```nix
+nix build --impure --expr '
+  (import ./. {
+    overlays = [
+      (_: prev: {
+        python3Packages = prev.python3Packages.overrideScope (_: pprev: {
+          construct-classes = pprev.construct-classes.overridePythonAttrs {
+            pythonRelaxBuildSystem = [ "flit-core" ];
+          };
+        });
+      })
+    ];
+  }).electrum-ltc
+' -L
+```
