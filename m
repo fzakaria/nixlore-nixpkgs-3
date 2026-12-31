@@ -1,16 +1,16 @@
-From: "gador" <gador@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] sqlite3-to-mysql: 2.5.6 -> 2.6.1,
-Date: Thu, 31 Dec 2026 10:05:16 +0000
-Message-ID: <522957.c8250892817@nixpkgs.nixlore.dev>
-In-Reply-To: <522957@nixpkgs.nixlore.dev>
-References: <522957@nixpkgs.nixlore.dev>
+Subject: [PATCH 001/100] python3Packages.idna: 3.21 -> 3.22 (#607376)
+Date: Thu, 31 Dec 2026 11:24:19 +0000
+Message-ID: <609787.patch.2ddf3277e6b4@nixpkgs.nixlore.dev>
+In-Reply-To: <609787@nixpkgs.nixlore.dev>
+References: <609787@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522957#issuecomment-8250892817
-X-GitHub-Login: gador
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609787/commits/2ddf3277e6b4f52a5fa98c468f2a8d4d09695c7b
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261231100516.yDcoJOOZ0VrVPCVhKn8OJJe73JpAWNmt58UV9h-SAAI@z>
+Message-ID: <20261231112419.11loc_o2etO5qtZkrGFRdoV9MTJIBzQIHAKPnvEh3_c@z>
 
-VM test fails for certain JSON conversion tests independent of version update. Rest passes. Upstream bug report: https://github.com/techouse/sqlite3-to-mysql/issues/178
+[nixlore: commit 2ddf3277e6b4f52a5fa98c468f2a8d4d09695c7b is a merge and has no patch of its own.]
