@@ -1,16 +1,16 @@
 From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 021/100] python3Packages.redis: 8.2.0 -> 8.2.1 (#607393)
-Date: Thu, 31 Dec 2026 11:24:39 +0000
-Message-ID: <609787.patch.551145e2ea8d@nixpkgs.nixlore.dev>
+Subject: [PATCH 022/100] python3Packages.pikepdf: 10.18.5 -> 10.19.0 (#607382)
+Date: Thu, 31 Dec 2026 11:24:40 +0000
+Message-ID: <609787.patch.a68ad615d0af@nixpkgs.nixlore.dev>
 In-Reply-To: <609787@nixpkgs.nixlore.dev>
 References: <609787@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609787/commits/551145e2ea8d3520f03fe122c9253d129a32b210
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609787/commits/a68ad615d0afaf266a49a902640ca982b7861d0d
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261231112439.94awhZs3aQu_PICl4QwE79fjWbOGwZ7PYwTsKONHFMg@z>
+Message-ID: <20261231112440.AUFI7wjkJ0aN1jrrISzbiY0f1DezsxhwsOnl1REtnpk@z>
 
-[nixlore: commit 551145e2ea8d3520f03fe122c9253d129a32b210 is a merge and has no patch of its own.]
+[nixlore: commit a68ad615d0afaf266a49a902640ca982b7861d0d is a merge and has no patch of its own.]
