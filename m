@@ -1,54 +1,49 @@
-From: "timokau" <timokau@users.noreply.github.com>
+From: "Timo Kaufmann" <timokau@zoho.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/snapper: rename cleanup interval, clean up hourly by default
-Date: Thu, 31 Dec 2026 12:04:09 +0000
-Message-ID: <609799@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/snapper: clean up hourly by default
+Date: Thu, 31 Dec 2026 12:04:10 +0000
+Message-ID: <609799.patch.062d8eb581db@nixpkgs.nixlore.dev>
+In-Reply-To: <609799@nixpkgs.nixlore.dev>
+References: <609799@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609799
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609799/commits/062d8eb581db17f2ebeb4101a61cec6a73b658a2
 X-GitHub-Login: timokau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261231120409.umhLWPXBASFCqii26OXBCoM0CWmV8jeD2ejIvXvtPks@z>
 
-snapper on nixos currently defaults to a `OnUnitActiveSec` timer of 1 day or once per reboot. This fails on laptops which are regularly suspended, thus rarely triggering either condition. Upstream snapper [uses](https://github.com/openSUSE/snapper/blob/v0.13.2/data/cleanup.timer#L7) `OnUnitActiveSec` as well, but defaults to 1h which makes this less noticeable. Here I propose we rename the option to make the behavior more obvious and then align the default with upstream.
+This aligns with the upstream default
+https://github.com/openSUSE/snapper/blob/v0.13.2/data/cleanup.timer#L7
 
 Assisted-by: Claude Code (claude-opus-5-5)
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [x] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/609799
-base-commit: d90ee5d258c0f1a6ad3182f3e2285a94d782f058
+ nixos/doc/manual/release-notes/rl-2705.section.md | 2 ++
+ nixos/modules/services/misc/snapper.nix           | 2 +-
+ 2 files changed, 3 insertions(+), 1 deletion(-)
+
+diff --git a/nixos/doc/manual/release-notes/rl-2705.section.md b/nixos/doc/manual/release-notes/rl-2705.section.md
+index 2e9df80a8153..0e8fccfa5a0a 100644
+--- a/nixos/doc/manual/release-notes/rl-2705.section.md
++++ b/nixos/doc/manual/release-notes/rl-2705.section.md
+@@ -154,6 +154,8 @@
+ 
+ - `limine-install-ng`, a Rust rewrite of the Limine bootloader installer, is available for testing. It removes Python from the installer closure and can be enabled with {option}`boot.loader.limine.enableNg`. Unlike the Python installer, it fails the installation when `limine bios-install`, `limine enroll-config` or `sbctl` fail instead of ignoring the error. The Python installer is deprecated and is planned to be replaced by `limine-install-ng` in a future release, so please report any issues.
+ 
++- [](#opt-services.snapper.cleanupInterval) now defaults to `1h` of awake time instead of `1d`, matching upstream.
++
+ - `services.openssh` now generates an ECDSA NIST P-384 host key at {file}`/etc/ssh/ssh_host_ecdsa_nistp384_key` by default.
+ 
+ - `services.hister` was renamed to `services.nogon`, existing data at `/var/lib/hister` should continue working till nixos 27.11.
+diff --git a/nixos/modules/services/misc/snapper.nix b/nixos/modules/services/misc/snapper.nix
+index ed4d2ca317bc..8af9ae86c7fb 100644
+--- a/nixos/modules/services/misc/snapper.nix
++++ b/nixos/modules/services/misc/snapper.nix
+@@ -191,7 +191,7 @@ in
+ 
+     cleanupInterval = lib.mkOption {
+       type = lib.types.str;
+-      default = "1d";
++      default = "1h";
+       description = ''
+         Cleanup interval.
+ 
