@@ -1,15 +1,15 @@
-From: "tomfitzhenry" <tomfitzhenry@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sure: 0.7.5-hotfix.2 -> 2026.12.9
-Date: Thu, 31 Dec 2026 05:51:08 +0000
-Message-ID: <602645.merged.1798696268@nixpkgs.nixlore.dev>
-In-Reply-To: <602645@nixpkgs.nixlore.dev>
-References: <602645@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] home-assistant-custom-components.homematicip_local: 2.14.0 -> 2.15.0
+Date: Thu, 31 Dec 2026 05:52:45 +0000
+Message-ID: <609552.merged.1798696365@nixpkgs.nixlore.dev>
+In-Reply-To: <609552@nixpkgs.nixlore.dev>
+References: <609552@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602645
-X-GitHub-Login: tomfitzhenry
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609552
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 41a2d634f4c18fe33b309ba3dd9f1156a3b9689a.
+Merged into master as ba996fd3e1051866f6e397351ff62699cef2646f.
