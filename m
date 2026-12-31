@@ -1,32 +1,15 @@
-From: "Sigmanificient" <edhyjox@gmail.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] gandom-fonts: set __structuredAttrs, strictDeps
-Date: Thu, 31 Dec 2026 20:38:20 +0000
-Message-ID: <609944.patch.5aeda4708262@nixpkgs.nixlore.dev>
-In-Reply-To: <609944@nixpkgs.nixlore.dev>
-References: <609944@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] uptime-kuma: 2.5.13 -> 2.5.14
+Date: Thu, 31 Dec 2026 20:40:38 +0000
+Message-ID: <609538.merged.1798749638@nixpkgs.nixlore.dev>
+In-Reply-To: <609538@nixpkgs.nixlore.dev>
+References: <609538@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609944/commits/5aeda4708262e32c8786b999a4547f9c30de662f
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609538
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ga/gandom-fonts/package.nix | 3 +++
- 1 file changed, 3 insertions(+)
-
-diff --git a/pkgs/by-name/ga/gandom-fonts/package.nix b/pkgs/by-name/ga/gandom-fonts/package.nix
-index 8b0e90bee32f..6c5fa2562447 100644
---- a/pkgs/by-name/ga/gandom-fonts/package.nix
-+++ b/pkgs/by-name/ga/gandom-fonts/package.nix
-@@ -9,6 +9,9 @@ stdenvNoCC.mkDerivation (finalAttrs: {
-   pname = "gandom-fonts";
-   version = "0.8";
- 
-+  __structuredAttrs = true;
-+  strictDeps = true;
-+
-   outputs = [
-     "out"
-     "webfont"
+Merged into master as f9d0cc10794461699da4c06d73a8a3b17ba4c43f.
