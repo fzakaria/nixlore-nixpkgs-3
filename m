@@ -1,37 +1,35 @@
 From: "faukah" <fau@faukah.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 007/100] yuhaiin: enable version check
-Date: Thu, 31 Dec 2026 11:24:25 +0000
-Message-ID: <609787.patch.29cace021ea0@nixpkgs.nixlore.dev>
+Subject: [PATCH 008/100] zint-qt: enable version check
+Date: Thu, 31 Dec 2026 11:24:26 +0000
+Message-ID: <609787.patch.b083eab430c8@nixpkgs.nixlore.dev>
 In-Reply-To: <609787@nixpkgs.nixlore.dev>
 References: <609787@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609787/commits/29cace021ea029cb9764faa6af9f6e2e30089e58
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609787/commits/b083eab430c8e9a8505bef17163f949b145ad0ef
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261231112425.8ENyiolLh8GyJJHfEYY1RuYhqnbUH0Z1kX0lqGMbLNo@z>
+Message-ID: <20261231112426.HTLwC3Ty8QeMUk7js8Hv-_LdmIhc58LFokU1Obkb7d8@z>
 
 Signed-off-by: faukah <fau@faukah.com>
-Change-Id: I5defaebff9522d9c32bc0227a8ba50876a6a6964
+Change-Id: Icfe14ac3f7bf84736e915313ff5eca5f6a6a6964
 ---
- pkgs/by-name/yu/yuhaiin/package.nix | 5 ++---
- 1 file changed, 2 insertions(+), 3 deletions(-)
+ pkgs/by-name/zi/zint-qt/package.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/yu/yuhaiin/package.nix b/pkgs/by-name/yu/yuhaiin/package.nix
-index 38b91eadb600..f3b5d8b3efdc 100644
---- a/pkgs/by-name/yu/yuhaiin/package.nix
-+++ b/pkgs/by-name/yu/yuhaiin/package.nix
-@@ -36,9 +36,8 @@ buildGoModule (finalAttrs: {
-       "-X ${module}/version.BuildDate=unknown"
-     ];
+diff --git a/pkgs/by-name/zi/zint-qt/package.nix b/pkgs/by-name/zi/zint-qt/package.nix
+index a920c04ce231..567b4fe34b47 100644
+--- a/pkgs/by-name/zi/zint-qt/package.nix
++++ b/pkgs/by-name/zi/zint-qt/package.nix
+@@ -54,7 +54,8 @@ stdenv.mkDerivation (finalAttrs: {
+   ];
  
--  nativeCheckInputs = [
--    versionCheckHook
--  ];
-+  doInstallCheck = true;
+   doInstallCheck = true;
+-  nativeCheckInputs = [ versionCheckHook ];
 +  nativeInstallCheckInputs = [ versionCheckHook ];
++  versionCheckProgram = "${placeholder "out"}/bin/zint";
  
-   meta = {
-     description = "Proxy kit for Linux/Windows/MacOS";
+   postInstall = lib.optionalString withGUI ''
+     install -Dm644 -t $out/share/applications $src/zint-qt.desktop
