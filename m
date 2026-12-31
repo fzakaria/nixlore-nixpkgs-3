@@ -1,28 +1,26 @@
-From: "iedame" <iedame@users.noreply.github.com>
+From: "me-and" <me-and@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] portmod: 2.9.2 -> 2.9.3, modernize
-Date: Thu, 31 Dec 2026 08:29:23 +0000
-Message-ID: <608937.rc5107451586@nixpkgs.nixlore.dev>
-In-Reply-To: <608937.patch.6a84ede625fa@nixpkgs.nixlore.dev>
-References: <608937@nixpkgs.nixlore.dev> <608937.patch.6a84ede625fa@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] quodlibet: skip the python metadata check for the variant pnames
+Date: Thu, 31 Dec 2026 13:59:44 +0000
+Message-ID: <609177.rc5109735991@nixpkgs.nixlore.dev>
+In-Reply-To: <609177.patch.5eed9976cfcc@nixpkgs.nixlore.dev>
+References: <609177@nixpkgs.nixlore.dev> <609177.patch.5eed9976cfcc@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608937#discussion_r5107451586
-X-GitHub-Login: iedame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609177#discussion_r5109735991
+X-GitHub-Login: me-and
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261231082923.WjNqRyxWnzLUhpXQ7m1-D213GwdIndPlWdqN_PQ4J7U@z>
 
-> diff --git a/pkgs/by-name/po/portmod/package.nix b/pkgs/by-name/po/portmod/package.nix
-> @@ -1,159 +1,167 @@
-> [...]
-> +    "${openmw}/share/openmw/resources/version"
-> +  ];
-> 
-> -  preCheck = ''
-> -    cp ${portmod-rust}/lib/libportmod${stdenv.hostPlatform.extensions.sharedLibrary} portmodlib/portmod.so
-> -    export HOME=$(mktemp -d)
-> -  '';
-> +  pyproject = true;
+> diff --git a/pkgs/applications/audio/quodlibet/default.nix b/pkgs/applications/audio/quodlibet/default.nix
+> @@ -50,6 +50,9 @@ python3.pkgs.buildPythonApplication (finalAttrs: {
+>    version = "4.7.1";
+>    pyproject = true;
+>  
+> +  # the Python distribution is called quodlibet, only the derivation pname carries the variant suffix
 
-small nit: `pyproject = true;` usually goes near the top, by version
+Not blocking: This comment is factually correct, but it's not immediately obvious why it's relevant if you don't already know how the metadata check works. That also means that, if the metadata check changes in future so that it doesn't check against the derivation pname, or checks in a different way, this comment would be even more confusing.
+
+```suggestion
+  # The Python metadata check verifies the package metadata against the pname in the derivation, and will therefore fail if the pname has been extended with a tag.
+```
