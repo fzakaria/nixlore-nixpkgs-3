@@ -1,18 +1,44 @@
-From: "ninelore" <ninelore@users.noreply.github.com>
+From: "bddvlpr" <bddvlpr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/86] systemd: set udev /dev/kvm default mode to 0660
-Date: Mon, 10 Aug 2026 19:58:54 +0000
-Message-ID: <550583.c5245289182@nixpkgs.nixlore.dev>
-In-Reply-To: <550583@nixpkgs.nixlore.dev>
-References: <550583@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nightscout: init at 15.0.9, nixos/nightscout: init
+Date: Thu, 31 Dec 2026 11:05:50 +0000
+Message-ID: <609765.c8252208862@nixpkgs.nixlore.dev>
+In-Reply-To: <609765@nixpkgs.nixlore.dev>
+References: <609765@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550583#issuecomment-5245289182
-X-GitHub-Login: ninelore
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609765#issuecomment-8252208862
+X-GitHub-Login: bddvlpr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20260810195854.rsLxxhUlz-h-2j7Ii4-coZthsHOuEQDclD_d-B-CnoU@z>
 
-> Do we know if this will conflict with nixos vm tests?
+## `nixpkgs-review` result
 
-@LordGrimmauld wanted to test that, hence the explicit review request
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 609765`
+Commit: `1088aaa4c88d5428c5715e20dd3936388238d63b`
+
+---
+### `x86_64-linux`
+
+  ⏩ 2 packages blacklisted:
+
+- nixos-install-tools
+- tests.nixos-functions.nixos-test
+
+  ✅ 1 package built:
+
+- nightscout
+
+---
+### `aarch64-linux`
+
+  ⏩ 2 packages blacklisted:
+
+- nixos-install-tools
+- tests.nixos-functions.nixos-test
+
+  ✅ 1 package built:
+
+- nightscout
