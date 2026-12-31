@@ -1,49 +1,29 @@
-From: "Elias Probst" <mail@eliasprobst.eu>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/restic: test `restic mount`
-Date: Thu, 31 Dec 2026 01:08:24 +0000
-Message-ID: <609664.patch.1dcbde5777e0@nixpkgs.nixlore.dev>
-In-Reply-To: <609664@nixpkgs.nixlore.dev>
-References: <609664@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.momonga: 0.7.0 -> 0.8.0
+Date: Thu, 31 Dec 2026 01:09:01 +0000
+Message-ID: <609244.c8240183914@nixpkgs.nixlore.dev>
+In-Reply-To: <609244@nixpkgs.nixlore.dev>
+References: <609244@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609664/commits/1dcbde5777e06b6b92b75d3db733ea00449db02c
-X-GitHub-Login: eliasp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609244#issuecomment-8240183914
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Now, that #597562 added a workaround for the `fusermount` vs.
-`fusermount3` issue until restic/restic#22000 pulls in a proper
-upstream fix, we can also test for making sure `restic mount`
-doesn't break again.
----
- nixos/tests/restic.nix | 16 ++++++++++++++++
- 1 file changed, 16 insertions(+)
+## `nixpkgs-review` result
 
-diff --git a/nixos/tests/restic.nix b/nixos/tests/restic.nix
-index 3b3ef6380722..6605cdfd26d7 100644
---- a/nixos/tests/restic.nix
-+++ b/nixos/tests/restic.nix
-@@ -340,6 +340,22 @@ in
-         'restic-remotebackup snapshots --json | ${pkgs.jq}/bin/jq "length | . == 1"',
-     )
- 
-+    # test that mounting the latest snapshot works
-+    restic.succeed(
-+      "mkdir -p /tmp/mountdir",
-+      # the unit runs restic in the background, since otherwise `restic mount` wouldn't
-+      # detach from the terminal
-+      "systemd-run --unit=restic-mount --collect restic-rclonebackup mount /tmp/mountdir",
-+    )
-+
-+    # unit is "active" before the repo is loaded and the mount is ready, so poll the mount instead
-+    restic.wait_until_succeeds("mountpoint -q /tmp/mountdir")
-+    restic.wait_until_succeeds("test -d /tmp/mountdir/snapshots")
-+
-+    # tear down the mount
-+    restic.systemctl("stop restic-mount.service")
-+    restic.wait_until_fails("mountpoint -q /tmp/mountdir")
-+
-     # test that the inhibit option is working
-     restic.systemctl("start --no-block restic-backups-inhibit-test.service")
-     restic.wait_until_succeeds(
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 609244`
+Commit: `9b7dda9f792b0da89d471a387b703c76031f736f`
+
+---
+### `x86_64-linux`
+
+  ✅ 3 packages built:
+
+- python314Packages.momonga
+- python315Packages.momonga
+- tests.home-assistant-components.route_b_smart_meter
