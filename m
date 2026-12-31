@@ -1,15 +1,17 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "DanNixon" <DanNixon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.requests-cache: 1.4.0 -> 1.4.0
-Date: Thu, 31 Dec 2026 13:48:36 +0000
-Message-ID: <609832.c8255732138@nixpkgs.nixlore.dev>
-In-Reply-To: <609832@nixpkgs.nixlore.dev>
-References: <609832@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] adrs: 0.15.0 -> 0.15.1
+Date: Thu, 31 Dec 2026 13:49:09 +0000
+Message-ID: <609714.r6574716687@nixpkgs.nixlore.dev>
+In-Reply-To: <609714@nixpkgs.nixlore.dev>
+References: <609714@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609832#issuecomment-8255732138
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609714#pullrequestreview-6574716687
+X-GitHub-Login: DanNixon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Please fix commit message, 1.3.3 -> 1.4.0.
+Approved.
+
+Reviewed-by: DanNixon <DanNixon@users.noreply.github.com>
