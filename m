@@ -1,19 +1,19 @@
 From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.pycryptodome: 4.6.0 -> 4.8.1
-Date: Thu, 31 Dec 2026 03:21:42 +0000
-Message-ID: <609695@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.eventlet: 0.41.3 -> 0.41.4
+Date: Thu, 31 Dec 2026 03:31:44 +0000
+Message-ID: <609697@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609695
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609697
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261231032142.0UvIihYbQkZ3S8thTtSn0DfKOgnsVCl72SBD81gcKlU@z>
+Message-ID: <20261231033144.YASRd6RqK3-1UbnppJHYnggG3B3-Afp5sXv9TKNYtQM@z>
 
-Diff: https://github.com/Legrandin/pycryptodome/compare/v4.6.0...v4.8.1
+Diff: https://github.com/eventlet/eventlet/compare/0.41.3...0.41.4
 
-Changelog: https://github.com/Legrandin/pycryptodome/blob/v4.8.1/Changelog.rst
+Changelog: https://github.com/eventlet/eventlet/blob/0.41.4/NEWS
 
 ## Things done
 
@@ -50,5 +50,5 @@ Changelog: https://github.com/Legrandin/pycryptodome/blob/v4.8.1/Changelog.rst
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/609695
+GitHub: https://github.com/NixOS/nixpkgs/pull/609697
 base-commit: 2db26c53ecdcdef0168728a981e1b8f938f0c9d4
