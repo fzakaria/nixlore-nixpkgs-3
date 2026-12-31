@@ -1,53 +1,60 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Liu-bits" <305512939+Liu-bits@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.garminconnect: 0.3.22 -> 0.3.23
-Date: Thu, 31 Dec 2026 15:08:34 +0000
-Message-ID: <609859@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] xtool: 1.24.0 -> 1.27.0
+Date: Thu, 31 Dec 2026 15:08:35 +0000
+Message-ID: <609858.patch.0b09a883ebe1@nixpkgs.nixlore.dev>
+In-Reply-To: <609858@nixpkgs.nixlore.dev>
+References: <609858@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609859
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609858/commits/0b09a883ebe1fc883899e96a1520b2ee33cc297a
+X-GitHub-Login: Liu-bits
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/cyberjunky/python-garminconnect/compare/0.3.22...0.3.23
-
-Changelog: https://github.com/cyberjunky/python-garminconnect/releases/tag/0.3.23
-
-## Things done
-
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/609859
-base-commit: 333dbbe5c4801814c26aab564f0f4f5c91040650
+ pkgs/by-name/xt/xtool/package.nix | 11 +++++++----
+ 1 file changed, 7 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/by-name/xt/xtool/package.nix b/pkgs/by-name/xt/xtool/package.nix
+index 002fd7923b77..b84d0ca72933 100644
+--- a/pkgs/by-name/xt/xtool/package.nix
++++ b/pkgs/by-name/xt/xtool/package.nix
+@@ -42,7 +42,7 @@ let
+ in
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "xtool";
+-  version = "1.24.0";
++  version = "1.27.0";
+ 
+   __structuredAttrs = true;
+   strictDeps = true;
+@@ -51,14 +51,14 @@ stdenv.mkDerivation (finalAttrs: {
+     owner = "xtool-org";
+     repo = "xtool";
+     tag = finalAttrs.version;
+-    hash = "sha256-M02JxXLd65daN+/CtpC5jaRw/Pv9VKVbCawHvHjFfxw=";
++    hash = "sha256-4jiNluljk6u5649jeTQ9Nu4ll9Q3uEgBo3qv/BSfrro=";
+   };
+ 
+   patches = [ ./sdk-version-overrides.patch ];
+ 
+   swiftpmDeps = fetchSwiftPMDeps {
+     inherit (finalAttrs) pname version src;
+-    hash = "sha256-8T66nOMEl+agG8dJ2gU7o83sKkyexTMg0qeMR/q9ZS0=";
++    hash = "sha256-yIjOcydSu+iAvGVBGZVTukR2jLhBVb+KDpcUrA0teew=";
+   };
+ 
+   nativeBuildInputs = [
+@@ -162,7 +162,10 @@ stdenv.mkDerivation (finalAttrs: {
+     homepage = "https://xtool.sh";
+     changelog = "https://github.com/xtool-org/xtool/releases/tag/${finalAttrs.version}";
+     license = lib.licenses.mit;
+-    maintainers = with lib.maintainers; [ anish ];
++    maintainers = with lib.maintainers; [
++      anish
++      liu-bits
++    ];
+     mainProgram = "xtool";
+     platforms = [
+       "x86_64-linux"
