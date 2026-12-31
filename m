@@ -1,34 +1,15 @@
-From: "fraggerfox" <fraggerfox@users.noreply.github.com>
+From: "TornaxO7" <TornaxO7@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] zitadel: 2.71.7 -> 4.23.2
-Date: Thu, 31 Dec 2026 21:44:05 +0000
-Message-ID: <609953.c8266156881@nixpkgs.nixlore.dev>
-In-Reply-To: <609953@nixpkgs.nixlore.dev>
-References: <609953@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Add dangerzone.
+Date: Thu, 31 Dec 2026 22:40:03 +0000
+Message-ID: <609475.c8267173542@nixpkgs.nixlore.dev>
+In-Reply-To: <609475@nixpkgs.nixlore.dev>
+References: <609475@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609953#issuecomment-8266156881
-X-GitHub-Login: fraggerfox
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609475#issuecomment-8267173542
+X-GitHub-Login: TornaxO7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261231214405.ZyKeKssxd1RaKaBWcuopJqY49gpp7WWcAHISzRQSrIk@z>
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 609953`
-Commit: `dcf6890f846ea60d719bedbc0df18902ed0355fb`
-
----
-### `x86_64-linux`
-
-  ⏩ 2 packages blacklisted:
-
-- nixos-install-tools
-- tests.nixos-functions.nixos-test
-
-  ✅ 2 packages built:
-
-- zitadel
-- zitadel-login
+Welcome to `nixpkgs`! Please adjust the commit message (and PR title) to the [commit conventions](https://github.com/NixOS/nixpkgs/blob/master/doc/README.md#commit-conventions).
