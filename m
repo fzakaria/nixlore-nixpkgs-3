@@ -1,17 +1,58 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "Sha1rholder" <Sha1rholder@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] melos: 8.10.1 -> 8.10.2
-Date: Thu, 31 Dec 2026 21:19:58 +0000
-Message-ID: <601915.c8265692654@nixpkgs.nixlore.dev>
-In-Reply-To: <601915@nixpkgs.nixlore.dev>
-References: <601915@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/9] [26.11] codex: 0.171.0 -> 0.180.0
+Date: Thu, 31 Dec 2026 21:20:33 +0000
+Message-ID: <609962@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601915#issuecomment-8265692654
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609962
+X-GitHub-Login: Sha1rholder
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+- #592686 codex: 0.171.0 -> 0.172.0
+- #596452 codex: 0.172.0 -> 0.173.0
+- #597367 codex: 0.173.0 -> 0.174.0
+- #599764 codex: remove delafthi from maintainers
+- #599924 codex: 0.174.0 -> 0.175.0
+- #600896 codex: 0.175.0 -> 0.177.4
+- #602849 codex: consolidate the release updater
+- #603296 codex: 0.177.4 -> 0.179.0
+- #606248 codex: 0.179.0 -> 0.180.0
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/8308
+[Changelog](https://github.com/openai/codex/blob/rust-v0.180.0/CHANGELOG.md)
+
+Assisted-by: openai codex gpt-6.3-astra
+
+## Things done
+
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+- [x] `git diff --check`, `nixfmt --check`, `bash -n`, `patch --dry-run`
+- [x] `nix-instantiate --eval --strict -A codex.drvPath` (x86_64-linux, aarch64-linux, aarch64-darwin)
+- [x] `nix-build --dry-run -A codex -A codex.tests.voice-runtime -A codex.tests.app-server-daemon` (x86_64-linux)
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/609962
+base-commit: 80d7f64a9e6de882975db7c0d7288da55e3493c1
