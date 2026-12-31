@@ -1,34 +1,32 @@
-From: "ikv-ops" <318272516+ikv-ops@users.noreply.github.com>
+From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 073/100] jq: enable LTO
-Date: Thu, 31 Dec 2026 11:25:31 +0000
-Message-ID: <609787.patch.b81b0b47cc7c@nixpkgs.nixlore.dev>
+Subject: [PATCH 074/100] google-cloud-cpp: enable strictDeps
+Date: Thu, 31 Dec 2026 11:25:32 +0000
+Message-ID: <609787.patch.d0fd4c37437b@nixpkgs.nixlore.dev>
 In-Reply-To: <609787@nixpkgs.nixlore.dev>
 References: <609787@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609787/commits/b81b0b47cc7c358e0ca8792b65e6a6500208c08d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609787/commits/d0fd4c37437b662ed8174ee00a4d23c73da54862
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261231112531.qjvF9ZyB_d7d0jElan7jX1W61_WFHb8jELvwgxkOEB4@z>
+Message-ID: <20261231112532.GOtLMk9dgY7l-_E8AxVX9c8uw2is1Zwywt9Gif9mblE@z>
 
 ---
- pkgs/by-name/jq/jq/package.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+ pkgs/by-name/go/google-cloud-cpp/package.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/pkgs/by-name/jq/jq/package.nix b/pkgs/by-name/jq/jq/package.nix
-index afd26c2c2aed..d9ea2ee33747 100644
---- a/pkgs/by-name/jq/jq/package.nix
-+++ b/pkgs/by-name/jq/jq/package.nix
-@@ -63,6 +63,10 @@ stdenv.mkDerivation (finalAttrs: {
-   __structuredAttrs = true;
-   enableParallelBuilding = true;
+diff --git a/pkgs/by-name/go/google-cloud-cpp/package.nix b/pkgs/by-name/go/google-cloud-cpp/package.nix
+index a2919dea36d1..534fcb4734a3 100644
+--- a/pkgs/by-name/go/google-cloud-cpp/package.nix
++++ b/pkgs/by-name/go/google-cloud-cpp/package.nix
+@@ -84,6 +84,8 @@ stdenv.mkDerivation (finalAttrs: {
+     gtest
+   ];
  
-+  env = lib.optionalAttrs stdenv.cc.isGNU {
-+    NIX_CFLAGS_COMPILE = "-flto -ffat-lto-objects -fno-semantic-interposition";
-+  };
++  strictDeps = true;
 +
-   buildInputs = lib.optionals onigurumaSupport [ oniguruma ];
-   nativeBuildInputs = [
-     removeReferencesTo
+   doInstallCheck = true;
+ 
+   preInstallCheck =
