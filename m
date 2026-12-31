@@ -1,17 +1,27 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "j0hax" <j0hax@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] darktable: 5.6.2 -> 5.8.0
-Date: Thu, 31 Dec 2026 17:56:25 +0000
-Message-ID: <605550.c8261561271@nixpkgs.nixlore.dev>
-In-Reply-To: <605550@nixpkgs.nixlore.dev>
-References: <605550@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] trmnlp: init at 0.35.7
+Date: Thu, 31 Dec 2026 17:57:47 +0000
+Message-ID: <609907.c8261590368@nixpkgs.nixlore.dev>
+In-Reply-To: <609907@nixpkgs.nixlore.dev>
+References: <609907@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605550#issuecomment-8261561271
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609907#issuecomment-8261590368
+X-GitHub-Login: j0hax
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+## `nixpkgs-review` result
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/8306
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 609907`
+Commit: `0063adef1d04b85708b410b9e41cf3fe89089971`
+
+---
+### `x86_64-linux`
+
+  ✅ 1 package built:
+
+- trmnlp
