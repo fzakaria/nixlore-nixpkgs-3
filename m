@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] md-tui: 0.13.1 -> 0.13.2
-Date: Thu, 31 Dec 2026 11:58:01 +0000
-Message-ID: <609791.merged.1798718281@nixpkgs.nixlore.dev>
-In-Reply-To: <609791@nixpkgs.nixlore.dev>
-References: <609791@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.cattrs: 26.1.0 -> 26.2.1
+Date: Thu, 31 Dec 2026 11:58:06 +0000
+Message-ID: <571488.c8253323146@nixpkgs.nixlore.dev>
+In-Reply-To: <571488@nixpkgs.nixlore.dev>
+References: <571488@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609791
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571488#issuecomment-8253323146
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f757402e8e788b1244ece4473d52876e97bb2e1f.
+Superseded by #591501 (528c9d6f9d)
