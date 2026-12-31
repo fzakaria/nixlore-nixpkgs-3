@@ -1,18 +1,17 @@
-From: "EpicEric" <EpicEric@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bowel: init at 0.6.0
-Date: Sun, 06 Dec 2026 10:30:56 +0000
-Message-ID: <595896.r6210096362@nixpkgs.nixlore.dev>
-In-Reply-To: <595896@nixpkgs.nixlore.dev>
-References: <595896@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sogo: 5.12.14 -> 5.12.15
+Date: Thu, 31 Dec 2026 05:58:06 +0000
+Message-ID: <609655.r6570879434@nixpkgs.nixlore.dev>
+In-Reply-To: <609655@nixpkgs.nixlore.dev>
+References: <609655@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595896#pullrequestreview-6210096362
-X-GitHub-Login: EpicEric
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609655#pullrequestreview-6570879434
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261206103056.3biUrFYpypIc7kIRdKxgAzP2G_Cn3dxOXEoKbVemAm0@z>
 
 Approved.
 
-Reviewed-by: EpicEric <EpicEric@users.noreply.github.com>
+Reviewed-by: sikmir <sikmir@users.noreply.github.com>
