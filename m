@@ -1,42 +1,20 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "attilaolah" <attilaolah@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.pymc: 6.5.0 -> 6.5.1
-Date: Sun, 27 Dec 2026 23:52:07 +0000
-Message-ID: <608275.patch.df3bfd6cda8b@nixpkgs.nixlore.dev>
-In-Reply-To: <608275@nixpkgs.nixlore.dev>
-References: <608275@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.fastmcp: disable broken test on darwin
+Date: Thu, 31 Dec 2026 12:51:43 +0000
+Message-ID: <609804.c8254481496@nixpkgs.nixlore.dev>
+In-Reply-To: <609804@nixpkgs.nixlore.dev>
+References: <609804@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608275/commits/df3bfd6cda8ba54a2cfbcf32578481a18a63c243
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609804#issuecomment-8254481496
+X-GitHub-Login: attilaolah
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/pymc-devs/pymc/compare/v6.5.0...v6.5.1
+## `nixpkgs-review` result
 
-Changelog: https://github.com/pymc-devs/pymc/releases/tag/v6.5.1
----
- pkgs/development/python-modules/pymc/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-diff --git a/pkgs/development/python-modules/pymc/default.nix b/pkgs/development/python-modules/pymc/default.nix
-index ebf15158083d..c0149bd51250 100644
---- a/pkgs/development/python-modules/pymc/default.nix
-+++ b/pkgs/development/python-modules/pymc/default.nix
-@@ -24,14 +24,14 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "pymc";
--  version = "6.5.0";
-+  version = "6.5.1";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "pymc-devs";
-     repo = "pymc";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-V6zTwg497J/F78wRb9y/1EJ4+HwJrm2rDr8/fqNQJTo=";
-+    hash = "sha256-jL+3Pq6//WjaaQBVdOCERH75SmbSugHBBvXFDDTrszk=";
-   };
- 
-   build-system = [
+Command: `nixpkgs-review pr 609804`
+Commit: `1ecfaea2ac08f45409842e0ef978e79943bc255d`
