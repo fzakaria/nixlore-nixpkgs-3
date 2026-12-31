@@ -1,19 +1,28 @@
-From: "whispersofthedawn" <whispersofthedawn@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] geos: disable failing test on darwin
-Date: Thu, 31 Dec 2026 15:15:10 +0000
-Message-ID: <609501.r6575604447@nixpkgs.nixlore.dev>
-In-Reply-To: <609501@nixpkgs.nixlore.dev>
-References: <609501@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.adafruit-platformdetect: 3.91.0 -> 3.92.0
+Date: Thu, 31 Dec 2026 15:15:14 +0000
+Message-ID: <609853.c8257804771@nixpkgs.nixlore.dev>
+In-Reply-To: <609853@nixpkgs.nixlore.dev>
+References: <609853@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609501#pullrequestreview-6575604447
-X-GitHub-Login: whispersofthedawn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609853#issuecomment-8257804771
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-seems fine. i don't remember whether this is the most elegant way of doing it, but meh, let's unblock it. folks can feel free to improve or fix the root issue on staging.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Reviewed-by: whispersofthedawn <whispersofthedawn@users.noreply.github.com>
+Command: `nixpkgs-review pr 609853`
+Commit: `75f5e667a712011360d3c50f5e40cfe88ca65b15`
+
+---
+### `x86_64-linux`
+
+  ✅ 2 packages built:
+
+- python314Packages.adafruit-platformdetect
+- python315Packages.adafruit-platformdetect
