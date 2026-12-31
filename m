@@ -1,51 +1,31 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] evcc: 0.321.1 -> 0.322.0
-Date: Fri, 01 Jan 2027 12:04:20 +0000
-Message-ID: <610122.patch.451a937b3540@nixpkgs.nixlore.dev>
-In-Reply-To: <610122@nixpkgs.nixlore.dev>
-References: <610122@nixpkgs.nixlore.dev>
+Subject: [PATCH 000/100] staging-next 2026-12-31
+Date: Thu, 31 Dec 2026 11:24:18 +0000
+Message-ID: <609787@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610122/commits/451a937b3540c8a2e73ef49096cb0d2141465538
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609787
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261231112418.YGuskGUbT0SkTIhvSOGcy_2qfIpcBjSk2UUtaAgI2o8@z>
+
+##### Helpful links
+
+- workflow docs: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#staging
+- important jobs:
+  https://hydra.nixos.org/job/nixpkgs/staging-next/tested#tabs-constituents
+  https://hydra.nixos.org/job/nixos/staging-next-small/tested
+- jobsets:
+  https://hydra.nixos.org/jobset/nixpkgs/staging-next
+  https://hydra.nixos.org/jobset/nixos/staging-next-small
+- nix-review reports: https://malob.github.io/nix-review-tools-reports/
+- previous staging-next: https://github.com/NixOS/nixpkgs/pull/601400
+
+##### Important breakages
+_nothing so far :-)_
 
 ---
- pkgs/by-name/ev/evcc/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
-
-diff --git a/pkgs/by-name/ev/evcc/package.nix b/pkgs/by-name/ev/evcc/package.nix
-index 4c99918ef5e5..73e525fae64a 100644
---- a/pkgs/by-name/ev/evcc/package.nix
-+++ b/pkgs/by-name/ev/evcc/package.nix
-@@ -17,16 +17,16 @@
- }:
- 
- let
--  version = "0.321.1";
-+  version = "0.322.0";
- 
-   src = fetchFromGitHub {
-     owner = "evcc-io";
-     repo = "evcc";
-     tag = version;
--    hash = "sha256-Pgb6x+j3yMR2MUtem30yhjtt3lXObMqcyrFpt0ezj7U=";
-+    hash = "sha256-bfTfHSZ5moQ1X9qqyJsxNg7tRAFBin+VcmBSdt/EKVk=";
-   };
- 
--  vendorHash = "sha256-GvL+13/0TotffEDi+iD5o8An9VzKeNvjpcdLLlhaxTE=";
-+  vendorHash = "sha256-zIMl0UX14xKqDSEPeLa1cdeErk3Yvofc3ftVEOCQaoE=";
- 
-   commonMeta = {
-     license = lib.licenses.mit;
-@@ -40,7 +40,7 @@ buildGo127Module rec {
- 
-   npmDeps = fetchNpmDeps {
-     inherit src;
--    hash = "sha256-KyvXfTpaM3627ALhT0tHKuSR/pirXNK7HMB2zx3N9Xs=";
-+    hash = "sha256-Yc5vO0aP/SEZCuqD48n+SlsAbjIoo7aArFwOkWx56rE=";
-   };
- 
-   nativeBuildInputs = [
+GitHub: https://github.com/NixOS/nixpkgs/pull/609787
+base-commit: faa9f75f61999660bb508151f86dfa8868851d0c
