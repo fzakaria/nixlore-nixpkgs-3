@@ -1,17 +1,18 @@
-From: "Adda0" <Adda0@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] anytype-cli: 0.4.0 -> 0.5.4
-Date: Fri, 01 Jan 2027 11:56:42 +0000
-Message-ID: <584013.c8280445648@nixpkgs.nixlore.dev>
-In-Reply-To: <584013@nixpkgs.nixlore.dev>
-References: <584013@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] scarab: Add version test
+Date: Thu, 31 Dec 2026 08:21:46 +0000
+Message-ID: <345209.r6572011563@nixpkgs.nixlore.dev>
+In-Reply-To: <345209@nixpkgs.nixlore.dev>
+References: <345209@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584013#issuecomment-8280445648
-X-GitHub-Login: Adda0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345209#pullrequestreview-6572011563
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261231082146.BoIJjVmYYv7g1T4xHD9Z0ziXqR2h4VghB2eOzCjXF3c@z>
 
-Neither of us are committers. One can merge specific PRs as a non-committer maintainer thorough the @NixOS/nixpkgs-merge-bot when the PR is made by @r-ryantm, or when it is created or approved by another committer. But if that is not the case (as in this case), we cannot merge ourselves. We will have to wait for a committer to check the PR for themselves and merge the PR. Now that the PR is approved by a maintainer, someone will come check it out. If it takes too long, we can ask for help in channels on Matrix or Discourse specifically made for this.
+Changes requested.
 
-Maintainer means we are responsible for maintaining the package (updating, resolving issues etc.), but to lessen the risk of supply chain attacks, merging is left to the committers in most cases.
+Please use `versionCheckHook` instead of a passthru test.
