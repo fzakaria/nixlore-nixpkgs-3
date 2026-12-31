@@ -1,30 +1,76 @@
 From: "Nia" <46850780+nyakase@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] tpsecore: add darwin platforms
-Date: Thu, 31 Dec 2026 12:57:20 +0000
-Message-ID: <609806.patch.c899dca0d255@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] tetrio-desktop: use fetchzip for darwin
+Date: Thu, 31 Dec 2026 12:57:21 +0000
+Message-ID: <609806.patch.1a38f8abd535@nixpkgs.nixlore.dev>
 In-Reply-To: <609806@nixpkgs.nixlore.dev>
 References: <609806@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609806/commits/c899dca0d2552cee57c531e9b8f7b1f986f35fc5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609806/commits/1a38f8abd5351bcb1ac36a776d15d138978c44e7
 X-GitHub-Login: nyakase
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/tp/tpsecore/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/by-name/te/tetrio-desktop/package.nix | 21 +++++++++------------
+ 1 file changed, 9 insertions(+), 12 deletions(-)
 
-diff --git a/pkgs/by-name/tp/tpsecore/package.nix b/pkgs/by-name/tp/tpsecore/package.nix
-index 15b13b0106b8..a65b97ad6071 100644
---- a/pkgs/by-name/tp/tpsecore/package.nix
-+++ b/pkgs/by-name/tp/tpsecore/package.nix
-@@ -56,6 +56,6 @@ rustPlatform.buildRustPackage {
-     homepage = "https://gitlab.com/UniQMG/tpsecore";
-     license = lib.licenses.mit;
-     maintainers = with lib.maintainers; [ huantian ];
--    platforms = lib.platforms.linux;
-+    platforms = lib.platforms.linux ++ lib.platforms.darwin;
+diff --git a/pkgs/by-name/te/tetrio-desktop/package.nix b/pkgs/by-name/te/tetrio-desktop/package.nix
+index 9923f0bc34fa..864e67bff7aa 100644
+--- a/pkgs/by-name/te/tetrio-desktop/package.nix
++++ b/pkgs/by-name/te/tetrio-desktop/package.nix
+@@ -23,9 +23,11 @@ let
+       hash = "sha256-/PYQXtzcIdAdJGycrrRDSsNPmPHehOGdFY2YdVv02Lc=";
+       nativeBuildInputs = [ dpkg ];
+     };
+-    aarch64-darwin = fetchurl {
++    aarch64-darwin = fetchzip {
+       url = "https://tetr.io/about/desktop/builds/${version}/TETR.IO%20Setup%20arm64.dmg";
+-      hash = "sha256-muqL1GUM27XdPzeFpYfOjXvuD7V0i5RsIMcxb3nmwm8=";
++      hash = "sha256-pwE18m37v6jTkg738Yy2S2Fo4b6ThiCKS8SrE8zRwhI=";
++      nativeBuildInputs = [ _7zz ];
++      stripRoot = false;
+     };
+   };
+ in
+@@ -35,21 +37,15 @@ stdenv.mkDerivation {
+ 
+   src = srcs.${system} or (throw "Unsupported system: ${system}");
+ 
+-  nativeBuildInputs = lib.optionals (!isDarwin) [ makeWrapper ] ++ lib.optionals isDarwin [ _7zz ];
+-
+-  sourceRoot = lib.optionalString isDarwin "TETR.IO.app";
+-
+-  unpackPhase = lib.optionalString isDarwin ''
+-    7zz x $src
+-  '';
++  nativeBuildInputs = lib.optionals (!isDarwin) [ makeWrapper ];
+ 
+   installPhase =
+     if isDarwin then
+       ''
+         runHook preInstall
+ 
+-        mkdir -p "$out/Applications/TETR.IO.app"
+-        cp -R . "$out/Applications/TETR.IO.app"
++        mkdir -p "$out/Applications"
++        cp -R TETR.IO.app "$out/Applications"
+ 
+         ${lib.optionalString withTetrioPlus ''
+           cp ${tetrio-plus} "$out/Applications/TETR.IO.app/Contents/Resources/app.asar"
+@@ -95,12 +91,13 @@ stdenv.mkDerivation {
+       Play multiplayer games against friends and foes all over the world, or claim a spot on the leaderboards - the stacker future is yours!
+     '';
+     mainProgram = "tetrio";
++    mainDarwinApp = "TETR.IO.app";
+     maintainers = with lib.maintainers; [
+       huantian
+       anish
+       rozodru
+     ];
+-    platforms = [ "x86_64-linux" ] ++ lib.platforms.darwin;
++    platforms = [ "x86_64-linux" "aarch64-darwin" ];
+     sourceProvenance = [ lib.sourceTypes.binaryBytecode ];
    };
  }
