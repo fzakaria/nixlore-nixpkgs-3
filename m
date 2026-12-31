@@ -1,52 +1,41 @@
 From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 082/100] libcaca: add pkgConfigModules and test
-Date: Thu, 31 Dec 2026 11:25:40 +0000
-Message-ID: <609787.patch.0503fbe8ea66@nixpkgs.nixlore.dev>
+Subject: [PATCH 083/100] libcaca: use tag / lib.enableFeature
+Date: Thu, 31 Dec 2026 11:25:41 +0000
+Message-ID: <609787.patch.5a37b9c9cf31@nixpkgs.nixlore.dev>
 In-Reply-To: <609787@nixpkgs.nixlore.dev>
 References: <609787@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609787/commits/0503fbe8ea664b6518841277276388feb7477dee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609787/commits/5a37b9c9cf310fab0a69918903a7a2f97d0200d1
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261231112540.0ZIvorsIW17p8sZNoBDQQLWhTGyD8OgxTRLWsrnK3tY@z>
+Message-ID: <20261231112541.-zUcC3GAROXwuWM1RoghMT4dn2JtViZJugd_x2Rgbls@z>
 
 ---
- pkgs/by-name/li/libcaca/package.nix | 9 +++++++++
- 1 file changed, 9 insertions(+)
+ pkgs/by-name/li/libcaca/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/by-name/li/libcaca/package.nix b/pkgs/by-name/li/libcaca/package.nix
-index 4101a095ee19..fb46b6223672 100644
+index fb46b6223672..4301a948305c 100644
 --- a/pkgs/by-name/li/libcaca/package.nix
 +++ b/pkgs/by-name/li/libcaca/package.nix
-@@ -9,6 +9,7 @@
-   libx11,
-   ncurses,
-   pkg-config,
-+  testers,
-   zlib,
-   x11Support ? !stdenv.hostPlatform.isDarwin,
- }:
-@@ -72,6 +73,10 @@ stdenv.mkDerivation (finalAttrs: {
-     mv $bin/bin/caca-config $dev/bin/caca-config
-   '';
- 
-+  passthru.tests.pkg-config = testers.hasPkgConfigModules {
-+    package = finalAttrs.finalPackage;
-+  };
-+
-   __structuredAttrs = true;
- 
-   meta = {
-@@ -96,5 +101,9 @@ stdenv.mkDerivation (finalAttrs: {
-     license = lib.licenses.wtfpl;
-     maintainers = [ ];
-     platforms = lib.platforms.unix;
-+    pkgConfigModules = [
-+      "caca"
-+      "caca++"
-+    ];
+@@ -21,7 +21,7 @@ stdenv.mkDerivation (finalAttrs: {
+   src = fetchFromGitHub {
+     owner = "cacalabs";
+     repo = "libcaca";
+-    rev = "v${finalAttrs.version}";
++    tag = "v${finalAttrs.version}";
+     hash = "sha256-N0Lfi0d4kjxirEbIjdeearYWvStkKMyV6lgeyNKXcVw=";
    };
- })
+ 
+@@ -58,7 +58,7 @@ stdenv.mkDerivation (finalAttrs: {
+   ];
+ 
+   configureFlags = [
+-    (if x11Support then "--enable-x11" else "--disable-x11")
++    (lib.enableFeature x11Support "x11")
+   ]
+   ++ lib.optionals stdenv.hostPlatform.isDarwin [
+     # Suppresses a build failure building Cocoa support due to accessing private ivar `_running`,
