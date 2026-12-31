@@ -1,16 +1,43 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "whispers" <whispersofthedawn@duck.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_055/100]_nixos/{containers,dm-verity,systemd,networkd}:_?= =?utf-8?q?check_/_assert_systemd=E2=80=A6?=
-Date: Thu, 31 Dec 2026 11:25:13 +0000
-Message-ID: <609787.patch.8921a5cda8ca@nixpkgs.nixlore.dev>
+Subject: [PATCH 056/100] s2n-tls: 1.7.14 -> 1.7.17
+Date: Thu, 31 Dec 2026 11:25:14 +0000
+Message-ID: <609787.patch.e125e55b28ef@nixpkgs.nixlore.dev>
 In-Reply-To: <609787@nixpkgs.nixlore.dev>
 References: <609787@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609787/commits/8921a5cda8ca92ccde319deb22c5715d03c5c6d4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609787/commits/e125e55b28ef2c13a7dd53e34693f70b569ff750
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261231112513.zwRJxzRqHR45iuoal7m6CCqSe8Va4uH5Db30a8oBh9I@z>
+Message-ID: <20261231112514.taFwFVRKtC6_je7Rott2R32j1qizRTf1TaHI0V3rWh8@z>
 
-[nixlore: commit 8921a5cda8ca92ccde319deb22c5715d03c5c6d4 is a merge and has no patch of its own.]
+changelog 1.7.15: https://github.com/aws/s2n-tls/releases/tag/v1.7.15
+changelog 1.7.16: https://github.com/aws/s2n-tls/releases/tag/v1.7.16
+changelog 1.7.17: https://github.com/aws/s2n-tls/releases/tag/v1.7.17
+diff: https://github.com/aws/s2n-tls/compare/v1.7.14...v1.7.17
+---
+ pkgs/by-name/s2/s2n-tls/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/s2/s2n-tls/package.nix b/pkgs/by-name/s2/s2n-tls/package.nix
+index 9fb360fc06f1..42285f4f974b 100644
+--- a/pkgs/by-name/s2/s2n-tls/package.nix
++++ b/pkgs/by-name/s2/s2n-tls/package.nix
+@@ -9,13 +9,13 @@
+ }:
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "s2n-tls";
+-  version = "1.7.14";
++  version = "1.7.17";
+ 
+   src = fetchFromGitHub {
+     owner = "aws";
+     repo = "s2n-tls";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-GkRkhfOZsUn35A7S0EExxNcsVN5nudhdgKuEhfJto+w=";
++    hash = "sha256-AZ9LLyZeRT75DNszWrtlduDQNXhM3EXDyVREsaGUnFA=";
+   };
+ 
+   outputs = [
