@@ -1,37 +1,38 @@
 From: "faukah" <fau@faukah.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 006/100] tuxedo-rs: enable version check
-Date: Thu, 31 Dec 2026 11:24:24 +0000
-Message-ID: <609787.patch.0383d9672e93@nixpkgs.nixlore.dev>
+Subject: [PATCH 007/100] udpspeeder: enable version check
+Date: Thu, 31 Dec 2026 11:24:25 +0000
+Message-ID: <609787.patch.72316dd04476@nixpkgs.nixlore.dev>
 In-Reply-To: <609787@nixpkgs.nixlore.dev>
 References: <609787@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609787/commits/0383d9672e937bfbec211ceafd0daa3eacc5beb6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609787/commits/72316dd044763ed54aa592b056a71ef7264d9ad6
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261231112424.A8WT8RJnuI4U1gBJu3BrSU_6gnZFeFa0wxXXvVCDQkA@z>
+Message-ID: <20261231112425.dgaFSekHxWLzz7SMzHIBzqJW-NG7YkY7q3qhFarOvC0@z>
 
 Signed-off-by: faukah <fau@faukah.com>
-Change-Id: Ifb0a8b7e646be05b1ebb053a185f07266a6a6964
+Change-Id: I268ffdef33ac1ca106dc9098b27a16b86a6a6964
 ---
- pkgs/by-name/tu/tuxedo-rs/package.nix | 5 ++---
+ pkgs/by-name/ud/udpspeeder/package.nix | 5 ++---
  1 file changed, 2 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/tu/tuxedo-rs/package.nix b/pkgs/by-name/tu/tuxedo-rs/package.nix
-index 3f611a5a32e6..89d37d03a6cd 100644
---- a/pkgs/by-name/tu/tuxedo-rs/package.nix
-+++ b/pkgs/by-name/tu/tuxedo-rs/package.nix
-@@ -22,9 +22,8 @@ rustPlatform.buildRustPackage (finalAttrs: {
+diff --git a/pkgs/by-name/ud/udpspeeder/package.nix b/pkgs/by-name/ud/udpspeeder/package.nix
+index 1d1f08631254..6ab1c43c35d4 100644
+--- a/pkgs/by-name/ud/udpspeeder/package.nix
++++ b/pkgs/by-name/ud/udpspeeder/package.nix
+@@ -31,10 +31,9 @@ stdenv.mkDerivation (finalAttrs: {
+     runHook postInstall
+   '';
  
-   cargoHash = "sha256-jQoW4rwP/5q4PdEQ0ln/Hzn+XQcz5xI1LoWGFbuAGBo=";
- 
--  nativeInstallCheckInputs = [
+-  nativeCheckInputs = [
 -    versionCheckHook
 -  ];
-+  doInstallCheck = true;
+   doInstallCheck = true;
 +  nativeInstallCheckInputs = [ versionCheckHook ];
-   versionCheckProgram = "${placeholder "out"}/bin/${finalAttrs.meta.mainProgram}";
++  versionCheckProgramArg = "--help";
  
-   postInstall = ''
+   passthru = {
+     updateScript = nix-update-script { };
