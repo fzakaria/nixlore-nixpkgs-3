@@ -1,77 +1,32 @@
-From: "Ethan Carter Edwards" <ethan@ethancedwards.com>
+From: "Alex James" <git@alextjam.es>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 032/100] gflags: enable strictDeps, __structuredAttrs, modernize
-Date: Thu, 31 Dec 2026 04:00:30 +0000
-Message-ID: <609704.patch.023e1502c105@nixpkgs.nixlore.dev>
+Subject: [PATCH 033/100] python3Packages.uvloop: re-enable a test on Darwin
+Date: Thu, 31 Dec 2026 04:00:31 +0000
+Message-ID: <609704.patch.b99e547a9833@nixpkgs.nixlore.dev>
 In-Reply-To: <609704@nixpkgs.nixlore.dev>
 References: <609704@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609704/commits/023e1502c1055fe23f9a4419829e7bcfb20476a0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609704/commits/b99e547a98334d7a9ffc25b7612e4cedf0aa36fb
 X-GitHub-Login: evanwporter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Ethan Carter Edwards <ethan@ethancedwards.com>
+I no longer see test_create_ssl_server_manual_connection_lost fail.
 ---
- pkgs/by-name/gf/gflags/package.nix | 26 ++++++++++++++++++++++++--
- 1 file changed, 24 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/uvloop/default.nix | 2 --
+ 1 file changed, 2 deletions(-)
 
-diff --git a/pkgs/by-name/gf/gflags/package.nix b/pkgs/by-name/gf/gflags/package.nix
-index 0f56fbc821c8..163544d92037 100644
---- a/pkgs/by-name/gf/gflags/package.nix
-+++ b/pkgs/by-name/gf/gflags/package.nix
-@@ -3,6 +3,8 @@
-   stdenv,
-   fetchFromGitHub,
-   cmake,
-+  bashNonInteractive,
-+  testers,
-   enableShared ? !stdenv.hostPlatform.isStatic,
- }:
- 
-@@ -19,16 +21,34 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   nativeBuildInputs = [ cmake ];
- 
-+  buildInputs = lib.optionals (lib.meta.availableOn stdenv.hostPlatform bashNonInteractive) [
-+    bashNonInteractive
-+  ];
-+
-+  # Upstream forgot to bump the version for 2.3.1
-+  postPatch = ''
-+    substituteInPlace CMakeLists.txt \
-+      --replace-fail 'set (PACKAGE_VERSION     "2.3.0")' 'set (PACKAGE_VERSION     "${finalAttrs.version}")'
-+  '';
-+
-   # This isn't used by the build and breaks the CMake build on case-insensitive filesystems (e.g., on Darwin)
-   preConfigure = "rm BUILD";
- 
-   cmakeFlags = [
--    "-DGFLAGS_BUILD_SHARED_LIBS=${if enableShared then "ON" else "OFF"}"
--    "-DGFLAGS_BUILD_STATIC_LIBS=ON"
-+    (lib.cmakeBool "GFLAGS_BUILD_SHARED_LIBS" enableShared)
-+    (lib.cmakeBool "GFLAGS_BUILD_STATIC_LIBS" true)
-   ];
- 
-   doCheck = false;
- 
-+  strictDeps = true;
-+  __structuredAttrs = true;
-+
-+  passthru.tests = {
-+    pkg-config = testers.testMetaPkgConfig finalAttrs.finalPackage;
-+    cmake-config = testers.hasCmakeConfigModules { package = finalAttrs.finalPackage; };
-+  };
-+
-   meta = {
-     description = "C++ library that implements commandline flags processing";
-     mainProgram = "gflags_completions.sh";
-@@ -42,5 +62,7 @@ stdenv.mkDerivation (finalAttrs: {
-     license = lib.licenses.bsd3;
-     maintainers = [ ];
-     platforms = lib.platforms.all;
-+    pkgConfigModules = [ "gflags" ];
-+    cmakeConfigModules = [ "gflags" ];
-   };
- })
+diff --git a/pkgs/development/python-modules/uvloop/default.nix b/pkgs/development/python-modules/uvloop/default.nix
+index af09994f1cc4..b788d0a5decb 100644
+--- a/pkgs/development/python-modules/uvloop/default.nix
++++ b/pkgs/development/python-modules/uvloop/default.nix
+@@ -81,8 +81,6 @@ buildPythonPackage rec {
+   ++ lib.optionals stdenv.hostPlatform.isDarwin [
+     # Segmentation fault
+     "tests/test_fs_event.py::Test_UV_FS_Event::test_fs_event_rename"
+-    # Broken: https://github.com/NixOS/nixpkgs/issues/160904
+-    "tests/test_context.py::Test_UV_Context::test_create_ssl_server_manual_connection_lost"
+   ]
+   ++ lib.optionals stdenv.hostPlatform.isRiscV64 [
+     # SSL record layer failures & ConnectionResetError
