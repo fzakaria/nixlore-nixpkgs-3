@@ -1,15 +1,24 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "cimm" <cimm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.11] anki: fix build
-Date: Thu, 31 Dec 2026 08:05:21 +0000
-Message-ID: <609737.merged.1798704321@nixpkgs.nixlore.dev>
-In-Reply-To: <609737@nixpkgs.nixlore.dev>
-References: <609737@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] scalingo: 1.54.0 -> 1.55.0
+Date: Thu, 31 Dec 2026 08:05:50 +0000
+Message-ID: <609612.r6571876992@nixpkgs.nixlore.dev>
+In-Reply-To: <609612@nixpkgs.nixlore.dev>
+References: <609612@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609737
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609612#pullrequestreview-6571876992
+X-GitHub-Login: cimm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.11 as 32495c760d5d963a175b0048d9447612acc3574f.
+Approved.
+
+LGTM. Built and tested locally:
+
+```sh
+$ ./result/bin/scalingo --version
+scalingo version 1.55.0
+```
+
+Reviewed-by: cimm <cimm@users.noreply.github.com>
