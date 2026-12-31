@@ -1,27 +1,30 @@
-From: "rohan-datar" <rohan-datar@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] emacsPackages.ghostel: 0.69.0 -> 0.70.0
-Date: Thu, 31 Dec 2026 07:34:31 +0000
-Message-ID: <609684.c8247738479@nixpkgs.nixlore.dev>
-In-Reply-To: <609684@nixpkgs.nixlore.dev>
-References: <609684@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dyff: 1.12.0 -> 1.13.0
+Date: Thu, 31 Dec 2026 07:36:43 +0000
+Message-ID: <609598.c8247782391@nixpkgs.nixlore.dev>
+In-Reply-To: <609598@nixpkgs.nixlore.dev>
+References: <609598@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609684#issuecomment-8247738479
-X-GitHub-Login: rohan-datar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609598#issuecomment-8247782391
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+@jceb wants to merge this PR.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
+  - :white_check_mark: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: jceb is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
+- :white_check_mark: jceb is a maintainer of all touched packages on the master branch.
 
-Command: `nixpkgs-review pr 609684 --package emacs.pkgs.ghostel`
-Commit: `cc0aeb4059386d71a3f0f54b38a170db4803b851`
-
----
-### `aarch64-darwin`
-
-  ✅ 1 package built:
-
-- emacs.pkgs.ghostel
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
