@@ -1,16 +1,16 @@
 From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 052/100] nixos/systemd-initrd: add initrd-usr-fs.target (#600102)
-Date: Thu, 31 Dec 2026 11:25:10 +0000
-Message-ID: <609787.patch.c8ba5c244dc8@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_053/100]_twolame:_enable_strictDeps,_structuredAttrs,_ad?= =?utf-8?q?d_pkgConfigModules_and=E2=80=A6?=
+Date: Thu, 31 Dec 2026 11:25:11 +0000
+Message-ID: <609787.patch.9df2017464c3@nixpkgs.nixlore.dev>
 In-Reply-To: <609787@nixpkgs.nixlore.dev>
 References: <609787@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609787/commits/c8ba5c244dc811f2717486a72a498c56e2ca1270
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609787/commits/9df2017464c3c3aef680dea60a56f56b3ee55304
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261231112510.RvrdkZ84o6M8Qu8udqDYxM6b1bPIdU2qzUflZGChIJo@z>
+Message-ID: <20261231112511.o1hFYFzgWhyVYG91kU_-a5_7l9dst1hK04EKoCqsunA@z>
 
-[nixlore: commit c8ba5c244dc811f2717486a72a498c56e2ca1270 is a merge and has no patch of its own.]
+[nixlore: commit 9df2017464c3c3aef680dea60a56f56b3ee55304 is a merge and has no patch of its own.]
