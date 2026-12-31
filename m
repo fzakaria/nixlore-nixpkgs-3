@@ -1,28 +1,18 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] python3Packages.{hassette,hassette-client,hassette-wire}: init at 0.70.0
-Date: Tue, 01 Dec 2026 17:52:48 +0000
-Message-ID: <582923.rc4758482697@nixpkgs.nixlore.dev>
+Date: Thu, 31 Dec 2026 00:39:56 +0000
+Message-ID: <582923.rc5104609974@nixpkgs.nixlore.dev>
 In-Reply-To: <582923.patch.8dc565fe8df3@nixpkgs.nixlore.dev>
 References: <582923@nixpkgs.nixlore.dev> <582923.patch.8dc565fe8df3@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582923#discussion_r4758482697
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582923#discussion_r5104609974
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261201175248.Frdga3hb3464JUxUPt0IgMUJqkwZEzFKVk5ELUeQifA@z>
+Message-ID: <20261231003956.ZiByqoy2-QjeMep5qMD_bc4cDHBq34pYLLPVz-jtqEc@z>
 
 > diff --git a/pkgs/servers/home-assistant/custom-components/hassette/package.nix b/pkgs/servers/home-assistant/custom-components/hassette/package.nix
-> @@ -0,0 +1,38 @@
-> [...]
-> +  # The manifest pins the client release the integration was built against, but
-> +  # the server and this integration release independently.
-> +  ignoreVersionRequirement = [ "hassette-client" ];
-> +
-> +  # The suite mocks the client, so it needs no running server, but it does need
-> +  # `pytest-homeassistant` (the harness upstream moved to), which nixpkgs does
-> +  # not carry yet.
-> +  doCheck = false;
 
-We have that now in tree
+Shouldn't we use the exact version since they're published by the same author?
