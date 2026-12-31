@@ -1,53 +1,27 @@
-From: "Sigmanificient" <edhyjox@gmail.com>
+From: "coolcuber" <coolcuber@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] blazingjj: 0.8.0 -> 0.9.0
-Date: Thu, 31 Dec 2026 01:34:27 +0000
-Message-ID: <609671.patch.69c39040b542@nixpkgs.nixlore.dev>
-In-Reply-To: <609671@nixpkgs.nixlore.dev>
-References: <609671@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sage: 10.9 -> 10.10
+Date: Thu, 31 Dec 2026 01:34:41 +0000
+Message-ID: <597062.rc5104982184@nixpkgs.nixlore.dev>
+In-Reply-To: <597062.rc5092143445@nixpkgs.nixlore.dev>
+References: <597062@nixpkgs.nixlore.dev> <597062.rc5092143445@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609671/commits/69c39040b542b3ebde24d1b476383324dbac63b9
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597062#discussion_r5104982184
+X-GitHub-Login: coolcuber
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/bl/blazingjj/package.nix | 8 +++++---
- 1 file changed, 5 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/by-name/sa/sage/sage-src.nix b/pkgs/by-name/sa/sage/sage-src.nix
+> @@ -97,29 +90,9 @@ stdenv.mkDerivation (finalAttrs: {
+> [...]
+> -    (fetchpatch2 {
+> -      name = "relax-svd-doctest-tolerance.patch";
+> -      url = "https://github.com/sagemath/sage/commit/8f7b7299c985f74179555b2c7a0dad8a741bf879.patch?full_index=1";
+> -      hash = "sha256-9o0t5n3oWt/NmQTRlDsad5g8g7FhSYpAV62BMvY+w2Q=";
+> -    })
+> +    # https://github.com/sagemath/sage/issues/32187
+> +    # https://github.com/sagemath/sage/issues/37248
+> +    ./patches/bad-perm_gps-tests.patch
 
-diff --git a/pkgs/by-name/bl/blazingjj/package.nix b/pkgs/by-name/bl/blazingjj/package.nix
-index a8668045d26e..86f920227c7f 100644
---- a/pkgs/by-name/bl/blazingjj/package.nix
-+++ b/pkgs/by-name/bl/blazingjj/package.nix
-@@ -4,25 +4,27 @@
-   fetchFromGitHub,
-   makeBinaryWrapper,
-   jujutsu,
-+  gitMinimal,
-   versionCheckHook,
- }:
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "blazingjj";
--  version = "0.8.0";
-+  version = "0.9.0";
- 
-   src = fetchFromGitHub {
-     owner = "blazingjj";
-     repo = "blazingjj";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-vefD93gzT6WEplpnYiENtzXLSeXBo+9K3/RYpSBafDs=";
-+    hash = "sha256-dF+X83waJz8KqhPMwoocVqhBshd/tEgBvXmgxqySAVc=";
-   };
- 
--  cargoHash = "sha256-E/xddxdvCDWH1xPn/CPXFyJIHg1Dy6EG3VZMZouWHQY=";
-+  cargoHash = "sha256-h0uiZZg0kj2HUqVa6wHeVhn6ZLxntroN3LDT1n31b38=";
- 
-   nativeBuildInputs = [ makeBinaryWrapper ];
- 
-   nativeCheckInputs = [
-     jujutsu
-+    gitMinimal
-   ];
- 
-   postInstall = ''
+You're right that it's probably better to take that patch once it's reviewed/merged.  Can I keep this patch (to remove the test) the way it is?  Is there an easier way to remove tests?
