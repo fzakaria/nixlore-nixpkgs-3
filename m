@@ -1,19 +1,19 @@
-From: "jceb" <jceb@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dyff: 1.12.0 -> 1.13.0
-Date: Thu, 31 Dec 2026 07:30:45 +0000
-Message-ID: <609598.r6571597659@nixpkgs.nixlore.dev>
-In-Reply-To: <609598@nixpkgs.nixlore.dev>
-References: <609598@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] valgrind: fix cross compilation
+Date: Thu, 31 Dec 2026 07:32:00 +0000
+Message-ID: <607805.r6571605641@nixpkgs.nixlore.dev>
+In-Reply-To: <607805@nixpkgs.nixlore.dev>
+References: <607805@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609598#pullrequestreview-6571597659
-X-GitHub-Login: jceb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607805#pullrequestreview-6571605641
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-LGTM
+Confirmed it works. Thanks!
 
-Reviewed-by: jceb <jceb@users.noreply.github.com>
+Reviewed-by: doronbehar <doronbehar@users.noreply.github.com>
