@@ -1,36 +1,31 @@
-From: "nokazn" <nokazn@users.noreply.github.com>
+From: "onny" <onny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] proto: 0.64.0 -> 0.65.3
-Date: Thu, 31 Dec 2026 10:59:21 +0000
-Message-ID: <609779@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.11] ioquake3: 0-unstable-2026-11-04 -> 0-unstable-2026-12-26
+Date: Thu, 31 Dec 2026 11:21:22 +0000
+Message-ID: <609784@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609779
-X-GitHub-Login: nokazn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609784
+X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261231105921.Qijn6AyP4iuBFsu3an9xmp6V-_MHMJlPKxcBQVuC6Cs@z>
 
-Supersedes #608809.
+Backport of #607795 to release-26.11.
 
-The owner's name of the upstream proto repository has changed in v0.65.3, so this PR includes some fields updates.
-Auto PR #608809 built successfully, but commands like `proto install node` doesn't work.
-
-I have used claude opus 5.6 for investigation and verification of this PR.
-
-Changelog: https://github.com/titon/proto/releases/tag/v0.65.3
+- ioquake3: 0-unstable-2026-07-19 -> 0-unstable-2026-12-26
+Changes: https://github.com/ioquake/ioq3/compare/588393618dbc82e7207c21c6ddecca229944a03a...d145e39361b1463814d27476c319438b9e65877e
 
 ## Things done
 
 - [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 - [x] Follows the [automation/AI policy].
 - Built on platform:
-  - [ ] x86_64-linux
+  - [x] x86_64-linux
   - [ ] aarch64-linux
-  - [x] aarch64-darwin
+  - [ ] aarch64-darwin
 - Tested, as applicable:
   - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
   - [ ] [Package tests] at `passthru.tests`.
   - [ ] [NixOS tests] in [nixos/tests].
   - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
@@ -55,5 +50,5 @@ Changelog: https://github.com/titon/proto/releases/tag/v0.65.3
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/609779
-base-commit: 2ae5b5bf31930a07af2f154a4c9e784c5ecc5029
+GitHub: https://github.com/NixOS/nixpkgs/pull/609784
+base-commit: 7706dbc4e987f17b37351d01440bb88560430391
