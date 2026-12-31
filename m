@@ -1,15 +1,16 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qemu: Disable pie if -static-pie/pie is broken
-Date: Fri, 01 Jan 2027 08:57:32 +0000
-Message-ID: <500039.reopened.1798793852@nixpkgs.nixlore.dev>
-In-Reply-To: <500039@nixpkgs.nixlore.dev>
-References: <500039@nixpkgs.nixlore.dev>
+Subject: [PATCH 001/100] gtk4: 4.24.1 -> 4.24.2 (#600556)
+Date: Thu, 31 Dec 2026 11:24:19 +0000
+Message-ID: <609787.patch.f2ead24adf74@nixpkgs.nixlore.dev>
+In-Reply-To: <609787@nixpkgs.nixlore.dev>
+References: <609787@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500039
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609787/commits/f2ead24adf7449ec7547b325f637b8231dcd5de4
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261231112419.-ohB1UZ04WBeEO3HIJvAwZC5lWuFLXsW6d_g9Hg-70Y@z>
 
-Reopened.
+[nixlore: commit f2ead24adf7449ec7547b325f637b8231dcd5de4 is a merge and has no patch of its own.]
