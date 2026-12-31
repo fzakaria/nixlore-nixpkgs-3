@@ -1,69 +1,17 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] rocmPackages_10.hipblas: cleanup cmake flags
-Date: Tue, 29 Dec 2026 21:27:56 +0000
-Message-ID: <609130.patch.b8ce3f997fea@nixpkgs.nixlore.dev>
-In-Reply-To: <609130@nixpkgs.nixlore.dev>
-References: <609130@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] onnx: 1.23.2 -> 1.24.0
+Date: Thu, 31 Dec 2026 18:42:49 +0000
+Message-ID: <605394.r6577553688@nixpkgs.nixlore.dev>
+In-Reply-To: <605394@nixpkgs.nixlore.dev>
+References: <605394@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609130/commits/b8ce3f997feabd25e7a50be1789194fabe70f9b5
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605394#pullrequestreview-6577553688
+X-GitHub-Login: ConnorBaker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Assisted-by: OpenCode (Mistral 5 Flash)
----
- .../rocm-modules/10/hipblas/default.nix       | 28 +++++++++----------
- 1 file changed, 14 insertions(+), 14 deletions(-)
+Approved.
 
-diff --git a/pkgs/development/rocm-modules/10/hipblas/default.nix b/pkgs/development/rocm-modules/10/hipblas/default.nix
-index 584bac5c7567..22916685c1ab 100644
---- a/pkgs/development/rocm-modules/10/hipblas/default.nix
-+++ b/pkgs/development/rocm-modules/10/hipblas/default.nix
-@@ -90,31 +90,31 @@ stdenv.mkDerivation (finalAttrs: {
-   ];
- 
-   cmakeFlags = [
--    "-DCMAKE_CXX_COMPILER=${lib.getExe' clr "amdclang++"}"
-+    (lib.cmakeFeature "CMAKE_CXX_COMPILER" (lib.getExe' clr "amdclang++"))
-     # Manually define CMAKE_INSTALL_<DIR>
-     # See: https://github.com/NixOS/nixpkgs/pull/197838
--    "-DCMAKE_INSTALL_BINDIR=bin"
--    "-DCMAKE_INSTALL_LIBDIR=lib"
--    "-DCMAKE_INSTALL_INCLUDEDIR=include"
--    "-DBUILD_WITH_SOLVER=ON"
--    "-DGPU_TARGETS=${rocblas.amdgpu_targets}"
-+    (lib.cmakeFeature "CMAKE_INSTALL_BINDIR" "bin")
-+    (lib.cmakeFeature "CMAKE_INSTALL_LIBDIR" "lib")
-+    (lib.cmakeFeature "CMAKE_INSTALL_INCLUDEDIR" "include")
-+    (lib.cmakeBool "BUILD_WITH_SOLVER" true)
-+    (lib.cmakeFeature "GPU_TARGETS" rocblas.amdgpu_targets)
-   ]
-   ++ lib.optionals (buildTests || buildBenchmarks) [
--    "-DBLA_PREFER_PKGCONFIG=ON"
--    "-DBLA_PKGCONFIG_BLAS=openblas"
--    "-DBLA_PKGCONFIG_LAPACK=openblas"
-+    (lib.cmakeBool "BLA_PREFER_PKGCONFIG" true)
-+    (lib.cmakeFeature "BLA_PKGCONFIG_BLAS" "openblas")
-+    (lib.cmakeFeature "BLA_PKGCONFIG_LAPACK" "openblas")
-     # test cmake doesn't seem to propagate these flags
--    "-DCMAKE_C_FLAGS=-I${openblas.dev}/include"
--    "-DCMAKE_CXX_FLAGS=-I${openblas.dev}/include"
-+    (lib.cmakeFeature "CMAKE_C_FLAGS" "-I${lib.getDev openblas}/include")
-+    (lib.cmakeFeature "CMAKE_CXX_FLAGS" "-I${lib.getDev openblas}/include")
-   ]
-   ++ lib.optionals buildTests [
--    "-DBUILD_CLIENTS_TESTS=ON"
-+    (lib.cmakeBool "BUILD_CLIENTS_TESTS" true)
-   ]
-   ++ lib.optionals buildBenchmarks [
--    "-DBUILD_CLIENTS_BENCHMARKS=ON"
-+    (lib.cmakeBool "BUILD_CLIENTS_BENCHMARKS" true)
-   ]
-   ++ lib.optionals buildSamples [
--    "-DBUILD_CLIENTS_SAMPLES=ON"
-+    (lib.cmakeBool "BUILD_CLIENTS_SAMPLES" true)
-   ];
- 
-   postInstall =
+Reviewed-by: ConnorBaker <ConnorBaker@users.noreply.github.com>
