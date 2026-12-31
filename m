@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] python3Packages.imagesize: 2.0.1 -> 2.0.2
-Date: Thu, 31 Dec 2026 16:47:46 +0000
-Message-ID: <609260.closed.1798735666@nixpkgs.nixlore.dev>
+Date: Thu, 31 Dec 2026 16:47:47 +0000
+Message-ID: <609260.reopened.1798735667@nixpkgs.nixlore.dev>
 In-Reply-To: <609260@nixpkgs.nixlore.dev>
 References: <609260@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
