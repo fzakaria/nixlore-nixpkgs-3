@@ -1,78 +1,51 @@
-From: "llamato" <tguessbacher@gmx.de>
+From: "Llamato" <Llamato@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] Init: tek4010 at 1.9-unstable-2026-03-17
-Date: Thu, 31 Dec 2026 07:28:08 +0000
-Message-ID: <609731.patch.f50111337d93@nixpkgs.nixlore.dev>
-In-Reply-To: <609731@nixpkgs.nixlore.dev>
-References: <609731@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] tek4010: Init at 1.9-unstable-2026-03-17
+Date: Thu, 31 Dec 2026 07:28:06 +0000
+Message-ID: <609731@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609731/commits/f50111337d9320fc339aee4c8e6957c899f59b73
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609731
 X-GitHub-Login: Llamato
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261231072806.E8CF_Rq1CP-tankKhFaD34mKvR4xqafJNDZLkDTxzvc@z>
+
+## Things done
+This pr adds a nix package for the tek4010, an emulator for Tektronix 4010, 4013, 4014 and 4015, graphics terminals.
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
- pkgs/by-name/te/tek4010/package.nix | 53 +++++++++++++++++++++++++++++
- 1 file changed, 53 insertions(+)
- create mode 100644 pkgs/by-name/te/tek4010/package.nix
-
-diff --git a/pkgs/by-name/te/tek4010/package.nix b/pkgs/by-name/te/tek4010/package.nix
-new file mode 100644
-index 000000000000..1b890c6d9ab3
---- /dev/null
-+++ b/pkgs/by-name/te/tek4010/package.nix
-@@ -0,0 +1,53 @@
-+{
-+  lib,
-+  stdenv,
-+  fetchFromGitHub,
-+  pkg-config,
-+  wrapGAppsHook3,
-+  gtk3,
-+}:
-+stdenv.mkDerivation {
-+  pname = "tek4010";
-+  version = "1.9-unstable-2026-03-17";
-+
-+  src = fetchFromGitHub {
-+    owner = "Llamato";
-+    repo = "Tek4010";
-+    rev = "60fa327390de8b9c9d4b4e6a4e2d34411af294e5";
-+    hash = "sha256-5wUEIdiZSbC2yq0pCU2lVdwaa+QEADIZOqEGYa7mH4c=";
-+  };
-+
-+  strictDeps = true;
-+  __structuredAttrs = true;
-+
-+  nativeBuildInputs = [
-+    pkg-config
-+    wrapGAppsHook3
-+  ];
-+
-+  buildInputs = [
-+    gtk3
-+  ];
-+
-+  postPatch = ''
-+    substituteInPlace makefile --replace-fail 'pkg-config' "${pkg-config}/bin/pkg-config"
-+  '';
-+
-+  makeFlags = [
-+    "CC=${stdenv.cc.targetPrefix}cc"
-+  ];
-+
-+  installPhase = ''
-+    runHook preInstall
-+    install -Dm755 tek4010 $out/bin/tek4010
-+    runHook postInstall
-+  '';
-+
-+  meta = with lib; {
-+    description = "Tektronix 4010 storage-tube terminal emulator";
-+    homepage = "https://github.com/Llamato/Tek4010";
-+    license = licenses.gpl3Plus;
-+    maintainers = with maintainers; [ llamato ];
-+    platforms = platforms.linux ++ platforms.darwin;
-+  };
-+}
+GitHub: https://github.com/NixOS/nixpkgs/pull/609731
+base-commit: 4b0c9d97a80e7f2b77b09b974e8c5786f2ad193e
