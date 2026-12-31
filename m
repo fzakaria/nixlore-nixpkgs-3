@@ -1,52 +1,66 @@
-From: "dmfrpro" <dmfrpro@users.noreply.github.com>
+From: "Dmitry Alekhine" <dmfr2021y@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] grokmirror: init at 2.0.12
-Date: Thu, 31 Dec 2026 01:03:09 +0000
-Message-ID: <609662@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] grokmirror: init at 2.0.12
+Date: Thu, 31 Dec 2026 01:03:10 +0000
+Message-ID: <609662.patch.7164af50a138@nixpkgs.nixlore.dev>
+In-Reply-To: <609662@nixpkgs.nixlore.dev>
+References: <609662@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609662
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609662/commits/7164af50a13891ab076c930b79b2ef20f9d602f4
 X-GitHub-Login: dmfrpro
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261231010309.C-OYnY1ip70JgufJ_fXQ8qZPG2ecB0AirU5wzACPfZ4@z>
+Message-ID: <20261231010310.Y532cnpoa7rbz9bXbmXED6r7qosMqF88m-XtogvfI9Y@z>
 
-Grokmirror is a framework to smartly mirror git repositories.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+Signed-off-by: Dmitry Alekhine <dmfr2021y@gmail.com>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/609662
-base-commit: d125b77e60abca615583d124e238e7d2e9fbf6e5
+ pkgs/by-name/gr/grokmirror/package.nix | 39 ++++++++++++++++++++++++++
+ 1 file changed, 39 insertions(+)
+ create mode 100644 pkgs/by-name/gr/grokmirror/package.nix
+
+diff --git a/pkgs/by-name/gr/grokmirror/package.nix b/pkgs/by-name/gr/grokmirror/package.nix
+new file mode 100644
+index 000000000000..fbc20e50bdf0
+--- /dev/null
++++ b/pkgs/by-name/gr/grokmirror/package.nix
+@@ -0,0 +1,39 @@
++{
++  lib,
++  python3Packages,
++  fetchFromGitHub,
++  git,
++}:
++
++python3Packages.buildPythonPackage (finalAttrs: {
++  pname = "grokmirror";
++  version = "2.0.12";
++  format = "setuptools";
++
++  src = fetchFromGitHub {
++    owner = "mricon";
++    repo = "grokmirror";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-4UwVcE5IYUmAkgbLTFg5Rw5yZUZWkok3iw7LO8pplV4=";
++  };
++
++  postPatch = ''
++    substituteInPlace grokmirror/__init__.py \
++      --replace-fail "GITBIN = '/usr/bin/git'" "GITBIN = '${lib.getExe git}'"
++  '';
++
++  propagatedBuildInputs = with python3Packages; [
++    packaging
++    requests
++  ];
++
++  meta = {
++    homepage = "https://github.com/mricon/grokmirror";
++    description = "Framework to smartly mirror git repositories";
++    license = lib.licenses.gpl3Only;
++    maintainers = with lib.maintainers; [
++      dmfrpro
++      maxmosk
++    ];
++  };
++})
