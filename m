@@ -1,55 +1,83 @@
 From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 097/100] twolame: add pkgConfigModules and test
-Date: Thu, 31 Dec 2026 11:25:55 +0000
-Message-ID: <609787.patch.019161f4bc40@nixpkgs.nixlore.dev>
+Subject: [PATCH 098/100] libnotify: enable structuredAttrs, add pkgConfigModules and test, modernize
+Date: Thu, 31 Dec 2026 11:25:56 +0000
+Message-ID: <609787.patch.1b6340584e20@nixpkgs.nixlore.dev>
 In-Reply-To: <609787@nixpkgs.nixlore.dev>
 References: <609787@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609787/commits/019161f4bc404224fc006a01c57f63b8a51e9c24
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609787/commits/1b6340584e20326af82ea795d3febc5ca627b084
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261231112555.cCYuxfeIr8WPK8cckUej2GMQHcHaG3rb8rvUy1gz0xo@z>
+Message-ID: <20261231112556.B7dUbUDvfl2idpA-UFZubveYMexvdD7F1hS8qrKygFE@z>
 
 ---
- pkgs/by-name/tw/twolame/package.nix | 11 +++++++++--
- 1 file changed, 9 insertions(+), 2 deletions(-)
+ pkgs/by-name/li/libnotify/package.nix | 23 +++++++++++++++--------
+ 1 file changed, 15 insertions(+), 8 deletions(-)
 
-diff --git a/pkgs/by-name/tw/twolame/package.nix b/pkgs/by-name/tw/twolame/package.nix
-index 39edfb1d41f3..fd26f3270f0a 100644
---- a/pkgs/by-name/tw/twolame/package.nix
-+++ b/pkgs/by-name/tw/twolame/package.nix
-@@ -5,9 +5,10 @@
-   autoreconfHook,
-   pkg-config,
-   libsndfile,
+diff --git a/pkgs/by-name/li/libnotify/package.nix b/pkgs/by-name/li/libnotify/package.nix
+index 9d71e6d6a59c..27c109d80821 100644
+--- a/pkgs/by-name/li/libnotify/package.nix
++++ b/pkgs/by-name/li/libnotify/package.nix
+@@ -15,9 +15,10 @@
+     lib.meta.availableOn stdenv.hostPlatform gobject-introspection
+     && stdenv.hostPlatform.emulatorAvailable buildPackages,
+   gobject-introspection,
 +  testers,
  }:
  
--stdenv.mkDerivation {
+-stdenv.mkDerivation rec {
 +stdenv.mkDerivation (finalAttrs: {
+   pname = "libnotify";
+   version = "0.8.9";
  
-   pname = "twolame";
-   version = "2017-09-27";
-@@ -31,6 +32,11 @@ stdenv.mkDerivation {
+@@ -28,16 +29,16 @@ stdenv.mkDerivation rec {
+   ];
  
-   doCheck = false; # fails with "../build-scripts/test-driver: line 107: -Mstrict: command not found"
+   src = fetchurl {
+-    url = "mirror://gnome/sources/libnotify/${lib.versions.majorMinor version}/libnotify-${version}.tar.xz";
++    url = "mirror://gnome/sources/libnotify/${lib.versions.majorMinor finalAttrs.version}/libnotify-${finalAttrs.version}.tar.xz";
+     hash = "sha256-yQa7CEAn6lEvlKYPv8DMjU8X5LTVJb7TcNB6bYcUySM=";
+   };
  
-+  passthru.tests.pkg-config = testers.hasPkgConfigModules {
-+    package = finalAttrs.finalPackage;
-+    version = "0.4.0";
-+  };
+   mesonFlags = [
+     # disable tests as we don't need to depend on GTK 4
+-    "-Dtests=false"
+-    "-Ddocbook_docs=disabled"
+-    "-Dgtk_doc=false"
+-    "-Dintrospection=${if withIntrospection then "enabled" else "disabled"}"
++    (lib.mesonBool "tests" false)
++    (lib.mesonEnable "docbook_docs" false)
++    (lib.mesonBool "gtk_doc" false)
++    (lib.mesonEnable "introspection" withIntrospection)
+   ];
+ 
+   strictDeps = true;
+@@ -61,11 +62,16 @@ stdenv.mkDerivation rec {
+ 
+   passthru = {
+     updateScript = gnome.updateScript {
+-      packageName = pname;
++      packageName = "libnotify";
+       versionPolicy = "none";
+     };
++    tests.pkg-config = testers.hasPkgConfigModules {
++      package = finalAttrs.finalPackage;
++    };
+   };
+ 
++  __structuredAttrs = true;
 +
-   __structuredAttrs = true;
- 
    meta = {
-@@ -45,5 +51,6 @@ stdenv.mkDerivation {
-     license = lib.licenses.lgpl2Plus;
-     platforms = with lib.platforms; unix;
-     maintainers = [ ];
-+    pkgConfigModules = [ "twolame" ];
+     description = "Library that sends desktop notifications to a notification daemon";
+     homepage = "https://gitlab.gnome.org/GNOME/libnotify";
+@@ -73,5 +79,6 @@ stdenv.mkDerivation rec {
+     teams = [ lib.teams.gnome ];
+     mainProgram = "notify-send";
+     platforms = lib.platforms.unix;
++    pkgConfigModules = [ "libnotify" ];
    };
 -}
 +})
