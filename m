@@ -1,10 +1,12 @@
-From: "pineapplehunter" <pineapplehunter@users.noreply.github.com>
+From: "Shogo Takata" <peshogo@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] circt: 1.164.0 -> 1.166.1
-Date: Thu, 31 Dec 2026 21:55:36 +0000
-Message-ID: <609969@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] circt: 1.164.0 -> 1.166.1
+Date: Thu, 31 Dec 2026 21:55:37 +0000
+Message-ID: <609969.patch.22fe821c33ae@nixpkgs.nixlore.dev>
+In-Reply-To: <609969@nixpkgs.nixlore.dev>
+References: <609969@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609969
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609969/commits/22fe821c33aea54c49a2113cff1b9b15893c84a1
 X-GitHub-Login: pineapplehunter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -12,49 +14,57 @@ Content-Transfer-Encoding: 8bit
 
 Release note: https://github.com/llvm/circt/releases/tag/firtool-1.166.1
 
-The LLVM derivation was modified to include libiconv flags on darwin since it is required to build llvm-strings.
+The LLVM derivation was modified to include libiconv flags on darwin
+since it is required to build llvm-strings.
 See:
-- https://github.com/llvm/llvm-project/commit/98a69abb8afaddfdb143d3da533df52331e3c264
-- https://github.com/llvm/llvm-project/commit/33e04134cf85f9988c1450c135b99696fa8ed4fe
-
-Supersedes: #604003
+https://github.com/llvm/llvm-project/commit/98a69abb8afaddfdb143d3da533df52331e3c264
+https://github.com/llvm/llvm-project/commit/33e04134cf85f9988c1450c135b99696fa8ed4fe
 
 Assisted-By: pi (gpt-6.2-sol)
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/609969
-base-commit: b27590ed0b3c4e4ba0b24ddbfaced6ace5c2b04f
+ pkgs/by-name/ci/circt/circt-llvm.nix | 5 +++++
+ pkgs/by-name/ci/circt/package.nix    | 4 ++--
+ 2 files changed, 7 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/ci/circt/circt-llvm.nix b/pkgs/by-name/ci/circt/circt-llvm.nix
+index 48b2a38c0262..2656880b097e 100644
+--- a/pkgs/by-name/ci/circt/circt-llvm.nix
++++ b/pkgs/by-name/ci/circt/circt-llvm.nix
+@@ -6,6 +6,7 @@
+   circt,
+   llvm,
+   python3,
++  libiconv,
+   zstd,
+ }:
+ stdenv.mkDerivation {
+@@ -43,6 +44,10 @@ stdenv.mkDerivation {
+     (lib.cmakeBool "LLVM_INSTALL_GTEST" true)
+     (lib.cmakeBool "LLVM_OPTIMIZED_TABLEGEN" true)
+     (lib.cmakeFeature "LLVM_TARGETS_TO_BUILD" "host")
++  ]
++  ++ lib.optionals stdenv.hostPlatform.isDarwin [
++    (lib.cmakeFeature "Xcode_Iconv_HEADER" "${lib.getDev libiconv}/include/iconv.h")
++    (lib.cmakeFeature "Xcode_Iconv_LIBRARY" "${lib.getLib libiconv}/lib/libiconv.dylib")
+   ];
+ 
+   outputs = [
+diff --git a/pkgs/by-name/ci/circt/package.nix b/pkgs/by-name/ci/circt/package.nix
+index d0af75389c01..8323a3cacf0e 100644
+--- a/pkgs/by-name/ci/circt/package.nix
++++ b/pkgs/by-name/ci/circt/package.nix
+@@ -26,12 +26,12 @@ let
+ in
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "circt";
+-  version = "1.164.0";
++  version = "1.166.1";
+   src = fetchFromGitHub {
+     owner = "llvm";
+     repo = "circt";
+     tag = "firtool-${finalAttrs.version}";
+-    hash = "sha256-ns526rwgRbQBAaYZfFauCa+WCwjoDILK31/eeu+BddY=";
++    hash = "sha256-YqI+jvI8hGy8fzx+763aqKU55uosSFuq3L3E1dasAD4=";
+     fetchSubmodules = true;
+   };
+ 
