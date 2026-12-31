@@ -1,60 +1,15 @@
-From: "Sigmanificient" <edhyjox@gmail.com>
+From: "evanwporter" <evanwporter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 33/74] clarity-city: use installFonts
-Date: Thu, 31 Dec 2026 04:00:31 +0000
-Message-ID: <609704.patch.4dbd17a1b0e6@nixpkgs.nixlore.dev>
+Subject: [PATCH 34/74] ocamlPackages.posix-base: 4.0.2 -> 4.1.0 (#609592)
+Date: Thu, 31 Dec 2026 04:00:32 +0000
+Message-ID: <609704.patch.7ae271689821@nixpkgs.nixlore.dev>
 In-Reply-To: <609704@nixpkgs.nixlore.dev>
 References: <609704@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609704/commits/4dbd17a1b0e6e5a427bc55b29076f60072327a8e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609704/commits/7ae2716898213d42edf1f950a4b5c6b91d54f1d4
 X-GitHub-Login: evanwporter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/cl/clarity-city/package.nix | 18 +++++++-----------
- 1 file changed, 7 insertions(+), 11 deletions(-)
-
-diff --git a/pkgs/by-name/cl/clarity-city/package.nix b/pkgs/by-name/cl/clarity-city/package.nix
-index f6e9975102c4..faf602078ac7 100644
---- a/pkgs/by-name/cl/clarity-city/package.nix
-+++ b/pkgs/by-name/cl/clarity-city/package.nix
-@@ -2,12 +2,18 @@
-   lib,
-   stdenvNoCC,
-   fetchFromGitHub,
-+  installFonts,
- }:
- 
- stdenvNoCC.mkDerivation (finalAttrs: {
-   pname = "clarity-city";
-   version = "1.0.0";
- 
-+  outputs = [
-+    "out"
-+    "webfont"
-+  ];
-+
-   src = fetchFromGitHub {
-     owner = "vmware-archive";
-     repo = "clarity-city";
-@@ -15,17 +21,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
-     hash = "sha256-1POSdd2ICnyNNmGadIujezNK8qvARD0kkLR4yWjs5kA=";
-   };
- 
--  installPhase = ''
--    runHook preInstall
--
--    install -Dm644 TrueType/*.ttf -t $out/share/fonts/truetype
--    install -Dm644 OpenType/*.otf -t $out/share/fonts/opentype
--    install -Dm644 Webfonts/EOT/*.eot -t $out/share/fonts/eot
--    install -Dm644 Webfonts/WOFF/*.woff -t $out/share/fonts/woff
--    install -Dm644 Webfonts/WOFF2/*.woff2 -t $out/share/fonts/woff2
--
--    runHook postInstall
--  '';
-+  nativeBuildInputs = [ installFonts ];
- 
-   meta = {
-     description = "Open source sans-serif typeface";
+[nixlore: commit 7ae2716898213d42edf1f950a4b5c6b91d54f1d4 is a merge and has no patch of its own.]
