@@ -1,16 +1,16 @@
 From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 085/100] Merge master into staging-nixos
-Date: Thu, 31 Dec 2026 11:25:43 +0000
-Message-ID: <609787.patch.6291299af2ae@nixpkgs.nixlore.dev>
+Subject: [PATCH 086/100] utf8cpp: 5.0.1 -> 5.0.2 (#608953)
+Date: Thu, 31 Dec 2026 11:25:44 +0000
+Message-ID: <609787.patch.5be764cc3b48@nixpkgs.nixlore.dev>
 In-Reply-To: <609787@nixpkgs.nixlore.dev>
 References: <609787@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609787/commits/6291299af2aed70633e9d0bcae361ae806f78112
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609787/commits/5be764cc3b482d1c9d4b8bf2a7a3243e9ddf1834
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261231112543.6HpePUy_v8JWEY-OAsS9PsBWhp2LK1gjiBKwmE8ieR0@z>
+Message-ID: <20261231112544.fpIs-S_QYn68YeH6IbnI7YxKpxAsBSMYjDtEKRrdAXU@z>
 
-[nixlore: commit 6291299af2aed70633e9d0bcae361ae806f78112 is a merge and has no patch of its own.]
+[nixlore: commit 5be764cc3b482d1c9d4b8bf2a7a3243e9ddf1834 is a merge and has no patch of its own.]
