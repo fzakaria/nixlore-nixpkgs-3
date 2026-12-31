@@ -1,59 +1,53 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.requests-cache: 1.4.0 -> 1.4.0
-Date: Thu, 31 Dec 2026 13:29:46 +0000
-Message-ID: <609832.patch.a51b19e9d00e@nixpkgs.nixlore.dev>
-In-Reply-To: <609832@nixpkgs.nixlore.dev>
-References: <609832@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.ohme: 1.9.3 -> 1.10.0
+Date: Thu, 31 Dec 2026 13:29:59 +0000
+Message-ID: <609833@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609832/commits/a51b19e9d00ef9f556a551ea3e3147d3228d9f99
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609833
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/requests-cache/requests-cache/blob/v1.4.0/HISTORY.md
----
- .../python-modules/requests-cache/default.nix      | 14 ++------------
- 1 file changed, 2 insertions(+), 12 deletions(-)
+Diff: https://github.com/dan-r/ohmepy/compare/v1.9.3...v1.10.0
 
-diff --git a/pkgs/development/python-modules/requests-cache/default.nix b/pkgs/development/python-modules/requests-cache/default.nix
-index 8bc69aea42e6..088cd566c26b 100644
---- a/pkgs/development/python-modules/requests-cache/default.nix
-+++ b/pkgs/development/python-modules/requests-cache/default.nix
-@@ -7,7 +7,6 @@
-   botocore,
-   cattrs,
-   fetchFromGitHub,
--  fetchpatch,
-   itsdangerous,
-   platformdirs,
-   psutil,
-@@ -31,25 +30,16 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "requests-cache";
--  version = "1.3.3";
-+  version = "1.4.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "requests-cache";
-     repo = "requests-cache";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-iqoP7NalipY3BXMQkh+lrzPtPQehYg3bB/3azgx0iuo=";
-+    hash = "sha256-l6QqGsUj5hb0N3J6JByr/n43cZas15/ZrU0KRHevdwU=";
-   };
- 
--  patches = [
--    (fetchpatch {
--      name = "url-normalize-3.0.1-compat.patch";
--      url = "https://github.com/requests-cache/requests-cache/commit/2541eb8d8f513a1a70fdaa4daf8a17a8ee37b520.patch";
--      hash = "sha256-l6fsYynNqjG6+V8xyh/5bzkbScbjFOVrzrvyoV8O3PQ=";
--      excludes = [ "uv.lock" ];
--    })
--  ];
--
-   build-system = [ hatchling ];
- 
-   dependencies = [
+Changelog: https://github.com/dan-r/ohmepy/releases/tag/v1.10.0
+
+## Things done
+
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/609833
+base-commit: b512f4b29e46be295b43e30aab7152b4ea0539a0
