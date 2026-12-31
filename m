@@ -1,51 +1,63 @@
-From: "sempiternal-aurora" <sempiternal-aurora@users.noreply.github.com>
+From: "sempiternal-aurora" <78790545+sempiternal-aurora@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gpclient: 3.7.1 -> 3.8.0
-Date: Thu, 31 Dec 2026 04:50:51 +0000
-Message-ID: <609710@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gpclient: 3.7.1 -> 3.8.0
+Date: Thu, 31 Dec 2026 04:50:52 +0000
+Message-ID: <609710.patch.a9eb8ebb595d@nixpkgs.nixlore.dev>
+In-Reply-To: <609710@nixpkgs.nixlore.dev>
+References: <609710@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609710
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609710/commits/a9eb8ebb595d4a895ba487f29127c47be0790681
 X-GitHub-Login: sempiternal-aurora
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Also pull an upstream patch to fix the dashboard panic test
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/609710
-base-commit: f09e43326ed89221e28405970a75f72ae994edb9
+ pkgs/by-name/gp/gpclient/package.nix | 11 ++++++++---
+ 1 file changed, 8 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/gp/gpclient/package.nix b/pkgs/by-name/gp/gpclient/package.nix
+index 18b7f6599561..672b601fb6c3 100644
+--- a/pkgs/by-name/gp/gpclient/package.nix
++++ b/pkgs/by-name/gp/gpclient/package.nix
+@@ -3,6 +3,7 @@
+   rustPlatform,
+   stdenv,
+   fetchFromGitHub,
++  fetchpatch2,
+   atk,
+   autoconf,
+   automake,
+@@ -62,17 +63,17 @@ let
+ in
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "gpclient";
+-  version = "3.7.1";
++  version = "3.8.0";
+ 
+   src = fetchFromGitHub {
+     owner = "yuezk";
+     repo = "GlobalProtect-openconnect";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-iqKaXx7INfhlOEz5Boh45CJTsB5fxHkDR7rmpP8FOoI=";
++    hash = "sha256-3YzFXVT4DE2syBhqYeOLAsFvbq5U/xzIY7xXxEI9yeg=";
+     fetchSubmodules = true;
+   };
+ 
+-  cargoHash = "sha256-y+3+O0kW+s9NQmUpIpIIzFXbJ3n6yCUicGwyOVd6Iok=";
++  cargoHash = "sha256-gs94jhHU7XJcxLyD5Xc2TABEHYH3d2XAS0MGo0/jMic=";
+ 
+   passthru.updateScript = nix-update-script {
+     extraArgs = [ "--use-github-releases" ];
+@@ -135,6 +136,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
+     (replaceVars ./diagnostics-runtime.patch {
+       inherit runtimeShell runtimePath;
+     })
++    (fetchpatch2 {
++      url = "https://github.com/yuezk/GlobalProtect-openconnect/commit/4d9cfccd1a29091f475a331a655b12a0ccc927a6.patch?full_index=1";
++      hash = "sha256-bv8FzBRnDupnBhaJ8czLkRWW4uKmE7SWdStBlecanrE=";
++    })
+   ];
+ 
+   postPatch = ''
