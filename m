@@ -1,37 +1,51 @@
-From: "fuchsrot" <fuchsrot@users.noreply.github.com>
+From: "Sebastian Kempken" <mail@fuchsrot.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] sublime-merge: add fuchsrot as maintainer
-Date: Thu, 31 Dec 2026 10:10:23 +0000
-Message-ID: <609769@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] sublime-merge: add fuchsrot as additional maintainer
+Date: Thu, 31 Dec 2026 10:10:24 +0000
+Message-ID: <609769.patch.6fd62058c1af@nixpkgs.nixlore.dev>
+In-Reply-To: <609769@nixpkgs.nixlore.dev>
+References: <609769@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609769
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609769/commits/6fd62058c1af4b8d0cd0af4f304a1d584ebc9c61
 X-GitHub-Login: fuchsrot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I would like to support maintaining the sublime merge package
-
-cc @zookatron
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/609769
-base-commit: f2ae4beb4c2d4f6afe3ac88a1cc70b91e164ec6f
+ maintainers/maintainer-list.nix                              | 5 +++++
+ .../applications/version-management/sublime-merge/common.nix | 5 ++++-
+ 2 files changed, 9 insertions(+), 1 deletion(-)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 75a49c3e9fdc..6167dd8c68f4 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -10296,6 +10296,11 @@
+     github = "ftsimas";
+     githubId = 47324723;
+   };
++  fuchsrot = {
++    name = "Sebastian Kempken";
++    github = "fuchsrot";
++    githubId = 11563090;
++  };
+   fufexan = {
+     email = "fufexan@protonmail.com";
+     github = "fufexan";
+diff --git a/pkgs/applications/version-management/sublime-merge/common.nix b/pkgs/applications/version-management/sublime-merge/common.nix
+index c82b02838e55..6da696577873 100644
+--- a/pkgs/applications/version-management/sublime-merge/common.nix
++++ b/pkgs/applications/version-management/sublime-merge/common.nix
+@@ -210,7 +210,10 @@ stdenv.mkDerivation rec {
+     description = "Git client from the makers of Sublime Text";
+     homepage = "https://www.sublimemerge.com";
+     mainProgram = "sublime_merge";
+-    maintainers = with lib.maintainers; [ zookatron ];
++    maintainers = with lib.maintainers; [
++      zookatron
++      fuchsrot
++    ];
+     sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
+     license = lib.licenses.unfree;
+     platforms = [
