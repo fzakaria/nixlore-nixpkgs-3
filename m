@@ -1,17 +1,17 @@
-From: "silicalet" <silicalet@users.noreply.github.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qcp: init at 0.9.2
-Date: Thu, 31 Dec 2026 15:07:53 +0000
-Message-ID: <361923.c8257633428@nixpkgs.nixlore.dev>
-In-Reply-To: <361923@nixpkgs.nixlore.dev>
-References: <361923@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] yaziPlugins.vague: init at 0-unstable-2026-07-23
+Date: Thu, 31 Dec 2026 15:08:14 +0000
+Message-ID: <609800.r6575544705@nixpkgs.nixlore.dev>
+In-Reply-To: <609800@nixpkgs.nixlore.dev>
+References: <609800@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361923#issuecomment-8257633428
-X-GitHub-Login: silicalet
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609800#pullrequestreview-6575544705
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for keeping this PR up to date! I’d love to use qcp from nixpkgs.
+Approved.
 
-@0xda157, since you reviewed an earlier version, would you mind taking another look when you have a chance and merging if everything looks good? The latest nixpkgs-review passed on both x86_64-linux and aarch64-linux.
+Reviewed-by: matthiasbeyer <matthiasbeyer@users.noreply.github.com>
