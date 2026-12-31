@@ -1,15 +1,15 @@
-From: "vringar" <vringar@users.noreply.github.com>
+From: "evanwporter" <evanwporter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ghidra-extensions.ghidra-firmware-utils: mark as broken
-Date: Thu, 31 Dec 2026 15:43:09 +0000
-Message-ID: <609851.c8258540094@nixpkgs.nixlore.dev>
-In-Reply-To: <609851@nixpkgs.nixlore.dev>
-References: <609851@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] musl: add patch for CVE-2026-107891 & OVE-20261229-0001
+Date: Thu, 31 Dec 2026 15:43:34 +0000
+Message-ID: <609704.c8258549506@nixpkgs.nixlore.dev>
+In-Reply-To: <609704@nixpkgs.nixlore.dev>
+References: <609704@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609851#issuecomment-8258540094
-X-GitHub-Login: vringar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609704#issuecomment-8258549506
+X-GitHub-Login: evanwporter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Could we instead pull in your patch and ship working software? Or is that against nixpkgs Policy?
+https://github.com/NixOS/nixpkgs/pull/576916#issuecomment-6322924906
