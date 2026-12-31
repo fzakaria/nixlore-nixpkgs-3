@@ -1,16 +1,17 @@
-From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/14] openssl: 3.5 -> 4.1
-Date: Fri, 11 Dec 2026 12:54:55 +0000
-Message-ID: <600497.c7621123702@nixpkgs.nixlore.dev>
-In-Reply-To: <600497@nixpkgs.nixlore.dev>
-References: <600497@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] keymapp: 1.3.7 -> 2.2.3
+Date: Thu, 31 Dec 2026 21:38:00 +0000
+Message-ID: <606232.c8266031580@nixpkgs.nixlore.dev>
+In-Reply-To: <606232@nixpkgs.nixlore.dev>
+References: <606232@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600497#issuecomment-7621123702
-X-GitHub-Login: GrimmTheShrimp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606232#issuecomment-8266031580
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261211125455.79YUx2FOhSppzUvnH9IpkUvx1QwKJCf_opRvL0pZV_g@z>
 
-We are doing 4.1 because 4.2 will be the next LTS and releases relatively shortly before our 27.05 release. The idea is to do the 3.5 -> 4.1 migration now, fix issues, and then do the smaller upgrade 4.1 -> 4.2 before the release and hopefully have less issues then
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-already-reviewed/2617/3635
