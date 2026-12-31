@@ -1,39 +1,60 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 29/74] python3Packages.mhcgnomes: 3.106.0 -> 3.108.0
-Date: Thu, 31 Dec 2026 04:00:27 +0000
-Message-ID: <609704.patch.f11dd6505889@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_30/74]_ocamlPackages.posix:_4.0.2_=E2=86=92_4.1.0?=
+Date: Thu, 31 Dec 2026 04:00:28 +0000
+Message-ID: <609704.patch.db3487a429dd@nixpkgs.nixlore.dev>
 In-Reply-To: <609704@nixpkgs.nixlore.dev>
 References: <609704@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609704/commits/f11dd650588984f31f910b523ca2f6aa5bb60719
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609704/commits/db3487a429dd83a0bdd49d2626a2bfa659092610
 X-GitHub-Login: evanwporter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/mhcgnomes/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/ocaml-modules/posix/base.nix   | 4 ++--
+ pkgs/development/ocaml-modules/posix/socket.nix | 3 ---
+ 2 files changed, 2 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/development/python-modules/mhcgnomes/default.nix b/pkgs/development/python-modules/mhcgnomes/default.nix
-index f971aaf62095..a54694bd0501 100644
---- a/pkgs/development/python-modules/mhcgnomes/default.nix
-+++ b/pkgs/development/python-modules/mhcgnomes/default.nix
-@@ -17,14 +17,14 @@
+diff --git a/pkgs/development/ocaml-modules/posix/base.nix b/pkgs/development/ocaml-modules/posix/base.nix
+index 2b36a96f08f8..1198f4f4609a 100644
+--- a/pkgs/development/ocaml-modules/posix/base.nix
++++ b/pkgs/development/ocaml-modules/posix/base.nix
+@@ -8,13 +8,13 @@
  
- buildPythonPackage (finalAttrs: {
-   pname = "mhcgnomes";
--  version = "3.106.0";
-+  version = "3.108.0";
-   pyproject = true;
+ buildDunePackage (finalAttrs: {
+   pname = "posix-base";
+-  version = "4.0.2";
++  version = "4.1.0";
  
    src = fetchFromGitHub {
-     owner = "pirl-unc";
-     repo = "mhcgnomes";
+     owner = "savonet";
+     repo = "ocaml-posix";
      tag = "v${finalAttrs.version}";
--    hash = "sha256-qMTh2IkoEux94MC1D7zZU0AUzxL5knB61PtbZUhY1mo=";
-+    hash = "sha256-10l/CX52iMyBOPQ2jL/eAD8EByJm/EpOJR1dbs7G+pI=";
+-    hash = "sha256-nBSIuz4WEnESlECdKujEcSxFOcSBFxW1zo7J/lT/lCY=";
++    hash = "sha256-07j7qTTxhWQQ7UxNmvG4ugtu+U3UQChAE/yM1sGqyAw=";
    };
  
-   build-system = [
+   propagatedBuildInputs = [
+diff --git a/pkgs/development/ocaml-modules/posix/socket.nix b/pkgs/development/ocaml-modules/posix/socket.nix
+index f7b5fb473b02..d5487c39b63e 100644
+--- a/pkgs/development/ocaml-modules/posix/socket.nix
++++ b/pkgs/development/ocaml-modules/posix/socket.nix
+@@ -1,7 +1,6 @@
+ {
+   buildDunePackage,
+   posix-base,
+-  dune-configurator,
+ }:
+ 
+ buildDunePackage {
+@@ -11,8 +10,6 @@ buildDunePackage {
+ 
+   minimalOCamlVersion = "4.12";
+ 
+-  buildInputs = [ dune-configurator ];
+-
+   propagatedBuildInputs = [ posix-base ];
+ 
+   doCheck = true;
