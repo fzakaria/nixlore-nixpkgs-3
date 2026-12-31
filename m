@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fosrl-newt: 1.20.1 -> 1.23.0
-Date: Thu, 31 Dec 2026 02:55:53 +0000
-Message-ID: <604108.merged.1798685753@nixpkgs.nixlore.dev>
-In-Reply-To: <604108@nixpkgs.nixlore.dev>
-References: <604108@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.litestar: 2.21.1 -> 2.23.0
+Date: Thu, 31 Dec 2026 02:57:14 +0000
+Message-ID: <522435.merged.1798685834@nixpkgs.nixlore.dev>
+In-Reply-To: <522435@nixpkgs.nixlore.dev>
+References: <522435@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604108
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522435
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c5f6143d04e378d1fe24222678a97c3d12fa45cd.
+Merged into master as df2bdaaf5eeb2a19fc86596426cc12886263fcd4.
