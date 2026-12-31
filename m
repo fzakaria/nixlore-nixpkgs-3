@@ -1,60 +1,65 @@
-From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
+From: "Sigmanificient" <edhyjox@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_30/74]_ocamlPackages.posix:_4.0.2_=E2=86=92_4.1.0?=
-Date: Thu, 31 Dec 2026 04:00:28 +0000
-Message-ID: <609704.patch.db3487a429dd@nixpkgs.nixlore.dev>
+Subject: [PATCH 31/74] tt2020: use installFonts, finalAttrs
+Date: Thu, 31 Dec 2026 04:00:29 +0000
+Message-ID: <609704.patch.54dd045cae9c@nixpkgs.nixlore.dev>
 In-Reply-To: <609704@nixpkgs.nixlore.dev>
 References: <609704@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609704/commits/db3487a429dd83a0bdd49d2626a2bfa659092610
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609704/commits/54dd045cae9c69644995912352f826d9211d5423
 X-GitHub-Login: evanwporter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/ocaml-modules/posix/base.nix   | 4 ++--
- pkgs/development/ocaml-modules/posix/socket.nix | 3 ---
- 2 files changed, 2 insertions(+), 5 deletions(-)
+ pkgs/by-name/tt/tt2020/package.nix | 21 ++++++++++-----------
+ 1 file changed, 10 insertions(+), 11 deletions(-)
 
-diff --git a/pkgs/development/ocaml-modules/posix/base.nix b/pkgs/development/ocaml-modules/posix/base.nix
-index 2b36a96f08f8..1198f4f4609a 100644
---- a/pkgs/development/ocaml-modules/posix/base.nix
-+++ b/pkgs/development/ocaml-modules/posix/base.nix
-@@ -8,13 +8,13 @@
- 
- buildDunePackage (finalAttrs: {
-   pname = "posix-base";
--  version = "4.0.2";
-+  version = "4.1.0";
- 
-   src = fetchFromGitHub {
-     owner = "savonet";
-     repo = "ocaml-posix";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-nBSIuz4WEnESlECdKujEcSxFOcSBFxW1zo7J/lT/lCY=";
-+    hash = "sha256-07j7qTTxhWQQ7UxNmvG4ugtu+U3UQChAE/yM1sGqyAw=";
-   };
- 
-   propagatedBuildInputs = [
-diff --git a/pkgs/development/ocaml-modules/posix/socket.nix b/pkgs/development/ocaml-modules/posix/socket.nix
-index f7b5fb473b02..d5487c39b63e 100644
---- a/pkgs/development/ocaml-modules/posix/socket.nix
-+++ b/pkgs/development/ocaml-modules/posix/socket.nix
-@@ -1,7 +1,6 @@
- {
-   buildDunePackage,
-   posix-base,
--  dune-configurator,
+diff --git a/pkgs/by-name/tt/tt2020/package.nix b/pkgs/by-name/tt/tt2020/package.nix
+index 3115e225b49e..de7fc16ea15d 100644
+--- a/pkgs/by-name/tt/tt2020/package.nix
++++ b/pkgs/by-name/tt/tt2020/package.nix
+@@ -2,27 +2,26 @@
+   lib,
+   stdenvNoCC,
+   fetchFromGitHub,
++  installFonts,
  }:
  
- buildDunePackage {
-@@ -11,8 +10,6 @@ buildDunePackage {
+-stdenvNoCC.mkDerivation rec {
++stdenvNoCC.mkDerivation (finalAttrs: {
+   pname = "TT2020";
+   version = "0.2.1";
  
-   minimalOCamlVersion = "4.12";
++  outputs = [
++    "out"
++    "webfont"
++  ];
++
+   src = fetchFromGitHub {
+     owner = "ctrlcctrlv";
+     repo = "TT2020";
+-    rev = "v${version}";
++    rev = "v${finalAttrs.version}";
+     hash = "sha256-eAJzaookHcQ/7QNq/HUKA/O2liyKynJNdo6QuZ1Bv6k=";
+   };
  
--  buildInputs = [ dune-configurator ];
+-  installPhase = ''
+-    runHook preInstall
 -
-   propagatedBuildInputs = [ posix-base ];
+-    install -Dm644 -t $out/share/fonts/truetype dist/*.ttf
+-    install -Dm644 -t $out/share/fonts/woff2 dist/*.woff2
+-
+-    runHook postInstall
+-  '';
++  nativeBuildInputs = [ installFonts ];
  
-   doCheck = true;
+   meta = {
+     description = "Advanced, open source, hyperrealistic, multilingual typewriter font for a new decade";
+@@ -31,4 +30,4 @@ stdenvNoCC.mkDerivation rec {
+     maintainers = with lib.maintainers; [ sikmir ];
+     platforms = lib.platforms.all;
+   };
+-}
++})
