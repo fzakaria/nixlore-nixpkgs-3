@@ -1,56 +1,81 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] mistral-vibe: 3.2.9 -> 3.2.10
-Date: Thu, 31 Dec 2026 11:33:59 +0000
-Message-ID: <609792@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.agent-client-protocol: 1.0.0 -> 1.2.0
+Date: Thu, 31 Dec 2026 11:34:00 +0000
+Message-ID: <609792.patch.818abb8289e0@nixpkgs.nixlore.dev>
+In-Reply-To: <609792@nixpkgs.nixlore.dev>
+References: <609792@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609792
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609792/commits/818abb8289e0003fe1c4c4150ea6ce053e8f1095
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261231113359.hKBDisAwrktH1uzOIjM_OEWpgmzvRMZG8UYG3S8lGTs@z>
 
+Diff:
+https://github.com/agentclientprotocol/python-sdk/compare/1.0.0...1.2.0
 
-Diff: https://github.com/mistralai/mistral-vibe/compare/v3.2.9...v3.2.10
-Changelog: https://github.com/mistralai/mistral-vibe/blob/refs/tags/v3.2.10/CHANGELOG.md
-
-cc @shikanime @mana-byte
-
-## Things done
-
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+Changelog: https://github.com/agentclientprotocol/python-sdk/releases/tag/1.2.0
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/609792
-base-commit: 54e1091c25299949eb0f41b423740f917d9bb92e
+ .../agent-client-protocol/default.nix         | 36 ++++++++++++++-----
+ 1 file changed, 27 insertions(+), 9 deletions(-)
+
+diff --git a/pkgs/development/python-modules/agent-client-protocol/default.nix b/pkgs/development/python-modules/agent-client-protocol/default.nix
+index d25a7e8ffd02..19171c8916b6 100644
+--- a/pkgs/development/python-modules/agent-client-protocol/default.nix
++++ b/pkgs/development/python-modules/agent-client-protocol/default.nix
+@@ -25,27 +25,45 @@
+ 
+ buildPythonPackage (finalAttrs: {
+   pname = "agent-client-protocol";
+-  version = "1.0.0";
++  version = "1.2.0";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "agentclientprotocol";
+     repo = "python-sdk";
+     tag = finalAttrs.version;
+-    hash = "sha256-p7Q796nFjuutBb6/cfJ799vTJU2LSbDq/8CNdbnFX9E=";
++    hash = "sha256-WjLtdoX/VoYOV8owDrM3xaHnEHeXXPVJ+LFSiWzIRHQ=";
+   };
+ 
+   build-system = [
+     pdm-backend
+   ];
+ 
+-  # pyproject.toml still says 0.12.1
+-  postPatch = ''
+-    substituteInPlace pyproject.toml \
+-      --replace-fail \
+-        'version = "0.12.1"' \
+-        'version = "${finalAttrs.version}"'
+-  '';
++  postPatch =
++    # pyproject.toml still says 0.12.1
++    ''
++      substituteInPlace pyproject.toml \
++        --replace-fail \
++          'version = "0.12.1"' \
++          'version = "${finalAttrs.version}"'
++    ''
++    # Keep the Nix dependencies available to subprocesses as well as the source tree
++    + ''
++      substituteInPlace tests/test_reentrant_shutdown.py \
++        --replace-fail \
++          '"PYTHONPATH": str(Path(__file__).resolve().parents[1] / "src")' \
++          '"PYTHONPATH": os.pathsep.join([str(Path(__file__).resolve().parents[1] / "src"), os.environ.get("PYTHONPATH", "")])'
++    ''
++    # spawn_stdio_transport trims the environment, dropping Nix's PYTHONPATH
++    + ''
++      substituteInPlace tests/real_user/test_stdio_shutdown.py \
++        --replace-fail \
++          'import json' \
++          $'import json\nimport os' \
++        --replace-fail \
++          '        str(blocking),' \
++          $'        str(blocking),\n        env={"PYTHONPATH": os.environ.get("PYTHONPATH", "")},'
++    '';
+ 
+   dependencies = [
+     pydantic
