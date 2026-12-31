@@ -1,17 +1,31 @@
-From: "felixsinger" <felixsinger@users.noreply.github.com>
+From: "ap-1" <ap-1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] freifunk-meshviewer: 14.0.0 -> 14.1.0
-Date: Thu, 31 Dec 2026 21:13:14 +0000
-Message-ID: <607066.r6578784470@nixpkgs.nixlore.dev>
-In-Reply-To: <607066@nixpkgs.nixlore.dev>
-References: <607066@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nix-prefetch-torrent: init; nix-prefetch-script: add nix-prefetch-torrent
+Date: Thu, 31 Dec 2026 20:59:40 +0000
+Message-ID: <601444.rc5112705993@nixpkgs.nixlore.dev>
+In-Reply-To: <601444.patch.586ba266aad4@nixpkgs.nixlore.dev>
+References: <601444@nixpkgs.nixlore.dev> <601444.patch.586ba266aad4@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607066#pullrequestreview-6578784470
-X-GitHub-Login: felixsinger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601444#discussion_r5112705993
+X-GitHub-Login: ap-1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/build-support/fetchtorrent/nix-prefetch-torrent b/pkgs/build-support/fetchtorrent/nix-prefetch-torrent
+> @@ -0,0 +1,279 @@
+> [...]
+> +		# Choose a random port & assert it’s free
+> +		# WARNING: technically could port could be taken in a race with something
+> +		# else, but let’s be practical
+> +		port="$(shuf -n 1 -i 49152-65535)"
+> +		if ! ss -H -lntu | awk '{print $5}' | grep -qE "[:.]$port$"; then
+> +			break
+> +		fi
+> +	done
 
-Reviewed-by: felixsinger <felixsinger@users.noreply.github.com>
+could we pick a random port like `fetchtorrent` does?
+```suggestion
+	port="$(shuf -n 1 -i 49152-65535)"
+```
+this lets us drop `gawk`, `gnugrep`, and most importantly `iproute2` (see comment belwo)
