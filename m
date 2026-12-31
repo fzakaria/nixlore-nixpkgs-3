@@ -1,54 +1,43 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.aiocoap: 0.4.17 -> 0.4.18
-Date: Thu, 31 Dec 2026 15:08:55 +0000
-Message-ID: <609862.patch.08c0c340b3b9@nixpkgs.nixlore.dev>
-In-Reply-To: <609862@nixpkgs.nixlore.dev>
-References: <609862@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gomplate: 5.3.2 -> 5.3.3
+Date: Thu, 31 Dec 2026 13:06:02 +0000
+Message-ID: <609747.c8254793076@nixpkgs.nixlore.dev>
+In-Reply-To: <609747@nixpkgs.nixlore.dev>
+References: <609747@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609862/commits/08c0c340b3b9a5c417717c7fe831f07702fce61e
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609747#issuecomment-8254793076
+X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261231130602.so6kcVipdsPDKDub-6NQbnaJkAxAKJHPeFH6CgzpiUg@z>
 
-Changelog: https://github.com/chrysn/aiocoap/releases/tag/0.4.18
----
- pkgs/development/python-modules/aiocoap/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+## [`npb`](https://github.com/samestep/npb/tree/v1.3.1) · fd0e8a74fb582cbd0eb49a9d71ecaf30e8ba13b5 → 6a087d2bbd3b7289f54b18014159178ba59ebbdc
+```sh
+npb --no-merge -s x86_64-linux -s aarch64-linux -s aarch64-darwin --base fd0e8a74fb582cbd0eb49a9d71ecaf30e8ba13b5 --head 6a087d2bbd3b7289f54b18014159178ba59ebbdc
+```
+Logs: https://github.com/iedame/npb-gha/actions/runs/52984204828/attempts/1
 
-diff --git a/pkgs/development/python-modules/aiocoap/default.nix b/pkgs/development/python-modules/aiocoap/default.nix
-index e97a1ac33322..f698483b8922 100644
---- a/pkgs/development/python-modules/aiocoap/default.nix
-+++ b/pkgs/development/python-modules/aiocoap/default.nix
-@@ -8,26 +8,26 @@
-   fetchFromGitHub,
-   filelock,
-   ge25519,
-+  hatchling,
-   pygments,
-   pytestCheckHook,
--  setuptools,
-   termcolor,
-   websockets,
- }:
- 
- buildPythonPackage (finalAttrs: {
-   pname = "aiocoap";
--  version = "0.4.17";
-+  version = "0.4.18";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "chrysn";
-     repo = "aiocoap";
-     tag = finalAttrs.version;
--    hash = "sha256-l9MChfvBTJn/ABTqrw4i+YUNGJnDZmOJS/kumImaa/s=";
-+    hash = "sha256-mPUz+umZDkWrovPD+TFZeK4cpE7DNfsmA64ijTP5wNs=";
-   };
- 
--  build-system = [ setuptools ];
-+  build-system = [ hatchling ];
- 
-   optional-dependencies = {
-     oscore = [
+Expand this for a legend of all symbols below.
+- ✅ = successfully built
+- ❌ = failed to build
+- 🚫 = dependency failed to build
+- ❔ = couldn't try to build
+- ⏩ = failed to evaluate
+- ➖ = doesn't exist
+
+### `x86_64-linux`
+
+✅ → ✅ · 1 package
+- `gomplate`
+
+### `aarch64-linux`
+
+✅ → ✅ · 1 package
+- `gomplate`
+
+### `aarch64-darwin`
+
+✅ → ❌ · 1 package
+- `gomplate`
