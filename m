@@ -1,23 +1,36 @@
-From: "tomfitzhenry" <tomfitzhenry@users.noreply.github.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] riemann-dash: 0.2.14 -> 0.2.14-unstable-2026-04-05
-Date: Thu, 31 Dec 2026 01:47:43 +0000
-Message-ID: <602646.r6568981186@nixpkgs.nixlore.dev>
-In-Reply-To: <602646@nixpkgs.nixlore.dev>
-References: <602646@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] woof-doom: modernize, cleanup
+Date: Thu, 31 Dec 2026 01:48:36 +0000
+Message-ID: <609673.c8241040553@nixpkgs.nixlore.dev>
+In-Reply-To: <609673@nixpkgs.nixlore.dev>
+References: <609673@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602646#pullrequestreview-6568981186
-X-GitHub-Login: tomfitzhenry
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609673#issuecomment-8241040553
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+## :white_check_mark: `nixpkgs-review` result
 
-It feels risky to jump from a tagged release that depends on Sinatra 1.4 to an untagged main commit that depends on Sinatra 4? I'm not that familiar with Ruby though?
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`f30609a`](https://github.com/Defelo/nixpkgs-review-gha/commit/f30609a21623c2f1c38db22c75e1982bf927f2fd))
 
-Could we ask upstream to:
-* add `rackup` to riemann-dash.gemspec
-* tag a release
+Command: `nixpkgs-review pr 609673`
+Commit: [`6609c1211ee2a6e9ba5a88b240080ef08f6d98f3`](https://github.com/NixOS/nixpkgs/commit/6609c1211ee2a6e9ba5a88b240080ef08f6d98f3) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/6609c1211ee2a6e9ba5a88b240080ef08f6d98f3..pull/609673/head))
+Merge: [`82007cfd8991c6447af34805644b434cab906de6`](https://github.com/NixOS/nixpkgs/commit/82007cfd8991c6447af34805644b434cab906de6)
 
-That would also help avoid the awkward override that AFAIK breaks the bundlerUpdateScript.
+Triggered by @keenanweaver (37268985)
+Logs: https://github.com/keenanweaver/nixpkgs-review-gha/actions/runs/52880650768/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: 1 package built:
+
+- woof-doom
+
+---
+### `aarch64-linux`
+:white_check_mark: 1 package built:
+
+- woof-doom
