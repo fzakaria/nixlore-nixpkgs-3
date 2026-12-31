@@ -1,38 +1,33 @@
 From: "faukah" <fau@faukah.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 001/100] gocatcli: enable version check
-Date: Thu, 31 Dec 2026 11:24:19 +0000
-Message-ID: <609787.patch.593f1bcc1bce@nixpkgs.nixlore.dev>
+Subject: [PATCH 002/100] hx-lsp: enable version check
+Date: Thu, 31 Dec 2026 11:24:20 +0000
+Message-ID: <609787.patch.91f1a02eaa86@nixpkgs.nixlore.dev>
 In-Reply-To: <609787@nixpkgs.nixlore.dev>
 References: <609787@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609787/commits/593f1bcc1bce4781dd4bcec06c5577e04f019c0f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609787/commits/91f1a02eaa86a560a97866a302769a5df537fa3b
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261231112419.UTzGJJd2w3MWmQIFEjr0XAVQRin8NUFloKO6jDk1PpE@z>
+Message-ID: <20261231112420.CXhVvwHsBREGnZglccIEuNut5luqQsrGrIR94pEi3W0@z>
 
 Signed-off-by: faukah <fau@faukah.com>
-Change-Id: Ieafd63793eb96a69dce3b3ce0f0983796a6a6964
+Change-Id: I557e132da1e29b15b3dbe74b658a39f36a6a6964
 ---
- pkgs/by-name/go/gocatcli/package.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+ pkgs/by-name/hx/hx-lsp/package.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/pkgs/by-name/go/gocatcli/package.nix b/pkgs/by-name/go/gocatcli/package.nix
-index 20722fd48008..24222154cfc2 100644
---- a/pkgs/by-name/go/gocatcli/package.nix
-+++ b/pkgs/by-name/go/gocatcli/package.nix
-@@ -30,9 +30,11 @@ buildGoModule (finalAttrs: {
-       --zsh <($out/bin/gocatcli completion zsh)
-   '';
+diff --git a/pkgs/by-name/hx/hx-lsp/package.nix b/pkgs/by-name/hx/hx-lsp/package.nix
+index 65a837577621..41062c34a70b 100644
+--- a/pkgs/by-name/hx/hx-lsp/package.nix
++++ b/pkgs/by-name/hx/hx-lsp/package.nix
+@@ -17,6 +17,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
  
--  nativeCheckInputs = [ versionCheckHook ];
-   doCheck = true;
+   cargoHash = "sha256-fR5KUm1o10xHrwBv5pPWYe5hpGOp4QKoHZ2dQYlhDCY=";
  
 +  doInstallCheck = true;
-+  nativeInstallCheckInputs = [ versionCheckHook ];
-+
-   passthru.updateScript = nix-update-script { };
- 
+   nativeInstallCheckInputs = [ versionCheckHook ];
    meta = {
+     description = "LSP tool providing custom code snippets and Code Actions for Helix Editor";
