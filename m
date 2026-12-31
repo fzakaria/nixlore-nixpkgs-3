@@ -1,15 +1,15 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 93/93] Merge master into staging-nixos
-Date: Thu, 24 Dec 2026 09:07:33 +0000
-Message-ID: <606823.patch.2b68c28191ed@nixpkgs.nixlore.dev>
-In-Reply-To: <606823@nixpkgs.nixlore.dev>
-References: <606823@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.pymc: 6.5.0 -> 6.5.1
+Date: Thu, 31 Dec 2026 18:23:48 +0000
+Message-ID: <608275.merged.1798741428@nixpkgs.nixlore.dev>
+In-Reply-To: <608275@nixpkgs.nixlore.dev>
+References: <608275@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606823/commits/2b68c28191ed21f25db29937d35897d01d649097
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608275
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 2b68c28191ed21f25db29937d35897d01d649097 is a merge and has no patch of its own.]
+Merged into master as 80ae90474f059d45cc8ac495d63e1d7dffeab514.
