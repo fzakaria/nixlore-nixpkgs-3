@@ -1,27 +1,34 @@
-From: "ninelore" <ninelore@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nightscout: init at 15.0.9, nixos/nightscout: init
-Date: Thu, 31 Dec 2026 11:38:20 +0000
-Message-ID: <609765.rc5108769690@nixpkgs.nixlore.dev>
-In-Reply-To: <609765.patch.1088aaa4c88d@nixpkgs.nixlore.dev>
-References: <609765@nixpkgs.nixlore.dev> <609765.patch.1088aaa4c88d@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] librelane: 3.0.17 -> 3.1.1
+Date: Thu, 31 Dec 2026 11:41:40 +0000
+Message-ID: <609431.rc5108791822@nixpkgs.nixlore.dev>
+In-Reply-To: <609431.patch.900295206b52@nixpkgs.nixlore.dev>
+References: <609431@nixpkgs.nixlore.dev> <609431.patch.900295206b52@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609765#discussion_r5108769690
-X-GitHub-Login: ninelore
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609431#discussion_r5108791822
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261231114140.u1pulFge9EEuc3c6V_npXKxhXx1WM5D1aItEm7xZ0XQ@z>
 
-> diff --git a/nixos/modules/services/web-apps/nightscout.nix b/nixos/modules/services/web-apps/nightscout.nix
-> @@ -0,0 +1,136 @@
+> diff --git a/pkgs/development/python-modules/minitcl/default.nix b/pkgs/development/python-modules/minitcl/default.nix
+> @@ -0,0 +1,58 @@
 > [...]
-> +        Path to an environment file containing sensitive configuration such as `API_SECRET` and `MONGODB_URI`.
+> +    tag = "v${finalAttrs.version}";
+> +    hash = "sha256-xWGzrN5k3pfUKC8nOaMCwWFU9Iu/bqSVemiB0b6RaLg=";
+> +  };
 > +
-> +        Values in this file override those specified in {option}`${opt.settings}`.
-> +      '';
-> +      example = "/run/secrets/nightscout.env";
-> +    };
-> +
-> +    settings = lib.mkOption {
+> +  # use nixpkgs' Tcl instead of the tcl submodule
+> +  postPatch = ''
+> +    substituteInPlace setup.py \
+> +      --replace-fail '__file_dir__ / "tcl" / "generic" / "tcl.h"' 'Path("${lib.getDev tcl-9_1}/include/tcl.h")' \
 
-nit: Maybe this should be called `environment`?
+```suggestion
+      --replace-fail \
+        '__file_dir__ / "tcl" / "generic" / "tcl.h"' \
+        'Path("${lib.getDev tcl-9_1}/include/tcl.h")' \
+```
+nit (more readable).
+Same for the others
