@@ -1,48 +1,69 @@
 From: "Sigmanificient" <edhyjox@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/74] python3Packages.frilouz: migrate to pyproject
-Date: Thu, 31 Dec 2026 04:00:07 +0000
-Message-ID: <609704.patch.1f64b0fd5e15@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/74] python3Packages.frilouz: use unittestHook, finalAttrs
+Date: Thu, 31 Dec 2026 04:00:08 +0000
+Message-ID: <609704.patch.9c7e2a15af10@nixpkgs.nixlore.dev>
 In-Reply-To: <609704@nixpkgs.nixlore.dev>
 References: <609704@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609704/commits/1f64b0fd5e15edad0272135f1df2d6292e542569
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609704/commits/9c7e2a15af106f921d420299757af19127a7a975
 X-GitHub-Login: evanwporter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/frilouz/default.nix | 6 +++++-
- 1 file changed, 5 insertions(+), 1 deletion(-)
+ .../python-modules/frilouz/default.nix        | 20 +++++++++----------
+ 1 file changed, 9 insertions(+), 11 deletions(-)
 
 diff --git a/pkgs/development/python-modules/frilouz/default.nix b/pkgs/development/python-modules/frilouz/default.nix
-index 58ab6baf8e7f..eab6585d53e8 100644
+index eab6585d53e8..cf8483725ba4 100644
 --- a/pkgs/development/python-modules/frilouz/default.nix
 +++ b/pkgs/development/python-modules/frilouz/default.nix
-@@ -3,13 +3,15 @@
-   astunparse,
+@@ -4,10 +4,11 @@
    buildPythonPackage,
    fetchFromGitHub,
-+  setuptools,
+   setuptools,
++  unittestCheckHook,
    isPy3k,
  }:
  
- buildPythonPackage rec {
+-buildPythonPackage rec {
++buildPythonPackage (finalAttrs: {
    pname = "frilouz";
    version = "0.0.2";
--  format = "setuptools";
-+  pyproject = true;
-+
-   disabled = !isPy3k;
- 
+   pyproject = true;
+@@ -17,21 +18,18 @@ buildPythonPackage rec {
    src = fetchFromGitHub {
-@@ -19,6 +21,8 @@ buildPythonPackage rec {
+     owner = "QuantStack";
+     repo = "frilouz";
+-    rev = version;
++    tag = finalAttrs.version;
      hash = "sha256-PDZWgnbo9qtCn1IvAKH/HrgdgFehBGJ4TBmE9Un8WHA=";
    };
  
-+  build-system = [ setuptools ];
-+
-   nativeCheckInputs = [ astunparse ];
+   build-system = [ setuptools ];
  
-   preCheck = "cd test";
+-  nativeCheckInputs = [ astunparse ];
++  nativeCheckInputs = [
++    unittestCheckHook
++    astunparse
++  ];
+ 
+-  preCheck = "cd test";
+-
+-  checkPhase = ''
+-    runHook preCheck
+-    python -m unittest
+-    runHook postCheck
+-  '';
++  unittestFlags = [ "--start-directory=test" ];
+ 
+   pythonImportsCheck = [ "frilouz" ];
+ 
+@@ -41,4 +39,4 @@ buildPythonPackage rec {
+     license = lib.licenses.bsd3;
+     maintainers = with lib.maintainers; [ cpcloud ];
+   };
+-}
++})
