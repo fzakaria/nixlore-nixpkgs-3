@@ -1,45 +1,51 @@
-From: "phanirithvij" <phanirithvij@users.noreply.github.com>
+From: "wahjava" <wahjava@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] dep-scan: 6.3.2 -> 7.0.0
-Date: Thu, 31 Dec 2026 13:45:59 +0000
-Message-ID: <609696.c8255674610@nixpkgs.nixlore.dev>
-In-Reply-To: <609696@nixpkgs.nixlore.dev>
-References: <609696@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] weechat: 4.10.6 -> 4.10.7
+Date: Thu, 31 Dec 2026 13:46:22 +0000
+Message-ID: <609837@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609696#issuecomment-8255674610
-X-GitHub-Login: phanirithvij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609837
+X-GitHub-Login: wahjava
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## [`npb`](https://github.com/samestep/npb/tree/v1.3.1) · b4899bf1e3e5e70595f1761ad5b057dca260c46a → 8a45fa99e79561026a5f7b7ddbb4b9491bad29f2
-```sh
-npb -s aarch64-darwin --base b4899bf1e3e5e70595f1761ad5b057dca260c46a --head 5f94d50ef45272ec58469993d51726cd9f976d7d --patch 5f94d50ef45272ec58469993d51726cd9f976d7d...8a45fa99e79561026a5f7b7ddbb4b9491bad29f2
-```
-Expand this for a legend of all symbols below.
-- ✅ = successfully built
-- ❌ = failed to build
-- 🚫 = dependency failed to build
-- ❔ = couldn't try to build
-- ⏩ = failed to evaluate
-- ➖ = doesn't exist
+Changes: https://github.com/weechat/weechat/releases/tag/v4.10.7
 
-### `aarch64-darwin`
+## Things done
 
-✅ → ➖ · 2 packages
-- `python314Packages.ds-reporting-lib`
-- `python315Packages.ds-reporting-lib`
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
 
-✅ → ✅ · 6 packages
-- `dep-scan`
-- `python314Packages.appthreat-vulnerability-db`
-- `python314Packages.ds-analysis-lib`
-- `python314Packages.ds-server-lib`
-- `python314Packages.ds-xbom-lib`
-- `python315Packages.ds-xbom-lib`
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-➖ → ✅ · 1 package
-- `dep-scan.tests.pytest`
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
-🚫 → ✅ · 1 package
-- `dep-scan.tests.scan`
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/609837
+base-commit: 0d7902c53cac62ab9f7fbe342325893432769e26
