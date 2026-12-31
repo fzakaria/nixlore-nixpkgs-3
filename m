@@ -1,50 +1,38 @@
-From: "Angel J" <78835633+iamanaws@users.noreply.github.com>
+From: "faukah" <fau@faukah.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] t3code: add procps on Linux and support extraPackages
-Date: Sat, 26 Dec 2026 02:55:45 +0000
-Message-ID: <607480.patch.2f2deaf36733@nixpkgs.nixlore.dev>
-In-Reply-To: <607480@nixpkgs.nixlore.dev>
-References: <607480@nixpkgs.nixlore.dev>
+Subject: [PATCH 001/100] trzsz-ssh: enable version check
+Date: Thu, 31 Dec 2026 11:24:19 +0000
+Message-ID: <609787.patch.ae68517bfb0f@nixpkgs.nixlore.dev>
+In-Reply-To: <609787@nixpkgs.nixlore.dev>
+References: <609787@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607480/commits/2f2deaf36733b087f6c5f20d74d838adbdd68228
-X-GitHub-Login: iamanaws
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609787/commits/ae68517bfb0fcd6f137878afebe432c815d0fa5a
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261231112419.2BPvFjv5T99lHN9-wn44whqieF852nEQrsEwRxi6BXc@z>
 
-Assisted-by: Codex (GPT-6.3-Astra)
+Signed-off-by: faukah <fau@faukah.com>
+Change-Id: Icd08740c6dcf40bc366734b0bc4bc94e6a6a6964
 ---
- pkgs/by-name/t3/t3code/package.nix | 6 +++++-
- 1 file changed, 5 insertions(+), 1 deletion(-)
+ pkgs/by-name/tr/trzsz-ssh/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/t3/t3code/package.nix b/pkgs/by-name/t3/t3code/package.nix
-index 6a3285caa862..7f6e7fce6102 100644
---- a/pkgs/by-name/t3/t3code/package.nix
-+++ b/pkgs/by-name/t3/t3code/package.nix
-@@ -6,6 +6,7 @@
-   cloudflared,
-   symlinkJoin,
-   makeBinaryWrapper,
-+  procps,
-   xdg-utils,
-   enableAzureDevOps ? false,
-   azure-cli,
-@@ -42,6 +43,7 @@
-   opencode,
-   enableResourceMonitor ? true,
-   enableTelemetry ? false,
-+  extraPackages ? [ ],
-   t3code-unwrapped ? callPackage ./unwrapped.nix { },
-   t3code-resource-monitor ? callPackage ./resource-monitor.nix { inherit t3code-unwrapped; },
- }:
-@@ -65,7 +67,9 @@ let
-     ++ lib.optionals enableGit [ git ]
-     ++ lib.optionals enableGitLab [ glab ]
-     ++ lib.optionals enableJujutsu [ jujutsu ]
--    ++ lib.optionals enableOpencode [ opencode ];
-+    ++ lib.optionals enableOpencode [ opencode ]
-+    ++ lib.optionals stdenv.hostPlatform.isLinux [ procps ]
-+    ++ extraPackages;
+diff --git a/pkgs/by-name/tr/trzsz-ssh/package.nix b/pkgs/by-name/tr/trzsz-ssh/package.nix
+index 7c0a99754d9c..3d9219a48ab6 100644
+--- a/pkgs/by-name/tr/trzsz-ssh/package.nix
++++ b/pkgs/by-name/tr/trzsz-ssh/package.nix
+@@ -27,9 +27,9 @@ buildGoModule (finalAttrs: {
+   # Allow tests to bind to localhost in the Darwin sandbox
+   __darwinAllowLocalNetworking = true;
  
-   wrapperArgs =
-     lib.optionals (runtimePackages != [ ]) [
+-  nativeCheckInputs = [
+-    versionCheckHook
+-  ];
++  doInstallCheck = true;
++  nativeInstallCheckInputs = [ versionCheckHook ];
++  versionCheckProgramArg = "-v";
+ 
+   passthru.updateScript = nix-update-script { };
+ 
