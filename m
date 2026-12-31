@@ -1,15 +1,17 @@
-From: "ungeskriptet" <ungeskriptet@users.noreply.github.com>
+From: "connor-grady" <connor-grady@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.odfdo: 3.27.3 -> 3.28.1
-Date: Thu, 31 Dec 2026 19:04:46 +0000
-Message-ID: <594693.c8263022203@nixpkgs.nixlore.dev>
-In-Reply-To: <594693@nixpkgs.nixlore.dev>
-References: <594693@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] unpackerr: 0.16.1 -> 1.1.1, nixos/unpackerr: configure via environment variables
+Date: Thu, 31 Dec 2026 19:07:04 +0000
+Message-ID: <581672.c8263070343@nixpkgs.nixlore.dev>
+In-Reply-To: <581672@nixpkgs.nixlore.dev>
+References: <581672@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594693#issuecomment-8263022203
-X-GitHub-Login: ungeskriptet
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581672#issuecomment-8263070343
+X-GitHub-Login: connor-grady
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+I agree with @tebriel that environment variable names shouldn't need validation any more. It made more sense to me when the code was doing translations, so it was less obvious what was valid vs. broken.
+
+I would lean against declaring `UN_WEBSERVER_LISTEN_ADDR` in the module though, since it can be configured in the webui, so always declaring it would remove that functionality for users. I only set `UN_CONFIG_FILE`/`UN_LOG_FILE`/`UN_WEBSERVER_LOG_FILE` because the `dataDir` and `logDir` options exist to coordinate them with the systemd service currently.
