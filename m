@@ -1,144 +1,27 @@
-From: "phanirithvij" <phanirithvij2000@gmail.com>
+From: "ddogfoodd" <ddogfoodd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 14/14] dep-scan: add fullTestSuite passthru.tests.pytest
-Date: Thu, 31 Dec 2026 09:48:59 +0000
-Message-ID: <609763.patch.aed3fa12c418@nixpkgs.nixlore.dev>
-In-Reply-To: <609763@nixpkgs.nixlore.dev>
-References: <609763@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] readest: 0.12.26 -> 0.12.36
+Date: Thu, 31 Dec 2026 09:50:14 +0000
+Message-ID: <609736.c8250568458@nixpkgs.nixlore.dev>
+In-Reply-To: <609736@nixpkgs.nixlore.dev>
+References: <609736@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609763/commits/aed3fa12c418d03e90d549b07300ef59356ab8e7
-X-GitHub-Login: phanirithvij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609736#issuecomment-8250568458
+X-GitHub-Login: ddogfoodd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: phanirithvij <phanirithvij2000@gmail.com>
----
- pkgs/by-name/de/dep-scan/package.nix | 55 ++++++++++++++++++++++------
- 1 file changed, 43 insertions(+), 12 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/de/dep-scan/package.nix b/pkgs/by-name/de/dep-scan/package.nix
-index 8d4607ac9891..3e54a9252a30 100644
---- a/pkgs/by-name/de/dep-scan/package.nix
-+++ b/pkgs/by-name/de/dep-scan/package.nix
-@@ -6,14 +6,24 @@
-   python3Packages,
-   writableTmpDirAsHomeHook,
-   cacert,
-+  cargo,
-   cdxgen,
-+  cdxgen-golem,
-+  dosai,
-+  dotnetCorePackages,
-+  edga,
-   gitMinimal,
-+  go,
-   jq,
-+  kosi,
-   oras,
-   perl,
-   runCommand,
-+  rusi,
-+  rustc,
-   versionCheckHook,
-   dep-scan,
-+  fullTestSuite ? false,
- }:
- 
- python3Packages.buildPythonApplication (finalAttrs: {
-@@ -64,12 +74,14 @@ python3Packages.buildPythonApplication (finalAttrs: {
-   ];
- 
-   optional-dependencies = with python3Packages; {
-+    ext = [ atom-tools ];
-     mcp = [ mcp ] ++ mcp.optional-dependencies.cli;
-   };
- 
-   nativeCheckInputs =
-     with python3Packages;
-     [
-+      atom-tools
-       cdxgen
-       gitMinimal
-       httpretty
-@@ -80,11 +92,33 @@ python3Packages.buildPythonApplication (finalAttrs: {
-       pytestCheckHook
-       writableTmpDirAsHomeHook
-     ]
--    ++ mcp.optional-dependencies.cli;
-+    ++ mcp.optional-dependencies.cli
-+    ++ lib.optionals fullTestSuite [
-+      cargo
-+      cdxgen-golem
-+      dosai
-+      dotnetCorePackages.sdk_11_0
-+      edga
-+      go
-+      kosi
-+      rusi
-+      rustc
-+    ];
- 
-   preCheck = ''
-     export PATH="$out/bin:$PATH"
-     export NO_COLOR=1
-+  ''
-+  + lib.optionalString fullTestSuite ''
-+    export GOLEM_CMD="${lib.getExe cdxgen-golem}"
-+    export GOCACHE="$TMPDIR/gocache"
-+    export GOPATH="$TMPDIR/gopath"
-+    # Keep GOFLAGS unset globally for test_golem_runner, but define it in
-+    # golem_env so xbom_lib.golem lets go use real-cve-app/vendor offline.
-+    substituteInPlace test/test_golem_integration.py \
-+      --replace-fail \
-+        'monkeypatch.setenv(golem_mod.GOLEM_BINARY_ENV, GOLEM_BIN)' \
-+        'monkeypatch.setenv(golem_mod.GOLEM_BINARY_ENV, GOLEM_BIN); monkeypatch.setenv("GOFLAGS", "")'
-   '';
- 
-   nativeInstallCheckInputs = [
-@@ -98,20 +132,16 @@ python3Packages.buildPythonApplication (finalAttrs: {
-   pythonImportsCheck = [ "depscan" ];
- 
-   # Heavy test suite (~20 min), moved to passthru.tests.pytest
--  doCheck = false;
-+  doCheck = fullTestSuite;
-+
-+  # test_v7_serve.py binds loopback sockets during pytest.
-+  __darwinAllowLocalNetworking = fullTestSuite;
- 
-   disabledTests = [
-     # Test is not present
-     "test_query_metadata2"
-     # AssertionError
-     "test_validate_remote_url_accepts_plain_public_url"
--    # Requires unpackaged atom-tools
--    "test_golem_package_join_names_the_package_and_the_grain"
--    "test_golem_package_on_a_flow_that_reaches_an_endpoint_answers_likely"
--    "test_golem_package_without_flows_answers_unknown_not_unreachable"
--    "test_golem_weakness_finding_reads_the_join_answer"
--    "test_rusi_function_join_states_the_grain"
--    "test_rusi_material_in_no_endpoint_closure_answers_unknown_with_callers"
-     # Requires optional blint >= 4.2.2
-     "test_blints_own_functions_mark_the_overlay_hit_as_a_package_version"
-     "test_why_states_the_suppressed_entries_and_the_rules_not_run"
-@@ -123,8 +153,9 @@ python3Packages.buildPythonApplication (finalAttrs: {
-     "test_every_fixture_is_checked_out_without_line_ending_conversion"
-     "test_every_command_of_a_guide_runs_and_says_what_the_page_quotes"
-     "test_a_block_that_changes_the_repository_fails_even_when_the_text_hides_it"
--    # Requires cdx-audit with --offline/--private-namespace/--time-budget-minutes; nixpkgs ships cdxgen 13.7.0 without cdx-audit
--    "test_the_three_values_stay_out_of_the_scan_directory"
-+    # Requires network access (queries live npm registry or crates.io via cargo/cdxgen)
-+    "test_private_namespace_produces_a_dependency_confusion_finding"
-+    "test_cdxgen_to_depscan_rustsec_app_end_to_end"
-   ];
- 
-   # depscan --src shiftleft/scan-slim -o containertests -t docker
-@@ -195,7 +226,7 @@ python3Packages.buildPythonApplication (finalAttrs: {
- 
-             touch $out
-           '';
--      pytest = dep-scan.overridePythonAttrs { doCheck = true; };
-+      pytest = dep-scan.override { fullTestSuite = true; };
-     };
-   };
- 
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 609736`
+Commit: `ed51fa092973704501dbb5b0b3b5447534d4d7f5`
+
+---
+### `x86_64-linux`
+
+  ✅ 1 package built:
+
+- readest
