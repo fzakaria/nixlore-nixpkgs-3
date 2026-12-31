@@ -1,32 +1,32 @@
 From: "Benjamin Sparks" <b.sparks@alugha.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 019/100] python3Packages.stripe: substituteInPlace -> pythonRelaxBuildSystem for flit_core
-Date: Thu, 31 Dec 2026 04:00:17 +0000
-Message-ID: <609704.patch.fb7e93ca76eb@nixpkgs.nixlore.dev>
+Subject: [PATCH 020/100] python3Packages.submitit: substituteInPlace -> pythonRelaxBuildSystem for flit_core
+Date: Thu, 31 Dec 2026 04:00:18 +0000
+Message-ID: <609704.patch.3fd6d6be91b8@nixpkgs.nixlore.dev>
 In-Reply-To: <609704@nixpkgs.nixlore.dev>
 References: <609704@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609704/commits/fb7e93ca76eb4b4300450f0a9b835bcf02190b4a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609704/commits/3fd6d6be91b8821b2f248c2fa4e23f99a809024d
 X-GitHub-Login: evanwporter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/stripe/default.nix | 5 +----
+ pkgs/development/python-modules/submitit/default.nix | 5 +----
  1 file changed, 1 insertion(+), 4 deletions(-)
 
-diff --git a/pkgs/development/python-modules/stripe/default.nix b/pkgs/development/python-modules/stripe/default.nix
-index 465112d60d5e..979a4b6652c6 100644
---- a/pkgs/development/python-modules/stripe/default.nix
-+++ b/pkgs/development/python-modules/stripe/default.nix
-@@ -19,10 +19,7 @@ buildPythonPackage rec {
-     hash = "sha256-7oe2lkGfTWWgY3wxWDk96KIgHegbWJYyQYUXcT5OyO0=";
+diff --git a/pkgs/development/python-modules/submitit/default.nix b/pkgs/development/python-modules/submitit/default.nix
+index da406bac42c5..e70bf4c93e91 100644
+--- a/pkgs/development/python-modules/submitit/default.nix
++++ b/pkgs/development/python-modules/submitit/default.nix
+@@ -28,10 +28,7 @@ buildPythonPackage (finalAttrs: {
+     hash = "sha256-Q/2mC7viLYl8fx7dtQueZqT191EbERZPfN0WkTS/U1w=";
    };
  
 -  postPatch = ''
 -    substituteInPlace pyproject.toml \
--      --replace-fail 'flit_core >=3.11, <4' flit_core
+-      --replace-fail 'flit_core >=3.2,<4' flit_core
 -  '';
 +  pythonRelaxBuildSystem = [ "flit_core" ];
  
