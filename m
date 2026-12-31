@@ -1,35 +1,52 @@
-From: "nulvox" <nulvox@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] linuxPackages.msi-ec: 0-unstable-2026-08-02 -> 0-unstable-2026-12-15
-Date: Thu, 31 Dec 2026 07:55:43 +0000
-Message-ID: <609733.c8248161209@nixpkgs.nixlore.dev>
-In-Reply-To: <609733@nixpkgs.nixlore.dev>
-References: <609733@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.requests-cache: 1.3.3 -> 1.4.0
+Date: Thu, 31 Dec 2026 13:29:45 +0000
+Message-ID: <609832@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609733#issuecomment-8248161209
-X-GitHub-Login: nulvox
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609832
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261231075543.K8vv7NpUX1WNEPXm8AJFqgCIs3R5umEvXScDsrmx5Ic@z>
+Message-ID: <20261231132945.BglOOuvRSH1WwkcZyzyxCzAhnAjiWukV38uIY_u6QxI@z>
 
-## `nixpkgs-review` result
+Changelog: https://github.com/requests-cache/requests-cache/blob/v1.4.0/HISTORY.md
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+## Things done
 
-Command: `nixpkgs-review pr 609733`
-Commit: `42f2755978cb814393403f1e08d29b10981a8007`
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-### `x86_64-linux`
-
-  ✅ 8 packages built:
-
-- linuxKernel.packages.linux_6_12.msi-ec
-- linuxKernel.packages.linux_7_3.msi-ec
-- linuxPackages_latest.msi-ec (linuxKernel.packages.linux_7_4.msi-ec)
-- linuxPackages_xanmod.msi-ec (linuxKernel.packages.linux_xanmod.msi-ec)
-- linuxPackages_xanmod_latest.msi-ec (linuxKernel.packages.linux_xanmod_latest.msi-ec, linuxPackages_xanmod_stable.msi-ec)
-- linuxPackages_zen.msi-ec (linuxKernel.packages.linux_zen.msi-ec)
-- linuxPackages.msi-ec (linuxKernel.packages.linux_6_18.msi-ec)
-- linuxKernel.packages.linux_6_6.msi-ec
+GitHub: https://github.com/NixOS/nixpkgs/pull/609832
+base-commit: 049a4a50666804cd3b0a86eb545b1ca8ce0150d7
