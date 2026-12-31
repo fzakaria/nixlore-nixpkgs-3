@@ -1,27 +1,27 @@
 From: "ninelore" <ninelore@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nightscout: init at 15.0.9, nixos/nightscout: init
-Date: Thu, 31 Dec 2026 11:32:21 +0000
-Message-ID: <609765.rc5108732020@nixpkgs.nixlore.dev>
-In-Reply-To: <609765.patch.20dc813f1abe@nixpkgs.nixlore.dev>
-References: <609765@nixpkgs.nixlore.dev> <609765.patch.20dc813f1abe@nixpkgs.nixlore.dev>
+Date: Thu, 31 Dec 2026 11:38:20 +0000
+Message-ID: <609765.rc5108769690@nixpkgs.nixlore.dev>
+In-Reply-To: <609765.patch.1088aaa4c88d@nixpkgs.nixlore.dev>
+References: <609765@nixpkgs.nixlore.dev> <609765.patch.1088aaa4c88d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609765#discussion_r5108732020
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609765#discussion_r5108769690
 X-GitHub-Login: ninelore
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ni/nightscout/update.sh b/pkgs/by-name/ni/nightscout/update.sh
-> @@ -0,0 +1,28 @@
-> +#!/usr/bin/env nix-shell
-> +#!nix-shell -i bash -p bash nodejs nix-update git curl jq
+> diff --git a/nixos/modules/services/web-apps/nightscout.nix b/nixos/modules/services/web-apps/nightscout.nix
+> @@ -0,0 +1,136 @@
+> [...]
+> +        Path to an environment file containing sensitive configuration such as `API_SECRET` and `MONGODB_URI`.
 > +
+> +        Values in this file override those specified in {option}`${opt.settings}`.
+> +      '';
+> +      example = "/run/secrets/nightscout.env";
+> +    };
+> +
+> +    settings = lib.mkOption {
 
-```suggestion
-
-set -euo pipefail
-
-```
-
-without this worst case the wrong data could be `rm -rf`'d
+nit: Maybe this should be called `environment`?
