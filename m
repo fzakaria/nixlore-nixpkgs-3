@@ -1,38 +1,47 @@
 From: "qbisicwate" <qbisicwate@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 25/27] opencv4: include iostream in all viz sources
-Date: Thu, 31 Dec 2026 01:46:49 +0000
-Message-ID: <609675.patch.b2efc378c5b4@nixpkgs.nixlore.dev>
+Subject: [PATCH 26/27] vtk: use bundled fast_float
+Date: Thu, 31 Dec 2026 01:46:50 +0000
+Message-ID: <609675.patch.2798e526b2fd@nixpkgs.nixlore.dev>
 In-Reply-To: <609675@nixpkgs.nixlore.dev>
 References: <609675@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609675/commits/b2efc378c5b4c4804b9c940083f6a099e64580a3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609675/commits/2798e526b2fda0721a00160ada2ca617b53f73a6
 X-GitHub-Login: qbisi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261231014649._VDiaitKYkJuM6aUuGCB65ESWhVbSv4SEQn59UstUs4@z>
 
-The vtkVizInteractorStyle fix did not cover widget.cpp and other viz sources, which also use std::cerr without including <iostream>. Add the include to the shared viz precompiled header.
+Restore the master workaround: fast-float 9.0.2 is incompatible with the version checked by VTK.
 ---
- pkgs/development/libraries/opencv/viz-vtk-9.6.patch | 10 ++++++++++
- 1 file changed, 10 insertions(+)
+ pkgs/by-name/vt/vtk/package.nix | 3 +--
+ 1 file changed, 1 insertion(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/opencv/viz-vtk-9.6.patch b/pkgs/development/libraries/opencv/viz-vtk-9.6.patch
-index b8b19d509cae..001419cd3a4a 100644
---- a/pkgs/development/libraries/opencv/viz-vtk-9.6.patch
-+++ b/pkgs/development/libraries/opencv/viz-vtk-9.6.patch
-@@ -1,3 +1,13 @@
-+--- a/opencv_contrib/viz/src/precomp.hpp
-++++ b/opencv_contrib/viz/src/precomp.hpp
-+@@ -46,6 +46,7 @@
-+ #ifndef __OPENCV_VIZ_PRECOMP_HPP__
-+ #define __OPENCV_VIZ_PRECOMP_HPP__
-+ 
-++#include <iostream>
-+ #include <map>
-+ #include <ctime>
-+ #include <list>
- --- a/opencv_contrib/viz/src/vtk/vtkVizInteractorStyle.cpp
- +++ b/opencv_contrib/viz/src/vtk/vtkVizInteractorStyle.cpp
- @@ -44,6 +44,7 @@
+diff --git a/pkgs/by-name/vt/vtk/package.nix b/pkgs/by-name/vt/vtk/package.nix
+index cae22251aff4..b05ef5bc9877 100644
+--- a/pkgs/by-name/vt/vtk/package.nix
++++ b/pkgs/by-name/vt/vtk/package.nix
+@@ -17,7 +17,6 @@
+   boost,
+   eigen,
+   verdict,
+-  fast-float,
+ 
+   # common data libraries
+   lz4,
+@@ -210,7 +209,6 @@ stdenv.mkDerivation (finalAttrs: {
+     eigen
+     boost
+     verdict
+-    fast-float
+     freetype
+     lz4
+     xz
+@@ -288,6 +286,7 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+     # use system packages if possible
+     (lib.cmakeBool "VTK_USE_EXTERNAL" true)
++    (lib.cmakeBool "VTK_MODULE_USE_EXTERNAL_VTK_fast_float" false) # required version incompatible
+     (lib.cmakeBool "VTK_MODULE_USE_EXTERNAL_VTK_vtkpegtl" false) # required version incompatible
+     (lib.cmakeBool "VTK_MODULE_USE_EXTERNAL_VTK_fides" false) # missing in nixpkgs
+     (lib.cmakeBool "VTK_MODULE_USE_EXTERNAL_VTK_ioss" false) # missing in nixpkgs
