@@ -1,19 +1,18 @@
-From: "crimeminister" <crimeminister@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] overturemaps: 2.2.0 -> 2.2.1
-Date: Thu, 31 Dec 2026 02:07:20 +0000
-Message-ID: <609681@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.setuptools-rust: 1.13.0 -> 1.14.0
+Date: Thu, 31 Dec 2026 02:11:40 +0000
+Message-ID: <609682@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609681
-X-GitHub-Login: crimeminister
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609682
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261231020720.krKRwlW5xZq5d9gK3hBd-PDTd13q64ZpCGl-d8374Y8@z>
 
-Use `disabledTestMarks = [ "integration" ]` instead of disabling all of `tests/test_changelog.py` and `tests/test_gers.py` so the new offline changelog unit tests run during `pytestCheckPhase`.
+Diff: https://github.com/PyO3/setuptools-rust/compare/v1.13.0...v1.14.0
 
-Changelog: https://github.com/OvertureMaps/overturemaps-py/compare/v2.2.0...v2.2.1
+Changelog: https://github.com/PyO3/setuptools-rust/releases/tag/v1.14.0
 
 ## Things done
 
@@ -24,7 +23,7 @@ Changelog: https://github.com/OvertureMaps/overturemaps-py/compare/v2.2.0...v2.2
   - [ ] aarch64-linux
   - [ ] aarch64-darwin
 - Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
   - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
   - [ ] [Package tests] at `passthru.tests`.
   - [ ] [NixOS tests] in [nixos/tests].
@@ -50,5 +49,5 @@ Changelog: https://github.com/OvertureMaps/overturemaps-py/compare/v2.2.0...v2.2
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/609681
-base-commit: bf27c55a6f78c2388059a7223c4899aa5f69bcda
+GitHub: https://github.com/NixOS/nixpkgs/pull/609682
+base-commit: 479226fb9235594ca190d1262e188bc41a953873
