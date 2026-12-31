@@ -1,52 +1,15 @@
-From: "vimlinuz" <vimlinuz@gmail.com>
+From: "xanderio" <xanderio@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] yaziPlugins.vague: init at 0-unstable-2026-07-23
-Date: Thu, 31 Dec 2026 12:05:53 +0000
-Message-ID: <609800.patch.674b54968115@nixpkgs.nixlore.dev>
-In-Reply-To: <609800@nixpkgs.nixlore.dev>
-References: <609800@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] insomnia: 13.3.1 -> 13.5.0
+Date: Thu, 31 Dec 2026 12:06:01 +0000
+Message-ID: <603658.merged.1798718761@nixpkgs.nixlore.dev>
+In-Reply-To: <603658@nixpkgs.nixlore.dev>
+References: <603658@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609800/commits/674b549681154c0bd3abf8188acc120d39171fdb
-X-GitHub-Login: vimlinuz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603658
+X-GitHub-Login: xanderio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Assisted-by: OpenAI Codex (GPT-6)
----
- .../by-name/ya/yazi/plugins/vague/default.nix | 26 +++++++++++++++++++
- 1 file changed, 26 insertions(+)
- create mode 100644 pkgs/by-name/ya/yazi/plugins/vague/default.nix
-
-diff --git a/pkgs/by-name/ya/yazi/plugins/vague/default.nix b/pkgs/by-name/ya/yazi/plugins/vague/default.nix
-new file mode 100644
-index 000000000000..3000f177c18e
---- /dev/null
-+++ b/pkgs/by-name/ya/yazi/plugins/vague/default.nix
-@@ -0,0 +1,26 @@
-+{
-+  lib,
-+  fetchFromGitHub,
-+  mkYaziPlugin,
-+}:
-+mkYaziPlugin {
-+  pname = "vague.yazi";
-+  version = "0-unstable-2026-07-23";
-+
-+  src = fetchFromGitHub {
-+    owner = "vague-theme";
-+    repo = "vague.yazi";
-+    rev = "b44fd1d80938e9bae3f7d9314bee27f075ffa260";
-+    hash = "sha256-+OtyTDX9z0+IhrLa7gMVdP6yb/aOHgmKombMMzfori4=";
-+  };
-+
-+  strictDeps = true;
-+  __structuredAttrs = true;
-+
-+  meta = {
-+    description = "Vague theme for Yazi";
-+    homepage = "https://github.com/vague-theme/vague.yazi";
-+    license = lib.licenses.mit;
-+    maintainers = [ lib.maintainers.vimlinuz ];
-+  };
-+}
+Merged into master as 80f079e21164dbff9eb1c056b1bab03cd860b058.
