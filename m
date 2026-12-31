@@ -1,35 +1,51 @@
-From: "Eric Wolf" <robo-eric@gmx.de>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mbuild: fix version mismatch
-Date: Thu, 31 Dec 2026 00:34:18 +0000
-Message-ID: <609640.patch.2f553c9af667@nixpkgs.nixlore.dev>
-In-Reply-To: <609640@nixpkgs.nixlore.dev>
-References: <609640@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] clarity-city: use installFonts
+Date: Thu, 31 Dec 2026 00:34:21 +0000
+Message-ID: <609641@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609640/commits/2f553c9af6675f276b442afdf390edf67dcc36dd
-X-GitHub-Login: Deric-W
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609641
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/mb/mbuild/package.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+## Things done
 
-diff --git a/pkgs/by-name/mb/mbuild/package.nix b/pkgs/by-name/mb/mbuild/package.nix
-index 3eede829950e..486b0e7ef816 100644
---- a/pkgs/by-name/mb/mbuild/package.nix
-+++ b/pkgs/by-name/mb/mbuild/package.nix
-@@ -19,6 +19,12 @@ python3Packages.buildPythonApplication (finalAttrs: {
- 
-   build-system = with python3Packages; [ setuptools ];
- 
-+  postPatch = ''
-+    # https://github.com/intelxed/mbuild/issues/66
-+    substituteInPlace setup.py \
-+      --replace-fail "version='0.2496'" "version='${finalAttrs.version}'"
-+  '';
-+
-   passthru.updateScript = gitUpdater { rev-prefix = "v"; };
- 
-   meta = {
+- https://github.com/NixOS/nixpkgs/issues/495640
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/609641
+base-commit: 01e48b64bf646583fa0dce322ba22aa6be966032
