@@ -1,31 +1,33 @@
 From: "Ricardo Steijn" <ricardo.steijn97@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] labwc: add ricarch97 as maintainer
-Date: Thu, 31 Dec 2026 01:49:09 +0000
-Message-ID: <609677.patch.60467ee5b4e8@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] swayfx-unwrapped: remove ricarch97 from maintainers
+Date: Thu, 31 Dec 2026 01:49:10 +0000
+Message-ID: <609677.patch.365e62d23fe4@nixpkgs.nixlore.dev>
 In-Reply-To: <609677@nixpkgs.nixlore.dev>
 References: <609677@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609677/commits/60467ee5b4e85673051e81c9b336248264fc1b95
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609677/commits/365e62d23fe4bf0706741a3d055cc46ecc8fc0f2
 X-GitHub-Login: RicArch97
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/la/labwc/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/by-name/sw/swayfx-unwrapped/package.nix | 4 +---
+ 1 file changed, 1 insertion(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/la/labwc/package.nix b/pkgs/by-name/la/labwc/package.nix
-index 7e1a05ee7620..0642634b609b 100644
---- a/pkgs/by-name/la/labwc/package.nix
-+++ b/pkgs/by-name/la/labwc/package.nix
-@@ -101,7 +101,7 @@ stdenv.mkDerivation (finalAttrs: {
-     changelog = "https://github.com/labwc/labwc/blob/master/NEWS.md";
-     license = lib.licenses.gpl2Plus;
-     mainProgram = "labwc";
--    maintainers = [ ];
-+    maintainers = with lib.maintainers; [ ricarch97 ];
-     inherit (wayland.meta) platforms;
-   };
- })
+diff --git a/pkgs/by-name/sw/swayfx-unwrapped/package.nix b/pkgs/by-name/sw/swayfx-unwrapped/package.nix
+index 2a1ceae9ccc8..2c2338599248 100644
+--- a/pkgs/by-name/sw/swayfx-unwrapped/package.nix
++++ b/pkgs/by-name/sw/swayfx-unwrapped/package.nix
+@@ -145,9 +145,7 @@ stdenv.mkDerivation (finalAttrs: {
+     homepage = finalAttrs.src.meta.homepage;
+     changelog = "${finalAttrs.src.meta.homepage}/releases/tag/${finalAttrs.version}";
+     license = lib.licenses.mit;
+-    maintainers = with lib.maintainers; [
+-      ricarch97
+-    ];
++    maintainers = [ ];
+     platforms = lib.platforms.linux;
+     mainProgram = "sway";
+ 
