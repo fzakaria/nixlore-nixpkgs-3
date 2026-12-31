@@ -1,17 +1,15 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/borgmatic: improved repository options
-Date: Thu, 31 Dec 2026 09:21:00 +0000
-Message-ID: <498026.r6572499026@nixpkgs.nixlore.dev>
-In-Reply-To: <498026@nixpkgs.nixlore.dev>
-References: <498026@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] {curl,libgit2}: build without libssh2 by default
+Date: Thu, 31 Dec 2026 09:21:24 +0000
+Message-ID: <609755.closed.1798708884@nixpkgs.nixlore.dev>
+In-Reply-To: <609755@nixpkgs.nixlore.dev>
+References: <609755@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498026#pullrequestreview-6572499026
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609755
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: kirillrdy <kirillrdy@users.noreply.github.com>
+Closed without merging.
