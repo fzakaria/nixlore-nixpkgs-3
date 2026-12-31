@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "sachin-sankar" <sachin-sankar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pylibmc: 1.6.3 -> 1.8.0
-Date: Thu, 31 Dec 2026 16:34:29 +0000
-Message-ID: <609700.reopened.1798734869@nixpkgs.nixlore.dev>
-In-Reply-To: <609700@nixpkgs.nixlore.dev>
-References: <609700@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] basedpyright: 1.40.2 -> 1.40.3
+Date: Thu, 31 Dec 2026 16:34:36 +0000
+Message-ID: <609329.c8259733070@nixpkgs.nixlore.dev>
+In-Reply-To: <609329@nixpkgs.nixlore.dev>
+References: <609329@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609700
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609329#issuecomment-8259733070
+X-GitHub-Login: sachin-sankar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+@NixOS/nixpkgs-merge-bot merge
