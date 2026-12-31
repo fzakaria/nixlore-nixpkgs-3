@@ -1,42 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "keenanweaver" <keenanweaver@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] go-judge: 1.14.2 -> 1.15.1
-Date: Thu, 31 Dec 2026 15:36:28 +0000
-Message-ID: <609869.patch.9cd18733c2d0@nixpkgs.nixlore.dev>
-In-Reply-To: <609869@nixpkgs.nixlore.dev>
-References: <609869@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] opengym: init at 1.4.7, nixos/opengym: init
+Date: Thu, 31 Dec 2026 15:36:40 +0000
+Message-ID: <566279.c8258386070@nixpkgs.nixlore.dev>
+In-Reply-To: <566279@nixpkgs.nixlore.dev>
+References: <566279@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609869/commits/9cd18733c2d0e2ef79c0793e5343c7e413e723a2
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566279#issuecomment-8258386070
+X-GitHub-Login: keenanweaver
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/go/go-judge/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/by-name/go/go-judge/package.nix b/pkgs/by-name/go/go-judge/package.nix
-index 631670ff5fd0..9ba904207aa1 100644
---- a/pkgs/by-name/go/go-judge/package.nix
-+++ b/pkgs/by-name/go/go-judge/package.nix
-@@ -6,16 +6,16 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "go-judge";
--  version = "1.14.2";
-+  version = "1.15.1";
- 
-   src = fetchFromGitHub {
-     owner = "criyle";
-     repo = "go-judge";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-69qYe7nhSWI9x2hScjuW7Meu6jsDoPF9pqM3I9CQq9Y=";
-+    hash = "sha256-Jr3dmn9Cjm2sT8Y4IjKSq2B4Lz5OXTtZkh4cV18TGJ8=";
-   };
- 
--  vendorHash = "sha256-/bJ6oEhsFWJmQublC+Bwy5267Rvhi6A/jW+2sTJTrFc=";
-+  vendorHash = "sha256-WemtEEFF3xJ4GXvDsy7xdV523UeHM4xl300K5azJl/Q=";
- 
-   tags = [
-     "nomsgpack"
+Please add a release note to 27.05
