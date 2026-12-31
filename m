@@ -1,15 +1,19 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] romm: 5.2.0 -> 5.3.1
-Date: Thu, 31 Dec 2026 11:55:22 +0000
-Message-ID: <568721.r6573799206@nixpkgs.nixlore.dev>
-In-Reply-To: <568721@nixpkgs.nixlore.dev>
-References: <568721@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] {curl,libgit2}: build without libssh2 by default
+Date: Thu, 31 Dec 2026 11:56:12 +0000
+Message-ID: <609755.r6573808450@nixpkgs.nixlore.dev>
+In-Reply-To: <609755@nixpkgs.nixlore.dev>
+References: <609755@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568721#pullrequestreview-6573799206
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609755#pullrequestreview-6573808450
+X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This need rebasing to account for https://github.com/NixOS/nixpkgs/commit/b43310fab7f5691ec11ddbed3adabc3abaa37372
+Approved.
+
+curl changes LGTM. I had the same diff sitting locally on my machine 😅
+
+Reviewed-by: Scrumplex <Scrumplex@users.noreply.github.com>
