@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dux-search: 2.2.1 -> 2.2.2
-Date: Thu, 31 Dec 2026 09:51:36 +0000
-Message-ID: <609616.c8250597435@nixpkgs.nixlore.dev>
-In-Reply-To: <609616@nixpkgs.nixlore.dev>
-References: <609616@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dux-calendar: 2.2.1 -> 2.2.2
+Date: Thu, 31 Dec 2026 09:51:37 +0000
+Message-ID: <609622.c8250597754@nixpkgs.nixlore.dev>
+In-Reply-To: <609622@nixpkgs.nixlore.dev>
+References: <609622@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609616#issuecomment-8250597435
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609622#issuecomment-8250597754
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
