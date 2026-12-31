@@ -1,16 +1,31 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "Sarah Clark" <seclark@nextquestion.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 071/100] libpq: fix cross-compilation (#607801)
-Date: Thu, 31 Dec 2026 11:25:29 +0000
-Message-ID: <609787.patch.f1404f9cf9e7@nixpkgs.nixlore.dev>
+Subject: [PATCH 072/100] python3Packages.pymongo: add maintainer sarahec
+Date: Thu, 31 Dec 2026 11:25:30 +0000
+Message-ID: <609787.patch.14b7ec0bccdb@nixpkgs.nixlore.dev>
 In-Reply-To: <609787@nixpkgs.nixlore.dev>
 References: <609787@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609787/commits/f1404f9cf9e70e785a1755eb5ceb3d6d9e0cb55c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609787/commits/14b7ec0bccdb06c1fe363059deefd3a90b334a23
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261231112529.FnMYrgx_0aRa-AiZsA-ZQil5q5_CVOUt0j_QCX-LFYA@z>
+Message-ID: <20261231112530.rW77I1EEEhDH1ZbD4DPhVlNIlZ1krymFSzVhQ-Irl2s@z>
 
-[nixlore: commit f1404f9cf9e70e785a1755eb5ceb3d6d9e0cb55c is a merge and has no patch of its own.]
+---
+ pkgs/development/python-modules/pymongo/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/development/python-modules/pymongo/default.nix b/pkgs/development/python-modules/pymongo/default.nix
+index b01cf58905c7..4ffdd08f8b1e 100644
+--- a/pkgs/development/python-modules/pymongo/default.nix
++++ b/pkgs/development/python-modules/pymongo/default.nix
+@@ -55,6 +55,6 @@ buildPythonPackage rec {
+     description = "Python driver for MongoDB";
+     homepage = "https://github.com/mongodb/mongo-python-driver";
+     license = lib.licenses.asl20;
+-    maintainers = [ ];
++    maintainers = with lib.maintainers; [ sarahec ];
+   };
+ }
