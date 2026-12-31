@@ -1,28 +1,17 @@
-From: "gaelj" <gaelj@users.noreply.github.com>
+From: "luuumine" <luuumine@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] opengym: init at 1.4.7, nixos/opengym: init
-Date: Wed, 23 Sep 2026 19:04:28 +0000
-Message-ID: <566279.rc4086206874@nixpkgs.nixlore.dev>
-In-Reply-To: <566279.patch.06235d6f3e0d@nixpkgs.nixlore.dev>
-References: <566279@nixpkgs.nixlore.dev> <566279.patch.06235d6f3e0d@nixpkgs.nixlore.dev>
+Date: Thu, 31 Dec 2026 15:46:04 +0000
+Message-ID: <566279.c8258608511@nixpkgs.nixlore.dev>
+In-Reply-To: <566279@nixpkgs.nixlore.dev>
+References: <566279@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566279#discussion_r4086206874
-X-GitHub-Login: gaelj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566279#issuecomment-8258608511
+X-GitHub-Login: luuumine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20260923190428.WTrSSg8NgurylpWZeF__MdyjIs_0qtDJOk1lD_a_x9o@z>
 
-> diff --git a/nixos/modules/services/web-apps/opengym.nix b/nixos/modules/services/web-apps/opengym.nix
-> @@ -0,0 +1,196 @@
-> [...]
-> +        DynamicUser = true;
-> +        ProtectSystem = "strict";
-> +        ProtectHome = true;
-> +        PrivateTmp = true;
-> +      };
-> +    };
-> +
-> +    services.caddy = lib.mkIf cfg.caddyIntegration.enable {
+> Please add a release note to 27.05
 
-Nice to provide caddy integration, would it be possible to add one for nginx as well ? (In my experience nginx is more common in nixpkgs)
+Thanks for noticing! I just added it.
