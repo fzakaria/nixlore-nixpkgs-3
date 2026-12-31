@@ -1,8 +1,8 @@
 From: "AnnoyingRain5" <AnnoyingRain5@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] _3beans: 0-unstable-2026-12-15 -> 0-unstable-2026-12-27
-Date: Thu, 31 Dec 2026 05:03:12 +0000
-Message-ID: <608890.closed.1798693392@nixpkgs.nixlore.dev>
+Date: Thu, 31 Dec 2026 05:03:17 +0000
+Message-ID: <608890.reopened.1798693397@nixpkgs.nixlore.dev>
 In-Reply-To: <608890@nixpkgs.nixlore.dev>
 References: <608890@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
