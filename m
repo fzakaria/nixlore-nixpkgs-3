@@ -1,44 +1,41 @@
 From: "Hythera" <87016780+Hythera@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] doxygen: add updateScript
-Date: Thu, 31 Dec 2026 13:27:39 +0000
-Message-ID: <609828.patch.62ba2e01006a@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] doxygen: 1.17.0 -> 1.19.0
+Date: Thu, 31 Dec 2026 13:27:40 +0000
+Message-ID: <609828.patch.c3ea47670906@nixpkgs.nixlore.dev>
 In-Reply-To: <609828@nixpkgs.nixlore.dev>
 References: <609828@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609828/commits/62ba2e01006af12e8d795aad7e01ca31aa64cdad
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609828/commits/c3ea47670906dbbe7373d2013e0d6af78292f179
 X-GitHub-Login: Hythera
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+changelog: https://www.doxygen.nl/manual/changelog.html#log_1_19_0
+
+diff: https://github.com/doxygen/doxygen/compare/Release_1_17_0...Release_1_19_0
 ---
- pkgs/by-name/do/doxygen/package.nix | 8 ++++++++
- 1 file changed, 8 insertions(+)
+ pkgs/by-name/do/doxygen/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/by-name/do/doxygen/package.nix b/pkgs/by-name/do/doxygen/package.nix
-index e89e9ab75f48..05ebd7a3f12f 100644
+index 05ebd7a3f12f..aec4f3271379 100644
 --- a/pkgs/by-name/do/doxygen/package.nix
 +++ b/pkgs/by-name/do/doxygen/package.nix
-@@ -12,6 +12,7 @@
-   spdlog,
-   fmt,
-   sqlite,
-+  nix-update-script,
- }:
+@@ -17,13 +17,13 @@
  
  stdenv.mkDerivation (finalAttrs: {
-@@ -81,6 +82,13 @@ stdenv.mkDerivation (finalAttrs: {
+   pname = "doxygen";
+-  version = "1.17.0";
++  version = "1.19.0";
  
-   __structuredAttrs = true;
+   src = fetchFromGitHub {
+     owner = "doxygen";
+     repo = "doxygen";
+     tag = "Release_${lib.replaceStrings [ "." ] [ "_" ] finalAttrs.version}";
+-    hash = "sha256-SSq/sFB9y2CFMeL58vgcHa2ulo+tPPUGT347ABoHoD4=";
++    hash = "sha256-VOrpTUmHJHHwVBxsuEqboSHG/2vquv7oZWVAMSLxvZg=";
+   };
  
-+  passthru.updateScript = nix-update-script {
-+    extraArgs = [
-+      "--version-regex"
-+      "Release_(\\d+)_(\\d+)_(\\d+)"
-+    ];
-+  };
-+
-   meta = {
-     license = lib.licenses.gpl2Plus;
-     homepage = "https://www.doxygen.nl";
+   # https://github.com/doxygen/doxygen/issues/10928#issuecomment-2179320509
