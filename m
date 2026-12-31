@@ -1,54 +1,43 @@
-From: "Stefan Frijters" <sfrijters@gmail.com>
+From: "Skye Soss" <skye@soss.website>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 001/100] libmemcached: add {cmake,pkg}ConfigModules and tests
-Date: Thu, 31 Dec 2026 11:24:19 +0000
-Message-ID: <609787.patch.c62d4ab8cbc8@nixpkgs.nixlore.dev>
+Subject: [PATCH 002/100] nixos/networkd: assert systemd build options
+Date: Thu, 31 Dec 2026 11:24:20 +0000
+Message-ID: <609787.patch.19a17b787185@nixpkgs.nixlore.dev>
 In-Reply-To: <609787@nixpkgs.nixlore.dev>
 References: <609787@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609787/commits/c62d4ab8cbc80901233cbc89a7aa47d19edac8cc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609787/commits/19a17b78718544e09888d93cdbd5623feb992f77
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/li/libmemcached/package.nix | 12 ++++++++++++
- 1 file changed, 12 insertions(+)
+ nixos/modules/system/boot/networkd.nix | 14 ++++++++++++++
+ 1 file changed, 14 insertions(+)
 
-diff --git a/pkgs/by-name/li/libmemcached/package.nix b/pkgs/by-name/li/libmemcached/package.nix
-index f38d2e938a88..23d2f39d2cf6 100644
---- a/pkgs/by-name/li/libmemcached/package.nix
-+++ b/pkgs/by-name/li/libmemcached/package.nix
-@@ -10,6 +10,7 @@
-   libevent,
-   ctestCheckHook,
-   memcached,
-+  testers,
- }:
- 
- stdenv.mkDerivation (finalAttrs: {
-@@ -60,6 +61,15 @@ stdenv.mkDerivation (finalAttrs: {
-     "memcached_regression_lp583031"
-   ];
- 
-+  passthru.tests = {
-+    pkg-config = testers.hasPkgConfigModules {
-+      package = finalAttrs.finalPackage;
-+    };
-+    cmake-config = testers.hasCmakeConfigModules {
-+      package = finalAttrs.finalPackage;
-+    };
-+  };
-+
-   __structuredAttrs = true;
- 
-   meta = {
-@@ -68,5 +78,7 @@ stdenv.mkDerivation (finalAttrs: {
-     description = "Open source C/C++ client library and tools for the memcached server";
-     license = lib.licenses.bsd3;
-     platforms = lib.platforms.linux ++ lib.platforms.darwin;
-+    pkgConfigModules = [ "libmemcached" ];
-+    cmakeConfigModules = [ "libmemcached" ];
+diff --git a/nixos/modules/system/boot/networkd.nix b/nixos/modules/system/boot/networkd.nix
+index e3cedb7bb2ed..00c1706c88b4 100644
+--- a/nixos/modules/system/boot/networkd.nix
++++ b/nixos/modules/system/boot/networkd.nix
+@@ -4358,6 +4358,20 @@ in
    };
- })
+ 
+   config = mkMerge [
++    {
++      assertions = [
++        {
++          assertion = config.systemd.network.enable -> config.systemd.package.withNetworkd;
++          message = "systemd.network.enable requires systemd.package to be built with withNetworkd.";
++        }
++        {
++          assertion =
++            config.boot.initrd.enable && config.boot.initrd.systemd.network.enable
++            -> config.boot.initrd.systemd.package.withNetworkd;
++          message = "boot.initrd.systemd.network.enable requires config.boot.initrd.systemd.package to be built with withNetworkd.";
++        }
++      ];
++    }
+     stage2Config
+     (mkIf config.boot.initrd.enable {
+       boot.initrd = stage1Config;
