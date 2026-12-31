@@ -1,15 +1,79 @@
-From: "ncfavier" <ncfavier@users.noreply.github.com>
+From: "Nia" <46850780+nyakase@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos-rebuild: don't resolve nixos-system when using flakes
-Date: Thu, 31 Dec 2026 13:03:54 +0000
-Message-ID: <609560.c8254745200@nixpkgs.nixlore.dev>
-In-Reply-To: <609560@nixpkgs.nixlore.dev>
-References: <609560@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] tetrio-desktop: use fetchzip for darwin
+Date: Thu, 31 Dec 2026 12:57:21 +0000
+Message-ID: <609806.patch.597cdce86e41@nixpkgs.nixlore.dev>
+In-Reply-To: <609806@nixpkgs.nixlore.dev>
+References: <609806@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609560#issuecomment-8254745200
-X-GitHub-Login: ncfavier
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609806/commits/597cdce86e4126b56640020b878dceccbc4463be
+X-GitHub-Login: nyakase
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Done.
+---
+ pkgs/by-name/te/tetrio-desktop/package.nix | 24 +++++++++++-----------
+ 1 file changed, 12 insertions(+), 12 deletions(-)
+
+diff --git a/pkgs/by-name/te/tetrio-desktop/package.nix b/pkgs/by-name/te/tetrio-desktop/package.nix
+index 9923f0bc34fa..d656083503ba 100644
+--- a/pkgs/by-name/te/tetrio-desktop/package.nix
++++ b/pkgs/by-name/te/tetrio-desktop/package.nix
+@@ -23,9 +23,11 @@ let
+       hash = "sha256-/PYQXtzcIdAdJGycrrRDSsNPmPHehOGdFY2YdVv02Lc=";
+       nativeBuildInputs = [ dpkg ];
+     };
+-    aarch64-darwin = fetchurl {
++    aarch64-darwin = fetchzip {
+       url = "https://tetr.io/about/desktop/builds/${version}/TETR.IO%20Setup%20arm64.dmg";
+-      hash = "sha256-muqL1GUM27XdPzeFpYfOjXvuD7V0i5RsIMcxb3nmwm8=";
++      hash = "sha256-pwE18m37v6jTkg738Yy2S2Fo4b6ThiCKS8SrE8zRwhI=";
++      nativeBuildInputs = [ _7zz ];
++      stripRoot = false;
+     };
+   };
+ in
+@@ -35,21 +37,15 @@ stdenv.mkDerivation {
+ 
+   src = srcs.${system} or (throw "Unsupported system: ${system}");
+ 
+-  nativeBuildInputs = lib.optionals (!isDarwin) [ makeWrapper ] ++ lib.optionals isDarwin [ _7zz ];
+-
+-  sourceRoot = lib.optionalString isDarwin "TETR.IO.app";
+-
+-  unpackPhase = lib.optionalString isDarwin ''
+-    7zz x $src
+-  '';
++  nativeBuildInputs = lib.optionals (!isDarwin) [ makeWrapper ];
+ 
+   installPhase =
+     if isDarwin then
+       ''
+         runHook preInstall
+ 
+-        mkdir -p "$out/Applications/TETR.IO.app"
+-        cp -R . "$out/Applications/TETR.IO.app"
++        mkdir -p "$out/Applications"
++        cp -R TETR.IO.app "$out/Applications"
+ 
+         ${lib.optionalString withTetrioPlus ''
+           cp ${tetrio-plus} "$out/Applications/TETR.IO.app/Contents/Resources/app.asar"
+@@ -95,12 +91,16 @@ stdenv.mkDerivation {
+       Play multiplayer games against friends and foes all over the world, or claim a spot on the leaderboards - the stacker future is yours!
+     '';
+     mainProgram = "tetrio";
++    mainDarwinApp = "TETR.IO.app";
+     maintainers = with lib.maintainers; [
+       huantian
+       anish
+       rozodru
+     ];
+-    platforms = [ "x86_64-linux" ] ++ lib.platforms.darwin;
++    platforms = [
++      "x86_64-linux"
++      "aarch64-darwin"
++    ];
+     sourceProvenance = [ lib.sourceTypes.binaryBytecode ];
+   };
+ }
