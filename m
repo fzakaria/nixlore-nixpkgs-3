@@ -1,22 +1,26 @@
-From: "herbetom" <herbetom@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] maintainers: drop mimame
-Date: Thu, 31 Dec 2026 18:16:05 +0000
-Message-ID: <609901.r6577359182@nixpkgs.nixlore.dev>
-In-Reply-To: <609901@nixpkgs.nixlore.dev>
-References: <609901@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] buildPythonPackage: allow setting metadata to check
+Date: Thu, 31 Dec 2026 18:16:07 +0000
+Message-ID: <609849.rc5111649372@nixpkgs.nixlore.dev>
+In-Reply-To: <609849.rc5111538936@nixpkgs.nixlore.dev>
+References: <609849@nixpkgs.nixlore.dev> <609849.rc5111538936@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609901#pullrequestreview-6577359182
-X-GitHub-Login: herbetom
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609849#discussion_r5111649372
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/interpreters/python/hooks/python-metadata-check-hook.sh b/pkgs/development/interpreters/python/hooks/python-metadata-check-hook.sh
+> @@ -13,9 +13,9 @@ pythonMetadataCheckPhase() {
+>      pythonMetadataCheckOutput=$python
+>    fi
+>    # shellcheck disable=SC2154
+> -  local derivationPname="$pname"
+> +  local derivationPname="${pythonMetadataCheckName:-"$pname"}"
+>    # shellcheck disable=SC2154
+> -  local derivationVersion="$version"
+> +  local derivationVersion="${pythonMetadataCheckVersion:-"$version"}"
 
-Thanks, change looks okay to me.
-
-Is there anything under what is becoming unmaintained where we also could consider dropping it? Like already archived leaf packages or maybe packages with not really other users or the like? (I haven't looked at it at all).
-If there are wrong assumptions in that regard we could ofc always revert when we have a new maintainer.
-
-Reviewed-by: herbetom <herbetom@users.noreply.github.com>
+We shouldn't encourage things that nobody should do.
