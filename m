@@ -1,24 +1,18 @@
-From: "tomfitzhenry" <tomfitzhenry@users.noreply.github.com>
+From: "appsforartists" <appsforartists@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] riemann-dash: remove
-Date: Thu, 31 Dec 2026 01:47:43 +0000
-Message-ID: <602646.r6568981186@nixpkgs.nixlore.dev>
+Date: Thu, 31 Dec 2026 02:22:40 +0000
+Message-ID: <602646.c8241725998@nixpkgs.nixlore.dev>
 In-Reply-To: <602646@nixpkgs.nixlore.dev>
 References: <602646@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602646#pullrequestreview-6568981186
-X-GitHub-Login: tomfitzhenry
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602646#issuecomment-8241725998
+X-GitHub-Login: appsforartists
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261231014743.ngaswZQ99ReuI_4RG8nkU0xi2Fnt-dayafXp52g4mEY@z>
+Message-ID: <20261231022240.3BrBb-K_iGMdC5CsBTXghOQknxVrgo8QIYWzajyy8-E@z>
 
-Changes requested.
+There hasn't been a tagged release in a literal decade.
 
-It feels risky to jump from a tagged release that depends on Sinatra 1.4 to an untagged main commit that depends on Sinatra 4? I'm not that familiar with Ruby though?
-
-Could we ask upstream to:
-* add `rackup` to riemann-dash.gemspec
-* tag a release
-
-That would also help avoid the awkward override that AFAIK breaks the bundlerUpdateScript.
+I'm not a Ruby dev either, but I'm not optimistic.
