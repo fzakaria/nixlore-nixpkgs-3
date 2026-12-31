@@ -1,12 +1,12 @@
 From: "Austin Horstman" <khaneliman12@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/10] vimPlugins.blink-ripgrep-nvim: 2.2.7 -> 2.2.9
-Date: Thu, 31 Dec 2026 10:26:31 +0000
-Message-ID: <609773.patch.86fb83737645@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/10] vimPlugins.crates-nvim: 0.7.1-unstable-2026-12-20 -> 0.8.0
+Date: Thu, 31 Dec 2026 10:26:32 +0000
+Message-ID: <609773.patch.3d64ed3597ae@nixpkgs.nixlore.dev>
 In-Reply-To: <609773@nixpkgs.nixlore.dev>
 References: <609773@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609773/commits/86fb837376452b9c8ad3a6a613f42be2bc9a86d8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609773/commits/3d64ed3597aeb9ff512dabc52f54070ff2d1c916
 X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,22 +17,22 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/applications/editors/vim/plugins/generated.nix b/pkgs/applications/editors/vim/plugins/generated.nix
-index d5de394c6254..630fadeebbec 100644
+index 630fadeebbec..2302a033b0e5 100644
 --- a/pkgs/applications/editors/vim/plugins/generated.nix
 +++ b/pkgs/applications/editors/vim/plugins/generated.nix
-@@ -2129,12 +2129,12 @@ final: prev: {
+@@ -4354,12 +4354,12 @@ final: prev: {
  
-   blink-ripgrep-nvim = buildVimPlugin {
-     pname = "blink-ripgrep.nvim";
--    version = "2.2.7";
-+    version = "2.2.9";
+   crates-nvim = buildVimPlugin {
+     pname = "crates.nvim";
+-    version = "0.7.1-unstable-2026-12-20";
++    version = "0.8.0";
      src = fetchFromGitHub {
-       owner = "mikavilpas";
-       repo = "blink-ripgrep.nvim";
--      tag = "v2.2.7";
--      hash = "sha256-YN3G91dmGGCqa7CGIVadftGscEcE3oIQzN6I3jnw2QQ=";
-+      tag = "v2.2.9";
-+      hash = "sha256-ZgIpDjdqRr9bupPA0JnMo33bdgxRbHOjME6BT4wY6xk=";
+       owner = "saecki";
+       repo = "crates.nvim";
+-      rev = "c5c50753e2b067b0a78eb96e6b3abccd960f7b8d";
+-      hash = "sha256-Eb6/iSZR7aj7rtwebkESiyjPAVl4fRvEDQDxLcoQGBg=";
++      tag = "v0.8.0";
++      hash = "sha256-KLgIULDEVCeWLtUfJv6jxxhwyVgLky8/tQ5YXPOIRSg=";
      };
-     meta.homepage = "https://github.com/mikavilpas/blink-ripgrep.nvim/";
+     meta.homepage = "https://github.com/saecki/crates.nvim/";
      meta.license = getLicenseFromSpdxId "MIT";
