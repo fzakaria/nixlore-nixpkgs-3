@@ -1,16 +1,32 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 077/100] ucc: 1.9.0 -> 1.10.0 (#606898)
-Date: Thu, 31 Dec 2026 11:25:35 +0000
-Message-ID: <609787.patch.8cf471307189@nixpkgs.nixlore.dev>
+Subject: [PATCH 078/100] libcaca: enable strictDeps
+Date: Thu, 31 Dec 2026 11:25:36 +0000
+Message-ID: <609787.patch.7152e37a08b7@nixpkgs.nixlore.dev>
 In-Reply-To: <609787@nixpkgs.nixlore.dev>
 References: <609787@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609787/commits/8cf47130718914e60395f3aac155677b2682833b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609787/commits/7152e37a08b75fd9815f5cd7af4722e35f84fc09
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261231112535.Y1xURSXJry4QmrdVNk8l0BmSGgMhcIMMvIKgc5zCTjs@z>
+Message-ID: <20261231112536.qKGEb0NiQgGkL2rFujbv1O4k6yKZk5hDH-B6jkCcS8Q@z>
 
-[nixlore: commit 8cf47130718914e60395f3aac155677b2682833b is a merge and has no patch of its own.]
+---
+ pkgs/by-name/li/libcaca/package.nix | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/pkgs/by-name/li/libcaca/package.nix b/pkgs/by-name/li/libcaca/package.nix
+index d233cdabfe87..aa87eaae3377 100644
+--- a/pkgs/by-name/li/libcaca/package.nix
++++ b/pkgs/by-name/li/libcaca/package.nix
+@@ -47,6 +47,8 @@ stdenv.mkDerivation (finalAttrs: {
+     libxext
+   ];
+ 
++  strictDeps = true;
++
+   outputs = [
+     "bin"
+     "dev"
