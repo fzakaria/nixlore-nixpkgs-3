@@ -1,17 +1,17 @@
-From: "booxter" <booxter@users.noreply.github.com>
+From: "Guelakais" <Guelakais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/snapper: rename cleanup interval, clean up hourly by default
-Date: Thu, 31 Dec 2026 18:35:37 +0000
-Message-ID: <609799.c8262409800@nixpkgs.nixlore.dev>
-In-Reply-To: <609799@nixpkgs.nixlore.dev>
-References: <609799@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] limusic: init at 1.5.0
+Date: Thu, 31 Dec 2026 18:36:14 +0000
+Message-ID: <602861.r6577505823@nixpkgs.nixlore.dev>
+In-Reply-To: <602861@nixpkgs.nixlore.dev>
+References: <602861@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609799#issuecomment-8262409800
-X-GitHub-Login: booxter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602861#pullrequestreview-6577505823
+X-GitHub-Login: Guelakais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I agree we should align with upstream but not with the rename or the description expansion. It's obvious that when machine is sleeping it won't do work.
+Approved.
 
-I suggest we do the 1h change and also add a release note for 27.05 to advertise it.
+Reviewed-by: Guelakais <Guelakais@users.noreply.github.com>
