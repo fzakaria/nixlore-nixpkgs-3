@@ -1,60 +1,65 @@
-From: "ppom" <38916722+ppom0@users.noreply.github.com>
+From: "phanirithvij" <phanirithvij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/slskd: avoid colliding ReadWritePaths / ReadOnlyPaths
-Date: Mon, 28 Dec 2026 16:39:21 +0000
-Message-ID: <608564.patch.b57170e35c3d@nixpkgs.nixlore.dev>
-In-Reply-To: <608564@nixpkgs.nixlore.dev>
-References: <608564@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/14] dep-scan: run full integration tests
+Date: Thu, 31 Dec 2026 09:48:45 +0000
+Message-ID: <609763@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608564/commits/b57170e35c3d00269cb7366ef0490070cbd40d1b
-X-GitHub-Login: ppom0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609763
+X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261231094845.5SLYc9SrFuCQ8GhBiNdy7DdfIs7z3_8AaIYiLAFd3aY@z>
 
-fixes #604215
+- **python3Packages.appthreat-vulnerability-db: 6.7.8 -> 7.0.12**
+- **dep-scan: 6.3.2 -> 7.0.0**
+- **python3Packages.ds-analysis-lib: fix build for 7.0.0**
+- **python3Packages.ds-server-lib: disable failing tests**
+- **python3Packages.ds-reporting-lib: remove**
+- **cdxgen: 13.7.0 -> 13.12.0**
+- **python3Packages.atom-tools: init at 1.1.0**
+- **cdxgen-golem: init at 4.7.2**
+- **rusi: init at 4.7.2**
+- **kosi: init at 4.7.2**
+- **dosai: init at 5.1.0**
+- **edga: init at 0.4.2**
+- **python3Packages.ds-analysis-lib: enable full test suite**
+- **dep-scan: add fullTestSuite passthru.tests.pytest**
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
 ---
- nixos/modules/services/web-apps/slskd.nix | 23 ++++++++++++++++-------
- 1 file changed, 16 insertions(+), 7 deletions(-)
-
-diff --git a/nixos/modules/services/web-apps/slskd.nix b/nixos/modules/services/web-apps/slskd.nix
-index 80bee5f3b992..6fc9b147131c 100644
---- a/nixos/modules/services/web-apps/slskd.nix
-+++ b/nixos/modules/services/web-apps/slskd.nix
-@@ -297,7 +297,20 @@ in
-         description = "A modern client-server application for the Soulseek file sharing network";
-         after = [ "network.target" ];
-         wantedBy = [ "multi-user.target" ];
--        serviceConfig = {
-+        serviceConfig = let
-+          rwPaths =
-+            (lib.optional (cfg.settings.directories.incomplete != null) cfg.settings.directories.incomplete)
-+            ++ (lib.optional (cfg.settings.directories.downloads != null) cfg.settings.directories.downloads);
-+          roPaths = builtins.filter
-+            # remove the directories that are also in the ReadWritePaths, because ReadOnlyPaths takes precedence
-+            (elt: !builtins.elem elt rwPaths)
-+            (map
-+              # remove the optional share name in square brackets at the start
-+              # ie. '[Music]/home/john.doe/Music'
-+              (d: builtins.head (builtins.match "[^/]*(/.+)" d))
-+              cfg.settings.shares.directories
-+            );
-+        in {
-           Type = "simple";
-           User = cfg.user;
-           Group = cfg.group;
-@@ -306,12 +319,8 @@ in
-           StateDirectory = "slskd"; # Creates /var/lib/slskd and manages permissions
-           ExecStart = "${cfg.package}/bin/slskd --app-dir /var/lib/slskd --config ${configurationYaml}";
-           Restart = "on-failure";
--          ReadOnlyPaths = map (
--            d: utils.escapeSystemdExecArg (builtins.head (builtins.match "[^/]*(/.+)" d))
--          ) cfg.settings.shares.directories;
--          ReadWritePaths =
--            (lib.optional (cfg.settings.directories.incomplete != null) cfg.settings.directories.incomplete)
--            ++ (lib.optional (cfg.settings.directories.downloads != null) cfg.settings.directories.downloads);
-+          ReadOnlyPaths = map utils.escapeSystemdExecArg roPaths;
-+          ReadWritePaths = map utils.escapeSystemdExecArg rwPaths;
-           LockPersonality = true;
-           NoNewPrivileges = true;
-           PrivateDevices = true;
+GitHub: https://github.com/NixOS/nixpkgs/pull/609763
+base-commit: 9e346042e360305cbb8f679bd25b9d014e457f8f
