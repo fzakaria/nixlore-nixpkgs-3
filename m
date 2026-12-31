@@ -1,17 +1,34 @@
-From: "delafthi" <delafthi@users.noreply.github.com>
+From: "attilaolah" <attilaolah@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] opencode-desktop: pin browser and office engine trust hashes on Linux
-Date: Thu, 31 Dec 2026 12:56:07 +0000
-Message-ID: <609798.r6574286052@nixpkgs.nixlore.dev>
-In-Reply-To: <609798@nixpkgs.nixlore.dev>
-References: <609798@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.fastmcp: disable broken test on darwin
+Date: Thu, 31 Dec 2026 12:57:10 +0000
+Message-ID: <609804.c8254597569@nixpkgs.nixlore.dev>
+In-Reply-To: <609804@nixpkgs.nixlore.dev>
+References: <609804@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609798#pullrequestreview-6574286052
-X-GitHub-Login: delafthi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609804#issuecomment-8254597569
+X-GitHub-Login: attilaolah
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+## `nixpkgs-review` result
 
-I would maybe keep the pins in a small `engine-pins.json` file and load them with `lib.importJSON`. Then an updater in `passthru.updateScript` that runs the script from `${opencode.src}` for `x86_64-linux` and `aarch64-linux` then updates the hashes with `jq`.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 609804`
+Commit: `1ecfaea2ac08f45409842e0ef978e79943bc255d`
+
+---
+### `aarch64-darwin`
+
+  ❌ 1 package failed to build:
+
+- hindsight-api-slim
+
+  ✅ 4 packages built:
+
+- mcp-clickhouse
+- mcp-nixos
+- pdf-mcp
+- powerview
