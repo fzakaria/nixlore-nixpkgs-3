@@ -1,47 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "keenanweaver" <keenanweaver@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] mistral-vibe: 3.2.9 -> 3.2.10
-Date: Thu, 31 Dec 2026 14:13:31 +0000
-Message-ID: <609792.c8256292160@nixpkgs.nixlore.dev>
-In-Reply-To: <609792@nixpkgs.nixlore.dev>
-References: <609792@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] universal-pokemon-randomizer-fvx: init at 1.6.3
+Date: Thu, 31 Dec 2026 14:13:39 +0000
+Message-ID: <598441.c8256295074@nixpkgs.nixlore.dev>
+In-Reply-To: <598441@nixpkgs.nixlore.dev>
+References: <598441@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609792#issuecomment-8256292160
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598441#issuecomment-8256295074
+X-GitHub-Login: keenanweaver
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 609792`
-Commit: `484c2105d6aaa09ca4e9abddae361918c4b31af1`
-
----
-### `x86_64-linux`
-
-  ✅ 3 packages built:
-
-- python314Packages.agent-client-protocol
-- mistral-vibe
-- python314Packages.mistralai-vibe-harness
-
----
-### `aarch64-linux`
-
-  ✅ 3 packages built:
-
-- python314Packages.agent-client-protocol
-- mistral-vibe
-- python314Packages.mistralai-vibe-harness
-
----
-### `aarch64-darwin`
-
-  ✅ 3 packages built:
-
-- python314Packages.agent-client-protocol
-- mistral-vibe
-- python314Packages.mistralai-vibe-harness
+You should probably look into creating an update script that handles all the dependencies for you. It looks like a burden to update. There are lots of 'update.sh' files in the repo that can provide guidance.
