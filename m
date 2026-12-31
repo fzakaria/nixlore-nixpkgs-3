@@ -1,24 +1,51 @@
-From: "Luvrok" <Luvrok@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] opencode-desktop: pin browser and office engine trust hashes on Linux
-Date: Thu, 31 Dec 2026 13:04:14 +0000
-Message-ID: <609798.c8254752672@nixpkgs.nixlore.dev>
-In-Reply-To: <609798@nixpkgs.nixlore.dev>
-References: <609798@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] essh: 0.4.1 -> 0.4.2
+Date: Thu, 31 Dec 2026 13:06:30 +0000
+Message-ID: <609813@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609798#issuecomment-8254752672
-X-GitHub-Login: Luvrok
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609813
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261231130414.JXgaydoXxbXjzbTYRhxLIwMCEt1d9XIwl7qjU3WXwc4@z>
 
-To the question above: they are bumped when upstream changes the engine versions:
+Changelog: https://github.com/matthart1983/essh/releases/tag/v0.4.2
 
-- `OPENCODE_BROWSER_ENGINE_TRUST` when `ENGINE_REVISION` in `packages/desktop/crates/browser-pane/src/installer.rs` changes;
-- `OPENCODE_BROWSER_CEF_TRUST` when the CEF version in `packages/desktop/apps/browser-engine/Cargo.lock` changes;
-- `OPENCODE_OFFICE_ENGINE_TRUST` when `OFFICE_ENGINE_REVISION` in `packages/desktop/features/office/src/engine/installer.rs` changes.
+## Things done
 
-None of these change on every release, only when the browser/office engines are rebuilt. The new versions are published in the two engine indexes, so an updater can pick up the values by running `.github/release/engine-feed.sh --resolve-linux-pins x64|arm64` from `${opencode.src}` (with `OPENCODE_CHANNEL=latest`) and writing them into the JSON.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
 
-About `engine-pins.json`, sounds good, I'll move the pins to `engine-pins.json` and add the updater.
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/609813
+base-commit: b4899bf1e3e5e70595f1761ad5b057dca260c46a
