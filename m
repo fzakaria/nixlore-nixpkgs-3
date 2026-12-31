@@ -1,18 +1,19 @@
-From: "Lukezi104" <Lukezi104@users.noreply.github.com>
+From: "philipmw" <philipmw@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rime-wanxiang: split variants, -> 18.4.3
-Date: Mon, 28 Dec 2026 18:44:24 +0000
-Message-ID: <601278.c8160610899@nixpkgs.nixlore.dev>
-In-Reply-To: <601278@nixpkgs.nixlore.dev>
-References: <601278@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bisq1: 1.10.10 -> 1.10.13
+Date: Thu, 31 Dec 2026 06:44:19 +0000
+Message-ID: <594509.rc5106801182@nixpkgs.nixlore.dev>
+In-Reply-To: <594509.rc5051688001@nixpkgs.nixlore.dev>
+References: <594509@nixpkgs.nixlore.dev> <594509.rc5051688001@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601278#issuecomment-8160610899
-X-GitHub-Login: Lukezi104
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594509#discussion_r5106801182
+X-GitHub-Login: philipmw
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261228184424.Rvow5ExpE0fdFe5t1SWl_w1ucmrS0vqIohmynyD1n4g@z>
 
-Tested `de8d6cb` (the default `base` variant) with `fcitx5-rime` on NixOS 26.11, and confirmed it fixes #598597 — both emoji candidates and Simplified → Traditional (通繁/港繁/臺繁) conversion work as expected.
+> diff --git a/pkgs/by-name/bi/bisq1/package.nix b/pkgs/by-name/bi/bisq1/package.nix
 
-Sorry to bother you, @rc-zb — it seems this PR currently has a merge conflict with `master`. Would you mind rebasing it so this can move forward whenever you have time?
+ Thanks for raising this. I rebased onto recent master since those comments; on the current tree `zulu21.override { enableJavaFX = true; }` still selects the fx build (21.0.13.0.3), while plain zulu21 is 21.0.13.1, so the fx artifact is still behind on the security patch.
+
+I’d rather not mix a zulu update into this bisq1 PR, so I’ll keep the override unchanged here and wait for #607526 to merge, then rebase this PR and verify it picks up 21.54.201 / 21.0.13.1. (If that PR stalls, we can test removing the override in a follow-up, since Bisq bundles its own JavaFX jars, but I’d keep the runtime behavior unchanged in this PR.)
