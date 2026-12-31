@@ -1,37 +1,16 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 031/100] kmod: 34.2 -> 34.4
-Date: Thu, 31 Dec 2026 11:24:49 +0000
-Message-ID: <609787.patch.eb70795c13ae@nixpkgs.nixlore.dev>
+Subject: [PATCH 032/100] libx11: enableParallelBuilding = true (#606648)
+Date: Thu, 31 Dec 2026 11:24:50 +0000
+Message-ID: <609787.patch.b7255ab3d06f@nixpkgs.nixlore.dev>
 In-Reply-To: <609787@nixpkgs.nixlore.dev>
 References: <609787@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609787/commits/eb70795c13ae2a2094e678069b61d5a0c21f4fce
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609787/commits/b7255ab3d06f83cf4f57309bf51ac5d9af03d574
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261231112449.xZCbzXrV4oOouwRliRW0V-L9puY7k3IAoRIAcKVHFaM@z>
+Message-ID: <20261231112450.RQuav4TdRWSTJg6APjGKc0L3ephogkaWTjEvnVPQJq8@z>
 
----
- pkgs/os-specific/linux/kmod/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/os-specific/linux/kmod/default.nix b/pkgs/os-specific/linux/kmod/default.nix
-index 8cbf1f9ded68..27e08cc57d05 100644
---- a/pkgs/os-specific/linux/kmod/default.nix
-+++ b/pkgs/os-specific/linux/kmod/default.nix
-@@ -27,11 +27,11 @@ let
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "kmod";
--  version = "34.2";
-+  version = "34.4";
- 
-   src = fetchzip {
-     url = "https://git.kernel.org/pub/scm/utils/kernel/kmod/kmod.git/snapshot/kmod-${finalAttrs.version}.tar.gz";
--    hash = "sha256-+fSM9ver+Yg9YbKuqiheKbqkLaZBPRuu0dey6gXQHyE=";
-+    hash = "sha256-9tHQMXFDDQJDbi9T6x1VaOZqVdeTNxMs3bHQdkFWjfc=";
-   };
- 
-   outputs = [
+[nixlore: commit b7255ab3d06f83cf4f57309bf51ac5d9af03d574 is a merge and has no patch of its own.]
