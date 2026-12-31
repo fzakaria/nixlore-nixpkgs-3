@@ -1,32 +1,15 @@
-From: "Sigmanificient" <edhyjox@gmail.com>
+From: "evanwporter" <evanwporter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 36/74] clarity-city: set __structuredAttrs, strictDeps
-Date: Thu, 31 Dec 2026 04:00:34 +0000
-Message-ID: <609704.patch.eebd5bdb9653@nixpkgs.nixlore.dev>
+Subject: [PATCH 37/74] libatomic_ops: 7.10.0 -> 7.10.2 (#609051)
+Date: Thu, 31 Dec 2026 04:00:35 +0000
+Message-ID: <609704.patch.4cd8bc23a113@nixpkgs.nixlore.dev>
 In-Reply-To: <609704@nixpkgs.nixlore.dev>
 References: <609704@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609704/commits/eebd5bdb965347a54f4a0713257a78a88f9020fc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609704/commits/4cd8bc23a113a85c022ce05aa77ac9dc062d56d1
 X-GitHub-Login: evanwporter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/cl/clarity-city/package.nix | 3 +++
- 1 file changed, 3 insertions(+)
-
-diff --git a/pkgs/by-name/cl/clarity-city/package.nix b/pkgs/by-name/cl/clarity-city/package.nix
-index faf602078ac7..f6b4f9952c07 100644
---- a/pkgs/by-name/cl/clarity-city/package.nix
-+++ b/pkgs/by-name/cl/clarity-city/package.nix
-@@ -9,6 +9,9 @@ stdenvNoCC.mkDerivation (finalAttrs: {
-   pname = "clarity-city";
-   version = "1.0.0";
- 
-+  __structuredAttrs = true;
-+  strictDeps = true;
-+
-   outputs = [
-     "out"
-     "webfont"
+[nixlore: commit 4cd8bc23a113a85c022ce05aa77ac9dc062d56d1 is a merge and has no patch of its own.]
