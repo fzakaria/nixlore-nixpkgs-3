@@ -1,48 +1,40 @@
 From: "Sarah Clark" <seclark@nextquestion.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 088/100] python3Packages.pymongo: migrate to github
-Date: Thu, 31 Dec 2026 11:25:46 +0000
-Message-ID: <609787.patch.2c3601666d37@nixpkgs.nixlore.dev>
+Subject: [PATCH 089/100] python3Packages.pymongo: 4.19.0 -> 4.20.3
+Date: Thu, 31 Dec 2026 11:25:47 +0000
+Message-ID: <609787.patch.9981a1e1327e@nixpkgs.nixlore.dev>
 In-Reply-To: <609787@nixpkgs.nixlore.dev>
 References: <609787@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609787/commits/2c3601666d377b8adb0bc78b49374a409221fa25
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609787/commits/9981a1e1327e9cfa0e7a493aeb2c6407370722e7
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261231112546.G1rXY8zplBispVVsRLnAtPlGCsDSf6H5xDDG5BjMNXs@z>
+Message-ID: <20261231112547.PzecdLbqr3Fr9ZliJucja_mRCksydbYE7s1pFuk1PS0@z>
 
 ---
- pkgs/development/python-modules/pymongo/default.nix | 11 ++++++-----
- 1 file changed, 6 insertions(+), 5 deletions(-)
+ pkgs/development/python-modules/pymongo/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/development/python-modules/pymongo/default.nix b/pkgs/development/python-modules/pymongo/default.nix
-index 2c7d67fc6d2e..99dbffa4c6bd 100644
+index 99dbffa4c6bd..872a09db9dfa 100644
 --- a/pkgs/development/python-modules/pymongo/default.nix
 +++ b/pkgs/development/python-modules/pymongo/default.nix
-@@ -1,7 +1,7 @@
- {
-   lib,
-   buildPythonPackage,
--  fetchPypi,
-+  fetchFromGitHub,
-   hatchling,
-   hatch-requirements-txt,
-   setuptools,
-@@ -21,10 +21,11 @@ buildPythonPackage (finalAttrs: {
-   version = "4.19.0";
+@@ -18,14 +18,14 @@
+ 
+ buildPythonPackage (finalAttrs: {
+   pname = "pymongo";
+-  version = "4.19.0";
++  version = "4.20.3";
    pyproject = true;
  
--  src = fetchPypi {
--    inherit (finalAttrs) version;
--    pname = "pymongo";
--    hash = "sha256-PFEN08XZs5LTszu10qWUdYrP6PAm/KZUJT+UfOCvnUA=";
-+  src = fetchFromGitHub {
-+    owner = "mongodb";
-+    repo = "mongo-python-driver";
-+    tag = finalAttrs.version;
-+    hash = "sha256-erWtO+2/lNUgAkvcXzZ7vhtdrMGyrKad0wk0TQZ8I74=";
+   src = fetchFromGitHub {
+     owner = "mongodb";
+     repo = "mongo-python-driver";
+     tag = finalAttrs.version;
+-    hash = "sha256-erWtO+2/lNUgAkvcXzZ7vhtdrMGyrKad0wk0TQZ8I74=";
++    hash = "sha256-fttOJrCCawkGTMFujNxW/Jf5kUcCGUMHcUVBpneg9L4=";
    };
  
    build-system = [
