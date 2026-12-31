@@ -1,38 +1,47 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.venstarcolortouch: 0.22 -> 0.23
-Date: Thu, 31 Dec 2026 21:36:30 +0000
-Message-ID: <609966.patch.64892d9d5939@nixpkgs.nixlore.dev>
-In-Reply-To: <609966@nixpkgs.nixlore.dev>
-References: <609966@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.fasm: init at 0.0.2-unstable-2023-10-09; prjxray: init at 0.9.2
+Date: Thu, 31 Dec 2026 21:36:57 +0000
+Message-ID: <590687.c8266011324@nixpkgs.nixlore.dev>
+In-Reply-To: <590687@nixpkgs.nixlore.dev>
+References: <590687@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609966/commits/64892d9d593936ed8b41b0de8f1dec2be527c6d1
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590687#issuecomment-8266011324
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/venstarcolortouch/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/venstarcolortouch/default.nix b/pkgs/development/python-modules/venstarcolortouch/default.nix
-index 0f0b1fac84d8..ae6be6c9ef15 100644
---- a/pkgs/development/python-modules/venstarcolortouch/default.nix
-+++ b/pkgs/development/python-modules/venstarcolortouch/default.nix
-@@ -8,13 +8,13 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "venstarcolortouch";
--  version = "0.22";
-+  version = "0.23";
-   pyproject = true;
- 
-   src = fetchPypi {
-     pname = "venstarcolortouch";
-     inherit (finalAttrs) version;
--    hash = "sha256-R9BJmZcseYlFLcoDUxfH3M0FO5GVsDtw7smK2dmLlNo=";
-+    hash = "sha256-zh8dGMasUq/w4uUgrGeh2dbf/NW8N60McDLkpAk8/Ko=";
-   };
- 
-   build-system = [ setuptools ];
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`bfa707b`](https://github.com/Defelo/nixpkgs-review-gha/commit/bfa707b6886559a5de1a37f382be1963e1d22ad8))
+
+Command: `nixpkgs-review pr 590687`
+Commit: [`600c9dc578b7b4a61cca922e616c1e709c7ced4f`](https://github.com/NixOS/nixpkgs/commit/600c9dc578b7b4a61cca922e616c1e709c7ced4f) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/600c9dc578b7b4a61cca922e616c1e709c7ced4f..pull/590687/head))
+Merge: [`21c7e0addf2137b051cf25dba3f05c11d841023d`](https://github.com/NixOS/nixpkgs/commit/21c7e0addf2137b051cf25dba3f05c11d841023d)
+
+Triggered by @gonsolo (2041764)
+Logs: https://github.com/gonsolo/nixpkgs-review-gha/actions/runs/53041333666/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: 3 packages built:
+
+- python315Packages.fasm
+- python314Packages.fasm
+- prjxray
+
+---
+### `aarch64-linux`
+:white_check_mark: 3 packages built:
+
+- python314Packages.fasm
+- prjxray
+- python315Packages.fasm
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:white_check_mark: 2 packages built:
+
+- python314Packages.fasm
+- python315Packages.fasm
