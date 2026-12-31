@@ -1,28 +1,35 @@
-From: "weriomat" <weriomat@users.noreply.github.com>
+From: "kaayzouee" <kaayzouee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] prometheus-dnssec-exporter: update to 0.2.0, modernize, add weriomat to maintainers
-Date: Thu, 31 Dec 2026 10:00:52 +0000
-Message-ID: <609743.c8250794622@nixpkgs.nixlore.dev>
-In-Reply-To: <609743@nixpkgs.nixlore.dev>
-References: <609743@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] misterdownloadmanager: init at 0.6.1
+Date: Thu, 31 Dec 2026 13:26:42 +0000
+Message-ID: <607250.rc5109511538@nixpkgs.nixlore.dev>
+In-Reply-To: <607250.patch.665936288097@nixpkgs.nixlore.dev>
+References: <607250@nixpkgs.nixlore.dev> <607250.patch.665936288097@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609743#issuecomment-8250794622
-X-GitHub-Login: weriomat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607250#discussion_r5109511538
+X-GitHub-Login: kaayzouee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261231100052.g65xpHqXWxKX6i5s8aPED_KMceb_nkPjnv3Lx_v-vN8@z>
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/mi/misterdownloadmanager/package.nix b/pkgs/by-name/mi/misterdownloadmanager/package.nix
+> @@ -0,0 +1,201 @@
+> [...]
+> +      --replace-fail '    std::env::var_os("APPIMAGE")
+> +            .map(PathBuf::from)
+> +            .or_else(|| std::env::current_exe().ok().map(present))' \
+> +        '    std::env::var_os("MDM_PROGRAM")
+> +            .map(PathBuf::from)
+> +            .or_else(|| std::env::var_os("APPIMAGE").map(PathBuf::from))
+> +            .or_else(|| std::env::current_exe().ok().map(present))'
+> +  '';
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 609743`
-Commit: `30cbcf35a6613b1dc83f2bc69a856c53a2256d9f`
-
----
-### `aarch64-linux`
-
-  ✅ 1 package built:
-
-- prometheus-dnssec-exporter
+Would be a good idea to turn this into `.patch` files
+For example:
+```nix
+patches = [
+  ./disable-self-update.patch
+  ./use-system-helpers.patch
+  ./fix-autostart-path.patch
+];
+```
