@@ -1,61 +1,32 @@
 From: "lennart" <lennart@cope.cool>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 078/100] nixos/tests: add test for journald namespaces
-Date: Thu, 31 Dec 2026 11:25:36 +0000
-Message-ID: <609787.patch.8785d5cc3f6f@nixpkgs.nixlore.dev>
+Subject: [PATCH 079/100] nixos/release-notes: add entry for new services.journald.namespaces
+Date: Thu, 31 Dec 2026 11:25:37 +0000
+Message-ID: <609787.patch.5363790bf471@nixpkgs.nixlore.dev>
 In-Reply-To: <609787@nixpkgs.nixlore.dev>
 References: <609787@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609787/commits/8785d5cc3f6f85a9333b59ff4b95cf7422c19c82
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609787/commits/5363790bf4713189971ffd71f966e467365bdd2a
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261231112536.bkV5k8FiH0Qgcb2aPubYC7_Hsd70u4E2oPDTDkTpfwQ@z>
+Message-ID: <20261231112537.2VOxZdJHM1BKByV6us2rAWTjHXwxGnNmxFe48GREeJc@z>
 
-Assisted-by: Claude (claude-opus-5-5)
 ---
- nixos/tests/systemd-journal.nix | 23 +++++++++++++++++++++++
- 1 file changed, 23 insertions(+)
+ nixos/doc/manual/release-notes/rl-2705.section.md | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/nixos/tests/systemd-journal.nix b/nixos/tests/systemd-journal.nix
-index 38b86b82948c..db21b65e1987 100644
---- a/nixos/tests/systemd-journal.nix
-+++ b/nixos/tests/systemd-journal.nix
-@@ -18,6 +18,16 @@
-     services.journald.settings.Journal.Audit = lib.mkDefault true;
-     security.audit.enable = true;
-   };
-+  nodes.namespaced = {
-+    services.journald.namespaces.namespace-test.settings.Journal.Storage = "volatile";
-+    systemd.services.log-for-namespace-test = {
-+      serviceConfig = {
-+        Type = "oneshot";
-+        LogNamespace = "namespace-test";
-+        ExecStart = "${pkgs.coreutils}/bin/echo hello-from-namespace-test";
-+      };
-+    };
-+  };
-   nodes.containerCheck = {
-     containers.c1 = {
-       autoStart = true;
-@@ -56,6 +66,19 @@
-       journaldAudit.fail("grep 'unit=systemd-journald' /var/log/audit/audit.log")
+diff --git a/nixos/doc/manual/release-notes/rl-2705.section.md b/nixos/doc/manual/release-notes/rl-2705.section.md
+index 44930832e93f..cdf43e53429e 100644
+--- a/nixos/doc/manual/release-notes/rl-2705.section.md
++++ b/nixos/doc/manual/release-notes/rl-2705.section.md
+@@ -140,6 +140,8 @@
  
+ - `services.openssh` now generates an ECDSA NIST P-384 host key at {file}`/etc/ssh/ssh_host_ecdsa_nistp384_key` by default.
  
-+    with subtest("journal namespaces"):
-+      namespaced.wait_for_unit("multi-user.target")
-+      namespaced.succeed("grep -Fx 'Storage=volatile' /etc/systemd/journald@namespace-test.conf")
-+      namespaced.systemctl("start log-for-namespace-test.service")
-+      namespaced.wait_until_succeeds("journalctl --namespace=namespace-test --grep=hello-from-namespace-test")
-+      namespaced.succeed("systemctl is-active systemd-journald@namespace-test.service")
-+      # volatile storage lands under /run, not /var
-+      namespaced.succeed("find /run/log/journal/$(cat /etc/machine-id).namespace-test -name '*.journal' | grep -q .")
-+      namespaced.fail("find /var/log/journal/$(cat /etc/machine-id).namespace-test -name '*.journal' | grep -q .")
-+      # the default namespace must not see it
-+      namespaced.fail("journalctl --grep=hello-from-namespace-test")
++- [`services.journald.namespaces`](#opt-services.journald.namespaces) now allows declaring namespaces. Group services to a namespace by assigning them with `serviceConfig.LogNamespace`. This allows setting custom configuration options per namespace (e.g. for data retention).
 +
-+
-     with subtest("container systemd-journald-audit not running"):
-       containerCheck.wait_for_unit("multi-user.target");
-       containerCheck.wait_until_succeeds("systemctl -M c1 is-active default.target");
+ - `services.hister` was renamed to `services.nogon`, existing data at `/var/lib/hister` should continue working till nixos 27.11.
+ 
+ - GARM can be configured declaratively with [services.garm.provision](#opt-services.garm.provision.enable), which applies its admin user, credentials, repositories, pools and scale sets with [garm-reconcile](https://github.com/katexochen/garm-reconcile).
