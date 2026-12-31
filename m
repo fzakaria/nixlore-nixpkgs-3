@@ -1,38 +1,24 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] scopehal-apps: darwin build fix
-Date: Thu, 31 Dec 2026 19:56:01 +0000
-Message-ID: <609931.c8264063001@nixpkgs.nixlore.dev>
-In-Reply-To: <609931@nixpkgs.nixlore.dev>
-References: <609931@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] haskellPackages: unbreak pcre-light, postgresql-simple-interval, one-time-password
+Date: Thu, 31 Dec 2026 19:57:07 +0000
+Message-ID: <609932.r6578242668@nixpkgs.nixlore.dev>
+In-Reply-To: <609932@nixpkgs.nixlore.dev>
+References: <609932@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609931#issuecomment-8264063001
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609932#pullrequestreview-6578242668
+X-GitHub-Login: nixpkgs-branch-check
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+Changes requested.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`8e518bc`](https://github.com/Defelo/nixpkgs-review-gha/commit/8e518bcdad177537b572b2450ea2e67df0dc24f4))
-
-Command: `nixpkgs-review pr 609931`
-Commit: [`09b504ec012dcec9d7b8a8057a428f8c013dcefd`](https://github.com/NixOS/nixpkgs/commit/09b504ec012dcec9d7b8a8057a428f8c013dcefd) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/09b504ec012dcec9d7b8a8057a428f8c013dcefd..pull/609931/head))
-Merge: [`676c81b618073b0e76a1bd13435534872899e95d`](https://github.com/NixOS/nixpkgs/commit/676c81b618073b0e76a1bd13435534872899e95d)
-
-Triggered by @karstx (498906)
-Logs: https://github.com/karstx/nixpkgs-review-gha/actions/runs/53028029727/attempts/1
-
----
-### `x86_64-linux`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-linux`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-:white_check_mark: 1 package built:
-
-- scopehal-apps
+The PR's base branch is set to `haskell-updates`, but 249 commits from the `master` branch are included. Make sure you know the [right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions), then:
+- If the changes should go to the `master` branch, [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request).
+- If the changes should go to the `haskell-updates` branch, rebase your PR onto the correct merge-base:
+  ```bash
+  # git rebase --onto $(git merge-base upstream/haskell-updates HEAD) $(git merge-base upstream/master HEAD)
+  git rebase --onto a67209830a416c7cac54ce3ce70ee71bf1a30675 5b761becde69e151dd09e12ef969e929d912afc2
+  git push --force-with-lease
+  ```
