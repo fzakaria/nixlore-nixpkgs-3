@@ -1,48 +1,229 @@
-From: "trayres" <trayres@users.noreply.github.com>
+From: "trayres" <trayres@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] microsandbox: init at 0.8.7
-Date: Thu, 31 Dec 2026 03:16:42 +0000
-Message-ID: <609692@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] microsandbox: init at 0.8.7
+Date: Thu, 31 Dec 2026 03:16:43 +0000
+Message-ID: <609692.patch.91537d2e289a@nixpkgs.nixlore.dev>
+In-Reply-To: <609692@nixpkgs.nixlore.dev>
+References: <609692@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609692
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609692/commits/91537d2e289aaf6a73feb891cc7db9b132f742fe
 X-GitHub-Login: trayres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261231031642.kjNgBAO1ESh-4J9keSL5spHjeD2WTbIbs86AaoKPMZA@z>
-
-Adds [microsandbox](https://github.com/superradcompany/microsandbox) (`msb`) at v0.8.7 — self-hosted microVM sandboxes powered by libkrun.
-
-### Packaging notes
-
-- **Private `libkrunfw-msb` (`pkgs/by-name/mi/microsandbox/libkrunfw.nix`)**: `microsandbox` requires its own fork (`superradcompany/libkrunfw`, v5.6.1 / Linux 6.12.118) rather than upstream `pkgs.libkrunfw` (`libkrun/libkrunfw`, v5.5.0 / Linux 6.12.91), as it bundles custom guest kernel drivers/patches for live CPU/memory resize (`virtio_msb_cpu`, `virtio-mem`), guest metrics and synchronous MMIO panic reporting (`virtio_msb_metrics`), and x86 `krun.poweroff=i8042`. Because almost all derivation attributes differ from upstream `pkgs.libkrunfw` and `microsandbox` is its sole consumer, it is kept private in this directory and exposed via `passthru.libkrunfw-msb`.
-- **Static guest agent (`agentd`)**: Built separately with `pkgsStatic.rustPlatform.buildRustPackage` so it is a statically linked musl ELF binary suitable for injection into arbitrary Linux guest rootfs images, and embedded into `msb` at build time via `embed-binaries` + `MSB_EMBED_AGENTD_PATH` (with `download-binaries` disabled for sandbox purity).
-- **Wrapper**: `msb` is wrapped with `--set-default MSB_LIBKRUNFW_PATH` so it works out of the box while allowing user overrides.
-
-### AI disclosure
-
-Per the Nixpkgs Automation/AI policy: an LLM coding assistant (Cline) was used to help draft and iterate on these Nix expressions. I reviewed the expressions, verified formatting (`nixfmt`), and built and tested the package locally (`nix-build` and `nixpkgs-review`). I saw several other attempts to get microsandbox packaged into Nixpkgs, but wanted one that built from source. 
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/609692
-base-commit: 7049159d32b132bf6108466467509a6f581a7785
+ pkgs/by-name/mi/microsandbox/libkrunfw.nix |  80 ++++++++++++++
+ pkgs/by-name/mi/microsandbox/package.nix   | 116 +++++++++++++++++++++
+ 2 files changed, 196 insertions(+)
+ create mode 100644 pkgs/by-name/mi/microsandbox/libkrunfw.nix
+ create mode 100644 pkgs/by-name/mi/microsandbox/package.nix
+
+diff --git a/pkgs/by-name/mi/microsandbox/libkrunfw.nix b/pkgs/by-name/mi/microsandbox/libkrunfw.nix
+new file mode 100644
+index 000000000000..607ed9ca2365
+--- /dev/null
++++ b/pkgs/by-name/mi/microsandbox/libkrunfw.nix
+@@ -0,0 +1,80 @@
++{
++  lib,
++  stdenv,
++  fetchFromGitHub,
++  fetchurl,
++  bc,
++  bison,
++  elfutils,
++  flex,
++  openssl,
++  perl,
++  python3,
++}:
++
++stdenv.mkDerivation (finalAttrs: {
++  pname = "libkrunfw-msb";
++  version = "5.6.1-unstable-2026-11-18";
++  __structuredAttrs = true;
++
++  src = fetchFromGitHub {
++    owner = "superradcompany";
++    repo = "libkrunfw";
++    rev = "f0493b6f1873ed6031bc0bb87568db0095a6d3b6";
++    hash = "sha256-hCYN1My9++hpS3anb9l065+wYKXyn/i0Dyjqb2rD6Gs=";
++  };
++
++  kernelSrc = fetchurl {
++    url = "mirror://kernel/linux/kernel/v6.x/linux-6.12.118.tar.gz";
++    hash = "sha256-dO8ClRQj4bpL2V4r5vA0rbjEe2CcsBD8Pu895lV4gAs=";
++  };
++
++  # Stage the prefetched kernel tarball so `make` does not invoke `curl` in the sandbox.
++  postUnpack = ''
++    mkdir -p "$sourceRoot/tarballs"
++    ln -s "${finalAttrs.kernelSrc}" "$sourceRoot/tarballs/linux-6.12.118.tar.gz"
++  '';
++
++  postPatch = ''
++    patchShebangs scripts
++  '';
++
++  nativeBuildInputs = [
++    bc
++    bison
++    elfutils
++    flex
++    perl
++    python3
++    python3.pkgs.pyelftools
++  ];
++
++  buildInputs = [
++    openssl
++  ];
++
++  makeFlags = [
++    "PREFIX=${placeholder "out"}"
++    "LIBDIR_Linux=lib"
++  ];
++
++  # Fixes https://github.com/containers/libkrunfw/issues/55
++  env = lib.optionalAttrs stdenv.targetPlatform.isAarch64 {
++    NIX_CFLAGS_COMPILE = "-march=armv8-a+crypto";
++  };
++
++  enableParallelBuilding = true;
++
++  meta = {
++    description = "Guest kernel shared library for microsandbox (superradcompany libkrunfw fork)";
++    homepage = "https://github.com/superradcompany/libkrunfw";
++    license = with lib.licenses; [
++      gpl2Only
++      lgpl21Only
++    ];
++    platforms = [
++      "x86_64-linux"
++      "aarch64-linux"
++    ];
++  };
++})
+diff --git a/pkgs/by-name/mi/microsandbox/package.nix b/pkgs/by-name/mi/microsandbox/package.nix
+new file mode 100644
+index 000000000000..04f12943617d
+--- /dev/null
++++ b/pkgs/by-name/mi/microsandbox/package.nix
+@@ -0,0 +1,116 @@
++{
++  lib,
++  callPackage,
++  fetchFromGitHub,
++  rustPlatform,
++  pkgsStatic,
++  pkg-config,
++  makeWrapper,
++  aws-lc,
++  sqlite,
++  zstd,
++  versionCheckHook,
++  nix-update-script,
++}:
++
++let
++  version = "0.8.7";
++
++  src = fetchFromGitHub {
++    owner = "superradcompany";
++    repo = "microsandbox";
++    tag = "v${version}";
++    hash = "sha256-5KtgvQYHy8EJV2J4J+9KjgxzmlqCxPL5O35y0C2cDKs=";
++  };
++
++  cargoHash = "sha256-V6wzCJkErcXsG/w9E2KV3/8sA8YeeOYAWEVft52QA9A=";
++
++  libkrunfw-msb = callPackage ./libkrunfw.nix { };
++
++  # The guest agent (`agentd`) is injected into Linux microVM guests and must be
++  # a statically linked musl ELF binary matching the target architecture.
++  agentd = pkgsStatic.rustPlatform.buildRustPackage {
++    pname = "microsandbox-agentd";
++    inherit version src cargoHash;
++    __structuredAttrs = true;
++
++    cargoBuildFlags = [
++      "-p"
++      "microsandbox-agentd"
++    ];
++
++    nativeBuildInputs = [
++      pkgsStatic.buildPackages.pkg-config
++    ];
++
++    # Guest agent tests require a running microVM / KVM environment.
++    doCheck = false;
++  };
++in
++rustPlatform.buildRustPackage (finalAttrs: {
++  pname = "microsandbox";
++  inherit version src cargoHash;
++  __structuredAttrs = true;
++
++  nativeBuildInputs = [
++    pkg-config
++    makeWrapper
++  ];
++
++  buildInputs = [
++    aws-lc
++    sqlite
++    zstd
++  ];
++
++  env = {
++    MSB_EMBED_AGENTD_PATH = "${agentd}/bin/agentd";
++  };
++
++  cargoBuildFlags = [
++    "-p"
++    "microsandbox-cli"
++  ];
++
++  # Keep `download-binaries` disabled for sandbox purity, while enabling
++  # `embed-binaries` so `agentd` is embedded at build time along with its
++  # compile-time capability markers.
++  buildNoDefaultFeatures = true;
++  buildFeatures = [
++    "net"
++    "embed-binaries"
++    "keyring"
++    "ssh"
++  ];
++
++  # Integration tests require KVM (/dev/kvm) and network access.
++  doCheck = false;
++
++  postInstall = ''
++    wrapProgram $out/bin/msb \
++      --set-default MSB_LIBKRUNFW_PATH "${libkrunfw-msb}/lib/libkrunfw.so.5"
++  '';
++
++  nativeInstallCheckInputs = [
++    versionCheckHook
++  ];
++  doInstallCheck = true;
++
++  passthru = {
++    inherit agentd libkrunfw-msb;
++    updateScript = nix-update-script { };
++  };
++
++  meta = {
++    description = "Self-hosted microVM sandboxes powered by libkrun";
++    homepage = "https://github.com/superradcompany/microsandbox";
++    changelog = "https://github.com/superradcompany/microsandbox/releases/tag/v${finalAttrs.version}";
++    license = lib.licenses.asl20;
++    maintainers = [ ];
++    platforms = [
++      "x86_64-linux"
++      "aarch64-linux"
++    ];
++    mainProgram = "msb";
++  };
++})
