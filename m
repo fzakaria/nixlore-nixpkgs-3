@@ -1,17 +1,15 @@
-From: "gonsolo" <gonsolo@users.noreply.github.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] python3Packages.litex, python3Packages.litedram: init at 2026.08
-Date: Thu, 31 Dec 2026 19:38:10 +0000
-Message-ID: <590718.c8263708607@nixpkgs.nixlore.dev>
-In-Reply-To: <590718@nixpkgs.nixlore.dev>
-References: <590718@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python315Packages.pymupdf: disable test_4392
+Date: Thu, 31 Dec 2026 19:40:54 +0000
+Message-ID: <609060.merged.1798746054@nixpkgs.nixlore.dev>
+In-Reply-To: <609060@nixpkgs.nixlore.dev>
+References: <609060@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590718#issuecomment-8263708607
-X-GitHub-Login: gonsolo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609060
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Can you address the darwin failures please @gonsolo ?
-
-Next year. 😉
+Merged into master as 5b761becde69e151dd09e12ef969e929d912afc2.
