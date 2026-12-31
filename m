@@ -1,15 +1,18 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "surfaceflinger" <surfaceflinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] apptainer: 1.6.0 -> 1.6.1
-Date: Fri, 01 Jan 2027 22:25:26 +0000
-Message-ID: <603140.merged.1798842326@nixpkgs.nixlore.dev>
-In-Reply-To: <603140@nixpkgs.nixlore.dev>
-References: <603140@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] electrum-ltc: switch to a maintained fork
+Date: Thu, 31 Dec 2026 15:55:03 +0000
+Message-ID: <592169.c8258816648@nixpkgs.nixlore.dev>
+In-Reply-To: <592169@nixpkgs.nixlore.dev>
+References: <592169@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603140
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592169#issuecomment-8258816648
+X-GitHub-Login: surfaceflinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261231155503.zawM9hJSxJozKcnTSAx5vrdO4-ZT5sXJMi5G0LJ9jnQ@z>
 
-Merged into master as 9d44008f679efe35375da1f701bec08c2a9b4021.
+Force pushed with 4.9.0 update, and fixes like avoiding double-wrapping.
+
+~~Currently blocked by #607741~~ not anymore
