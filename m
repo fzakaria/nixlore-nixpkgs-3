@@ -1,39 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] inkscape-extensions.textext: 1.13.0 -> 1.13.1
-Date: Thu, 31 Dec 2026 08:03:55 +0000
-Message-ID: <609740.patch.faf52ecb333c@nixpkgs.nixlore.dev>
-In-Reply-To: <609740@nixpkgs.nixlore.dev>
-References: <609740@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.11] anki: fix build
+Date: Thu, 31 Dec 2026 08:05:21 +0000
+Message-ID: <609737.merged.1798704321@nixpkgs.nixlore.dev>
+In-Reply-To: <609737@nixpkgs.nixlore.dev>
+References: <609737@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609740/commits/faf52ecb333c59d735cd4162eba8f48153b3f26f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609737
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../graphics/inkscape/extensions/textext/default.nix          | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/applications/graphics/inkscape/extensions/textext/default.nix b/pkgs/applications/graphics/inkscape/extensions/textext/default.nix
-index fc6aeade3d62..4164c54521ac 100644
---- a/pkgs/applications/graphics/inkscape/extensions/textext/default.nix
-+++ b/pkgs/applications/graphics/inkscape/extensions/textext/default.nix
-@@ -21,14 +21,14 @@ let
- in
- python3.pkgs.buildPythonApplication (finalAttrs: {
-   pname = "textext";
--  version = "1.13.0";
-+  version = "1.13.1";
-   pyproject = false;
- 
-   src = fetchFromGitHub {
-     owner = "textext";
-     repo = "textext";
-     tag = finalAttrs.version;
--    sha256 = "sha256-fEPSpI9uO+r3d5p+gV1XcorYvUPw0sLgG9nHUPeTtYs=";
-+    sha256 = "sha256-3sHu0hhQDnvDoHPJjli79VRYIFHDyuIOpDOZA2QJ+B4=";
-   };
- 
-   patches = [
+Merged into release-26.11 as 32495c760d5d963a175b0048d9447612acc3574f.
