@@ -1,13 +1,13 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "tebriel" <tebriel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.iamdata: 0.1.202612301 -> 0.1.202612311
-Date: Thu, 31 Dec 2026 13:32:27 +0000
-Message-ID: <609811.c8255377077@nixpkgs.nixlore.dev>
-In-Reply-To: <609811@nixpkgs.nixlore.dev>
-References: <609811@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] super-productivity: 20.4.0 -> 21.0.0
+Date: Thu, 31 Dec 2026 13:33:21 +0000
+Message-ID: <609757.c8255396770@nixpkgs.nixlore.dev>
+In-Reply-To: <609757@nixpkgs.nixlore.dev>
+References: <609757@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609811#issuecomment-8255377077
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609757#issuecomment-8255396770
+X-GitHub-Login: tebriel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,16 +16,12 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 609811`
-Commit: `f4113b491abf6e7644169d4e97c7bcbd11c03890`
+Command: `nixpkgs-review pr 609757`
+Commit: `f8ace20e181e37f958b5dcb8352255314bbcaec9`
 
 ---
 ### `x86_64-linux`
 
-  ✅ 5 packages built:
+  ✅ 1 package built:
 
-- python314Packages.iamdata
-- python315Packages.iamdata
-- python315Packages.py-iam-expand
-- python314Packages.py-iam-expand
-- prowler
+- super-productivity
