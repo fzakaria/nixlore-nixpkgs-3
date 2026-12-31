@@ -1,15 +1,32 @@
-From: "toastal" <toastal@users.noreply.github.com>
+From: "ap-1" <ap-1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nix-prefetch-script: add nix-prefetch-torrent
-Date: Sat, 12 Dec 2026 17:56:11 +0000
-Message-ID: <601444.patch.04eba07526fe@nixpkgs.nixlore.dev>
-In-Reply-To: <601444@nixpkgs.nixlore.dev>
-References: <601444@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nix-prefetch-torrent: init; nix-prefetch-script: add nix-prefetch-torrent
+Date: Thu, 31 Dec 2026 20:59:40 +0000
+Message-ID: <601444.rc5112705993@nixpkgs.nixlore.dev>
+In-Reply-To: <601444.r6578693579@nixpkgs.nixlore.dev>
+References: <601444@nixpkgs.nixlore.dev> <601444.r6578693579@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601444/commits/04eba07526fe8cf37fa00e527451a30c64421d16
-X-GitHub-Login: toastal
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601444#discussion_r5112705993
+X-GitHub-Login: ap-1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261231205940.Gp4fgOTjS4-2Jy4KdaS6-FFJCarmHv6Z1fHhmMi96Ys@z>
 
-[nixlore: commit 04eba07526fe8cf37fa00e527451a30c64421d16 is not available, so this message has no patch.]
+> diff --git a/pkgs/build-support/fetchtorrent/nix-prefetch-torrent b/pkgs/build-support/fetchtorrent/nix-prefetch-torrent
+> @@ -0,0 +1,279 @@
+> [...]
+> +		# Choose a random port & assert it’s free
+> +		# WARNING: technically could port could be taken in a race with something
+> +		# else, but let’s be practical
+> +		port="$(shuf -n 1 -i 49152-65535)"
+> +		if ! ss -H -lntu | awk '{print $5}' | grep -qE "[:.]$port$"; then
+> +			break
+> +		fi
+> +	done
+
+could we pick a random port like `fetchtorrent` does?
+```suggestion
+	port="$(shuf -n 1 -i 49152-65535)"
+```
+this lets us drop `gawk`, `gnugrep`, and most importantly `iproute2` (see comment belwo)
