@@ -1,39 +1,38 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/74] python3Packages.wikipedia-api: 0.16.0 -> 0.17.0
-Date: Thu, 31 Dec 2026 03:59:59 +0000
-Message-ID: <609704.patch.d82d24c2a17b@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/74] python3Packages.jsonrpclib-pelix: 1.2.0 -> 1.2.1
+Date: Thu, 31 Dec 2026 04:00:00 +0000
+Message-ID: <609704.patch.0c586e212db5@nixpkgs.nixlore.dev>
 In-Reply-To: <609704@nixpkgs.nixlore.dev>
 References: <609704@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609704/commits/d82d24c2a17b21dbbb759889b6ae9ccc0c7470bd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609704/commits/0c586e212db567fb2631be4e7857218d8c9fd446
 X-GitHub-Login: evanwporter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/wikipedia-api/default.nix | 4 ++--
+ pkgs/development/python-modules/jsonrpclib-pelix/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/wikipedia-api/default.nix b/pkgs/development/python-modules/wikipedia-api/default.nix
-index 529a108ba776..8dd1c98b7b43 100644
---- a/pkgs/development/python-modules/wikipedia-api/default.nix
-+++ b/pkgs/development/python-modules/wikipedia-api/default.nix
-@@ -14,14 +14,14 @@
+diff --git a/pkgs/development/python-modules/jsonrpclib-pelix/default.nix b/pkgs/development/python-modules/jsonrpclib-pelix/default.nix
+index 8a83cfda81a9..a0ee9056e707 100644
+--- a/pkgs/development/python-modules/jsonrpclib-pelix/default.nix
++++ b/pkgs/development/python-modules/jsonrpclib-pelix/default.nix
+@@ -7,13 +7,13 @@
  
  buildPythonPackage rec {
-   pname = "wikipedia-api";
--  version = "0.16.0";
-+  version = "0.17.0";
+   pname = "jsonrpclib-pelix";
+-  version = "1.2.0";
++  version = "1.2.1";
    pyproject = true;
  
-   src = fetchFromGitHub {
-     owner = "martin-majlis";
-     repo = "Wikipedia-API";
-     tag = "v${version}";
--    hash = "sha256-UpRC/Itt//lFhXXtxAlzpqKwj54TZ8MSNm6pYnpyzzU=";
-+    hash = "sha256-+XK4MEWSAPAdSSfyEjgJ0BqH8AGxLmIXIowcY/n9vZo=";
+   src = fetchPypi {
+     pname = "jsonrpclib_pelix";
+     inherit version;
+-    hash = "sha256-NTtmcHwPxCY+3I/Wu9Rxt67egjqD5NvxYUsMg67iDxg=";
++    hash = "sha256-9nNFQUSxVP+BToaY8yyIaFtVH1yU7It3xNqwcovvpa4=";
    };
  
-   build-system = [ hatchling ];
+   build-system = [ setuptools ];
