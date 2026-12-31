@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 100/100] liburing: 2.14 -> 2.15 (#536837)
-Date: Thu, 31 Dec 2026 11:25:58 +0000
-Message-ID: <609787.patch.9da029a1e132@nixpkgs.nixlore.dev>
-In-Reply-To: <609787@nixpkgs.nixlore.dev>
-References: <609787@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.filelock: 4.3.3 -> 4.7.0
+Date: Thu, 31 Dec 2026 16:49:38 +0000
+Message-ID: <609254.merged.1798735778@nixpkgs.nixlore.dev>
+In-Reply-To: <609254@nixpkgs.nixlore.dev>
+References: <609254@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609787/commits/9da029a1e132f7dae2f1deee91fd0ded9b10fde9
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609254
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 9da029a1e132f7dae2f1deee91fd0ded9b10fde9 is a merge and has no patch of its own.]
+Merged into staging-next as 8a22128aaa2b5cea9cad8af223d9568357b07070.
