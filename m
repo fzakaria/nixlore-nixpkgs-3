@@ -1,85 +1,31 @@
-From: "lzcunt" <lzcunt@rawr.fun>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ralsei-cursor: init at 0-unstable-2026-10-02
-Date: Thu, 12 Nov 2026 17:56:23 +0000
-Message-ID: <587284.patch.c5a8ef4b94be@nixpkgs.nixlore.dev>
-In-Reply-To: <587284@nixpkgs.nixlore.dev>
-References: <587284@nixpkgs.nixlore.dev>
+Subject: [PATCH 000/100] staging-next 2026-12-31
+Date: Thu, 31 Dec 2026 11:24:18 +0000
+Message-ID: <609787@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587284/commits/c5a8ef4b94be641dea1d270765028b122e1550bb
-X-GitHub-Login: lzcunt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609787
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261231112418.QzfNJBOvsDOgPUbjODseWHHjmP9ox_1eT-ji99vFxeA@z>
+
+##### Helpful links
+
+- workflow docs: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#staging
+- important jobs:
+  https://hydra.nixos.org/job/nixpkgs/staging-next/tested#tabs-constituents
+  https://hydra.nixos.org/job/nixos/staging-next-small/tested
+- jobsets:
+  https://hydra.nixos.org/jobset/nixpkgs/staging-next
+  https://hydra.nixos.org/jobset/nixos/staging-next-small
+- nix-review reports: https://malob.github.io/nix-review-tools-reports/
+- previous staging-next: https://github.com/NixOS/nixpkgs/pull/601400
+
+##### Important breakages
+_nothing so far :-)_
 
 ---
- pkgs/by-name/ra/ralsei-cursor/package.nix | 60 +++++++++++++++++++++++
- 1 file changed, 60 insertions(+)
- create mode 100644 pkgs/by-name/ra/ralsei-cursor/package.nix
-
-diff --git a/pkgs/by-name/ra/ralsei-cursor/package.nix b/pkgs/by-name/ra/ralsei-cursor/package.nix
-new file mode 100644
-index 000000000000..6e7bc73be71d
---- /dev/null
-+++ b/pkgs/by-name/ra/ralsei-cursor/package.nix
-@@ -0,0 +1,60 @@
-+{
-+  lib,
-+  stdenvNoCC,
-+  fetchFromGitHub,
-+}:
-+
-+stdenvNoCC.mkDerivation {
-+  pname = "ralsei-cursor";
-+  version = "0-unstable-2026-10-02";
-+
-+  strictDeps = true;
-+  __structuredAttrs = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "rmarkus231";
-+    repo = "ralseiCursor";
-+    rev = "76e7cf7176a28bb02aa2fc71b98c34d37479f539";
-+    hash = "sha256-1dk1ALIbuCXRfNOU2ShXEj5lTwgVTTa6uXjczBBXl88=";
-+  };
-+
-+  installPhase = ''
-+    runHook preInstall
-+
-+    install -D index.theme $out/share/icons/ralseiCursor/index.theme
-+    cp -r cursors $out/share/icons/ralseiCursor/
-+
-+    # Provide CSS / freedesktop cursor names missing from the upstream theme
-+    cd $out/share/icons/ralseiCursor/cursors
-+    alias_cursor() {
-+      local target=$1
-+      shift
-+      for name in "$@"; do
-+        [ -e "$name" ] || ln -s "$target" "$name"
-+      done
-+    }
-+    alias_cursor left_ptr arrow top_left_arrow default context-menu copy alias cell dnd-ask dnd-copy dnd-link dnd-move dnd-none
-+    alias_cursor pointer hand1 hand2 pointing_hand
-+    alias_cursor xterm text ibeam vertical-text
-+    alias_cursor fleur move all-scroll grab grabbing openhand closedhand
-+    alias_cursor help question_arrow whats_this
-+    alias_cursor not-allowed no-drop forbidden crossed_circle circle
-+    alias_cursor wait watch progress half-busy left_ptr_watch
-+    alias_cursor crosshair cross tcross
-+    alias_cursor size_hor ew-resize col-resize sb_h_double_arrow h_double_arrow e-resize w-resize left_side right_side split_h
-+    alias_cursor size_ver ns-resize row-resize sb_v_double_arrow v_double_arrow n-resize s-resize top_side bottom_side split_v
-+    alias_cursor size_fdiag nwse-resize nw-resize se-resize top_left_corner bottom_right_corner
-+    alias_cursor size_bdiag nesw-resize ne-resize sw-resize top_right_corner bottom_left_corner
-+    alias_cursor left_ptr zoom-in zoom-out
-+
-+    runHook postInstall
-+  '';
-+
-+  meta = {
-+    description = "Ralsei X11 cursor theme";
-+    homepage = "https://github.com/rmarkus231/ralseiCursor";
-+    license = lib.licenses.asl20;
-+    maintainers = with lib.maintainers; [ lzcunt ];
-+    platforms = lib.platforms.linux;
-+  };
-+}
+GitHub: https://github.com/NixOS/nixpkgs/pull/609787
+base-commit: f864bda02b1c17c04ccdc86891b62c5e63c3a082
