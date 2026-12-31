@@ -1,15 +1,15 @@
-From: "no-mood" <no-mood@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/27] nixos/kopia: init module
-Date: Thu, 31 Dec 2026 02:04:00 +0000
-Message-ID: <494870.c8241350380@nixpkgs.nixlore.dev>
-In-Reply-To: <494870@nixpkgs.nixlore.dev>
-References: <494870@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rss2email: fix build with `pyprojectVersionPatchHook`
+Date: Thu, 31 Dec 2026 02:05:07 +0000
+Message-ID: <609333.merged.1798682707@nixpkgs.nixlore.dev>
+In-Reply-To: <609333@nixpkgs.nixlore.dev>
+References: <609333@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494870#issuecomment-8241350380
-X-GitHub-Login: no-mood
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609333
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Been using this for a few weeks now and it works well. I added repository server support on top of it (both client and server side) plus a few small fixes. I can send a PR to your fork if you're interested.
+Merged into master as bf27c55a6f78c2388059a7223c4899aa5f69bcda.
