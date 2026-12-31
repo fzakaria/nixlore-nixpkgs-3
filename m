@@ -1,28 +1,23 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] seamly2d: 2025.8.4.217 -> 2026.12.28.131
-Date: Wed, 30 Dec 2026 17:44:27 +0000
-Message-ID: <609432.rc5101164282@nixpkgs.nixlore.dev>
-In-Reply-To: <609432.patch.9126adb1a2df@nixpkgs.nixlore.dev>
-References: <609432@nixpkgs.nixlore.dev> <609432.patch.9126adb1a2df@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] systemd: set udev /dev/kvm default mode to 0660
+Date: Thu, 31 Dec 2026 11:07:08 +0000
+Message-ID: <550583.r6573426589@nixpkgs.nixlore.dev>
+In-Reply-To: <550583@nixpkgs.nixlore.dev>
+References: <550583@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609432#discussion_r5101164282
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550583#pullrequestreview-6573426589
+X-GitHub-Login: nixpkgs-branch-check
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261230174427.NbLqNgAugQs935bUugeupCDA9a3dZ_qb4afwUkYIP04@z>
+Message-ID: <20261231110708.y56wyUBlGym3R3To_VuPYUn6gkj3tyHM3De_bcx3Y0g@z>
 
-> diff --git a/pkgs/by-name/se/seamly2d/package.nix b/pkgs/by-name/se/seamly2d/package.nix
-> @@ -14,43 +14,44 @@
-> [...]
->      qtPython
-> -    libsForQt5.qtbase
-> +    qt6Packages.qtbase
->      poppler-utils
-> -    libsForQt5.qtxmlpatterns
-> -    libsForQt5.qtsvg
-> +    qt6Packages.qtsvg
->      libgbm
-
-git, qtPython, libgbm, freetype, libxi, libxrender, libxcb can be removed.
+The PR's base branch is set to `staging`, but 84 commits from the `master` branch are included. Make sure you know the [right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions), then:
+- If the changes should go to the `master` branch, [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request).
+- If the changes should go to the `staging` branch, rebase your PR onto the correct merge-base:
+  ```bash
+  # git rebase --onto $(git merge-base upstream/staging HEAD) $(git merge-base upstream/master HEAD)
+  git rebase --onto e61c8c574e1615115e0cbe799afceb9fec7f468b 0c150265f7848558ee51d075959286b667547aca
+  git push --force-with-lease
+  ```
