@@ -1,16 +1,16 @@
 From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 050/100] nixos/systemd: add systemd-validatefs@.service (#605932)
-Date: Thu, 31 Dec 2026 11:25:08 +0000
-Message-ID: <609787.patch.04b666e5c1d8@nixpkgs.nixlore.dev>
+Subject: [PATCH 051/100] nixos/systemd: load udev/userdb config from credentials (#605927)
+Date: Thu, 31 Dec 2026 11:25:09 +0000
+Message-ID: <609787.patch.df9c55a0f6f4@nixpkgs.nixlore.dev>
 In-Reply-To: <609787@nixpkgs.nixlore.dev>
 References: <609787@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609787/commits/04b666e5c1d8b9245a2cfa1bc30c36830d5f4b5d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609787/commits/df9c55a0f6f430f6e7780cf556834bca88bd6d9a
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261231112508.yZu3JfqJ2rdgJgAHlXg9CJ-0ZMI1mn3FlcvIkQC39FA@z>
+Message-ID: <20261231112509.2v-p-ZX-UJ5AyPbrbUNyNS5SdHW_rxhEJ1iVrAtfBp0@z>
 
-[nixlore: commit 04b666e5c1d8b9245a2cfa1bc30c36830d5f4b5d is a merge and has no patch of its own.]
+[nixlore: commit df9c55a0f6f430f6e7780cf556834bca88bd6d9a is a merge and has no patch of its own.]
