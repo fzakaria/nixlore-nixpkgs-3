@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "weriomat" <weriomat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wowup-cf: 2.25.5 -> 2.26.0
-Date: Thu, 31 Dec 2026 15:21:00 +0000
-Message-ID: <600955.c8257939072@nixpkgs.nixlore.dev>
-In-Reply-To: <600955@nixpkgs.nixlore.dev>
-References: <600955@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.prometheus-client: 0.25.0 -> 0.27.0
+Date: Thu, 31 Dec 2026 15:21:23 +0000
+Message-ID: <609309.c8257948354@nixpkgs.nixlore.dev>
+In-Reply-To: <609309@nixpkgs.nixlore.dev>
+References: <609309@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600955#issuecomment-8257939072
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609309#issuecomment-8257948354
+X-GitHub-Login: weriomat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.11`:
-- #609865
+See [this PR](https://github.com/maxim-mityutko/borgmatic-exporter/pull/86), should I apply this as a patch in a separate PR?
