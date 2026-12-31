@@ -1,39 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "samuela" <samuela@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libretro.theodore: 0-unstable-2026-12-18 -> 0-unstable-2026-12-29
-Date: Thu, 31 Dec 2026 03:18:23 +0000
-Message-ID: <609694.patch.ed6ca9f8e0b4@nixpkgs.nixlore.dev>
-In-Reply-To: <609694@nixpkgs.nixlore.dev>
-References: <609694@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.mizani: 0.14.6 -> 0.15.0a2
+Date: Thu, 31 Dec 2026 03:18:35 +0000
+Message-ID: <609602.c8242832837@nixpkgs.nixlore.dev>
+In-Reply-To: <609602@nixpkgs.nixlore.dev>
+References: <609602@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609694/commits/ed6ca9f8e0b45a070285846ec203b474ccae11d3
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609602#issuecomment-8242832837
+X-GitHub-Login: samuela
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/li/libretroPackages/cores/theodore.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/by-name/li/libretroPackages/cores/theodore.nix b/pkgs/by-name/li/libretroPackages/cores/theodore.nix
-index cfc0cc32d4a1..76acae0821b8 100644
---- a/pkgs/by-name/li/libretroPackages/cores/theodore.nix
-+++ b/pkgs/by-name/li/libretroPackages/cores/theodore.nix
-@@ -5,13 +5,13 @@
- }:
- mkLibretroCore {
-   core = "theodore";
--  version = "0-unstable-2026-12-18";
-+  version = "0-unstable-2026-12-29";
- 
-   src = fetchFromGitHub {
-     owner = "Zlika";
-     repo = "theodore";
--    rev = "5d3cf97e91efd7c3ce0e297d187d65a4a7bac106";
--    hash = "sha256-EA9MmHORk2HfuwxjjavF50i2CnJDuKFubeFkmhuA+6o=";
-+    rev = "68206f580cf64ae22c271f0aed76b79d009b6473";
-+    hash = "sha256-3UXNOtXz9dQO1McdaIGJJd9xdPVXJ+2Il9NEdx5FwRc=";
-     fetchSubmodules = true;
-   };
- 
+build failures and an alpha release
