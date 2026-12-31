@@ -1,27 +1,37 @@
-From: "as3ii" <as3ii@users.noreply.github.com>
+From: "faukah" <fau@faukah.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] kcc: 9.6.2 -> 13.0.4
-Date: Thu, 31 Dec 2026 16:54:33 +0000
-Message-ID: <608738.c8260186419@nixpkgs.nixlore.dev>
-In-Reply-To: <608738@nixpkgs.nixlore.dev>
-References: <608738@nixpkgs.nixlore.dev>
+Subject: [PATCH 001/100] yuhaiin: enable version check
+Date: Thu, 31 Dec 2026 11:24:19 +0000
+Message-ID: <609787.patch.29cace021ea0@nixpkgs.nixlore.dev>
+In-Reply-To: <609787@nixpkgs.nixlore.dev>
+References: <609787@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608738#issuecomment-8260186419
-X-GitHub-Login: as3ii
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609787/commits/29cace021ea029cb9764faa6af9f6e2e30089e58
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261231112419.jMLJyN6Ru3F7cpMi11gqjocdYggulROjl5qgjsUcHWs@z>
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 608738 --tests`
-Commit: `464b743cce03d0bfc61887c7f8c7b0389acc8c99`
-
+Signed-off-by: faukah <fau@faukah.com>
+Change-Id: I5defaebff9522d9c32bc0227a8ba50876a6a6964
 ---
-### `x86_64-linux`
+ pkgs/by-name/yu/yuhaiin/package.nix | 5 ++---
+ 1 file changed, 2 insertions(+), 3 deletions(-)
 
-  ✅ 1 package built:
-
-- kcc
+diff --git a/pkgs/by-name/yu/yuhaiin/package.nix b/pkgs/by-name/yu/yuhaiin/package.nix
+index 38b91eadb600..f3b5d8b3efdc 100644
+--- a/pkgs/by-name/yu/yuhaiin/package.nix
++++ b/pkgs/by-name/yu/yuhaiin/package.nix
+@@ -36,9 +36,8 @@ buildGoModule (finalAttrs: {
+       "-X ${module}/version.BuildDate=unknown"
+     ];
+ 
+-  nativeCheckInputs = [
+-    versionCheckHook
+-  ];
++  doInstallCheck = true;
++  nativeInstallCheckInputs = [ versionCheckHook ];
+ 
+   meta = {
+     description = "Proxy kit for Linux/Windows/MacOS";
