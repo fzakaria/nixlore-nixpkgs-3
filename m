@@ -1,15 +1,15 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] valgrind: fix cross compilation
-Date: Thu, 31 Dec 2026 07:07:26 +0000
-Message-ID: <607805.r6571442602@nixpkgs.nixlore.dev>
-In-Reply-To: <607805@nixpkgs.nixlore.dev>
-References: <607805@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.11] jellyfin-mpv-shim: switch dependency on mpv to mpv-unwrapped
+Date: Thu, 31 Dec 2026 07:07:28 +0000
+Message-ID: <609724.merged.1798700848@nixpkgs.nixlore.dev>
+In-Reply-To: <609724@nixpkgs.nixlore.dev>
+References: <609724@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607805#pullrequestreview-6571442602
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609724
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Merged into release-26.11 as c834fed1f699daeb8c519f4fc05f4cec8075ee72.
