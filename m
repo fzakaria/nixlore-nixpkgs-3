@@ -1,16 +1,15 @@
 From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 098/100] ruff: 0.17.7 -> 0.17.8 (#608285)
-Date: Thu, 31 Dec 2026 11:25:56 +0000
-Message-ID: <609787.patch.665086ffb327@nixpkgs.nixlore.dev>
+Subject: [PATCH 099/100] nixos/journald: add namespaces option (#570239)
+Date: Thu, 31 Dec 2026 11:25:57 +0000
+Message-ID: <609787.patch.60b5ecec9626@nixpkgs.nixlore.dev>
 In-Reply-To: <609787@nixpkgs.nixlore.dev>
 References: <609787@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609787/commits/665086ffb32787b5a4eb4725cb6bfdddf7648c57
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609787/commits/60b5ecec9626662109bca2f9920bd1bb25377158
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261231112556.bGqcB7FkqOtpyA7PH6eWQuGFfxJ0r05hj5ux7kZfgz4@z>
 
-[nixlore: commit 665086ffb32787b5a4eb4725cb6bfdddf7648c57 is a merge and has no patch of its own.]
+[nixlore: commit 60b5ecec9626662109bca2f9920bd1bb25377158 is a merge and has no patch of its own.]
