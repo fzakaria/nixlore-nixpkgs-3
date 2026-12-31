@@ -1,32 +1,29 @@
-From: "attilaolah" <attilaolah@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.fastmcp: disable broken test on darwin
-Date: Thu, 31 Dec 2026 12:46:11 +0000
-Message-ID: <609804@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] sv-lang: 12.2 -> 12.3
+Date: Thu, 31 Dec 2026 10:31:22 +0000
+Message-ID: <609776@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609804
-X-GitHub-Login: attilaolah
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609776
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261231124611.ONYhM2QvcnBnjQaJRHZ-_7xxENQ7Y8hOjLE3Elau9M8@z>
+Message-ID: <20261231103122.1SEOIiBO9OzYt_SzSqtU1trf75l_D88sYAJVEhNq5Xg@z>
+
+Diff: https://github.com/MikePopoloski/slang/compare/v12.2...v12.3
 
 ## Things done
 
-Disable the failing test on Darwin. See #609134 for details.
-
-To be reverted when upstream releases the fix:
-https://github.com/PrefectHQ/fastmcp/issues/8154
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
 - Built on platform:
-  - [x] x86_64-linux
+  - [ ] x86_64-linux
   - [ ] aarch64-linux
-  - [x] aarch64-darwin
+  - [ ] aarch64-darwin
 - Tested, as applicable:
   - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
   - [ ] [Package tests] at `passthru.tests`.
   - [ ] [NixOS tests] in [nixos/tests].
   - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
@@ -51,5 +48,5 @@ https://github.com/PrefectHQ/fastmcp/issues/8154
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/609804
+GitHub: https://github.com/NixOS/nixpkgs/pull/609776
 base-commit: 54e1091c25299949eb0f41b423740f917d9bb92e
