@@ -1,12 +1,12 @@
 From: "Polyfloyd" <floyd@polyfloyd.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/10] nixos/zitadel: adapt to zitadel 4
-Date: Thu, 31 Dec 2026 20:53:40 +0000
-Message-ID: <609953.patch.e2cd6e97a29a@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/10] nixos/doc/rl-2705: mention zitadel 4 upgrade
+Date: Thu, 31 Dec 2026 20:53:41 +0000
+Message-ID: <609953.patch.141c93d2dec6@nixpkgs.nixlore.dev>
 In-Reply-To: <609953@nixpkgs.nixlore.dev>
 References: <609953@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609953/commits/e2cd6e97a29a43b81fa60268417ca3c46543e2ba
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609953/commits/141c93d2dec6a10de6643597f92eac233f8e3bb7
 X-GitHub-Login: fraggerfox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,36 +14,23 @@ Content-Transfer-Encoding: 8bit
 
 Assisted-by: Claude Code (Claude Opus 5.5)
 ---
- nixos/modules/services/web-apps/zitadel.nix | 12 +++++++++++-
- 1 file changed, 11 insertions(+), 1 deletion(-)
+ nixos/doc/manual/release-notes/rl-2705.section.md | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
-diff --git a/nixos/modules/services/web-apps/zitadel.nix b/nixos/modules/services/web-apps/zitadel.nix
-index f936c11ecd13..178f27346766 100644
---- a/nixos/modules/services/web-apps/zitadel.nix
-+++ b/nixos/modules/services/web-apps/zitadel.nix
-@@ -131,7 +131,7 @@ in
-               CertPath = "/path/to/cert.pem";
-               KeyPath = "/path/to/cert.key";
-             };
--            Database.cockroach.Host = "db.example.com";
-+            Database.postgres.Host = "db.example.com";
-           };
-         '';
-         description = ''
-@@ -200,6 +200,16 @@ in
-       }
-     ];
+diff --git a/nixos/doc/manual/release-notes/rl-2705.section.md b/nixos/doc/manual/release-notes/rl-2705.section.md
+index 2e9df80a8153..5124c8a63d93 100644
+--- a/nixos/doc/manual/release-notes/rl-2705.section.md
++++ b/nixos/doc/manual/release-notes/rl-2705.section.md
+@@ -64,6 +64,12 @@
  
-+    # Since 4.0.0, new instances use Login V2 by default, which is a separate
-+    # application that is not packaged. Keep them on the Login V1 that is
-+    # built into the zitadel binary. This only affects instances created after
-+    # it is set.
-+    services.zitadel.settings.DefaultInstance.Features.LoginV2.Required = lib.mkDefault false;
-+
-+    # Since 4.0.0, ZITADEL sends anonymized usage data to zitadel.com by
-+    # default.
-+    services.zitadel.settings.ServicePing.Enabled = lib.mkDefault false;
-+
-     networking.firewall.allowedTCPPorts = lib.mkIf cfg.openFirewall [ cfg.settings.Port ];
+ - [`services.userborn`](#opt-services.userborn.enable) now stores `previous-userborn.json` in [`services.userborn.passwordFilesLocation`](#opt-services.userborn.passwordFilesLocation) instead of `/var/lib/userborn`. This avoids a shutdown ordering cycle when `/var` or `/var/lib` is a separate mount. With [`users.mutableUsers`](#opt-users.mutableUsers) enabled, move the file to the new location before switching, otherwise users removed from the configuration in that same switch are not disabled. On systems that migrated from `update-users-groups.pl`, keep `/var/lib/userborn` or remove `/var/lib/nixos/uid-map` as well, otherwise the legacy state import can run once more.
  
-     systemd.services.zitadel = {
++- `zitadel` was updated from 2.71.7 to 4.22.0. Back up the database before upgrading: the service migrates it at startup, and going back to 2.71.7 requires restoring the backup. See the [3.0.0](https://github.com/zitadel/zitadel/releases/tag/v3.0.0) and [4.0.0](https://github.com/zitadel/zitadel/releases/tag/v4.0.0) release notes for all breaking changes. The most relevant ones:
++  - CockroachDB is no longer supported. Migrate to PostgreSQL with [`zitadel mirror`](https://zitadel.com/docs/self-hosting/manage/cli/mirror) before upgrading.
++  - ZITADEL is now licensed under the AGPL-3.0-only.
++  - New instances use the separate Login V2 application by default, which is not packaged. The module therefore keeps new instances on the built-in Login V1 by setting `DefaultInstance.Features.LoginV2.Required` in [](#opt-services.zitadel.settings) to `false`. Existing instances keep their login.
++  - ZITADEL now sends anonymized usage data to `zitadel.com` by default. The module turns this off by setting `ServicePing.Enabled` in [](#opt-services.zitadel.settings) to `false`. Set it to `true` to send the data.
++
+ - `runc` was removed from the default runtime list of `podman`. To keep the previous behavior, set `virtualisation.podman.extraRuntimes = [ pkgs.runc ]`.
+ 
+ - `webdav` has updated to v6 with breaking configuration changes. Please view the [release notes](https://github.com/hacdias/webdav/releases/tag/v6.0.0).
