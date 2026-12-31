@@ -1,26 +1,20 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "r1w1s1" <r1w1s1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] zitadel: 2.71.7 -> 4.23.2
-Date: Thu, 31 Dec 2026 20:54:23 +0000
-Message-ID: <609953.r6578657967@nixpkgs.nixlore.dev>
-In-Reply-To: <609953@nixpkgs.nixlore.dev>
-References: <609953@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pekwm: 0.3.2 -> 0.4.1
+Date: Thu, 31 Dec 2026 20:54:20 +0000
+Message-ID: <460440.r6578657663@nixpkgs.nixlore.dev>
+In-Reply-To: <460440@nixpkgs.nixlore.dev>
+References: <460440@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609953#pullrequestreview-6578657967
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460440#pullrequestreview-6578657663
+X-GitHub-Login: r1w1s1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for contributing to the documentation.
-
-Follow the [documentation style guide](https://github.com/NixOS/nixpkgs/blob/master/doc/styleguide.md), especially:
-
-- Show, don’t tell. Start with a minimal working example. Explain after the code.
-- Avoid meta-commentary. Don’t write "This section explains how to…".
-- Use present tense, imperative mood, and active voice. For example: "Run the command," not "The user should run the following command."
-- Avoid vague references like "this" when the referent is unclear. Write "This command creates a folder," not "This will create a folder."
-- Be direct. Avoid "should", "might", "typically", and "usually".
-- Cut filler words like "simply", "just", "easily", and "basically". Use "to" instead of "in order to".
-
-For larger changes, such as adding or removing whole sections, ask the NixOS documentation team for review.
+- Platform: x86_64-linux
+- Build: successful (nixpkgs-review)
+- Version: pekwm 0.4.1
+- Environment: isolated Xvfb session
+- Tests: window management, workspace switching and renaming
+- Limitations: Fontconfig warnings; no visual or multi-monitor testing
