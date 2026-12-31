@@ -1,36 +1,18 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "whispersofthedawn" <whispersofthedawn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pinact: 5.0.0 -> 5.0.2
-Date: Thu, 31 Dec 2026 18:16:18 +0000
-Message-ID: <609316.c8261999940@nixpkgs.nixlore.dev>
-In-Reply-To: <609316@nixpkgs.nixlore.dev>
-References: <609316@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lz4: 1.11.1 -> 1.12.0
+Date: Thu, 31 Dec 2026 18:10:32 +0000
+Message-ID: <609735.c8261875704@nixpkgs.nixlore.dev>
+In-Reply-To: <609735@nixpkgs.nixlore.dev>
+References: <609735@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609316#issuecomment-8261999940
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609735#issuecomment-8261875704
+X-GitHub-Login: whispersofthedawn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261231181032.Djo6SjWiJ7HxUylrhRvSDfqYzF_7lUUaU4p83G_qt64@z>
 
-## :white_check_mark: `nixpkgs-review` result
+do we want to backport to 26.11? according to the changelog, there are some security advisories that were fixed in this release. i'll add the label, but won't merge immediately or anything in case you have thoughts.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`248a013`](https://github.com/Defelo/nixpkgs-review-gha/commit/248a013a1e60cb18f6897786390361906cec2404))
-
-Command: `nixpkgs-review pr 609316`
-Commit: [`8193546b3b2fb724577620f054036db3315caab0`](https://github.com/NixOS/nixpkgs/commit/8193546b3b2fb724577620f054036db3315caab0) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/8193546b3b2fb724577620f054036db3315caab0..pull/609316/head))
-Merge: [`0b77b13bd971e7646a9eb538cd11d103032c9007`](https://github.com/NixOS/nixpkgs/commit/0b77b13bd971e7646a9eb538cd11d103032c9007)
-
-Triggered by @kamadorueda (47480384)
-Logs: https://github.com/kamadorueda/nixpkgs-review-gha/actions/runs/53014871392/attempts/1
-
----
-### `x86_64-linux`
-:white_check_mark: 1 package built:
-
-- pinact
-
----
-### `aarch64-linux`
-:white_check_mark: 1 package built:
-
-- pinact
+EDIT: ah, we'd need the previous update. well, if you agree, then i can help get a backport merged.
