@@ -1,66 +1,15 @@
-From: "Rafael Ieda" <git@ieda.me>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libretro.mesen2: init at 0-unstable-2026-12-20
-Date: Thu, 31 Dec 2026 09:57:12 +0000
-Message-ID: <609764.patch.75440b4e2515@nixpkgs.nixlore.dev>
-In-Reply-To: <609764@nixpkgs.nixlore.dev>
-References: <609764@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/borgmatic: improved repository options
+Date: Thu, 31 Dec 2026 09:57:14 +0000
+Message-ID: <498026.merged.1798711034@nixpkgs.nixlore.dev>
+In-Reply-To: <498026@nixpkgs.nixlore.dev>
+References: <498026@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609764/commits/75440b4e251537e721e91ae5b62a422baf17b197
-X-GitHub-Login: iedame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498026
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Assisted-by: Claude Code (claude-opus-5-6)
----
- .../li/libretroPackages/cores/mesen2.nix      | 26 +++++++++++++++++++
- pkgs/by-name/li/libretroPackages/packages.nix |  2 ++
- 2 files changed, 28 insertions(+)
- create mode 100644 pkgs/by-name/li/libretroPackages/cores/mesen2.nix
-
-diff --git a/pkgs/by-name/li/libretroPackages/cores/mesen2.nix b/pkgs/by-name/li/libretroPackages/cores/mesen2.nix
-new file mode 100644
-index 000000000000..1074aae55c6d
---- /dev/null
-+++ b/pkgs/by-name/li/libretroPackages/cores/mesen2.nix
-@@ -0,0 +1,26 @@
-+{
-+  lib,
-+  stdenv,
-+  fetchFromGitHub,
-+  mkLibretroCore,
-+}:
-+mkLibretroCore {
-+  core = "mesen2";
-+  version = "0-unstable-2026-12-20";
-+
-+  src = fetchFromGitHub {
-+    owner = "libretro";
-+    repo = "MesenCE";
-+    rev = "355db60085898d413a5283b754295bc4419b4b69";
-+    hash = "sha256-NSRznKRskR2wzA35a7i8GOiFoOG6ABLjdDPTgktfVkU=";
-+  };
-+
-+  # platform=osx needs xcodebuild and targets x86_64 by default
-+  makeFlags = lib.optionals stdenv.hostPlatform.isDarwin [ "platform=" ];
-+
-+  meta = {
-+    description = "Port of MesenCE to libretro";
-+    homepage = "https://github.com/libretro/MesenCE";
-+    license = lib.licenses.gpl3Plus;
-+  };
-+}
-diff --git a/pkgs/by-name/li/libretroPackages/packages.nix b/pkgs/by-name/li/libretroPackages/packages.nix
-index 549f20dde485..56c72e514c9e 100644
---- a/pkgs/by-name/li/libretroPackages/packages.nix
-+++ b/pkgs/by-name/li/libretroPackages/packages.nix
-@@ -148,6 +148,8 @@ lib.makeScope newScope (self: {
- 
-   mesen-s = self.callPackage ./cores/mesen-s.nix { };
- 
-+  mesen2 = self.callPackage ./cores/mesen2.nix { };
-+
-   meteor = self.callPackage ./cores/meteor.nix { };
- 
-   mgba = self.callPackage ./cores/mgba.nix { };
+Merged into master as 97541ba465ac626025e263263d36be6df041f90e.
