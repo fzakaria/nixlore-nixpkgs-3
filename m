@@ -1,15 +1,17 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "kyehn" <kyehn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.meteoalarmapi: 0.12.0 -> 0.13.0
-Date: Thu, 31 Dec 2026 01:44:58 +0000
-Message-ID: <609667.merged.1798681498@nixpkgs.nixlore.dev>
-In-Reply-To: <609667@nixpkgs.nixlore.dev>
-References: <609667@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] valentina: fix FileChooser error, fix rpath
+Date: Thu, 31 Dec 2026 01:45:06 +0000
+Message-ID: <609520.r6568959902@nixpkgs.nixlore.dev>
+In-Reply-To: <609520@nixpkgs.nixlore.dev>
+References: <609520@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609667
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609520#pullrequestreview-6568959902
+X-GitHub-Login: kyehn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 34806955368b2358078423056f112bc3d38bd333.
+Approved.
+
+Reviewed-by: kyehn <kyehn@users.noreply.github.com>
