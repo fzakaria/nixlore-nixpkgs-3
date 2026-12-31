@@ -1,37 +1,33 @@
 From: "faukah" <fau@faukah.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 003/100] swaylock-plugin: enable version check
-Date: Thu, 31 Dec 2026 11:24:21 +0000
-Message-ID: <609787.patch.49ff765f1cf4@nixpkgs.nixlore.dev>
+Subject: [PATCH 004/100] tdf: enable version check
+Date: Thu, 31 Dec 2026 11:24:22 +0000
+Message-ID: <609787.patch.1a2ffa8016e8@nixpkgs.nixlore.dev>
 In-Reply-To: <609787@nixpkgs.nixlore.dev>
 References: <609787@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609787/commits/49ff765f1cf45c927d9601dc0613dae8d9d8a171
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609787/commits/1a2ffa8016e82e9c372bbb57be5704cb679775e6
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261231112421.hiT8J_CLbniS56cZeTAv3_gk8xYgd840nYYSmQz8fzg@z>
+Message-ID: <20261231112422.S19x_6j7oYqrryDBucljh7OAJE6DVEfMSBZ7l20wC9I@z>
 
 Signed-off-by: faukah <fau@faukah.com>
-Change-Id: I0d7bd108a215aac46d3913126e70ff926a6a6964
+Change-Id: I38e3af9aa79fb48039f64d81f2c0affa6a6a6964
 ---
- pkgs/by-name/sw/swaylock-plugin/package.nix | 5 ++---
- 1 file changed, 2 insertions(+), 3 deletions(-)
+ pkgs/by-name/td/tdf/package.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/pkgs/by-name/sw/swaylock-plugin/package.nix b/pkgs/by-name/sw/swaylock-plugin/package.nix
-index 7b3b64913936..7a86dad3a8f3 100644
---- a/pkgs/by-name/sw/swaylock-plugin/package.nix
-+++ b/pkgs/by-name/sw/swaylock-plugin/package.nix
-@@ -33,9 +33,8 @@ stdenv.mkDerivation (finalAttrs: {
+diff --git a/pkgs/by-name/td/tdf/package.nix b/pkgs/by-name/td/tdf/package.nix
+index 79c19539ee5f..016eec9b7cb6 100644
+--- a/pkgs/by-name/td/tdf/package.nix
++++ b/pkgs/by-name/td/tdf/package.nix
+@@ -27,6 +27,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
+     pkg-config
+   ];
  
-   strictDeps = true;
-   depsBuildBuild = [ pkg-config ];
--  nativeInstallCheckInputs = [
--    versionCheckHook
--  ];
 +  doInstallCheck = true;
-+  nativeInstallCheckInputs = [ versionCheckHook ];
-   nativeBuildInputs = [
-     makeWrapper
-     meson
+   nativeInstallCheckInputs = [ versionCheckHook ];
+ 
+   buildFeatures = [
