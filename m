@@ -1,51 +1,54 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "Sigmanificient" <edhyjox@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] nix-heuristic-gc: migrate to pyproject
-Date: Thu, 31 Dec 2026 01:06:41 +0000
-Message-ID: <609663@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] nix-heuristic-gc: migrate to pyproject
+Date: Thu, 31 Dec 2026 01:06:42 +0000
+Message-ID: <609663.patch.13b9c7fc9ccb@nixpkgs.nixlore.dev>
+In-Reply-To: <609663@nixpkgs.nixlore.dev>
+References: <609663@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609663
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609663/commits/13b9c7fc9ccba303a436af9b9a4b0f356dfc62d3
 X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- part of: https://github.com/NixOS/nixpkgs/issues/515974
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/609663
-base-commit: 3ff07b80469794b0e7d1c9a11b52eafd58b8f73e
+ pkgs/by-name/ni/nix-heuristic-gc/package.nix | 11 ++++++++---
+ 1 file changed, 8 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/ni/nix-heuristic-gc/package.nix b/pkgs/by-name/ni/nix-heuristic-gc/package.nix
+index 79846824c36d..9f2ac13ba62e 100644
+--- a/pkgs/by-name/ni/nix-heuristic-gc/package.nix
++++ b/pkgs/by-name/ni/nix-heuristic-gc/package.nix
+@@ -10,7 +10,8 @@
+ python3Packages.buildPythonPackage rec {
+   pname = "nix-heuristic-gc";
+   version = "0.7.5";
+-  format = "setuptools";
++  pyproject = true;
++
+   src = fetchFromGitHub {
+     owner = "risicle";
+     repo = "nix-heuristic-gc";
+@@ -26,15 +27,19 @@ python3Packages.buildPythonPackage rec {
+     nixVersions.nixComponents_2_35.nix-store
+     nixVersions.nixComponents_2_35.nix-main
+     python3Packages.pybind11
+-    python3Packages.setuptools
+   ];
++
+   nativeBuildInputs = [
+     pkg-config
+   ];
+-  propagatedBuildInputs = [
++
++  build-system = [ python3Packages.setuptools ];
++
++  dependencies = [
+     python3Packages.humanfriendly
+     python3Packages.rustworkx
+   ];
++
+   checkInputs = [ python3Packages.pytestCheckHook ];
+ 
+   preCheck = "mv nix_heuristic_gc .nix_heuristic_gc";
