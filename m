@@ -1,38 +1,37 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "fuchsrot" <fuchsrot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] fcitx5-areca: 8.3.35 -> 8.3.39
-Date: Thu, 31 Dec 2026 10:09:27 +0000
-Message-ID: <609768.patch.96e26cdfbf40@nixpkgs.nixlore.dev>
-In-Reply-To: <609768@nixpkgs.nixlore.dev>
-References: <609768@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] sublime-merge: add fuchsrot as maintainer
+Date: Thu, 31 Dec 2026 10:10:23 +0000
+Message-ID: <609769@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609768/commits/96e26cdfbf4035380542bb29f3fd21d3dc21b8fb
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609769
+X-GitHub-Login: fuchsrot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/fc/fcitx5-areca/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+I would like to support maintaining the sublime merge package
 
-diff --git a/pkgs/by-name/fc/fcitx5-areca/package.nix b/pkgs/by-name/fc/fcitx5-areca/package.nix
-index 269d481f880c..16919910358c 100644
---- a/pkgs/by-name/fc/fcitx5-areca/package.nix
-+++ b/pkgs/by-name/fc/fcitx5-areca/package.nix
-@@ -16,13 +16,13 @@
- }:
- stdenv.mkDerivation (finalAttrs: {
-   pname = "fcitx5-areca";
--  version = "8.3.35";
-+  version = "8.3.39";
- 
-   src = fetchFromGitHub {
-     owner = "xhkzeroone";
-     repo = "ArecaIME";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-+el+wCo/TA5u3sqNywHCT0hQnx7KUU+7sBSPy/+sC4s=";
-+    hash = "sha256-heucO1MqC7L2QTe2hBGxpi8JAqoNolSaMd3v/8nM/nU=";
-     fetchSubmodules = true;
-   };
- 
+cc @zookatron
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/609769
+base-commit: f2ae4beb4c2d4f6afe3ac88a1cc70b91e164ec6f
