@@ -1,28 +1,100 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Michael Daniels" <mdaniels5757@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] python3Packages.logfire: 4.41.0 -> 6.3.0, rename to logfire-sdk
-Date: Wed, 30 Dec 2026 00:46:40 +0000
-Message-ID: <585287.rc5092912251@nixpkgs.nixlore.dev>
-In-Reply-To: <585287.patch.8610fa5600c3@nixpkgs.nixlore.dev>
-References: <585287@nixpkgs.nixlore.dev> <585287.patch.8610fa5600c3@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] stdenv/check-meta: check maintainer and team types
+Date: Thu, 31 Dec 2026 23:34:47 +0000
+Message-ID: <609980.patch.d54ffa860f78@nixpkgs.nixlore.dev>
+In-Reply-To: <609980@nixpkgs.nixlore.dev>
+References: <609980@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585287#discussion_r5092912251
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609980/commits/d54ffa860f7866665e9f437b37d644e62d769d6c
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261230004640.IqxrPiqj3fPLj7GR1-9AqgHgCSe2C82nSEatMKlOjB8@z>
 
-> diff --git a/pkgs/development/python-modules/logfire-sdk/default.nix b/pkgs/development/python-modules/logfire-sdk/default.nix
-> @@ -116,79 +111,44 @@ buildPythonPackage (finalAttrs: {
-> [...]
-> +    "../tests/test_secret_scrubbing.py"
-> +    "../tests/test_baggage.py"
->    ];
->  
->    meta = {
->      changelog = "https://logfire.pydantic.dev/docs/release-notes";
-> -    description = "Uncomplicated Observability for Python and beyond";
-> +    description = "The best Python observability tool! 🪵🔥";
+---
+ lib/meta-types.nix                 | 32 ++++++++++++++++++++++++++++++
+ pkgs/stdenv/generic/check-meta.nix |  8 +++++---
+ 2 files changed, 37 insertions(+), 3 deletions(-)
 
-https://nixos.org/manual/nixpkgs/unstable/#var-meta-description
+diff --git a/lib/meta-types.nix b/lib/meta-types.nix
+index a907d1676061..778e95a6ddef 100644
+--- a/lib/meta-types.nix
++++ b/lib/meta-types.nix
+@@ -65,6 +65,11 @@ lib.fix (self: {
+     verify = isInt;
+   };
+ 
++  unsigned = {
++    name = "unsigned int";
++    verify = v: isInt v && v >= 0;
++  };
++
+   float = {
+     name = "float";
+     verify = isFloat;
+@@ -85,6 +90,11 @@ lib.fix (self: {
+     verify = isList;
+   };
+ 
++  null = {
++    name = "null";
++    verify = v: v == null;
++  };
++
+   attrsOf =
+     t:
+     assert isTypeDef t;
+@@ -234,4 +244,26 @@ lib.fix (self: {
+           ) (attrNames v);
+     };
+ 
++  # TODO: unify this with lib/tests/maintainer-module.nix.
++  # See https://github.com/NixOS/nixpkgs/pull/273935#issuecomment-1854173100
++  maintainer = self.record {
++    name = self.str;
++    github = self.str;
++    githubId = self.unsigned;
++    email = self.str;
++    matrix = self.str;
++    keys = self.listOf (self.record {
++      fingerprint = self.str;
++    });
++  };
++
++  team = self.record {
++    members = self.listOf self.maintainer;
++    scope = self.str;
++    shortName = self.str;
++    enableFeatureFreezePing = self.bool;
++    github = self.str;
++    githubId = self.unsigned;
++    githubMaintainers = self.listOf self.maintainer;
++  };
+ })
+diff --git a/pkgs/stdenv/generic/check-meta.nix b/pkgs/stdenv/generic/check-meta.nix
+index 42bffbc33de4..6d8f8391a956 100644
+--- a/pkgs/stdenv/generic/check-meta.nix
++++ b/pkgs/stdenv/generic/check-meta.nix
+@@ -257,6 +257,8 @@ let
+         both
+         not
+         derivation
++        maintainer
++        team
+         ;
+       platforms = listOf (either str attrs); # see lib.meta.platformMatch
+     in
+@@ -278,9 +280,9 @@ let
+         in
+         either licenseType (listOf licenseType);
+       sourceProvenance = listOf attrs;
+-      maintainers = listOf attrs; # TODO use the maintainer type from lib/tests/maintainer-module.nix
+-      nonTeamMaintainers = listOf attrs; # TODO use the maintainer type from lib/tests/maintainer-module.nix
+-      teams = listOf attrs; # TODO similar to maintainers, use a teams type
++      maintainers = listOf maintainer;
++      nonTeamMaintainers = listOf maintainer;
++      teams = listOf team;
+       priority = int;
+       pkgConfigModules = listOf str;
+       cmakeConfigModules = listOf str;
