@@ -1,30 +1,56 @@
-From: "Hythera" <87016780+Hythera@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] doxygen: adopt
-Date: Thu, 31 Dec 2026 13:27:41 +0000
-Message-ID: <609828.patch.394086f0754c@nixpkgs.nixlore.dev>
-In-Reply-To: <609828@nixpkgs.nixlore.dev>
-References: <609828@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.11] python3Packages.oelint-parser: 8.14.1 -> 8.15.0
+Date: Thu, 31 Dec 2026 13:27:53 +0000
+Message-ID: <609809.c8255275982@nixpkgs.nixlore.dev>
+In-Reply-To: <609809@nixpkgs.nixlore.dev>
+References: <609809@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609828/commits/394086f0754c62c85e31b6ff4d76c026a416df4b
-X-GitHub-Login: Hythera
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609809#issuecomment-8255275982
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/do/doxygen/package.nix | 1 +
- 1 file changed, 1 insertion(+)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/do/doxygen/package.nix b/pkgs/by-name/do/doxygen/package.nix
-index aec4f3271379..23b17bcdae6d 100644
---- a/pkgs/by-name/do/doxygen/package.nix
-+++ b/pkgs/by-name/do/doxygen/package.nix
-@@ -95,6 +95,7 @@ stdenv.mkDerivation (finalAttrs: {
-     changelog = "https://www.doxygen.nl/manual/changelog.html";
-     description = "Source code documentation generator tool";
-     mainProgram = "doxygen";
-+    maintainers = with lib.maintainers; [ hythera ];
-     longDescription = ''
-       Doxygen is the de facto standard tool for generating documentation from
-       annotated C++ sources, but it also supports other popular programming
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 609809`
+Commit: `d6f5cd7fc2d8b952907c2de9696e3180e7431fad`
+
+---
+### `x86_64-linux`
+
+  ✅ 6 packages built:
+
+- python314Packages.oelint-parser
+- python314Packages.oelint-data
+- oelint-adv
+- bitbake-language-server
+- python313Packages.oelint-parser
+- python313Packages.oelint-data
+
+---
+### `aarch64-linux`
+
+  ✅ 6 packages built:
+
+- python313Packages.oelint-parser
+- python313Packages.oelint-data
+- python314Packages.oelint-parser
+- python314Packages.oelint-data
+- oelint-adv
+- bitbake-language-server
+
+---
+### `aarch64-darwin`
+
+  ✅ 6 packages built:
+
+- python314Packages.oelint-parser
+- python314Packages.oelint-data
+- python313Packages.oelint-parser
+- python313Packages.oelint-data
+- oelint-adv
+- bitbake-language-server
