@@ -1,38 +1,57 @@
 From: "qbisicwate" <qbisicwate@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 21/27] elmerfem: fix build with VTK 9.7
-Date: Thu, 31 Dec 2026 01:46:45 +0000
-Message-ID: <609675.patch.d1de24a79456@nixpkgs.nixlore.dev>
+Subject: [PATCH 22/27] opencascade-occt: fix VTK build with X11 AllValues macro
+Date: Thu, 31 Dec 2026 01:46:46 +0000
+Message-ID: <609675.patch.3772bd95d7ac@nixpkgs.nixlore.dev>
 In-Reply-To: <609675@nixpkgs.nixlore.dev>
 References: <609675@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609675/commits/d1de24a794566d22beec0d0d234ab2ba244c8a10
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609675/commits/3772bd95d7ac7a4b30848f80636a690f19abd2d7
 X-GitHub-Login: qbisi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261231014645.i7dsFL6WZbY6WP_ZkFkxE6hFxqagHL-ZvLi4yjRoA48@z>
+Message-ID: <20261231014646.xRpgWTlq9Gj75u_GLYLrKRsWFFBlStNd82pS6MgZt30@z>
 
-Replace vtkRenderer::AddActor2D and RemoveActor2D, removed in VTK 9.7, with AddViewProp and RemoveViewProp.
+Undefine the AllValues macro from X11/Xutil.h before including VTK headers, as IVtkDraw_Interactor.cxx already does.
 ---
- pkgs/by-name/el/elmerfem/package.nix | 7 +++++++
- 1 file changed, 7 insertions(+)
+ pkgs/by-name/op/opencascade-occt/package.nix       |  4 ++++
+ .../op/opencascade-occt/vtk-allvalues.patch        | 14 ++++++++++++++
+ 2 files changed, 18 insertions(+)
+ create mode 100644 pkgs/by-name/op/opencascade-occt/vtk-allvalues.patch
 
-diff --git a/pkgs/by-name/el/elmerfem/package.nix b/pkgs/by-name/el/elmerfem/package.nix
-index d5be0d806fe7..5bb636886739 100644
---- a/pkgs/by-name/el/elmerfem/package.nix
-+++ b/pkgs/by-name/el/elmerfem/package.nix
-@@ -50,6 +50,13 @@ stdenv.mkDerivation {
-   ]
-   ++ lib.optional stdenv.cc.isClang llvmPackages.openmp;
+diff --git a/pkgs/by-name/op/opencascade-occt/package.nix b/pkgs/by-name/op/opencascade-occt/package.nix
+index a2a4ae82cf3c..bfbdf60f1b00 100644
+--- a/pkgs/by-name/op/opencascade-occt/package.nix
++++ b/pkgs/by-name/op/opencascade-occt/package.nix
+@@ -35,6 +35,10 @@ stdenv.mkDerivation (finalAttrs: {
+       url = "https://github.com/Open-Cascade-SAS/OCCT/commit/7236e83dcc1e7284e66dc61e612154617ef715d6.diff";
+       hash = "sha256-NoC2mE3DG78Y0c9UWonx1vmXoU4g5XxFUT3eVXqLU60=";
+     })
++  ]
++  ++ lib.optionals withVtk [
++    # X11/Xutil.h's AllValues macro conflicts with VTK headers
++    ./vtk-allvalues.patch
+   ];
  
-+  postPatch = ''
-+    # VTK 9.7 removed vtkRenderer::AddActor2D and RemoveActor2D
-+    substituteInPlace ElmerGUI/Application/vtkpost/vtkpost.cpp \
-+      --replace-fail 'renderer->RemoveActor2D(textActor)' 'renderer->RemoveViewProp(textActor)' \
-+      --replace-fail 'renderer->AddActor2D(textActor)' 'renderer->AddViewProp(textActor)'
-+  '';
-+
-   preConfigure = ''
-     patchShebangs ./
-   '';
+   # Exclude TKIVtkDraw toolkits cause VTK has no glx support on darwin
+diff --git a/pkgs/by-name/op/opencascade-occt/vtk-allvalues.patch b/pkgs/by-name/op/opencascade-occt/vtk-allvalues.patch
+new file mode 100644
+index 000000000000..447571becf32
+--- /dev/null
++++ b/pkgs/by-name/op/opencascade-occt/vtk-allvalues.patch
+@@ -0,0 +1,14 @@
++--- a/src/IVtkDraw/IVtkDraw_Interactor.hxx
+++++ b/src/IVtkDraw/IVtkDraw_Interactor.hxx
++@@ -27,6 +27,11 @@
++   #include <X11/Xlib.h>
++   #include <X11/Xutil.h>
++   #include <tcl.h>
+++#endif
+++
+++// X11/Xutil.h defines AllValues, which conflicts with VTK.
+++#ifdef AllValues
+++  #undef AllValues
++ #endif
++ 
++ // prevent disabling some MSVC warning messages by VTK headers
