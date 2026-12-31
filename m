@@ -1,15 +1,17 @@
-From: "sachin-sankar" <sachin-sankar@users.noreply.github.com>
+From: "guylamar2006" <guylamar2006@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pineconemc: 11.1.2 -> 12.0.0
-Date: Thu, 31 Dec 2026 17:16:18 +0000
-Message-ID: <609903@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] retroarch-{free,full}: migrate retroarch wrappers
+Date: Thu, 31 Dec 2026 17:38:07 +0000
+Message-ID: <609909@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609903
-X-GitHub-Login: sachin-sankar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609909
+X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261231171618.PqW7EpUOMVMXCk-oKTfTT1F6pXCFVDPOtXj0G2m8cSs@z>
+Message-ID: <20261231173807.pEWM3hDaWDiSz0nwjHN35XYPtS1zogaTjddYf54Oixo@z>
+
+Migrate `retroarch-free` and `retroarch-full` wrappers to by-name
 
 ## Things done
 
@@ -46,5 +48,5 @@ Message-ID: <20261231171618.PqW7EpUOMVMXCk-oKTfTT1F6pXCFVDPOtXj0G2m8cSs@z>
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/609903
-base-commit: e3d795caaf23cff29d5a83b5c480e714588999f5
+GitHub: https://github.com/NixOS/nixpkgs/pull/609909
+base-commit: 399fe8a5b4563c296e733c71950719f5144aeb74
