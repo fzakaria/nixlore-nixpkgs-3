@@ -1,21 +1,41 @@
-From: "eyduh" <eyduh@users.noreply.github.com>
+From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: switch-to-configuration-ng: Could not acquire lock
-Date: Thu, 31 Dec 2026 14:45:29 +0000
-Message-ID: <398370.c8257115354@nixpkgs.nixlore.dev>
-In-Reply-To: <398370@nixpkgs.nixlore.dev>
-References: <398370@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] atlauncher: 3.4.43.1 -> 3.4.44.0
+Date: Thu, 31 Dec 2026 14:47:47 +0000
+Message-ID: <609807.c8257168567@nixpkgs.nixlore.dev>
+In-Reply-To: <609807@nixpkgs.nixlore.dev>
+References: <609807@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/398370#issuecomment-8257115354
-X-GitHub-Login: eyduh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609807#issuecomment-8257168567
+X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've run into this recently after a grafana deployment stalled during the switch. after cancelling and trying to run the rebuild again I ran into this.
+## `nixpkgs-review` result
 
-```
-lslocks --output-all | grep switch-to-configuration.lock
-.switch-to-conf 163663  FLOCK          10389   0:26  WRITE 0          0          0 /run/nixos/switch-to-configuration.lock                                                                          163663,.switch-to-conf,3
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-```
+Command: `nixpkgs-review pr 609807`
+Commit: `fae54043edb8224ea9b14531d23970e65928f354`
+
+---
+### `x86_64-linux`
+
+  ✅ 1 package built:
+
+- atlauncher
+
+---
+### `aarch64-linux`
+
+  ✅ 1 package built:
+
+- atlauncher
+
+---
+### `aarch64-darwin`
+
+  ✅ 1 package built:
+
+- atlauncher
