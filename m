@@ -1,139 +1,58 @@
-From: "whispers" <vcs@whispers.systems>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tor: clean up update script
-Date: Thu, 31 Dec 2026 16:01:01 +0000
-Message-ID: <609876.patch.1ba8c30d84fc@nixpkgs.nixlore.dev>
-In-Reply-To: <609876@nixpkgs.nixlore.dev>
-References: <609876@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.html5-parser: 0.5.0 -> 0.5.1
+Date: Thu, 31 Dec 2026 16:01:15 +0000
+Message-ID: <607914.c8258956569@nixpkgs.nixlore.dev>
+In-Reply-To: <607914@nixpkgs.nixlore.dev>
+References: <607914@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609876/commits/1ba8c30d84fc71319e2cc719eb2ccabc6c152b15
-X-GitHub-Login: whispersofthedawn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607914#issuecomment-8258956569
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-we've been very mildly annoyed for a bit that the update script keeps
-tossing tarballs and .gnupg into our nixpkgs checkout when we run it.
-while fixing that, we just decided to rewrite the update script as a
-whole to be a bit cleaner. hopefully this is an improvement.
----
- pkgs/by-name/to/tor/package.nix |  2 +-
- pkgs/by-name/to/tor/update.nix  | 79 +++++++++++++--------------------
- 2 files changed, 32 insertions(+), 49 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/to/tor/package.nix b/pkgs/by-name/to/tor/package.nix
-index 3733df245f03..35437f61d5b7 100644
---- a/pkgs/by-name/to/tor/package.nix
-+++ b/pkgs/by-name/to/tor/package.nix
-@@ -123,7 +123,7 @@ stdenv.mkDerivation (finalAttrs: {
-         tor = finalAttrs.finalPackage;
-       };
-     };
--    updateScript = callPackage ./update.nix { };
-+    updateScript = lib.getExe (callPackage ./update.nix { });
-     proxyHook = makeSetupHook {
-       name = "tor-proxy-hook";
-       substitutions = {
-diff --git a/pkgs/by-name/to/tor/update.nix b/pkgs/by-name/to/tor/update.nix
-index c1eaa3c1c148..e68b9babecd0 100644
---- a/pkgs/by-name/to/tor/update.nix
-+++ b/pkgs/by-name/to/tor/update.nix
-@@ -1,13 +1,10 @@
- {
-   lib,
--  writeScript,
-+  writeShellApplication,
-   common-updater-scripts,
--  bash,
-   coreutils,
-   curl,
--  gnugrep,
-   gnupg,
--  gnused,
-   nix,
- }:
- 
-@@ -21,53 +18,39 @@ let
-     "2133BC600AB133E1D826D173FE43009C4607B1FB" # Nick Mathewson
-   ];
- in
-+writeShellApplication {
-+  name = "update-tor";
-+  runtimeInputs = [
-+    common-updater-scripts
-+    coreutils
-+    curl
-+    gnupg
-+    nix
-+  ];
- 
--writeScript "update-tor" ''
--  #! ${bash}/bin/bash
--
--  set -eu -o pipefail
--
--  export PATH=${
--    lib.makeBinPath [
--      common-updater-scripts
--      coreutils
--      curl
--      gnugrep
--      gnupg
--      gnused
--      nix
--    ]
--  }
--
--  srcBase=$(curl -L --list-only -- "${downloadPageUrl}" \
--    | grep -Eo 'tor-([[:digit:]]+\.?)+\.tar\.gz' \
--    | sort -Vu \
--    | tail -n1)
--  srcFile=$srcBase
--  srcUrl=${downloadPageUrl}/$srcBase
--
--  srcName=''${srcBase/.tar.gz/}
--  srcVers=(''${srcName//-/ })
--  version=''${srcVers[1]}
--
--  checksumUrl=$srcUrl.sha256sum
--  checksumFile=''${checksumUrl##*/}
--
--  sigUrl=$checksumUrl.asc
--  sigFile=''${sigUrl##*/}
-+  text = ''
-+    set -eux
- 
--  # upstream does not support byte ranges ...
--  [[ -e "$srcFile" ]] || curl -L -o "$srcFile" -- "$srcUrl"
--  [[ -e "$checksumFile" ]] || curl -L -o "$checksumFile" -- "$checksumUrl"
--  [[ -e "$sigFile" ]] || curl -L -o "$sigFile" -- "$sigUrl"
-+    HOME=$(mktemp -d)
-+    GNUPGHOME=$(mktemp -d)
-+    export GNUPGHOME
-+    trap 'rm -rf "$HOME" "$GNUPGHOME"' EXIT
- 
--  export GNUPGHOME=$PWD/gnupg
--  mkdir -m 700 -p "$GNUPGHOME"
-+    version=$(
-+      list-directory-versions --pname tor --url "${downloadPageUrl}" --extra-regex '[0-9]+(\.[0-9]+)+' \
-+      | sort --version-sort \
-+      | tail -n1
-+    )
-+    baseUrl="${downloadPageUrl}/tor-$version.tar.gz"
- 
--  gpg --batch --recv-keys ${lib.concatStringsSep " " (map (x: "'${x}'") signingKeys)}
--  gpg --batch --verify "$sigFile" "$checksumFile"
-+    curl -fsS -o "$HOME/sha256sum" "$baseUrl.sha256sum"
-+    curl -fsS -o "$HOME/sha256sum.asc" "$baseUrl.sha256sum.asc"
- 
--  sha256sum -c "$checksumFile"
-+    gpg --batch --recv-keys ${lib.concatStringsSep " " (map (x: "'${x}'") signingKeys)}
-+    gpg --batch --verify "$HOME/sha256sum.asc" "$HOME/sha256sum"
- 
--  update-source-version tor "$version" "$(cut -d ' ' "$checksumFile")"
--''
-+    hexHash=$(cut -d ' ' -f1 "$HOME/sha256sum")
-+    sriHash=$(nix hash convert --hash-algo sha256 --from base16 --to sri "$hexHash")
-+    update-source-version tor "$version" "$sriHash"
-+  '';
-+}
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 607914`
+Commit: `2a675a74f83f11ea6d57293380d360a6835b7474`
+
+---
+### `x86_64-linux`
+
+  ❌ 1 package failed to build:
+
+- calibre-no-speech
+
+  ✅ 5 packages built:
+
+- python314Packages.html5-parser
+- python315Packages.html5-parser
+- calibre
+- unbook
+- convertx
+
+---
+
+calibre-no-speech
+<pre>  File &quot;/build/calibre-9.17.0/src/calibre/ebooks/oeb/polish/tests/container.py&quot;, line 241, in test_merge_file
+    c = get_container(book)
+  File &quot;/build/calibre-9.17.0/src/calibre/ebooks/oeb/polish/tests/container.py&quot;, line 22, in get_container
+    return _gc(*args, **kwargs)
+  File &quot;/build/calibre-9.17.0/src/calibre/ebooks/oeb/polish/container.py&quot;, line 1682, in get_container
+    ebook = ebook_cls(path, log=log or default_log, tdir=tdir)
+  File &quot;/build/calibre-9.17.0/src/calibre/ebooks/oeb/polish/container.py&quot;, line 1261, in __init__
+    raise InvalidEpub(&#x27;OPF file does not exist at location pointed to by META-INF/container.xml&#x27;)
+calibre.ebooks.oeb.polish.container.InvalidEpub: OPF file does not exist at location pointed to by META-INF/container.xml
+
+Ran 818 tests in 16.0s
+OK: 761  FAIL: 0  ERROR: 1  SKIP: 56
+
+Slowest tests:
+     4.7s  calibre.db.tests.writing.WritingTest.test_one_one
+     4.5s  calibre.db.tests.writing.WritingTest.test_backup
+     4.1s  calibre.utils.jxl_test.TestJXL.test_reading_damaged_jxl_images_is_safe
+     3.8s  calibre.ebooks.oeb.polish.tests.kepubify.KepubifyTests.test_kepubify
+     3.7s  calibre.db.tests.fts_api.FTSAPITest.test_fts_pool</pre>
