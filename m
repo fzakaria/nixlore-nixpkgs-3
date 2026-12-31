@@ -1,22 +1,49 @@
-From: "tomfitzhenry" <tomfitzhenry@users.noreply.github.com>
+From: "andrewzah" <andrewzah@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] riemann-dash: remove
-Date: Thu, 31 Dec 2026 02:43:55 +0000
-Message-ID: <602646.c8242139374@nixpkgs.nixlore.dev>
-In-Reply-To: <602646@nixpkgs.nixlore.dev>
-References: <602646@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openssl: add FIPS feature for openssl
+Date: Thu, 31 Dec 2026 04:27:57 +0000
+Message-ID: <571493.c8244170065@nixpkgs.nixlore.dev>
+In-Reply-To: <571493@nixpkgs.nixlore.dev>
+References: <571493@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602646#issuecomment-8242139374
-X-GitHub-Login: tomfitzhenry
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571493#issuecomment-8244170065
+X-GitHub-Login: andrewzah
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261231024355.C4i8kQMu0P-A0GYG93ULQHnYMfzKE05016wr_5SGpuI@z>
+Message-ID: <20261231042757._CXwlhSgtHiRIzmygjP1MJjs7zZNBWpCcws3azm2DqE@z>
 
-> There hasn't been a tagged release in a literal decade.
+## `nixpkgs-review` result
 
-I just tried running the current 0.2.14 package (from 2017!) and it crashes on `GET /`: webrick hits `undefined method 'tainted?'`.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Nobody seems to have filed an issue about it being broken for years, so I'm guessing nobody's actually using it.
+Command: `nixpkgs-review pr 571493 --package-regex openssl_.*`
+Commit: `41996c0b58230ce5d04a9809bc7ae142f70933a6`
 
-Let's just remove it. cc maintainer @nicknovitski
+---
+### `aarch64-darwin`
+
+  :x: 4 packages failed to build:
+
+- openssl_3_5
+- openssl_3_5_fips
+- openssl_4_1
+- openssl_4_1_fips
+```
+       > ERROR: 206 tests were run,
+       > 1 failed unexpectedly.
+       > 38 tests were skipped.
+       > ## -------------------------- ##
+       > ## testsuite.log was created. ##
+       > ## -------------------------- ##
+       >
+       > Please send `tests/testsuite.log' and all information you think might help:
+       >
+       >    To: <bug-tar@gnu.org>
+       >    Subject: [GNU tar 1.35] testsuite: 155 failed
+```
+```
+155: time: tricky time stamps                        FAILED (time01.at:23)
+```
+Build log:
+[9gm1r018v8xpqi5d92gjmm6jglwxq86q-gnutar-1.35.log](https://github.com/user-attachments/files/37039571/9gm1r018v8xpqi5d92gjmm6jglwxq86q-gnutar-1.35.log)
