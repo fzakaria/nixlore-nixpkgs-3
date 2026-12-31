@@ -1,43 +1,15 @@
-From: "Xyehtz" <alejandro.garzb@gmail.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cplay-ng: dependecy changed from mpv to mpv-unwrapped
-Date: Thu, 31 Dec 2026 06:57:01 +0000
-Message-ID: <609725.patch.9efc498e025e@nixpkgs.nixlore.dev>
-In-Reply-To: <609725@nixpkgs.nixlore.dev>
-References: <609725@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] notifymuch: migrate to pyproject
+Date: Thu, 31 Dec 2026 06:58:08 +0000
+Message-ID: <609672.merged.1798700288@nixpkgs.nixlore.dev>
+In-Reply-To: <609672@nixpkgs.nixlore.dev>
+References: <609672@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609725/commits/9efc498e025edf1f77106dcdb85e84632feef941
-X-GitHub-Login: Xyehtz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609672
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/cp/cplay-ng/package.nix | 5 ++---
- 1 file changed, 2 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/by-name/cp/cplay-ng/package.nix b/pkgs/by-name/cp/cplay-ng/package.nix
-index 7aa68f7a8bdc..bfa21ec00718 100644
---- a/pkgs/by-name/cp/cplay-ng/package.nix
-+++ b/pkgs/by-name/cp/cplay-ng/package.nix
-@@ -3,10 +3,9 @@
-   python3Packages,
-   fetchFromGitHub,
-   makeWrapper,
--  mpv,
-+  mpv-unwrapped,
-   pulseaudio,
- }:
--
- python3Packages.buildPythonApplication (finalAttrs: {
-   pname = "cplay-ng";
-   version = "5.6.0";
-@@ -27,7 +26,7 @@ python3Packages.buildPythonApplication (finalAttrs: {
-     wrapProgram $out/bin/cplay-ng \
-       --prefix PATH : ${
-         lib.makeBinPath [
--          mpv
-+          mpv-unwrapped
-           pulseaudio
-         ]
-       }
+Merged into master as add424ea0f63cc932bbde79def01b919971b4616.
