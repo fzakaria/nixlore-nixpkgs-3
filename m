@@ -1,36 +1,33 @@
 From: "faukah" <fau@faukah.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 010/100] undercut-f1: use versionCheckHook instead of a custom install check
-Date: Thu, 31 Dec 2026 11:24:28 +0000
-Message-ID: <609787.patch.fcc35e3c60b3@nixpkgs.nixlore.dev>
+Subject: [PATCH 011/100] xdcc-cli: enable version check
+Date: Thu, 31 Dec 2026 11:24:29 +0000
+Message-ID: <609787.patch.31a4bf8aff36@nixpkgs.nixlore.dev>
 In-Reply-To: <609787@nixpkgs.nixlore.dev>
 References: <609787@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609787/commits/fcc35e3c60b3a26fc0f385aef2d67fd03dd3c13b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609787/commits/31a4bf8aff362564c26c637b18e96932aa2ef599
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261231112428.yd_QEJUdr3kTb7ELM5jMt5EPd1BSldcPbSLuNEzH3d8@z>
+Message-ID: <20261231112429.EmhKHNXJKay48hZzUkvLtgI7QSUkrS37GTfsMt0NzEA@z>
 
 Signed-off-by: faukah <fau@faukah.com>
-Change-Id: I73570e75fc3ab81252a7386c753c3c226a6a6964
+Change-Id: If71affb306696797d74264adb68049306a6a6964
 ---
- pkgs/by-name/un/undercut-f1/package.nix | 4 ----
- 1 file changed, 4 deletions(-)
+ pkgs/by-name/xd/xdcc-cli/package.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/pkgs/by-name/un/undercut-f1/package.nix b/pkgs/by-name/un/undercut-f1/package.nix
-index e45dd4d67349..8d7b1bb61782 100644
---- a/pkgs/by-name/un/undercut-f1/package.nix
-+++ b/pkgs/by-name/un/undercut-f1/package.nix
-@@ -86,10 +86,6 @@ buildDotnetModule rec {
+diff --git a/pkgs/by-name/xd/xdcc-cli/package.nix b/pkgs/by-name/xd/xdcc-cli/package.nix
+index 4997f9f44467..14e7ebd0ad6d 100644
+--- a/pkgs/by-name/xd/xdcc-cli/package.nix
++++ b/pkgs/by-name/xd/xdcc-cli/package.nix
+@@ -19,6 +19,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
  
+   cargoHash = "sha256-qAQkKGyLEUR4Pf5KVjqBsdyFxsgD/docRWKrQsf7KVo=";
+ 
++  doInstallCheck = true;
    nativeInstallCheckInputs = [ versionCheckHook ];
  
--  installCheckPhase = ''
--    $out/bin/undercutf1 --version | grep -q "${version}"
--  '';
--
    passthru.updateScript = nix-update-script { };
- 
-   meta = {
