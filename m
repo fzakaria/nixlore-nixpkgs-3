@@ -1,15 +1,17 @@
 From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libretro.gearcoleco: 1.8.2 -> 1.8.3
-Date: Thu, 31 Dec 2026 08:32:37 +0000
-Message-ID: <609693.c8248926417@nixpkgs.nixlore.dev>
-In-Reply-To: <609693@nixpkgs.nixlore.dev>
-References: <609693@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libretro.melonds: 0-unstable-2026-12-24 -> 0-unstable-2026-12-25
+Date: Thu, 31 Dec 2026 08:33:53 +0000
+Message-ID: <609729.r6572100239@nixpkgs.nixlore.dev>
+In-Reply-To: <609729@nixpkgs.nixlore.dev>
+References: <609729@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609693#issuecomment-8248926417
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609729#pullrequestreview-6572100239
 X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Approved.
+
+Reviewed-by: iedame <iedame@users.noreply.github.com>
