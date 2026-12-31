@@ -1,16 +1,16 @@
 From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 084/100] Merge master into staging-next
-Date: Thu, 31 Dec 2026 11:25:42 +0000
-Message-ID: <609787.patch.3eaefb6c8eea@nixpkgs.nixlore.dev>
+Subject: [PATCH 085/100] Merge staging-next into staging
+Date: Thu, 31 Dec 2026 11:25:43 +0000
+Message-ID: <609787.patch.febd82c6db55@nixpkgs.nixlore.dev>
 In-Reply-To: <609787@nixpkgs.nixlore.dev>
 References: <609787@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609787/commits/3eaefb6c8eea98a1d7629d6553bee6baa61b4e97
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609787/commits/febd82c6db5512a20ffc036fd3e8b9278b06ae9a
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261231112542.GNavsHLSnNAMZHWPGZr1YJXfgXnDU13_-HJJr1HRk5M@z>
+Message-ID: <20261231112543.PTtEn5fKRXqPLwqEXj6KBvE6Yf1mLOfZ6kp5NmdEgSc@z>
 
-[nixlore: commit 3eaefb6c8eea98a1d7629d6553bee6baa61b4e97 is a merge and has no patch of its own.]
+[nixlore: commit febd82c6db5512a20ffc036fd3e8b9278b06ae9a is a merge and has no patch of its own.]
