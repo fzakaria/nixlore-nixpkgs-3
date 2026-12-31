@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] yq: 3.4.3 -> 4.4.5
-Date: Thu, 31 Dec 2026 10:49:50 +0000
-Message-ID: <609777.closed.1798714190@nixpkgs.nixlore.dev>
+Date: Thu, 31 Dec 2026 10:49:51 +0000
+Message-ID: <609777.reopened.1798714191@nixpkgs.nixlore.dev>
 In-Reply-To: <609777@nixpkgs.nixlore.dev>
 References: <609777@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
