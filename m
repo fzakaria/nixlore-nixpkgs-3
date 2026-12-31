@@ -1,31 +1,15 @@
-From: "Stefan Frijters" <sfrijters@gmail.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 100/100] libcaca: enable structuredAttrs
-Date: Thu, 31 Dec 2026 11:25:58 +0000
-Message-ID: <609787.patch.d5d38d9619d7@nixpkgs.nixlore.dev>
-In-Reply-To: <609787@nixpkgs.nixlore.dev>
-References: <609787@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.tornado: 6.6.1 -> 6.6.2
+Date: Thu, 31 Dec 2026 16:47:01 +0000
+Message-ID: <609261.reopened.1798735621@nixpkgs.nixlore.dev>
+In-Reply-To: <609261@nixpkgs.nixlore.dev>
+References: <609261@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609787/commits/d5d38d9619d765b71f48b092d7eba1d5c7dcbee2
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609261
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/li/libcaca/package.nix | 2 ++
- 1 file changed, 2 insertions(+)
-
-diff --git a/pkgs/by-name/li/libcaca/package.nix b/pkgs/by-name/li/libcaca/package.nix
-index aa87eaae3377..4101a095ee19 100644
---- a/pkgs/by-name/li/libcaca/package.nix
-+++ b/pkgs/by-name/li/libcaca/package.nix
-@@ -72,6 +72,8 @@ stdenv.mkDerivation (finalAttrs: {
-     mv $bin/bin/caca-config $dev/bin/caca-config
-   '';
- 
-+  __structuredAttrs = true;
-+
-   meta = {
-     homepage = "http://caca.zoy.org/wiki/libcaca";
-     description = "Graphics library that outputs text instead of pixels";
+Reopened.
