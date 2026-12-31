@@ -1,19 +1,21 @@
-From: "jceb" <jceb@users.noreply.github.com>
+From: "Shangshui0302" <Shangshui0302@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sope: 5.12.14 -> 5.12.15
-Date: Thu, 31 Dec 2026 07:01:28 +0000
-Message-ID: <609656.r6571403867@nixpkgs.nixlore.dev>
-In-Reply-To: <609656@nixpkgs.nixlore.dev>
-References: <609656@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] strata: init at 1.5.0
+Date: Thu, 31 Dec 2026 07:01:59 +0000
+Message-ID: <570118.c8247091634@nixpkgs.nixlore.dev>
+In-Reply-To: <570118@nixpkgs.nixlore.dev>
+References: <570118@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609656#pullrequestreview-6571403867
-X-GitHub-Login: jceb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570118#issuecomment-8247091634
+X-GitHub-Login: Shangshui0302
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Hi @pbsds, thanks again for your review!
 
-LGTM
+I've addressed both of your comments in 07d11dc, and all review threads are now resolved. The main CI checks are passing as well.
 
-Reviewed-by: jceb <jceb@users.noreply.github.com>
+This PR has been open for nearly three months, and I'd really appreciate it if you could take one final look and merge it if everything looks good to you.
+
+If there's anything else blocking the merge, please let me know. Thanks!
