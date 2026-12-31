@@ -9,11 +9,11 @@ X-GitHub-Login: fraggerfox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261231205338.593Bi4ktM-8_01OSd6y6KnPJiaM4Y13nlLoQ2GZcyks@z>
+Message-ID: <20261231205338.qZIaufTWd7U4Z-tebBEKSVVRSZRriYXveqaaWEyAbtE@z>
 
 The current `zitadel` package is outdated and behind by a couple of major versions.
 
-This PR updates the package to the latest, to review the package and to address the security issues.
+This PR updates the package to the latest, to revive the package and to address the security issues.
 
 The PR is based on work done by @dbalan (https://github.com/dbalan/nixpkgs/tree/zitadel-4.20.3) / @byteflavour  and the original PR from @polyfloyd.
 
