@@ -1,15 +1,37 @@
-From: "evanwporter" <evanwporter@users.noreply.github.com>
+From: "Alex James" <git@alextjam.es>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_027/100]_treewide:_substituteInPlace_->_pythonRelaxBuild?= =?utf-8?q?System_for_uv=5Fbuild_(#=E2=80=A6?=
-Date: Thu, 31 Dec 2026 04:00:25 +0000
-Message-ID: <609704.patch.57b9ced23726@nixpkgs.nixlore.dev>
+Subject: [PATCH 028/100] python3Packages.uvloop: skip `test_fs_event_rename` again
+Date: Thu, 31 Dec 2026 04:00:26 +0000
+Message-ID: <609704.patch.9f598656b9dd@nixpkgs.nixlore.dev>
 In-Reply-To: <609704@nixpkgs.nixlore.dev>
 References: <609704@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609704/commits/57b9ced23726866bf6f136828ffe05813f67815a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609704/commits/9f598656b9dd2723709c3737d3c6e0af9b0e2c09
 X-GitHub-Login: evanwporter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 57b9ced23726866bf6f136828ffe05813f67815a is a merge and has no patch of its own.]
+The class was renamed in 0.23.0 [1]. Unfortunately the test still
+segfaults, so update `disabledTestPaths` to skip it. Allowing the
+com.apple.FSEvents Mach service in the sandbox profile fixes the
+segfault but results in a separate test failure.
+
+[1]: https://github.com/MagicStack/uvloop/commit/8da4547a0f3d42744e9bdf1ce4ba3248df6cd791
+---
+ pkgs/development/python-modules/uvloop/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/development/python-modules/uvloop/default.nix b/pkgs/development/python-modules/uvloop/default.nix
+index 5abfac298a37..af09994f1cc4 100644
+--- a/pkgs/development/python-modules/uvloop/default.nix
++++ b/pkgs/development/python-modules/uvloop/default.nix
+@@ -80,7 +80,7 @@ buildPythonPackage rec {
+   ]
+   ++ lib.optionals stdenv.hostPlatform.isDarwin [
+     # Segmentation fault
+-    "tests/test_fs_event.py::Test_UV_FS_EVENT_RENAME::test_fs_event_rename"
++    "tests/test_fs_event.py::Test_UV_FS_Event::test_fs_event_rename"
+     # Broken: https://github.com/NixOS/nixpkgs/issues/160904
+     "tests/test_context.py::Test_UV_Context::test_create_ssl_server_manual_connection_lost"
+   ]
