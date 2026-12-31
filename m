@@ -1,39 +1,37 @@
 From: "Santhosh Raju" <santhosh.raju@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 12/13] nixos/doc/rl-2705: update the zitadel entry
-Date: Thu, 31 Dec 2026 20:53:50 +0000
-Message-ID: <609953.patch.1896cc5d6a45@nixpkgs.nixlore.dev>
+Subject: [PATCH 13/13] doc/rl-2705: mention the zitadel 4 upgrade
+Date: Thu, 31 Dec 2026 20:53:51 +0000
+Message-ID: <609953.patch.d92b0dbfb0d1@nixpkgs.nixlore.dev>
 In-Reply-To: <609953@nixpkgs.nixlore.dev>
 References: <609953@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609953/commits/1896cc5d6a451de419e28daf127389fdaaf6a2db
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609953/commits/d92b0dbfb0d1558e8f833d28a80f5dc1b4637455
 X-GitHub-Login: fraggerfox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261231205350.nSHUXCG_D9Um_a01LA8bukmvAbBZU_Molkky6RdG_zo@z>
 
 Assisted-by: Claude Code (Claude Fable 5.2)
 ---
- nixos/doc/manual/release-notes/rl-2705.section.md | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ doc/release-notes/rl-2705.section.md | 7 +++++++
+ 1 file changed, 7 insertions(+)
 
-diff --git a/nixos/doc/manual/release-notes/rl-2705.section.md b/nixos/doc/manual/release-notes/rl-2705.section.md
-index 5124c8a63d93..d2d60bcac0df 100644
---- a/nixos/doc/manual/release-notes/rl-2705.section.md
-+++ b/nixos/doc/manual/release-notes/rl-2705.section.md
-@@ -64,11 +64,11 @@
+diff --git a/doc/release-notes/rl-2705.section.md b/doc/release-notes/rl-2705.section.md
+index 6089ab7701dc..d6e19c815376 100644
+--- a/doc/release-notes/rl-2705.section.md
++++ b/doc/release-notes/rl-2705.section.md
+@@ -51,6 +51,13 @@
  
- - [`services.userborn`](#opt-services.userborn.enable) now stores `previous-userborn.json` in [`services.userborn.passwordFilesLocation`](#opt-services.userborn.passwordFilesLocation) instead of `/var/lib/userborn`. This avoids a shutdown ordering cycle when `/var` or `/var/lib` is a separate mount. With [`users.mutableUsers`](#opt-users.mutableUsers) enabled, move the file to the new location before switching, otherwise users removed from the configuration in that same switch are not disabled. On systems that migrated from `update-users-groups.pl`, keep `/var/lib/userborn` or remove `/var/lib/nixos/uid-map` as well, otherwise the legacy state import can run once more.
+ - `rauthy` has been updated from 0.37 to 0.38, which contains breaking changes. See the [upstream changelog](https://github.com/sebadob/rauthy/releases/tag/v0.38.0) for more details.
  
--- `zitadel` was updated from 2.71.7 to 4.22.0. Back up the database before upgrading: the service migrates it at startup, and going back to 2.71.7 requires restoring the backup. See the [3.0.0](https://github.com/zitadel/zitadel/releases/tag/v3.0.0) and [4.0.0](https://github.com/zitadel/zitadel/releases/tag/v4.0.0) release notes for all breaking changes. The most relevant ones:
-+- `zitadel` was updated from 2.71.7 to 4.23.2. Back up the database before upgrading: the service migrates it at startup, and going back to 2.71.7 requires restoring the backup. Upstream supports the upgrade from 2.71 to 4.x only by way of 3.4.x, which is not packaged. The package carries a patch that lets a database created by 2.71 migrate directly. The module shows a warning about the migration on systems with a [](#opt-system.stateVersion) older than 27.05. Set [](#opt-services.zitadel.package) to silence the warning. See the [3.0.0](https://github.com/zitadel/zitadel/releases/tag/v3.0.0) and [4.0.0](https://github.com/zitadel/zitadel/releases/tag/v4.0.0) release notes for all breaking changes. The most relevant ones:
-   - CockroachDB is no longer supported. Migrate to PostgreSQL with [`zitadel mirror`](https://zitadel.com/docs/self-hosting/manage/cli/mirror) before upgrading.
-   - ZITADEL is now licensed under the AGPL-3.0-only.
--  - New instances use the separate Login V2 application by default, which is not packaged. The module therefore keeps new instances on the built-in Login V1 by setting `DefaultInstance.Features.LoginV2.Required` in [](#opt-services.zitadel.settings) to `false`. Existing instances keep their login.
--  - ZITADEL now sends anonymized usage data to `zitadel.com` by default. The module turns this off by setting `ServicePing.Enabled` in [](#opt-services.zitadel.settings) to `false`. Set it to `true` to send the data.
-+  - New instances use the separate Login V2 application by default. It is packaged as `zitadel-login`. Enable it with [](#opt-services.zitadel.login.enable). Without it, the module keeps new instances on the built-in Login V1 by setting `DefaultInstance.Features.LoginV2.Required` in [](#opt-services.zitadel.settings) to `false`. Existing instances keep their login.
-+  - ZITADEL now sends anonymized usage data to `zitadel.com` by default. The module turns the reporting off by setting `ServicePing.Enabled` in [](#opt-services.zitadel.settings) to `false`. Set it to `true` to send the data.
++- `zitadel` has been updated from 2.71.7 to [4.23.2](https://github.com/zitadel/zitadel/releases/tag/v4.23.2), across two major versions.
++  Back up the database before upgrading: ZITADEL migrates it when it starts, and the migration cannot be undone.
++  Upstream supports the upgrade from 2.71 to 4.x only by way of 3.4.x, which is not packaged.
++  The package carries a patch that lets a database created by 2.71 migrate directly.
++  CockroachDB is no longer supported, and the license is now AGPL-3.0-only.
++  The Login V2 application, which new instances use by default, is packaged separately as `zitadel-login`.
++
+ - `rea` has been updated from 7.1.0 to 7.2.0. The `--filter-output` option now requires decimal slice bounds, and several tools return different result schemas. See the [upstream release notes](https://github.com/morluto/rea/releases/tag/rea-agents-7.2.0) for migration details.
  
- - `runc` was removed from the default runtime list of `podman`. To keep the previous behavior, set `virtualisation.podman.extraRuntimes = [ pkgs.runc ]`.
- 
+ - `secretive` has been updated from 3.0.4 to 4.0.0, which requires macOS 15 or later. See the [upstream release notes](https://github.com/maxgoedjen/secretive/releases/tag/v4.0.0).
