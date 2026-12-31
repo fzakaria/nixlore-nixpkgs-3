@@ -1,48 +1,15 @@
-From: "jon" <jon.garmilla.dev@gmail.com>
+From: "bratfizyk" <bratfizyk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 063/100] super-productivity: 20.4.0 -> 21.0.0
-Date: Thu, 31 Dec 2026 19:51:25 +0000
-Message-ID: <609932.patch.f8ace20e181e@nixpkgs.nixlore.dev>
+Subject: [PATCH 064/100] t3code: bake T3 Connect public identifiers into the web client (#555921)
+Date: Thu, 31 Dec 2026 19:51:26 +0000
+Message-ID: <609932.patch.8f1f534ea41b@nixpkgs.nixlore.dev>
 In-Reply-To: <609932@nixpkgs.nixlore.dev>
 References: <609932@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609932/commits/f8ace20e181e37f958b5dcb8352255314bbcaec9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609932/commits/8f1f534ea41bb6f1872646567a7c4cd2b0ac2fa0
 X-GitHub-Login: bratfizyk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/super-productivity/super-productivity/compare/v20.4.0...v21.0.0
----
- pkgs/by-name/su/super-productivity/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/by-name/su/super-productivity/package.nix b/pkgs/by-name/su/super-productivity/package.nix
-index f8b2f25b96c4..1370cf03447e 100644
---- a/pkgs/by-name/su/super-productivity/package.nix
-+++ b/pkgs/by-name/su/super-productivity/package.nix
-@@ -19,13 +19,13 @@ let
- in
- buildNpmPackage (finalAttrs: {
-   pname = "super-productivity";
--  version = "20.4.0";
-+  version = "21.0.0";
- 
-   src = fetchFromGitHub {
-     owner = "super-productivity";
-     repo = "super-productivity";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-ogBzAPG5QmI6FJO9DkyHMulhEIGVhFYAGqcr+p2KQf0=";
-+    hash = "sha256-EYhn2gVZMyPAkrWV9UOkxl3L8QnsApI7/+kCF/mhD3o=";
-   };
- 
-   # Use custom fetcher for deps because super-productivity uses multiple
-@@ -72,7 +72,7 @@ buildNpmPackage (finalAttrs: {
-       dontInstall = true;
- 
-       outputHashMode = "recursive";
--      hash = "sha256-2NVYDQemSy9TZ7Tz9a8IzD3CY8+OobILOYuP/pYF+l0=";
-+      hash = "sha256-asRlAadJ3yB0BBQDttnOVdmL41A591KqB3OSAGUXlPQ=";
-     }
-   );
- 
+[nixlore: commit 8f1f534ea41bb6f1872646567a7c4cd2b0ac2fa0 is a merge and has no patch of its own.]
