@@ -1,44 +1,30 @@
-From: "alejo7797" <alejo7797@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sage: 10.9 -> 10.10
-Date: Tue, 29 Dec 2026 23:15:45 +0000
-Message-ID: <597062.rc5092234314@nixpkgs.nixlore.dev>
-In-Reply-To: <597062.patch.0884539c7874@nixpkgs.nixlore.dev>
-References: <597062@nixpkgs.nixlore.dev> <597062.patch.0884539c7874@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.11] cliproxyapi: 8.1.37 -> 8.1.43
+Date: Thu, 31 Dec 2026 20:52:44 +0000
+Message-ID: <609917.c8265173555@nixpkgs.nixlore.dev>
+In-Reply-To: <609917@nixpkgs.nixlore.dev>
+References: <609917@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597062#discussion_r5092234314
-X-GitHub-Login: alejo7797
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609917#issuecomment-8265173555
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261229231545.2laYOKCG1EOmy7u9XZz0FVp92sqA8sBQIzNdmwTYb7k@z>
 
-> diff --git a/pkgs/by-name/sa/sage/sage-src.nix b/pkgs/by-name/sa/sage/sage-src.nix
-> @@ -71,11 +65,10 @@ stdenv.mkDerivation (finalAttrs: {
-> [...]
-> -      url = "https://github.com/sagemath/sage/commit/854ea0e546ee24ff09072ee77550b944b54f697c.patch?full_index=1";
-> -      revert = true;
-> -      hash = "sha256-j5evAmOtKEG4OVFb/w/SVY2vvP5BSkqHBDmnroh8XY0=";
-> -    })
-> +    ./patches/remove-pyi-references.patch
-> +
-> +    # https://github.com/sagemath/sage/pull/43269
-> +    ./patches/fix-docbuild-builder-test.patch
+@ap-1 wants to merge this PR.
 
-```suggestion
-```
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
+  - :white_check_mark: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
+  - :white_large_square: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: ap-1 is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
+- :white_check_mark: ap-1 is a maintainer of all touched packages on the release-26.11 branch.
 
-I looked into this a bit and the test failures seem to be caused by our `sage-src` missing a whole bunch of `__init__.py` files, which only get added during `meson setup`: https://github.com/sagemath/sage/blob/10.10/meson.build#L41-L215
-
-It feels to me like we should be adding these `__init__.py` files so that our `sage-src` looks a bit more like upstream's `$SAGE_SRC`. The way this is done upstream doesn't make it exactly easy for us, but adding the following further down in `buildPhase` (say) seems to do the trick:
-```sh
-    # meson.build generates these __init__.py files in the source tree at
-    # configure time
-    initFiles=$(sed -n "s|^  '\(src/.*/__init__\.py\)',\$|\1|p" meson.build)
-    if [ -z "$initFiles" ]; then
-      echo "no __init__.py list found in meson.build" >&2; exit 1
-    fi
-    for f in $initFiles; do
-      echo "# Here so that cython creates the correct module name" >"$f"
-    done
-```
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/release-26.11) for merge (#306934)
