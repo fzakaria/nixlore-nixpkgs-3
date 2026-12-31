@@ -1,42 +1,34 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "brianegge" <brianegge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.banks: 2.5.1 -> 2.5.2
-Date: Thu, 31 Dec 2026 16:12:40 +0000
-Message-ID: <609884.patch.fa2fa8de8346@nixpkgs.nixlore.dev>
-In-Reply-To: <609884@nixpkgs.nixlore.dev>
-References: <609884@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] esbmc: init at 8.5
+Date: Thu, 31 Dec 2026 16:13:08 +0000
+Message-ID: <570846.c8259239195@nixpkgs.nixlore.dev>
+In-Reply-To: <570846@nixpkgs.nixlore.dev>
+References: <570846@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609884/commits/fa2fa8de8346ca9c2c5b9cf31bc708ad958ba65d
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570846#issuecomment-8259239195
+X-GitHub-Login: brianegge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/masci/banks/compare/v2.5.1...v2.5.2
+Suggested change for macOS (aarch64-darwin), one commit on top of this PR: https://github.com/brianegge/nixpkgs/commit/379ca063ba50726ba21cfa8a719f4244f731b7fb (branch `esbmc-darwin`)
 
-Changelog: https://github.com/masci/banks/releases/tag/v2.5.2
----
- pkgs/development/python-modules/banks/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+```
+                 build   sandboxed build   upstream v8.5 regression tests, same 95 sampled
+aarch64-darwin   ok      ok                90 pass, 5 fail   (with this commit; tests run on the unsandboxed build)
+aarch64-linux    ok      ok                90 pass, 5 fail   (this PR, unmodified)
 
-diff --git a/pkgs/development/python-modules/banks/default.nix b/pkgs/development/python-modules/banks/default.nix
-index 993a4c630749..e66ea35272e4 100644
---- a/pkgs/development/python-modules/banks/default.nix
-+++ b/pkgs/development/python-modules/banks/default.nix
-@@ -19,14 +19,14 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "banks";
--  version = "2.5.1";
-+  version = "2.5.2";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "masci";
-     repo = "banks";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-+8TDRnZGPYDG0WFDVvr7Fj+JKT4+/RRjNEs+dqPHtAw=";
-+    hash = "sha256-G3PyUUcWrEf44N+HiR2ELjVeUYBi74yBBeRO63GjecI=";
-   };
- 
-   env.SSL_CERT_FILE = "${cacert}/etc/ssl/certs/ca-bundle.crt";
+x86_64-linux, aarch64-linux: drvPath identical with and without this commit
+```
+
+`--32` abort from my earlier comment:
+
+```
+                                 ENABLE_BUNDLE_LIBC_32BIT   esbmc f32.c --z3 --32
+this PR                          OFF                        Aborted (134)
+official v8.5 linux aarch64      OFF                        Aborted (134)
+official v8.5 linux x86_64       ON                         VERIFICATION SUCCESSFUL
+```
+
+Disclosure: the commit was written, and the tests run and compiled, with Claude Code (Claude Opus 5.6).
