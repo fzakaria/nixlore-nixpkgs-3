@@ -1,51 +1,58 @@
-From: "guylamar2006" <guylamar2006@users.noreply.github.com>
+From: "Guy Chronister" <guychronister@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] Migrate retroarch wrappers
-Date: Thu, 31 Dec 2026 17:38:07 +0000
-Message-ID: <609909@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] retroarch-free: migrate wrapper to by-name
+Date: Thu, 31 Dec 2026 17:38:08 +0000
+Message-ID: <609909.patch.b250ab7f670f@nixpkgs.nixlore.dev>
+In-Reply-To: <609909@nixpkgs.nixlore.dev>
+References: <609909@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609909
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609909/commits/b250ab7f670fd086a9cf96fec594ced0bf758795
 X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Migrate `retroarch-full` and `retroarch-bare` wrappers to by-name
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/609909
-base-commit: e66ecf534d315f4cf72a6870344d7d4639239d20
+ pkgs/by-name/re/retroarch-free/package.nix | 13 +++++++++++++
+ pkgs/top-level/all-packages.nix            |  8 --------
+ 2 files changed, 13 insertions(+), 8 deletions(-)
+ create mode 100644 pkgs/by-name/re/retroarch-free/package.nix
+
+diff --git a/pkgs/by-name/re/retroarch-free/package.nix b/pkgs/by-name/re/retroarch-free/package.nix
+new file mode 100644
+index 000000000000..11b369b2d2ab
+--- /dev/null
++++ b/pkgs/by-name/re/retroarch-free/package.nix
+@@ -0,0 +1,13 @@
++{
++  stdenv,
++  lib,
++  retroarch,
++}:
++
++# includes only cores for platform with free licenses
++retroarch.withCores (
++  cores:
++  lib.filter (
++    c: (c ? libretroCore) && (lib.meta.availableOn stdenv.hostPlatform c) && (!c.meta.unfree)
++  ) (lib.attrValues cores)
++)
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 7c1e7a295295..5638a3d66412 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -1102,14 +1102,6 @@ with pkgs;
+ 
+   retroarch = wrapRetroArch { };
+ 
+-  # includes only cores for platform with free licenses
+-  retroarch-free = retroarch.withCores (
+-    cores:
+-    lib.filter (
+-      c: (c ? libretroCore) && (lib.meta.availableOn stdenv.hostPlatform c) && (!c.meta.unfree)
+-    ) (lib.attrValues cores)
+-  );
+-
+   # includes all cores for platform (including ones with non-free licenses)
+   retroarch-full = retroarch.withCores (
+     cores:
