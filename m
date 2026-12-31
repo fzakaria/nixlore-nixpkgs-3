@@ -9,7 +9,7 @@ X-GitHub-Login: fraggerfox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261231205338.RLO2OIWFkhkdeEqBUDzyprqB2BIL0_CQWMdpgv4enC4@z>
+Message-ID: <20261231205338.p0JpV20L9QhRukP-wmeqHrmy6lZGpaLWXPc1qNsn1FA@z>
 
 The current `zitadel` package is outdated and behind by a couple of major versions.
 
@@ -57,11 +57,18 @@ Fixes:
 - #596646
 - #596648
 
-Supersedes #602551 (@polyfloyd)
-Earlier attempts: #561044 (@byteflavour), #448518
-Removes the marker added in #602813
-Touches the same module as #496320
-Upstream, for the vendored patch: zitadel/zitadel#13039, zitadel/zitadel#13040
+Supersedes
+- #602551 (@polyfloyd)
+Earlier attempts:
+- #561044 (@byteflavour)
+- - #448518
+Removes the marker added in
+- #602813
+Touches the same module as
+- #496320
+Upstream, for the vendored patch:
+- zitadel/zitadel#13039
+- zitadel/zitadel#13040
 
 ## Things done
 
