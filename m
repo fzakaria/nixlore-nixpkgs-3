@@ -1,33 +1,29 @@
-From: "fraggerfox" <fraggerfox@users.noreply.github.com>
+From: "unode" <unode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] zitadel: 2.71.7 -> 4.23.2
-Date: Thu, 31 Dec 2026 21:44:05 +0000
-Message-ID: <609953.c8266156881@nixpkgs.nixlore.dev>
-In-Reply-To: <609953@nixpkgs.nixlore.dev>
-References: <609953@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] raxml: Add Darwin and introduce AVX and AVX2 builds
+Date: Thu, 31 Dec 2026 21:44:24 +0000
+Message-ID: <504364.rc5112976155@nixpkgs.nixlore.dev>
+In-Reply-To: <504364.rc5080490755@nixpkgs.nixlore.dev>
+References: <504364@nixpkgs.nixlore.dev> <504364.rc5080490755@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609953#issuecomment-8266156881
-X-GitHub-Login: fraggerfox
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504364#discussion_r5112976155
+X-GitHub-Login: unode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/ra/raxml/package.nix b/pkgs/by-name/ra/raxml/package.nix
+> @@ -19,38 +23,40 @@ stdenv.mkDerivation (finalAttrs: {
+> [...]
+> -    maintainers = [ lib.maintainers.unode ];
+> +    maintainers = with lib.maintainers; [
+> +      unode
+> +    ];
+>      platforms = [
+> -      "i686-linux"
+>        "x86_64-linux"
+> +      "x86_64-darwin"
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Thabks for the quick feedback. Then I think it will be wiser to drop Darwin in this PR and only provide the other optimised targets. Otherwise this will generate unnecessary work / noise.
 
-Command: `nixpkgs-review pr 609953`
-Commit: `dcf6890f846ea60d719bedbc0df18902ed0355fb`
-
----
-### `x86_64-linux`
-
-  ⏩ 2 packages blacklisted:
-
-- nixos-install-tools
-- tests.nixos-functions.nixos-test
-
-  ✅ 2 packages built:
-
-- zitadel
-- zitadel-login
+I will push the changes as soon as I manage.
