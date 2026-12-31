@@ -1,16 +1,16 @@
 From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_093/100]_nixos/wrappers:_Fix_build_for_systems_without_P?= =?utf-8?q?IE_support_(armv7l_32_=E2=80=A6?=
-Date: Thu, 31 Dec 2026 11:25:51 +0000
-Message-ID: <609787.patch.e063346517cc@nixpkgs.nixlore.dev>
+Subject: [PATCH 094/100] Merge master into staging-next
+Date: Thu, 31 Dec 2026 11:25:52 +0000
+Message-ID: <609787.patch.4a018a88eee0@nixpkgs.nixlore.dev>
 In-Reply-To: <609787@nixpkgs.nixlore.dev>
 References: <609787@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609787/commits/e063346517cc5a515046c14131dcab65d6644e8c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609787/commits/4a018a88eee0ca358396108758259e3d14f50a66
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261231112551.zzHSCoSpH1x4nhIHyrfjSLx32PDaXQmCOJG74FsDhoQ@z>
+Message-ID: <20261231112552._D4GvUOw7xdNAJtvBU2g4j8WGTLBatV-LNAH1GU7cqQ@z>
 
-[nixlore: commit e063346517cc5a515046c14131dcab65d6644e8c is a merge and has no patch of its own.]
+[nixlore: commit 4a018a88eee0ca358396108758259e3d14f50a66 is a merge and has no patch of its own.]
