@@ -1,59 +1,53 @@
 From: "Fernando Rodrigues" <alpha@sigmasquadron.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/14] xen: patch with XSA-540
-Date: Thu, 31 Dec 2026 14:40:57 +0000
-Message-ID: <609850.patch.0cd39cb48eaf@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/14] xen: patch with XSA-541
+Date: Thu, 31 Dec 2026 14:40:58 +0000
+Message-ID: <609850.patch.785d0b61946e@nixpkgs.nixlore.dev>
 In-Reply-To: <609850@nixpkgs.nixlore.dev>
 References: <609850@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609850/commits/0cd39cb48eaf9c23e01c2c2a45a7cf1c77fb5360
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609850/commits/785d0b61946e2107410b1c2623b88439d2c54018
 X-GitHub-Login: SigmaSquadron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-           Xen Security Advisory CVE-2026-142560 / XSA-540
+           Xen Security Advisory CVE-2026-142562 / XSA-541
 
-          x86: use-after-free of grant table v2 status frames
+                    Arm: incorrect unmap of grants
 
-Grant tables come in two versions, and domains are permitted to freely
-change between them (subject to certain constraints).  For domains to use
-the facility, both the "normal" shared pages (applicable to v1 and v2) and
-the "status" pages (applicable to v2 only) need to be mapped by the domain
-into its address space.
+On Arm, Xen does not check that the address given to
+GNTTABOP_unmap_grant_ref is where the grant is mapped.  This allows a
+domain to keep a granted page mapped in its second stage translation
+after the grant has been released.
 
-When transitioning from v2 to v1, it's possible for domains to keep access
-to the status pages after those are freed.  HVM/PVH domains can keep the
-pages mapped in the p2m, while PV domains can keep stale TLB entries
-pointing to them.
+No reference to the page is held for such a left-over mapping, so the
+page can be freed and re-used while the domain still has access to it.
 
-Additionally, HVM/PVH domains can trigger a BUG_ON() during the transition
-from v2 -> v1.
+A domain can retain access to memory it's no longer supposed to access.
+This can lead to privilege escalation, Denial of Service (DoS) affecting
+the entire host, and information leaks.
 
-A guest can retain access to memory it no longer owns.  This can lead to
-privilege escalation, Denial of Service (DoS) affecting the entire host,
-and information leaks.
-
-https://xenbits.xenproject.org/xsa/advisory-540.html
+https://xenbits.xenproject.org/xsa/advisory-541.html
 
 Signed-off-by: Fernando Rodrigues <alpha@sigmasquadron.net>
 
-(cherry picked from commit c75e5923802a1e4b434f72aa7b88e81e3259b919)
+(cherry picked from commit 8fd3b8e88dfc4af40adbcebb4846c5ba88b1476d)
 ---
  pkgs/by-name/xe/xen/package.nix | 4 ++++
  1 file changed, 4 insertions(+)
 
 diff --git a/pkgs/by-name/xe/xen/package.nix b/pkgs/by-name/xe/xen/package.nix
-index 576e52b51975..0fcab74e0962 100644
+index 0fcab74e0962..3b6da90afbb6 100644
 --- a/pkgs/by-name/xe/xen/package.nix
 +++ b/pkgs/by-name/xe/xen/package.nix
-@@ -226,6 +226,10 @@ stdenv.mkDerivation (finalAttrs: {
-       url = "https://xenbits.xenproject.org/xsa/xsa539.patch";
-       hash = "sha256-axESW5qTOWcJONs18iSDU63Od+VCsa6xCDdJ/DWCuoE=";
+@@ -230,6 +230,10 @@ stdenv.mkDerivation (finalAttrs: {
+       url = "https://xenbits.xenproject.org/xsa/xsa540.patch";
+       hash = "sha256-sX5p70yzOF8pIBVL+HgoREBxOF2v60xmEmsXa6kW1As=";
      })
 +    (fetchpatch {
-+      url = "https://xenbits.xenproject.org/xsa/xsa540.patch";
-+      hash = "sha256-sX5p70yzOF8pIBVL+HgoREBxOF2v60xmEmsXa6kW1As=";
++      url = "https://xenbits.xenproject.org/xsa/xsa541.patch";
++      hash = "sha256-Q5Id12Ctdf+MWxUdCwpvz3DTnRH8k6reWs3XkcVlPVI=";
 +    })
      (fetchpatch {
        url = "https://xenbits.xenproject.org/xsa/xsa542-4.22.patch";
