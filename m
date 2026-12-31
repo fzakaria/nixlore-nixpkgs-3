@@ -1,27 +1,19 @@
 From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] portmod: 2.9.2 -> 2.9.3, modernize
-Date: Thu, 31 Dec 2026 08:29:23 +0000
-Message-ID: <608937.rc5107451586@nixpkgs.nixlore.dev>
-In-Reply-To: <608937.patch.fd74db5006cb@nixpkgs.nixlore.dev>
-References: <608937@nixpkgs.nixlore.dev> <608937.patch.fd74db5006cb@nixpkgs.nixlore.dev>
+Date: Thu, 31 Dec 2026 08:29:41 +0000
+Message-ID: <608937.r6572068091@nixpkgs.nixlore.dev>
+In-Reply-To: <608937@nixpkgs.nixlore.dev>
+References: <608937@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608937#discussion_r5107451586
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608937#pullrequestreview-6572068091
 X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/po/portmod/package.nix b/pkgs/by-name/po/portmod/package.nix
-> @@ -1,159 +1,167 @@
-> [...]
-> +    "${openmw}/share/openmw/resources/version"
-> +  ];
-> 
-> -  preCheck = ''
-> -    cp ${portmod-rust}/lib/libportmod${stdenv.hostPlatform.extensions.sharedLibrary} portmodlib/portmod.so
-> -    export HOME=$(mktemp -d)
-> -  '';
-> +  pyproject = true;
+Approved.
 
-small nit: `pyproject = true;` usually goes near the top, by version
+Other than the small nit, LGTM, thanks!
+
+Reviewed-by: iedame <iedame@users.noreply.github.com>
