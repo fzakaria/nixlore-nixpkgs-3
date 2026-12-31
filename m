@@ -1,18 +1,18 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] go-judge: 1.14.2 -> 1.15.1
-Date: Thu, 31 Dec 2026 17:13:40 +0000
-Message-ID: <609869.c8260616726@nixpkgs.nixlore.dev>
-In-Reply-To: <609869@nixpkgs.nixlore.dev>
-References: <609869@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] scalable-cli: 1.4.0 -> 1.5.1
+Date: Thu, 31 Dec 2026 17:13:41 +0000
+Message-ID: <609889.c8260617111@nixpkgs.nixlore.dev>
+In-Reply-To: <609889@nixpkgs.nixlore.dev>
+References: <609889@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609869#issuecomment-8260616726
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609889#issuecomment-8260617111
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@criyle wants to merge this PR.
+@JonasFranke wants to merge this PR.
 
 Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
 - :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
@@ -24,7 +24,7 @@ Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
   - :white_check_mark: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
 - :white_check_mark: PR is not a draft
 - :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-- :white_check_mark: criyle is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
-- :white_check_mark: criyle is a maintainer of all touched packages on the master branch.
+- :white_check_mark: JonasFranke is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
+- :white_check_mark: JonasFranke is a maintainer of all touched packages on the master branch.
 
 :heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
