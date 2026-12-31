@@ -1,32 +1,32 @@
 From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 084/100] twolame: use sri hash
-Date: Thu, 31 Dec 2026 11:25:42 +0000
-Message-ID: <609787.patch.e9275bcd0c9a@nixpkgs.nixlore.dev>
+Subject: [PATCH 085/100] twolame: enable strictDeps
+Date: Thu, 31 Dec 2026 11:25:43 +0000
+Message-ID: <609787.patch.bcf959522f7b@nixpkgs.nixlore.dev>
 In-Reply-To: <609787@nixpkgs.nixlore.dev>
 References: <609787@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609787/commits/e9275bcd0c9ac8af5aa632456620f05555055d03
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609787/commits/bcf959522f7bbace2aa822f76fb327647aad1758
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261231112542.m5LfXIsyWTJVfuPsh94FrwV1XxhBku-_ImepLlCL_Tc@z>
+Message-ID: <20261231112543.yx_Cj1-n7S_7KD9gc5RVQmL4Sdvbb8jlqXiS6uUsy38@z>
 
 ---
- pkgs/by-name/tw/twolame/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/by-name/tw/twolame/package.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
 diff --git a/pkgs/by-name/tw/twolame/package.nix b/pkgs/by-name/tw/twolame/package.nix
-index aa8e98d87e6f..e36a2b3741ff 100644
+index e36a2b3741ff..65ee9c7753c5 100644
 --- a/pkgs/by-name/tw/twolame/package.nix
 +++ b/pkgs/by-name/tw/twolame/package.nix
-@@ -16,7 +16,7 @@ stdenv.mkDerivation {
-     owner = "njh";
-     repo = "twolame";
-     rev = "977c8ac55d8ca6d5f35d1d413a119dac2b3b0333";
--    sha256 = "1rq3yc8ygzdqid9zk6pixmm4w9sk2vrlx217lhn5bjaglv7iyf7x";
-+    hash = "sha256-/Tgfz6ZPyVUspCeITvMWUydOau3xmvlTi7j95xHzA+c=";
-   };
+@@ -25,6 +25,8 @@ stdenv.mkDerivation {
+   ];
+   buildInputs = [ libsndfile ];
  
-   nativeBuildInputs = [
++  strictDeps = true;
++
+   configureFlags = [ "CFLAGS=-std=gnu17" ];
+ 
+   doCheck = false; # fails with "../build-scripts/test-driver: line 107: -Mstrict: command not found"
