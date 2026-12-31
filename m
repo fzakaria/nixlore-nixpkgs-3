@@ -1,19 +1,17 @@
 From: "dmfrpro" <dmfrpro@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] stubble: init at 0-unstable-2026-12-13
-Date: Thu, 31 Dec 2026 00:44:44 +0000
-Message-ID: <609649@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] grokmirror: init at 2.0.12
+Date: Thu, 31 Dec 2026 01:03:09 +0000
+Message-ID: <609662@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609649
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609662
 X-GitHub-Login: dmfrpro
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261231004444.To40OpspIIxl-zY-BJ4z64z20MEyO9ToNd8b_M1UatY@z>
+Message-ID: <20261231010309.5hB17veDjxxS7ujooyXZG4083cBEtUdQE_LowNQBJRY@z>
 
-This package is used in Ubuntu and Fedora distros for automatic DTB discovery, I decided to split https://github.com/NixOS/nixpkgs/pull/608396 onto several PRs for simplification
-
-P.S. Unstable branch was chosen because I'd like to ship new devices support ASAP (while current v14 tag is old enouh and has critical bugs)
+Grokmirror is a framework to smartly mirror git repositories.
 
 ## Things done
 
@@ -27,12 +25,12 @@ P.S. Unstable branch was chosen because I'd like to ship new devices support ASA
   - [x] Basic functionality of all binary files, usually in `./result/bin/`.
   - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
   - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
+  - [x] [NixOS tests] in [nixos/tests].
   - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
 - [Nixpkgs Release Notes]
   - [ ] Package update: when the change is major or breaking.
 - [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
+  - [x] Module addition: when adding a new NixOS module.
   - [ ] Module update: when the change is significant.
 
 [Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
@@ -50,5 +48,5 @@ P.S. Unstable branch was chosen because I'd like to ship new devices support ASA
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/609649
-base-commit: 4cd8bc23a113a85c022ce05aa77ac9dc062d56d1
+GitHub: https://github.com/NixOS/nixpkgs/pull/609662
+base-commit: 399fe8a5b4563c296e733c71950719f5144aeb74
