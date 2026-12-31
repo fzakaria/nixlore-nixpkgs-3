@@ -1,43 +1,65 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Sigmanificient" <edhyjox@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 26/74] xsystem4: 1.0.0-unstable-2026-12-17 -> 1.0.0-unstable-2026-12-22
-Date: Thu, 31 Dec 2026 04:00:24 +0000
-Message-ID: <609704.patch.2d57cf12fc39@nixpkgs.nixlore.dev>
+Subject: [PATCH 27/74] inriafonts: use installFonts, finalAttrs
+Date: Thu, 31 Dec 2026 04:00:25 +0000
+Message-ID: <609704.patch.3b1eb219fbdc@nixpkgs.nixlore.dev>
 In-Reply-To: <609704@nixpkgs.nixlore.dev>
 References: <609704@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609704/commits/2d57cf12fc3916d178f0aa506d3e62cefb13dfcf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609704/commits/3b1eb219fbdc166affa1632eac23f03aa377682b
 X-GitHub-Login: evanwporter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/xs/xsystem4/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/in/inriafonts/package.nix | 21 ++++++++++-----------
+ 1 file changed, 10 insertions(+), 11 deletions(-)
 
-diff --git a/pkgs/by-name/xs/xsystem4/package.nix b/pkgs/by-name/xs/xsystem4/package.nix
-index 716ace751123..f31b5d3fb787 100644
---- a/pkgs/by-name/xs/xsystem4/package.nix
-+++ b/pkgs/by-name/xs/xsystem4/package.nix
-@@ -27,7 +27,7 @@
+diff --git a/pkgs/by-name/in/inriafonts/package.nix b/pkgs/by-name/in/inriafonts/package.nix
+index 8215ca4a4b04..a6eb1aa3d1b7 100644
+--- a/pkgs/by-name/in/inriafonts/package.nix
++++ b/pkgs/by-name/in/inriafonts/package.nix
+@@ -2,27 +2,26 @@
+   lib,
+   stdenvNoCC,
+   fetchFromGitHub,
++  installFonts,
+ }:
  
- stdenv.mkDerivation (finalAttrs: {
-   pname = "xsystem4";
--  version = "1.0.0-unstable-2026-12-17";
-+  version = "1.0.0-unstable-2026-12-22";
+-stdenvNoCC.mkDerivation rec {
++stdenvNoCC.mkDerivation (finalAttrs: {
+   pname = "inriafonts";
+   version = "1.200";
  
-   __structuredAttrs = true;
-   strictDeps = true;
-@@ -35,9 +35,9 @@ stdenv.mkDerivation (finalAttrs: {
++  outputs = [
++    "out"
++    "webfont"
++  ];
++
    src = fetchFromGitHub {
-     owner = "nunuhara";
-     repo = "xsystem4";
--    rev = "65427de689f7df33538abe172b453dd1874a3851";
-+    rev = "5d7336a6eee927b63833bbba4c40316360238f35";
-     fetchSubmodules = true;
--    hash = "sha256-Ab3qxWjzu2H2/eZLqJTP2QW9HfLxA55iMwwyhKMOvfY=";
-+    hash = "sha256-3ihpChAMRebhU1M72+/f6ryOkfkHGQPaOWnq7N97Anw=";
+     owner = "BlackFoundryCom";
+     repo = "InriaFonts";
+-    rev = "v${version}";
++    rev = "v${finalAttrs.version}";
+     hash = "sha256-CMKkwGuUEVYavnFi15FCk7Xloyk97w+LhAZ6mpIv5xg=";
    };
  
-   postPatch = ''
+-  installPhase = ''
+-    runHook preInstall
+-
+-    install -m444 -Dt $out/share/fonts/truetype fonts/*/TTF/*.ttf
+-    install -m444 -Dt $out/share/fonts/opentype fonts/*/OTF/*.otf
+-
+-    runHook postInstall
+-  '';
++  nativeBuildInputs = [ installFonts ];
+ 
+   meta = {
+     homepage = "https://black-foundry.com/work/inria";
+@@ -40,4 +39,4 @@ stdenvNoCC.mkDerivation rec {
+     license = lib.licenses.ofl;
+     platforms = lib.platforms.all;
+   };
+-}
++})
