@@ -1,17 +1,15 @@
-From: "connor-grady" <connor-grady@users.noreply.github.com>
+From: "dywedir" <dywedir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] unpackerr: 0.16.1 -> 1.1.1, nixos/unpackerr: configure via environment variables
-Date: Thu, 31 Dec 2026 05:40:14 +0000
-Message-ID: <581672.c8245518838@nixpkgs.nixlore.dev>
-In-Reply-To: <581672@nixpkgs.nixlore.dev>
-References: <581672@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rquickshare: fix broken build due to outdated `bluer`
+Date: Thu, 31 Dec 2026 05:40:37 +0000
+Message-ID: <607743.merged.1798695637@nixpkgs.nixlore.dev>
+In-Reply-To: <607743@nixpkgs.nixlore.dev>
+References: <607743@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581672#issuecomment-8245518838
-X-GitHub-Login: connor-grady
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607743
+X-GitHub-Login: dywedir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I followed @tebriel's excellent suggestion to switch to a flat attribute set of environment variables, rather than trying to maintain brittle TOML -> environment variable translation code long term. I dropped the `settings` option completely via `mkRemovedOptionModule`, and I introduced an `environment` option in its place. It's mildly uglier to configure, but the module code is a ton simpler now and we won't have to worry about a leaky abstraction.
-
-Re-requesting reviews since this is a pretty large change to the PR.
+Merged into master as 3900bc3bea1850db744236da9504247fbeb1c087.
