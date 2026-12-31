@@ -1,18 +1,28 @@
-From: "connor-grady" <connor-grady@users.noreply.github.com>
+From: "ambroisie" <ambroisie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] unpackerr: 0.16.1 -> 1.1.1, nixos/unpackerr: configure via environment variables
-Date: Thu, 31 Dec 2026 19:07:04 +0000
-Message-ID: <581672.c8263070343@nixpkgs.nixlore.dev>
-In-Reply-To: <581672@nixpkgs.nixlore.dev>
-References: <581672@nixpkgs.nixlore.dev>
+Date: Thu, 31 Dec 2026 19:31:16 +0000
+Message-ID: <581672.rc5112167302@nixpkgs.nixlore.dev>
+In-Reply-To: <581672.rc5109986054@nixpkgs.nixlore.dev>
+References: <581672@nixpkgs.nixlore.dev> <581672.rc5109986054@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581672#issuecomment-8263070343
-X-GitHub-Login: connor-grady
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581672#discussion_r5112167302
+X-GitHub-Login: ambroisie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261231190704.nplv1wuh2P9X7oE7C158D-AOYanjfZoqP_Tztzdn5Og@z>
+Message-ID: <20261231193116.SY4Cs5PAVtq55vWLgE7p_ezMwcRjSYAI5oiQNG18cTE@z>
 
-I agree with @tebriel that environment variable names shouldn't need validation any more. It made more sense to me when the code was doing translations, so it was less obvious what was valid vs. broken.
+> diff --git a/nixos/modules/services/misc/unpackerr.nix b/nixos/modules/services/misc/unpackerr.nix
+> @@ -1,102 +1,183 @@
+> [...]
+>      };
+>    };
+>  
+>    config = mkIf cfg.enable {
+> -    # Upstream service: https://github.com/Unpackerr/unpackerr/blob/main/init/systemd/unpackerr.service
+>      systemd = {
+> +      mounts =
+> +        optional (cfg.dataDir != "/var/lib/unpackerr") {
 
-I would lean against declaring `UN_WEBSERVER_LISTEN_ADDR` in the module though, since it can be configured in the webui, so always declaring it would remove that functionality for users. I only set `UN_CONFIG_FILE`/`UN_LOG_FILE`/`UN_WEBSERVER_LOG_FILE` because the `dataDir` and `logDir` options exist to coordinate them with the systemd service currently.
+I'd say remove complexity unless someone asks for it.
