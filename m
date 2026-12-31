@@ -1,28 +1,21 @@
-From: "nulvox" <nulvox@users.noreply.github.com>
+From: "phanirithvij" <phanirithvij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] linuxPackages.msi-ec: 0-unstable-2026-08-02 -> 0-unstable-2026-12-15
-Date: Thu, 31 Dec 2026 07:32:02 +0000
-Message-ID: <609733@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] python3Packages.cement: fix build
+Date: Thu, 31 Dec 2026 14:55:51 +0000
+Message-ID: <609852@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609733
-X-GitHub-Login: nulvox
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609852
+X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261231073202.3EH1AFS0eun79fdROQPfdj1s-lZ1vOlYjEXcIPWyerY@z>
+Message-ID: <20261231145551.rX1zYnr6V_ZOopDaW-hXNwMv3Iw6pnaVKqkiAxWDWUQ@z>
 
-Update the MSI EC kernel module to upstream version 0.19 ([revision 92102fc](https://github.com/MControlSuite/msi-ec/commit/92102fc149707bc918cd9935eb80aca65c8310d6)). The update includes period-derived fan RPM reporting and expanded laptop support.
-- Update the source to the canonical MControlSuite/msi-ec repository.
-- Retain the existing Kbuild Makefile integration patch.
-- Remove the obsolete kernel-string-choices.patch: Linux 6.5, the package's declared minimum supported kernel, already provides the required header and helper.
-- Preserve the existing kernel minimum, supported platforms and maintainer.
-Compatibility note: The fan-speed attributes now report estimated RPM rather than raw fan reference values.
+Fixes build of https://hydra.nixos.org/build/358303034
 
-Upstream: https://github.com/MControlSuite/msi-ec/compare/050d4394a6747ebd106ae2f8ddb3a4eebe7c700f...92102fc149707bc918cd9935eb80aca65c8310d6
+Found via indirect failure of https://hydra.nixos.org/build/358709238
 
-Related: #499521, #498608
-
-Assisted-by: ChatGPT Codex (OpenAI; GPT-6.2-Astra) — package diff, build verification scripts
+Also fixing https://hydra.nixos.org/build/358185981/log
 
 ## Things done
 
@@ -30,7 +23,6 @@ Assisted-by: ChatGPT Codex (OpenAI; GPT-6.2-Astra) — package diff, build verif
 - [x] Follows the [automation/AI policy].
 - Built on platform:
   - [x] x86_64-linux
-  - [ ] i686-linux
   - [ ] aarch64-linux
   - [ ] aarch64-darwin
 - Tested, as applicable:
@@ -59,29 +51,6 @@ Assisted-by: ChatGPT Codex (OpenAI; GPT-6.2-Astra) — package diff, build verif
 [Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
-## Build matrix
-
-| Architecture | Kernel | Result |
-|---|---|---|
-| x86_64-linux | 6.6.167 | Pass |
-| x86_64-linux | 6.12.124 | Pass |
-| x86_64-linux | 6.18.71 | Pass |
-| x86_64-linux | 7.3.11 | Pass |
-| x86_64-linux | 7.4.0 | Pass |
-| x86_64-linux | 7.3.11-zen1 | Pass |
-| x86_64-linux | 6.18.69-xanmod2 | Pass |
-| x86_64-linux | 7.3.10-xanmod2 | Pass |
-| i686-linux | 6.6.167 | Kernel compilation blocked: `cpufreq-nforce2.c:376` (incompatible exit callback) |
-| i686-linux | 6.12.124, 6.18.71, 7.3.11, 7.4 | Kbuild blocked: missing `arch/x86/Makefile_32.cpu` |
-| i686-linux | 7.3.11-zen1, 6.18.69-xanmod2, 7.3.10-xanmod2 | Kernel configuration blocked: `RCU_FANOUT=64` (maximum 32) |
-
-| Architecture | Built | Blocked before MSI EC compilation |
-|---|---:|---:|
-| x86_64-linux | 8/8 | 0/8 |
-| i686-linux | 0/8 | 8/8 |
-
-[nixpkgs-review: 8 packages built](https://github.com/NixOS/nixpkgs/pull/609733#issuecomment-8248161209)
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/609733
-base-commit: 4b0c9d97a80e7f2b77b09b974e8c5786f2ad193e
+GitHub: https://github.com/NixOS/nixpkgs/pull/609852
+base-commit: 333dbbe5c4801814c26aab564f0f4f5c91040650
