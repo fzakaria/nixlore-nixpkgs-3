@@ -1,15 +1,33 @@
-From: "philipmw" <philipmw@users.noreply.github.com>
+From: "fraggerfox" <fraggerfox@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gitlab-release-cli: mark for removal in 27.05
-Date: Thu, 31 Dec 2026 21:41:35 +0000
-Message-ID: <590579.c8266104169@nixpkgs.nixlore.dev>
-In-Reply-To: <590579@nixpkgs.nixlore.dev>
-References: <590579@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] zitadel: 2.71.7 -> 4.23.2
+Date: Thu, 31 Dec 2026 21:44:05 +0000
+Message-ID: <609953.c8266156881@nixpkgs.nixlore.dev>
+In-Reply-To: <609953@nixpkgs.nixlore.dev>
+References: <609953@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590579#issuecomment-8266104169
-X-GitHub-Login: philipmw
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609953#issuecomment-8266156881
+X-GitHub-Login: fraggerfox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@kilimnik , are you ok with this change, as the maintainer for this package?
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 609953`
+Commit: `dcf6890f846ea60d719bedbc0df18902ed0355fb`
+
+---
+### `x86_64-linux`
+
+  ⏩ 2 packages blacklisted:
+
+- nixos-install-tools
+- tests.nixos-functions.nixos-test
+
+  ✅ 2 packages built:
+
+- zitadel
+- zitadel-login
