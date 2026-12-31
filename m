@@ -1,18 +1,17 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "nimakalantar" <nimakalantar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] python3Packages.{hassette,hassette-client,hassette-wire}: init at 0.70.0
-Date: Thu, 31 Dec 2026 00:45:13 +0000
-Message-ID: <582923.rc5104641610@nixpkgs.nixlore.dev>
-In-Reply-To: <582923.patch.1b9e2e2d65f4@nixpkgs.nixlore.dev>
-References: <582923@nixpkgs.nixlore.dev> <582923.patch.1b9e2e2d65f4@nixpkgs.nixlore.dev>
+Date: Thu, 31 Dec 2026 02:54:01 +0000
+Message-ID: <582923.rc5105507728@nixpkgs.nixlore.dev>
+In-Reply-To: <582923.rc5104609974@nixpkgs.nixlore.dev>
+References: <582923@nixpkgs.nixlore.dev> <582923.rc5104609974@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582923#discussion_r5104641610
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582923#discussion_r5105507728
+X-GitHub-Login: nimakalantar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261231004513.M8C0hZ_THJ80q-DkrPNho5Jo0R33IOfT-wsaGO1Nin0@z>
 
-> diff --git a/pkgs/development/python-modules/fair-async-rlock/default.nix b/pkgs/development/python-modules/fair-async-rlock/default.nix
+> diff --git a/pkgs/servers/home-assistant/custom-components/hassette/package.nix b/pkgs/servers/home-assistant/custom-components/hassette/package.nix
 
-I suggest using `fetchPypi` in that case.
+The manifest pins the client because Home Assistant installs requirements directly; in nixpkgs the component resolves against the package set, which ships 0.70.0 (the same release as hassette 0.70.0). The integration works with the newer client—the full suite passes, with only the manifest-pin equality test disabled—so I kept the newer client rather than carrying a second 0.68.0 client solely for the integration. I expanded the comment to spell this out.
