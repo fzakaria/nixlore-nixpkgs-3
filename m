@@ -1,39 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "ninelore" <ninelore@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.here-routing: 1.2.0 -> 1.2.1
-Date: Thu, 31 Dec 2026 11:23:23 +0000
-Message-ID: <609786.patch.57eb2476906d@nixpkgs.nixlore.dev>
-In-Reply-To: <609786@nixpkgs.nixlore.dev>
-References: <609786@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] systemd: set udev /dev/kvm default mode to 0660
+Date: Thu, 31 Dec 2026 11:23:48 +0000
+Message-ID: <550583.c8252594336@nixpkgs.nixlore.dev>
+In-Reply-To: <550583@nixpkgs.nixlore.dev>
+References: <550583@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609786/commits/57eb2476906dc52afdeb98bd15fb30bb33c6861c
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550583#issuecomment-8252594336
+X-GitHub-Login: ninelore
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/here-routing/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Sorry for the rebase mess-up, but we're up 2 date now.
 
-diff --git a/pkgs/development/python-modules/here-routing/default.nix b/pkgs/development/python-modules/here-routing/default.nix
-index 858a10f7bd0d..f15b802ec4eb 100644
---- a/pkgs/development/python-modules/here-routing/default.nix
-+++ b/pkgs/development/python-modules/here-routing/default.nix
-@@ -15,14 +15,14 @@
- 
- buildPythonPackage rec {
-   pname = "here-routing";
--  version = "1.2.0";
-+  version = "1.2.1";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "eifinger";
-     repo = "here_routing";
-     tag = "v${version}";
--    hash = "sha256-h3y5hjaSHH6oIfSt5JTt1+pH7mFLOFiq1RuMZ1uYtTE=";
-+    hash = "sha256-cCeihyTYnOtKjId82KarlFqTGNNiYYCNCM0u36CR8rY=";
-   };
- 
-   nativeBuildInputs = [
+@GrimmTheShrimp did you have time to take a look yet?
