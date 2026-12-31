@@ -1,15 +1,27 @@
-From: "tomfitzhenry" <tomfitzhenry@users.noreply.github.com>
+From: "felixsinger" <felixsinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ubootRock64{,v2}: avoid initrd overlap with large kernels
-Date: Thu, 31 Dec 2026 21:12:43 +0000
-Message-ID: <583349.merged.1798751563@nixpkgs.nixlore.dev>
-In-Reply-To: <583349@nixpkgs.nixlore.dev>
-References: <583349@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] freifunk-meshviewer: 14.0.0 -> 14.1.0
+Date: Thu, 31 Dec 2026 21:12:47 +0000
+Message-ID: <607066.c8265558168@nixpkgs.nixlore.dev>
+In-Reply-To: <607066@nixpkgs.nixlore.dev>
+References: <607066@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583349
-X-GitHub-Login: tomfitzhenry
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607066#issuecomment-8265558168
+X-GitHub-Login: felixsinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0723e8120d90b5c99cb1e864fcce3b7c5ae5e4d9.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 607066`
+Commit: `8cb986a9faa69ff526923dfde244b810ee2387d2`
+
+---
+### `x86_64-linux`
+
+  ✅ 1 package built:
+
+- freifunk-meshviewer
