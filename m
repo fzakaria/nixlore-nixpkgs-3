@@ -1,25 +1,19 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "dywedir" <dywedir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] protonmail-bridge: 3.27.1 -> 3.27.3
-Date: Mon, 16 Nov 2026 22:35:21 +0000
-Message-ID: <589105.r5929066711@nixpkgs.nixlore.dev>
-In-Reply-To: <589105@nixpkgs.nixlore.dev>
-References: <589105@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rquickshare: fix broken build due to outdated `bluer`
+Date: Thu, 31 Dec 2026 05:34:06 +0000
+Message-ID: <607743.r6570728419@nixpkgs.nixlore.dev>
+In-Reply-To: <607743@nixpkgs.nixlore.dev>
+References: <607743@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589105#pullrequestreview-5929066711
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607743#pullrequestreview-6570728419
+X-GitHub-Login: dywedir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261116223521.PujOA_6_orpjtdHI6nB9CpemSd5pYzoAIUb8sW9vXQE@z>
 
-Changes requested.
+Approved.
 
-```
-var oo7DaemonPaths = []string{ //nolint:gochecknoglobals
-	"/usr/libexec/oo7-daemon",
-	"/usr/lib/oo7-daemon",
-}
-```
+Thanks!
 
-May need patching.
+Reviewed-by: dywedir <dywedir@users.noreply.github.com>
