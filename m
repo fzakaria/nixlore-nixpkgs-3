@@ -1,32 +1,32 @@
-From: "CraigWatt" <87949406+CraigWatt@users.noreply.github.com>
+From: "Craig Watt" <87949406+CraigWatt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/6] dvdnavtex: enable structured attributes
-Date: Thu, 31 Dec 2026 20:10:02 +0000
-Message-ID: <609935.patch.a83ec035167b@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/6] Update pkgs/by-name/dv/dvdnavtex/package.nix
+Date: Thu, 31 Dec 2026 20:10:03 +0000
+Message-ID: <609935.patch.b3573be3e39d@nixpkgs.nixlore.dev>
 In-Reply-To: <609935@nixpkgs.nixlore.dev>
 References: <609935@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609935/commits/a83ec035167bbfc087b0206912993f8fd8d97976
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609935/commits/b3573be3e39d92d467a65641f923d2c54d53126e
 X-GitHub-Login: CraigWatt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261231201002.VhrCfDRS4dZRIuXqojeIuUlS2o2EVizEUbOIPpY9o54@z>
 
-Assisted-by: OpenAI Codex (GPT-6)
+Co-authored-by: Guelakais <koroyeldiores@gmail.com>
 ---
- pkgs/by-name/dv/dvdnavtex/package.nix | 1 +
- 1 file changed, 1 insertion(+)
+ pkgs/by-name/dv/dvdnavtex/package.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/by-name/dv/dvdnavtex/package.nix b/pkgs/by-name/dv/dvdnavtex/package.nix
-index 210976357d32..3d9fea7d82d5 100644
+index 3d9fea7d82d5..5861ccda7a5a 100644
 --- a/pkgs/by-name/dv/dvdnavtex/package.nix
 +++ b/pkgs/by-name/dv/dvdnavtex/package.nix
-@@ -18,6 +18,7 @@ stdenv.mkDerivation (finalAttrs: {
-     hash = "sha256-SsISVM6tUAursWxcxG8BmwUwJoAhKL3BYfoyTjeTXz0=";
-   };
- 
-+  __structuredAttrs = true;
-   strictDeps = true;
-   nativeBuildInputs = [ pkg-config ];
-   buildInputs = [ libdvdread ];
+@@ -51,7 +51,7 @@ stdenv.mkDerivation (finalAttrs: {
+   meta = {
+     description = "Extract DVD-Video titles as VOB files and count navigation packets";
+     homepage = "https://github.com/CraigWatt/dvdnavtex";
+-    changelog = "https://github.com/CraigWatt/dvdnavtex/blob/v${finalAttrs.version}/CHANGELOG.md";
++    changelog = "https://github.com/CraigWatt/dvdnavtex/blob/${finalAttrs.src.tag}/CHANGELOG.md";
+     license = lib.licenses.gpl2Plus;
+     maintainers = [ lib.maintainers.CraigWatt ];
+     platforms = lib.platforms.linux ++ lib.platforms.darwin;
