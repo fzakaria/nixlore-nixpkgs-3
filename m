@@ -1,115 +1,124 @@
-From: "LeSuisse" <LeSuisse@users.noreply.github.com>
+From: "Thomas Gerbet" <thomas@gerbet.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] qt{5,6}.qtbase: fix certificate check for IPv6 addresses
-Date: Thu, 31 Dec 2026 17:41:05 +0000
-Message-ID: <609911@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] qt5.qtbase: fix certificate check for IPv6 addresses
+Date: Thu, 31 Dec 2026 17:41:06 +0000
+Message-ID: <609911.patch.6eb1178d50e3@nixpkgs.nixlore.dev>
+In-Reply-To: <609911@nixpkgs.nixlore.dev>
+References: <609911@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609911
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609911/commits/6eb1178d50e38d2e474f2a37bf54e08dcc9abf68
 X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261231174105.GtW2xFFNz3gISADX5MFuWzbUQ4y5o4w3MNJ97q24ZLg@z>
 
-When connecting to an IPv6 address, QSslSocket accepted a certificate from a trusted CA whose common name is not a valid host name, for example "Some Company" or another IPv6 address.
+When connecting to an IPv6 address, QSslSocket accepted a certificate
+from a trusted CA whose common name is not a valid host name, for
+example "Some Company" or another IPv6 address.
 
-The patch was supplied with the report by Mohammed al-Ramadany and is not upstream yet. This was submitted to linux-distros and to a few others distros.
+The patch was supplied with the report by Mohammed al-Ramadany and is
+not upstream yet. This was submitted to linux-distros and to a few
+others distros.
 
-End of embargo was: 31 December 2026, 16:00 UTC
-
-For reference OpenBSD applied the same fix:
-https://cvsweb.openbsd.org/ports/x11/qt6/qtbase/patches/patch-src_network_ssl_qsslsocket_cpp?rev=1.3
+OpenBSD ports applied the same fix as reference:
 https://cvsweb.openbsd.org/ports/x11/qt5/qtbase/patches/patch-src_network_ssl_qsslsocket_cpp?rev=1.6
 
-I confirmed everything was working as expected with some throwaway client and certificates:
-```cpp
-// Usage: client <ca.pem> <host> <port>
-//
-// Exit code: 0 = accepted, 1 = refused, 2 = wrong usage, 3 = unreadable CA file
-
-#include <QCoreApplication>
-#include <QFile>
-#include <QSslCertificate>
-#include <QSslConfiguration>
-#include <QSslSocket>
-
-#include <cstdio>
-
-constexpr int TimeoutMs = 5000;
-
-int main(int argc, char **argv)
-{
-    QCoreApplication app(argc, argv);
-
-    if (argc != 4) {
-        std::fprintf(stderr, "Usage: %s <ca.pem> <host> <port>\n", argv[0]);
-        return 2;
-    }
-
-    const QString caPath = argv[1];
-    const QString host = argv[2];
-    const quint16 port = QString(argv[3]).toUShort();
-
-    QFile caFile(caPath);
-    if (!caFile.open(QIODevice::ReadOnly)) {
-        std::fprintf(stderr, "Cannot read %s\n", qPrintable(caPath));
-        return 3;
-    }
-
-    // Trust only the test CA.
-    QSslConfiguration config = QSslConfiguration::defaultConfiguration();
-    config.setCaCertificates(QSslCertificate::fromDevice(&caFile));
-
-    QSslSocket socket;
-    socket.setSslConfiguration(config);
-    socket.connectToHostEncrypted(host, port);
-    const bool accepted = socket.waitForEncrypted(TimeoutMs);
-
-    std::printf("Qt %s ssl=%d %s %s\n",
-                qVersion(),
-                QSslSocket::supportsSsl(),
-                accepted ? "ACCEPTED" : "REFUSED",
-                accepted ? "" : qPrintable(socket.errorString()));
-
-    return accepted ? 0 : 1;
-}
-```
-Certificates used to connect to ::1 with a CN `Some Company` and no SAN or a SAN and a CN like `2001:db8::99`  are now properly refused.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+Assisted-by: claude:opus (based on the information disclosed in the reporter email)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/609911
-base-commit: 709fba61b70eb99b8e0bc27e7440d149cac9df8d
+ .../libraries/qt-5/5.15/default.nix           |  3 +++
+ ...13-qtbase-fix-ipv6-certificate-check.patch | 24 +++++++++++++++++++
+ .../libraries/qt-6/modules/qtbase/default.nix |  4 ++++
+ .../qtbase/fix-ipv6-certificate-check.patch   | 24 +++++++++++++++++++
+ 4 files changed, 55 insertions(+)
+ create mode 100644 pkgs/development/libraries/qt-5/5.15/qtbase.patch.d/0013-qtbase-fix-ipv6-certificate-check.patch
+ create mode 100644 pkgs/development/libraries/qt-6/modules/qtbase/fix-ipv6-certificate-check.patch
+
+diff --git a/pkgs/development/libraries/qt-5/5.15/default.nix b/pkgs/development/libraries/qt-5/5.15/default.nix
+index 506527dd2c80..7397ac158ba9 100644
+--- a/pkgs/development/libraries/qt-5/5.15/default.nix
++++ b/pkgs/development/libraries/qt-5/5.15/default.nix
+@@ -52,6 +52,9 @@ let
+         url = "https://salsa.debian.org/qt-kde-team/qt/qtbase/-/raw/6910758e1141f8ea65a8f2359ac30163d65bf6e2/debian/patches/cross_build_mysql.diff";
+         hash = "sha256-tzmmLmMXmeDwRVjdpWekDJvSkrIIlslC12HP7XPcm3E=";
+       })
++      # Reject certificates issued for another name when connecting to an IPv6 address
++      # Not upstream yet, remove once the KDE patchset includes a fix
++      ./qtbase.patch.d/0013-qtbase-fix-ipv6-certificate-check.patch
+       # use appropriate accessors for types made opaque and preserve constness
+       (fetchpatch {
+         name = "openssl4-compat.patch";
+diff --git a/pkgs/development/libraries/qt-5/5.15/qtbase.patch.d/0013-qtbase-fix-ipv6-certificate-check.patch b/pkgs/development/libraries/qt-5/5.15/qtbase.patch.d/0013-qtbase-fix-ipv6-certificate-check.patch
+new file mode 100644
+index 000000000000..9e84df07bcc9
+--- /dev/null
++++ b/pkgs/development/libraries/qt-5/5.15/qtbase.patch.d/0013-qtbase-fix-ipv6-certificate-check.patch
+@@ -0,0 +1,24 @@
++QSslSocket: do not match certificates when the peer name has no ACE form
++
++QUrl::toAce() returns an empty string for anything that is not a valid host
++name. For an IPv6 peer and a certificate common name such as "Some Company",
++both sides of the comparison were empty and the certificate was accepted.
++
++Reported-by: Mohammed al-Ramadany
++Patch supplied with the report, not yet upstream.
++
++--- a/src/network/ssl/qsslsocket.cpp
+++++ b/src/network/ssl/qsslsocket.cpp
++@@ -3032,6 +3032,12 @@
++     }
++ 
++     const QString lowerPeerName = QString::fromLatin1(QUrl::toAce(peerName));
+++    // toAce() returns an empty string for anything that is not a valid host
+++    // name, for example an IPv6 address. It would also do so for a common name
+++    // like "Some Company", and the two empty strings would match.
+++    if (lowerPeerName.isEmpty())
+++        return false;
+++
++     const QStringList commonNames = cert.subjectInfo(QSslCertificate::CommonName);
++ 
++     for (const QString &commonName : commonNames) {
+diff --git a/pkgs/development/libraries/qt-6/modules/qtbase/default.nix b/pkgs/development/libraries/qt-6/modules/qtbase/default.nix
+index 5b4fd650fd78..e5b5a03e992d 100644
+--- a/pkgs/development/libraries/qt-6/modules/qtbase/default.nix
++++ b/pkgs/development/libraries/qt-6/modules/qtbase/default.nix
+@@ -244,6 +244,10 @@ stdenv.mkDerivation {
+     # macdeployqt fixes
+     # FIXME: these should probably be a wrapper
+     ./macdeployqt-fixes.patch
++
++    # Reject certificates issued for another name when connecting to an IPv6 address
++    # Not upstream yet, remove once a Qt release includes a fix
++    ./fix-ipv6-certificate-check.patch
+   ];
+ 
+   postPatch = lib.optionalString stdenv.hostPlatform.isDarwin ''
+diff --git a/pkgs/development/libraries/qt-6/modules/qtbase/fix-ipv6-certificate-check.patch b/pkgs/development/libraries/qt-6/modules/qtbase/fix-ipv6-certificate-check.patch
+new file mode 100644
+index 000000000000..9e84df07bcc9
+--- /dev/null
++++ b/pkgs/development/libraries/qt-6/modules/qtbase/fix-ipv6-certificate-check.patch
+@@ -0,0 +1,24 @@
++QSslSocket: do not match certificates when the peer name has no ACE form
++
++QUrl::toAce() returns an empty string for anything that is not a valid host
++name. For an IPv6 peer and a certificate common name such as "Some Company",
++both sides of the comparison were empty and the certificate was accepted.
++
++Reported-by: Mohammed al-Ramadany
++Patch supplied with the report, not yet upstream.
++
++--- a/src/network/ssl/qsslsocket.cpp
+++++ b/src/network/ssl/qsslsocket.cpp
++@@ -3032,6 +3032,12 @@
++     }
++ 
++     const QString lowerPeerName = QString::fromLatin1(QUrl::toAce(peerName));
+++    // toAce() returns an empty string for anything that is not a valid host
+++    // name, for example an IPv6 address. It would also do so for a common name
+++    // like "Some Company", and the two empty strings would match.
+++    if (lowerPeerName.isEmpty())
+++        return false;
+++
++     const QStringList commonNames = cert.subjectInfo(QSslCertificate::CommonName);
++ 
++     for (const QString &commonName : commonNames) {
