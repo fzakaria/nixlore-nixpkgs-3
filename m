@@ -1,52 +1,59 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.requests-cache: 1.3.3 -> 1.4.0
-Date: Thu, 31 Dec 2026 13:29:45 +0000
-Message-ID: <609832@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.requests-cache: 1.3.3 -> 1.4.0
+Date: Thu, 31 Dec 2026 13:29:46 +0000
+Message-ID: <609832.patch.79d73187fce2@nixpkgs.nixlore.dev>
+In-Reply-To: <609832@nixpkgs.nixlore.dev>
+References: <609832@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609832
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609832/commits/79d73187fce27af5c98a1472a24f4ac7c64cd88b
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261231132945.BglOOuvRSH1WwkcZyzyxCzAhnAjiWukV38uIY_u6QxI@z>
 
 Changelog: https://github.com/requests-cache/requests-cache/blob/v1.4.0/HISTORY.md
-
-## Things done
-
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/609832
-base-commit: 049a4a50666804cd3b0a86eb545b1ca8ce0150d7
+ .../python-modules/requests-cache/default.nix      | 14 ++------------
+ 1 file changed, 2 insertions(+), 12 deletions(-)
+
+diff --git a/pkgs/development/python-modules/requests-cache/default.nix b/pkgs/development/python-modules/requests-cache/default.nix
+index 8bc69aea42e6..088cd566c26b 100644
+--- a/pkgs/development/python-modules/requests-cache/default.nix
++++ b/pkgs/development/python-modules/requests-cache/default.nix
+@@ -7,7 +7,6 @@
+   botocore,
+   cattrs,
+   fetchFromGitHub,
+-  fetchpatch,
+   itsdangerous,
+   platformdirs,
+   psutil,
+@@ -31,25 +30,16 @@
+ 
+ buildPythonPackage (finalAttrs: {
+   pname = "requests-cache";
+-  version = "1.3.3";
++  version = "1.4.0";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "requests-cache";
+     repo = "requests-cache";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-iqoP7NalipY3BXMQkh+lrzPtPQehYg3bB/3azgx0iuo=";
++    hash = "sha256-l6QqGsUj5hb0N3J6JByr/n43cZas15/ZrU0KRHevdwU=";
+   };
+ 
+-  patches = [
+-    (fetchpatch {
+-      name = "url-normalize-3.0.1-compat.patch";
+-      url = "https://github.com/requests-cache/requests-cache/commit/2541eb8d8f513a1a70fdaa4daf8a17a8ee37b520.patch";
+-      hash = "sha256-l6fsYynNqjG6+V8xyh/5bzkbScbjFOVrzrvyoV8O3PQ=";
+-      excludes = [ "uv.lock" ];
+-    })
+-  ];
+-
+   build-system = [ hatchling ];
+ 
+   dependencies = [
