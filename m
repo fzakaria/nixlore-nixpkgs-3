@@ -1,50 +1,16 @@
-From: =?utf-8?q?Daniels_=C5=A0atcs?= <dev@dshatz.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 083/100] python3Packages.google-auth: 2.57.0 -> 2.63.7
-Date: Thu, 31 Dec 2026 11:25:41 +0000
-Message-ID: <609787.patch.5c2c9a14ebae@nixpkgs.nixlore.dev>
+Subject: [PATCH 084/100] nixos/systemd-initrd: add initrd-usr-fs.target (#600102)
+Date: Thu, 31 Dec 2026 11:25:42 +0000
+Message-ID: <609787.patch.c8ba5c244dc8@nixpkgs.nixlore.dev>
 In-Reply-To: <609787@nixpkgs.nixlore.dev>
 References: <609787@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609787/commits/5c2c9a14ebaeb09b9c28d94bbff08ddb3c6256a7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609787/commits/c8ba5c244dc811f2717486a72a498c56e2ca1270
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261231112541.g2WjOV1oq2WE1bliIs1DgRNFBlvPk70XBxJ61CnFyoo@z>
+Message-ID: <20261231112542.i5sfNHp-BbGUrelMEt-jupvt4cmqoC1Rb8oxwSRvMnI@z>
 
----
- pkgs/development/python-modules/google-auth/default.nix | 7 ++-----
- 1 file changed, 2 insertions(+), 5 deletions(-)
-
-diff --git a/pkgs/development/python-modules/google-auth/default.nix b/pkgs/development/python-modules/google-auth/default.nix
-index c3300ac871c6..e52b5478935f 100644
---- a/pkgs/development/python-modules/google-auth/default.nix
-+++ b/pkgs/development/python-modules/google-auth/default.nix
-@@ -27,14 +27,14 @@
- 
- buildPythonPackage rec {
-   pname = "google-auth";
--  version = "2.57.0";
-+  version = "2.63.7";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "googleapis";
-     repo = "google-cloud-python";
-     tag = "google-auth-v${version}";
--    hash = "sha256-0g0uTpt03BrFLJ7vGptrUy3pVx8EAOKYV+uB2bJTJNQ=";
-+    hash = "sha256-2FuxdeRh080A1/u8GOmiKHe529cV7ny6b/74jHKc0bE=";
-   };
- 
-   sourceRoot = "${src.name}/packages/google-auth";
-@@ -87,9 +87,6 @@ buildPythonPackage rec {
- 
-   disabledTestPaths = [
-     "system_tests/"
--
--    # cryptography 44 compat issue
--    "tests/transport/test__mtls_helper.py::TestDecryptPrivateKey::test_success"
-   ];
- 
-   pythonImportsCheck = [
+[nixlore: commit c8ba5c244dc811f2717486a72a498c56e2ca1270 is a merge and has no patch of its own.]
