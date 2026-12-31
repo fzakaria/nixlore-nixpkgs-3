@@ -1,40 +1,29 @@
-From: "keenanweaver" <keenanweaver@users.noreply.github.com>
+From: "karstx" <karstx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/6] gearcoleco: init at 1.8.3; geardox: init at 1.1.0; geargrafx: init at 1.9.1; gearlynx: init at 1.2.43; gearsystem: init at 3.9.28; geartowns: init at 1.0.16
-Date: Wed, 30 Dec 2026 18:26:25 +0000
-Message-ID: <609523@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] scopehal-apps: darwin build fix
+Date: Thu, 31 Dec 2026 19:47:06 +0000
+Message-ID: <609931@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609523
-X-GitHub-Login: keenanweaver
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609931
+X-GitHub-Login: karstx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261230182625.QdO3VWcppHXPVHCNzbhLnymo1St-8gWdOCSMf-M_k8E@z>
+Message-ID: <20261231194706.BT9gXlvH0jh5N6d2Mo0rLFSiKN1WfrmkBOn_5hz9edg@z>
 
-Init "gear" series of emulators:
-
-https://github.com/drhelius/Gearcoleco
-https://github.com/drhelius/Geardox
-https://github.com/drhelius/Geargrafx
-https://github.com/drhelius/Gearlynx
-https://github.com/drhelius/Gearsystem
-https://github.com/drhelius/Geartowns
-
-### LLM Disclosure
-
-I used Claude Code to add (untested) Darwin support to the packages, ~and it assisted with the Gearlynx checkPhase~.
+Addressing: https://github.com/NixOS/nixpkgs/issues/609414
 
 ## Things done
 
 - [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 - [x] Follows the [automation/AI policy].
 - Built on platform:
-  - [x] x86_64-linux
+  - [ ] x86_64-linux
   - [ ] aarch64-linux
-  - [ ] aarch64-darwin
+  - [x] aarch64-darwin
 - Tested, as applicable:
   - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
   - [ ] [Package tests] at `passthru.tests`.
   - [ ] [NixOS tests] in [nixos/tests].
   - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
@@ -59,5 +48,5 @@ I used Claude Code to add (untested) Darwin support to the packages, ~and it ass
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/609523
+GitHub: https://github.com/NixOS/nixpkgs/pull/609931
 base-commit: 5b761becde69e151dd09e12ef969e929d912afc2
