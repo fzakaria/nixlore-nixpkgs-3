@@ -1,19 +1,15 @@
-From: "midischwarz12" <midischwarz12@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] teams/manic-systems: init and adopt packages
-Date: Thu, 31 Dec 2026 16:43:15 +0000
-Message-ID: <609856.r6576436542@nixpkgs.nixlore.dev>
-In-Reply-To: <609856@nixpkgs.nixlore.dev>
-References: <609856@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.zc-lockfile: 4.0 -> 4.1
+Date: Thu, 31 Dec 2026 16:43:29 +0000
+Message-ID: <609690.merged.1798735409@nixpkgs.nixlore.dev>
+In-Reply-To: <609690@nixpkgs.nixlore.dev>
+References: <609690@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609856#pullrequestreview-6576436542
-X-GitHub-Login: midischwarz12
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609690
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Lgtm
-
-Reviewed-by: midischwarz12 <midischwarz12@users.noreply.github.com>
+Merged into staging-next as ef2f0b356694eda6983671299940d477834a4dfe.
