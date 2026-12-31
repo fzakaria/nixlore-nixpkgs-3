@@ -1,21 +1,21 @@
 From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python3Packages.pymc: 6.5.0 -> 6.5.1
-Date: Sun, 27 Dec 2026 23:52:06 +0000
-Message-ID: <608275@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] mistral-vibe: 3.2.9 -> 3.2.10
+Date: Thu, 31 Dec 2026 11:33:59 +0000
+Message-ID: <609792@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608275
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609792
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261227235206.apmq2IhVZGjP5nJjfUwzSLS6eqFLDbz0g5hN7H_sj5Q@z>
+Message-ID: <20261231113359.1vkYjoW9n2w5pzE2SFT6zdc96Kn7x5k9O23GWSDpTK4@z>
 
 
-Diff: https://github.com/pymc-devs/pymc/compare/v6.5.0...v6.5.1
-Changelog: https://github.com/pymc-devs/pymc/releases/tag/v6.5.1
+Diff: https://github.com/mistralai/mistral-vibe/compare/v3.2.9...v3.2.10
+Changelog: https://github.com/mistralai/mistral-vibe/blob/refs/tags/v3.2.10/CHANGELOG.md
 
-cc @nidnidnidnid
+cc @shikanime @mana-byte
 
 ## Things done
 
@@ -24,7 +24,7 @@ cc @nidnidnidnid
 - Built on platform:
   - [x] x86_64-linux
   - [x] aarch64-linux
-  - [ ] aarch64-darwin
+  - [x] aarch64-darwin
 - Tested, as applicable:
   - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
   - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
@@ -52,5 +52,5 @@ cc @nidnidnidnid
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/608275
-base-commit: b512f4b29e46be295b43e30aab7152b4ea0539a0
+GitHub: https://github.com/NixOS/nixpkgs/pull/609792
+base-commit: 54e1091c25299949eb0f41b423740f917d9bb92e
