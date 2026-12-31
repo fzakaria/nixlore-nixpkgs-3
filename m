@@ -1,10 +1,12 @@
-From: "onny" <onny@users.noreply.github.com>
+From: "Jonas Heinrich" <onny@project-insanity.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.11] ioquake3: 0-unstable-2026-11-04 -> 0-unstable-2026-12-26
-Date: Thu, 31 Dec 2026 11:21:22 +0000
-Message-ID: <609784@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ioquake3: 0-unstable-2026-07-19 -> 0-unstable-2026-12-26
+Date: Thu, 31 Dec 2026 11:21:23 +0000
+Message-ID: <609784.patch.c525fada8d48@nixpkgs.nixlore.dev>
+In-Reply-To: <609784@nixpkgs.nixlore.dev>
+References: <609784@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609784
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609784/commits/c525fada8d483cc9b5e598d91d89b540628f391e
 X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -12,43 +14,32 @@ Content-Transfer-Encoding: 8bit
 
 Backport of #607795 to release-26.11.
 
-- ioquake3: 0-unstable-2026-07-19 -> 0-unstable-2026-12-26
-Changes: https://github.com/ioquake/ioq3/compare/588393618dbc82e7207c21c6ddecca229944a03a...d145e39361b1463814d27476c319438b9e65877e
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+Assisted-by: OpenCode (DeepSeek V4.1 Flash 1214)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/609784
-base-commit: 7706dbc4e987f17b37351d01440bb88560430391
+ pkgs/by-name/io/ioquake3/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/io/ioquake3/package.nix b/pkgs/by-name/io/ioquake3/package.nix
+index 44aac924ac43..f53a6c66fd3d 100644
+--- a/pkgs/by-name/io/ioquake3/package.nix
++++ b/pkgs/by-name/io/ioquake3/package.nix
+@@ -24,7 +24,7 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "ioquake3";
+-  version = "0-unstable-2026-07-19";
++  version = "0-unstable-2026-12-26";
+ 
+   strictDeps = true;
+   __structuredAttrs = true;
+@@ -32,8 +32,8 @@ stdenv.mkDerivation (finalAttrs: {
+   src = fetchFromGitHub {
+     owner = "ioquake";
+     repo = "ioq3";
+-    rev = "588393618dbc82e7207c21c6ddecca229944a03a";
+-    hash = "sha256-BiyBg+Jy8V2v119NqcX/YUwDb8zZdq7+FfjWNenaEA4=";
++    rev = "d145e39361b1463814d27476c319438b9e65877e";
++    hash = "sha256-y0DGGgr7R6zOhGQNZxnphqygOSfVKtlmvM4J0ErS4AE=";
+   };
+ 
+   nativeBuildInputs = [
