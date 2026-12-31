@@ -1,36 +1,27 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "imnotpoz" <imnotpoz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] woof-doom: modernize, cleanup
-Date: Thu, 31 Dec 2026 01:48:36 +0000
-Message-ID: <609673.c8241040553@nixpkgs.nixlore.dev>
-In-Reply-To: <609673@nixpkgs.nixlore.dev>
-References: <609673@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] responder: write capture logs to a writable path
+Date: Thu, 31 Dec 2026 01:48:38 +0000
+Message-ID: <565566.c8241041274@nixpkgs.nixlore.dev>
+In-Reply-To: <565566@nixpkgs.nixlore.dev>
+References: <565566@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609673#issuecomment-8241040553
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565566#issuecomment-8241041274
+X-GitHub-Login: imnotpoz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+`nixpkgs-review-gha` failed unfortunately, I built it both on `x86_64-linux` and `aarch64-linux` but only tested on `aarch64-linux`
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`f30609a`](https://github.com/Defelo/nixpkgs-review-gha/commit/f30609a21623c2f1c38db22c75e1982bf927f2fd))
+running as root with `-I enu1i1` gives me the following in `/tmp/Responder/Responder-Session.log`:
 
-Command: `nixpkgs-review pr 609673`
-Commit: [`6609c1211ee2a6e9ba5a88b240080ef08f6d98f3`](https://github.com/NixOS/nixpkgs/commit/6609c1211ee2a6e9ba5a88b240080ef08f6d98f3) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/6609c1211ee2a6e9ba5a88b240080ef08f6d98f3..pull/609673/head))
-Merge: [`82007cfd8991c6447af34805644b434cab906de6`](https://github.com/NixOS/nixpkgs/commit/82007cfd8991c6447af34805644b434cab906de6)
+```
+12/31/2026 02:46:29 AM - Responder Started: ['/nix/store/1vq9j0g7n8ynxfnnrs8dyh11mqpz2zcl-responder-3.2.2.0/share/Responder/Responder.py', '-I', 'enu1i1']
+12/31/2026 02:46:29 AM - [*] 
+12/31/2026 02:46:29 AM - [*] 
+12/31/2026 02:46:29 AM - [*] 
+12/31/2026 02:46:29 AM - [!] Could not load /nix/store/1vq9j0g7n8ynxfnnrs8dyh11mqpz2zcl-responder-3.2.2.0/share/Responder/certs/responder.crt and /nix/store/1vq9j0g7n8ynxfnnrs8dyh11mqpz2zcl-responder-3.2.2.0/share/Responder/certs/responder.key: [Errno 2] No such file or directory: '/nix/store/1vq9j0g7n8ynxfnnrs8dyh11mqpz2zcl-responder-3.2.2.0/share/Responder/certs/responder.crt'
+```
 
-Triggered by @keenanweaver (37268985)
-Logs: https://github.com/keenanweaver/nixpkgs-review-gha/actions/runs/52880650768/attempts/1
-
----
-### `x86_64-linux`
-:white_check_mark: 1 package built:
-
-- woof-doom
-
----
-### `aarch64-linux`
-:white_check_mark: 1 package built:
-
-- woof-doom
+this looks to be an issue with the package to me but I'm not familiar with it at all so I'd appreciate a correction / some guidance on how to test this if I'm wrong
