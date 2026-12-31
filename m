@@ -1,32 +1,18 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/i2c: add displays.enable option, use it in dux-shell and ddccontrol
-Date: Tue, 29 Dec 2026 09:18:25 +0000
-Message-ID: <608695.rc5084012472@nixpkgs.nixlore.dev>
-In-Reply-To: <608695.patch.9eed7ac00a8b@nixpkgs.nixlore.dev>
-References: <608695@nixpkgs.nixlore.dev> <608695.patch.9eed7ac00a8b@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] python3Packages.{hassette,hassette-client,hassette-wire}: init at 0.70.0
+Date: Thu, 31 Dec 2026 00:39:56 +0000
+Message-ID: <582923.rc5104609974@nixpkgs.nixlore.dev>
+In-Reply-To: <582923.patch.e62c1f28a4e5@nixpkgs.nixlore.dev>
+References: <582923@nixpkgs.nixlore.dev> <582923.patch.e62c1f28a4e5@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608695#discussion_r5084012472
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582923#discussion_r5104609974
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261229091825.gBX0HxlbSFZl47k8EBEL81ZCKaxl5xlq2lPaVgz8e3c@z>
+Message-ID: <20261231003956.9klqmQ7wyr6TWtTYj6JCICahqcf-PxFCa4Etr0xBNE8@z>
 
-> diff --git a/nixos/modules/hardware/i2c.nix b/nixos/modules/hardware/i2c.nix
-> @@ -23,28 +23,41 @@ in
-> [...]
-> +          '';
-> +          destination = "/etc/udev/rules.d/70-i2c.rules";
-> +        }
-> +      );
-> +    })
-> +
-> +    (lib.mkIf cfg.displays.enable {
-> +      services.udev.packages = [ pkgs.ddcutil ];
+> diff --git a/pkgs/servers/home-assistant/custom-components/hassette/package.nix b/pkgs/servers/home-assistant/custom-components/hassette/package.nix
 
-The text you wrote in the commit message:
-
-> The new option uses the udev rule shipped by ddcutil, which grants access to the buses of PCI graphics cards.
-
-Would be better of here instead of at the commit message. Also would be nice to mention that `i2c` group is not named in that `60-ddcutil-i2c.rules` file.
+Shouldn't we use the exact version since they're published by the same author?
