@@ -1,65 +1,76 @@
-From: "phanirithvij" <phanirithvij@users.noreply.github.com>
+From: "phanirithvij" <phanirithvij2000@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/14] dep-scan: run full integration tests
-Date: Thu, 31 Dec 2026 09:48:45 +0000
-Message-ID: <609763@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/14] cdxgen-golem: init at 4.7.2
+Date: Thu, 31 Dec 2026 09:48:53 +0000
+Message-ID: <609763.patch.b3dca3a7e678@nixpkgs.nixlore.dev>
+In-Reply-To: <609763@nixpkgs.nixlore.dev>
+References: <609763@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609763
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609763/commits/b3dca3a7e6784c4096fa64000199929cd0788c6c
 X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261231094845.5SLYc9SrFuCQ8GhBiNdy7DdfIs7z3_8AaIYiLAFd3aY@z>
 
-- **python3Packages.appthreat-vulnerability-db: 6.7.8 -> 7.0.12**
-- **dep-scan: 6.3.2 -> 7.0.0**
-- **python3Packages.ds-analysis-lib: fix build for 7.0.0**
-- **python3Packages.ds-server-lib: disable failing tests**
-- **python3Packages.ds-reporting-lib: remove**
-- **cdxgen: 13.7.0 -> 13.12.0**
-- **python3Packages.atom-tools: init at 1.1.0**
-- **cdxgen-golem: init at 4.7.2**
-- **rusi: init at 4.7.2**
-- **kosi: init at 4.7.2**
-- **dosai: init at 5.1.0**
-- **edga: init at 0.4.2**
-- **python3Packages.ds-analysis-lib: enable full test suite**
-- **dep-scan: add fullTestSuite passthru.tests.pytest**
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+Signed-off-by: phanirithvij <phanirithvij2000@gmail.com>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/609763
-base-commit: 9e346042e360305cbb8f679bd25b9d014e457f8f
+ pkgs/by-name/cd/cdxgen-golem/package.nix | 50 ++++++++++++++++++++++++
+ 1 file changed, 50 insertions(+)
+ create mode 100644 pkgs/by-name/cd/cdxgen-golem/package.nix
+
+diff --git a/pkgs/by-name/cd/cdxgen-golem/package.nix b/pkgs/by-name/cd/cdxgen-golem/package.nix
+new file mode 100644
+index 000000000000..3b5dd59ccf37
+--- /dev/null
++++ b/pkgs/by-name/cd/cdxgen-golem/package.nix
+@@ -0,0 +1,50 @@
++{
++  lib,
++  buildGoModule,
++  fetchFromGitHub,
++  versionCheckHook,
++}:
++
++buildGoModule (finalAttrs: {
++  pname = "cdxgen-golem";
++  version = "4.7.2";
++
++  __structuredAttrs = true;
++
++  src = fetchFromGitHub {
++    owner = "cdxgen";
++    repo = "cdxgen-plugins-bin";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-cxm/RQzmE5bRBtAetHcckx16h82sxLdyNnRZaH2NttI=";
++  };
++
++  modRoot = "thirdparty/golem";
++  vendorHash = "sha256-4Moyok5jx/F041NV6km3YithUVSVGHggBZW1/jJN7Gk=";
++
++  subPackages = [ "cmd/golem" ];
++
++  ldflags = [
++    "-s"
++    "-w"
++    "-X main.version=${finalAttrs.version}"
++  ];
++
++  postInstall = ''
++    mv $out/bin/golem $out/bin/cdxgen-golem
++  '';
++
++  # offline_test.go starts an httptest loopback server.
++  __darwinAllowLocalNetworking = true;
++
++  nativeInstallCheckInputs = [ versionCheckHook ];
++  doInstallCheck = true;
++
++  meta = {
++    description = "Go source analysis engine emitting call graphs and data-flow slices for cdxgen and dep-scan";
++    homepage = "https://github.com/cdxgen/cdxgen-plugins-bin/tree/main/thirdparty/golem";
++    changelog = "https://github.com/cdxgen/cdxgen-plugins-bin/releases/tag/${finalAttrs.src.tag}";
++    license = lib.licenses.mit;
++    teams = with lib.teams; [ ngi ];
++    mainProgram = "cdxgen-golem";
++  };
++})
