@@ -1,27 +1,17 @@
-From: "nokazn" <nokazn@users.noreply.github.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] proto: 0.64.0 -> 0.65.3
-Date: Thu, 31 Dec 2026 16:17:37 +0000
-Message-ID: <609779.c8259345458@nixpkgs.nixlore.dev>
-In-Reply-To: <609779@nixpkgs.nixlore.dev>
-References: <609779@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: zotero. Flaky build inputs due to hammering archive.org
+Date: Thu, 31 Dec 2026 16:18:07 +0000
+Message-ID: <609634.c8259357080@nixpkgs.nixlore.dev>
+In-Reply-To: <609634@nixpkgs.nixlore.dev>
+References: <609634@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609779#issuecomment-8259345458
-X-GitHub-Login: nokazn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/609634#issuecomment-8259357080
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Why does it vendor the CR lists in the first place? The whole point of those is that they change at runtime. That's broken behaviour in any case.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 609779`
-Commit: `020cafc35366dd0b2a3fd186a528c510361a0c4b`
-
----
-### `aarch64-darwin`
-
-  ✅ 1 package built:
-
-- proto
+You should really ask upstream about this.
