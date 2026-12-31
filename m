@@ -11,5 +11,6 @@ X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261231082853.8qmJOVsib9LXjLHsTZK0Cli6E8X5mLQNVJhCsBDq6j0@z>
 
-gradient is also broken on 26.11 now, but picking this patch didn't help for me.  Hydra's attempts: https://hydra.nixos.org/build/359073229#tabs-buildsteps
+gradient is also broken on 26.11 now, but picking this patch didn't help for me.  Hydra's attempts: https://hydra.nixos.org/build/359073229#tabs-buildsteps  (this is just for your information; I only noticed when wading through regressions)
