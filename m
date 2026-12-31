@@ -1,64 +1,30 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.pystemmer: 3.1.0 -> 3.2.1
-Date: Thu, 31 Dec 2026 06:30:56 +0000
-Message-ID: <609717.patch.4797c43c41f3@nixpkgs.nixlore.dev>
-In-Reply-To: <609717@nixpkgs.nixlore.dev>
-References: <609717@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.11] ntfs3g: 2026.11.30 -> 2026.12.17
+Date: Thu, 31 Dec 2026 06:31:36 +0000
+Message-ID: <604497.c8246500000@nixpkgs.nixlore.dev>
+In-Reply-To: <604497@nixpkgs.nixlore.dev>
+References: <604497@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609717/commits/4797c43c41f367542faa9908d0b22f2fafda9a2f
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604497#issuecomment-8246500000
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/snowballstem/pystemmer/compare/v3.1.0...v3.2.1
----
- .../python-modules/pystemmer/default.nix      | 19 ++-----------------
- 1 file changed, 2 insertions(+), 17 deletions(-)
+@ryand56 wants to merge this PR.
 
-diff --git a/pkgs/development/python-modules/pystemmer/default.nix b/pkgs/development/python-modules/pystemmer/default.nix
-index bacebb41627b..3c16a81fddaf 100644
---- a/pkgs/development/python-modules/pystemmer/default.nix
-+++ b/pkgs/development/python-modules/pystemmer/default.nix
-@@ -2,7 +2,6 @@
-   lib,
-   python,
-   fetchFromGitHub,
--  fetchpatch2,
-   buildPythonPackage,
-   cython,
-   setuptools,
-@@ -11,30 +10,16 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "pystemmer";
--  version = "3.1.0";
-+  version = "3.2.1";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "snowballstem";
-     repo = "pystemmer";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-GPPl6ioB9sB2y8G2hYfu2ksR+D9xNJjK6glMADLnr7M=";
-+    hash = "sha256-N32cOiuzS2NEBkeuW7gLLVUclgL5EExPVEBW0DAtEDQ=";
-   };
- 
--  patches = [
--    # These 2 patches should be removed on the next version bump after 3.1.0
--    (fetchpatch2 {
--      name = "libstemmer-3.1-algorithms.patch";
--      url = "https://github.com/snowballstem/pystemmer/commit/301c074791708ab2c479808b410480c34183cd9a.patch?full_index=1";
--      hash = "sha256-830nep2gjlVuVaepsHIkzL/U4fejwK0jH+WujLrOfUs=";
--    })
--    (fetchpatch2 {
--      name = "dont-hard-code-algorithms-doctest.patch";
--      url = "https://github.com/snowballstem/pystemmer/commit/77ee7b34fdcd61c78146ae4c6e536a63755db0e6.patch?full_index=1";
--      hash = "sha256-eEfNFpD6T+prokVnpAOx4rABCPS5YXdbG3xKdJzb48M=";
--    })
--  ];
--
-   build-system = [
-     cython
-     setuptools
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
+  - :white_check_mark: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
+  - :white_large_square: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: ryand56 is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
+- :white_check_mark: ryand56 is a maintainer of all touched packages on the release-26.11 branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/release-26.11) for merge (#306934)
