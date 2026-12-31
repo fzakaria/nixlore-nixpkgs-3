@@ -1,18 +1,15 @@
-From: "nimakalantar" <nimakalantar@users.noreply.github.com>
+From: "keenanweaver" <keenanweaver@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] python3Packages.{hassette,hassette-client,hassette-wire}: init at 0.70.0
-Date: Thu, 31 Dec 2026 11:43:54 +0000
-Message-ID: <582923.c8253017506@nixpkgs.nixlore.dev>
-In-Reply-To: <582923@nixpkgs.nixlore.dev>
-References: <582923@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] buildlauncher: init at 1.20.0
+Date: Thu, 31 Dec 2026 13:19:34 +0000
+Message-ID: <608696.merged.1798723174@nixpkgs.nixlore.dev>
+In-Reply-To: <608696@nixpkgs.nixlore.dev>
+References: <608696@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582923#issuecomment-8253017506
-X-GitHub-Login: nimakalantar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608696
+X-GitHub-Login: keenanweaver
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261231114354.f0hghelAI6uGN-FBtvcf6BuXAuTFX-X8aHNUHWZ8a1g@z>
 
-I hadn't seen those, thank you @dotlambda
-
-Will stick to that in future and take another look at this PR
+Merged into master as b6a23e28c6b9282220f73efe73ca1cb489a07894.
