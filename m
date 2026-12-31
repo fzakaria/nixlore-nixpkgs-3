@@ -1,42 +1,21 @@
-From: "Keenan Weaver" <keenanweaver@protonmail.com>
+From: "ilkecan" <ilkecan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] innoextract: 1.14.0 -> 1.15.0
-Date: Thu, 31 Dec 2026 13:30:09 +0000
-Message-ID: <609834.patch.778a17f248e7@nixpkgs.nixlore.dev>
-In-Reply-To: <609834@nixpkgs.nixlore.dev>
-References: <609834@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/i2c: add displays.enable option, use it in dux-shell and ddccontrol
+Date: Thu, 31 Dec 2026 13:30:22 +0000
+Message-ID: <608695.c8255330317@nixpkgs.nixlore.dev>
+In-Reply-To: <608695@nixpkgs.nixlore.dev>
+References: <608695@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609834/commits/778a17f248e709ae692fdca4384d9eff101d56a1
-X-GitHub-Login: keenanweaver
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608695#issuecomment-8255330317
+X-GitHub-Login: ilkecan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/crazy-max/innoextract/releases/tag/v1.15.0
-Diff: https://github.com/crazy-max/innoextract/compare/v1.14.0...v1.15.0
----
- pkgs/by-name/in/innoextract/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> The above design makes it a bit more ergonomic and makes the potential future addition of i2c scopes easier to be changed.
 
-diff --git a/pkgs/by-name/in/innoextract/package.nix b/pkgs/by-name/in/innoextract/package.nix
-index 9300ccba0685..cfb79e365abb 100644
---- a/pkgs/by-name/in/innoextract/package.nix
-+++ b/pkgs/by-name/in/innoextract/package.nix
-@@ -13,7 +13,7 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "innoextract";
--  version = "1.14.0";
-+  version = "1.15.0";
- 
-   __structuredAttrs = true;
-   strictDeps = true;
-@@ -22,7 +22,7 @@ stdenv.mkDerivation (finalAttrs: {
-     owner = "crazy-max";
-     repo = "innoextract";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-4HJHZ+EkYx9qOH3RsLwv91zw+S2nJZRmqaVTTU3dCHQ=";
-+    hash = "sha256-R1U7FRZHe5YfDjKy6oHFFsmHdkKToaAIeKP9ElNNaE4=";
-   };
- 
-   postPatch = ''
+There are other modules with similar interfaces[^1], and `scopes` wouldn't merge well. We would have to default to `"all"` for compatibility, but that default is dropped once `ddccontrol` sets `[ "displays" ]`. A user with `hardware.i2c.enable = true` would then silently lose access to the other buses.
+
+I updated the `displays.enable`'s description to say that it doesn't need `hardware.i2c.enable`.
+
+[^1]: `hardware.coral`, `hardware.logitech`, `services.tdarr`
