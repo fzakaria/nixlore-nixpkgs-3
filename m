@@ -1,44 +1,16 @@
-From: "Darren Rambaud" <225436867+debtquity@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 057/100] python3Packages.fido2: 2.2.1 -> 2.3.0
-Date: Thu, 31 Dec 2026 11:25:15 +0000
-Message-ID: <609787.patch.b93ad39fdd19@nixpkgs.nixlore.dev>
+Subject: [PATCH 058/100] fluidsynth: 2.6.3 -> 2.6.4 (#607280)
+Date: Thu, 31 Dec 2026 11:25:16 +0000
+Message-ID: <609787.patch.65c58a7ca012@nixpkgs.nixlore.dev>
 In-Reply-To: <609787@nixpkgs.nixlore.dev>
 References: <609787@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609787/commits/b93ad39fdd19bd84ae2211da3ee458418faa0423
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609787/commits/65c58a7ca0120c1da20ea0d8236ec6489d4a7125
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261231112515.ZXSA3if0K9V9k6OD5ybJt2jfxHW9hba6E6M2RGY3L84@z>
+Message-ID: <20261231112516.FxWF1QTFNPoya4p3mw4MR1WM9yOwumKy14a5Jl7byOE@z>
 
-* diff: https://github.com/Yubico/python-fido2/compare/2.2.1...2.3.0
-* changelog: https://github.com/Yubico/python-fido2/releases/tag/2.3.0
-
-Related to:
-
-* split from #608243 due to mass rebuild
----
- pkgs/development/python-modules/fido2/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/fido2/default.nix b/pkgs/development/python-modules/fido2/default.nix
-index 6329cfb442ef..05b4087d34a2 100644
---- a/pkgs/development/python-modules/fido2/default.nix
-+++ b/pkgs/development/python-modules/fido2/default.nix
-@@ -10,12 +10,12 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "fido2";
--  version = "2.2.1";
-+  version = "2.3.0";
-   pyproject = true;
- 
-   src = fetchPypi {
-     inherit (finalAttrs) pname version;
--    hash = "sha256-hXh0KKlMP46vcvD/MK+6mDtVmhsbeVyTMYyBtK1AYsQ=";
-+    hash = "sha256-WeSd+B2PRxlmZI5pS+AvIafKLk6y+sOgPabbjFSqVtg=";
-   };
- 
-   build-system = [ poetry-core ];
+[nixlore: commit 65c58a7ca0120c1da20ea0d8236ec6489d4a7125 is a merge and has no patch of its own.]
