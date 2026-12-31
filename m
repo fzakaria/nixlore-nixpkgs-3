@@ -1,18 +1,15 @@
-From: "ryneeverett" <ryneeverett@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/ollama: ollama-model-loader sometimes fails
-Date: Thu, 31 Dec 2026 17:45:22 +0000
-Message-ID: <552033.c8261322002@nixpkgs.nixlore.dev>
-In-Reply-To: <552033@nixpkgs.nixlore.dev>
-References: <552033@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sv-lang: 12.2 -> 12.3
+Date: Thu, 31 Dec 2026 17:45:23 +0000
+Message-ID: <609776.merged.1798739123@nixpkgs.nixlore.dev>
+In-Reply-To: <609776@nixpkgs.nixlore.dev>
+References: <609776@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/552033#issuecomment-8261322002
-X-GitHub-Login: ryneeverett
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609776
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-More information would make this more reasonable to look into:
-
-- Does a non-empty loadModels have different results?
-- Logs after failure: `journalctl -u ollama-model-loader`
+Merged into master as 399fe8a5b4563c296e733c71950719f5144aeb74.
