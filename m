@@ -1,16 +1,16 @@
 From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 038/100] nixos/journald: add namespaces option (#570239)
-Date: Thu, 31 Dec 2026 11:24:56 +0000
-Message-ID: <609787.patch.60b5ecec9626@nixpkgs.nixlore.dev>
+Subject: [PATCH 039/100] Merge master into staging-next
+Date: Thu, 31 Dec 2026 11:24:57 +0000
+Message-ID: <609787.patch.bb296578b0e6@nixpkgs.nixlore.dev>
 In-Reply-To: <609787@nixpkgs.nixlore.dev>
 References: <609787@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609787/commits/60b5ecec9626662109bca2f9920bd1bb25377158
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609787/commits/bb296578b0e6345fb729e89f305a86fa99170878
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261231112456.U_WFB0YpClZskZCZFB4uYnHiDF6Y3WFIrXTVw0NrJTU@z>
+Message-ID: <20261231112457.Q3A9jXIy4M2tvg3C_BTXPsSS5oH7ryWHGvxMGLGYcFU@z>
 
-[nixlore: commit 60b5ecec9626662109bca2f9920bd1bb25377158 is a merge and has no patch of its own.]
+[nixlore: commit bb296578b0e6345fb729e89f305a86fa99170878 is a merge and has no patch of its own.]
