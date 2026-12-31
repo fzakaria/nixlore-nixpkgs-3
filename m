@@ -1,19 +1,19 @@
 From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.zc-lockfile: 4.0 -> 4.1
-Date: Thu, 31 Dec 2026 03:04:02 +0000
-Message-ID: <609690@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.chameleon: 4.6.0 -> 4.6.1
+Date: Thu, 31 Dec 2026 03:06:12 +0000
+Message-ID: <609691@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609690
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609691
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261231030402.5aiIslwJHLCIOokVomhM9lkRYiGxMkKdYQAIQFIQQYc@z>
+Message-ID: <20261231030612.UT6mQPnm9-Y6lc4k3wzVrpvP6elMod69iIapj5Ul0CA@z>
 
-Diff: https://github.com/zopefoundation/zc.lockfile/compare/4.0...4.1
+Diff: https://github.com/malthe/chameleon/compare/4.6.0...4.6.1
 
-Changelog: https://github.com/zopefoundation/zc.lockfile/blob/4.1/CHANGES.rst
+Changelog: https://github.com/malthe/chameleon/blob/4.6.1/CHANGES.rst
 
 ## Things done
 
@@ -50,5 +50,5 @@ Changelog: https://github.com/zopefoundation/zc.lockfile/blob/4.1/CHANGES.rst
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/609690
+GitHub: https://github.com/NixOS/nixpkgs/pull/609691
 base-commit: 2db26c53ecdcdef0168728a981e1b8f938f0c9d4
