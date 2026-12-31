@@ -1,15 +1,15 @@
 From: "thunze" <thunze@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [26.05] pango: fix two security issues
-Date: Thu, 31 Dec 2026 19:13:13 +0000
-Message-ID: <604669.closed.1798744393@nixpkgs.nixlore.dev>
-In-Reply-To: <604669@nixpkgs.nixlore.dev>
-References: <604669@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/15] [26.05] gnome: 50.6 -> 50.7
+Date: Thu, 31 Dec 2026 19:13:49 +0000
+Message-ID: <604457.c8263211318@nixpkgs.nixlore.dev>
+In-Reply-To: <604457@nixpkgs.nixlore.dev>
+References: <604457@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604669
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604457#issuecomment-8263211318
 X-GitHub-Login: thunze
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Closing since 26.05 will be EOL in a few hours
