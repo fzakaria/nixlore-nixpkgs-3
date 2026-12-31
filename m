@@ -1,15 +1,54 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "evanwporter" <evanwporter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 100/100] [Backport staging-26.11] assimp: 6.0.5 -> 6.0.6 (#602210)
-Date: Thu, 24 Dec 2026 09:42:33 +0000
-Message-ID: <606832.patch.5150fe276fca@nixpkgs.nixlore.dev>
-In-Reply-To: <606832@nixpkgs.nixlore.dev>
-References: <606832@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] musl: add patch for CVE-2026-107891 & OVE-20261229-0001
+Date: Thu, 31 Dec 2026 03:59:58 +0000
+Message-ID: <609704@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606832/commits/5150fe276fca0eb94b3ea2e6db46efe6ff6c3f25
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609704
+X-GitHub-Login: evanwporter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261231035958.iUIUjhJp4yWRGQU8EXyX1Ytmy0VMKIeHKoawXHA3b88@z>
 
-[nixlore: commit 5150fe276fca0eb94b3ea2e6db46efe6ff6c3f25 is a merge and has no patch of its own.]
+The patch for `CVE-2026-107891` is an extension to the original patch added in #576916. I guess it was missed the first time around. Same vulnerability, just one more patch.
+
+The second patch is for OVE-20261229-0001.
+
+## Things done
+
+- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [X] Follows the [automation/AI policy].
+- Built on platform:
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/609704
+base-commit: 7049159d32b132bf6108466467509a6f581a7785
