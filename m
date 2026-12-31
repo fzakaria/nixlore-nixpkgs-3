@@ -1,24 +1,42 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Otavio Salvador" <otavio@ossystems.tech>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.11] renode: add python3 to the renode-test wrapper PATH
-Date: Thu, 31 Dec 2026 17:22:58 +0000
-Message-ID: <609904@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] renode: add python3 to the renode-test wrapper PATH
+Date: Thu, 31 Dec 2026 17:22:59 +0000
+Message-ID: <609904.patch.59691361dedd@nixpkgs.nixlore.dev>
+In-Reply-To: <609904@nixpkgs.nixlore.dev>
+References: <609904@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609904
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609904/commits/59691361dedd0dc6d1b0cfe009dbd20c75fc12fc
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.11`, triggered by a label in #609795.
+renode-test runs tests/run_tests.py with `python3` from PATH. The wrapper
+only set PYTHONPATH, so renode-test failed with "python3: command not
+found" when python3 was not installed in the user environment.
 
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+Assisted-by: Claude Code (claude-opus-5-5)
+(cherry picked from commit 9376956fd829a477fdc832a0a1b328ce751ef679)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/609904
-base-commit: e9df5d2b8443561d34cc2df5a2fa3eca23dde595
+ pkgs/by-name/re/renode/package.nix | 7 ++++++-
+ 1 file changed, 6 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/by-name/re/renode/package.nix b/pkgs/by-name/re/renode/package.nix
+index 912ca0194968..115843a49eac 100644
+--- a/pkgs/by-name/re/renode/package.nix
++++ b/pkgs/by-name/re/renode/package.nix
+@@ -208,7 +208,12 @@ buildDotnetModule (finalAttrs: {
+     mv * .renode-root $out/lib/renode
+ 
+     makeWrapper "$out/lib/renode/renode-test" "$out/bin/renode-test" \
+-      --prefix PATH : "$out/lib/renode:${lib.makeBinPath [ dotnet-runtime ]}" \
++      --prefix PATH : "$out/lib/renode:${
++        lib.makeBinPath [
++          dotnet-runtime
++          python313Packages.python
++        ]
++      }" \
+       --prefix GIO_EXTRA_MODULES : "${lib.getLib dconf}/lib/gio/modules" \
+       --suffix LD_LIBRARY_PATH : "${lib.makeLibraryPath [ gtk3-x11 ]}" \
+       --prefix PYTHONPATH : "${pythonLibs}" \
