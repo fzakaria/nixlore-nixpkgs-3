@@ -1,26 +1,27 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "kuflierl" <kuflierl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixos/systemd/tmpfiles: reapply rules on every switch
-Date: Thu, 31 Dec 2026 01:30:34 +0000
-Message-ID: <609670.r6568821241@nixpkgs.nixlore.dev>
-In-Reply-To: <609670@nixpkgs.nixlore.dev>
-References: <609670@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] shh: 2026.3.8 -> 2026.12.27
+Date: Thu, 31 Dec 2026 01:30:59 +0000
+Message-ID: <609492.c8240654007@nixpkgs.nixlore.dev>
+In-Reply-To: <609492@nixpkgs.nixlore.dev>
+References: <609492@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609670#pullrequestreview-6568821241
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609492#issuecomment-8240654007
+X-GitHub-Login: kuflierl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for contributing to the documentation.
+## `nixpkgs-review` result
 
-Follow the [documentation style guide](https://github.com/NixOS/nixpkgs/blob/master/doc/styleguide.md), especially:
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-- Show, don’t tell. Start with a minimal working example. Explain after the code.
-- Avoid meta-commentary. Don’t write "This section explains how to…".
-- Use present tense, imperative mood, and active voice. For example: "Run the command," not "The user should run the following command."
-- Avoid vague references like "this" when the referent is unclear. Write "This command creates a folder," not "This will create a folder."
-- Be direct. Avoid "should", "might", "typically", and "usually".
-- Cut filler words like "simply", "just", "easily", and "basically". Use "to" instead of "in order to".
+Command: `nixpkgs-review pr 609492`
+Commit: `edb0bd8eb69146fbda41e71ee35e343d84127b3f`
 
-For larger changes, such as adding or removing whole sections, ask the NixOS documentation team for review.
+---
+### `x86_64-linux`
+
+  ✅ 1 package built:
+
+- shh
