@@ -1,17 +1,17 @@
-From: "ShowhyT" <ShowhyT@users.noreply.github.com>
+From: "Guelakais" <Guelakais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zennotes-desktop: 2.102.1 -> 2.105.0
-Date: Thu, 31 Dec 2026 21:49:58 +0000
-Message-ID: <609021.r6579097052@nixpkgs.nixlore.dev>
-In-Reply-To: <609021@nixpkgs.nixlore.dev>
-References: <609021@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libretro.cemu: init at 0-unstable-2026-12-28
+Date: Thu, 31 Dec 2026 21:50:55 +0000
+Message-ID: <609960.r6579105828@nixpkgs.nixlore.dev>
+In-Reply-To: <609960@nixpkgs.nixlore.dev>
+References: <609960@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609021#pullrequestreview-6579097052
-X-GitHub-Login: ShowhyT
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609960#pullrequestreview-6579105828
+X-GitHub-Login: Guelakais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: ShowhyT <ShowhyT@users.noreply.github.com>
+Reviewed-by: Guelakais <Guelakais@users.noreply.github.com>
