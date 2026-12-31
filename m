@@ -1,27 +1,27 @@
-From: "otavio" <otavio@users.noreply.github.com>
+From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] robotframework-robocop: 9.5.1 -> 9.6.0
-Date: Thu, 31 Dec 2026 09:11:24 +0000
-Message-ID: <609748.c8249742472@nixpkgs.nixlore.dev>
-In-Reply-To: <609748@nixpkgs.nixlore.dev>
-References: <609748@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] obs-studio: package cleanup
+Date: Thu, 31 Dec 2026 09:12:10 +0000
+Message-ID: <607192.rc5107740770@nixpkgs.nixlore.dev>
+In-Reply-To: <607192.patch.8cefa6afe9f2@nixpkgs.nixlore.dev>
+References: <607192@nixpkgs.nixlore.dev> <607192.patch.8cefa6afe9f2@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609748#issuecomment-8249742472
-X-GitHub-Login: otavio
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607192#discussion_r5107740770
+X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/ob/obs-studio/package.nix b/pkgs/by-name/ob/obs-studio/package.nix
+> @@ -355,9 +355,13 @@ stdenv.mkDerivation (finalAttrs: {
+> [...]
+> -          lib.attrValues plugins
+> -        )
+> +        lib.filter (
+> +          plugin:
+> +          lib.isDerivation plugin
+> +          && lib.meta.availableOn stdenv.hostPlatform plugin
+> +          # skips plugins with unfree dependencies, e.g. distroav
+> +          && (builtins.tryEval plugin.outPath).success
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 609748`
-Commit: `527da34af283e2425ecbabce34e1e0b55b2b784c`
-
----
-### `x86_64-linux`
-
-  ✅ 1 package built:
-
-- robotframework-robocop
+optional nit: `tryEval` here also skips plugins that fail for other reasons, such as being marked broken. But I believe that's not a problem for the plugin set, just good to known and maybe worth including in the comment.
