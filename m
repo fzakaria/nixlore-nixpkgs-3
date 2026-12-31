@@ -1,26 +1,22 @@
-From: "phanirithvij" <phanirithvij@users.noreply.github.com>
+From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] libgnurl: drop
-Date: Wed, 30 Dec 2026 18:04:08 +0000
-Message-ID: <609516@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/14] [26.05] Combined end-of-year XSAs
+Date: Thu, 31 Dec 2026 14:38:42 +0000
+Message-ID: <609847@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609516
-X-GitHub-Login: phanirithvij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609847
+X-GitHub-Login: SigmaSquadron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261230180408.Blw6EsWz9eqi8nFCn2LvrBYrPc1CeNj2kh11t8tgX2Q@z>
-
-`libgnurl` is discontinued upstream from `2020-09-16`, and they are looking [for a maintainer](https://gnunet.org/en/gnurl.html#maintainer) (GNUnet moved back to `curl` in [`0.17.6`](https://bugs.gnunet.org/view?id=5084#c19114), and it is also broken with recent update of nettle to 4.0 https://hydra.nixos.org/build/358249140/log).
-
-`gnunet` and `taler-challenger` already use `curl` and only had `libgnurl` left over as an unused `buildInputs` entry.
+Message-ID: <20261231143842.oxHU5JOETXx1Sy7JCAVwR5PWgLYYNE06X4bGftu-Uhk@z>
 
 ## Things done
 
 - [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 - [x] Follows the [automation/AI policy].
 - Built on platform:
-  - [x] x86_64-linux
+  - [ ] x86_64-linux
   - [ ] aarch64-linux
   - [ ] aarch64-darwin
 - Tested, as applicable:
@@ -50,5 +46,5 @@ Message-ID: <20261230180408.Blw6EsWz9eqi8nFCn2LvrBYrPc1CeNj2kh11t8tgX2Q@z>
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/609516
-base-commit: 4c473164aee19809806d2a843ad07301b293ff97
+GitHub: https://github.com/NixOS/nixpkgs/pull/609847
+base-commit: 24e80af2ad66bb4a4e5101b07771afd1d18a1a74
