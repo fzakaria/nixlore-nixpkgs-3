@@ -1,53 +1,63 @@
-From: "timokau" <timokau@users.noreply.github.com>
+From: "Timo Kaufmann" <timokau@zoho.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] nixos/snapper: rename cleanup interval, clean up hourly by default
-Date: Thu, 31 Dec 2026 12:04:09 +0000
-Message-ID: <609799@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] nixos/snapper: rename cleanup interval option
+Date: Thu, 31 Dec 2026 12:04:10 +0000
+Message-ID: <609799.patch.58f375132e7b@nixpkgs.nixlore.dev>
+In-Reply-To: <609799@nixpkgs.nixlore.dev>
+References: <609799@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609799
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609799/commits/58f375132e7b650c68934c3dd17904f548155c67
 X-GitHub-Login: timokau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-snapper on nixos currently defaults to a `OnUnitActiveSec` timer of 1 day or once per reboot. This fails on laptops which are regularly suspended, thus rarely triggering either condition. Upstream snapper [uses](https://github.com/openSUSE/snapper/blob/v0.13.2/data/cleanup.timer#L7) `OnUnitActiveSec` as well, but defaults to 1h which makes this less noticeable. Here I propose we rename the option to make the behavior more obvious and then align the default with upstream.
-
 Assisted-by: Claude Code (claude-opus-5-5)
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [x] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/609799
-base-commit: f757402e8e788b1244ece4473d52876e97bb2e1f
+ nixos/modules/services/misc/snapper.nix | 16 +++++++++++++---
+ 1 file changed, 13 insertions(+), 3 deletions(-)
+
+diff --git a/nixos/modules/services/misc/snapper.nix b/nixos/modules/services/misc/snapper.nix
+index ed4d2ca317bc..c246a98eb805 100644
+--- a/nixos/modules/services/misc/snapper.nix
++++ b/nixos/modules/services/misc/snapper.nix
+@@ -156,6 +156,13 @@ let
+ in
+ 
+ {
++  imports = [
++    (lib.mkRenamedOptionModule
++      [ "services" "snapper" "cleanupInterval" ]
++      [ "services" "snapper" "cleanupAwakeInterval" ]
++    )
++  ];
++
+   options.services.snapper = {
+ 
+     snapshotRootOnBoot = lib.mkOption {
+@@ -189,11 +196,14 @@ in
+       '';
+     };
+ 
+-    cleanupInterval = lib.mkOption {
++    cleanupAwakeInterval = lib.mkOption {
+       type = lib.types.str;
+       default = "1d";
+       description = ''
+-        Cleanup interval.
++        Cleanup interval measured in time while the system is awake.
++        The timer uses `OnUnitActiveSec`, which resets on reboot and pauses
++        while suspended.
++        Cleanup additionally takes place 10 minutes after a reboot.
+ 
+         The format is described in
+         {manpage}`systemd.time(7)`.
+@@ -320,7 +330,7 @@ in
+         wantedBy = [ "timers.target" ];
+         requires = [ "local-fs.target" ];
+         timerConfig.OnBootSec = "10m";
+-        timerConfig.OnUnitActiveSec = cfg.cleanupInterval;
++        timerConfig.OnUnitActiveSec = cfg.cleanupAwakeInterval;
+       };
+ 
+       systemd.services.snapper-boot = lib.mkIf cfg.snapshotRootOnBoot {
