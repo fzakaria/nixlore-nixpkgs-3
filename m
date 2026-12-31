@@ -1,28 +1,28 @@
 From: "ninelore" <ninelore@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nightscout: init at 15.0.9, nixos/nightscout: init
-Date: Thu, 31 Dec 2026 11:38:20 +0000
-Message-ID: <609765.rc5108769690@nixpkgs.nixlore.dev>
+Date: Thu, 31 Dec 2026 11:46:30 +0000
+Message-ID: <609765.rc5108826713@nixpkgs.nixlore.dev>
 In-Reply-To: <609765.r6573615011@nixpkgs.nixlore.dev>
 References: <609765@nixpkgs.nixlore.dev> <609765.r6573615011@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609765#discussion_r5108769690
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609765#discussion_r5108826713
 X-GitHub-Login: ninelore
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261231113820.Y4snfU41PUrZwee99FEPSmFBMxYIROhqe9AncLF81zc@z>
+Message-ID: <20261231114630.QHHXQsSrwBoEAIlCByuci9CoN9BN-EhpH63WFJhJoh0@z>
 
 > diff --git a/nixos/modules/services/web-apps/nightscout.nix b/nixos/modules/services/web-apps/nightscout.nix
 > @@ -0,0 +1,136 @@
 > [...]
+> +      default = null;
+> +      description = ''
 > +        Path to an environment file containing sensitive configuration such as `API_SECRET` and `MONGODB_URI`.
 > +
 > +        Values in this file override those specified in {option}`${opt.settings}`.
 > +      '';
 > +      example = "/run/secrets/nightscout.env";
 > +    };
-> +
-> +    settings = lib.mkOption {
 
-nit: Maybe this should be called `environment`?
+I doubt this is a good idea since it basically violates [RFC 42](https://github.com/NixOS/rfcs/blob/master/rfcs/0042-config-option.md) and has no benefit since a path will get copied into the world-readable nix store anyway. Users should use a [proper secret managing scheme](https://wiki.nixos.org/wiki/Comparison_of_secret_managing_schemes)
