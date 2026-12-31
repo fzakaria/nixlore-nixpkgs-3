@@ -1,36 +1,19 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "tebriel" <tebriel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] jags: 5.0.2 -> 5.0.3
-Date: Thu, 31 Dec 2026 13:14:29 +0000
-Message-ID: <609815.patch.84cc11d250cc@nixpkgs.nixlore.dev>
-In-Reply-To: <609815@nixpkgs.nixlore.dev>
-References: <609815@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] unpackerr: 0.16.1 -> 1.1.1, nixos/unpackerr: configure via environment variables
+Date: Thu, 31 Dec 2026 13:14:58 +0000
+Message-ID: <581672.c8254991709@nixpkgs.nixlore.dev>
+In-Reply-To: <581672@nixpkgs.nixlore.dev>
+References: <581672@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609815/commits/84cc11d250cc0bc10c3dbb80a847c11bd939d9a6
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581672#issuecomment-8254991709
+X-GitHub-Login: tebriel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ja/jags/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> One last thing from me, should there be env var validation?
 
-diff --git a/pkgs/by-name/ja/jags/package.nix b/pkgs/by-name/ja/jags/package.nix
-index bc6cffed2e7d..a8e7956b9b29 100644
---- a/pkgs/by-name/ja/jags/package.nix
-+++ b/pkgs/by-name/ja/jags/package.nix
-@@ -10,11 +10,11 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "JAGS";
--  version = "5.0.2";
-+  version = "5.0.3";
- 
-   src = fetchurl {
-     url = "mirror://sourceforge/mcmc-jags/JAGS-${finalAttrs.version}.tar.gz";
--    sha256 = "sha256-gBQ+I/xv7KAdTM5ED9j2qoZaAzM+02uvngzjCo+eOuo=";
-+    sha256 = "sha256-AIr270e8DkQH/AOPJfd9y4wvxWH5PNVm8KdBHqtfAKI=";
-   };
- 
-   nativeBuildInputs = [
+My opinion is: no. Users may set env vars that aren't in the current documentation for a variety of reasons such as patching in newer versions or for additional tools they've added.
+
+The only caveat to this is it can be appropriate to pre-define some env vars (like already has been done with the read-only vars) to do some validation/documentation/help on specific values. I usually do this for values that almost always need to be defined (For example we could consider adding `UN_WEBSERVER_LISTEN_ADDR` with a default of `0.0.0.0:5656` (the app's default) as that's a commonly changed value (since I'm behind a reverse proxy, `127.0.0.1:5656` makes more sense for my setup.
