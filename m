@@ -1,41 +1,97 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "fraggerfox" <fraggerfox@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] clink: 2024.12.07-unstable-2026-10-18 -> 2024.12.07-unstable-2026-12-26
-Date: Thu, 31 Dec 2026 22:36:35 +0000
-Message-ID: <609974.patch.a1f3d1e326ea@nixpkgs.nixlore.dev>
-In-Reply-To: <609974@nixpkgs.nixlore.dev>
-References: <609974@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/11] zitadel: 2.71.7 -> 4.23.2
+Date: Thu, 31 Dec 2026 20:53:38 +0000
+Message-ID: <609953@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609974/commits/a1f3d1e326eada7d0fd4b1798f9533821c53d56a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609953
+X-GitHub-Login: fraggerfox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261231205338.AVC1fgLZFJESENRL1a6-EL9jg3-2jU6QYzqOmkdJmAk@z>
+
+The current `zitadel` package is outdated and behind by a couple of major versions.
+
+This PR updates the package to the latest, to review the package and to address the security issues.
+
+The PR is based on done by @dbalan / @byteflavour  and the orignal PR from @polyfloyd.
+
+> NOTE: This PR forces the new version to be version `4` upstream does not provide a migration pathway for this.
+
+## What this PR adds?
+
+- Migration pathway for users of `2.71.7`
+- `zitadel-login` package to support Login V2 (new instances use this by default). Shipped separately by [upstream](https://github.com/zitadel/zitadel/blob/main/apps/login/Dockerfile).
+  - The application is not useful without the UI part.
+  - I am also happy to split the PR into two if needed.
+- Adds `services.zitadel.login.*`.
+- Add tests and NixOS tests.
+
+## Things done
+
+Changelogs:
+- https://github.com/zitadel/zitadel/releases/tag/v3.0.0
+- https://github.com/zitadel/zitadel/releases/tag/v4.0.0
+- https://github.com/zitadel/zitadel/releases/tag/v4.23.2
+- https://github.com/zitadel/zitadel/security/advisories
+
+Fixes #431585
+Fixes #494758
+Fixes #494759
+Fixes #494760
+Fixes #497795
+Fixes #497797
+Fixes #497800
+Fixes #497806
+Fixes #502614
+Fixes #520514
+Fixes #542115
+Fixes #547546
+Fixes #563479
+Fixes #570425
+Fixes #580843
+Fixes #596646
+Fixes #596648
+
+Supersedes #602551 (@polyfloyd)
+Earlier attempts: #561044, #448518
+Removes the marker added in #602813
+Touches the same module as #496320
+Upstream, for the vendored patch: zitadel/zitadel#13039, zitadel/zitadel#13040
+
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [x] [Package tests] at `passthru.tests`.
+  - [x] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [x] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
- pkgs/by-name/cl/clink/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/by-name/cl/clink/package.nix b/pkgs/by-name/cl/clink/package.nix
-index 8e7d54a6dca8..b90869ebac48 100644
---- a/pkgs/by-name/cl/clink/package.nix
-+++ b/pkgs/by-name/cl/clink/package.nix
-@@ -17,15 +17,15 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "clink";
--  version = "2024.12.07-unstable-2026-10-18";
-+  version = "2024.12.07-unstable-2026-12-26";
-   strictDeps = true;
-   __structuredAttrs = true;
- 
-   src = fetchFromGitHub {
-     owner = "Smattr";
-     repo = "clink";
--    rev = "97ca7d205e4c470bf6676ac2ab464536ab022fd6";
--    hash = "sha256-OAbCD1g4xbeaf+EOisz+BVp8kwLEiGl/3egeRKtJBNo=";
-+    rev = "5ac28569813d0c3270908d95ec4a3f92f905a3d3";
-+    hash = "sha256-6A1kyYFZa75QpTPBV/+TsZeA5o0T43omXxfqI772mfI=";
-     fetchSubmodules = true;
-   };
- 
+GitHub: https://github.com/NixOS/nixpkgs/pull/609953
+base-commit: 264dfb47dc324434b196d7605d5fd50cfe2e9bed
