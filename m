@@ -1,17 +1,15 @@
-From: "TornaxO7" <TornaxO7@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] crowdsec: 1.8.2 -> 1.8.3
-Date: Thu, 31 Dec 2026 08:27:09 +0000
-Message-ID: <599051.r6572051373@nixpkgs.nixlore.dev>
-In-Reply-To: <599051@nixpkgs.nixlore.dev>
-References: <599051@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libnice: refresh musl.patch
+Date: Thu, 31 Dec 2026 08:27:25 +0000
+Message-ID: <602714.merged.1798705645@nixpkgs.nixlore.dev>
+In-Reply-To: <602714@nixpkgs.nixlore.dev>
+References: <602714@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599051#pullrequestreview-6572051373
-X-GitHub-Login: TornaxO7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602714
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: TornaxO7 <TornaxO7@users.noreply.github.com>
+Merged into staging as 63d0aabc75aa3fb014f778de501ba67245115b87.
