@@ -1,39 +1,50 @@
-From: "rewine" <luhongxu@deepin.org>
+From: "wineee" <wineee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lucenepp: 3.0.9 -> 3.0.10
-Date: Thu, 31 Dec 2026 09:28:37 +0000
-Message-ID: <609756.patch.779c275fda6b@nixpkgs.nixlore.dev>
-In-Reply-To: <609756@nixpkgs.nixlore.dev>
-References: <609756@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] lucenepp: 3.0.9-unstable-2026-01-25 -> 3.0.10
+Date: Thu, 31 Dec 2026 09:28:36 +0000
+Message-ID: <609756@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609756/commits/779c275fda6b0e8356cabcdc96f7d52fc3bfb437
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609756
 X-GitHub-Login: wineee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261231092836.xE7DpmgIRvMBwsKgN5_4ru8StHSQzcUs5B1SmrwWS8M@z>
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
- pkgs/by-name/lu/lucenepp/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/by-name/lu/lucenepp/package.nix b/pkgs/by-name/lu/lucenepp/package.nix
-index d39f251e4df7..bd490c142dac 100644
---- a/pkgs/by-name/lu/lucenepp/package.nix
-+++ b/pkgs/by-name/lu/lucenepp/package.nix
-@@ -10,13 +10,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "lucene++";
--  version = "3.0.9-unstable-2026-01-25";
-+  version = "3.0.10";
- 
-   src = fetchFromGitHub {
-     owner = "luceneplusplus";
-     repo = "LucenePlusPlus";
--    rev = "f11e0895cf1dd7d6a68a0a736f13414f1e37ef7a";
--    hash = "sha256-3q1iRWTbd+PHIBM5mCfJ1h5ssxBeyao/CkRhyvApND8=";
-+    rev = "rel_${version}";
-+    hash = "sha256-Y8C44PCXuPvQanMpH261pNB5iB+wI3JVF7WiiU4+8Q8=";
-   };
- 
-   nativeBuildInputs = [ cmake ];
+GitHub: https://github.com/NixOS/nixpkgs/pull/609756
+base-commit: 11059ad89cac3bcc4be50a035eeceb52e0545eec
