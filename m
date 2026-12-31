@@ -1,31 +1,69 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "Yarny0" <Yarny0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] wip
-Date: Tue, 29 Dec 2026 14:39:20 +0000
-Message-ID: <608952.patch.69031845d313@nixpkgs.nixlore.dev>
-In-Reply-To: <608952@nixpkgs.nixlore.dev>
-References: <608952@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] foomatic-db-engine: 0-unstable-2026-04-13 -> 0-unstable-2026-12-30
+Date: Thu, 31 Dec 2026 11:09:25 +0000
+Message-ID: <609782@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608952/commits/69031845d313ba247ba035a7d9a688415315af86
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609782
+X-GitHub-Login: Yarny0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261229143920.ClG1CIMbYRK7LUscevAbbdK6i4lt-ycswmlPYsQIGRM@z>
+
+The update brings three new commits: https://github.com/OpenPrinting/foomatic-db-engine/compare/e4e7b9cd28ba160428f82bc5234559d1f50e5c42...99bbd904b49f89afa9a4d70f9b1bdd50e8ef708d
+
+I rebuilt `foomatic-db-ppds` with the new `foomatic-db-engine`.  The changes affect 29 (of 8824) PPD files (2x Alps, 2x Avery, 9x Canon, 2x Espon, 1x Fuji, 3x HP, 2x NIC, 2x Ricoh, 4x Sharp, 2x Xerox).
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review`
 
 ---
- pkgs/development/python-modules/dask-awkward/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+### `x86_64-linux`
 
-diff --git a/pkgs/development/python-modules/dask-awkward/default.nix b/pkgs/development/python-modules/dask-awkward/default.nix
-index ddfdb0ae516c..bd6797f1f000 100644
---- a/pkgs/development/python-modules/dask-awkward/default.nix
-+++ b/pkgs/development/python-modules/dask-awkward/default.nix
-@@ -90,6 +90,6 @@ buildPythonPackage (finalAttrs: {
-     maintainers = with lib.maintainers; [ veprbl ];
-     # dask-awkward is incompatible with recent dask versions.
-     # See https://github.com/dask-contrib/dask-awkward/pull/582 for context.
--    broken = lib.versionAtLeast dask.version "2025.4.0";
-+    # broken = lib.versionAtLeast dask.version "2025.4.0";
-   };
- })
+  ✅ 4 packages built:
+
+- foomatic-db-engine
+- ptouch-driver
+- foomatic-db-ppds
+- foomatic-db-ppds-withNonfreeDb
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/609782
+base-commit: 9e346042e360305cbb8f679bd25b9d014e457f8f
