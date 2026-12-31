@@ -1,39 +1,100 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Robert Scott" <code@humanleg.org.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] c-blosc2: 3.9.2 -> 3.10.0
-Date: Thu, 31 Dec 2026 13:25:00 +0000
-Message-ID: <609827.patch.8800345060a9@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python3Packages.blosc2: 4.17.0 -> 4.18.0
+Date: Thu, 31 Dec 2026 13:25:01 +0000
+Message-ID: <609827.patch.9b2568cc8c40@nixpkgs.nixlore.dev>
 In-Reply-To: <609827@nixpkgs.nixlore.dev>
 References: <609827@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609827/commits/8800345060a936b1f5c3f4ff6a5180473199ba57
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609827/commits/9b2568cc8c406967063a722b2e7f58ba0ae3ebb9
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261231132500.xlCOKg404uR3_wbM7aquOlD_Z0ptElWSuy0o6xiu34E@z>
 
 ---
- pkgs/by-name/c-/c-blosc2/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../python-modules/blosc2/default.nix         | 21 ++++++++++---------
+ 1 file changed, 11 insertions(+), 10 deletions(-)
 
-diff --git a/pkgs/by-name/c-/c-blosc2/package.nix b/pkgs/by-name/c-/c-blosc2/package.nix
-index 4594f6c3fa0b..44d2016c2cfb 100644
---- a/pkgs/by-name/c-/c-blosc2/package.nix
-+++ b/pkgs/by-name/c-/c-blosc2/package.nix
-@@ -16,13 +16,13 @@
+diff --git a/pkgs/development/python-modules/blosc2/default.nix b/pkgs/development/python-modules/blosc2/default.nix
+index 60056bf2a330..b92dd60d9086 100644
+--- a/pkgs/development/python-modules/blosc2/default.nix
++++ b/pkgs/development/python-modules/blosc2/default.nix
+@@ -20,15 +20,14 @@
+   ndindex,
+   numexpr,
+   numpy,
+-  httpx,
+   threadpoolctl,
+-  pydantic,
+   rich,
  
- stdenv.mkDerivation (finalAttrs: {
-   pname = "c-blosc2";
--  version = "3.9.2";
-+  version = "3.10.0";
+   # optional dependencies
+   fsspec,
+   h5py,
+   hdf5plugin,
++  httpx,
+   matplotlib,
+   pillow,
+   pyarrow,
+@@ -56,7 +55,7 @@ let
+ in
+ buildPythonPackage rec {
+   pname = "blosc2";
+-  version = "4.17.0";
++  version = "4.18.0";
+   pyproject = true;
  
-   src = fetchFromGitHub {
-     owner = "Blosc";
-     repo = "c-blosc2";
-     rev = "v${finalAttrs.version}";
--    sha256 = "sha256-39lq88DZ7cv8LN4h+VrcUf1+by5kjnVC427ey8M+5+Y=";
-+    sha256 = "sha256-HYV5gJb32I4VNt3fiYRFf8elsQRyVZr2oG2xq5Dx/nM=";
-   };
+   srcs = [
+@@ -64,7 +63,7 @@ buildPythonPackage rec {
+       owner = "Blosc";
+       repo = "python-blosc2";
+       tag = "v${version}";
+-      hash = "sha256-j8LAKT2b/fsDH6Qt1T/nV33eXzFe12Knx5kbLuPnhIk=";
++      hash = "sha256-V/N5cSw9jUHoTzxhZZ0E/dRaceHkpRY0+2OKLuvyzYw=";
+     })
+     (fetchFromGitHub {
+       name = "miniexpr";
+@@ -157,11 +156,8 @@ buildPythonPackage rec {
+     numexpr
+     numpy
+     threadpoolctl
+-    pydantic
+     rich
+-    httpx
+-  ]
+-  ++ httpx.optional-dependencies.http2;
++  ];
  
-   # https://github.com/NixOS/nixpkgs/issues/144170
+   nativeCheckInputs = [
+     aiohttp
+@@ -175,6 +171,7 @@ buildPythonPackage rec {
+     textual
+     textual-plotext
+   ]
++  ++ optional-dependencies.remote
+   ++ lib.optionals runTorchTests [ torch ];
+ 
+   disabledTestMarks = [
+@@ -216,8 +213,8 @@ buildPythonPackage rec {
+   optional-dependencies = rec {
+     fsspec = [
+       fsspec
+-      fsspec.optional-dependencies.http
+-    ];
++    ]
++    ++ fsspec.optional-dependencies.http;
+     hdf5 = [
+       h5py
+       hdf5plugin
+@@ -230,6 +227,10 @@ buildPythonPackage rec {
+       matplotlib
+     ];
+     parquet = [ pyarrow ];
++    remote = [
++      httpx
++    ]
++    ++ httpx.optional-dependencies.http2;
+     tui = [
+       textual
+       textual-plotext
