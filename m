@@ -1,146 +1,52 @@
-From: "Keenan Weaver" <keenanweaver@protonmail.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] exodium: init at 0.17.2
-Date: Thu, 31 Dec 2026 20:44:52 +0000
-Message-ID: <609948.patch.3d2f7771ad76@nixpkgs.nixlore.dev>
-In-Reply-To: <609948@nixpkgs.nixlore.dev>
-References: <609948@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] smartcrop: fix version
+Date: Thu, 31 Dec 2026 20:46:04 +0000
+Message-ID: <609949@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609948/commits/3d2f7771ad76351e5d2abecf7a8f45bae886b5cb
-X-GitHub-Login: keenanweaver
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609949
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ex/exodium/package.nix | 121 ++++++++++++++++++++++++++++
- 1 file changed, 121 insertions(+)
- create mode 100644 pkgs/by-name/ex/exodium/package.nix
+## Things done
 
-diff --git a/pkgs/by-name/ex/exodium/package.nix b/pkgs/by-name/ex/exodium/package.nix
-new file mode 100644
-index 000000000000..e9c6984b2cb1
---- /dev/null
-+++ b/pkgs/by-name/ex/exodium/package.nix
-@@ -0,0 +1,121 @@
-+{
-+  lib,
-+  fetchFromGitHub,
-+  _86box,
-+  alsa-lib,
-+  bzip2,
-+  cargo-tauri,
-+  dosbox-staging,
-+  dosbox-x,
-+  fetchPnpmDeps,
-+  glib-networking,
-+  gst_all_1,
-+  jq,
-+  moreutils,
-+  nix-update-script,
-+  nodejs,
-+  openssl,
-+  pkg-config,
-+  pnpmConfigHook,
-+  pnpm_11,
-+  rustPlatform,
-+  sqlite,
-+  webkitgtk_4_1,
-+  which,
-+  wrapGAppsHook3,
-+  xdg-utils,
-+  xz,
-+  zstd,
-+}:
-+
-+rustPlatform.buildRustPackage (finalAttrs: {
-+  pname = "exodium";
-+  version = "0.17.2";
-+
-+  __structuredAttrs = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "tvollstaedt";
-+    repo = "exodium";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-egIk1J3sAjDNbS37Uye7AU3CkPmHj1TjCMsJ593BB/E=";
-+  };
-+
-+  postPatch = ''
-+    jq '
-+      .bundle.createUpdaterArtifacts = false |
-+      .plugins.updater.endpoints = [ ] |
-+      del(.bundle.externalBin) |
-+      .bundle.resources |= with_entries(select(.key | startswith("resources/dosbox-") | not))
-+    ' src-tauri/tauri.conf.json | sponge src-tauri/tauri.conf.json
-+  '';
-+
-+  nativeBuildInputs = [
-+    cargo-tauri.hook
-+    jq
-+    moreutils
-+    nodejs
-+    pkg-config
-+    pnpmConfigHook
-+    pnpm_11
-+    wrapGAppsHook3
-+  ];
-+
-+  buildInputs = [
-+    alsa-lib
-+    bzip2
-+    glib-networking
-+    gst_all_1.gst-libav
-+    gst_all_1.gst-plugins-base
-+    gst_all_1.gst-plugins-good
-+    openssl
-+    sqlite
-+    webkitgtk_4_1
-+    xz
-+    zstd
-+  ];
-+
-+  cargoHash = "sha256-8vqFdapxWOqUU97xG8w9Tq1xectNS1Ni/dHU4wecf0I=";
-+
-+  postCheck = ''
-+    pnpm run typecheck
-+    pnpm run test
-+  '';
-+
-+  preFixup = ''
-+    gappsWrapperArgs+=(
-+      --suffix PATH : ${
-+        lib.makeBinPath [
-+          _86box
-+          dosbox-staging
-+          dosbox-x
-+          gst_all_1.gstreamer
-+          which
-+          xdg-utils
-+        ]
-+      }
-+    )
-+  '';
-+
-+  buildAndTestSubdir = finalAttrs.cargoRoot;
-+  cargoRoot = "src-tauri";
-+
-+  pnpmDeps = fetchPnpmDeps {
-+    inherit (finalAttrs) pname version src;
-+    fetcherVersion = 5;
-+    hash = "sha256-Xjk7OYHJnYCqpkbzPDyGDeGLNwAWaqojb0wa9nSWHvs=";
-+    pnpm = pnpm_11;
-+  };
-+
-+  passthru.updateScript = nix-update-script { extraArgs = [ "--version-regex=v(.*)" ]; };
-+
-+  meta = {
-+    description = "Launcher for the eXoDOS retro game collections";
-+    homepage = "https://github.com/tvollstaedt/exodium";
-+    changelog = "https://github.com/tvollstaedt/exodium/releases/tag/${finalAttrs.src.tag}";
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ keenanweaver ];
-+    platforms = lib.platforms.linux;
-+    mainProgram = "exodium";
-+  };
-+})
+- part of: https://github.com/NixOS/nixpkgs/issues/541820
+- https://github.com/muesli/smartcrop/commit/f1935b108c21d44756141bfebf302dfd7b03fdbe, https://github.com/muesli/smartcrop/releases/tag/v0.3.0
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/609949
+base-commit: f9d0cc10794461699da4c06d73a8a3b17ba4c43f
