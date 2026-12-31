@@ -1,31 +1,16 @@
-From: "Doron Behar" <doron.behar@gmail.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 090/100] python3Packages.numpy: remove unused pythonAtLeast argument
-Date: Thu, 31 Dec 2026 11:25:48 +0000
-Message-ID: <609787.patch.a6482296ed6f@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_091/100]_cc-wrapper:_use_64=E2=80=90bit_file_and_time_ty?= =?utf-8?q?pes_on_32=E2=80=90bit_platforms_(#578642)?=
+Date: Thu, 31 Dec 2026 11:25:49 +0000
+Message-ID: <609787.patch.e8a60a819ae7@nixpkgs.nixlore.dev>
 In-Reply-To: <609787@nixpkgs.nixlore.dev>
 References: <609787@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609787/commits/a6482296ed6fa25a7b7ea2833227bf21552f5c20
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609787/commits/e8a60a819ae799fcc3a6b4c25248fc599b948efe
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261231112548.f3GD0zu0EDRePKT0HYdYwyyhQoa30XDAqthwB0tSKgk@z>
+Message-ID: <20261231112549.OtvaqM8aHJt59YiQLSMufSqsuHqSGRomeQLdFvJ6Ugs@z>
 
----
- pkgs/development/python-modules/numpy/default.nix | 1 -
- 1 file changed, 1 deletion(-)
-
-diff --git a/pkgs/development/python-modules/numpy/default.nix b/pkgs/development/python-modules/numpy/default.nix
-index d1ae96e60386..31d968466728 100644
---- a/pkgs/development/python-modules/numpy/default.nix
-+++ b/pkgs/development/python-modules/numpy/default.nix
-@@ -4,7 +4,6 @@
-   fetchFromGitHub,
-   fetchpatch,
-   python,
--  pythonAtLeast,
-   buildPythonPackage,
-   writeTextFile,
- 
+[nixlore: commit e8a60a819ae799fcc3a6b4c25248fc599b948efe is a merge and has no patch of its own.]
