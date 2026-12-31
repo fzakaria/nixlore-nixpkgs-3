@@ -1,28 +1,15 @@
-From: "repparw" <repparw@users.noreply.github.com>
+From: "RealHypnoticOcelot" <RealHypnoticOcelot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] t3code: split into t3code-cli and t3code-desktop
-Date: Tue, 22 Dec 2026 17:22:44 +0000
-Message-ID: <605884.rc5021136774@nixpkgs.nixlore.dev>
-In-Reply-To: <605884.patch.0d43f6eab78a@nixpkgs.nixlore.dev>
-References: <605884@nixpkgs.nixlore.dev> <605884.patch.0d43f6eab78a@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] universal-pokemon-randomizer-fvx: init at 1.6.3
+Date: Thu, 31 Dec 2026 16:57:46 +0000
+Message-ID: <598441.c8260257946@nixpkgs.nixlore.dev>
+In-Reply-To: <598441@nixpkgs.nixlore.dev>
+References: <598441@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605884#discussion_r5021136774
-X-GitHub-Login: repparw
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598441#issuecomment-8260257946
+X-GitHub-Login: RealHypnoticOcelot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261222172244.xHnb47tWTTpl6bPnkk5H_vO4w9gN7HKVqsY9Hh6pf6w@z>
 
-> diff --git a/pkgs/by-name/t3/t3code-desktop/package.nix b/pkgs/by-name/t3/t3code-desktop/package.nix
-> @@ -0,0 +1,69 @@
-> [...]
-> +      --set-default T3CODE_DESKTOP_LAUNCHER_PATH "$out/bin/t3code-desktop"
-> +  ''
-> +  + lib.optionalString stdenv.hostPlatform.isDarwin ''
-> +    ln -sfn "$out/bin/t3code-desktop" "$out/Applications/${appName}.app/Contents/MacOS/${appName}"
-> +  '';
-> +
-> +  passthru =
-> +    removeAttrs cli.passthru [
-
-Could we add a small smoke test for the desktop wrapper? I confirmed that `t3code-desktop.tests.browser` and `t3code-cli.tests.browser` evaluate to the same derivation. That test installs only the CLI, so it would still pass if the desktop wrapper stopped forwarding `T3CODE_BROWSER_PATH`. A check that launches the wrapper with a test executable in place of Electron and verifies the configured browser path would catch that regression.
+I'll look into it, thank you!
