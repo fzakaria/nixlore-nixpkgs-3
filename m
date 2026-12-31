@@ -1,27 +1,24 @@
-From: "otavio" <otavio@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] renode-unstable: 1.17.1-unstable-2026-12-23 -> 1.17.1-unstable-2026-12-30
-Date: Thu, 31 Dec 2026 09:47:10 +0000
-Message-ID: <609760.c8250504122@nixpkgs.nixlore.dev>
-In-Reply-To: <609760@nixpkgs.nixlore.dev>
-References: <609760@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.11] python314.pkgs.python.doc: fix build
+Date: Thu, 31 Dec 2026 09:47:25 +0000
+Message-ID: <609762@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609760#issuecomment-8250504122
-X-GitHub-Login: otavio
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609762
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Bot-based backport to `release-26.11`, triggered by a label in #607275.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-Command: `nixpkgs-review pr 609760`
-Commit: `6ae6c1c9be498825ba9194497c45be66f631d241`
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
 
 ---
-### `x86_64-linux`
-
-  ✅ 1 package built:
-
-- renode-unstable
+GitHub: https://github.com/NixOS/nixpkgs/pull/609762
+base-commit: 32495c760d5d963a175b0048d9447612acc3574f
