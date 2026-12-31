@@ -1,55 +1,77 @@
-From: "zimtechmeister" <zimtechmeister@users.noreply.github.com>
+From: "Tim Zechmeister" <tim.zechmeister03@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] t3code: bake public T3 Connect config into build
-Date: Thu, 31 Dec 2026 00:03:35 +0000
-Message-ID: <609626@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] t3code: bake public T3 Connect config into build
+Date: Thu, 31 Dec 2026 00:03:36 +0000
+Message-ID: <609626.patch.9d0d68c666dc@nixpkgs.nixlore.dev>
+In-Reply-To: <609626@nixpkgs.nixlore.dev>
+References: <609626@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609626
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609626/commits/9d0d68c666dc523a7fb64e0cd51a526168eef62a
 X-GitHub-Login: zimtechmeister
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Copies `.env.example` to `.env` during `postPatch` in `t3code.unwrapped` behind a new `enableT3Connect ? true` option (also gating `T3CODE_CLOUDFLARED_PATH` in `package.nix`).
+Copy .env.example to .env during postPatch so the public T3 Connect
+identifiers (Clerk publishable key, JWT template, OAuth client ID, and
+relay URL) are baked into the web, server, and desktop bundles like
+official release builds.
 
-Without `.env`, Vite bakes empty strings for the public T3 Connect identifiers (Clerk publishable key, JWT template, OAuth client ID, and relay URL), disabling T3 Connect even though `package.nix` already wires up `T3CODE_CLOUDFLARED_PATH`.
+Expose this behind an enableT3Connect option (defaulting to true) and
+gate the T3CODE_CLOUDFLARED_PATH wrapper entry on the same option so
+users who want cloud features disabled can opt out cleanly.
 
-*Disclosure: Code and PR summary were assisted by Antigravity (Gemini 4 Neon) and reviewed/approved by me.*
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+Assisted-by: Antigravity (Gemini 4 Neon)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/609626
-base-commit: 0a9f004ccab30ae5b6630fc1c0ea3148ad7849c6
+ pkgs/by-name/t3/t3code/package.nix   | 5 +++--
+ pkgs/by-name/t3/t3code/unwrapped.nix | 6 ++++++
+ 2 files changed, 9 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/t3/t3code/package.nix b/pkgs/by-name/t3/t3code/package.nix
+index 2391b3c2f315..5390ee9b9951 100644
+--- a/pkgs/by-name/t3/t3code/package.nix
++++ b/pkgs/by-name/t3/t3code/package.nix
+@@ -28,8 +28,9 @@
+   enableOpencode ? false,
+   opencode,
+   enableResourceMonitor ? true,
++  enableT3Connect ? true,
+   enableTelemetry ? false,
+-  t3code-unwrapped ? callPackage ./unwrapped.nix { },
++  t3code-unwrapped ? callPackage ./unwrapped.nix { inherit enableT3Connect; },
+   t3code-resource-monitor ? callPackage ./resource-monitor.nix { inherit t3code-unwrapped; },
+ }:
+ 
+@@ -61,7 +62,7 @@ let
+       (lib.makeBinPath runtimePackages)
+     ]
+     # Use nixpkgs cloudflared for T3 Connect instead of downloading a copy at runtime.
+-    ++ [
++    ++ lib.optionals enableT3Connect [
+       "--set-default"
+       "T3CODE_CLOUDFLARED_PATH"
+       (lib.getExe cloudflared)
+diff --git a/pkgs/by-name/t3/t3code/unwrapped.nix b/pkgs/by-name/t3/t3code/unwrapped.nix
+index 2c083c7fbc8f..13cafe08c5ed 100644
+--- a/pkgs/by-name/t3/t3code/unwrapped.nix
++++ b/pkgs/by-name/t3/t3code/unwrapped.nix
+@@ -2,6 +2,7 @@
+   cctools,
+   copyDesktopItems,
+   electron_44,
++  enableT3Connect ? true,
+   fetchFromGitHub,
+   installShellFiles,
+   jq,
+@@ -62,6 +63,11 @@ stdenv.mkDerivation (
+       mkdir -p .generated/third-party-licenses/spdx/v3.28.0
+       cp ${spdx-license-list-data.json}/json/details/*.json \
+         .generated/third-party-licenses/spdx/v3.28.0
++    ''
++    + lib.optionalString enableT3Connect ''
++      # Bake the public T3 Connect identifiers into the build, matching official
++      # release builds.
++      cp .env.example .env
+     '';
+ 
+     nativeBuildInputs = [
