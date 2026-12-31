@@ -1,58 +1,89 @@
-From: "Guy Chronister" <guychronister@outlook.com>
+From: "haslinger" <haslinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] retroarch-full: migrate wrapper to by-name
-Date: Thu, 31 Dec 2026 17:38:09 +0000
-Message-ID: <609909.patch.7ea8eefe458d@nixpkgs.nixlore.dev>
-In-Reply-To: <609909@nixpkgs.nixlore.dev>
-References: <609909@nixpkgs.nixlore.dev>
+Subject: nixos/manticore: SystemCallFilter lacks mincore
+Date: Thu, 31 Dec 2026 17:50:29 +0000
+Message-ID: <609912@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609909/commits/7ea8eefe458d527c11589abc0c486cd3b7746df7
-X-GitHub-Login: guylamar2006
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/609912
+X-GitHub-Login: haslinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/re/retroarch-full/package.nix | 13 +++++++++++++
- pkgs/top-level/all-packages.nix            |  8 --------
- 2 files changed, 13 insertions(+), 8 deletions(-)
- create mode 100644 pkgs/by-name/re/retroarch-full/package.nix
+### Nixpkgs version
 
-diff --git a/pkgs/by-name/re/retroarch-full/package.nix b/pkgs/by-name/re/retroarch-full/package.nix
-new file mode 100644
-index 000000000000..0a42ac620f54
---- /dev/null
-+++ b/pkgs/by-name/re/retroarch-full/package.nix
-@@ -0,0 +1,13 @@
-+{
-+  stdenv,
-+  lib,
-+  retroarch,
-+}:
-+
-+# includes all cores for platform (including ones with non-free licenses)
-+retroarch.withCores (
-+  cores:
-+  lib.filter (c: (c ? libretroCore) && (lib.meta.availableOn stdenv.hostPlatform c)) (
-+    lib.attrValues cores
-+  )
-+)
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 5638a3d66412..b781e2dbe734 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -1102,14 +1102,6 @@ with pkgs;
- 
-   retroarch = wrapRetroArch { };
- 
--  # includes all cores for platform (including ones with non-free licenses)
--  retroarch-full = retroarch.withCores (
--    cores:
--    lib.filter (c: (c ? libretroCore) && (lib.meta.availableOn stdenv.hostPlatform c)) (
--      lib.attrValues cores
--    )
--  );
--
-   tw = ocamlPackages.tw;
- 
-   wrapRetroArch = retroarch-bare.wrapper;
+- Stable (26.11)
+
+### Describe the bug
+
+SystemCallFilter lacks mincore. Manticore 15.1.0 calls it as soon as a table has a part on disk, and the kernel ends it with SIGSYS. After that, it crashes at every start too.
+
+greetings from Vienna!
+
+### Steps to reproduce
+
+send these to an empty Manticore; the last one crashes it. I tested this with the same filter in a temporary instance.
+
+CREATE TABLE t (title text);
+INSERT INTO t (id, title) VALUES (1, 'hello world');
+FLUSH RAMCHUNK t;
+SHOW TABLE t STATUS;
+Log output: sig=31 … syscall=27, and in coredumpctl info: #0 mincore, #1 CSphIndex_VLN::GetStatus
+Fix: add "mincore" to the list, as [#468763](https://github.com/NixOS/nixpkgs/pull/468763) did for VictoriaMetrics.
+Maintainer: onny
+System metadata: the output of nix-shell -p nix-info --run "nix-info -m"
+
+### Expected behaviour
+
+no crash ;-)
+
+### Screenshots
+
+_No response_
+
+### Relevant log output
+
+```console
+
+```
+
+### Additional context
+
+_No response_
+
+### System metadata
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.18.70, NixOS, 26.11 (Zokor), 26.11.3996.02a9f7a576ed`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.35.6`
+ - channels(root): `"home-manager-26.11.tar.gz, nixos-26.11"`
+ - nixpkgs: `/nix/store/f278imdr0bg9hm2v24yzpimi8frrkq0z-nixos-26.11/nixos`
+
+
+### Notify maintainers
+
+@onny
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%220.kind%3A+bug%22+label%3A%226.topic%3A+nixos%22). 
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+- [x] I assert that I have read the [automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy) and that this issue report complies with it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/609912
