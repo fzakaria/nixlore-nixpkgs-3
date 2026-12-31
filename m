@@ -1,55 +1,41 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] python3Packages.aiocoap: 0.4.17 -> 0.4.18
-Date: Thu, 31 Dec 2026 15:08:55 +0000
-Message-ID: <609862.patch.08c0c340b3b9@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] python3Packages.pynetdicom: set to flit-core_3
+Date: Thu, 31 Dec 2026 15:08:56 +0000
+Message-ID: <609862.patch.10944e6817a7@nixpkgs.nixlore.dev>
 In-Reply-To: <609862@nixpkgs.nixlore.dev>
 References: <609862@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609862/commits/08c0c340b3b9a5c417717c7fe831f07702fce61e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609862/commits/10944e6817a7b0222d8bc7d51695cc06ee1c14b6
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261231150855.EMRkkSMqNVDhNtcoKESYErvmE-yESRhneKBlkNGmsoA@z>
+Message-ID: <20261231150856.I0netsHLZXxzi5bVSzTUOb2iOlMavMv7L_UNBgiEmwU@z>
 
-Changelog: https://github.com/chrysn/aiocoap/releases/tag/0.4.18
 ---
- pkgs/development/python-modules/aiocoap/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ pkgs/development/python-modules/pynetdicom/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/aiocoap/default.nix b/pkgs/development/python-modules/aiocoap/default.nix
-index e97a1ac33322..f698483b8922 100644
---- a/pkgs/development/python-modules/aiocoap/default.nix
-+++ b/pkgs/development/python-modules/aiocoap/default.nix
-@@ -8,26 +8,26 @@
+diff --git a/pkgs/development/python-modules/pynetdicom/default.nix b/pkgs/development/python-modules/pynetdicom/default.nix
+index 6dd5452689a0..75717c0fcd7b 100644
+--- a/pkgs/development/python-modules/pynetdicom/default.nix
++++ b/pkgs/development/python-modules/pynetdicom/default.nix
+@@ -2,7 +2,7 @@
+   lib,
+   buildPythonPackage,
    fetchFromGitHub,
-   filelock,
-   ge25519,
-+  hatchling,
-   pygments,
+-  flit-core,
++  flit-core_3,
+   pydicom,
+   pyfakefs,
    pytestCheckHook,
--  setuptools,
-   termcolor,
-   websockets,
- }:
- 
- buildPythonPackage (finalAttrs: {
-   pname = "aiocoap";
--  version = "0.4.17";
-+  version = "0.4.18";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "chrysn";
-     repo = "aiocoap";
-     tag = finalAttrs.version;
--    hash = "sha256-l9MChfvBTJn/ABTqrw4i+YUNGJnDZmOJS/kumImaa/s=";
-+    hash = "sha256-mPUz+umZDkWrovPD+TFZeK4cpE7DNfsmA64ijTP5wNs=";
+@@ -21,7 +21,7 @@ buildPythonPackage rec {
+     hash = "sha256-4LISckHH+fVBmPcBr8rM62E6r3IkKAgdUneVHyc5Vm8=";
    };
  
--  build-system = [ setuptools ];
-+  build-system = [ hatchling ];
+-  build-system = [ flit-core ];
++  build-system = [ flit-core_3 ];
  
-   optional-dependencies = {
-     oscore = [
+   dependencies = [ pydicom ];
+ 
