@@ -1,27 +1,19 @@
-From: "Guelakais" <Guelakais@users.noreply.github.com>
+From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] scroll: init at 1.12.22
-Date: Thu, 31 Dec 2026 10:53:24 +0000
-Message-ID: <544657.rc5108470159@nixpkgs.nixlore.dev>
-In-Reply-To: <544657.rc5102598961@nixpkgs.nixlore.dev>
-References: <544657@nixpkgs.nixlore.dev> <544657.rc5102598961@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] yq: 3.4.3 -> 4.4.5
+Date: Thu, 31 Dec 2026 10:39:07 +0000
+Message-ID: <609777.r6573179412@nixpkgs.nixlore.dev>
+In-Reply-To: <609777@nixpkgs.nixlore.dev>
+References: <609777@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544657#discussion_r5108470159
-X-GitHub-Login: Guelakais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609777#pullrequestreview-6573179412
+X-GitHub-Login: nixpkgs-branch-check
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261231103907.hJ5sDQ-2VwkipHDYC5Qc3O1VKU4P3lKeA2XSeXdI8uM@z>
 
-> diff --git a/pkgs/by-name/sc/scroll/package.nix b/pkgs/by-name/sc/scroll/package.nix
-> @@ -0,0 +1,30 @@
-> [...]
-> +    enableXWayland
-> +    dbusSupport
-> +    ;
-> +}).overrideAttrs
-> +  {
-> +    __structuredAttrs = true;
-> +    strictDeps = true;
-> +  }
-
-Because I reviewed your entire pull request? As far as I’m concerned, we can leave the `scroll` package as you’ve structured it for now. To be fair, I hadn’t encountered this specific scenario before. I think your reasoning on this point is valid—I’m always open to being persuaded if the arguments are sound, and in this case, they are. My mistake. Is this an acceptable compromise for the time being?
+The PR's base branch is set to `master`, and this PR causes 738 rebuilds.
+Please consider whether this PR causes a mass rebuild according to [our conventions](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions).
+If it does cause a mass rebuild, please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging`).
+If it does not cause a mass rebuild, this message can be ignored.
