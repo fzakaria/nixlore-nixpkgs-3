@@ -1,19 +1,17 @@
 From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.pylibmc: 1.6.3 -> 1.8.0
-Date: Thu, 31 Dec 2026 03:41:53 +0000
-Message-ID: <609700@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] python3Packages.pystemmer: 3.1.0 -> 3.2.1
+Date: Thu, 31 Dec 2026 06:30:55 +0000
+Message-ID: <609717@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609700
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609717
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261231034153.ihBidCc1LlXp8m2yUUmD4xvgbqEcuSKXM8V6qIv1I7E@z>
+Message-ID: <20261231063055.1aBpEwMe9ibyj_-O7Y-JXGImyxqALRwZk-UBq-RWFME@z>
 
-Diff: https://github.com/lericson/pylibmc/compare/1.6.3...1.8.0
-
-Changelog: https://github.com/lericson/pylibmc/releases/tag/1.8.0
+Diff: https://github.com/snowballstem/pystemmer/compare/v3.1.0...v3.2.1
 
 ## Things done
 
@@ -50,5 +48,5 @@ Changelog: https://github.com/lericson/pylibmc/releases/tag/1.8.0
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/609700
+GitHub: https://github.com/NixOS/nixpkgs/pull/609717
 base-commit: 2db26c53ecdcdef0168728a981e1b8f938f0c9d4
