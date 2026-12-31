@@ -1,51 +1,42 @@
-From: "keenanweaver" <keenanweaver@users.noreply.github.com>
+From: "Keenan Weaver" <keenanweaver@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] innoextract: 1.14.0 -> 1.15.0
-Date: Thu, 31 Dec 2026 13:30:08 +0000
-Message-ID: <609834@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] innoextract: 1.14.0 -> 1.15.0
+Date: Thu, 31 Dec 2026 13:30:09 +0000
+Message-ID: <609834.patch.778a17f248e7@nixpkgs.nixlore.dev>
+In-Reply-To: <609834@nixpkgs.nixlore.dev>
+References: <609834@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609834
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609834/commits/778a17f248e709ae692fdca4384d9eff101d56a1
 X-GitHub-Login: keenanweaver
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: <https://github.com/crazy-max/innoextract/releases/tag/v1.15.0>
-Diff: <https://github.com/crazy-max/innoextract/compare/v1.14.0...v1.15.0>
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+Changelog: https://github.com/crazy-max/innoextract/releases/tag/v1.15.0
+Diff: https://github.com/crazy-max/innoextract/compare/v1.14.0...v1.15.0
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/609834
-base-commit: b512f4b29e46be295b43e30aab7152b4ea0539a0
+ pkgs/by-name/in/innoextract/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/in/innoextract/package.nix b/pkgs/by-name/in/innoextract/package.nix
+index 9300ccba0685..cfb79e365abb 100644
+--- a/pkgs/by-name/in/innoextract/package.nix
++++ b/pkgs/by-name/in/innoextract/package.nix
+@@ -13,7 +13,7 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "innoextract";
+-  version = "1.14.0";
++  version = "1.15.0";
+ 
+   __structuredAttrs = true;
+   strictDeps = true;
+@@ -22,7 +22,7 @@ stdenv.mkDerivation (finalAttrs: {
+     owner = "crazy-max";
+     repo = "innoextract";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-4HJHZ+EkYx9qOH3RsLwv91zw+S2nJZRmqaVTTU3dCHQ=";
++    hash = "sha256-R1U7FRZHe5YfDjKy6oHFFsmHdkKToaAIeKP9ElNNaE4=";
+   };
+ 
+   postPatch = ''
