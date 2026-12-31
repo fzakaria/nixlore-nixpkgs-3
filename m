@@ -1,15 +1,15 @@
-From: "phanirithvij" <phanirithvij@users.noreply.github.com>
+From: "otavio" <otavio@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] greenlight: 3.9.3 -> 3.9.5
-Date: Thu, 31 Dec 2026 11:37:39 +0000
-Message-ID: <609794.patch.2d491cf9b561@nixpkgs.nixlore.dev>
-In-Reply-To: <609794@nixpkgs.nixlore.dev>
-References: <609794@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] renode: add aarch64-darwin support
+Date: Thu, 31 Dec 2026 11:37:41 +0000
+Message-ID: <600942.c8252886893@nixpkgs.nixlore.dev>
+In-Reply-To: <600942@nixpkgs.nixlore.dev>
+References: <600942@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609794/commits/2d491cf9b56179057ab36d7df564cd8f84ca928a
-X-GitHub-Login: phanirithvij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600942#issuecomment-8252886893
+X-GitHub-Login: otavio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 2d491cf9b56179057ab36d7df564cd8f84ca928a is not available, so this message has no patch.]
+@thiagokokada this is approved by the maintainer and CI is green. Could you merge it? Thanks!
