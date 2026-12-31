@@ -1,31 +1,16 @@
 From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 000/100] staging-next 2026-12-31
-Date: Thu, 31 Dec 2026 11:24:18 +0000
-Message-ID: <609787@nixpkgs.nixlore.dev>
+Subject: [PATCH 001/100] python3Packages.redis: 8.2.0 -> 8.2.1 (#607393)
+Date: Thu, 31 Dec 2026 11:24:19 +0000
+Message-ID: <609787.patch.551145e2ea8d@nixpkgs.nixlore.dev>
+In-Reply-To: <609787@nixpkgs.nixlore.dev>
+References: <609787@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609787
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609787/commits/551145e2ea8d3520f03fe122c9253d129a32b210
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261231112418.YEhX5LLY82gQbeZCUBhVpMIet3GOTr11gFrFBewwuPs@z>
+Message-ID: <20261231112419.teMi2z6JhfBx-dh_8yIW7Gkb-k9BnVbvRuwxixUGyto@z>
 
-##### Helpful links
-
-- workflow docs: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#staging
-- important jobs:
-  https://hydra.nixos.org/job/nixpkgs/staging-next/tested#tabs-constituents
-  https://hydra.nixos.org/job/nixos/staging-next-small/tested
-- jobsets:
-  https://hydra.nixos.org/jobset/nixpkgs/staging-next
-  https://hydra.nixos.org/jobset/nixos/staging-next-small
-- nix-review reports: https://malob.github.io/nix-review-tools-reports/
-- previous staging-next: https://github.com/NixOS/nixpkgs/pull/601400
-
-##### Important breakages
-_nothing so far :-)_
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/609787
-base-commit: 399fe8a5b4563c296e733c71950719f5144aeb74
+[nixlore: commit 551145e2ea8d3520f03fe122c9253d129a32b210 is a merge and has no patch of its own.]
