@@ -1,28 +1,15 @@
-From: "ambroisie" <ambroisie@users.noreply.github.com>
+From: "me-and" <me-and@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] unpackerr: 0.16.1 -> 1.1.1, nixos/unpackerr: configure via environment variables
-Date: Thu, 31 Dec 2026 19:31:16 +0000
-Message-ID: <581672.rc5112167302@nixpkgs.nixlore.dev>
-In-Reply-To: <581672.rc5109986054@nixpkgs.nixlore.dev>
-References: <581672@nixpkgs.nixlore.dev> <581672.rc5109986054@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: prusa-slicer
+Date: Thu, 31 Dec 2026 19:51:34 +0000
+Message-ID: <341632.c8263975515@nixpkgs.nixlore.dev>
+In-Reply-To: <341632@nixpkgs.nixlore.dev>
+References: <341632@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581672#discussion_r5112167302
-X-GitHub-Login: ambroisie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/341632#issuecomment-8263975515
+X-GitHub-Login: me-and
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261231193116.SY4Cs5PAVtq55vWLgE7p_ezMwcRjSYAI5oiQNG18cTE@z>
 
-> diff --git a/nixos/modules/services/misc/unpackerr.nix b/nixos/modules/services/misc/unpackerr.nix
-> @@ -1,102 +1,183 @@
-> [...]
->      };
->    };
->  
->    config = mkIf cfg.enable {
-> -    # Upstream service: https://github.com/Unpackerr/unpackerr/blob/main/init/systemd/unpackerr.service
->      systemd = {
-> +      mounts =
-> +        optional (cfg.dataDir != "/var/lib/unpackerr") {
-
-I'd say remove complexity unless someone asks for it.
+I think the original problem here must have been fixed long ago for it to have broken again, and the latest issue should have been fixed by #607502. If folk are still seeing issues, I'd like to see a new bug report with enough detail that folk can look into it.
