@@ -1,16 +1,16 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] unicode: fix build by renaming from unicode-paracode
-Date: Tue, 29 Dec 2026 21:14:36 +0000
-Message-ID: <609031.c8200092372@nixpkgs.nixlore.dev>
-In-Reply-To: <609031@nixpkgs.nixlore.dev>
-References: <609031@nixpkgs.nixlore.dev>
+Subject: [PATCH 001/100] nixos/systemd: load udev/userdb config from credentials (#605927)
+Date: Thu, 31 Dec 2026 11:24:19 +0000
+Message-ID: <609787.patch.df9c55a0f6f4@nixpkgs.nixlore.dev>
+In-Reply-To: <609787@nixpkgs.nixlore.dev>
+References: <609787@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609031#issuecomment-8200092372
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609787/commits/df9c55a0f6f430f6e7780cf556834bca88bd6d9a
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261229211436.2Ifou2qzrULypuEwaKhufiS1AKfdD0ppOlKvPjHKvsE@z>
+Message-ID: <20261231112419.bespr2Q-2DBztYpuUtHXcOJJjTJfdisr0Zuz7AzNnbM@z>
 
-wxwidgets change LGTM
+[nixlore: commit df9c55a0f6f430f6e7780cf556834bca88bd6d9a is a merge and has no patch of its own.]
