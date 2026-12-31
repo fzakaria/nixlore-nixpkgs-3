@@ -1,30 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] librelane: 3.0.17 -> 3.1.1
-Date: Thu, 31 Dec 2026 11:06:27 +0000
-Message-ID: <609431.rc5108566679@nixpkgs.nixlore.dev>
-In-Reply-To: <609431.patch.981992c3e8ce@nixpkgs.nixlore.dev>
-References: <609431@nixpkgs.nixlore.dev> <609431.patch.981992c3e8ce@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gogup: 1.11.0 -> 1.12.3
+Date: Thu, 31 Dec 2026 11:06:30 +0000
+Message-ID: <601284.merged.1798715190@nixpkgs.nixlore.dev>
+In-Reply-To: <601284@nixpkgs.nixlore.dev>
+References: <601284@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609431#discussion_r5108566679
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601284
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/minitcl/default.nix b/pkgs/development/python-modules/minitcl/default.nix
-> @@ -0,0 +1,46 @@
-> [...]
-> +  # test the installed module, which has the compiled extension
-> +  preCheck = "rm -r minitcl";
-> +
-> +  pythonImportsCheck = [ "minitcl" ];
-> +
-> +  meta = {
-> +    description = "Minimal Python bindings to the Tcl interpreter";
-> +    homepage = "https://github.com/librelane/minitcl-python";
-
-```suggestion
-    homepage = "https://github.com/librelane/minitcl-python";
-    changelog = "https://github.com/librelane/minitcl-python/releases/tag/${finalAttrs.src.tag}";
-```
+Merged into master as 6e76f9123b64c83baeb9c4fcfd1e460a5acc5f5b.
