@@ -1,37 +1,19 @@
-From: "Ashish SHUKLA" <ashish.is@lostca.se>
+From: "Hythera" <Hythera@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] weechat: 4.10.6 -> 4.10.7
-Date: Thu, 31 Dec 2026 13:46:23 +0000
-Message-ID: <609837.patch.c62f7307fcf2@nixpkgs.nixlore.dev>
-In-Reply-To: <609837@nixpkgs.nixlore.dev>
-References: <609837@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.11] nixos/xdg: remove trailing slash from basedir default values
+Date: Thu, 31 Dec 2026 13:46:39 +0000
+Message-ID: <599555.r6574697322@nixpkgs.nixlore.dev>
+In-Reply-To: <599555@nixpkgs.nixlore.dev>
+References: <599555@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609837/commits/c62f7307fcf2ffddf552d4ca57dfa0a80aecc52d
-X-GitHub-Login: wahjava
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599555#pullrequestreview-6574697322
+X-GitHub-Login: Hythera
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes: https://github.com/weechat/weechat/releases/tag/v4.10.7
----
- pkgs/applications/networking/irc/weechat/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/applications/networking/irc/weechat/default.nix b/pkgs/applications/networking/irc/weechat/default.nix
-index 5dd894a41e36..11b8a891a136 100644
---- a/pkgs/applications/networking/irc/weechat/default.nix
-+++ b/pkgs/applications/networking/irc/weechat/default.nix
-@@ -106,11 +106,11 @@ assert lib.all (p: p.enabled -> !(builtins.elem null p.buildInputs)) plugins;
- 
- stdenv.mkDerivation rec {
-   pname = "weechat";
--  version = "4.10.6";
-+  version = "4.10.7";
- 
-   src = fetchurl {
-     url = "https://weechat.org/files/src/weechat-${version}.tar.xz";
--    hash = "sha256-kUJjeS5mklLgwL4PTWcaGCk078K+SrcVduWtdTy8Sgk=";
-+    hash = "sha256-d3RizUb+DPIu6a9gqUOhnsmFWy83wk5dbaZ3aSJRA7Y=";
-   };
- 
-   patches = [
+Seems OK.
+
+Reviewed-by: Hythera <Hythera@users.noreply.github.com>
