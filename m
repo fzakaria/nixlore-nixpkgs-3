@@ -1,26 +1,40 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] linuxPackages.msi-ec: 0-unstable-2026-08-02 -> 0-unstable-2026-12-15
-Date: Thu, 31 Dec 2026 15:30:22 +0000
-Message-ID: <609733.r6575774951@nixpkgs.nixlore.dev>
-In-Reply-To: <609733@nixpkgs.nixlore.dev>
-References: <609733@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.aiocoap: 0.4.17 -> 0.4.18
+Date: Thu, 31 Dec 2026 15:30:49 +0000
+Message-ID: <609862.c8258201952@nixpkgs.nixlore.dev>
+In-Reply-To: <609862@nixpkgs.nixlore.dev>
+References: <609862@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609733#pullrequestreview-6575774951
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609862#issuecomment-8258201952
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for contributing to the documentation.
+## `nixpkgs-review` result
 
-Follow the [documentation style guide](https://github.com/NixOS/nixpkgs/blob/master/doc/styleguide.md), especially:
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-- Show, don’t tell. Start with a minimal working example. Explain after the code.
-- Avoid meta-commentary. Don’t write "This section explains how to…".
-- Use present tense, imperative mood, and active voice. For example: "Run the command," not "The user should run the following command."
-- Avoid vague references like "this" when the referent is unclear. Write "This command creates a folder," not "This will create a folder."
-- Be direct. Avoid "should", "might", "typically", and "usually".
-- Cut filler words like "simply", "just", "easily", and "basically". Use "to" instead of "in order to".
+Command: `nixpkgs-review pr 609862`
+Commit: `08c0c340b3b9a5c417717c7fe831f07702fce61e`
 
-For larger changes, such as adding or removing whole sections, ask the NixOS documentation team for review.
+---
+### `x86_64-linux`
+
+  ❌ 1 package failed to build:
+
+- expliot
+
+  ✅ 10 packages built:
+
+- python314Packages.aiocoap
+- python314Packages.aioairctrl
+- python315Packages.aiocoap
+- python315Packages.aioairctrl
+- python314Packages.pytradfri
+- python315Packages.pytradfri
+- python314Packages.aiohomekit
+- home-assistant-custom-components.philips_airpurifier_coap
+- tests.home-assistant-components.tradfri
+- tests.home-assistant-components.homekit_controller
