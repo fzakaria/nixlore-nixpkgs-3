@@ -1,50 +1,15 @@
-From: "phanirithvij" <phanirithvij2000@gmail.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] awsebcli: fix build
-Date: Thu, 31 Dec 2026 14:55:54 +0000
-Message-ID: <609852.patch.337bb4711689@nixpkgs.nixlore.dev>
-In-Reply-To: <609852@nixpkgs.nixlore.dev>
-References: <609852@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.11] collision: 3.14.0 -> 3.14.1
+Date: Thu, 31 Dec 2026 15:07:29 +0000
+Message-ID: <609191.merged.1798729649@nixpkgs.nixlore.dev>
+In-Reply-To: <609191@nixpkgs.nixlore.dev>
+References: <609191@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609852/commits/337bb4711689a4b22e4044afb4d88773583d48c6
-X-GitHub-Login: phanirithvij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609191
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: phanirithvij <phanirithvij2000@gmail.com>
----
- pkgs/by-name/aw/awsebcli/package.nix | 4 ++++
- 1 file changed, 4 insertions(+)
-
-diff --git a/pkgs/by-name/aw/awsebcli/package.nix b/pkgs/by-name/aw/awsebcli/package.nix
-index 7557834b8fa7..b807ed5f11a7 100644
---- a/pkgs/by-name/aw/awsebcli/package.nix
-+++ b/pkgs/by-name/aw/awsebcli/package.nix
-@@ -18,8 +18,10 @@ let
-           hash = "sha256-NC4n21SmYW3RiS7QuzWXoifO4z3C2FVgQm3xf8qQcFg=";
-         };
-         patches = [ ];
-+        postPatch = "";
-         build-system = old.build-system or [ ] ++ (with python.pkgs; [ setuptools ]);
-         doCheck = false;
-+        meta.changelog = "";
-       });
-     };
-   };
-@@ -45,6 +47,7 @@ python.pkgs.buildPythonApplication (finalAttrs: {
-     "pathspec"
-     "packaging"
-     "PyYAML"
-+    "python-dateutil"
-     "six"
-     "termcolor"
-     "urllib3"
-@@ -63,6 +66,7 @@ python.pkgs.buildPythonApplication (finalAttrs: {
-     requests
-     semantic-version
-     setuptools
-+    six
-     tabulate
-     termcolor
-     wcwidth
+Merged into release-26.11 as 5fb460035b00c44ec4d0c170d1ede390dad33ef5.
