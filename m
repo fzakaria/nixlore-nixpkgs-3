@@ -1,39 +1,80 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Sigmanificient" <edhyjox@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/74] python3Packages.prometheus-fastapi-instrumentator: 8.1.0 -> 8.1.1
-Date: Thu, 31 Dec 2026 04:00:01 +0000
-Message-ID: <609704.patch.4fcb361b4b3b@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/74] python3Packages.pysingleton: drop
+Date: Thu, 31 Dec 2026 04:00:02 +0000
+Message-ID: <609704.patch.7241e8d388c4@nixpkgs.nixlore.dev>
 In-Reply-To: <609704@nixpkgs.nixlore.dev>
 References: <609704@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609704/commits/4fcb361b4b3bb0842862ec7b9917cd6e7e2f0ebd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609704/commits/7241e8d388c4889a36d9d9887fd1fbfa16b6ac07
 X-GitHub-Login: evanwporter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../prometheus-fastapi-instrumentator/default.nix             | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../python-modules/pysingleton/default.nix    | 28 -------------------
+ pkgs/top-level/python-aliases.nix             |  1 +
+ pkgs/top-level/python-packages.nix            |  2 --
+ 3 files changed, 1 insertion(+), 30 deletions(-)
+ delete mode 100644 pkgs/development/python-modules/pysingleton/default.nix
 
-diff --git a/pkgs/development/python-modules/prometheus-fastapi-instrumentator/default.nix b/pkgs/development/python-modules/prometheus-fastapi-instrumentator/default.nix
-index 96d547d74173..54110805458f 100644
---- a/pkgs/development/python-modules/prometheus-fastapi-instrumentator/default.nix
-+++ b/pkgs/development/python-modules/prometheus-fastapi-instrumentator/default.nix
-@@ -22,14 +22,14 @@
+diff --git a/pkgs/development/python-modules/pysingleton/default.nix b/pkgs/development/python-modules/pysingleton/default.nix
+deleted file mode 100644
+index 89dcc13af04d..000000000000
+--- a/pkgs/development/python-modules/pysingleton/default.nix
++++ /dev/null
+@@ -1,28 +0,0 @@
+-{
+-  lib,
+-  buildPythonPackage,
+-  fetchPypi,
+-}:
+-
+-buildPythonPackage rec {
+-  pname = "pysingleton";
+-  version = "0.2.1";
+-  format = "setuptools";
+-
+-  src = fetchPypi {
+-    inherit pname version;
+-    hash = "sha256-V3bnpLoLqyZwnaYE9OZIxYFDhf7zQBByPbPaDUGw28w=";
+-  };
+-
+-  pythonImportsCheck = [ "singleton" ];
+-
+-  # No tests in the Pypi package.
+-  doCheck = false;
+-
+-  meta = {
+-    description = "Provides a decorator to create thread-safe singleton classes";
+-    homepage = "https://github.com/timofurrer/pysingleton";
+-    license = lib.licenses.mit;
+-    maintainers = with lib.maintainers; [ kalbasit ];
+-  };
+-}
+diff --git a/pkgs/top-level/python-aliases.nix b/pkgs/top-level/python-aliases.nix
+index cbea43fce52a..2a44de111ae2 100644
+--- a/pkgs/top-level/python-aliases.nix
++++ b/pkgs/top-level/python-aliases.nix
+@@ -656,6 +656,7 @@ mapAliases {
+   pyside6-fluent-widgets = throw "pyside6-fluent-widgets has been removed, since it is unmaintained"; # added 2025-08-20
+   pysidesix-frameless-window = throw "pysidesix-frameless-window has been removed, since it is unmaintained"; # added 2025-08-20
+   pysigma-pipeline-crowdstrike = pysigma-backend-crowdstrike; # added 2026-08-17
++  pysingleton = throw "'pysingleton' has been removed has it was abandonned"; # Added 2026-07-19
+   pysmart-smartx = throw "'pysmart-smartx' has been renamed to/replaced by 'pysmart'"; # Converted to throw 2025-10-29
+   pysmartapp = throw "'pysmartapp' has been removed since it is deprecated and archived upstream."; # Added 2026-06-03
+   pySmartDL = throw "'pySmartDL' has been renamed to/replaced by 'pysmartdl'"; # Converted to throw 2025-10-29
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 7cf933c96562..b2507c792ae8 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -16688,8 +16688,6 @@ self: super: with self; {
  
- buildPythonPackage (finalAttrs: {
-   pname = "prometheus-fastapi-instrumentator";
--  version = "8.1.0";
-+  version = "8.1.1";
-   pyproject = true;
+   pysindy = callPackage ../development/python-modules/pysindy { };
  
-   src = fetchFromGitHub {
-     owner = "trallnag";
-     repo = "prometheus-fastapi-instrumentator";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-oSP0KH5niST0MICTxVyAdZmH08RTx3cgXQrOT83qBsM=";
-+    hash = "sha256-b18YfUP/aPrpg5fT5/OEp5cVQQwT7UZm0AXT5AeAyeY=";
-   };
+-  pysingleton = callPackage ../development/python-modules/pysingleton { };
+-
+   pyskyqhub = callPackage ../development/python-modules/pyskyqhub { };
  
-   build-system = [
+   pyskyqremote = callPackage ../development/python-modules/pyskyqremote { };
