@@ -1,31 +1,35 @@
-From: "nulvox" <38874956+nulvox@users.noreply.github.com>
+From: "nulvox" <nulvox@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] doc: document msi-ec fan speed reporting change
-Date: Thu, 31 Dec 2026 07:32:04 +0000
-Message-ID: <609733.patch.cbf8a41b50cf@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] linuxPackages.msi-ec: 0-unstable-2026-08-02 -> 0-unstable-2026-12-15
+Date: Thu, 31 Dec 2026 07:55:43 +0000
+Message-ID: <609733.c8248161209@nixpkgs.nixlore.dev>
 In-Reply-To: <609733@nixpkgs.nixlore.dev>
 References: <609733@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609733/commits/cbf8a41b50cfd6af3d6f627b199cd0f598b55023
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609733#issuecomment-8248161209
 X-GitHub-Login: nulvox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261231075543.K8vv7NpUX1WNEPXm8AJFqgCIs3R5umEvXScDsrmx5Ic@z>
+
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 609733`
+Commit: `42f2755978cb814393403f1e08d29b10981a8007`
 
 ---
- doc/release-notes/rl-2705.section.md | 2 ++
- 1 file changed, 2 insertions(+)
+### `x86_64-linux`
 
-diff --git a/doc/release-notes/rl-2705.section.md b/doc/release-notes/rl-2705.section.md
-index 6089ab7701dc..bc204cbb6dd7 100644
---- a/doc/release-notes/rl-2705.section.md
-+++ b/doc/release-notes/rl-2705.section.md
-@@ -154,6 +154,8 @@
- 
- - `renode-bin` and `renode-unstable-bin` have been removed. Use `renode` and `renode-unstable`, which are built from source and also support `aarch64-linux`. The old names are deprecated aliases.
- 
-+- `msi-ec` now exposes an estimated RPM value rather than a raw EC reference value reading in sysfs. 
-+
- ## Nixpkgs Library {#sec-nixpkgs-release-27.05-lib}
- 
- <!-- To avoid merge conflicts, consider adding your item at an arbitrary place in the list instead. -->
+  ✅ 8 packages built:
+
+- linuxKernel.packages.linux_6_12.msi-ec
+- linuxKernel.packages.linux_7_3.msi-ec
+- linuxPackages_latest.msi-ec (linuxKernel.packages.linux_7_4.msi-ec)
+- linuxPackages_xanmod.msi-ec (linuxKernel.packages.linux_xanmod.msi-ec)
+- linuxPackages_xanmod_latest.msi-ec (linuxKernel.packages.linux_xanmod_latest.msi-ec, linuxPackages_xanmod_stable.msi-ec)
+- linuxPackages_zen.msi-ec (linuxKernel.packages.linux_zen.msi-ec)
+- linuxPackages.msi-ec (linuxKernel.packages.linux_6_18.msi-ec)
+- linuxKernel.packages.linux_6_6.msi-ec
