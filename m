@@ -1,60 +1,44 @@
-From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_1/1]_ocamlPackages.posix:_4.0.2_=E2=86=92_4.1.0?=
-Date: Wed, 30 Dec 2026 22:31:37 +0000
-Message-ID: <609592.patch.db3487a429dd@nixpkgs.nixlore.dev>
-In-Reply-To: <609592@nixpkgs.nixlore.dev>
-References: <609592@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] xsystem4: 1.0.0-unstable-2026-12-17 -> 1.0.0-unstable-2026-12-22
+Date: Thu, 31 Dec 2026 00:23:27 +0000
+Message-ID: <609633.patch.2d57cf12fc39@nixpkgs.nixlore.dev>
+In-Reply-To: <609633@nixpkgs.nixlore.dev>
+References: <609633@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609592/commits/db3487a429dd83a0bdd49d2626a2bfa659092610
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609633/commits/2d57cf12fc3916d178f0aa506d3e62cefb13dfcf
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261231002327.0jBbi7JqWdPk4ELBqnEFdG89ceKnL0jeCk93XmEgDwg@z>
 
 ---
- pkgs/development/ocaml-modules/posix/base.nix   | 4 ++--
- pkgs/development/ocaml-modules/posix/socket.nix | 3 ---
- 2 files changed, 2 insertions(+), 5 deletions(-)
+ pkgs/by-name/xs/xsystem4/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/ocaml-modules/posix/base.nix b/pkgs/development/ocaml-modules/posix/base.nix
-index 2b36a96f08f8..1198f4f4609a 100644
---- a/pkgs/development/ocaml-modules/posix/base.nix
-+++ b/pkgs/development/ocaml-modules/posix/base.nix
-@@ -8,13 +8,13 @@
+diff --git a/pkgs/by-name/xs/xsystem4/package.nix b/pkgs/by-name/xs/xsystem4/package.nix
+index 716ace751123..f31b5d3fb787 100644
+--- a/pkgs/by-name/xs/xsystem4/package.nix
++++ b/pkgs/by-name/xs/xsystem4/package.nix
+@@ -27,7 +27,7 @@
  
- buildDunePackage (finalAttrs: {
-   pname = "posix-base";
--  version = "4.0.2";
-+  version = "4.1.0";
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "xsystem4";
+-  version = "1.0.0-unstable-2026-12-17";
++  version = "1.0.0-unstable-2026-12-22";
  
+   __structuredAttrs = true;
+   strictDeps = true;
+@@ -35,9 +35,9 @@ stdenv.mkDerivation (finalAttrs: {
    src = fetchFromGitHub {
-     owner = "savonet";
-     repo = "ocaml-posix";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-nBSIuz4WEnESlECdKujEcSxFOcSBFxW1zo7J/lT/lCY=";
-+    hash = "sha256-07j7qTTxhWQQ7UxNmvG4ugtu+U3UQChAE/yM1sGqyAw=";
+     owner = "nunuhara";
+     repo = "xsystem4";
+-    rev = "65427de689f7df33538abe172b453dd1874a3851";
++    rev = "5d7336a6eee927b63833bbba4c40316360238f35";
+     fetchSubmodules = true;
+-    hash = "sha256-Ab3qxWjzu2H2/eZLqJTP2QW9HfLxA55iMwwyhKMOvfY=";
++    hash = "sha256-3ihpChAMRebhU1M72+/f6ryOkfkHGQPaOWnq7N97Anw=";
    };
  
-   propagatedBuildInputs = [
-diff --git a/pkgs/development/ocaml-modules/posix/socket.nix b/pkgs/development/ocaml-modules/posix/socket.nix
-index f7b5fb473b02..d5487c39b63e 100644
---- a/pkgs/development/ocaml-modules/posix/socket.nix
-+++ b/pkgs/development/ocaml-modules/posix/socket.nix
-@@ -1,7 +1,6 @@
- {
-   buildDunePackage,
-   posix-base,
--  dune-configurator,
- }:
- 
- buildDunePackage {
-@@ -11,8 +10,6 @@ buildDunePackage {
- 
-   minimalOCamlVersion = "4.12";
- 
--  buildInputs = [ dune-configurator ];
--
-   propagatedBuildInputs = [ posix-base ];
- 
-   doCheck = true;
+   postPatch = ''
