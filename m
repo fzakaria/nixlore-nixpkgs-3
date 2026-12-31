@@ -1,12 +1,12 @@
 From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixos/zcfan: init
-Date: Thu, 31 Dec 2026 16:53:26 +0000
-Message-ID: <433230.c8260160812@nixpkgs.nixlore.dev>
-In-Reply-To: <433230@nixpkgs.nixlore.dev>
-References: <433230@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linuxPackages.zenpower: add clang build fix from upstream PR
+Date: Thu, 31 Dec 2026 16:53:27 +0000
+Message-ID: <595822.c8260161325@nixpkgs.nixlore.dev>
+In-Reply-To: <595822@nixpkgs.nixlore.dev>
+References: <595822@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433230#issuecomment-8260160812
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595822#issuecomment-8260161325
 X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
