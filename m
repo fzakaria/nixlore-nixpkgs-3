@@ -1,17 +1,17 @@
-From: "ninelore" <ninelore@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] systemd: set udev /dev/kvm default mode to 0660
-Date: Thu, 31 Dec 2026 11:23:48 +0000
-Message-ID: <550583.c8252594336@nixpkgs.nixlore.dev>
-In-Reply-To: <550583@nixpkgs.nixlore.dev>
-References: <550583@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] python3Packages.datalad: 1.8.1 -> 1.9.0
+Date: Thu, 31 Dec 2026 11:23:51 +0000
+Message-ID: <609080.c8252595334@nixpkgs.nixlore.dev>
+In-Reply-To: <609080@nixpkgs.nixlore.dev>
+References: <609080@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550583#issuecomment-8252594336
-X-GitHub-Login: ninelore
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609080#issuecomment-8252595334
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sorry for the rebase mess-up, but we're up 2 date now.
+> Now in draft. There are some changes that should carry over to @GaetanLepage's update. (we don't need postFetch, migrate shell integration into a module, etc.)
 
-@GrimmTheShrimp did you have time to take a look yet?
+Mine was merged.
