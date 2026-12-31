@@ -1,16 +1,16 @@
 From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 015/100] Merge master into staging-nixos
-Date: Thu, 31 Dec 2026 11:24:33 +0000
-Message-ID: <609787.patch.a993d998b1f2@nixpkgs.nixlore.dev>
+Subject: [PATCH 016/100] python3Packages.fido2: 2.2.1 -> 2.3.0 (#608311)
+Date: Thu, 31 Dec 2026 11:24:34 +0000
+Message-ID: <609787.patch.16b8cd618fd8@nixpkgs.nixlore.dev>
 In-Reply-To: <609787@nixpkgs.nixlore.dev>
 References: <609787@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609787/commits/a993d998b1f22939aa134b19726178dfa943f165
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609787/commits/16b8cd618fd81cf277a74c93f6278bd44ea6e779
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261231112433.umQvMk4zXS8hBpHg8mEASs10Zz3rRGIouTqfVNcKJ3Y@z>
+Message-ID: <20261231112434.UhkjHO4DGqANYJ0zOE7-syRuM8ib6HrjifPsrCVXAWU@z>
 
-[nixlore: commit a993d998b1f22939aa134b19726178dfa943f165 is a merge and has no patch of its own.]
+[nixlore: commit 16b8cd618fd81cf277a74c93f6278bd44ea6e779 is a merge and has no patch of its own.]
