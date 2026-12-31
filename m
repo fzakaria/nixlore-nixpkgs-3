@@ -1,12 +1,12 @@
 From: "Thomas Gerbet" <thomas@gerbet.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] qt5.qtbase: fix certificate check for IPv6 addresses
-Date: Thu, 31 Dec 2026 17:41:06 +0000
-Message-ID: <609911.patch.2a324e4539c1@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] qt6.qtbase: fix certificate check for IPv6 addresses
+Date: Thu, 31 Dec 2026 17:41:07 +0000
+Message-ID: <609911.patch.9071355b6f0f@nixpkgs.nixlore.dev>
 In-Reply-To: <609911@nixpkgs.nixlore.dev>
 References: <609911@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609911/commits/2a324e4539c174ad3f2491ce72bb23cc5e393990
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609911/commits/9071355b6f0f34a55c888106d9d489f482316966
 X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,38 +17,38 @@ from a trusted CA whose common name is not a valid host name, for example
 "Some Company" or another IPv6 address.
 
 The patch was supplied with the report by Mohammed al-Ramadany and is not
-upstream yet. This was submitted to linux-distros and to a few others
-distros.
+upstream yet. This was submitted to linux-distros and to a few others distros.
 
-OpenBSD ports applied the same fix as reference:
-https://cvsweb.openbsd.org/ports/x11/qt5/qtbase/patches/patch-src_network_ssl_qsslsocket_cpp?rev=1.6
+OpenBSD ports applied the same fix:
+https://cvsweb.openbsd.org/ports/x11/qt6/qtbase/patches/patch-src_network_ssl_qsslsocket_cpp?rev=1.3
 
 Assisted-by: claude:opus (based on the information disclosed in the reporter email)
 ---
- .../libraries/qt-5/5.15/default.nix           |  3 +++
- ...13-qtbase-fix-ipv6-certificate-check.patch | 24 +++++++++++++++++++
- 2 files changed, 27 insertions(+)
- create mode 100644 pkgs/development/libraries/qt-5/5.15/qtbase.patch.d/0013-qtbase-fix-ipv6-certificate-check.patch
+ .../libraries/qt-6/modules/qtbase/default.nix |  4 ++++
+ .../qtbase/fix-ipv6-certificate-check.patch   | 24 +++++++++++++++++++
+ 2 files changed, 28 insertions(+)
+ create mode 100644 pkgs/development/libraries/qt-6/modules/qtbase/fix-ipv6-certificate-check.patch
 
-diff --git a/pkgs/development/libraries/qt-5/5.15/default.nix b/pkgs/development/libraries/qt-5/5.15/default.nix
-index 506527dd2c80..7397ac158ba9 100644
---- a/pkgs/development/libraries/qt-5/5.15/default.nix
-+++ b/pkgs/development/libraries/qt-5/5.15/default.nix
-@@ -52,6 +52,9 @@ let
-         url = "https://salsa.debian.org/qt-kde-team/qt/qtbase/-/raw/6910758e1141f8ea65a8f2359ac30163d65bf6e2/debian/patches/cross_build_mysql.diff";
-         hash = "sha256-tzmmLmMXmeDwRVjdpWekDJvSkrIIlslC12HP7XPcm3E=";
-       })
-+      # Reject certificates issued for another name when connecting to an IPv6 address
-+      # Not upstream yet, remove once the KDE patchset includes a fix
-+      ./qtbase.patch.d/0013-qtbase-fix-ipv6-certificate-check.patch
-       # use appropriate accessors for types made opaque and preserve constness
-       (fetchpatch {
-         name = "openssl4-compat.patch";
-diff --git a/pkgs/development/libraries/qt-5/5.15/qtbase.patch.d/0013-qtbase-fix-ipv6-certificate-check.patch b/pkgs/development/libraries/qt-5/5.15/qtbase.patch.d/0013-qtbase-fix-ipv6-certificate-check.patch
+diff --git a/pkgs/development/libraries/qt-6/modules/qtbase/default.nix b/pkgs/development/libraries/qt-6/modules/qtbase/default.nix
+index 5b4fd650fd78..e5b5a03e992d 100644
+--- a/pkgs/development/libraries/qt-6/modules/qtbase/default.nix
++++ b/pkgs/development/libraries/qt-6/modules/qtbase/default.nix
+@@ -244,6 +244,10 @@ stdenv.mkDerivation {
+     # macdeployqt fixes
+     # FIXME: these should probably be a wrapper
+     ./macdeployqt-fixes.patch
++
++    # Reject certificates issued for another name when connecting to an IPv6 address
++    # Not upstream yet, remove once a Qt release includes a fix
++    ./fix-ipv6-certificate-check.patch
+   ];
+ 
+   postPatch = lib.optionalString stdenv.hostPlatform.isDarwin ''
+diff --git a/pkgs/development/libraries/qt-6/modules/qtbase/fix-ipv6-certificate-check.patch b/pkgs/development/libraries/qt-6/modules/qtbase/fix-ipv6-certificate-check.patch
 new file mode 100644
 index 000000000000..9e84df07bcc9
 --- /dev/null
-+++ b/pkgs/development/libraries/qt-5/5.15/qtbase.patch.d/0013-qtbase-fix-ipv6-certificate-check.patch
++++ b/pkgs/development/libraries/qt-6/modules/qtbase/fix-ipv6-certificate-check.patch
 @@ -0,0 +1,24 @@
 +QSslSocket: do not match certificates when the peer name has no ACE form
 +
