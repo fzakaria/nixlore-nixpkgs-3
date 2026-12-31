@@ -1,32 +1,23 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] librecad: 2.2.1.6 -> 2.2.1.7
-Date: Thu, 31 Dec 2026 07:05:18 +0000
-Message-ID: <607443.c8247158688@nixpkgs.nixlore.dev>
-In-Reply-To: <607443@nixpkgs.nixlore.dev>
-References: <607443@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] valgrind: fix cross compilation
+Date: Thu, 31 Dec 2026 07:07:17 +0000
+Message-ID: <607805.rc5106936856@nixpkgs.nixlore.dev>
+In-Reply-To: <607805.patch.8e0473800e8e@nixpkgs.nixlore.dev>
+References: <607805@nixpkgs.nixlore.dev> <607805.patch.8e0473800e8e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607443#issuecomment-8247158688
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607805#discussion_r5106936856
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/va/valgrind/package.nix b/pkgs/by-name/va/valgrind/package.nix
+> @@ -46,6 +46,15 @@ stdenv.mkDerivation (finalAttrs: {
+>        url = "https://git.yoctoproject.org/poky/plain/meta/recipes-devtools/valgrind/valgrind/use-appropriate-march-mcpu-mfpu-for-ARM-test-apps.patch?id=b7a9250590a16f1bdc8c7b563da428df814d4292";
+>        sha256 = "sha256-sBZzn98Sf/ETFv8ubivgA6Y6fBNcyR8beB3ICDAyAH0=";
+>      })
+> +  ]
+> +  ++ lib.optionals (!lib.systems.equals stdenv.buildPlatform stdenv.hostPlatform) [
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 607443`
-Commit: `cd29c7929093d90ce1b60b55b0cf015856a015e2`
-
----
-### `aarch64-darwin`
-
-  ✅ 6 packages built:
-
-- librecad
-- python314Packages.ezdxf
-- python314Packages.pystrich
-- python315Packages.ezdxf
-- meerk40t
-- openmotor
+Like requested before, apply the patch unconditionally to prevent bitrot.
