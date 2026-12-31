@@ -1,27 +1,34 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "fraggerfox" <fraggerfox@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/13] zitadel: 2.71.7 -> 4.23.2
-Date: Thu, 31 Dec 2026 20:54:23 +0000
-Message-ID: <609953.r6578657967@nixpkgs.nixlore.dev>
+Date: Thu, 31 Dec 2026 21:44:05 +0000
+Message-ID: <609953.c8266156881@nixpkgs.nixlore.dev>
 In-Reply-To: <609953@nixpkgs.nixlore.dev>
 References: <609953@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609953#pullrequestreview-6578657967
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609953#issuecomment-8266156881
+X-GitHub-Login: fraggerfox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261231205423.ipFhy2rWJnJMiJ5f8_62i7AdfFLqyVH5mwSVBdRfr5Y@z>
+Message-ID: <20261231214405.Vta1q2bbORPJVe0dAeaNw5IQ0us_zM7zXVLm2oA6ujw@z>
 
-Thanks for contributing to the documentation.
+## `nixpkgs-review` result
 
-Follow the [documentation style guide](https://github.com/NixOS/nixpkgs/blob/master/doc/styleguide.md), especially:
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-- Show, don’t tell. Start with a minimal working example. Explain after the code.
-- Avoid meta-commentary. Don’t write "This section explains how to…".
-- Use present tense, imperative mood, and active voice. For example: "Run the command," not "The user should run the following command."
-- Avoid vague references like "this" when the referent is unclear. Write "This command creates a folder," not "This will create a folder."
-- Be direct. Avoid "should", "might", "typically", and "usually".
-- Cut filler words like "simply", "just", "easily", and "basically". Use "to" instead of "in order to".
+Command: `nixpkgs-review pr 609953`
+Commit: `1896cc5d6a451de419e28daf127389fdaaf6a2db`
 
-For larger changes, such as adding or removing whole sections, ask the NixOS documentation team for review.
+---
+### `x86_64-linux`
+
+  ⏩ 2 packages blacklisted:
+
+- nixos-install-tools
+- tests.nixos-functions.nixos-test
+
+  ✅ 2 packages built:
+
+- zitadel
+- zitadel-login
