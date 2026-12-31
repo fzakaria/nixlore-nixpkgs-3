@@ -1,35 +1,30 @@
 From: "Fernando Rodrigues" <alpha@sigmasquadron.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/14] xen: patch with XSA-550
-Date: Thu, 31 Dec 2026 14:38:53 +0000
-Message-ID: <609847.patch.817dafeaee68@nixpkgs.nixlore.dev>
+Subject: [PATCH 12/14] xen: patch with XSA-551
+Date: Thu, 31 Dec 2026 14:38:54 +0000
+Message-ID: <609847.patch.a11a530246ab@nixpkgs.nixlore.dev>
 In-Reply-To: <609847@nixpkgs.nixlore.dev>
 References: <609847@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609847/commits/817dafeaee68e07189db13c3a604430dab474a85
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609847/commits/a11a530246abb5bf26104989c710cc663880ebaa
 X-GitHub-Login: SigmaSquadron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-           Xen Security Advisory CVE-2026-142567 / XSA-550
+           Xen Security Advisory CVE-2026-142568 / XSA-551
 
-         x86: Compat XENMEM_increase_reservation can hit BUG()
+     x86/pv: NULL cpu_policy pointer dereference during emulation
 
-Logic in compat_memory_op() takes the guest 32bit data format, converts
-it to the 64bit format to pass to the native do_memory_op() hypercall,
-then converts the results back to the guest's 32bit format.  One check
-it makes is to confirm that no truncation has occurred.
+Xen uses the x86 emulator for various cases when a PV guest hits a
+fault.  Two paths did not set up the input state for the emulator
+correctly, causing the emulator to fall over a NULL pointer.
 
-Usage of the XENMEM_increase_reservation in 32bit HVM or PVH mode can
-hit a stale check inside of Xen.
+A buggy or malicious PV guest can crash Xen, leading to a host DoS.
 
-A buggy or malicious HVM or PVH guest can crash Xen, leading to a host
-DoS.
+https://xenbits.xenproject.org/xsa/advisory-551.html
 
-https://xenbits.xenproject.org/xsa/advisory-550.html
-
-(cherry picked from commit ad02f4533bd463b74a604267557343bd76dfb7a7)
+Not-cherry-picked-because: Separate patch for Xen 4.20. (master is on 4.22)
 
 Signed-off-by: Fernando Rodrigues <alpha@sigmasquadron.net>
 ---
@@ -37,16 +32,16 @@ Signed-off-by: Fernando Rodrigues <alpha@sigmasquadron.net>
  1 file changed, 4 insertions(+)
 
 diff --git a/pkgs/by-name/xe/xen/package.nix b/pkgs/by-name/xe/xen/package.nix
-index 1228016aba92..527e951d414e 100644
+index 527e951d414e..4b85d3c47d56 100644
 --- a/pkgs/by-name/xe/xen/package.nix
 +++ b/pkgs/by-name/xe/xen/package.nix
-@@ -226,6 +226,10 @@ stdenv.mkDerivation (finalAttrs: {
-       url = "https://xenbits.xenproject.org/xsa/xsa549.patch";
-       hash = "sha256-v5/sc0YYkvzMNHq6V8BSGlWkZEsD3w8hJPuNlW4yMpI=";
+@@ -230,6 +230,10 @@ stdenv.mkDerivation (finalAttrs: {
+       url = "https://xenbits.xenproject.org/xsa/xsa550.patch";
+       hash = "sha256-r/MNk4RbQDs86pytTowJ0is0JgJztLz5E7g577WsPt4=";
      })
 +    (fetchpatch {
-+      url = "https://xenbits.xenproject.org/xsa/xsa550.patch";
-+      hash = "sha256-r/MNk4RbQDs86pytTowJ0is0JgJztLz5E7g577WsPt4=";
++      url = "https://xenbits.xenproject.org/xsa/xsa551-4.20.patch";
++      hash = "sha256-PSRJDWNaifGX1xyFdLmdT4e9883uf9zQZCUIn925DEg=";
 +    })
      (fetchpatch {
        url = "https://xenbits.xenproject.org/xsa/xsa542-4.22.patch";
