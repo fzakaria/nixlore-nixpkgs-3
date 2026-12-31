@@ -1,45 +1,33 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "connor-grady" <connor-grady@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] zed-discord-presence: 0.12.0 -> 0.13.1
-Date: Thu, 31 Dec 2026 18:57:11 +0000
-Message-ID: <609924.patch.1329ee4dafab@nixpkgs.nixlore.dev>
-In-Reply-To: <609924@nixpkgs.nixlore.dev>
-References: <609924@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] unpackerr: 0.16.1 -> 1.1.1, nixos/unpackerr: configure via environment variables
+Date: Thu, 31 Dec 2026 18:58:18 +0000
+Message-ID: <581672.rc5111945535@nixpkgs.nixlore.dev>
+In-Reply-To: <581672.rc5109986054@nixpkgs.nixlore.dev>
+References: <581672@nixpkgs.nixlore.dev> <581672.rc5109986054@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609924/commits/1329ee4dafabc30bc9ee7e1e8f099d54e5ac3da6
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581672#discussion_r5111945535
+X-GitHub-Login: connor-grady
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ze/zed-discord-presence/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/nixos/modules/services/misc/unpackerr.nix b/nixos/modules/services/misc/unpackerr.nix
+> @@ -1,102 +1,183 @@
+> [...]
+>      };
+>    };
+>  
+>    config = mkIf cfg.enable {
+> -    # Upstream service: https://github.com/Unpackerr/unpackerr/blob/main/init/systemd/unpackerr.service
+>      systemd = {
+> +      mounts =
+> +        optional (cfg.dataDir != "/var/lib/unpackerr") {
 
-diff --git a/pkgs/by-name/ze/zed-discord-presence/package.nix b/pkgs/by-name/ze/zed-discord-presence/package.nix
-index 3960aad753b1..71d88de705ea 100644
---- a/pkgs/by-name/ze/zed-discord-presence/package.nix
-+++ b/pkgs/by-name/ze/zed-discord-presence/package.nix
-@@ -9,7 +9,7 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "zed-discord-presence";
--  version = "0.12.0";
-+  version = "0.13.1";
- 
-   __structuredAttrs = true;
- 
-@@ -17,11 +17,11 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     owner = "xhyrom";
-     repo = "zed-discord-presence";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-E/W3HeQMvHuGgGI21It0nqsKUwCLrVmLGf3bSa8arwU=";
-+    hash = "sha256-eDJDMbn7sfzhkya3TyQrDEZUJFYsmuHGHlW4tlOdekk=";
-   };
- 
-   cargoBuildFlags = [ "--package=discord-presence-lsp" ];
--  cargoHash = "sha256-oSUrQ6d5A4grI69j0NBr06WtIUnwV9AEkZuqW2IzKSQ=";
-+  cargoHash = "sha256-BPTebc34K6OlzYjy57MpY60zuEveqagZ0gouLnrEdlc=";
- 
-   nativeBuildInputs = [ pkg-config ];
- 
+It's already used in at least prowlarr and musivault. My understanding is that it is a replacement for the older `tmpfiles` pattern for custom state/data directories; I've definitely seen K900, mweinelt, and SuperSandro200 arguing for it a bunch of times (e.g. #408902, although the discussion is slightly more complicated there because prowlarr is a `DynamicUser` unit, hence #578186).
+
+IMO `ReadWritePaths` are better for providing read/write access to a path that needs shared access between services, e.g. sharing a media directory between unpackerr + sonarr/radarr/etc. in this package's case. Automating that for users would require some sort of matching logic against the environment variables I don't really want to deal with though haha.
+
+Here the `dataDir` and `logDir` should be private to the unpackerr service, so I think it's better to lean more into `StateDirectory`/`LogsDirectory` + bind mounts so that systemd manages the full lifecycle and ties it correctly to the service.
+
+Having said all of that, I am now wonder if we should be doing any of this handling in the nixos module at all. Maybe I should just delete the `dataDir` and `logDir` options completely, and we should tell users to bind mount if they want a custom location?
