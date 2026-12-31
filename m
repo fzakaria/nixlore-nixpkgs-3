@@ -1,32 +1,28 @@
 From: "ap-1" <ap-1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nix-prefetch-torrent: init; nix-prefetch-script: add nix-prefetch-torrent
-Date: Thu, 31 Dec 2026 20:59:40 +0000
-Message-ID: <601444.rc5112705993@nixpkgs.nixlore.dev>
+Date: Thu, 31 Dec 2026 21:00:29 +0000
+Message-ID: <601444.rc5112710731@nixpkgs.nixlore.dev>
 In-Reply-To: <601444.r6578693579@nixpkgs.nixlore.dev>
 References: <601444@nixpkgs.nixlore.dev> <601444.r6578693579@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601444#discussion_r5112705993
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601444#discussion_r5112710731
 X-GitHub-Login: ap-1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261231205940.Gp4fgOTjS4-2Jy4KdaS6-FFJCarmHv6Z1fHhmMi96Ys@z>
+Message-ID: <20261231210029.f0-0wlJ8C5bAqZxiUnIP5ORyhLEDkzTBrUjqH2aCzdc@z>
 
-> diff --git a/pkgs/build-support/fetchtorrent/nix-prefetch-torrent b/pkgs/build-support/fetchtorrent/nix-prefetch-torrent
-> @@ -0,0 +1,279 @@
+> diff --git a/pkgs/tools/package-management/nix-prefetch-scripts/default.nix b/pkgs/tools/package-management/nix-prefetch-scripts/default.nix
+> @@ -98,6 +101,18 @@ rec {
 > [...]
-> +		# Choose a random port & assert it’s free
-> +		# WARNING: technically could port could be taken in a race with something
-> +		# else, but let’s be practical
-> +		port="$(shuf -n 1 -i 49152-65535)"
-> +		if ! ss -H -lntu | awk '{print $5}' | grep -qE "[:.]$port$"; then
-> +			break
-> +		fi
-> +	done
+> +  nix-prefetch-torrent =
+> +    mkPrefetchScript "torrent" ../../../build-support/fetchtorrent/nix-prefetch-torrent
+> +      [
+> +        cacert
+> +        gawk
+> +        gnugrep
+> +        gnused
+> +        iproute2
 
-could we pick a random port like `fetchtorrent` does?
-```suggestion
-	port="$(shuf -n 1 -i 49152-65535)"
-```
-this lets us drop `gawk`, `gnugrep`, and most importantly `iproute2` (see comment belwo)
+`iproute2` is linux only, this seems to blocks evaluation on darwin and likely breaks `cabal2nix`, etc.
