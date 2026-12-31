@@ -1,52 +1,70 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] sv-lang: 12.2 -> 12.3
-Date: Thu, 31 Dec 2026 10:31:22 +0000
-Message-ID: <609776@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] sv-lang: 12.2 -> 12.3
+Date: Thu, 31 Dec 2026 10:31:23 +0000
+Message-ID: <609776.patch.d5d096c704a2@nixpkgs.nixlore.dev>
+In-Reply-To: <609776@nixpkgs.nixlore.dev>
+References: <609776@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609776
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609776/commits/d5d096c704a2504c641f727af74554f5621f0220
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261231103122.1SEOIiBO9OzYt_SzSqtU1trf75l_D88sYAJVEhNq5Xg@z>
 
 Diff: https://github.com/MikePopoloski/slang/compare/v12.2...v12.3
-
-## Things done
-
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/609776
-base-commit: 54e1091c25299949eb0f41b423740f917d9bb92e
+ pkgs/by-name/sv/sv-lang/package.nix | 17 ++++++++---------
+ 1 file changed, 8 insertions(+), 9 deletions(-)
+
+diff --git a/pkgs/by-name/sv/sv-lang/package.nix b/pkgs/by-name/sv/sv-lang/package.nix
+index 799369b81b65..700ee30584f5 100644
+--- a/pkgs/by-name/sv/sv-lang/package.nix
++++ b/pkgs/by-name/sv/sv-lang/package.nix
+@@ -15,29 +15,30 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "sv-lang";
+-  version = "12.2";
++  version = "12.3";
++
++  __structuredAttrs = true;
++  strictDeps = true;
+ 
+   src = fetchFromGitHub {
+     owner = "MikePopoloski";
+     repo = "slang";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-l0Me0m/x6iaRF8js8laWhqY3DarZdRDrG02wydzLegk=";
++    hash = "sha256-NX0F7l4ECgtuubnW40kQndPF0nU5Tl5uX6zh3WafDlo=";
+   };
+ 
+   cmakeFlags = [
+     # fix for https://github.com/NixOS/nixpkgs/issues/144170
+-    "-DCMAKE_INSTALL_INCLUDEDIR=include"
+-    "-DCMAKE_INSTALL_LIBDIR=lib"
++    (lib.cmakeFeature "CMAKE_INSTALL_INCLUDEDIR" "include")
++    (lib.cmakeFeature "CMAKE_INSTALL_LIBDIR" "lib")
+ 
+     (lib.cmakeBool "SLANG_USE_SYSTEM_FMT" true)
+     (lib.cmakeBool "SLANG_USE_SYSTEM_BOOST" true)
+     (lib.cmakeBool "SLANG_USE_SYSTEM_TOMLPLUSPLUS" true)
+ 
+-    "-DSLANG_INCLUDE_TESTS=${if finalAttrs.finalPackage.doCheck then "ON" else "OFF"}"
++    (lib.cmakeBool "SLANG_INCLUDE_TESTS" finalAttrs.finalPackage.doCheck)
+   ];
+ 
+-  __structuredAttrs = true;
+-
+   nativeBuildInputs = [
+     cmake
+     python3
+@@ -48,8 +49,6 @@ stdenv.mkDerivation (finalAttrs: {
+     llvmPackages.clang-tools
+   ];
+ 
+-  strictDeps = true;
+-
+   buildInputs = [
+     boost
+     fmt
