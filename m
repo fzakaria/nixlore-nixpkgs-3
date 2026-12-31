@@ -1,30 +1,51 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "alejo7797" <alejo7797@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libretro.theodore: 0-unstable-2026-12-18 -> 0-unstable-2026-12-29
-Date: Thu, 31 Dec 2026 09:01:30 +0000
-Message-ID: <609694.c8249524397@nixpkgs.nixlore.dev>
-In-Reply-To: <609694@nixpkgs.nixlore.dev>
-References: <609694@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sage: 10.9 -> 10.10
+Date: Thu, 31 Dec 2026 09:03:31 +0000
+Message-ID: <597062.rc5107680443@nixpkgs.nixlore.dev>
+In-Reply-To: <597062.rc5092143445@nixpkgs.nixlore.dev>
+References: <597062@nixpkgs.nixlore.dev> <597062.rc5092143445@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609694#issuecomment-8249524397
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597062#discussion_r5107680443
+X-GitHub-Login: alejo7797
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@iedame wants to merge this PR.
+> diff --git a/pkgs/by-name/sa/sage/sage-src.nix b/pkgs/by-name/sa/sage/sage-src.nix
+> @@ -97,29 +90,9 @@ stdenv.mkDerivation (finalAttrs: {
+> [...]
+> -    (fetchpatch2 {
+> -      name = "relax-svd-doctest-tolerance.patch";
+> -      url = "https://github.com/sagemath/sage/commit/8f7b7299c985f74179555b2c7a0dad8a741bf879.patch?full_index=1";
+> -      hash = "sha256-9o0t5n3oWt/NmQTRlDsad5g8g7FhSYpAV62BMvY+w2Q=";
+> -    })
+> +    # https://github.com/sagemath/sage/issues/32187
+> +    # https://github.com/sagemath/sage/issues/37248
+> +    ./patches/bad-perm_gps-tests.patch
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
-  - :white_check_mark: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-- :white_check_mark: iedame is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
-- :white_check_mark: iedame is a maintainer of all touched packages on the master branch.
-
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+I think this more focused patch works to skip the bad tests:
+```
+diff --git a/src/sage/groups/perm_gps/partn_ref/data_structures.pyx b/src/sage/groups/perm_gps/partn_ref/data_structures.pyx
+index 6ce3185f883..adfeee58888 100644
+--- a/src/sage/groups/perm_gps/partn_ref/data_structures.pyx
++++ b/src/sage/groups/perm_gps/partn_ref/data_structures.pyx
+@@ -1337,7 +1337,7 @@ def SC_test_list_perms(list L, int n, int limit, bint gap, bint limit_complain,
+         ....:         shuffle(perm)
+         ....:         perms.append(perm)
+         ....:     SC_test_list_perms(perms, n, limit, gap, 0, contains)
+-        sage: for n in range(4,9):              # long time
++        sage: for n in range(4,9):              # known bug (see :issue:`32187`), not tested
+         ....:     test_stab_chain_fns_4(n, 1, 1, 0)
+         ....:     test_stab_chain_fns_4(n, 2, 1, 0)
+         ....:     test_stab_chain_fns_4(n, 2, 1, 0)
+@@ -1349,7 +1349,7 @@ def SC_test_list_perms(list L, int n, int limit, bint gap, bint limit_complain,
+         ....:     for j in range(6):
+         ....:         test_stab_chain_fns_4(n, 2, 0, 1)
+         ....:     test_stab_chain_fns_4(n, 3, 0, 1)
+-        sage: for n in range(4,8):              # long time
++        sage: for n in range(4,8):              # known bug (see :issue:`32187`), not tested
+         ....:     test_stab_chain_fns_4(n, 1, 1, 1)
+         ....:     test_stab_chain_fns_4(n, 2, 1, 1)
+         ....:     test_stab_chain_fns_4(n, 2, 1, 1)
+```
