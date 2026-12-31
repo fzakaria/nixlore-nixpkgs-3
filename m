@@ -1,19 +1,19 @@
 From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.rpds-py: 2026.9.1 -> 2026.12.2
-Date: Thu, 31 Dec 2026 02:37:52 +0000
-Message-ID: <609686@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.websocket-client: 1.9.2 -> 1.10.0
+Date: Thu, 31 Dec 2026 02:49:32 +0000
+Message-ID: <609688@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609686
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609688
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261231023752.n-8iYb7KzMVNvxcnZtESypApmHwRoDWrkxoYdrVFMp0@z>
+Message-ID: <20261231024932.iyRd3JnmyyJWdveuvr-U2AnfWzoXOXt6yjMvs3FGzSc@z>
 
-Diff: https://github.com/crate-py/rpds/compare/v2026.9.1...v2026.12.2
+Diff: https://github.com/websocket-client/websocket-client/compare/v1.9.2...v1.10.0
 
-Changelog: https://github.com/crate-py/rpds/releases/tag/v2026.12.2
+Changelog: https://github.com/websocket-client/websocket-client/blob/v1.10.0/ChangeLog
 
 ## Things done
 
@@ -22,7 +22,7 @@ Changelog: https://github.com/crate-py/rpds/releases/tag/v2026.12.2
 - Built on platform:
   - [x] x86_64-linux
   - [ ] aarch64-linux
-  - [x] aarch64-darwin
+  - [ ] aarch64-darwin
 - Tested, as applicable:
   - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
   - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
@@ -50,5 +50,5 @@ Changelog: https://github.com/crate-py/rpds/releases/tag/v2026.12.2
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/609686
+GitHub: https://github.com/NixOS/nixpkgs/pull/609688
 base-commit: 2db26c53ecdcdef0168728a981e1b8f938f0c9d4
