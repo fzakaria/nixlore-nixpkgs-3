@@ -1,17 +1,34 @@
-From: "KonstantinPlotnikov" <KonstantinPlotnikov@users.noreply.github.com>
+From: "fraggerfox" <fraggerfox@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: freecad: allow selecting Python packages
-Date: Thu, 31 Dec 2026 23:23:11 +0000
-Message-ID: <588637.c8267918328@nixpkgs.nixlore.dev>
-In-Reply-To: <588637@nixpkgs.nixlore.dev>
-References: <588637@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/12] zitadel: 2.71.7 -> 4.23.2
+Date: Thu, 31 Dec 2026 21:44:05 +0000
+Message-ID: <609953.c8266156881@nixpkgs.nixlore.dev>
+In-Reply-To: <609953@nixpkgs.nixlore.dev>
+References: <609953@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/588637#issuecomment-8267918328
-X-GitHub-Login: KonstantinPlotnikov
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609953#issuecomment-8266156881
+X-GitHub-Login: fraggerfox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261231214405.qqmw81NicJn8sDcowW4WMmv-WHkUn8UMqmc762WCWrA@z>
 
-Sorry to ask, but I still have hard time trying to understand nix...
+## `nixpkgs-review` result
 
-How exactly should I use `freecad.customize` if for example I would like to add pyopengl to freecad? Or some freecad plugin. I completely do not understand where in configuration.nix should I write this `freecad.customize` line
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 609953`
+Commit: `1896cc5d6a451de419e28daf127389fdaaf6a2db`
+
+---
+### `x86_64-linux`
+
+  ⏩ 2 packages blacklisted:
+
+- nixos-install-tools
+- tests.nixos-functions.nixos-test
+
+  ✅ 2 packages built:
+
+- zitadel
+- zitadel-login
