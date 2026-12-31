@@ -1,28 +1,28 @@
 From: "ap-1" <ap-1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nix-prefetch-torrent: init; nix-prefetch-script: add nix-prefetch-torrent
-Date: Thu, 31 Dec 2026 21:04:44 +0000
-Message-ID: <601444.rc5112740378@nixpkgs.nixlore.dev>
+Date: Thu, 31 Dec 2026 21:05:08 +0000
+Message-ID: <601444.rc5112742371@nixpkgs.nixlore.dev>
 In-Reply-To: <601444.r6578693579@nixpkgs.nixlore.dev>
 References: <601444@nixpkgs.nixlore.dev> <601444.r6578693579@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601444#discussion_r5112740378
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601444#discussion_r5112742371
 X-GitHub-Login: ap-1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261231210444.4Fc1EfhDFCtUiHwubwdm0m3hxUAq48lRIFKapCHXX0E@z>
+Message-ID: <20261231210508.Xj6Uzyn709jgj43ZmsVu5X7DmExdICyuiM2jH6EUjRE@z>
 
 > diff --git a/pkgs/build-support/fetchtorrent/nix-prefetch-torrent b/pkgs/build-support/fetchtorrent/nix-prefetch-torrent
 > @@ -0,0 +1,279 @@
 > [...]
-> +hash_algo="${NIX_HASH_ALGO:-"sha256"}"
-> +hash_format="${hashFormat:-"--base32"}"
-> +final_path=
-> +final_config=
+> +		*)
+> +			echo "Error: invalid backend “$backend”" >&2
+> +			exit 1
+> +			;;
+> +	esac
 > +
-> +# If the hash was given, a file with that hash may already be in the store.
-> +if [ -n "$exp_hash" ]; then
-> +	final_path=$(nix-store --print-fixed-path "${recursive_hash:+--recursive}" "$hash_algo" "$exp_hash" "$name")
+> +	hash="$(nix-hash --type "$hash_algo" "$hash_format" "$tmp_torrent")"
+> +	final_path=$(nix-store --add-fixed "${recursive_hash:+--recursive}" "$hash_algo" "$tmp_torrent")
 
-`"${recursive_hash:+--recursive}"` becomes an empty argument and this fails with `unknown hash algorithm ''` whenever you pass `--flat-hash`. The output is always a directory, right? Should we just remove `--flat-hash`?
+same issue as 113 with `--flat-hash`
