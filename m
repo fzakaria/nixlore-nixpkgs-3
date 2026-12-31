@@ -1,42 +1,19 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Luvrok" <Luvrok@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] seqkit: 2.14.0 -> 2.15.0
-Date: Thu, 31 Dec 2026 14:09:10 +0000
-Message-ID: <609842.patch.2c0b06aa2506@nixpkgs.nixlore.dev>
-In-Reply-To: <609842@nixpkgs.nixlore.dev>
-References: <609842@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] opencode-desktop: pin browser and office engine trust hashes on Linux
+Date: Thu, 31 Dec 2026 14:09:35 +0000
+Message-ID: <609798.c8256202165@nixpkgs.nixlore.dev>
+In-Reply-To: <609798@nixpkgs.nixlore.dev>
+References: <609798@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609842/commits/2c0b06aa2506883c8fac396995011ee5687f1a37
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609798#issuecomment-8256202165
+X-GitHub-Login: Luvrok
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/se/seqkit/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+@delafthi one thing I noticed while thinking about this: an updater only in `opencode-desktop` probably wont get run on its own. Its version comes from `opencode`, so after an `opencode` bump nothing would trigger the desktop script and the pins would go stale again.
 
-diff --git a/pkgs/by-name/se/seqkit/package.nix b/pkgs/by-name/se/seqkit/package.nix
-index 71956abe31a2..af8c16f7613b 100644
---- a/pkgs/by-name/se/seqkit/package.nix
-+++ b/pkgs/by-name/se/seqkit/package.nix
-@@ -6,16 +6,16 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "seqkit";
--  version = "2.14.0";
-+  version = "2.15.0";
- 
-   src = fetchFromGitHub {
-     owner = "shenwei356";
-     repo = "seqkit";
-     rev = "v${finalAttrs.version}";
--    sha256 = "sha256-yKgkzhwUMD37AY3VvX+jShWosI7Eda8TRCJEi0Wz748=";
-+    sha256 = "sha256-G7q6xNeXcJ6/YCGWGgaO7KjLlyTLkuWu2Y4ksYPLJnE=";
-   };
- 
--  vendorHash = "sha256-w2FKHUkxvkQwMDmiVVyKItPCwmVURTERIgrvvjX97CI=";
-+  vendorHash = "sha256-aVqGop4GbH1WQT/nf07BoMilvLn7iyI92MXDZOSwg6c=";
- 
-   meta = {
-     description = "Cross-platform and ultrafast toolkit for FASTA/Q file manipulation";
+I think its better to put the updater in `opencode`'s update script instead (same way `headlamp-server` updates `headlamp` and `headlamp-frontend`): bump `opencode`, update `opencode-desktop`'s `cargoHash` and refresh the engine pins in one go. Then `update.nix opencode` keeps both packages and the pins in sync.
+
+I can do that in this PR: put the updater in opencode's update script instead of opencode-desktop's and let it update both packages and the pins. It only changes passthru.updateScript, not the build. Would that be okay?
