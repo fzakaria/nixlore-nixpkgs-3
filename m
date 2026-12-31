@@ -1,16 +1,16 @@
 From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_033/100]_treewide:_enable_`doInstallCheck`_for_programs_?= =?utf-8?q?that_declare_a_`versio=E2=80=A6?=
-Date: Thu, 31 Dec 2026 11:24:51 +0000
-Message-ID: <609787.patch.cfdabac27d2d@nixpkgs.nixlore.dev>
+Subject: [PATCH 034/100] gtk4: 4.24.1 -> 4.24.2 (#600556)
+Date: Thu, 31 Dec 2026 11:24:52 +0000
+Message-ID: <609787.patch.f2ead24adf74@nixpkgs.nixlore.dev>
 In-Reply-To: <609787@nixpkgs.nixlore.dev>
 References: <609787@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609787/commits/cfdabac27d2db6284548d1bd9af0d3c7c821bd76
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609787/commits/f2ead24adf7449ec7547b325f637b8231dcd5de4
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261231112451.FWDzl68wBt-huI8Qwc4lzmHlFt3riER_S2NW_P04SB4@z>
+Message-ID: <20261231112452.QIty7EAVFbWTaHXzeFuK-U525TXNmkDQLWtrH5oK_7o@z>
 
-[nixlore: commit cfdabac27d2db6284548d1bd9af0d3c7c821bd76 is a merge and has no patch of its own.]
+[nixlore: commit f2ead24adf7449ec7547b325f637b8231dcd5de4 is a merge and has no patch of its own.]
