@@ -1,15 +1,15 @@
 From: "evanwporter" <evanwporter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 24/74] python3Packages.wikipedia-api: 0.16.0 -> 0.17.0 (#601220)
-Date: Thu, 31 Dec 2026 04:00:22 +0000
-Message-ID: <609704.patch.e4f9198730a5@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_25/74]_python3Packages.prometheus-fastapi-instrumentator?= =?utf-8?q?:_8.1.0_->_8.1.1_(#6=E2=80=A6?=
+Date: Thu, 31 Dec 2026 04:00:23 +0000
+Message-ID: <609704.patch.01e48b64bf64@nixpkgs.nixlore.dev>
 In-Reply-To: <609704@nixpkgs.nixlore.dev>
 References: <609704@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609704/commits/e4f9198730a5bdcc4c9963e1a7d92b388de4c2a8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609704/commits/01e48b64bf646583fa0dce322ba22aa6be966032
 X-GitHub-Login: evanwporter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit e4f9198730a5bdcc4c9963e1a7d92b388de4c2a8 is a merge and has no patch of its own.]
+[nixlore: commit 01e48b64bf646583fa0dce322ba22aa6be966032 is a merge and has no patch of its own.]
