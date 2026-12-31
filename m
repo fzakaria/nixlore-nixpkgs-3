@@ -1,15 +1,15 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: borgmatic: `repositories` option should be more relaxed
-Date: Thu, 31 Dec 2026 09:57:16 +0000
-Message-ID: <483610.closed.1798711036@nixpkgs.nixlore.dev>
-In-Reply-To: <483610@nixpkgs.nixlore.dev>
-References: <483610@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] curl: remove scp support via libssh2
+Date: Thu, 31 Dec 2026 09:57:30 +0000
+Message-ID: <608572.c8250722703@nixpkgs.nixlore.dev>
+In-Reply-To: <608572@nixpkgs.nixlore.dev>
+References: <608572@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/483610
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608572#issuecomment-8250722703
+X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+I propose https://github.com/NixOS/nixpkgs/pull/609755, which includes slightly less breaking changes to curl (keeping the option, just flipping the defaults).
