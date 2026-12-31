@@ -1,51 +1,37 @@
-From: "whispersofthedawn" <whispersofthedawn@users.noreply.github.com>
+From: "whispers" <vcs@whispers.systems>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] autoconf-archive: 2026.11.11 -> 2026.12.26
-Date: Thu, 31 Dec 2026 16:22:53 +0000
-Message-ID: <609890@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] autoconf-archive: 2026.11.11 -> 2026.12.26
+Date: Thu, 31 Dec 2026 16:22:54 +0000
+Message-ID: <609890.patch.590ea53ccdf9@nixpkgs.nixlore.dev>
+In-Reply-To: <609890@nixpkgs.nixlore.dev>
+References: <609890@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609890
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609890/commits/590ea53ccdf94d344efa05ac91c93d7ef5884b5a
 X-GitHub-Login: whispersofthedawn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 announcement: https://lists.gnu.org/archive/html/info-gnu/2026-12/msg00013.html
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/609890
-base-commit: e4557c8da9f374a5b2cd5d56a9088c5c1306fe31
+ pkgs/by-name/au/autoconf-archive/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/au/autoconf-archive/package.nix b/pkgs/by-name/au/autoconf-archive/package.nix
+index b560781c0168..ebc8b1359845 100644
+--- a/pkgs/by-name/au/autoconf-archive/package.nix
++++ b/pkgs/by-name/au/autoconf-archive/package.nix
+@@ -7,11 +7,11 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "autoconf-archive";
+-  version = "2026.11.11";
++  version = "2026.12.26";
+ 
+   src = fetchurl {
+     url = "mirror://gnu/autoconf-archive/autoconf-archive-${finalAttrs.version}.tar.xz";
+-    hash = "sha256-LBjxXis7t54JYisnOR3wfYYIzp8H+/x8EUP6aDiRqyY=";
++    hash = "sha256-ghlciXveQRQA0Vrdv3xt+MOSN+OuMkszbxvq87RzSak=";
+   };
+ 
+   strictDeps = true;
