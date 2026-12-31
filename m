@@ -1,10 +1,12 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.selenium: 4.40.0 -> 4.55.0
-Date: Thu, 31 Dec 2026 00:24:52 +0000
-Message-ID: <609635@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.selenium: 4.40.0 -> 4.55.0
+Date: Thu, 31 Dec 2026 00:24:53 +0000
+Message-ID: <609635.patch.772797c5f9a2@nixpkgs.nixlore.dev>
+In-Reply-To: <609635@nixpkgs.nixlore.dev>
+References: <609635@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609635
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609635/commits/772797c5f9a2a4f97ec38e888d59f58db0a4ca5c
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,43 +15,82 @@ Content-Transfer-Encoding: 8bit
 Diff: https://github.com/SeleniumHQ/selenium/compare/selenium-4.40.0...selenium-4.55.0
 
 Changelog: https://github.com/SeleniumHQ/selenium/blob/selenium-4.55.0/py/CHANGES
-
-The generated JavaScript files were removed in https://github.com/SeleniumHQ/selenium/pull/16971. They now have to be generated from TypeScript. I hope someone cares enough to make that work in our package.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/609635
-base-commit: 479226fb9235594ca190d1262e188bc41a953873
+ .../python-modules/selenium/default.nix         | 17 +++++------------
+ 1 file changed, 5 insertions(+), 12 deletions(-)
+
+diff --git a/pkgs/development/python-modules/selenium/default.nix b/pkgs/development/python-modules/selenium/default.nix
+index a7398f1f0ea2..a56775740cef 100644
+--- a/pkgs/development/python-modules/selenium/default.nix
++++ b/pkgs/development/python-modules/selenium/default.nix
+@@ -7,7 +7,6 @@
+   certifi,
+   pytestCheckHook,
+   trio,
+-  trio-typing,
+   trio-websocket,
+   typing-extensions,
+   websocket-client,
+@@ -23,20 +22,22 @@
+ 
+ buildPythonPackage rec {
+   pname = "selenium";
+-  version = "4.40.0";
++  version = "4.55.0";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "SeleniumHQ";
+     repo = "selenium";
+     tag = "selenium-${version}" + lib.optionalString (lib.versions.patch version != "0") "-python";
+-    hash = "sha256-Yfm2kpAmmEUP+m48PQf09UvFPeGBxd0ukqTtVah5h+E=";
++    hash = "sha256-YMkOLMkX6+1AnNRJx0BNNc6sLd7H1n1OdZZjeWWb2Rs=";
+   };
+ 
+   patches = [ ./dont-build-the-selenium-manager.patch ];
+ 
+   preConfigure = ''
+     cd py
++
++    echo '__version__ = "${version}"' > selenium/_version.py
+   '';
+ 
+   postInstall = ''
+@@ -65,7 +66,6 @@ buildPythonPackage rec {
+   dependencies = [
+     certifi
+     trio
+-    trio-typing
+     trio-websocket
+     typing-extensions
+     urllib3
+@@ -73,11 +73,6 @@ buildPythonPackage rec {
+   ]
+   ++ urllib3.optional-dependencies.socks;
+ 
+-  pythonRemoveDeps = [
+-    "types-certifi"
+-    "types-urllib3"
+-  ];
+-
+   nativeCheckInputs = [
+     filetype
+     pytestCheckHook
+@@ -87,9 +82,6 @@ buildPythonPackage rec {
+   ];
+ 
+   disabledTestPaths = [
+-    # ERROR without error context
+-    "test/selenium/webdriver/common/bidi_webextension_tests.py"
+-    "test/selenium/webdriver/firefox/ff_installs_addons_tests.py"
+     # Fails to find browsers during test phase
+     "test/selenium"
+   ]
+@@ -117,6 +109,7 @@ buildPythonPackage rec {
+   };
+ 
+   meta = {
++    changelog = "https://github.com/SeleniumHQ/selenium/blob/${src.tag}/py/CHANGES";
+     description = "Bindings for Selenium WebDriver";
+     homepage = "https://selenium.dev/";
+     license = lib.licenses.asl20;
