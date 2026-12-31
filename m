@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python3Packages.eventlet: 0.41.3 -> 0.41.4
-Date: Thu, 31 Dec 2026 16:34:49 +0000
-Message-ID: <609697.closed.1798734889@nixpkgs.nixlore.dev>
+Date: Thu, 31 Dec 2026 16:34:51 +0000
+Message-ID: <609697.reopened.1798734891@nixpkgs.nixlore.dev>
 In-Reply-To: <609697@nixpkgs.nixlore.dev>
 References: <609697@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
