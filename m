@@ -1,6 +1,6 @@
 From: "evanwporter" <evanwporter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] musl: add patch for CVE-2026-107891 & OVE-20261229-0001
+Subject: [PATCH 00/74] musl: add patch for CVE-2026-107891 & OVE-20261229-0001
 Date: Thu, 31 Dec 2026 03:59:58 +0000
 Message-ID: <609704@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -9,7 +9,7 @@ X-GitHub-Login: evanwporter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261231035958.j4FFhookyjOos6XnjT3i_VrXrJUMV9CibAoZI9w3lMU@z>
+Message-ID: <20261231035958.pPyiPYwkD4vMPrnpHQPFPk4eDUUNr58o3NgxgXP1g8o@z>
 
 The patch for `CVE-2026-107891` is an extension to the original patch added in #576916. I guess it was missed the first time around. Same vulnerability, just one more patch.
 
@@ -53,4 +53,4 @@ See here: https://musl.libc.org/
 
 ---
 GitHub: https://github.com/NixOS/nixpkgs/pull/609704
-base-commit: 7049159d32b132bf6108466467509a6f581a7785
+base-commit: 479226fb9235594ca190d1262e188bc41a953873
