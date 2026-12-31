@@ -1,51 +1,59 @@
 From: "Fernando Rodrigues" <alpha@sigmasquadron.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/14] xen: patch with XSA-534
-Date: Thu, 31 Dec 2026 14:40:52 +0000
-Message-ID: <609850.patch.b0a60912ae22@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/14] xen: patch with XSA-536
+Date: Thu, 31 Dec 2026 14:40:53 +0000
+Message-ID: <609850.patch.ffded88993c9@nixpkgs.nixlore.dev>
 In-Reply-To: <609850@nixpkgs.nixlore.dev>
 References: <609850@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609850/commits/b0a60912ae22f97f386858e143270a5c5d6886f3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609850/commits/ffded88993c956047c45b340a5e112ea6b31c886
 X-GitHub-Login: SigmaSquadron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-           Xen Security Advisory CVE-2026-142561 / XSA-534
+           Xen Security Advisory CVE-2026-119784 / XSA-536
 
-                    x86: XPTI protection incomplete
+    init-dom0less: Xenstore entries written with wrong permissions
 
-Xen Page Table Isolation (XPTI) was introduced to mitigate the Meltdown
-vulnerability (XSA-254, CVE-2017-5754).  When XPTI is active 64-bit PV
-guests run on minimal page tables, to prevent them from obtaining
-information pertaining to other guests by way of speculation.  However,
-the current logic fails to hide the map-cache holding transient mappings
-of pages with varying ownership.
+The init-dom0less helper is used to write Xenstore entries related to
+domUs which have been started via the dom0less feature at system boot
+directly by the hypervisor.
 
-Xen guests may be able to infer the contents of arbitrary host memory,
-including memory assigned to other guests.
+The Xenstore entries beneath the /local/domain path are all written
+with the respective domain as the owner, resulting in those entries
+being writable by the domUs owning them.  When a domain is created via
+Xen tools, those entries will partially be owned by dom0, in order to
+avoid the domUs being able to modify them.
 
-https://xenbits.xenproject.org/xsa/advisory-534.html
+The wrong permissions enable the domUs to modify entries which the Xen
+tools rely on to be correct, e.g. the /local/domain/<domid>/name entry,
+which is used by Xen tools to translate a domain name into a domid.
+
+A domU started via the dom0less feature is able to make other domains
+unmanageable via normal administration commands, or to gain access to
+resources (e.g. disks) of other domains.
+
+https://xenbits.xenproject.org/xsa/advisory-536.html
 
 Signed-off-by: Fernando Rodrigues <alpha@sigmasquadron.net>
 
-(cherry picked from commit 00b47a32f55bf0755330487590353b15f24e8af5)
+(cherry picked from commit d48dd572dbac6ef3773d8634915d1503b102ba6a)
 ---
  pkgs/by-name/xe/xen/package.nix | 4 ++++
  1 file changed, 4 insertions(+)
 
 diff --git a/pkgs/by-name/xe/xen/package.nix b/pkgs/by-name/xe/xen/package.nix
-index 574315b19894..4f47c206139d 100644
+index 4f47c206139d..d260def04218 100644
 --- a/pkgs/by-name/xe/xen/package.nix
 +++ b/pkgs/by-name/xe/xen/package.nix
-@@ -206,6 +206,10 @@ stdenv.mkDerivation (finalAttrs: {
-       url = "https://xenbits.xenproject.org/xsa/xsa533.patch";
-       hash = "sha256-c/2fZk+64uQYK6QzdOB4bXycsdr8nY48KGy3Hl5Bi+Q=";
+@@ -210,6 +210,10 @@ stdenv.mkDerivation (finalAttrs: {
+       url = "https://xenbits.xenproject.org/xsa/xsa534.patch";
+       hash = "sha256-AeydVJQAPhKlEKtJGDzRbWMpinjZ3HqrW6FNecNKSJM=";
      })
 +    (fetchpatch {
-+      url = "https://xenbits.xenproject.org/xsa/xsa534.patch";
-+      hash = "sha256-AeydVJQAPhKlEKtJGDzRbWMpinjZ3HqrW6FNecNKSJM=";
++      url = "https://xenbits.xenproject.org/xsa/xsa536.patch";
++      hash = "sha256-h+C9KjvHAZi/NID0Bi9RwPsr6H8qISgCPZAcIEVXXVQ=";
 +    })
      (fetchpatch {
        url = "https://xenbits.xenproject.org/xsa/xsa542-4.22.patch";
