@@ -1,12 +1,12 @@
 From: "CraigWatt" <87949406+CraigWatt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] dvdnavtex: init at 0.4.0
-Date: Thu, 31 Dec 2026 20:10:00 +0000
-Message-ID: <609935.patch.1820b022454d@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] dvdnavtex: test extraction on a generated three-title DVD
+Date: Thu, 31 Dec 2026 20:10:01 +0000
+Message-ID: <609935.patch.2f2c4d8d9088@nixpkgs.nixlore.dev>
 In-Reply-To: <609935@nixpkgs.nixlore.dev>
 References: <609935@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609935/commits/1820b022454de8acc6152cd4f88762197127366d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609935/commits/2f2c4d8d9088d79f090e2e8e761400bd5b83fb8a
 X-GitHub-Login: CraigWatt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,67 +14,69 @@ Content-Transfer-Encoding: 8bit
 
 Assisted-by: OpenAI Codex (GPT-6)
 ---
- pkgs/by-name/dv/dvdnavtex/package.nix | 54 +++++++++++++++++++++++++++
- 1 file changed, 54 insertions(+)
- create mode 100644 pkgs/by-name/dv/dvdnavtex/package.nix
+ pkgs/by-name/dv/dvdnavtex/package.nix |  5 +++++
+ pkgs/by-name/dv/dvdnavtex/test.nix    | 32 +++++++++++++++++++++++++++
+ 2 files changed, 37 insertions(+)
+ create mode 100644 pkgs/by-name/dv/dvdnavtex/test.nix
 
 diff --git a/pkgs/by-name/dv/dvdnavtex/package.nix b/pkgs/by-name/dv/dvdnavtex/package.nix
-new file mode 100644
-index 000000000000..8dc5949393d1
---- /dev/null
+index 8dc5949393d1..210976357d32 100644
+--- a/pkgs/by-name/dv/dvdnavtex/package.nix
 +++ b/pkgs/by-name/dv/dvdnavtex/package.nix
-@@ -0,0 +1,54 @@
+@@ -2,6 +2,7 @@
+   lib,
+   stdenv,
+   fetchFromGitHub,
++  callPackage,
+   pkg-config,
+   libdvdread,
+ }:
+@@ -42,6 +43,10 @@ stdenv.mkDerivation (finalAttrs: {
+     runHook postInstallCheck
+   '';
+ 
++  passthru.tests.extraction = callPackage ./test.nix {
++    dvdnavtex = finalAttrs.finalPackage;
++  };
++
+   meta = {
+     description = "Extract DVD-Video titles as VOB files and count navigation packets";
+     homepage = "https://github.com/CraigWatt/dvdnavtex";
+diff --git a/pkgs/by-name/dv/dvdnavtex/test.nix b/pkgs/by-name/dv/dvdnavtex/test.nix
+new file mode 100644
+index 000000000000..b531a961395a
+--- /dev/null
++++ b/pkgs/by-name/dv/dvdnavtex/test.nix
+@@ -0,0 +1,32 @@
 +{
 +  lib,
-+  stdenv,
-+  fetchFromGitHub,
-+  pkg-config,
-+  libdvdread,
++  runCommand,
++  dvdnavtex,
++  dvdauthor,
++  ffmpeg-headless,
 +}:
 +
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "dvdnavtex";
-+  version = "0.4.0";
++runCommand "dvdnavtex-extraction"
++  {
++    nativeBuildInputs = [
++      dvdauthor
++      ffmpeg-headless
++    ];
++    VIDEO_FORMAT = "NTSC";
++    DVDNAVTEX_EXE = lib.getExe dvdnavtex;
++  }
++  ''
++    for n in 1 2 3; do
++      ffmpeg -nostdin -loglevel error \
++        -f lavfi -i 'testsrc2=size=720x480:rate=30000/1001' \
++        -f lavfi -i "sine=frequency=$((n * 100)):sample_rate=48000" \
++        -t "$n" -target ntsc-dvd "title$n.mpg"
++      dvdauthor -o fixture -t "title$n.mpg"
++    done
++    dvdauthor -o fixture -T
 +
-+  src = fetchFromGitHub {
-+    owner = "CraigWatt";
-+    repo = "dvdnavtex";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-SsISVM6tUAursWxcxG8BmwUwJoAhKL3BYfoyTjeTXz0=";
-+  };
-+
-+  strictDeps = true;
-+  nativeBuildInputs = [ pkg-config ];
-+  buildInputs = [ libdvdread ];
-+
-+  makeFlags = [
-+    "CC=${stdenv.cc.targetPrefix}cc"
-+    "PREFIX=$(out)"
-+  ];
-+
-+  doInstallCheck = stdenv.buildPlatform.canExecute stdenv.hostPlatform;
-+  installCheckPhase = ''
-+    runHook preInstallCheck
-+
-+    test "$("$out/bin/dvdnavtex" --version)" = "dvdnavtex ${finalAttrs.version}"
-+    "$out/bin/dvdnavtex" --help | grep -F 'DVD_DIRECTORY'
-+    test -s "$out/share/man/man1/dvdnavtex.1" || test -s "$out/share/man/man1/dvdnavtex.1.gz"
-+    mkdir empty
-+    if "$out/bin/dvdnavtex" empty > log 2>&1; then
-+      exit 1
-+    fi
-+    grep -F 'Cannot read DVD title table' log
-+
-+    runHook postInstallCheck
-+  '';
-+
-+  meta = {
-+    description = "Extract DVD-Video titles as VOB files and count navigation packets";
-+    homepage = "https://github.com/CraigWatt/dvdnavtex";
-+    changelog = "https://github.com/CraigWatt/dvdnavtex/blob/v${finalAttrs.version}/CHANGELOG.md";
-+    license = lib.licenses.gpl2Plus;
-+    maintainers = [ lib.maintainers.CraigWatt ];
-+    platforms = lib.platforms.linux ++ lib.platforms.darwin;
-+    mainProgram = "dvdnavtex";
-+  };
-+})
++    export DVD_FIXTURE="$PWD/fixture"
++    cd ${dvdnavtex.src}
++    bash tests/integration.sh
++    touch "$out"
++  ''
