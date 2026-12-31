@@ -1,26 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "keenanweaver" <keenanweaver@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/mission-center: init module
-Date: Thu, 31 Dec 2026 02:13:29 +0000
-Message-ID: <609683.r6569191278@nixpkgs.nixlore.dev>
-In-Reply-To: <609683@nixpkgs.nixlore.dev>
-References: <609683@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] _86box-with-roms: fix hash mismatch
+Date: Thu, 31 Dec 2026 02:14:25 +0000
+Message-ID: <609676.r6569197535@nixpkgs.nixlore.dev>
+In-Reply-To: <609676@nixpkgs.nixlore.dev>
+References: <609676@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609683#pullrequestreview-6569191278
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609676#pullrequestreview-6569197535
+X-GitHub-Login: keenanweaver
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for contributing to the documentation.
+Approved.
 
-Follow the [documentation style guide](https://github.com/NixOS/nixpkgs/blob/master/doc/styleguide.md), especially:
-
-- Show, don’t tell. Start with a minimal working example. Explain after the code.
-- Avoid meta-commentary. Don’t write "This section explains how to…".
-- Use present tense, imperative mood, and active voice. For example: "Run the command," not "The user should run the following command."
-- Avoid vague references like "this" when the referent is unclear. Write "This command creates a folder," not "This will create a folder."
-- Be direct. Avoid "should", "might", "typically", and "usually".
-- Cut filler words like "simply", "just", "easily", and "basically". Use "to" instead of "in order to".
-
-For larger changes, such as adding or removing whole sections, ask the NixOS documentation team for review.
+Reviewed-by: keenanweaver <keenanweaver@users.noreply.github.com>
