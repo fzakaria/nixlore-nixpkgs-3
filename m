@@ -1,32 +1,32 @@
 From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 036/100] twolame: enable strictDeps
-Date: Thu, 31 Dec 2026 11:24:54 +0000
-Message-ID: <609787.patch.bcf959522f7b@nixpkgs.nixlore.dev>
+Subject: [PATCH 037/100] twolame: enable structuredAttrs
+Date: Thu, 31 Dec 2026 11:24:55 +0000
+Message-ID: <609787.patch.d86da641a989@nixpkgs.nixlore.dev>
 In-Reply-To: <609787@nixpkgs.nixlore.dev>
 References: <609787@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609787/commits/bcf959522f7bbace2aa822f76fb327647aad1758
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609787/commits/d86da641a9897de4417c540c60a4a40ce15795e6
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261231112454.xh5RLNDtqUnojk7xQJvIm-8x86an-v6FSxh8TGLOQ0g@z>
+Message-ID: <20261231112455.Zv2n_OPyLqAfH8Ww15RHL7EvfQNMiP5Teww1zla5YAo@z>
 
 ---
  pkgs/by-name/tw/twolame/package.nix | 2 ++
  1 file changed, 2 insertions(+)
 
 diff --git a/pkgs/by-name/tw/twolame/package.nix b/pkgs/by-name/tw/twolame/package.nix
-index e36a2b3741ff..65ee9c7753c5 100644
+index 65ee9c7753c5..39edfb1d41f3 100644
 --- a/pkgs/by-name/tw/twolame/package.nix
 +++ b/pkgs/by-name/tw/twolame/package.nix
-@@ -25,6 +25,8 @@ stdenv.mkDerivation {
-   ];
-   buildInputs = [ libsndfile ];
- 
-+  strictDeps = true;
-+
-   configureFlags = [ "CFLAGS=-std=gnu17" ];
+@@ -31,6 +31,8 @@ stdenv.mkDerivation {
  
    doCheck = false; # fails with "../build-scripts/test-driver: line 107: -Mstrict: command not found"
+ 
++  __structuredAttrs = true;
++
+   meta = {
+     description = "MP2 encoder";
+     mainProgram = "twolame";
