@@ -1,69 +1,42 @@
-From: "Sigmanificient" <edhyjox@gmail.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/74] python3Packages.frilouz: use unittestHook, finalAttrs
-Date: Thu, 31 Dec 2026 04:00:08 +0000
-Message-ID: <609704.patch.9c7e2a15af10@nixpkgs.nixlore.dev>
+Subject: [PATCH 11/74] python3Packages.pytube: 17.0.0 -> 17.1.0
+Date: Thu, 31 Dec 2026 04:00:09 +0000
+Message-ID: <609704.patch.10cd6302838a@nixpkgs.nixlore.dev>
 In-Reply-To: <609704@nixpkgs.nixlore.dev>
 References: <609704@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609704/commits/9c7e2a15af106f921d420299757af19127a7a975
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609704/commits/10cd6302838a1258a4d15897e806e8d0e2a10e74
 X-GitHub-Login: evanwporter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/frilouz/default.nix        | 20 +++++++++----------
- 1 file changed, 9 insertions(+), 11 deletions(-)
+Diff: https://github.com/pytube/pytube/compare/v17.0.0...v17.1.0
 
-diff --git a/pkgs/development/python-modules/frilouz/default.nix b/pkgs/development/python-modules/frilouz/default.nix
-index eab6585d53e8..cf8483725ba4 100644
---- a/pkgs/development/python-modules/frilouz/default.nix
-+++ b/pkgs/development/python-modules/frilouz/default.nix
-@@ -4,10 +4,11 @@
-   buildPythonPackage,
-   fetchFromGitHub,
-   setuptools,
-+  unittestCheckHook,
-   isPy3k,
- }:
+Changelog: https://github.com/pytube/pytube/releases/tag/v17.1.0
+---
+ pkgs/development/python-modules/pytube/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/pytube/default.nix b/pkgs/development/python-modules/pytube/default.nix
+index b756e172fd6b..8a1292884969 100644
+--- a/pkgs/development/python-modules/pytube/default.nix
++++ b/pkgs/development/python-modules/pytube/default.nix
+@@ -8,14 +8,14 @@
  
--buildPythonPackage rec {
-+buildPythonPackage (finalAttrs: {
-   pname = "frilouz";
-   version = "0.0.2";
+ buildPythonPackage (finalAttrs: {
+   pname = "pytube";
+-  version = "17.0.0";
++  version = "17.1.0";
    pyproject = true;
-@@ -17,21 +18,18 @@ buildPythonPackage rec {
+ 
    src = fetchFromGitHub {
-     owner = "QuantStack";
-     repo = "frilouz";
--    rev = version;
-+    tag = finalAttrs.version;
-     hash = "sha256-PDZWgnbo9qtCn1IvAKH/HrgdgFehBGJ4TBmE9Un8WHA=";
+     owner = "pytube";
+     repo = "pytube";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-HX5Oxdg5A4QVGuaPC1NuFHX76qeq+68AkTVNIKuWPS0=";
++    hash = "sha256-r6C9TpRvG1RiuLYAZtN8rJdC/TtrAd3mDkmcEATqSlo=";
    };
  
    build-system = [ setuptools ];
- 
--  nativeCheckInputs = [ astunparse ];
-+  nativeCheckInputs = [
-+    unittestCheckHook
-+    astunparse
-+  ];
- 
--  preCheck = "cd test";
--
--  checkPhase = ''
--    runHook preCheck
--    python -m unittest
--    runHook postCheck
--  '';
-+  unittestFlags = [ "--start-directory=test" ];
- 
-   pythonImportsCheck = [ "frilouz" ];
- 
-@@ -41,4 +39,4 @@ buildPythonPackage rec {
-     license = lib.licenses.bsd3;
-     maintainers = with lib.maintainers; [ cpcloud ];
-   };
--}
-+})
