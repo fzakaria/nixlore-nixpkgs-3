@@ -1,41 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] md-tui: 0.13.1 -> 0.13.2
+Subject: Re: [PATCH 0/1] [Backport release-26.11] robotframework-robocop: 9.5.1 -> 9.6.0
 Date: Thu, 31 Dec 2026 11:57:59 +0000
-Message-ID: <609791.c8253320555@nixpkgs.nixlore.dev>
-In-Reply-To: <609791@nixpkgs.nixlore.dev>
-References: <609791@nixpkgs.nixlore.dev>
+Message-ID: <609793.merged.1798718279@nixpkgs.nixlore.dev>
+In-Reply-To: <609793@nixpkgs.nixlore.dev>
+References: <609793@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609791#issuecomment-8253320555
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609793
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 609791`
-Commit: `c9f2bd2f0f25b1dd539df049a6cdc39bb9050c57`
-
----
-### `x86_64-linux`
-
-  ✅ 1 package built:
-
-- md-tui
-
----
-### `aarch64-linux`
-
-  ✅ 1 package built:
-
-- md-tui
-
----
-### `aarch64-darwin`
-
-  ✅ 1 package built:
-
-- md-tui
+Merged into release-26.11 as 52146c0b585ae752489343b0fe4b32a12aebf073.
