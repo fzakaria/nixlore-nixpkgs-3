@@ -1,16 +1,16 @@
 From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 058/100] gjs: 1.90.1 -> 1.90.2 (#600538)
-Date: Thu, 31 Dec 2026 11:25:16 +0000
-Message-ID: <609787.patch.bd29a16ba2aa@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_059/100]_azurite:_enable_structuredAttrs,_fix_unpatched_?= =?utf-8?q?shebang,_use_tag_(#607=E2=80=A6?=
+Date: Thu, 31 Dec 2026 11:25:17 +0000
+Message-ID: <609787.patch.6df3f3842662@nixpkgs.nixlore.dev>
 In-Reply-To: <609787@nixpkgs.nixlore.dev>
 References: <609787@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609787/commits/bd29a16ba2aa719847bc8314dc6e8c08a0dd0a99
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609787/commits/6df3f3842662a22b2d5a2e3fddf224ccdb518ed4
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261231112516.zbTf0hJIgmbxsYCKBFxQ-xwHjtxOnbE2e38zXUS8yHQ@z>
+Message-ID: <20261231112517.8gsGHpHcBcpjeaAeE6V5Y-DtK5vSKrxVQITi3lN14_U@z>
 
-[nixlore: commit bd29a16ba2aa719847bc8314dc6e8c08a0dd0a99 is a merge and has no patch of its own.]
+[nixlore: commit 6df3f3842662a22b2d5a2e3fddf224ccdb518ed4 is a merge and has no patch of its own.]
