@@ -1,37 +1,84 @@
-From: "Alex James" <git@alextjam.es>
+From: "Ethan Carter Edwards" <ethan@ethancedwards.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 028/100] python3Packages.uvloop: skip `test_fs_event_rename` again
-Date: Thu, 31 Dec 2026 04:00:26 +0000
-Message-ID: <609704.patch.9f598656b9dd@nixpkgs.nixlore.dev>
+Subject: [PATCH 029/100] librdf_raptor2: enable strictDeps, __structuredAttrs, modernize
+Date: Thu, 31 Dec 2026 04:00:27 +0000
+Message-ID: <609704.patch.036280631354@nixpkgs.nixlore.dev>
 In-Reply-To: <609704@nixpkgs.nixlore.dev>
 References: <609704@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609704/commits/9f598656b9dd2723709c3737d3c6e0af9b0e2c09
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609704/commits/0362806313549a78dce09f0bf0f20db7b4a65a3e
 X-GitHub-Login: evanwporter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The class was renamed in 0.23.0 [1]. Unfortunately the test still
-segfaults, so update `disabledTestPaths` to skip it. Allowing the
-com.apple.FSEvents Mach service in the sandbox profile fixes the
-segfault but results in a separate test failure.
-
-[1]: https://github.com/MagicStack/uvloop/commit/8da4547a0f3d42744e9bdf1ce4ba3248df6cd791
+Signed-off-by: Ethan Carter Edwards <ethan@ethancedwards.com>
 ---
- pkgs/development/python-modules/uvloop/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/by-name/li/librdf_raptor2/package.nix | 27 ++++++++++++++++++----
+ 1 file changed, 22 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/development/python-modules/uvloop/default.nix b/pkgs/development/python-modules/uvloop/default.nix
-index 5abfac298a37..af09994f1cc4 100644
---- a/pkgs/development/python-modules/uvloop/default.nix
-+++ b/pkgs/development/python-modules/uvloop/default.nix
-@@ -80,7 +80,7 @@ buildPythonPackage rec {
-   ]
-   ++ lib.optionals stdenv.hostPlatform.isDarwin [
-     # Segmentation fault
--    "tests/test_fs_event.py::Test_UV_FS_EVENT_RENAME::test_fs_event_rename"
-+    "tests/test_fs_event.py::Test_UV_FS_Event::test_fs_event_rename"
-     # Broken: https://github.com/NixOS/nixpkgs/issues/160904
-     "tests/test_context.py::Test_UV_Context::test_create_ssl_server_manual_connection_lost"
-   ]
+diff --git a/pkgs/by-name/li/librdf_raptor2/package.nix b/pkgs/by-name/li/librdf_raptor2/package.nix
+index 033ea6cbba90..3c7d5224dcb2 100644
+--- a/pkgs/by-name/li/librdf_raptor2/package.nix
++++ b/pkgs/by-name/li/librdf_raptor2/package.nix
+@@ -12,23 +12,24 @@
+   flex,
+   fetchpatch,
+   static ? stdenv.hostPlatform.isStatic,
++  testers,
+ }:
+ 
+-stdenv.mkDerivation rec {
++stdenv.mkDerivation (finalAttrs: {
+   pname = "raptor2";
+   version = "2.0.16";
+-  underscoredVersion = lib.strings.replaceStrings [ "." ] [ "_" ] version;
++  underscoredVersion = lib.strings.replaceStrings [ "." ] [ "_" ] finalAttrs.version;
+ 
+   src = fetchFromGitHub {
+     owner = "dajobe";
+     repo = "raptor";
+-    rev = "${pname}_${underscoredVersion}";
++    tag = "raptor2_${finalAttrs.underscoredVersion}";
+     hash = "sha256-Eic63pV2p154YkSmkqWr86fGTr+XmVGy5l5/6q14LQM=";
+   };
+ 
+   cmakeFlags = [
+     # Build defaults to static libraries.
+-    "-DBUILD_SHARED_LIBS=${if static then "OFF" else "ON"}"
++    (lib.cmakeBool "BUILD_SHARED_LIBS" (!static))
+   ];
+ 
+   patches = [
+@@ -62,8 +63,22 @@ stdenv.mkDerivation rec {
+       --replace-fail \
+         'CMAKE_MINIMUM_REQUIRED(VERSION 2.8.7)' \
+         'CMAKE_MINIMUM_REQUIRED(VERSION 3.10)'
++
++    # Install the CMake config where find_package can locate it.
++    substituteInPlace src/CMakeLists.txt \
++      --replace-fail \
++        'DESTINATION  ''${CMAKE_INSTALL_LIBDIR}/cmake)' \
++        'DESTINATION  ''${CMAKE_INSTALL_LIBDIR}/cmake/Raptor2)'
+   '';
+ 
++  strictDeps = true;
++  __structuredAttrs = true;
++
++  passthru.tests = {
++    pkg-config = testers.testMetaPkgConfig finalAttrs.finalPackage;
++    cmake-config = testers.hasCmakeConfigModules { package = finalAttrs.finalPackage; };
++  };
++
+   meta = {
+     description = "RDF Parser Toolkit";
+     mainProgram = "rapper";
+@@ -74,5 +89,7 @@ stdenv.mkDerivation rec {
+     ];
+     maintainers = [ ];
+     platforms = lib.platforms.unix;
++    pkgConfigModules = [ "raptor2" ];
++    cmakeConfigModules = [ "Raptor2" ];
+   };
+-}
++})
