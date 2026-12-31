@@ -1,30 +1,54 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 000/100] staging-next 2026-12-31
-Date: Thu, 31 Dec 2026 11:24:18 +0000
-Message-ID: <609787@nixpkgs.nixlore.dev>
+Subject: [PATCH 001/100] libmemcached: add {cmake,pkg}ConfigModules and tests
+Date: Thu, 31 Dec 2026 11:24:19 +0000
+Message-ID: <609787.patch.c62d4ab8cbc8@nixpkgs.nixlore.dev>
+In-Reply-To: <609787@nixpkgs.nixlore.dev>
+References: <609787@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609787
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609787/commits/c62d4ab8cbc80901233cbc89a7aa47d19edac8cc
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-##### Helpful links
-
-- workflow docs: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#staging
-- important jobs:
-  https://hydra.nixos.org/job/nixpkgs/staging-next/tested#tabs-constituents
-  https://hydra.nixos.org/job/nixos/staging-next-small/tested
-- jobsets:
-  https://hydra.nixos.org/jobset/nixpkgs/staging-next
-  https://hydra.nixos.org/jobset/nixos/staging-next-small
-- nix-review reports: https://malob.github.io/nix-review-tools-reports/
-- previous staging-next: https://github.com/NixOS/nixpkgs/pull/601400
-
-##### Important breakages
-_nothing so far :-)_
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/609787
-base-commit: 87645c833caa70fc8ac0e6f8b0833750132759bc
+ pkgs/by-name/li/libmemcached/package.nix | 12 ++++++++++++
+ 1 file changed, 12 insertions(+)
+
+diff --git a/pkgs/by-name/li/libmemcached/package.nix b/pkgs/by-name/li/libmemcached/package.nix
+index f38d2e938a88..23d2f39d2cf6 100644
+--- a/pkgs/by-name/li/libmemcached/package.nix
++++ b/pkgs/by-name/li/libmemcached/package.nix
+@@ -10,6 +10,7 @@
+   libevent,
+   ctestCheckHook,
+   memcached,
++  testers,
+ }:
+ 
+ stdenv.mkDerivation (finalAttrs: {
+@@ -60,6 +61,15 @@ stdenv.mkDerivation (finalAttrs: {
+     "memcached_regression_lp583031"
+   ];
+ 
++  passthru.tests = {
++    pkg-config = testers.hasPkgConfigModules {
++      package = finalAttrs.finalPackage;
++    };
++    cmake-config = testers.hasCmakeConfigModules {
++      package = finalAttrs.finalPackage;
++    };
++  };
++
+   __structuredAttrs = true;
+ 
+   meta = {
+@@ -68,5 +78,7 @@ stdenv.mkDerivation (finalAttrs: {
+     description = "Open source C/C++ client library and tools for the memcached server";
+     license = lib.licenses.bsd3;
+     platforms = lib.platforms.linux ++ lib.platforms.darwin;
++    pkgConfigModules = [ "libmemcached" ];
++    cmakeConfigModules = [ "libmemcached" ];
+   };
+ })
