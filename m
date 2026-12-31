@@ -1,48 +1,34 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "kyehn" <kyehn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] openspec: 2.4.1 -> 2.5.0
-Date: Thu, 31 Dec 2026 01:43:11 +0000
-Message-ID: <609674.patch.49c0da730cd8@nixpkgs.nixlore.dev>
-In-Reply-To: <609674@nixpkgs.nixlore.dev>
-References: <609674@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] valentina: fix FileChooser error, fix rpath
+Date: Thu, 31 Dec 2026 01:44:22 +0000
+Message-ID: <609520.c8240952480@nixpkgs.nixlore.dev>
+In-Reply-To: <609520@nixpkgs.nixlore.dev>
+References: <609520@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609674/commits/49c0da730cd874b2720126a4bd4b06f90c130913
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609520#issuecomment-8240952480
+X-GitHub-Login: kyehn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/op/openspec/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/op/openspec/package.nix b/pkgs/by-name/op/openspec/package.nix
-index 8310c99ab73b..21e32da77629 100644
---- a/pkgs/by-name/op/openspec/package.nix
-+++ b/pkgs/by-name/op/openspec/package.nix
-@@ -13,7 +13,7 @@
- 
- stdenvNoCC.mkDerivation (finalAttrs: {
-   pname = "openspec";
--  version = "2.4.1";
-+  version = "2.5.0";
-   __structuredAttrs = true;
-   strictDeps = true;
- 
-@@ -21,14 +21,14 @@ stdenvNoCC.mkDerivation (finalAttrs: {
-     owner = "Fission-AI";
-     repo = "OpenSpec";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-49CxxtsfSjxFrMl/9nCf4aXH/5I7PgTX8/2odLGDKmE=";
-+    hash = "sha256-/QkQTu1xD8EeskOtyg+V/Hb4M00QPDIIKtcDwcQYLds=";
-   };
- 
-   pnpmDeps = fetchPnpmDeps {
-     inherit (finalAttrs) pname version src;
-     pnpm = pnpm_10;
-     fetcherVersion = 3;
--    hash = "sha256-wJvekAALhgVkZlWOGVIQER3lgAEeOUE4wTilCpoDS5E=";
-+    hash = "sha256-qI10VOLcSTuDVjYiDmamzqIBESxiwiS1apGgdgswwHs=";
-   };
- 
-   nativeBuildInputs = [
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 609520`
+Commit: `5a48b528c517f1e03959aa1bcb184e6771a02854`
+
+---
+### `x86_64-linux`
+
+  ✅ 1 package built:
+
+- valentina
+
+---
+### `aarch64-linux`
+
+  ✅ 1 package built:
+
+- valentina
