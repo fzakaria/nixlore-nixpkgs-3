@@ -1,12 +1,12 @@
 From: "phanirithvij" <phanirithvij2000@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/6] python3Packages.licensedcode-index: init at 33.0.0
-Date: Thu, 31 Dec 2026 13:29:14 +0000
-Message-ID: <609829.patch.f62cc8df4434@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/6] python3Packages.scancode-toolkit: 32.5.0 -> 33.0.0
+Date: Thu, 31 Dec 2026 13:29:15 +0000
+Message-ID: <609829.patch.da52c2334ae9@nixpkgs.nixlore.dev>
 In-Reply-To: <609829@nixpkgs.nixlore.dev>
 References: <609829@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609829/commits/f62cc8df443482168687aa070964f67b41fe4730
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609829/commits/da52c2334ae97e10039bfb9bec400d086f6bc8c7
 X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,61 +14,141 @@ Content-Transfer-Encoding: 8bit
 
 Signed-off-by: phanirithvij <phanirithvij2000@gmail.com>
 ---
- .../licensedcode-index/default.nix            | 34 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 36 insertions(+)
- create mode 100644 pkgs/development/python-modules/licensedcode-index/default.nix
+ .../scancode-toolkit/default.nix              | 44 ++++++++++++++-----
+ 1 file changed, 34 insertions(+), 10 deletions(-)
 
-diff --git a/pkgs/development/python-modules/licensedcode-index/default.nix b/pkgs/development/python-modules/licensedcode-index/default.nix
-new file mode 100644
-index 000000000000..187a9f2e3892
---- /dev/null
-+++ b/pkgs/development/python-modules/licensedcode-index/default.nix
-@@ -0,0 +1,34 @@
-+{
-+  lib,
-+  buildPythonPackage,
-+  fetchPypi,
+diff --git a/pkgs/development/python-modules/scancode-toolkit/default.nix b/pkgs/development/python-modules/scancode-toolkit/default.nix
+index 02f21fe77249..c801a6502210 100644
+--- a/pkgs/development/python-modules/scancode-toolkit/default.nix
++++ b/pkgs/development/python-modules/scancode-toolkit/default.nix
+@@ -10,6 +10,7 @@
+   colorama,
+   commoncode,
+   container-inspector,
++  cyseq,
+   debian-inspector,
+   dparse2,
+   extractcode,
+@@ -18,6 +19,7 @@
+   fasteners,
+   fetchPypi,
+   fingerprints,
 +  flot,
-+}:
-+
-+buildPythonPackage (finalAttrs: {
-+  pname = "licensedcode-index";
+   ftfy,
+   gemfileparser2,
+   html5lib,
+@@ -28,11 +30,13 @@
+   jinja2,
+   jsonstreams,
+   license-expression,
++  licensedcode-index,
+   lxml,
+   markupsafe,
+   multiregex,
++  normality,
+   packageurl-python,
+-  packaging,
++  packvers,
+   parameter-expansion-patched,
+   pefile,
+   pip-requirements-parser,
+@@ -46,12 +50,12 @@
+   pygments,
+   pymaven-patch,
+   pytestCheckHook,
++  python,
+   requests,
+   saneyaml,
+-  setuptools,
+   spdx-tools,
+   text-unidecode,
+-  toml,
++  tomli,
+   typecode,
+   typecode-libmagic,
+   urlpy,
+@@ -61,20 +65,31 @@
+ 
+ buildPythonPackage (finalAttrs: {
+   pname = "scancode-toolkit";
+-  version = "32.5.0";
 +  version = "33.0.0";
-+  pyproject = true;
+   pyproject = true;
+ 
+   src = fetchPypi {
+     pname = "scancode_toolkit";
+     inherit (finalAttrs) version;
+-    hash = "sha256-WXAZCk0aRmKb1UU1ud95mZFHAMC9U+gDRd9w7TZTVSA=";
++    hash = "sha256-+DIfM0fpezPqHjlWtgdCvpOsjZkThZx6WPDq7oAPGAA=";
+   };
+ 
+   patches = [ ./0001-remove-add_hookspecs-call-incompatible-with-pluggy-1.4.patch ];
+ 
++  postPatch = ''
++    cp pyproject-scancode-toolkit.toml pyproject.toml
++  '';
 +
-+  src = fetchPypi {
-+    pname = "licensedcode_index";
-+    inherit (finalAttrs) version;
-+    hash = "sha256-acfcY7Q0kya/LtU64xOh/rXrRTNBURUP+yY3EyP1BgE=";
-+  };
-+
+   dontConfigure = true;
+ 
+-  build-system = [ setuptools ];
 +  build-system = [ flot ];
 +
-+  # Data-only pre-built license index package; no test suite
-+  doCheck = false;
++  pythonRelaxDeps = [
++    "fingerprints"
++    "normality"
++    "pluggy"
++    "spdx-tools"
++  ];
+ 
+   dependencies = [
+     attrs
+@@ -86,6 +101,7 @@ buildPythonPackage (finalAttrs: {
+     colorama
+     commoncode
+     container-inspector
++    cyseq
+     debian-inspector
+     dparse2
+     extractcode
+@@ -103,11 +119,13 @@ buildPythonPackage (finalAttrs: {
+     jinja2
+     jsonstreams
+     license-expression
++    licensedcode-index
+     lxml
+     markupsafe
+     multiregex
++    normality
+     packageurl-python
+-    packaging
++    packvers
+     parameter-expansion-patched
+     pefile
+     pip-requirements-parser
+@@ -124,7 +142,7 @@ buildPythonPackage (finalAttrs: {
+     saneyaml
+     spdx-tools
+     text-unidecode
+-    toml
++    tomli
+     typecode
+     typecode-libmagic
+     urlpy
+@@ -135,9 +153,15 @@ buildPythonPackage (finalAttrs: {
+ 
+   nativeCheckInputs = [ pytestCheckHook ];
+ 
+-  # Pre-generating license index
++  preCheck = ''
++    export SCANCODE_LICENSE_INDEX_CACHE="${licensedcode-index}/${python.sitePackages}/licensedcode/data/cache"
++  '';
 +
-+  meta = {
-+    description = "Pre-built ScanCode licensedb license and license rules index";
-+    homepage = "https://github.com/aboutcode-org/scancode-toolkit";
-+    license = with lib.licenses; [
-+      asl20
-+      cc-by-40
-+    ];
-+    maintainers = [ ];
-+    teams = with lib.teams; [ ngi ];
-+  };
-+})
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 1d2b5317a7b5..c04cf94804a6 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -10138,6 +10138,8 @@ self: super: with self; {
++  # Link the pre-built license index into scancode's own package tree so
++  # scancode_config finds it instead of trying to mkdir in the read-only store.
+   postInstall = ''
+-    $out/bin/scancode-reindex-licenses
++    ln -s ${licensedcode-index}/${python.sitePackages}/licensedcode/data \
++      $out/${python.sitePackages}/licensedcode/data
+   '';
  
-   license-expression = callPackage ../development/python-modules/license-expression { };
- 
-+  licensedcode-index = callPackage ../development/python-modules/licensedcode-index { };
-+
-   licomp = callPackage ../development/python-modules/licomp { };
- 
-   licomp-doubleopen = callPackage ../development/python-modules/licomp-doubleopen { };
+   pythonImportsCheck = [ "scancode" ];
