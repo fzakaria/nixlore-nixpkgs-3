@@ -1,17 +1,17 @@
-From: "hsjobeki" <hsjobeki@users.noreply.github.com>
+From: "rachyandco" <rachyandco@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lib.types.attrTag: fix typo in docs
-Date: Thu, 31 Dec 2026 10:28:41 +0000
-Message-ID: <609738.r6573097769@nixpkgs.nixlore.dev>
-In-Reply-To: <609738@nixpkgs.nixlore.dev>
-References: <609738@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] nym-vpnd, nym-vpnc, nym-vpn-app: init at 2026.18.1; nixos/nym-vpn: init module
+Date: Thu, 31 Dec 2026 10:29:33 +0000
+Message-ID: <520938.c8251418839@nixpkgs.nixlore.dev>
+In-Reply-To: <520938@nixpkgs.nixlore.dev>
+References: <520938@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609738#pullrequestreview-6573097769
-X-GitHub-Login: hsjobeki
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520938#issuecomment-8251418839
+X-GitHub-Login: rachyandco
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> I don't have Nym so I can't test it properly
 
-Reviewed-by: hsjobeki <hsjobeki@users.noreply.github.com>
+even without an account, app should launch and connect to the daemon and be in a ready state.
