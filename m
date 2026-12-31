@@ -1,42 +1,60 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "otavio" <otavio@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gomplate: 5.3.2 -> 5.3.3
+Subject: [PATCH 0/1] robotframework-robocop: 9.5.1 -> 9.6.0
 Date: Thu, 31 Dec 2026 09:05:55 +0000
-Message-ID: <609747.patch.ffc803ce1627@nixpkgs.nixlore.dev>
-In-Reply-To: <609747@nixpkgs.nixlore.dev>
-References: <609747@nixpkgs.nixlore.dev>
+Message-ID: <609748@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609747/commits/ffc803ce1627688fede5ee0f5880ce3842c84fd2
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609748
+X-GitHub-Login: otavio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/go/gomplate/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Changelog: https://github.com/MarketSquare/robotframework-robocop/releases/tag/v9.6.0
 
-diff --git a/pkgs/by-name/go/gomplate/package.nix b/pkgs/by-name/go/gomplate/package.nix
-index 8ce164924613..bfec78ffe154 100644
---- a/pkgs/by-name/go/gomplate/package.nix
-+++ b/pkgs/by-name/go/gomplate/package.nix
-@@ -6,16 +6,16 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "gomplate";
--  version = "5.3.2";
-+  version = "5.3.3";
- 
-   src = fetchFromGitHub {
-     owner = "hairyhenderson";
-     repo = "gomplate";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-cCa+i56lveGiNRS/O+0T/8TR1k5BRM2j4qlGlwktTbU=";
-+    hash = "sha256-MHh4yCp+b88xKn2rtA5kpFz6Zv6hAR4rxm85I4fdjls=";
-   };
- 
--  vendorHash = "sha256-XPuHKPvV7w/r/aIvXplTTFx7P0qHgoM4PtqGVhMR4lw=";
-+  vendorHash = "sha256-NwluxTPoROUTaV3+E0mAX3+Fc/YdUAuBzv0Oow4fC+g=";
- 
-   ldflags = [
-     "-s"
+- New rule `overridden-iterated-variable` (VAR14), enabled by default with severity W.
+- `--fix` support for NAME04 and ORD03.
+- Formatter fixes for inline IF, `ReplaceWithVAR`, `NormalizeSeparators`, `RenameVariables` and others.
+- No change to `pyproject.toml` dependencies.
+
+`robocop-mcp` stays removed: `fastmcp` does not build yet.
+
+AI use: I prepared this update with Claude Code (claude-opus-5-5). I checked the diff, the changelog and the test results.
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform (tested on x86_64-linux only):
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/609748
+base-commit: fd0e8a74fb582cbd0eb49a9d71ecaf30e8ba13b5
