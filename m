@@ -1,54 +1,26 @@
-From: =?utf-8?q?=C4=B0lkecan_Bozdo=C4=9Fan?= <ilkecan@protonmail.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] nixos/doc: document running sysinit services on every switch
-Date: Thu, 31 Dec 2026 01:29:34 +0000
-Message-ID: <609670.patch.5ca94ace0c2a@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixos/systemd/tmpfiles: reapply rules on every switch
+Date: Thu, 31 Dec 2026 01:30:34 +0000
+Message-ID: <609670.r6568821241@nixpkgs.nixlore.dev>
 In-Reply-To: <609670@nixpkgs.nixlore.dev>
 References: <609670@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609670/commits/5ca94ace0c2af0b36d07adab47b8b6529e79e91f
-X-GitHub-Login: ilkecan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609670#pullrequestreview-6568821241
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The manual only shows how to restart a sysinit service when its
-configuration changes. Services that repair state changed by something
-else, such as systemd-tmpfiles-resetup.service, need to run on every
-switch instead.
----
- .../manual/development/unit-handling.section.md | 17 ++++++++++++++---
- 1 file changed, 14 insertions(+), 3 deletions(-)
+Thanks for contributing to the documentation.
 
-diff --git a/nixos/doc/manual/development/unit-handling.section.md b/nixos/doc/manual/development/unit-handling.section.md
-index 709a55f934d6..2d4bf5104998 100644
---- a/nixos/doc/manual/development/unit-handling.section.md
-+++ b/nixos/doc/manual/development/unit-handling.section.md
-@@ -95,8 +95,7 @@ restarted correctly. This applies both to the ordering between these sysinit
- services as well as ensuring that sysinit units are restarted before "normal"
- units.
- 
--To make an existing sysinit service restart correctly during system switch, you
--have to declare:
-+To restart an existing sysinit service in the correct order when its configuration changes, declare:
- 
- ```nix
- {
-@@ -108,4 +107,16 @@ have to declare:
- }
- ```
- 
--You need to configure appropriate `restartTriggers` specific to your service.
-+Set `restartTriggers` to the configuration files that your service reads.
-+
-+To run your service on every switch, even if nothing changed, replace `restartTriggers` with `partOf`:
-+
-+```nix
-+{
-+  systemd.services.my-sysinit = {
-+    requiredBy = [ "sysinit-reactivation.target" ];
-+    before = [ "sysinit-reactivation.target" ];
-+    partOf = [ "sysinit-reactivation.target" ];
-+  };
-+}
-+```
+Follow the [documentation style guide](https://github.com/NixOS/nixpkgs/blob/master/doc/styleguide.md), especially:
+
+- Show, don’t tell. Start with a minimal working example. Explain after the code.
+- Avoid meta-commentary. Don’t write "This section explains how to…".
+- Use present tense, imperative mood, and active voice. For example: "Run the command," not "The user should run the following command."
+- Avoid vague references like "this" when the referent is unclear. Write "This command creates a folder," not "This will create a folder."
+- Be direct. Avoid "should", "might", "typically", and "usually".
+- Cut filler words like "simply", "just", "easily", and "basically". Use "to" instead of "in order to".
+
+For larger changes, such as adding or removing whole sections, ask the NixOS documentation team for review.
