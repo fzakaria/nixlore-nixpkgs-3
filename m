@@ -1,24 +1,24 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lz4: 1.11.1 -> 1.12.0
-Date: Thu, 31 Dec 2026 18:14:03 +0000
-Message-ID: <609735.c8261951759@nixpkgs.nixlore.dev>
-In-Reply-To: <609735@nixpkgs.nixlore.dev>
-References: <609735@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.inkcut: disable pythonMetadataCheckHook
+Date: Thu, 31 Dec 2026 18:15:20 +0000
+Message-ID: <609423.rc5111644296@nixpkgs.nixlore.dev>
+In-Reply-To: <609423.patch.73bcd8862e23@nixpkgs.nixlore.dev>
+References: <609423@nixpkgs.nixlore.dev> <609423.patch.73bcd8862e23@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609735#issuecomment-8261951759
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609423#discussion_r5111644296
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `staging-26.11`, because it was unable to cherry-pick the commit(s).
+> diff --git a/pkgs/by-name/in/inkcut/package.nix b/pkgs/by-name/in/inkcut/package.nix
+> @@ -56,6 +56,10 @@ python3.pkgs.buildPythonApplication rec {
+>      "inkcut.preview"
+>    ];
+>  
+> +  # Until https://github.com/inkcut/inkcut/issues/461
+> +  # is resolved (likely next post-2.1.8 release)
+> +  dontCheckPythonMetadata = true;
 
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin staging-26.11
-git worktree add -d .worktree/backport-609735-to-staging-26.11 origin/staging-26.11
-cd .worktree/backport-609735-to-staging-26.11
-git switch --create backport-609735-to-staging-26.11
-git cherry-pick -x eaf03daa35e4f9ccba25bbc89924800eb00a7b0d
-```
+use `pyprojectVersionPatchHook` instead
