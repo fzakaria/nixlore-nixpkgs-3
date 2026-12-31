@@ -1,28 +1,54 @@
-From: "ninelore" <ninelore@users.noreply.github.com>
+From: "timokau" <timokau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nightscout: init at 15.0.9, nixos/nightscout: init
-Date: Thu, 31 Dec 2026 11:46:30 +0000
-Message-ID: <609765.rc5108826713@nixpkgs.nixlore.dev>
-In-Reply-To: <609765.r6573615011@nixpkgs.nixlore.dev>
-References: <609765@nixpkgs.nixlore.dev> <609765.r6573615011@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] nixos/snapper: rename cleanup interval, clean up hourly by default
+Date: Thu, 31 Dec 2026 12:04:09 +0000
+Message-ID: <609799@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609765#discussion_r5108826713
-X-GitHub-Login: ninelore
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609799
+X-GitHub-Login: timokau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261231114630.QHHXQsSrwBoEAIlCByuci9CoN9BN-EhpH63WFJhJoh0@z>
+Message-ID: <20261231120409.HLk3jz0QnWA5ok9iuh5v-HHngRcfJu8s3TB8DzGqyY8@z>
 
-> diff --git a/nixos/modules/services/web-apps/nightscout.nix b/nixos/modules/services/web-apps/nightscout.nix
-> @@ -0,0 +1,136 @@
-> [...]
-> +      default = null;
-> +      description = ''
-> +        Path to an environment file containing sensitive configuration such as `API_SECRET` and `MONGODB_URI`.
-> +
-> +        Values in this file override those specified in {option}`${opt.settings}`.
-> +      '';
-> +      example = "/run/secrets/nightscout.env";
-> +    };
+snapper on nixos currently defaults to a `OnUnitActiveSec` timer of 1 day or once per reboot. This fails on laptops which are regularly suspended, thus rarely triggering either condition. Upstream snapper [uses](https://github.com/openSUSE/snapper/blob/v0.13.2/data/cleanup.timer#L7) `OnUnitActiveSec` as well, but defaults to 1h which makes this less noticeable. Here I propose we rename the option to make the behavior more obvious and then align the default with upstream.
 
-I doubt this is a good idea since it basically violates [RFC 42](https://github.com/NixOS/rfcs/blob/master/rfcs/0042-config-option.md) and has no benefit since a path will get copied into the world-readable nix store anyway. Users should use a [proper secret managing scheme](https://wiki.nixos.org/wiki/Comparison_of_secret_managing_schemes)
+Assisted-by: Claude Code (claude-opus-5-5)
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [x] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/609799
+base-commit: f757402e8e788b1244ece4473d52876e97bb2e1f
