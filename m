@@ -1,35 +1,31 @@
-From: "Evan Porter" <evanwporter@gmail.com>
+From: "sotormd" <sotormd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] musl: add patch for OVE-20261229-0001
-Date: Thu, 31 Dec 2026 04:00:00 +0000
-Message-ID: <609704.patch.8c2eda22f3ef@nixpkgs.nixlore.dev>
-In-Reply-To: <609704@nixpkgs.nixlore.dev>
-References: <609704@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sway-unwrapped.writeSway: init
+Date: Thu, 31 Dec 2026 04:22:19 +0000
+Message-ID: <609588.r6570145473@nixpkgs.nixlore.dev>
+In-Reply-To: <609588@nixpkgs.nixlore.dev>
+References: <609588@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609704/commits/8c2eda22f3ef9d508a0567e9e47edd334710c4d1
-X-GitHub-Login: evanwporter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609588#pullrequestreview-6570145473
+X-GitHub-Login: sotormd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261231042219.Fc5ws81XD6jsh3uWfhZYBXlwXS9Idd7J0xk4joUHRxE@z>
 
-https://www.openwall.com/lists/musl/2026/12/30/1
----
- pkgs/by-name/mu/musl/package.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+Thank you for the contribution!
 
-diff --git a/pkgs/by-name/mu/musl/package.nix b/pkgs/by-name/mu/musl/package.nix
-index b6a43c61b5ee..4825ee2bf0aa 100644
---- a/pkgs/by-name/mu/musl/package.nix
-+++ b/pkgs/by-name/mu/musl/package.nix
-@@ -104,6 +104,11 @@ stdenv.mkDerivation (finalAttrs: {
-       url = "https://www.openwall.com/lists/musl/2026/12/29/1/1";
-       hash = "sha256-R+tlrRn7R5kbq9GFuIXOLH2qvvetnTx9R4nF3nFTl/0=";
-     })
-+    (fetchurl {
-+      name = "OVE-20261229-0001.patch";
-+      url = "https://www.openwall.com/lists/musl/2026/12/30/1/1";
-+      hash = "sha256-9EvT/Z/NRl3ZBytKZi0ZAdmjJcAqqB240VMtI5bDsgQ=";
-+    })
-   ];
- 
-   env = {
+However, I do not think this abstraction belongs in Nixpkgs.
+
+tldr, configuration generation is outside the scope of the sway package (and module), and we would like to keep it that way (as is for all other wayland compositors). I'd prefer to not introduce a sway-specific configuration dsl that we would have to maintain. This functionality is better maintained independently.
+
+- No other wayland compositor in nixpkgs provides a similar configuration writer.
+- This introduces an additional abstraction that needs to track sway's configuration semantics. Even if upstream changes are infrequent (as is the case with sway), this is unnecessary maintenance overhead.
+- I can see this being useful if the `programs.sway` module eventually adds a way to configure sway, but even then we would like to align with freeform module options prescribed by [rfc 0042](https://github.com/NixOS/rfcs/blob/master/rfcs/0042-config-option.md). `writeSway` instead introduces its own limited configuration schema.
+- Users can already manage their sway configuration using nixpkgs' `environment.etc`, or provide a custom sway package/wrapper. *How* exactly users generate this configuration is outside the scope of nixpkgs, as is the case with other wayland compositors.
+- This functionality could be maintained independently and consumed by users who prefer a structured Nix abstraction for generating sway configurations (eg, like the home-manager sway module or the popular [niri-flake](https://github.com/sodiboo/niri-flake) which provides Nix configuration, outside nixpkgs).
+
+Cheers
+
+
+ps: use wiki.nixos.org for your wiki needs! nixos.wiki is not the official wiki
