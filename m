@@ -1,45 +1,47 @@
-From: =?utf-8?q?Daniels_=C5=A0atcs?= <dev@dshatz.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/74] python3Packages.connectrpc: fix tests with pytest 9.2, pytest-timeout 2.5
-Date: Thu, 31 Dec 2026 04:00:03 +0000
-Message-ID: <609704.patch.4549f0119496@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/74] python3Packages.primp: 2.0.2 -> 2.0.3
+Date: Thu, 31 Dec 2026 04:00:04 +0000
+Message-ID: <609704.patch.0611a691c208@nixpkgs.nixlore.dev>
 In-Reply-To: <609704@nixpkgs.nixlore.dev>
 References: <609704@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609704/commits/4549f0119496021971696b68430c8e12e3e446d3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609704/commits/0611a691c208a638fa026ab4174abc44d0ee9c98
 X-GitHub-Login: evanwporter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/connectrpc/default.nix | 9 ++++-----
- 1 file changed, 4 insertions(+), 5 deletions(-)
+ pkgs/development/python-modules/primp/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/connectrpc/default.nix b/pkgs/development/python-modules/connectrpc/default.nix
-index b0c45323abb1..02537bc1cc3e 100644
---- a/pkgs/development/python-modules/connectrpc/default.nix
-+++ b/pkgs/development/python-modules/connectrpc/default.nix
-@@ -32,11 +32,6 @@ buildPythonPackage (finalAttrs: {
-     hash = "sha256-/lT/u/yyLZWkU92MgLFq6v1Jh+78O2WcW9/zqLNPTrc=";
+diff --git a/pkgs/development/python-modules/primp/default.nix b/pkgs/development/python-modules/primp/default.nix
+index eb902d58109d..d278d783654e 100644
+--- a/pkgs/development/python-modules/primp/default.nix
++++ b/pkgs/development/python-modules/primp/default.nix
+@@ -14,21 +14,21 @@
+ 
+ buildPythonPackage (finalAttrs: {
+   pname = "primp";
+-  version = "2.0.2";
++  version = "2.0.3";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "deedy5";
+     repo = "primp";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-5vzI2BrYKHq6s/cG3KqLgZgBJuiCYDPNQyf3WM/+zaw=";
++    hash = "sha256-XkvEjKq6guah5ocqgYJU/D+eI4Cgr89BLnCjgH3hsHY=";
    };
  
--  postPatch = ''
--    substituteInPlace pyproject.toml \
--      --replace-fail "timeout = 1800  # 30 min" 'timeout = "1800"'
--  '';
--
-   build-system = [ uv-build ];
+   buildAndTestSubdir = "crates/primp-python";
  
-   dependencies = [
-@@ -75,6 +70,10 @@ buildPythonPackage (finalAttrs: {
-     "test_joint_release_package_versions_match"
-   ];
+   cargoDeps = rustPlatform.fetchCargoVendor {
+     inherit (finalAttrs) pname version src;
+-    hash = "sha256-Rfe7diYEUy2unWj0v/tVOr9uLMzVXIejEsK3CcXhLQQ=";
++    hash = "sha256-5IHCZ15iC8DNbkiRT/MgzI1HxqmosCsYp0d/ZPdXofo=";
+   };
  
-+  pytestFlags = [
-+    "-oasyncio_default_fixture_loop_scope=function"
-+  ];
-+
-   meta = {
-     description = "Server and client runtime library for Connect RPC";
-     homepage = "https://github.com/connectrpc/connect-py";
+   nativeBuildInputs = [
