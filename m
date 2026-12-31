@@ -1,60 +1,18 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "tv42" <tv42@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gfxstream: fix build on Darwin
-Date: Thu, 31 Dec 2026 20:15:21 +0000
-Message-ID: <607718.c8264441278@nixpkgs.nixlore.dev>
-In-Reply-To: <607718@nixpkgs.nixlore.dev>
-References: <607718@nixpkgs.nixlore.dev>
+Subject: Re: Hydra build failure: fclones
+Date: Thu, 31 Dec 2026 20:15:44 +0000
+Message-ID: <608075.c8264449251@nixpkgs.nixlore.dev>
+In-Reply-To: <608075@nixpkgs.nixlore.dev>
+References: <608075@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607718#issuecomment-8264441278
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/608075#issuecomment-8264449251
+X-GitHub-Login: tv42
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## [`npb`](https://github.com/samestep/npb/tree/v1.3.1) · c1cadaf0f7a4d936ef891d301f63febeddeeb1b8 → 4e7604256f346c5a5a8e9f95880cb50ddf7b5226
-```sh
-npb -s x86_64-linux -s aarch64-linux -s aarch64-darwin --base c1cadaf0f7a4d936ef891d301f63febeddeeb1b8 --head 4e7604256f346c5a5a8e9f95880cb50ddf7b5226
-```
-Expand this for a legend of all symbols below.
-- ✅ = successfully built
-- ❌ = failed to build
-- 🚫 = dependency failed to build
-- ❔ = couldn't try to build
-- ⏩ = failed to evaluate
-- ➖ = doesn't exist
+I can confirm fclones fails to build, with that message, on zfs that came from `zpool create -O mountpoint=none -O atime=off -O compression=zstd -O xattr=sa -O acltype=posixacl -O encryption=aes-256-gcm -O keyformat=passphrase -o autotrim=on`. (I haven't tried to minimize that to see what part is triggering it; this is a real host not a scratch box.)
 
-### `x86_64-linux`
-
-No changes.
-
-### `aarch64-linux`
-
-No changes.
-
-### `aarch64-darwin`
-
-🚫 → 🚫 · 4 packages
-- `ramalama.tests.mlx`
-- `ramalama.tests.nocontainer`
-- `ramalama.tests.withoutPodman`
-- `ramalama`
-
-🚫 → ✅ · 15 packages (14 unique)
-- `ansible-builder` = `python314Packages.ansible-builder`
-- `ansible-navigator`
-- `colima.tests.version`
-- `colima`
-- `krunkit`
-- `libkrun-efi.tests.withoutGpu`
-- `libkrun-efi`
-- `out-of-tree`
-- `podman-desktop`
-- `podman`
-- `python315Packages.ansible-builder`
-- `rutabaga_gfx`
-- `sh4d0wup`
-- `snouty`
-
-❌ → ✅ · 1 package
-- `gfxstream`
+`xattr=sa` is the default for ZFS.
+https://openzfs.github.io/openzfs-docs/man/master/7/zfsprops.7.html#xattr
