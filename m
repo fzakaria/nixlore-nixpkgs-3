@@ -1,44 +1,37 @@
 From: "Doron Behar" <doron.behar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 083/100] python3Packages.scipy: use pythonRelaxBuildSystemHook
-Date: Thu, 31 Dec 2026 11:25:41 +0000
-Message-ID: <609787.patch.1629beb7a7ea@nixpkgs.nixlore.dev>
+Subject: [PATCH 084/100] python3Packages.matplotlib: split nativeBuildInputs to several lines
+Date: Thu, 31 Dec 2026 11:25:42 +0000
+Message-ID: <609787.patch.57c97d51b33b@nixpkgs.nixlore.dev>
 In-Reply-To: <609787@nixpkgs.nixlore.dev>
 References: <609787@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609787/commits/1629beb7a7ea7522e0fa52a297c24b12a8ef8d36
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609787/commits/57c97d51b33b44518419dce55aebb3f418828632
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261231112541.AridMpqx2eEGVOuKFjKjbDJnW3EcldOpGeE6st0kN-w@z>
+Message-ID: <20261231112542.4dPLEMWcUXt_C_JAspdgjG8HKD_RrA6vJTJCo6QtUh8@z>
 
 ---
- pkgs/development/python-modules/scipy/default.nix | 14 +++++++-------
- 1 file changed, 7 insertions(+), 7 deletions(-)
+ pkgs/development/python-modules/matplotlib/default.nix | 7 ++++++-
+ 1 file changed, 6 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/python-modules/scipy/default.nix b/pkgs/development/python-modules/scipy/default.nix
-index 96e14b033998..de3ea9bb0447 100644
---- a/pkgs/development/python-modules/scipy/default.nix
-+++ b/pkgs/development/python-modules/scipy/default.nix
-@@ -64,13 +64,13 @@ buildPythonPackage (finalAttrs: {
-     })
-   ];
+diff --git a/pkgs/development/python-modules/matplotlib/default.nix b/pkgs/development/python-modules/matplotlib/default.nix
+index c9076c972d19..16da9d75b4b9 100644
+--- a/pkgs/development/python-modules/matplotlib/default.nix
++++ b/pkgs/development/python-modules/matplotlib/default.nix
+@@ -104,7 +104,12 @@ buildPythonPackage (finalAttrs: {
+         --replace-fail libwayland-client.so.0 ${wayland}/lib/libwayland-client.so.0
+     '';
  
--  postPatch = ''
--    substituteInPlace pyproject.toml \
--      --replace-fail '"pybind11>=2.13.2,<3.1.0",' '"pybind11",' \
--      --replace-fail "meson-python>=0.15.0,<0.22.0" "meson-python>=0.15.0" \
--      --replace-fail "Cython>=3.2.0,<3.3.0" "Cython>=3.2.0"
--  ''
--  + lib.optionalString (stdenv.hostPlatform.isDarwin) ''
-+  pythonRelaxBuildSystem = [
-+    "pybind11"
-+    "meson-python"
-+    "Cython"
+-  nativeBuildInputs = [ pkg-config ] ++ lib.optionals enableGtk3 [ gobject-introspection ];
++  nativeBuildInputs = [
++    pkg-config
++  ]
++  ++ lib.optionals enableGtk3 [
++    gobject-introspection
 +  ];
-+
-+  postPatch = lib.optionalString (stdenv.hostPlatform.isDarwin) ''
-     substituteInPlace scipy/meson.build \
-       --replace-fail "r = run_command('xcrun', '-sdk', 'macosx', '--show-sdk-version', check: true)" ""
-     substituteInPlace scipy/meson.build \
+ 
+   buildInputs = [
+     ffmpeg-headless
