@@ -1,31 +1,34 @@
-From: "phanirithvij" <phanirithvij@users.noreply.github.com>
+From: "nokazn" <nokazn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/14] dep-scan: run full integration tests
-Date: Thu, 31 Dec 2026 09:48:45 +0000
-Message-ID: <609763@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] proto: 0.64.0 -> 0.65.3
+Date: Thu, 31 Dec 2026 10:59:21 +0000
+Message-ID: <609779@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609763
-X-GitHub-Login: phanirithvij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609779
+X-GitHub-Login: nokazn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261231094845.RSQPoaR_wx31sY71hCPNHk4P7UZnpT434f9vnB0_tOY@z>
+Message-ID: <20261231105921.Cy8M8-m26-xo6lzHRKuAKz1SfJ--HSFJVRDQZQnc-M8@z>
 
-Adds a thorough intergration test to dep-scan, moving the tests to passthru.
+Supersedes #608809.
 
-Stacked on https://github.com/NixOS/nixpkgs/pull/609696
+The owner's name of the upstream proto repository has changed in v0.65.3, so this PR includes some fields updates.
+Auto PR #608809 built successfully, but commands like `proto install node` doesn't work.
+
+Changelog: https://github.com/titon/proto/releases/tag/v0.65.3
 
 ## Things done
 
 - [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
+- [x] Follows the [automation/AI policy].
 - Built on platform:
   - [ ] x86_64-linux
   - [ ] aarch64-linux
-  - [ ] aarch64-darwin
+  - [x] aarch64-darwin
 - Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
   - [ ] [Package tests] at `passthru.tests`.
   - [ ] [NixOS tests] in [nixos/tests].
   - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
@@ -50,5 +53,5 @@ Stacked on https://github.com/NixOS/nixpkgs/pull/609696
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/609763
-base-commit: 9e346042e360305cbb8f679bd25b9d014e457f8f
+GitHub: https://github.com/NixOS/nixpkgs/pull/609779
+base-commit: 2ae5b5bf31930a07af2f154a4c9e784c5ecc5029
