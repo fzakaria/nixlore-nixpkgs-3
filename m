@@ -1,15 +1,39 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lfk: 0.14.19 -> 0.19.18
+Subject: [PATCH 1/1] python3Packages.aioacaia: 0.2.3 -> 0.2.7
 Date: Thu, 31 Dec 2026 09:09:59 +0000
-Message-ID: <552026.merged.1798708199@nixpkgs.nixlore.dev>
-In-Reply-To: <552026@nixpkgs.nixlore.dev>
-References: <552026@nixpkgs.nixlore.dev>
+Message-ID: <609752.patch.6db0610fb4e0@nixpkgs.nixlore.dev>
+In-Reply-To: <609752@nixpkgs.nixlore.dev>
+References: <609752@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552026
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609752/commits/6db0610fb4e09d80f507b38934781748507df9d8
+X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 11059ad89cac3bcc4be50a035eeceb52e0545eec.
+---
+ pkgs/development/python-modules/aioacaia/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/aioacaia/default.nix b/pkgs/development/python-modules/aioacaia/default.nix
+index c6e670200123..19a08668e826 100644
+--- a/pkgs/development/python-modules/aioacaia/default.nix
++++ b/pkgs/development/python-modules/aioacaia/default.nix
+@@ -9,14 +9,14 @@
+ 
+ buildPythonPackage rec {
+   pname = "aioacaia";
+-  version = "0.2.3";
++  version = "0.2.7";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "zweckj";
+     repo = "aioacaia";
+     tag = "v${version}";
+-    hash = "sha256-asD/ZmlKVn0wwElpNS8EsfHDR80waf8+2FaIxf2WWbI=";
++    hash = "sha256-eZ3TSGCM883z0hZ748NmiN+VToGaFyW5qSPYRUE1gdc=";
+   };
+ 
+   build-system = [ setuptools ];
