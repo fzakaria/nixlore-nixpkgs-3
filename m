@@ -1,57 +1,53 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.justnimbus: 0.7.4 -> 0.8.0
-Date: Thu, 31 Dec 2026 13:21:15 +0000
-Message-ID: <609821.patch.f532b453f828@nixpkgs.nixlore.dev>
-In-Reply-To: <609821@nixpkgs.nixlore.dev>
-References: <609821@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.notifications-python-client: 13.0.0 -> 14.0.0
+Date: Thu, 31 Dec 2026 13:21:24 +0000
+Message-ID: <609822@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609821/commits/f532b453f828168371e271f1e50d0c51f94998b9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609822
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/kvanzuijlen/justnimbus/releases/tag/0.8.0
----
- .../python-modules/justnimbus/default.nix            | 12 ++++++++----
- 1 file changed, 8 insertions(+), 4 deletions(-)
+Diff: https://github.com/alphagov/notifications-python-client/compare/13.0.0...14.0.0
 
-diff --git a/pkgs/development/python-modules/justnimbus/default.nix b/pkgs/development/python-modules/justnimbus/default.nix
-index 3e755bab411d..c0389d3d961f 100644
---- a/pkgs/development/python-modules/justnimbus/default.nix
-+++ b/pkgs/development/python-modules/justnimbus/default.nix
-@@ -1,5 +1,6 @@
- {
-   lib,
-+  aiomqtt,
-   buildPythonPackage,
-   fetchFromGitHub,
-   poetry-core,
-@@ -8,19 +9,22 @@
- 
- buildPythonPackage rec {
-   pname = "justnimbus";
--  version = "0.7.4";
-+  version = "0.8.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "kvanzuijlen";
-     repo = "justnimbus";
-     tag = version;
--    hash = "sha256-FsuvpmMWBYI1LheO3NFfCeaW4m3YQ41Tc81TP3gdNqo=";
-+    hash = "sha256-mCoHX3m5fNlsSzARHh5AI5m9h1t7HUjkOpdMVQ/hh7g=";
-   };
- 
--  nativeBuildInputs = [ poetry-core ];
-+  build-system = [ poetry-core ];
- 
--  propagatedBuildInputs = [ requests ];
-+  dependencies = [
-+    aiomqtt
-+    requests
-+  ];
- 
-   # Module has no tests
-   doCheck = false;
+Changelog: https://github.com/alphagov/notifications-python-client/blob/14.0.0/CHANGELOG.md
+
+## Things done
+
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/609822
+base-commit: cb33f27a3c546debe9060c9ae8a5bf8a1d802244
