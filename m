@@ -1,51 +1,31 @@
-From: "thislooksfun" <thislooksfun@users.noreply.github.com>
+From: "thislooksfun" <tlf@thislooks.fun>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] lib.types.attrTag: fix typo in docs
-Date: Thu, 31 Dec 2026 08:00:07 +0000
-Message-ID: <609738@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] lib.types.attrTag: fix typo in docs
+Date: Thu, 31 Dec 2026 08:00:08 +0000
+Message-ID: <609738.patch.655043749f78@nixpkgs.nixlore.dev>
+In-Reply-To: <609738@nixpkgs.nixlore.dev>
+References: <609738@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609738
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609738/commits/655043749f78a0650da66c63c26f42a4b106ac6f
 X-GitHub-Login: thislooksfun
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-When browsing the `lib.types` docs I noticed a typo in the example code for `lib.types.attrTag`. This fixes it.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/609738
-base-commit: d2764391f6c6c829faded73d4246a7296b9e09f3
+ lib/types.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/lib/types.nix b/lib/types.nix
+index 7bc536e52af7..f70b39dbfcaf 100644
+--- a/lib/types.nix
++++ b/lib/types.nix
+@@ -1550,7 +1550,7 @@ rec {
+ 
+     ```nix
+     { lib, ... }:
+-    let inherit (lib) type mkOption;
++    let inherit (lib) types mkOption;
+     in {
+       options.toyRouter.rules = mkOption {
+         description = ''
