@@ -1,39 +1,51 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "Sha1rholder" <Sha1rholder@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] exploitdb: 2026-12-24 -> 2026-12-29
-Date: Thu, 31 Dec 2026 13:21:43 +0000
-Message-ID: <609824.patch.3a008f0b0db3@nixpkgs.nixlore.dev>
-In-Reply-To: <609824@nixpkgs.nixlore.dev>
-References: <609824@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] fiji: 20250514-1117 -> 20261215-1817
+Date: Thu, 31 Dec 2026 13:22:00 +0000
+Message-ID: <609825@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609824/commits/3a008f0b0db32a48089c3d6d7a30a3d89c7154f5
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609825
+X-GitHub-Login: Sha1rholder
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://gitlab.com/exploit-database/exploitdb/-/compare/2026-12-24...2026-12-29
----
- pkgs/by-name/ex/exploitdb/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Update [Fiji](https://fiji.sc/) to 20261215-1817
 
-diff --git a/pkgs/by-name/ex/exploitdb/package.nix b/pkgs/by-name/ex/exploitdb/package.nix
-index 8d47ac38ca72..adb8e362bbdd 100644
---- a/pkgs/by-name/ex/exploitdb/package.nix
-+++ b/pkgs/by-name/ex/exploitdb/package.nix
-@@ -6,13 +6,13 @@
- }:
- stdenv.mkDerivation (finalAttrs: {
-   pname = "exploitdb";
--  version = "2026-12-24";
-+  version = "2026-12-29";
- 
-   src = fetchFromGitLab {
-     owner = "exploit-database";
-     repo = "exploitdb";
-     tag = finalAttrs.version;
--    hash = "sha256-v4YRRJZ9jOG+s166QJMCIi/ON3eAEMFA/4Ne48UGUBE=";
-+    hash = "sha256-CrsdkPt7M898azC7Pau3tKUHIZF0FM5BrPaeTGXhuC0=";
-   };
- 
-   nativeBuildInputs = [ makeWrapper ];
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [x] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/609825
+base-commit: cb33f27a3c546debe9060c9ae8a5bf8a1d802244
