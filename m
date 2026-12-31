@@ -1,24 +1,35 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Alessandro Suha" <plarpoon@zandark.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.11] wowup-cf: add Plarpoon to maintainers
-Date: Thu, 31 Dec 2026 15:38:47 +0000
-Message-ID: <609870@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] wowup-cf: add Plarpoon to maintainers
+Date: Thu, 31 Dec 2026 15:38:48 +0000
+Message-ID: <609870.patch.41d2c974b405@nixpkgs.nixlore.dev>
+In-Reply-To: <609870@nixpkgs.nixlore.dev>
+References: <609870@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609870
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609870/commits/41d2c974b405c46688eba74aed213442d224e2b4
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.11`, triggered by a label in #609788.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 9376772a3d615390bb5807a117390c783f60c81d)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/609870
-base-commit: 5fb460035b00c44ec4d0c170d1ede390dad33ef5
+ pkgs/by-name/wo/wowup-cf/package.nix | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/by-name/wo/wowup-cf/package.nix b/pkgs/by-name/wo/wowup-cf/package.nix
+index fa2829521bf1..01fcaa529940 100644
+--- a/pkgs/by-name/wo/wowup-cf/package.nix
++++ b/pkgs/by-name/wo/wowup-cf/package.nix
+@@ -35,7 +35,10 @@ appimageTools.wrapType2 {
+     downloadPage = "https://github.com/WowUp/WowUp.CF/releases";
+     license = lib.licenses.unfree;
+     sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
+-    maintainers = with lib.maintainers; [ pbek ];
++    maintainers = with lib.maintainers; [
++      pbek
++      Plarpoon
++    ];
+     platforms = [ "x86_64-linux" ];
+   };
+ }
