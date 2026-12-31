@@ -1,24 +1,38 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.11] wowup-cf: 2.25.5 -> 2.26.0
-Date: Thu, 31 Dec 2026 15:20:58 +0000
-Message-ID: <609865@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] wowup-cf: 2.25.5 -> 2.26.0
+Date: Thu, 31 Dec 2026 15:20:59 +0000
+Message-ID: <609865.patch.0d657bd74d89@nixpkgs.nixlore.dev>
+In-Reply-To: <609865@nixpkgs.nixlore.dev>
+References: <609865@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609865
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609865/commits/0d657bd74d893c4d55414fe8a7ff968cb5cb9238
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.11`, triggered by a label in #600955.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 3ad228acaa1d6f85818bd221648fa714e8cca1cf)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/609865
-base-commit: 5fb460035b00c44ec4d0c170d1ede390dad33ef5
+ pkgs/by-name/wo/wowup-cf/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/wo/wowup-cf/package.nix b/pkgs/by-name/wo/wowup-cf/package.nix
+index fa2829521bf1..542830d846fa 100644
+--- a/pkgs/by-name/wo/wowup-cf/package.nix
++++ b/pkgs/by-name/wo/wowup-cf/package.nix
+@@ -5,12 +5,12 @@
+ }:
+ 
+ let
+-  version = "2.25.5";
++  version = "2.26.0";
+   pname = "wowup-cf";
+ 
+   src = fetchurl {
+     url = "https://github.com/WowUp/WowUp.CF/releases/download/v${version}/WowUp-CF-${version}.AppImage";
+-    hash = "sha256-OHeSxDwTWd3DXmeBAAoG/w/Dj7VXhdwCmn2X9PE6SDk=";
++    hash = "sha256-rJkYrVLZxqo06dvYH4MDQjiMmi0egqdpStIiHe3eDU4=";
+   };
+ 
+   appimageContents = appimageTools.extract { inherit pname version src; };
