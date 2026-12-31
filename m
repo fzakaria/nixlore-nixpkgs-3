@@ -1,17 +1,17 @@
-From: "rhendric" <rhendric@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.11] firefox-devedition-unwrapped: 163.0b1 -> 163.0b7
-Date: Thu, 31 Dec 2026 00:44:49 +0000
-Message-ID: <609201.r6568435484@nixpkgs.nixlore.dev>
-In-Reply-To: <609201@nixpkgs.nixlore.dev>
-References: <609201@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] python3Packages.{hassette,hassette-client,hassette-wire}: init at 0.70.0
+Date: Thu, 31 Dec 2026 00:45:13 +0000
+Message-ID: <582923.rc5104641610@nixpkgs.nixlore.dev>
+In-Reply-To: <582923.patch.7a05c2b9bfd6@nixpkgs.nixlore.dev>
+References: <582923@nixpkgs.nixlore.dev> <582923.patch.7a05c2b9bfd6@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609201#pullrequestreview-6568435484
-X-GitHub-Login: rhendric
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582923#discussion_r5104641610
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/python-modules/fair-async-rlock/default.nix b/pkgs/development/python-modules/fair-async-rlock/default.nix
 
-Reviewed-by: rhendric <rhendric@users.noreply.github.com>
+I suggest using `fetchPypi` in that case.
