@@ -1,15 +1,16 @@
-From: "iedame" <iedame@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libretro.ardens: init at 0.25.16
-Date: Fri, 01 Jan 2027 13:58:41 +0000
-Message-ID: <610159.c8282591885@nixpkgs.nixlore.dev>
-In-Reply-To: <610159@nixpkgs.nixlore.dev>
-References: <610159@nixpkgs.nixlore.dev>
+Subject: [PATCH 001/100] nixos/systemd: add systemd-validatefs@.service (#605932)
+Date: Thu, 31 Dec 2026 11:24:19 +0000
+Message-ID: <609787.patch.04b666e5c1d8@nixpkgs.nixlore.dev>
+In-Reply-To: <609787@nixpkgs.nixlore.dev>
+References: <609787@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610159#issuecomment-8282591885
-X-GitHub-Login: iedame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609787/commits/04b666e5c1d8b9245a2cfa1bc30c36830d5f4b5d
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261231112419.t0VvjR5xZCOz8TjFBZMPfYR36Wc2AzNb3KPoZ92agmg@z>
 
-https://github.com/user-attachments/assets/a3abb3ef-0008-416e-97f0-ba7198d58012
+[nixlore: commit 04b666e5c1d8b9245a2cfa1bc30c36830d5f4b5d is a merge and has no patch of its own.]
