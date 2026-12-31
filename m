@@ -1,39 +1,34 @@
 From: "Fernando Rodrigues" <alpha@sigmasquadron.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/14] xen: patch with XSA-548
-Date: Thu, 31 Dec 2026 14:38:51 +0000
-Message-ID: <609847.patch.8314db5cddb2@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/14] xen: patch with XSA-549
+Date: Thu, 31 Dec 2026 14:38:52 +0000
+Message-ID: <609847.patch.ad27158b5a2c@nixpkgs.nixlore.dev>
 In-Reply-To: <609847@nixpkgs.nixlore.dev>
 References: <609847@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609847/commits/8314db5cddb21cb939f2351b7cbad03eb74cfde5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609847/commits/ad27158b5a2c3c06b0bc878082d0e0e9a6462331
 X-GitHub-Login: SigmaSquadron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-           Xen Security Advisory CVE-2026-142565 / XSA-548
+           Xen Security Advisory CVE-2026-142566 / XSA-549
 
-      x86: shared info page reference underflow on soft reset
+           x86: HVM guest emulated MMIO access may crash Xen
 
-The shared info page of a domain belongs to Xen, and is only freed on
-domain destruction.  An HVM or PVH guest can map the page into its physical
-address space and then release it again using XENMEM_decrease_reservation.
-This drops the only reference held on the page, while Xen keeps using it.
+Guest accesses starting within the emulated virtual IO-APIC MMIO window
+but extending past its end will result in a NULL de-reference, crashing
+Xen.
 
-When a soft reset is then performed on the domain, Xen attempts to take
-a temporary reference on the shared info page.  It fails to notice that
-no reference could be obtained, and drops one regardless.  The reference
-count underflows, corrupting the state recorded for the page, and Xen
-hits a BUG() check when the page is freed as part of destroying the
-domain.
+Userspace guest accesses crossing any emulated MMIO boundary may crash
+the VM.
 
-A malicious or buggy HVM or PVH guest kernel can crash the host, leading
-to a Denial of Service (DoS) affecting the entire system.
+A malicious HVM guest can crash the hypervisor, causing Denial of Service
+(DoS) affecting the entire host.
 
-https://xenbits.xenproject.org/xsa/advisory-548.html
+https://xenbits.xenproject.org/xsa/advisory-549.html
 
-(cherry picked from commit 8f72aa5647f9e7076b6f4ca669cca1e0b97aa0c0)
+(cherry picked from commit 717a6d79ced3f3a63c011157be129434874b8afc)
 
 Signed-off-by: Fernando Rodrigues <alpha@sigmasquadron.net>
 ---
@@ -41,16 +36,16 @@ Signed-off-by: Fernando Rodrigues <alpha@sigmasquadron.net>
  1 file changed, 4 insertions(+)
 
 diff --git a/pkgs/by-name/xe/xen/package.nix b/pkgs/by-name/xe/xen/package.nix
-index cfd446a0dde2..47f3bc27b407 100644
+index 47f3bc27b407..1228016aba92 100644
 --- a/pkgs/by-name/xe/xen/package.nix
 +++ b/pkgs/by-name/xe/xen/package.nix
-@@ -218,6 +218,10 @@ stdenv.mkDerivation (finalAttrs: {
-       url = "https://xenbits.xenproject.org/xsa/xsa541.patch";
-       hash = "sha256-Q5Id12Ctdf+MWxUdCwpvz3DTnRH8k6reWs3XkcVlPVI=";
+@@ -222,6 +222,10 @@ stdenv.mkDerivation (finalAttrs: {
+       url = "https://xenbits.xenproject.org/xsa/xsa548.patch";
+       hash = "sha256-jXvra7isrkeIgyBLxOxw8CoDZuGzv90x8yfE5B88Cvk=";
      })
 +    (fetchpatch {
-+      url = "https://xenbits.xenproject.org/xsa/xsa548.patch";
-+      hash = "sha256-jXvra7isrkeIgyBLxOxw8CoDZuGzv90x8yfE5B88Cvk=";
++      url = "https://xenbits.xenproject.org/xsa/xsa549.patch";
++      hash = "sha256-v5/sc0YYkvzMNHq6V8BSGlWkZEsD3w8hJPuNlW4yMpI=";
 +    })
      (fetchpatch {
        url = "https://xenbits.xenproject.org/xsa/xsa542-4.22.patch";
