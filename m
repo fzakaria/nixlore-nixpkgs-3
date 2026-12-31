@@ -1,33 +1,15 @@
-From: "whispers" <vcs@whispers.systems>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] harfbuzz: revert harfbust test rebuild avoidance
-Date: Thu, 31 Dec 2026 18:48:51 +0000
-Message-ID: <609920.patch.315b185351b6@nixpkgs.nixlore.dev>
-In-Reply-To: <609920@nixpkgs.nixlore.dev>
-References: <609920@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] onnx: 1.23.2 -> 1.24.0
+Date: Thu, 31 Dec 2026 18:49:13 +0000
+Message-ID: <605394.merged.1798742953@nixpkgs.nixlore.dev>
+In-Reply-To: <605394@nixpkgs.nixlore.dev>
+References: <605394@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609920/commits/315b185351b64e715f0a04bcd26efb71a9b426c2
-X-GitHub-Login: whispersofthedawn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605394
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-revert rebuild avoidance from 9a3c8cddbbbf572c85b563707c5cb4d27aea89db
----
- pkgs/by-name/ha/harfbuzz/package.nix | 3 +--
- 1 file changed, 1 insertion(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/ha/harfbuzz/package.nix b/pkgs/by-name/ha/harfbuzz/package.nix
-index 67f801dc87af..cbb05831b173 100644
---- a/pkgs/by-name/ha/harfbuzz/package.nix
-+++ b/pkgs/by-name/ha/harfbuzz/package.nix
-@@ -51,8 +51,7 @@ stdenv.mkDerivation (finalAttrs: {
-   patches = [
-     ./disable-check-symbols-test.patch
-     ./fix-disabled-vector-tests.patch
--  ]
--  ++ lib.optionals withCoreText [
-+
-     # This test relies on the assumption that CoreText is unable to handle
-     # specifically crafted font offsets, tested through a font called HarfBust.
-     # Handling of these in CoreText has been fixed in macOS 27.2,
+Merged into master as 0ad3a54d380d70f65a82542cdafbb92c1ac900c1.
