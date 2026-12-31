@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] python3Packages.lxml: 6.1.3 -> 6.2.1
-Date: Thu, 31 Dec 2026 16:40:34 +0000
-Message-ID: <609251.closed.1798735234@nixpkgs.nixlore.dev>
+Date: Thu, 31 Dec 2026 16:40:35 +0000
+Message-ID: <609251.reopened.1798735235@nixpkgs.nixlore.dev>
 In-Reply-To: <609251@nixpkgs.nixlore.dev>
 References: <609251@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
