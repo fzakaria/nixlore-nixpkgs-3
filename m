@@ -1,51 +1,48 @@
-From: "jon-garmilla-dev" <jon-garmilla-dev@users.noreply.github.com>
+From: "jon" <jon.garmilla.dev@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] super-productivity: 20.4.0 -> 21.0.0
-Date: Thu, 31 Dec 2026 09:31:01 +0000
-Message-ID: <609757@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] super-productivity: 20.4.0 -> 21.0.0
+Date: Thu, 31 Dec 2026 09:31:02 +0000
+Message-ID: <609757.patch.f8ace20e181e@nixpkgs.nixlore.dev>
+In-Reply-To: <609757@nixpkgs.nixlore.dev>
+References: <609757@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609757/commits/f8ace20e181e37f958b5dcb8352255314bbcaec9
 X-GitHub-Login: jon-garmilla-dev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Diff: https://github.com/super-productivity/super-productivity/compare/v20.4.0...v21.0.0
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/609757
-base-commit: 8f1f534ea41bb6f1872646567a7c4cd2b0ac2fa0
+ pkgs/by-name/su/super-productivity/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/su/super-productivity/package.nix b/pkgs/by-name/su/super-productivity/package.nix
+index f8b2f25b96c4..1370cf03447e 100644
+--- a/pkgs/by-name/su/super-productivity/package.nix
++++ b/pkgs/by-name/su/super-productivity/package.nix
+@@ -19,13 +19,13 @@ let
+ in
+ buildNpmPackage (finalAttrs: {
+   pname = "super-productivity";
+-  version = "20.4.0";
++  version = "21.0.0";
+ 
+   src = fetchFromGitHub {
+     owner = "super-productivity";
+     repo = "super-productivity";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-ogBzAPG5QmI6FJO9DkyHMulhEIGVhFYAGqcr+p2KQf0=";
++    hash = "sha256-EYhn2gVZMyPAkrWV9UOkxl3L8QnsApI7/+kCF/mhD3o=";
+   };
+ 
+   # Use custom fetcher for deps because super-productivity uses multiple
+@@ -72,7 +72,7 @@ buildNpmPackage (finalAttrs: {
+       dontInstall = true;
+ 
+       outputHashMode = "recursive";
+-      hash = "sha256-2NVYDQemSy9TZ7Tz9a8IzD3CY8+OobILOYuP/pYF+l0=";
++      hash = "sha256-asRlAadJ3yB0BBQDttnOVdmL41A591KqB3OSAGUXlPQ=";
+     }
+   );
+ 
