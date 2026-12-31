@@ -1,57 +1,47 @@
-From: "Benjamin Sparks" <b.sparks@alugha.com>
+From: "trayres" <trayres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pgschema: 2.0.1 -> 2.1.0
-Date: Thu, 31 Dec 2026 03:02:44 +0000
-Message-ID: <609689.patch.7da13b14302d@nixpkgs.nixlore.dev>
-In-Reply-To: <609689@nixpkgs.nixlore.dev>
-References: <609689@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] microsandbox: init at 0.8.7
+Date: Thu, 31 Dec 2026 03:16:42 +0000
+Message-ID: <609692@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609689/commits/7da13b14302de3268bf2123925fc29c2f64dd2ac
-X-GitHub-Login: bengsparks
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609692
+X-GitHub-Login: trayres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/pgplex/pgschema/compare/v2.0.1...v2.1.0
+Adds [microsandbox](https://github.com/superradcompany/microsandbox) (`msb`) at v0.8.7 — self-hosted microVM sandboxes powered by libkrun.
 
-Changelog: https://github.com/pgplex/pgschema/releases/tag/v2.1.0
+### Packaging notes
+
+- **Private `libkrunfw-msb` (`pkgs/by-name/mi/microsandbox/libkrunfw.nix`)**: `microsandbox` requires its own fork (`superradcompany/libkrunfw`, v5.6.1 / Linux 6.12.118) rather than upstream `pkgs.libkrunfw` (`libkrun/libkrunfw`, v5.5.0 / Linux 6.12.91), as it bundles custom guest kernel drivers/patches for live CPU/memory resize (`virtio_msb_cpu`, `virtio-mem`), guest metrics and synchronous MMIO panic reporting (`virtio_msb_metrics`), and x86 `krun.poweroff=i8042`. Because almost all derivation attributes differ from upstream `pkgs.libkrunfw` and `microsandbox` is its sole consumer, it is kept private in this directory and exposed via `passthru.libkrunfw-msb`.
+- **Static guest agent (`agentd`)**: Built separately with `pkgsStatic.rustPlatform.buildRustPackage` so it is a statically linked musl ELF binary suitable for injection into arbitrary Linux guest rootfs images, and embedded into `msb` at build time via `embed-binaries` + `MSB_EMBED_AGENTD_PATH` (with `download-binaries` disabled for sandbox purity).
+- **Wrapper**: `msb` is wrapped with `--set-default MSB_LIBKRUNFW_PATH` so it works out of the box while allowing user overrides.
+
+### AI disclosure
+
+Per the Nixpkgs Automation/AI policy: an LLM coding assistant (Cline) was used to help draft and iterate on these Nix expressions. I reviewed the expressions, verified formatting (`nixfmt`), and built and tested the package locally (`nix-build` and `nixpkgs-review`). I saw several other attempts to get microsandbox packaged into Nixpkgs, but wanted one that built from source. 
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
 ---
- pkgs/by-name/pg/pgschema/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
-
-diff --git a/pkgs/by-name/pg/pgschema/package.nix b/pkgs/by-name/pg/pgschema/package.nix
-index 18635e1f2589..e8742243ec5e 100644
---- a/pkgs/by-name/pg/pgschema/package.nix
-+++ b/pkgs/by-name/pg/pgschema/package.nix
-@@ -10,19 +10,19 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "pgschema";
--  version = "2.0.1";
-+  version = "2.1.0";
-   __structuredAttrs = true;
- 
-   src = fetchFromGitHub {
-     owner = "pgplex";
-     repo = "pgschema";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-RUi9sRAqtmTpqTYPOwc7AY5MO8dV43t9kcVvYgL8p2c=";
-+    hash = "sha256-7iDnydfl4l8i5hgy33Sl/VxRfiMvSfU0SIEONWGRkWc=";
-   };
- 
-   # Adapted from $src/nix/pgschema.nix
-   proxyVendor = true;
--  vendorHash = "sha256-tHz0R2NWxoecWKML8Q71Z0LZDM9DHH+bTHO3K+ekNG8=";
-+  vendorHash = "sha256-JdBxOqnF0lWfYW+IBurD3yZujnb3MA4rv3r5Ncdokys=";
- 
-   env.CGO_ENABLED = "0";
-   ldflags = [
-@@ -37,7 +37,7 @@ buildGoModule (finalAttrs: {
-   # Tests fail in sandbox on darwin, with:
-   # Could not create shared memory segment: Cannot allocate memory
-   # Failed system call was shmget(key=18446744072262306125, size=56, 03600)
--  doCheck = !stdenv.hostPlatform.isDarwin;
-+  doCheck = postgresql.doInstallCheck;
- 
-   doInstallCheck = true;
-   nativeInstallCheckInputs = [
+GitHub: https://github.com/NixOS/nixpkgs/pull/609692
+base-commit: 916ce7234944301af01669757d5d4decc829c56b
