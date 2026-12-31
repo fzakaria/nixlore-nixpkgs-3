@@ -1,15 +1,15 @@
 From: "evanwporter" <evanwporter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 20/74] steam: unset GDK_PIXBUF_MODULE_FILE (#609586)
-Date: Thu, 31 Dec 2026 04:00:18 +0000
-Message-ID: <609704.patch.afdc91fb8e2f@nixpkgs.nixlore.dev>
+Subject: [PATCH 21/74] python3Packages.primp: 2.0.2 -> 2.0.3 (#608104)
+Date: Thu, 31 Dec 2026 04:00:19 +0000
+Message-ID: <609704.patch.dd0c8fb9c49b@nixpkgs.nixlore.dev>
 In-Reply-To: <609704@nixpkgs.nixlore.dev>
 References: <609704@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609704/commits/afdc91fb8e2f93c121e6b0d43048b996bdb26270
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609704/commits/dd0c8fb9c49b256e464f3ee01c4df433103cf89b
 X-GitHub-Login: evanwporter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit afdc91fb8e2f93c121e6b0d43048b996bdb26270 is a merge and has no patch of its own.]
+[nixlore: commit dd0c8fb9c49b256e464f3ee01c4df433103cf89b is a merge and has no patch of its own.]
