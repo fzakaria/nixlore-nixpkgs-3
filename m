@@ -1,32 +1,19 @@
-From: "otavio" <otavio@users.noreply.github.com>
+From: "tobim" <tobim@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.oelint-parser: 8.14.1 -> 8.15.0
-Date: Thu, 31 Dec 2026 09:10:15 +0000
-Message-ID: <609746.c8249717188@nixpkgs.nixlore.dev>
-In-Reply-To: <609746@nixpkgs.nixlore.dev>
-References: <609746@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lz4: 1.11.1 -> 1.12.0
+Date: Thu, 31 Dec 2026 09:10:43 +0000
+Message-ID: <609735.r6572410395@nixpkgs.nixlore.dev>
+In-Reply-To: <609735@nixpkgs.nixlore.dev>
+References: <609735@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609746#issuecomment-8249717188
-X-GitHub-Login: otavio
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609735#pullrequestreview-6572410395
+X-GitHub-Login: tobim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+This seems safe from what I can tell from the changelog.
 
-Command: `nixpkgs-review pr 609746`
-Commit: `e4974639b182e5b8006fe7e709f633ed3fc8aba1`
-
----
-### `x86_64-linux`
-
-  ✅ 6 packages built:
-
-- python314Packages.oelint-parser
-- python314Packages.oelint-data
-- oelint-adv
-- bitbake-language-server
-- python315Packages.oelint-parser
-- python315Packages.oelint-data
+Reviewed-by: tobim <tobim@users.noreply.github.com>
