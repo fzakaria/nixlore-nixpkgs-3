@@ -1,49 +1,27 @@
-From: "andrewzah" <andrewzah@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openssl: add FIPS feature for openssl
-Date: Thu, 31 Dec 2026 04:27:57 +0000
-Message-ID: <571493.c8244170065@nixpkgs.nixlore.dev>
-In-Reply-To: <571493@nixpkgs.nixlore.dev>
-References: <571493@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] riemann-dash: remove
+Date: Thu, 31 Dec 2026 04:28:37 +0000
+Message-ID: <602646.r6570219115@nixpkgs.nixlore.dev>
+In-Reply-To: <602646@nixpkgs.nixlore.dev>
+References: <602646@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571493#issuecomment-8244170065
-X-GitHub-Login: andrewzah
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602646#pullrequestreview-6570219115
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261231042757._CXwlhSgtHiRIzmygjP1MJjs7zZNBWpCcws3azm2DqE@z>
+Message-ID: <20261231042837.yBu3d9sj-gR0eWkAGSsNw7Lva_cblhvSCMQq03lDSgo@z>
 
-## `nixpkgs-review` result
+Thanks for contributing to the documentation.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Follow the [documentation style guide](https://github.com/NixOS/nixpkgs/blob/master/doc/styleguide.md), especially:
 
-Command: `nixpkgs-review pr 571493 --package-regex openssl_.*`
-Commit: `41996c0b58230ce5d04a9809bc7ae142f70933a6`
+- Show, don’t tell. Start with a minimal working example. Explain after the code.
+- Avoid meta-commentary. Don’t write "This section explains how to…".
+- Use present tense, imperative mood, and active voice. For example: "Run the command," not "The user should run the following command."
+- Avoid vague references like "this" when the referent is unclear. Write "This command creates a folder," not "This will create a folder."
+- Be direct. Avoid "should", "might", "typically", and "usually".
+- Cut filler words like "simply", "just", "easily", and "basically". Use "to" instead of "in order to".
 
----
-### `aarch64-darwin`
-
-  :x: 4 packages failed to build:
-
-- openssl_3_5
-- openssl_3_5_fips
-- openssl_4_1
-- openssl_4_1_fips
-```
-       > ERROR: 206 tests were run,
-       > 1 failed unexpectedly.
-       > 38 tests were skipped.
-       > ## -------------------------- ##
-       > ## testsuite.log was created. ##
-       > ## -------------------------- ##
-       >
-       > Please send `tests/testsuite.log' and all information you think might help:
-       >
-       >    To: <bug-tar@gnu.org>
-       >    Subject: [GNU tar 1.35] testsuite: 155 failed
-```
-```
-155: time: tricky time stamps                        FAILED (time01.at:23)
-```
-Build log:
-[9gm1r018v8xpqi5d92gjmm6jglwxq86q-gnutar-1.35.log](https://github.com/user-attachments/files/37039571/9gm1r018v8xpqi5d92gjmm6jglwxq86q-gnutar-1.35.log)
+For larger changes, such as adding or removing whole sections, ask the NixOS documentation team for review.
