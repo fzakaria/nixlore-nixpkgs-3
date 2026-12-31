@@ -1,16 +1,16 @@
 From: "gador" <gador@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] sqlite3-to-mysql: 2.5.6 -> 2.6.1,
-Date: Thu, 31 Dec 2026 10:05:16 +0000
-Message-ID: <522957.c8250892817@nixpkgs.nixlore.dev>
+Date: Thu, 31 Dec 2026 16:14:39 +0000
+Message-ID: <522957.c8259275297@nixpkgs.nixlore.dev>
 In-Reply-To: <522957@nixpkgs.nixlore.dev>
 References: <522957@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522957#issuecomment-8250892817
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522957#issuecomment-8259275297
 X-GitHub-Login: gador
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261231100516.0EZEwzAbsmFGfO08BvtCsVYvrA4a9rInWs_i_ti5SPg@z>
+Message-ID: <20261231161439.2J03sy8TVmnSEAxVKsvXB5YLdZk6MSHvwhYYJLsNtXI@z>
 
-VM test fails for certain JSON conversion tests independent of version update. Rest passes. Upstream bug report: https://github.com/techouse/sqlite3-to-mysql/issues/178
+Upstream released a patch. Now included
