@@ -1,15 +1,30 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "bddvlpr" <bddvlpr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] secrethound: 1.3.3 -> 1.3.4
-Date: Thu, 31 Dec 2026 12:10:08 +0000
-Message-ID: <601173.merged.1798719008@nixpkgs.nixlore.dev>
-In-Reply-To: <601173@nixpkgs.nixlore.dev>
-References: <601173@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nightscout: init at 15.0.9, nixos/nightscout: init
+Date: Thu, 31 Dec 2026 12:10:59 +0000
+Message-ID: <609765.rc5109006234@nixpkgs.nixlore.dev>
+In-Reply-To: <609765.rc5108826713@nixpkgs.nixlore.dev>
+References: <609765@nixpkgs.nixlore.dev> <609765.rc5108826713@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601173
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609765#discussion_r5109006234
+X-GitHub-Login: bddvlpr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2f38320be5af500460585ec4492ac5a9855353a5.
+> diff --git a/nixos/modules/services/web-apps/nightscout.nix b/nixos/modules/services/web-apps/nightscout.nix
+> @@ -0,0 +1,136 @@
+> [...]
+> +      default = null;
+> +      description = ''
+> +        Path to an environment file containing sensitive configuration such as `API_SECRET` and `MONGODB_URI`.
+> +
+> +        Values in this file override those specified in {option}`${opt.settings}`.
+> +      '';
+> +      example = "/run/secrets/nightscout.env";
+> +    };
+
+Is this not the way to do it? This allows people to pass a, for example, sops path which would just be a reference to a path which doesn't get copied over?
+```
+environmentFIle = config.sops.secrets."some-secret".path;
+```
