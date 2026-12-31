@@ -1,38 +1,18 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Mynacol" <Mynacol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] home-assistant-custom-components.philips-sonicare-ble: 0.39.0 -> 0.47.0
-Date: Sat, 19 Dec 2026 07:48:39 +0000
-Message-ID: <604562.patch.018ce055f45a@nixpkgs.nixlore.dev>
-In-Reply-To: <604562@nixpkgs.nixlore.dev>
-References: <604562@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: zotero. Flaky build inputs due to hammering archive.org
+Date: Thu, 31 Dec 2026 15:55:58 +0000
+Message-ID: <609634.c8258837444@nixpkgs.nixlore.dev>
+In-Reply-To: <609634@nixpkgs.nixlore.dev>
+References: <609634@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604562/commits/018ce055f45a8ea8fb55181502a1d57890b3feb6
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/609634#issuecomment-8258837444
+X-GitHub-Login: Mynacol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261231155558.pur4mApIB_vKd9CqVGLg6QWFvLNZQ0yWXYpdZPTBiT4@z>
 
----
- .../custom-components/philips-sonicare-ble/package.nix        | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/servers/home-assistant/custom-components/philips-sonicare-ble/package.nix b/pkgs/servers/home-assistant/custom-components/philips-sonicare-ble/package.nix
-index ce53585029e4..7de8f00f1277 100644
---- a/pkgs/servers/home-assistant/custom-components/philips-sonicare-ble/package.nix
-+++ b/pkgs/servers/home-assistant/custom-components/philips-sonicare-ble/package.nix
-@@ -10,13 +10,13 @@
- buildHomeAssistantComponent (finalAttrs: {
-   owner = "mtheli";
-   domain = "philips_sonicare_ble";
--  version = "0.39.0";
-+  version = "0.47.0";
- 
-   src = fetchFromGitHub {
-     inherit (finalAttrs) owner;
-     repo = "philips_sonicare_ble";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-uZ5lyc6R65qRqtw0Biy8gjnfwo0zn8pZ3aqUcDqh758=";
-+    hash = "sha256-08nRSDGBvYkCdfmj9QBQxsst2fevHUmY3H5V2PTUm94=";
-   };
- 
-   nativeCheckInputs = [
+Thanks for the reports. I did fall into error 429 recently and didn't immediately grasped the cause.
+I'm currently pondering whether to remove the onecrl list entirely and rely on the bundled firefox esr version. Zotero seemingly disables the runtime updates, so clients are really reliant on the bundled revocation lists. But it would be similar to the plugin blocklist, which we just don't download/update for immutability.
+I'll fix that also in https://github.com/NixOS/nixpkgs/pull/609202.
