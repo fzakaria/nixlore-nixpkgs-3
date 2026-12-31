@@ -1,26 +1,23 @@
-From: "taranarmo" <taranarmo@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] julia_113: fix aarch64-linux build
-Date: Wed, 30 Dec 2026 15:46:28 +0000
-Message-ID: <609479@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nerva: 1.94.16 -> 1.94.23
+Date: Thu, 31 Dec 2026 00:41:17 +0000
+Message-ID: <609646@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609479
-X-GitHub-Login: taranarmo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609646
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261230154628.QDmRrYtHRfbpWyNKjlI1HnykkHSW6hoXrbx2GIhryB4@z>
 
-Fixes the `julia_113` build failure on `aarch64-linux` where linking `libLLVM.so.20.1jl` fails with undefined references to GCC's AArch64 outline-atomics helpers (`__aarch64_ldadd4_acq_rel`, `__aarch64_swp1_acq_rel`, `__aarch64_cas4_acq_rel`, etc.).
+Diff: https://github.com/praetorian-inc/nerva/compare/v1.94.16...v1.94.23
 
-Upstream fixed this in https://github.com/JuliaLang/julia/pull/61948 (resolving the upstream issue https://github.com/JuliaLang/julia/issues/61824), but it was not backported to `release-1.13`, this PR just fetches the upstream fix.
-
-Hydra builds on aarch64-linux are failing too for a while already https://hydra.nixos.org/job/nixpkgs/unstable/julia_113.aarch64-linux/all
+Changelog: https://github.com/praetorian-inc/nerva/blob/v1.94.23/CHANGELOG.md
 
 ## Things done
 
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
 - Built on platform:
   - [ ] x86_64-linux
   - [ ] aarch64-linux
@@ -40,6 +37,7 @@ Hydra builds on aarch64-linux are failing too for a while already https://hydra.
 [Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
 [NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
 [nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
 [CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
 [automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
 [lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
@@ -51,5 +49,5 @@ Hydra builds on aarch64-linux are failing too for a while already https://hydra.
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/609479
-base-commit: d03620059790458378de27cb3a0330e0edc74fcd
+GitHub: https://github.com/NixOS/nixpkgs/pull/609646
+base-commit: 7ae2716898213d42edf1f950a4b5c6b91d54f1d4
