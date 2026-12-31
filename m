@@ -1,77 +1,79 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "Anish Pallati" <i@anish.land>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 099/100] python3Packages.syrupy: 7.0.4 -> 8.0.2
-Date: Thu, 31 Dec 2026 11:25:57 +0000
-Message-ID: <609787.patch.3bd5d9712aa9@nixpkgs.nixlore.dev>
+Subject: [PATCH 100/100] openssh: add updateScript, link changelog to release
+Date: Thu, 31 Dec 2026 11:25:58 +0000
+Message-ID: <609787.patch.57109de3371b@nixpkgs.nixlore.dev>
 In-Reply-To: <609787@nixpkgs.nixlore.dev>
 References: <609787@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609787/commits/3bd5d9712aa9664cbb80ed5cf95b8b161cf93456
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609787/commits/57109de3371b3bfa07e2f7df22b3ed83b95d252d
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/syrupy-project/syrupy/compare/v7.0.4...v8.0.2
-
-Changelog: https://github.com/syrupy-project/syrupy/blob/v8.0.2/CHANGELOG.md
+Signed-off-by: Anish Pallati <i@anish.land>
 ---
- .../python-modules/syrupy/default.nix         | 20 ++++++++++++++++---
- 1 file changed, 17 insertions(+), 3 deletions(-)
+ pkgs/by-name/op/openssh/generic.nix | 9 ++++++---
+ pkgs/by-name/op/openssh/package.nix | 8 ++++++++
+ 2 files changed, 14 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/syrupy/default.nix b/pkgs/development/python-modules/syrupy/default.nix
-index 5238973d9854..5357213f5d1c 100644
---- a/pkgs/development/python-modules/syrupy/default.nix
-+++ b/pkgs/development/python-modules/syrupy/default.nix
-@@ -4,6 +4,10 @@
-   fetchFromGitHub,
-   hatchling,
-   hypothesis,
-+  numpy,
-+  pandas,
-+  pillow,
-+  pixelmatch,
-   pydantic,
-   pytest,
-   pytest-xdist,
-@@ -12,27 +16,37 @@
+diff --git a/pkgs/by-name/op/openssh/generic.nix b/pkgs/by-name/op/openssh/generic.nix
+index 8c21d8e3b1c4..f4a17b7d0ecd 100644
+--- a/pkgs/by-name/op/openssh/generic.nix
++++ b/pkgs/by-name/op/openssh/generic.nix
+@@ -6,7 +6,8 @@
+   extraPatches ? _: [ ],
+   extraConfigureFlags ? [ ],
+   maintainers ? _: [ ],
+-}:
++  extraPassthru ? _: { },
++}@args:
  
- buildPythonPackage (finalAttrs: {
-   pname = "syrupy";
--  version = "7.0.4";
-+  version = "8.0.2";
-   pyproject = true;
+ {
+   lib,
+@@ -58,6 +59,7 @@ assert withFIDO -> withSecurityKey;
  
-   src = fetchFromGitHub {
-     owner = "syrupy-project";
-     repo = "syrupy";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-JGMT3YZATFmO+QUg+ZHmRfYAPmTc00ptSLtIWGMA+xU=";
-+    hash = "sha256-i0duK1FeaQGB6T/OSdX1JWsklcPh/63Sd8IVCEEjk4Y=";
-   };
+ stdenv.mkDerivation (finalAttrs: {
+   inherit pname version;
++  pos = builtins.unsafeGetAttrPos "version" args;
  
-   build-system = [ hatchling ];
+   src = fetchurl {
+     url = "mirror://openbsd/OpenSSH/portable/openssh-${finalAttrs.version}.tar.gz";
+@@ -302,14 +304,15 @@ stdenv.mkDerivation (finalAttrs: {
+           doCheck = true;
+         });
+       };
+-  };
++  }
++  // extraPassthru pkgs;
  
-   buildInputs = [ pytest ];
+   __structuredAttrs = true;
  
-+  optional-dependencies = {
-+    visual = [
-+      pillow
-+      pixelmatch
-+    ];
+   meta = {
+     description = "Implementation of the SSH protocol${extraDesc}";
+     homepage = "https://www.openssh.com/";
+-    changelog = "https://www.openssh.com/releasenotes.html";
++    changelog = "https://www.openssh.com/releasenotes.html#${finalAttrs.version}";
+     license = lib.licenses.bsd2;
+     platforms = lib.platforms.unix ++ lib.platforms.windows;
+     maintainers = maintainers lib;
+diff --git a/pkgs/by-name/op/openssh/package.nix b/pkgs/by-name/op/openssh/package.nix
+index e20aa198a34e..6468f067c57a 100644
+--- a/pkgs/by-name/op/openssh/package.nix
++++ b/pkgs/by-name/op/openssh/package.nix
+@@ -3,6 +3,14 @@ import ./generic.nix {
+   version = "10.7p2";
+   hash = "sha256-FvkQB64LlzC6+qLV8uzwheA+gV0sQoPDJbS/uyDRJGA=";
+ 
++  extraPassthru = pkgs: {
++    updateScript = pkgs.directoryListingUpdater {
++      pname = "openssh";
++      url = "https://cdn.openbsd.org/pub/OpenBSD/OpenSSH/portable/";
++      extraRegex = "[\\d.]+p\\d+"; # Skip openssh-*-vs-openbsd.diff.gz
++    };
 +  };
 +
-   nativeCheckInputs = [
-     hypothesis
-     invoke
-+    numpy
-+    pandas
-     pydantic
-     pytest
-     pytest-xdist
--  ];
-+  ]
-+  ++ lib.concatAttrValues finalAttrs.passthru.optional-dependencies;
- 
-   checkPhase = ''
-     runHook preCheck
+   maintainers =
+     lib: with lib.maintainers; [
+       das_j
