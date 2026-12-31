@@ -1,33 +1,37 @@
 From: "faukah" <fau@faukah.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 009/100] mdserve: enable version check
-Date: Thu, 31 Dec 2026 11:24:27 +0000
-Message-ID: <609787.patch.19bef312812f@nixpkgs.nixlore.dev>
+Subject: [PATCH 010/100] netbird: enable version check
+Date: Thu, 31 Dec 2026 11:24:28 +0000
+Message-ID: <609787.patch.0d20de7c6cef@nixpkgs.nixlore.dev>
 In-Reply-To: <609787@nixpkgs.nixlore.dev>
 References: <609787@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609787/commits/19bef312812f550ba69cef0cda5a3786ffb38c46
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609787/commits/0d20de7c6cefaaf8c4581b74c3c621d1b6d92054
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261231112427.8xSxnHZSNkf7uP8p-b8cfn3D7euqiXzY60_3hB-poUc@z>
+Message-ID: <20261231112428.xwpbEd-lG6qWDKCb_UsXGYRMy6GY7ypVbJf7BTmF-Hs@z>
 
 Signed-off-by: faukah <fau@faukah.com>
-Change-Id: I5c7affdc221b5e7ceb3acdc656d2a4e46a6a6964
+Change-Id: I239bf161fc76991b7355694bf1d02e306a6a6964
 ---
- pkgs/by-name/md/mdserve/package.nix | 1 +
- 1 file changed, 1 insertion(+)
+ pkgs/by-name/ne/netbird/package.nix | 5 ++---
+ 1 file changed, 2 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/md/mdserve/package.nix b/pkgs/by-name/md/mdserve/package.nix
-index 256111ad1962..13d2a20fc783 100644
---- a/pkgs/by-name/md/mdserve/package.nix
-+++ b/pkgs/by-name/md/mdserve/package.nix
-@@ -22,6 +22,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
+diff --git a/pkgs/by-name/ne/netbird/package.nix b/pkgs/by-name/ne/netbird/package.nix
+index 95d15f0bab33..970a449ee970 100644
+--- a/pkgs/by-name/ne/netbird/package.nix
++++ b/pkgs/by-name/ne/netbird/package.nix
+@@ -189,9 +189,8 @@ buildGoModule (finalAttrs: {
+         --replace-fail "/usr/bin/netbird-ui" "${component.binaryName}"
+     '';
  
-   __darwinAllowLocalNetworking = true;
+-  nativeInstallCheckInputs = lib.lists.optionals (component ? versionCheckProgramArg) [
+-    versionCheckHook
+-  ];
++  doInstallCheck = component ? versionCheckProgramArg;
++  nativeInstallCheckInputs = [ versionCheckHook ];
+   versionCheckProgram = "${placeholder "out"}/bin/${component.binaryName}";
+   versionCheckProgramArg = component.versionCheckProgramArg or "version";
  
-+  doInstallCheck = true;
-   nativeInstallCheckInputs = [ versionCheckHook ];
- 
-   checkFlags = [
