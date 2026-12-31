@@ -1,20 +1,15 @@
-From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
+From: "otavio" <otavio@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] geos: disable failing test on darwin
-Date: Thu, 31 Dec 2026 11:36:06 +0000
-Message-ID: <609501.r6573643239@nixpkgs.nixlore.dev>
-In-Reply-To: <609501@nixpkgs.nixlore.dev>
-References: <609501@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] git-repo: 2.68.1 -> 2.75
+Date: Thu, 31 Dec 2026 11:36:46 +0000
+Message-ID: <596177.c8252867254@nixpkgs.nixlore.dev>
+In-Reply-To: <596177@nixpkgs.nixlore.dev>
+References: <596177@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609501#pullrequestreview-6573643239
-X-GitHub-Login: nixpkgs-branch-check
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596177#issuecomment-8252867254
+X-GitHub-Login: otavio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-The PR's base branch is set to `master`, and this PR causes 513 rebuilds.
-Please consider whether this PR causes a mass rebuild according to [our conventions](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions).
-If it does cause a mass rebuild, please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging`).
-If it does not cause a mass rebuild, this message can be ignored.
+@NickCao this has been approved since 2026-12-02 and CI is green; could you take a look and merge it if it looks good to you? Thanks!
