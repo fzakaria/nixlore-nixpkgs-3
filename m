@@ -1,35 +1,33 @@
 From: "faukah" <fau@faukah.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 020/100] nftrace: enable version check
-Date: Thu, 31 Dec 2026 11:24:38 +0000
-Message-ID: <609787.patch.a2ad6ce2b69e@nixpkgs.nixlore.dev>
+Subject: [PATCH 021/100] nh: enable version check
+Date: Thu, 31 Dec 2026 11:24:39 +0000
+Message-ID: <609787.patch.cc9040232d92@nixpkgs.nixlore.dev>
 In-Reply-To: <609787@nixpkgs.nixlore.dev>
 References: <609787@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609787/commits/a2ad6ce2b69e54ebf7949c71e7c527fe499847cc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609787/commits/cc9040232d92cc55cae7adb80aeb38cd80bc1a0c
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261231112438.qE1Io6zfPCFUsZnO5KN-r3U1aaxAhUAi3woCJ1o9Gx0@z>
+Message-ID: <20261231112439.musVDlGRG18fJk6Z_1Sao8HG0ATh35oK0fdqnNUPt0g@z>
 
 Signed-off-by: faukah <fau@faukah.com>
-Change-Id: I6eecae73ae1c8297d4d2fb304fc9d82a6a6a6964
+Change-Id: Ida7504a59641cfaa20272bf477ad83886a6a6964
 ---
- pkgs/by-name/nf/nftrace/package.nix | 2 ++
- 1 file changed, 2 insertions(+)
+ pkgs/by-name/nh/nh/package.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/pkgs/by-name/nf/nftrace/package.nix b/pkgs/by-name/nf/nftrace/package.nix
-index 842e7e6a4b2e..be5a0af97459 100644
---- a/pkgs/by-name/nf/nftrace/package.nix
-+++ b/pkgs/by-name/nf/nftrace/package.nix
-@@ -24,7 +24,9 @@ buildGoModule (finalAttrs: {
-     "-w"
+diff --git a/pkgs/by-name/nh/nh/package.nix b/pkgs/by-name/nh/nh/package.nix
+index e2ba329c44f6..b885d3587316 100644
+--- a/pkgs/by-name/nh/nh/package.nix
++++ b/pkgs/by-name/nh/nh/package.nix
+@@ -84,6 +84,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
+     "test_build_sudo_cmd_with_nix_config_spaces"
    ];
  
 +  doInstallCheck = true;
    nativeInstallCheckInputs = [ versionCheckHook ];
-+  versionCheckProgramArg = "version";
  
-   passthru.updateScript = nix-update-script { };
- 
+   postInstall =
