@@ -1,15 +1,15 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] adrs: 0.15.0 -> 0.15.1
-Date: Thu, 31 Dec 2026 14:00:12 +0000
-Message-ID: <609714.merged.1798725612@nixpkgs.nixlore.dev>
-In-Reply-To: <609714@nixpkgs.nixlore.dev>
-References: <609714@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.11] upower: 1.91.5 -> 1.91.6
+Date: Thu, 31 Dec 2026 14:00:19 +0000
+Message-ID: <602621.merged.1798725619@nixpkgs.nixlore.dev>
+In-Reply-To: <602621@nixpkgs.nixlore.dev>
+References: <602621@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609714
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602621
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 161107267ae6b84fa7333c7ad946f4b79f32c9b5.
+Merged into release-26.11 as 1df5d514ceed92b9546545d478335b09047a4b83.
