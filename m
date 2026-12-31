@@ -1,12 +1,12 @@
 From: "Santhosh Raju" <santhosh.raju@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/10] zitadel: vendor the setup patch for 2.71 databases
-Date: Thu, 31 Dec 2026 20:53:42 +0000
-Message-ID: <609953.patch.d2ab37d8f5c6@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/10] zitadel: 4.22.0 -> 4.23.2
+Date: Thu, 31 Dec 2026 20:53:43 +0000
+Message-ID: <609953.patch.cf129433ac0b@nixpkgs.nixlore.dev>
 In-Reply-To: <609953@nixpkgs.nixlore.dev>
 References: <609953@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609953/commits/d2ab37d8f5c6097e1e59a0286e793709ef4cad17
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609953/commits/cf129433ac0b06f09e4f13877a0540cd7dfa41cd
 X-GitHub-Login: fraggerfox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,89 +14,69 @@ Content-Transfer-Encoding: 8bit
 
 Assisted-by: Claude Code (Claude Fable 5.2)
 ---
- pkgs/by-name/zi/zitadel/package.nix           | 12 +++--
- .../zitadel/setup-create-command2-type.patch  | 44 +++++++++++++++++++
- 2 files changed, 49 insertions(+), 7 deletions(-)
- create mode 100644 pkgs/by-name/zi/zitadel/setup-create-command2-type.patch
+ pkgs/by-name/zi/zitadel/console.nix | 6 +++---
+ pkgs/by-name/zi/zitadel/package.nix | 8 ++++----
+ 2 files changed, 7 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/by-name/zi/zitadel/package.nix b/pkgs/by-name/zi/zitadel/package.nix
-index 493e2a1e7e22..ac4c7107b00a 100644
---- a/pkgs/by-name/zi/zitadel/package.nix
-+++ b/pkgs/by-name/zi/zitadel/package.nix
-@@ -3,7 +3,6 @@
-   buildGoModule,
-   callPackage,
-   fetchFromGitHub,
--  fetchpatch2,
-   lib,
+diff --git a/pkgs/by-name/zi/zitadel/console.nix b/pkgs/by-name/zi/zitadel/console.nix
+index 083bb7642880..8e21800eec4c 100644
+--- a/pkgs/by-name/zi/zitadel/console.nix
++++ b/pkgs/by-name/zi/zitadel/console.nix
+@@ -32,7 +32,7 @@ let
+     workDir = "console";
+     bufArgs = "../proto --include-imports --include-wkt";
+     outputPath = "src/app/proto";
+-    hash = "sha256-rKUvvJU/edaAtlTGYD11YXZ+//0f6BEeyUHNbZ8aZFI=";
++    hash = "sha256-7HMsziBYUisNI916qJkdk7W5QZKJoZusRQUffsYKB9g=";
+   };
  
-   buf,
-@@ -115,13 +114,12 @@ buildGoModule rec {
- 
-   patches = [
-     # Fix setup of databases created by 2.71.x, which fails at step 64 with
--    # "type eventstore.command2[] does not exist".
-+    # "type eventstore.command2[] does not exist". Upstream closed the pull
-+    # request without merging it, because it supports upgrading to 4.x only
-+    # by way of 3.4.x, which is not packaged here.
-     # https://github.com/zitadel/zitadel/issues/13039
--    (fetchpatch2 {
--      name = "zitadel-setup-create-command2-type.patch";
--      url = "https://github.com/zitadel/zitadel/commit/c4ac8a10324a6f4fcbaaf44b5aa4c97ceb2411df.patch?full_index=1";
--      hash = "sha256-/ptaQgaCIVElv1xpEjd+HEr761FtnV9mheNW+mnqyZU=";
--    })
-+    # https://github.com/zitadel/zitadel/pull/13040
-+    ./setup-create-command2-type.patch
-   ];
+   # Generated code for the @zitadel/proto workspace package, used by the
+@@ -47,7 +47,7 @@ let
+       mkdir $out
+       cp -r cjs es types $out
+     '';
+-    hash = "sha256-wqi93eg0rG01kvKV84XeZ7og+L74NTHpLsw7bw47LwY=";
++    hash = "sha256-EsPCJUPti1tPFGvmN7v65JgjykanzGxscfTL34uuUIw=";
+   };
+ in
+ stdenv.mkDerivation (finalAttrs: {
+@@ -67,7 +67,7 @@ stdenv.mkDerivation (finalAttrs: {
+       ;
+     inherit pnpm;
+     fetcherVersion = 3;
+-    hash = "sha256-HD7xb5P1Kii79SCLsGBYuJVV1zG9AEBuVML4ytvWt4k=";
++    hash = "sha256-7ATLbJhBXe2BWlM60ZlwA3/1RQelPOQXBcZ0B0tC8rA=";
+   };
  
    nativeBuildInputs = [
-diff --git a/pkgs/by-name/zi/zitadel/setup-create-command2-type.patch b/pkgs/by-name/zi/zitadel/setup-create-command2-type.patch
-new file mode 100644
-index 000000000000..fdbe8cc290df
---- /dev/null
-+++ b/pkgs/by-name/zi/zitadel/setup-create-command2-type.patch
-@@ -0,0 +1,44 @@
-+From c4ac8a10324a6f4fcbaaf44b5aa4c97ceb2411df Mon Sep 17 00:00:00 2001
-+From: Byte Flavour <synapse@byteflavour.dev>
-+Date: Tue, 3 Nov 2026 22:39:47 +0100
-+Subject: [PATCH] fix(setup): create eventstore.command2 in step 64
-+
-+Step 64 uses eventstore.command2, which step 40 creates on new databases
-+and step 70 on existing ones. But databases set up before #12261 skip
-+step 40 as already done, and step 70 runs after step 64, so setup fails
-+with "type eventstore.command2[] does not exist" on every database that
-+never ran step 64, for example v2.71.x ones.
-+
-+Create the type in step 64 as well, with the same idempotent block as
-+step 70.
-+
-+Assisted-by: Claude Code (Claude Opus 5.5)
-+---
-+ cmd/setup/64.sql | 17 +++++++++++++++++
-+ 1 file changed, 17 insertions(+)
-+
-+diff --git a/cmd/setup/64.sql b/cmd/setup/64.sql
-+index 6a6a41db4101ef222d4a61a2f3cdef8f0d8647fb..81cbbc89923cbc00ddc71256b7078246be66bfd2 100644
-+--- a/cmd/setup/64.sql
-++++ b/cmd/setup/64.sql
-+@@ -1,3 +1,20 @@
-++-- represents an event to be created.
-++DO $$ BEGIN
-++    CREATE TYPE eventstore.command2 AS (
-++        instance_id TEXT
-++        , aggregate_type TEXT
-++        , aggregate_id TEXT
-++        , command_type TEXT
-++        , revision INT2
-++        , payload JSONB
-++        , creator TEXT
-++        , owner TEXT
-++        , enforce_owner BOOLEAN
-++    );
-++EXCEPTION
-++    WHEN duplicate_object THEN null;
-++END $$;
-++
-+ DO $$ BEGIN
-+     CREATE TYPE eventstore.latest_command AS (
-+         instance_id TEXT
+diff --git a/pkgs/by-name/zi/zitadel/package.nix b/pkgs/by-name/zi/zitadel/package.nix
+index ac4c7107b00a..9006d4c43ea3 100644
+--- a/pkgs/by-name/zi/zitadel/package.nix
++++ b/pkgs/by-name/zi/zitadel/package.nix
+@@ -18,14 +18,14 @@
+ }:
+ 
+ let
+-  version = "4.22.0";
++  version = "4.23.2";
+   zitadelRepo = fetchFromGitHub {
+     owner = "zitadel";
+     repo = "zitadel";
+     tag = "v${version}";
+-    hash = "sha256-NaXwu+s+X1WpIKbQAtbizyA1rMEpJ2BPJs2KGn5kvo4=";
++    hash = "sha256-y849N/3wStjEOoKs2owdJInxfnf5fYjcsS7fQgyGiSA=";
+   };
+-  goModulesHash = "sha256-I06cv6p8YkEiYEAVUS+Ad6LBL7YQNiHsbg3DwDNY5vY=";
++  goModulesHash = "sha256-53fKw49mEvJCXTUDsbu3qKvmzTARRKWwJVdz0Ca0nh8=";
+ 
+   buildZitadelProtocGen =
+     name:
+@@ -103,7 +103,7 @@ let
+       protoc-gen-zitadel
+     ];
+     outputPath = ".artifacts";
+-    hash = "sha256-zmPiMOg+WXzIC1gmaeFZjOSk+hLgNiLrNPF5GxNCZGw=";
++    hash = "sha256-3/zXszpjZnrAT3A7fhsipg+NsjEsA9lwhMXVYt8ibvc=";
+   };
+ in
+ buildGoModule rec {
