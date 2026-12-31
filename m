@@ -1,15 +1,27 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "weriomat" <weriomat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libretro.nestopia: 0-unstable-2026-12-13 -> 0-unstable-2026-12-26
-Date: Thu, 31 Dec 2026 09:59:20 +0000
-Message-ID: <609629.merged.1798711160@nixpkgs.nixlore.dev>
-In-Reply-To: <609629@nixpkgs.nixlore.dev>
-References: <609629@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] prometheus-dnssec-exporter: update to 0.2.0, modernize, add weriomat to maintainers
+Date: Thu, 31 Dec 2026 10:00:52 +0000
+Message-ID: <609743.c8250794622@nixpkgs.nixlore.dev>
+In-Reply-To: <609743@nixpkgs.nixlore.dev>
+References: <609743@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609629
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609743#issuecomment-8250794622
+X-GitHub-Login: weriomat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4d37393ff01f4d6bc855122fc4222fb3020ceb15.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 609743`
+Commit: `30cbcf35a6613b1dc83f2bc69a856c53a2256d9f`
+
+---
+### `aarch64-linux`
+
+  ✅ 1 package built:
+
+- prometheus-dnssec-exporter
