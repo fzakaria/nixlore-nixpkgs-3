@@ -1,34 +1,77 @@
-From: "Alex James" <git@alextjam.es>
+From: "Ethan Carter Edwards" <ethan@ethancedwards.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 031/100] python3Packages.vcrpy: fix `checkPhase` on sandboxed Darwin
-Date: Thu, 31 Dec 2026 04:00:29 +0000
-Message-ID: <609704.patch.c3923f9fd8a1@nixpkgs.nixlore.dev>
+Subject: [PATCH 032/100] gflags: enable strictDeps, __structuredAttrs, modernize
+Date: Thu, 31 Dec 2026 04:00:30 +0000
+Message-ID: <609704.patch.023e1502c105@nixpkgs.nixlore.dev>
 In-Reply-To: <609704@nixpkgs.nixlore.dev>
 References: <609704@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609704/commits/c3923f9fd8a1f6d9db374b9e92eac2aabe22e425
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609704/commits/023e1502c1055fe23f9a4419829e7bcfb20476a0
 X-GitHub-Login: evanwporter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The tests require local network access [1].
-
-[1]: https://gist.github.com/al3xtjames/af94d684978a2d95bf758453a9580557#file-python3-14-vcrpy-9-4-2-drv-log-L423-L424
+Signed-off-by: Ethan Carter Edwards <ethan@ethancedwards.com>
 ---
- pkgs/development/python-modules/vcrpy/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
+ pkgs/by-name/gf/gflags/package.nix | 26 ++++++++++++++++++++++++--
+ 1 file changed, 24 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/vcrpy/default.nix b/pkgs/development/python-modules/vcrpy/default.nix
-index 4884ca020391..4d0bf390999e 100644
---- a/pkgs/development/python-modules/vcrpy/default.nix
-+++ b/pkgs/development/python-modules/vcrpy/default.nix
-@@ -30,6 +30,8 @@ buildPythonPackage (finalAttrs: {
-     wrapt
+diff --git a/pkgs/by-name/gf/gflags/package.nix b/pkgs/by-name/gf/gflags/package.nix
+index 0f56fbc821c8..163544d92037 100644
+--- a/pkgs/by-name/gf/gflags/package.nix
++++ b/pkgs/by-name/gf/gflags/package.nix
+@@ -3,6 +3,8 @@
+   stdenv,
+   fetchFromGitHub,
+   cmake,
++  bashNonInteractive,
++  testers,
+   enableShared ? !stdenv.hostPlatform.isStatic,
+ }:
+ 
+@@ -19,16 +21,34 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   nativeBuildInputs = [ cmake ];
+ 
++  buildInputs = lib.optionals (lib.meta.availableOn stdenv.hostPlatform bashNonInteractive) [
++    bashNonInteractive
++  ];
++
++  # Upstream forgot to bump the version for 2.3.1
++  postPatch = ''
++    substituteInPlace CMakeLists.txt \
++      --replace-fail 'set (PACKAGE_VERSION     "2.3.0")' 'set (PACKAGE_VERSION     "${finalAttrs.version}")'
++  '';
++
+   # This isn't used by the build and breaks the CMake build on case-insensitive filesystems (e.g., on Darwin)
+   preConfigure = "rm BUILD";
+ 
+   cmakeFlags = [
+-    "-DGFLAGS_BUILD_SHARED_LIBS=${if enableShared then "ON" else "OFF"}"
+-    "-DGFLAGS_BUILD_STATIC_LIBS=ON"
++    (lib.cmakeBool "GFLAGS_BUILD_SHARED_LIBS" enableShared)
++    (lib.cmakeBool "GFLAGS_BUILD_STATIC_LIBS" true)
    ];
  
-+  __darwinAllowLocalNetworking = true;
+   doCheck = false;
+ 
++  strictDeps = true;
++  __structuredAttrs = true;
 +
-   nativeCheckInputs = [
-     pytest-asyncio
-     pytest-httpbin
++  passthru.tests = {
++    pkg-config = testers.testMetaPkgConfig finalAttrs.finalPackage;
++    cmake-config = testers.hasCmakeConfigModules { package = finalAttrs.finalPackage; };
++  };
++
+   meta = {
+     description = "C++ library that implements commandline flags processing";
+     mainProgram = "gflags_completions.sh";
+@@ -42,5 +62,7 @@ stdenv.mkDerivation (finalAttrs: {
+     license = lib.licenses.bsd3;
+     maintainers = [ ];
+     platforms = lib.platforms.all;
++    pkgConfigModules = [ "gflags" ];
++    cmakeConfigModules = [ "gflags" ];
+   };
+ })
