@@ -1,27 +1,17 @@
-From: "gonsolo" <gonsolo@users.noreply.github.com>
+From: "fuchsrot" <fuchsrot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] librelane: 3.0.17 -> 3.1.1
-Date: Thu, 31 Dec 2026 11:40:53 +0000
-Message-ID: <609431.rc5108786396@nixpkgs.nixlore.dev>
-In-Reply-To: <609431.rc5108661728@nixpkgs.nixlore.dev>
-References: <609431@nixpkgs.nixlore.dev> <609431.rc5108661728@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sublime-merge: 2132 -> 2136
+Date: Thu, 31 Dec 2026 11:41:09 +0000
+Message-ID: <589894.r6573682000@nixpkgs.nixlore.dev>
+In-Reply-To: <589894@nixpkgs.nixlore.dev>
+References: <589894@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609431#discussion_r5108786396
-X-GitHub-Login: gonsolo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589894#pullrequestreview-6573682000
+X-GitHub-Login: fuchsrot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/minitcl/default.nix b/pkgs/development/python-modules/minitcl/default.nix
-> @@ -0,0 +1,52 @@
-> [...]
-> +  version = "9.1.0";
-> +  pyproject = true;
-> +
-> +  src = fetchFromGitHub {
-> +    owner = "librelane";
-> +    repo = "minitcl-python";
-> +    tag = "v${finalAttrs.version}";
-> +    fetchSubmodules = true;
+Approved.
 
-Tcl was used, I removed this and added a postPatch to use Nix's own tcl.
+Reviewed-by: fuchsrot <fuchsrot@users.noreply.github.com>
