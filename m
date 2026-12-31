@@ -1,30 +1,30 @@
-From: "tomfitzhenry" <tomfitzhenry@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ronn: update gems (mustache 1.1.1 -> 1.1.3)
-Date: Thu, 31 Dec 2026 01:51:03 +0000
-Message-ID: <602826.rc5105124506@nixpkgs.nixlore.dev>
-In-Reply-To: <602826.patch.53fa0affad39@nixpkgs.nixlore.dev>
-References: <602826@nixpkgs.nixlore.dev> <602826.patch.53fa0affad39@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] _3beans: 0-unstable-2026-12-15 -> 0-unstable-2026-12-27
+Date: Thu, 31 Dec 2026 05:15:22 +0000
+Message-ID: <608890.c8245059172@nixpkgs.nixlore.dev>
+In-Reply-To: <608890@nixpkgs.nixlore.dev>
+References: <608890@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602826#discussion_r5105124506
-X-GitHub-Login: tomfitzhenry
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608890#issuecomment-8245059172
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261231015103.hiz7czVKQaqSv0gv4qofXxlHVcEpNCcCGe8CnU-eUJo@z>
 
-> diff --git a/pkgs/by-name/ro/ronn/package.nix b/pkgs/by-name/ro/ronn/package.nix
-> @@ -11,6 +12,16 @@ let
-> [...]
-> +        # mustache >= 1.1.3 returns an Array from Mustache.template_path
-> +        dontBuild = false;
-> +        postPatch = ''
-> +          substituteInPlace lib/ronn/template.rb \
-> +            --replace-fail "[Template.template_path]" "Array(Template.template_path)"
-> +        '';
-> +      };
-> +    };
+@AnnoyingRain5 wants to merge this PR.
 
-I see https://github.com/apjanke/ronn-ng/pull/138 has raised this fix upstream.
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
+  - :white_check_mark: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: AnnoyingRain5 is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
+- :white_check_mark: AnnoyingRain5 is a maintainer of all touched packages on the master branch.
 
-Could be worth trying to get that merged (e.g. noting it's been tested, and is desired), which saves nixpkgs having to carry this patch now, and then un-carry it later. Helps other distros too!
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
