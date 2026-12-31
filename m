@@ -1,47 +1,58 @@
 From: "qbisicwate" <qbisicwate@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 26/27] vtk: use bundled fast_float
-Date: Thu, 31 Dec 2026 01:46:50 +0000
-Message-ID: <609675.patch.2798e526b2fd@nixpkgs.nixlore.dev>
+Subject: [PATCH 27/27] opencascade-occt: format package expression
+Date: Thu, 31 Dec 2026 01:46:51 +0000
+Message-ID: <609675.patch.1cfdac3bed6c@nixpkgs.nixlore.dev>
 In-Reply-To: <609675@nixpkgs.nixlore.dev>
 References: <609675@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609675/commits/2798e526b2fda0721a00160ada2ca617b53f73a6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609675/commits/1cfdac3bed6c09a390c0d6f28370ab4f0b5f8001
 X-GitHub-Login: qbisi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Restore the master workaround: fast-float 9.0.2 is incompatible with the version checked by VTK.
 ---
- pkgs/by-name/vt/vtk/package.nix | 3 +--
- 1 file changed, 1 insertion(+), 2 deletions(-)
+ pkgs/by-name/op/opencascade-occt/package.nix | 29 ++++++++++----------
+ 1 file changed, 15 insertions(+), 14 deletions(-)
 
-diff --git a/pkgs/by-name/vt/vtk/package.nix b/pkgs/by-name/vt/vtk/package.nix
-index cae22251aff4..b05ef5bc9877 100644
---- a/pkgs/by-name/vt/vtk/package.nix
-+++ b/pkgs/by-name/vt/vtk/package.nix
-@@ -17,7 +17,6 @@
-   boost,
-   eigen,
-   verdict,
--  fast-float,
+diff --git a/pkgs/by-name/op/opencascade-occt/package.nix b/pkgs/by-name/op/opencascade-occt/package.nix
+index c6ad11e4bca4..336b597a5ab9 100644
+--- a/pkgs/by-name/op/opencascade-occt/package.nix
++++ b/pkgs/by-name/op/opencascade-occt/package.nix
+@@ -28,20 +28,21 @@ stdenv.mkDerivation (finalAttrs: {
+     hash = "sha256-Zp4m+f1wrzynoCrzIwvYELUXsY/NQIBY+HFk5UteufI=";
+   };
  
-   # common data libraries
-   lz4,
-@@ -210,7 +209,6 @@ stdenv.mkDerivation (finalAttrs: {
-     eigen
-     boost
-     verdict
--    fast-float
-     freetype
-     lz4
-     xz
-@@ -288,6 +286,7 @@ stdenv.mkDerivation (finalAttrs: {
+-  patches = lib.optionals (lib.versionOlder finalAttrs.version "7.9") [
+-    # fix compilation on darwin against latest version of freetype
+-    # https://gitlab.freedesktop.org/freetype/freetype/-/merge_requests/330
+-    (fetchpatch {
+-      url = "https://github.com/Open-Cascade-SAS/OCCT/commit/7236e83dcc1e7284e66dc61e612154617ef715d6.diff";
+-      hash = "sha256-NoC2mE3DG78Y0c9UWonx1vmXoU4g5XxFUT3eVXqLU60=";
+-    })
+-  ]
+-  ++ lib.optionals withVtk [
+-    # X11/Xutil.h's AllValues macro conflicts with VTK headers
+-    ./vtk-allvalues.patch
+-    # OCCT undefines X11 Status, but VTK 9.7 vtkX11Functions.h still uses it
+-    ./vtk-status.patch
+-  ];
++  patches =
++    lib.optionals (lib.versionOlder finalAttrs.version "7.9") [
++      # fix compilation on darwin against latest version of freetype
++      # https://gitlab.freedesktop.org/freetype/freetype/-/merge_requests/330
++      (fetchpatch {
++        url = "https://github.com/Open-Cascade-SAS/OCCT/commit/7236e83dcc1e7284e66dc61e612154617ef715d6.diff";
++        hash = "sha256-NoC2mE3DG78Y0c9UWonx1vmXoU4g5XxFUT3eVXqLU60=";
++      })
++    ]
++    ++ lib.optionals withVtk [
++      # X11/Xutil.h's AllValues macro conflicts with VTK headers
++      ./vtk-allvalues.patch
++      # OCCT undefines X11 Status, but VTK 9.7 vtkX11Functions.h still uses it
++      ./vtk-status.patch
++    ];
  
-     # use system packages if possible
-     (lib.cmakeBool "VTK_USE_EXTERNAL" true)
-+    (lib.cmakeBool "VTK_MODULE_USE_EXTERNAL_VTK_fast_float" false) # required version incompatible
-     (lib.cmakeBool "VTK_MODULE_USE_EXTERNAL_VTK_vtkpegtl" false) # required version incompatible
-     (lib.cmakeBool "VTK_MODULE_USE_EXTERNAL_VTK_fides" false) # missing in nixpkgs
-     (lib.cmakeBool "VTK_MODULE_USE_EXTERNAL_VTK_ioss" false) # missing in nixpkgs
+   # Exclude TKIVtkDraw toolkits cause VTK has no glx support on darwin
+   postPatch = lib.optionalString (withVtk && stdenv.hostPlatform.isDarwin) ''
