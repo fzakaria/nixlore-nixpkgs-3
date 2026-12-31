@@ -1,38 +1,47 @@
 From: "phanirithvij" <phanirithvij2000@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] python3Packages.cement: fix build
-Date: Thu, 31 Dec 2026 14:55:53 +0000
-Message-ID: <609852.patch.59d4ecf163fa@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] awsebcli: fix build
+Date: Thu, 31 Dec 2026 14:55:54 +0000
+Message-ID: <609852.patch.073742d3fa87@nixpkgs.nixlore.dev>
 In-Reply-To: <609852@nixpkgs.nixlore.dev>
 References: <609852@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609852/commits/59d4ecf163fa388139d003aa3cc0c9fb6883d575
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609852/commits/073742d3fa875d20e5d442e6667768d256535bbe
 X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261231145553.uFHyubDRED8vXnrJ808CKu_yohpk3l3uGrLMcPENNHM@z>
 
 Signed-off-by: phanirithvij <phanirithvij2000@gmail.com>
 ---
- pkgs/development/python-modules/cement/default.nix | 7 +++++++
- 1 file changed, 7 insertions(+)
+ pkgs/by-name/aw/awsebcli/package.nix | 3 +++
+ 1 file changed, 3 insertions(+)
 
-diff --git a/pkgs/development/python-modules/cement/default.nix b/pkgs/development/python-modules/cement/default.nix
-index 38059cf1cbcb..22db4b27b858 100644
---- a/pkgs/development/python-modules/cement/default.nix
-+++ b/pkgs/development/python-modules/cement/default.nix
-@@ -30,6 +30,13 @@ buildPythonPackage (finalAttrs: {
-     hash = "sha256-oSVZrplmcZbN5engQ54f5siLNWoR13qcKuhxNA62jDU=";
-   };
- 
-+  # README is invalid in project.dynamic (must be lowercase) and readme is
-+  # already declared statically and pdm-backend 2.5.0+ rejects it during validation.
-+  postPatch = ''
-+    substituteInPlace pyproject.toml \
-+      --replace-fail 'dynamic = ["version", "README"]' 'dynamic = ["version"]'
-+  '';
-+
-   build-system = [ pdm-backend ];
- 
-   optional-dependencies = {
+diff --git a/pkgs/by-name/aw/awsebcli/package.nix b/pkgs/by-name/aw/awsebcli/package.nix
+index 7557834b8fa7..3fb3d7bef682 100644
+--- a/pkgs/by-name/aw/awsebcli/package.nix
++++ b/pkgs/by-name/aw/awsebcli/package.nix
+@@ -18,6 +18,7 @@ let
+           hash = "sha256-NC4n21SmYW3RiS7QuzWXoifO4z3C2FVgQm3xf8qQcFg=";
+         };
+         patches = [ ];
++        postPatch = "";
+         build-system = old.build-system or [ ] ++ (with python.pkgs; [ setuptools ]);
+         doCheck = false;
+       });
+@@ -45,6 +46,7 @@ python.pkgs.buildPythonApplication (finalAttrs: {
+     "pathspec"
+     "packaging"
+     "PyYAML"
++    "python-dateutil"
+     "six"
+     "termcolor"
+     "urllib3"
+@@ -63,6 +65,7 @@ python.pkgs.buildPythonApplication (finalAttrs: {
+     requests
+     semantic-version
+     setuptools
++    six
+     tabulate
+     termcolor
+     wcwidth
