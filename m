@@ -1,21 +1,19 @@
-From: "newAM" <newAM@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] fclones: fix build
-Date: Wed, 30 Dec 2026 18:43:21 +0000
-Message-ID: <609530@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] getmail6: 6.21.04 -> 6.22.00
+Date: Thu, 31 Dec 2026 18:54:02 +0000
+Message-ID: <609923@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609530
-X-GitHub-Login: newAM
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609923
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261230184321.sigtJxieA_-4Yj-MnIto2EO8O5JjsWVM9z2x61dbAb8@z>
+Message-ID: <20261231185402.XGwJLFLEVVCf7KXOgpMd1ZU_RLTdL35Yqv_BOXeDX4U@z>
 
-I was unable to find what broke this (why this was building fine before), but it fails the same on hydra as it does for me locally.
+Diff: https://github.com/getmail6/getmail6/compare/v6.21.04...v6.22.00
 
-https://hydra.nixos.org/log/bg8145fkvka0ypirgl37rim70hsqriqc-fclones-0.35.0.drv
-
-Closes: #608075
+Changelog: https://github.com/getmail6/getmail6/blob/v6.22.00/docs/CHANGELOG
 
 ## Things done
 
@@ -26,8 +24,8 @@ Closes: #608075
   - [ ] aarch64-linux
   - [ ] aarch64-darwin
 - Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
   - [ ] [Package tests] at `passthru.tests`.
   - [ ] [NixOS tests] in [nixos/tests].
   - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
@@ -52,5 +50,5 @@ Closes: #608075
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/609530
-base-commit: af3aeb3a23853aab00e0ff6e81d67d46bdb9a4ee
+GitHub: https://github.com/NixOS/nixpkgs/pull/609923
+base-commit: 54258c9594fd68037fc1d961a3055adbc219a47b
