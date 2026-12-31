@@ -1,15 +1,15 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sg-323: 1.2.0 -> 1.3.0
+Subject: Re: [PATCH 0/1] python3Packages.garminconnect: 0.3.22 -> 0.3.23
 Date: Thu, 31 Dec 2026 15:39:03 +0000
-Message-ID: <608692.merged.1798731543@nixpkgs.nixlore.dev>
-In-Reply-To: <608692@nixpkgs.nixlore.dev>
-References: <608692@nixpkgs.nixlore.dev>
+Message-ID: <609859.merged.1798731543@nixpkgs.nixlore.dev>
+In-Reply-To: <609859@nixpkgs.nixlore.dev>
+References: <609859@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608692
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609859
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 236a027c10e86422dedf62e0898347b3784cc519.
+Merged into master as 555dbedc33bb33bab76b9f253d26b9442405000c.
