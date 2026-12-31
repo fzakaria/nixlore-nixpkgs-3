@@ -1,42 +1,69 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Defelo" <Defelo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] stylelint: 18.2.0 -> 18.3.0
-Date: Thu, 31 Dec 2026 00:06:12 +0000
-Message-ID: <609628.patch.b0e03bb1c14d@nixpkgs.nixlore.dev>
-In-Reply-To: <609628@nixpkgs.nixlore.dev>
-References: <609628@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] [26.11] radicle-node{,-unstable}: 1.11.0 -> 1.12.0
+Date: Thu, 31 Dec 2026 00:06:47 +0000
+Message-ID: <609611.c8238850940@nixpkgs.nixlore.dev>
+In-Reply-To: <609611@nixpkgs.nixlore.dev>
+References: <609611@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609628/commits/b0e03bb1c14dfb5f865bd4f237a2e7a4f2497444
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609611#issuecomment-8238850940
+X-GitHub-Login: Defelo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/st/stylelint/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/st/stylelint/package.nix b/pkgs/by-name/st/stylelint/package.nix
-index 2a4551253b61..fd1980596ed2 100644
---- a/pkgs/by-name/st/stylelint/package.nix
-+++ b/pkgs/by-name/st/stylelint/package.nix
-@@ -6,16 +6,16 @@
- }:
- buildNpmPackage rec {
-   pname = "stylelint";
--  version = "18.2.0";
-+  version = "18.3.0";
- 
-   src = fetchFromGitHub {
-     owner = "stylelint";
-     repo = "stylelint";
-     tag = version;
--    hash = "sha256-iBMBWGjivq11kjYDSlk3mLFRXKCFyI093rU1j/52AqM=";
-+    hash = "sha256-sYgFbY7/FQB7Z/vJxxPZlFcnza0DfF1W1CbtHMtOwr4=";
-   };
- 
--  npmDepsHash = "sha256-SOi9xA0hAElM0SEHEOlu14n16jITzWy9JCIgRA4fKwU=";
-+  npmDepsHash = "sha256-JlXEOwRmKeud+QKe/ECdduyXwecfGBf3V6aO7v42xY0=";
- 
-   npmFlags = [ "--legacy-peer-deps" ];
- 
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 609611 --tests`
+Commit: `c7a696b2c794ae1a0e7fe9b5fc1b1f8d511f19fd`
+
+---
+### `x86_64-linux`
+
+  ✅ 3 tests built:
+
+- radicle-node.tests.basic (radicle-node-unstable.tests.basic)
+- radicle-node.tests.ci-broker (radicle-ci-broker.tests.radicle-ci-broker, radicle-node-unstable.tests.ci-broker)
+- radicle-node.tests.nixos-run (radicle-node-unstable.tests.nixos-run)
+
+  ✅ 5 packages built:
+
+- radicle-node (radicle-node-unstable)
+- radicle-job
+- radicle-ci-broker
+- radicle-native-ci
+- radicle-desktop
+
+---
+### `aarch64-linux`
+
+  ✅ 3 tests built:
+
+- radicle-node.tests.basic (radicle-node-unstable.tests.basic)
+- radicle-node.tests.ci-broker (radicle-node-unstable.tests.ci-broker)
+- radicle-node.tests.nixos-run (radicle-node-unstable.tests.nixos-run)
+
+  ✅ 5 packages built:
+
+- radicle-node (radicle-node-unstable)
+- radicle-ci-broker
+- radicle-job
+- radicle-native-ci
+- radicle-desktop
+
+---
+### `aarch64-darwin`
+
+  ✅ 1 test built:
+
+- radicle-node.tests.basic (radicle-node-unstable.tests.basic)
+
+  ✅ 5 packages built:
+
+- radicle-ci-broker
+- radicle-job
+- radicle-native-ci
+- radicle-node (radicle-node-unstable)
+- radicle-desktop
