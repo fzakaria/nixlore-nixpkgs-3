@@ -1,61 +1,53 @@
-From: "vimlinuz" <vimlinuz@gmail.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vague-gtk-theme: init at 0-unstable-2026-07-10
-Date: Thu, 31 Dec 2026 11:28:30 +0000
-Message-ID: <609789.patch.0a0483eb67d0@nixpkgs.nixlore.dev>
-In-Reply-To: <609789@nixpkgs.nixlore.dev>
-References: <609789@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] librelane: 3.0.17 -> 3.1.1
+Date: Thu, 31 Dec 2026 11:28:37 +0000
+Message-ID: <609431.c8252694962@nixpkgs.nixlore.dev>
+In-Reply-To: <609431@nixpkgs.nixlore.dev>
+References: <609431@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609789/commits/0a0483eb67d030c44fa6d78b0a25bd18df87ca4e
-X-GitHub-Login: vimlinuz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609431#issuecomment-8252694962
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Assisted-by: OpenAI Codex (GPT-6)
----
- pkgs/by-name/va/vague-gtk-theme/package.nix | 35 +++++++++++++++++++++
- 1 file changed, 35 insertions(+)
- create mode 100644 pkgs/by-name/va/vague-gtk-theme/package.nix
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/va/vague-gtk-theme/package.nix b/pkgs/by-name/va/vague-gtk-theme/package.nix
-new file mode 100644
-index 000000000000..5e2d73fe4728
---- /dev/null
-+++ b/pkgs/by-name/va/vague-gtk-theme/package.nix
-@@ -0,0 +1,35 @@
-+{
-+  lib,
-+  stdenvNoCC,
-+  fetchFromGitHub,
-+}:
-+
-+stdenvNoCC.mkDerivation {
-+  pname = "vague-gtk-theme";
-+  version = "0-unstable-2026-07-10";
-+
-+  src = fetchFromGitHub {
-+    owner = "vague-theme";
-+    repo = "vague-gtk";
-+    rev = "e5180198074932c1fcca904fa150866a04908e8e";
-+    hash = "sha256-eEP4r/0Kb7RyB45pSe47bHwAx40gG/3XWGlr/UB7g4g=";
-+  };
-+
-+  installPhase = ''
-+    runHook preInstall
-+
-+    mkdir -p $out/share/themes
-+    cp -r Vague Vague-hdpi Vague-xhdpi $out/share/themes/
-+    install -Dm644 LICENSE $out/share/licenses/vague-gtk-theme/LICENSE
-+
-+    runHook postInstall
-+  '';
-+
-+  meta = {
-+    description = "Dark, low-contrast GTK theme with pastel colors";
-+    homepage = "https://github.com/vague-theme/vague-gtk";
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ vimlinuz ];
-+    platforms = lib.platforms.linux;
-+  };
-+}
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 609431`
+Commit: `dae38adad639fd75b846d163a9bdbd88781a507c`
+
+---
+### `x86_64-linux`
+
+  ✅ 4 packages built:
+
+- python315Packages.minitcl
+- python314Packages.minitcl
+- pdk-ciel
+- librelane
+
+---
+### `aarch64-linux`
+
+  ✅ 4 packages built:
+
+- python314Packages.minitcl
+- pdk-ciel
+- python315Packages.minitcl
+- librelane
+
+---
+### `aarch64-darwin`
+
+  ❌ 1 package failed to build:
+
+- librelane
+
+  ✅ 3 packages built:
+
+- python315Packages.minitcl
+- python314Packages.minitcl
+- pdk-ciel
