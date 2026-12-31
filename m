@@ -1,23 +1,27 @@
-From: "whispersofthedawn" <whispersofthedawn@users.noreply.github.com>
+From: "Diax170" <Diax170@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] geos: disable failing test on darwin
-Date: Wed, 30 Dec 2026 18:00:04 +0000
-Message-ID: <609501.rc5101313710@nixpkgs.nixlore.dev>
-In-Reply-To: <609501.patch.e9e7e1f88a0c@nixpkgs.nixlore.dev>
-References: <609501@nixpkgs.nixlore.dev> <609501.patch.e9e7e1f88a0c@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] scroll: init at 1.12.22
+Date: Thu, 31 Dec 2026 10:57:07 +0000
+Message-ID: <544657.rc5108504292@nixpkgs.nixlore.dev>
+In-Reply-To: <544657.rc5102598961@nixpkgs.nixlore.dev>
+References: <544657@nixpkgs.nixlore.dev> <544657.rc5102598961@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609501#discussion_r5101313710
-X-GitHub-Login: whispersofthedawn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544657#discussion_r5108504292
+X-GitHub-Login: Diax170
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261230180004.pSvushGM3fK_jNNhZkymJZgjP5QGYIg1x9XmVbgsmiA@z>
 
-> diff --git a/pkgs/by-name/ge/geos/package.nix b/pkgs/by-name/ge/geos/package.nix
-> @@ -25,6 +25,13 @@ stdenv.mkDerivation (finalAttrs: {
->  
->    doCheck = true;
->  
-> +  checkFlags =
+> diff --git a/pkgs/by-name/sc/scroll/package.nix b/pkgs/by-name/sc/scroll/package.nix
+> @@ -0,0 +1,30 @@
+> [...]
+> +    enableXWayland
+> +    dbusSupport
+> +    ;
+> +}).overrideAttrs
+> +  {
+> +    __structuredAttrs = true;
+> +    strictDeps = true;
+> +  }
 
-if you do `${"checkFlags" if stdenv.hostPlatform.isDarwin else null} = [ ... ];`, that'll avoid rebuilds on linux and we can send this straight to master (since it's already broken on darwin), we can just ignore the ci review
+Yeah, let's leave the `scroll` package as-is. I'll soon amend `scroll-unwrapped`. Closing this thread
