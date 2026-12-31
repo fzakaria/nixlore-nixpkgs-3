@@ -1,27 +1,17 @@
-From: "tebriel" <tebriel@users.noreply.github.com>
+From: "nimakalantar" <nimakalantar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] super-productivity: 20.4.0 -> 21.0.0
-Date: Thu, 31 Dec 2026 13:33:21 +0000
-Message-ID: <609757.c8255396770@nixpkgs.nixlore.dev>
-In-Reply-To: <609757@nixpkgs.nixlore.dev>
-References: <609757@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] python3Packages.{hassette,hassette-client,hassette-wire}: init at 0.70.0
+Date: Thu, 31 Dec 2026 13:33:39 +0000
+Message-ID: <582923.rc5109556095@nixpkgs.nixlore.dev>
+In-Reply-To: <582923.rc5104621089@nixpkgs.nixlore.dev>
+References: <582923@nixpkgs.nixlore.dev> <582923.rc5104621089@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609757#issuecomment-8255396770
-X-GitHub-Login: tebriel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582923#discussion_r5109556095
+X-GitHub-Login: nimakalantar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/development/python-modules/hassette/default.nix b/pkgs/development/python-modules/hassette/default.nix
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 609757`
-Commit: `f8ace20e181e37f958b5dcb8352255314bbcaec9`
-
----
-### `x86_64-linux`
-
-  ✅ 1 package built:
-
-- super-productivity
+`tests/conftest.py` always loads `tests.coverage_integrity`, which imports `coverage`. Without the package, pytest errors during startup, so it’s needed in `nativeCheckInputs`.
