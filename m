@@ -1,24 +1,30 @@
-From: "Cameo007" <Cameo007@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] bulwark: 1.14.2 -> 1.26.4, nixos/bulwark: update & improve module, add themes support, bulwark-plugins: add missing plugins from extension store, update
-Date: Fri, 25 Dec 2026 20:49:35 +0000
-Message-ID: <574920.c8076115584@nixpkgs.nixlore.dev>
-In-Reply-To: <574920@nixpkgs.nixlore.dev>
-References: <574920@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fcitx5-areca: 8.3.35 -> 8.3.39
+Date: Thu, 31 Dec 2026 10:24:31 +0000
+Message-ID: <609768.c8251311240@nixpkgs.nixlore.dev>
+In-Reply-To: <609768@nixpkgs.nixlore.dev>
+References: <609768@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574920#issuecomment-8076115584
-X-GitHub-Login: Cameo007
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609768#issuecomment-8251311240
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261225204935.As1yZFDw91wdfgXrNZbRwRlAL7v4gQZ-FI3xC7QyJHc@z>
 
-> As a rule of thumb unmaintained upstream packages are dropped with an alias that explains the reason for dropping, I believe the same principle can be applied here.
+@justanoobcoder wants to merge this PR.
 
-I tried to add it to the `mapAliases` in `aliases.nix` like this
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
+  - :white_check_mark: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: justanoobcoder is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
+- :white_check_mark: justanoobcoder is a maintainer of all touched packages on the master branch.
 
-```nix
-bulwark-plugins.openpgp = throw "'bulwark-plugins-openpgp' has been removed as it has been archived upstream.";
-```
-
-but I get told that `bulwark-plugins` is still in `all-packages.nix`.
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
