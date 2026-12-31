@@ -1,12 +1,12 @@
 From: "Santhosh Raju" <santhosh.raju@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/10] nixos/zitadel: add the login application
-Date: Thu, 31 Dec 2026 20:53:47 +0000
-Message-ID: <609953.patch.7ed335c4facc@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/10] nixos/tests/zitadel: init
+Date: Thu, 31 Dec 2026 20:53:48 +0000
+Message-ID: <609953.patch.dcf6890f846e@nixpkgs.nixlore.dev>
 In-Reply-To: <609953@nixpkgs.nixlore.dev>
 References: <609953@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609953/commits/7ed335c4facc424976bb6a5fdee3b1c36657feb3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609953/commits/dcf6890f846ea60d719bedbc0df18902ed0355fb
 X-GitHub-Login: fraggerfox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,187 +14,174 @@ Content-Transfer-Encoding: 8bit
 
 Assisted-by: Claude Code (Claude Fable 5.2)
 ---
- nixos/modules/services/web-apps/zitadel.nix | 151 +++++++++++++++++++-
- 1 file changed, 146 insertions(+), 5 deletions(-)
+ nixos/tests/all-tests.nix                 |   1 +
+ nixos/tests/zitadel.nix                   | 101 ++++++++++++++++++++++
+ pkgs/by-name/zi/zitadel-login/package.nix |   5 ++
+ pkgs/by-name/zi/zitadel/package.nix       |   4 +
+ 4 files changed, 111 insertions(+)
+ create mode 100644 nixos/tests/zitadel.nix
 
-diff --git a/nixos/modules/services/web-apps/zitadel.nix b/nixos/modules/services/web-apps/zitadel.nix
-index 178f27346766..0de27c856939 100644
---- a/nixos/modules/services/web-apps/zitadel.nix
-+++ b/nixos/modules/services/web-apps/zitadel.nix
-@@ -182,6 +182,79 @@ in
-           keep sensitive secrets out of the Nix store.
-         '';
-       };
+diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
+index 3604c732256e..5da2f2c9f593 100644
+--- a/nixos/tests/all-tests.nix
++++ b/nixos/tests/all-tests.nix
+@@ -2124,6 +2124,7 @@ in
+   zfs = import ./zfs.nix { inherit system pkgs runTest; };
+   zigbee2mqtt = runTest ./zigbee2mqtt.nix;
+   zipline = runTest ./zipline.nix;
++  zitadel = runTest ./zitadel.nix;
+   zoneminder = runTest ./zoneminder.nix;
+   zookeeper = runTest ./zookeeper.nix;
+   zoom-us = import ./zoom-us { inherit runTest; };
+diff --git a/nixos/tests/zitadel.nix b/nixos/tests/zitadel.nix
+new file mode 100644
+index 000000000000..ed550f6f3348
+--- /dev/null
++++ b/nixos/tests/zitadel.nix
+@@ -0,0 +1,101 @@
++{ lib, pkgs, ... }:
 +
-+      login = {
-+        enable = mkEnableOption ''
-+          the ZITADEL login application (Login V2).
-+
-+          It serves the login pages under `/ui/v2/login` and has to be
-+          reachable there on the same host name as ZITADEL itself, so the
-+          reverse proxy in front of ZITADEL must send that path to
-+          [](#opt-services.zitadel.login.port).
-+
-+          On a new instance the module creates the service user that the
-+          login application needs and enables Login V2. An existing instance
-+          keeps its login: create a service user with the role
-+          `IAM_LOGIN_CLIENT` and a personal access token for it, put the token
-+          into [](#opt-services.zitadel.login.tokenFile), and switch the
-+          instance to Login V2 in its feature settings
-+        '';
-+
-+        package = mkPackageOption pkgs "zitadel-login" { };
-+
-+        listenAddress = mkOption {
-+          type = types.str;
-+          default = "127.0.0.1";
-+          description = "The address the login application listens on.";
-+        };
-+
-+        port = mkOption {
-+          type = types.port;
-+          default = 3000;
-+          description = "The port the login application listens on.";
-+        };
-+
-+        apiUrl = mkOption {
-+          type = types.str;
-+          default = "${
-+            if cfg.tlsMode == "enabled" then "https" else "http"
-+          }://localhost:${toString cfg.settings.Port}";
-+          defaultText = lib.literalExpression ''
-+            "http://localhost:''${toString config.services.zitadel.settings.Port}"
-+          '';
-+          description = ''
-+            The URL under which the login application reaches the ZITADEL API.
-+            The default is `https` if
-+            [](#opt-services.zitadel.tlsMode) is `enabled`.
-+          '';
-+        };
-+
-+        tokenFile = mkOption {
-+          type = types.path;
-+          default = "/var/lib/zitadel/login-client.pat";
-+          description = ''
-+            Path to a file with the personal access token of the service user
-+            that the login application uses. The file must be readable by
-+            [](#opt-services.zitadel.user).
-+
-+            A new instance writes this token to the default path during its
-+            first start.
-+          '';
-+        };
-+
-+        environment = mkOption {
-+          type = types.attrsOf types.str;
-+          default = { };
-+          example = {
-+            EMAIL_VERIFICATION = "true";
-+          };
-+          description = ''
-+            Additional environment variables for the login application. See
-+            <https://github.com/zitadel/zitadel/tree/main/apps/login> for
-+            what it reads.
-+          '';
-+        };
-+      };
-     };
- 
-   config = lib.mkIf cfg.enable {
-@@ -201,10 +274,24 @@ in
-     ];
- 
-     # Since 4.0.0, new instances use Login V2 by default, which is a separate
--    # application that is not packaged. Keep them on the Login V1 that is
--    # built into the zitadel binary. This only affects instances created after
--    # it is set.
--    services.zitadel.settings.DefaultInstance.Features.LoginV2.Required = lib.mkDefault false;
-+    # application. Keep them on the Login V1 that is built into the zitadel
-+    # binary unless that application is enabled here. This only affects
-+    # instances created after it is set.
-+    services.zitadel.settings.DefaultInstance.Features.LoginV2.Required =
-+      lib.mkDefault cfg.login.enable;
-+
-+    # The service user of the login application and its token, which a new
-+    # instance creates during its first start.
-+    services.zitadel.steps.FirstInstance = lib.mkIf cfg.login.enable {
-+      LoginClientPatPath = lib.mkDefault cfg.login.tokenFile;
-+      Org.LoginClient = {
-+        Machine = {
-+          Username = lib.mkDefault "login-client";
-+          Name = lib.mkDefault "Login Client";
-+        };
-+        Pat.ExpirationDate = lib.mkDefault "2099-01-01T00:00:00Z";
-+      };
-+    };
- 
-     # Since 4.0.0, ZITADEL sends anonymized usage data to zitadel.com by
-     # default.
-@@ -234,6 +321,60 @@ in
-         User = cfg.user;
-         Group = cfg.group;
-         Restart = "on-failure";
-+        # ZITADEL writes the token of the login application here.
-+        StateDirectory = lib.mkIf cfg.login.enable "zitadel";
-+        StateDirectoryMode = lib.mkIf cfg.login.enable "0750";
-+      };
-+    };
-+
-+    systemd.services.zitadel-login = lib.mkIf cfg.login.enable {
-+      description = "ZITADEL login application";
-+      wantedBy = [ "multi-user.target" ];
-+      after = [ "zitadel.service" ];
-+      requires = [ "zitadel.service" ];
-+
-+      environment = {
-+        HOSTNAME = cfg.login.listenAddress;
-+        PORT = toString cfg.login.port;
-+        ZITADEL_API_URL = cfg.login.apiUrl;
-+      }
-+      # ZITADEL finds the instance by the host name of the request, and with
-+      # TLS terminated at a reverse proxy it wants to be told that the request
-+      # arrived over HTTPS.
-+      // lib.optionalAttrs (cfg.settings ? ExternalDomain) {
-+        CUSTOM_REQUEST_HEADERS =
-+          "Host:${cfg.settings.ExternalDomain}"
-+          + lib.optionalString (cfg.tlsMode == "external") ",X-Forwarded-Proto:https";
-+      }
-+      // cfg.login.environment;
-+
-+      serviceConfig = {
-+        Type = "simple";
-+        # On a new instance ZITADEL writes the token only once its setup has
-+        # run, which is after its unit counts as started.
-+        ExecStartPre = pkgs.writeShellScript "zitadel-login-wait-for-token" ''
-+          for _ in $(seq 180); do
-+            [ -s ${lib.escapeShellArg cfg.login.tokenFile} ] && exit 0
-+            sleep 1
-+          done
-+          echo "no token in ${cfg.login.tokenFile}" >&2
-+          exit 1
-+        '';
-+        ExecStart = pkgs.writeShellScript "zitadel-login-start" ''
-+          ZITADEL_SERVICE_USER_TOKEN="$(< ${lib.escapeShellArg cfg.login.tokenFile})"
-+          export ZITADEL_SERVICE_USER_TOKEN
-+          exec ${lib.getExe cfg.login.package}
-+        '';
-+        TimeoutStartSec = "4min";
-+        User = cfg.user;
-+        Group = cfg.group;
-+        Restart = "on-failure";
-+        RestartSec = "5s";
-+        NoNewPrivileges = true;
-+        PrivateDevices = true;
-+        PrivateTmp = true;
-+        ProtectHome = true;
-+        ProtectSystem = "strict";
-       };
-     };
- 
-@@ -244,5 +385,5 @@ in
-     users.groups.zitadel = lib.mkIf (cfg.group == "zitadel") { };
-   };
- 
--  meta.maintainers = [ ];
++{
++  name = "zitadel";
 +  meta.maintainers = with lib.maintainers; [ fraggerfox ];
- }
++
++  nodes.machine = {
++    services.postgresql = {
++      enable = true;
++      ensureDatabases = [ "zitadel" ];
++      ensureUsers = [
++        {
++          name = "zitadel";
++          ensureDBOwnership = true;
++          ensureClauses = {
++            createdb = true;
++            createrole = true;
++          };
++        }
++      ];
++    };
++
++    services.zitadel = {
++      enable = true;
++      masterKeyFile = pkgs.writeText "zitadel-master-key" "MasterkeyNeedsToHave32Characters";
++      tlsMode = "disabled";
++      settings = {
++        ExternalDomain = "localhost";
++        ExternalPort = 8080;
++        ExternalSecure = false;
++        Database.postgres = {
++          Host = "/run/postgresql";
++          Port = 5432;
++          Database = "zitadel";
++          User = {
++            Username = "zitadel";
++            Password = "";
++            SSL.Mode = "disable";
++          };
++          Admin = {
++            ExistingDatabase = "zitadel";
++            Username = "zitadel";
++            Password = "";
++            SSL.Mode = "disable";
++          };
++        };
++      };
++      login.enable = true;
++    };
++
++    systemd.services.zitadel = {
++      after = [ "postgresql.target" ];
++      requires = [ "postgresql.target" ];
++    };
++
++    # The setup of a new instance and the login application together need
++    # more than the default.
++    virtualisation.memorySize = 2048;
++  };
++
++  testScript = ''
++    import json
++
++    machine.wait_for_unit("postgresql.target")
++    machine.wait_for_unit("zitadel.service")
++    machine.wait_for_open_port(8080)
++    machine.wait_until_succeeds("curl -sf http://localhost:8080/debug/healthz", timeout=300)
++
++    with subtest("OIDC discovery names the configured issuer"):
++        discovery = json.loads(
++            machine.succeed("curl -sf http://localhost:8080/.well-known/openid-configuration")
++        )
++        assert discovery["issuer"] == "http://localhost:8080", discovery["issuer"]
++
++    with subtest("the console is served"):
++        environment = json.loads(
++            machine.succeed("curl -sf http://localhost:8080/ui/console/assets/environment.json")
++        )
++        assert environment["issuer"] == "http://localhost:8080", environment
++
++    with subtest("the login application reaches the API with its token"):
++        machine.wait_for_unit("zitadel-login.service")
++        machine.wait_for_open_port(3000)
++        machine.succeed("curl -sf http://localhost:3000/ui/v2/login/healthy")
++        # "ready" answers 200 only once the application has talked to the API.
++        machine.wait_until_succeeds("curl -sf http://localhost:3000/ui/v2/login/ready", timeout=120)
++        machine.succeed("curl -sf http://localhost:3000/ui/v2/login/loginname")
++
++    with subtest("a new instance sends logins to Login V2"):
++        location = machine.succeed(
++            "curl -s -o /dev/null -w '%{redirect_url}' --get http://localhost:8080/oauth/v2/authorize"
++            f" --data-urlencode client_id={environment['clientid']}"
++            " --data-urlencode redirect_uri=http://localhost:8080/ui/console/auth/callback"
++            " --data-urlencode response_type=code"
++            " --data-urlencode scope=openid"
++            " --data-urlencode code_challenge=E9Melhoa2OwvFrEMTJguCHaoeK1t8URWbuGJSstw-cM"
++            " --data-urlencode code_challenge_method=S256"
++        )
++        assert "/ui/v2/login/login?authRequest=" in location, location
++  '';
++}
+diff --git a/pkgs/by-name/zi/zitadel-login/package.nix b/pkgs/by-name/zi/zitadel-login/package.nix
+index cfa6f513aa3a..6b217a38a80c 100644
+--- a/pkgs/by-name/zi/zitadel-login/package.nix
++++ b/pkgs/by-name/zi/zitadel-login/package.nix
+@@ -5,6 +5,7 @@
+ 
+   lato,
+   makeBinaryWrapper,
++  nixosTests,
+   nodejs,
+   pnpm_10,
+   pnpmConfigHook,
+@@ -89,6 +90,10 @@ stdenv.mkDerivation (finalAttrs: {
+     runHook postInstall
+   '';
+ 
++  passthru.tests = {
++    inherit (nixosTests) zitadel;
++  };
++
+   meta = {
+     description = "Login application (Login V2) of the ZITADEL identity and access management platform";
+     homepage = "https://zitadel.com/";
+diff --git a/pkgs/by-name/zi/zitadel/package.nix b/pkgs/by-name/zi/zitadel/package.nix
+index e7bce36bc18b..45747e54a1c5 100644
+--- a/pkgs/by-name/zi/zitadel/package.nix
++++ b/pkgs/by-name/zi/zitadel/package.nix
+@@ -8,6 +8,7 @@
+   buf,
+   cacert,
+   grpc-gateway,
++  nixosTests,
+   protoc-gen-connect-go,
+   protoc-gen-es,
+   protoc-gen-go,
+@@ -183,6 +184,9 @@ buildGoModule rec {
+   doInstallCheck = true;
+ 
+   passthru = {
++    tests = {
++      inherit (nixosTests) zitadel;
++    };
+     inherit protobufGeneratedEs;
+     console = callPackage (import ./console.nix {
+       inherit
