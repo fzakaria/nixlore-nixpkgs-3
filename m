@@ -1,91 +1,39 @@
-From: "Craig Furman" <craig.furman89@gmail.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/74] gdscript-formatter: fix tests
-Date: Thu, 31 Dec 2026 04:00:05 +0000
-Message-ID: <609704.patch.3fadcf2f9963@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/74] libatomic_ops: 7.10.0 -> 7.10.2
+Date: Thu, 31 Dec 2026 04:00:06 +0000
+Message-ID: <609704.patch.ba8042569bee@nixpkgs.nixlore.dev>
 In-Reply-To: <609704@nixpkgs.nixlore.dev>
 References: <609704@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609704/commits/3fadcf2f9963c838a260674d32d0ca378d2731df
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609704/commits/ba8042569bee98420f1f44f4431ff3a5a5f6dab7
 X-GitHub-Login: evanwporter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Adds https://github.com/GDQuest/GDScript-formatter/pull/388 as a patch.
 ---
- pkgs/by-name/gd/gdscript-formatter/388.patch  | 52 +++++++++++++++++++
- .../by-name/gd/gdscript-formatter/package.nix |  1 +
- 2 files changed, 53 insertions(+)
- create mode 100644 pkgs/by-name/gd/gdscript-formatter/388.patch
+ pkgs/by-name/li/libatomic_ops/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/gd/gdscript-formatter/388.patch b/pkgs/by-name/gd/gdscript-formatter/388.patch
-new file mode 100644
-index 000000000000..346b7de5ebee
---- /dev/null
-+++ b/pkgs/by-name/gd/gdscript-formatter/388.patch
-@@ -0,0 +1,52 @@
-+From c84259a3e2ee89ad9621b5d4c982b03a79566ce1 Mon Sep 17 00:00:00 2001
-+From: Craig Furman <craig.furman89@gmail.com>
-+Date: Mon, 28 Dec 2026 16:38:49 +0000
-+Subject: [PATCH] Fix CLI integration test assumptions about cargo bin path
-+
-+In Cargo 1.100, the target directory layout changed:
-+
-+> Cargo now uses a new directory layout for intermediate build artifacts...
-+
-+This broke cli_tests.rs, e.g. as seen in https://hydra.nixos.org/build/358205700/step/1/log:
-+
-+```
-+     Running tests/cli_tests.rs (target/x86_64-unknown-linux-gnu/release/build/gdscript-formatter/8df305c35a97459b/out/cli_tests-8df305c35a97459b)
-+
-+running 1 test
-+test stdin_and_file_modes_apply_editorconfig_and_cli_overrides ... FAILED
-+
-+failures:
-+
-+---- stdin_and_file_modes_apply_editorconfig_and_cli_overrides stdout ----
-+
-+thread 'stdin_and_file_modes_apply_editorconfig_and_cli_overrides' (960) panicked at tests/cli_tests.rs:59:43:
-+should start formatter: Os { code: 2, kind: NotFound, message: "No such file or directory" }
-+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
-+```
-+
-+This commit uses a cargo env var that is set in integration tests to
-+avoid depending directly on the directory structure: https://doc.rust-lang.org/cargo/reference/environment-variables.html
-+---
-+ tests/cli_tests.rs | 9 +--------
-+ 1 file changed, 1 insertion(+), 8 deletions(-)
-+
-+diff --git a/tests/cli_tests.rs b/tests/cli_tests.rs
-+index 3dbbb9e..e6969da 100644
-+--- a/tests/cli_tests.rs
-++++ b/tests/cli_tests.rs
-+@@ -18,14 +18,7 @@ fn test_directory() -> std::path::PathBuf {
-+ }
-+ 
-+ fn formatter_command(directory: &std::path::Path, args: &[&str]) -> Command {
-+-    let binary = std::env::current_exe()
-+-        .expect("test executable path should be available")
-+-        .parent()
-+-        .expect("test executable should have a parent")
-+-        .parent()
-+-        .expect("test executable should be in target/debug/deps")
-+-        .join("gdscript-formatter");
-+-    let mut command = Command::new(binary);
-++    let mut command = Command::new(env!("CARGO_BIN_EXE_gdscript-formatter"));
-+     command.current_dir(directory).args(args);
-+     command
-+ }
-diff --git a/pkgs/by-name/gd/gdscript-formatter/package.nix b/pkgs/by-name/gd/gdscript-formatter/package.nix
-index 581e0a27a885..c8ebbbca4803 100644
---- a/pkgs/by-name/gd/gdscript-formatter/package.nix
-+++ b/pkgs/by-name/gd/gdscript-formatter/package.nix
-@@ -30,6 +30,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
-   nativeInstallCheckInputs = [ versionCheckHook ];
-   doInstallCheck = true;
+diff --git a/pkgs/by-name/li/libatomic_ops/package.nix b/pkgs/by-name/li/libatomic_ops/package.nix
+index b871fa2fdd84..5a6ae9d09855 100644
+--- a/pkgs/by-name/li/libatomic_ops/package.nix
++++ b/pkgs/by-name/li/libatomic_ops/package.nix
+@@ -9,14 +9,14 @@
  
-+  patches = [ ./388.patch ];
-   passthru.updateScript = nix-update-script { };
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "libatomic_ops";
+-  version = "7.10.0";
++  version = "7.10.2";
  
-   meta = {
+   src = fetchurl {
+     urls = [
+       "http://www.ivmaisoft.com/_bin/atomic_ops/libatomic_ops-${finalAttrs.version}.tar.gz"
+       "https://github.com/ivmai/libatomic_ops/releases/download/v${finalAttrs.version}/libatomic_ops-${finalAttrs.version}.tar.gz"
+     ];
+-    sha256 = "sha256-DbPr/3VdsXD2XnSmTsRRGBLp7jGFwjLu/+rNJ0GQ37A=";
++    sha256 = "sha256-9C8H5uvprhDTa6I0v6IzyfjUb1SwKYlW7jc7Qrqqxug=";
+   };
+ 
+   outputs = [
