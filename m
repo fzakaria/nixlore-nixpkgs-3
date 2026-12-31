@@ -1,34 +1,24 @@
-From: "Alessandro Suha" <plarpoon@zandark.eu>
+From: "vimlinuz" <vimlinuz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] wowup-cf: add Plarpoon to maintainers
-Date: Thu, 31 Dec 2026 11:27:06 +0000
-Message-ID: <609788.patch.9376772a3d61@nixpkgs.nixlore.dev>
-In-Reply-To: <609788@nixpkgs.nixlore.dev>
-References: <609788@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] vague-gtk-theme: init at 0-unstable-2026-07-10
+Date: Thu, 31 Dec 2026 11:28:29 +0000
+Message-ID: <609789@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609788/commits/9376772a3d615390bb5807a117390c783f60c81d
-X-GitHub-Login: plarpoon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609789
+X-GitHub-Login: vimlinuz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/wo/wowup-cf/package.nix | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+Packages [Vague](https://github.com/vague-theme/vague-gtk), a dark GTK theme, including both high-DPI Xfwm4 variants.
 
-diff --git a/pkgs/by-name/wo/wowup-cf/package.nix b/pkgs/by-name/wo/wowup-cf/package.nix
-index 542830d846fa..74c35de6b9b7 100644
---- a/pkgs/by-name/wo/wowup-cf/package.nix
-+++ b/pkgs/by-name/wo/wowup-cf/package.nix
-@@ -35,7 +35,10 @@ appimageTools.wrapType2 {
-     downloadPage = "https://github.com/WowUp/WowUp.CF/releases";
-     license = lib.licenses.unfree;
-     sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
--    maintainers = with lib.maintainers; [ pbek ];
-+    maintainers = with lib.maintainers; [
-+      pbek
-+      Plarpoon
-+    ];
-     platforms = [ "x86_64-linux" ];
-   };
- }
+## Things done
+
+- [x] Built on x86_64-linux and compared installed theme directories with upstream using `diff`.
+- [x] Follows the [automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy). OpenAI Codex (GPT-6) assisted with packaging, verification, and this summary.
+
+No visual testing. GTK 2 remains unverified because upstream lacks `gtkrc`.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/609789
+base-commit: eb07da658c244084cdfddba6bd0a5441d4396d73
