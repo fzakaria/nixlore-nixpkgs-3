@@ -1,37 +1,36 @@
 From: "faukah" <fau@faukah.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 029/100] trzsz-ssh: enable version check
-Date: Thu, 31 Dec 2026 11:24:47 +0000
-Message-ID: <609787.patch.ae68517bfb0f@nixpkgs.nixlore.dev>
+Subject: [PATCH 030/100] tuxedo-rs: enable version check
+Date: Thu, 31 Dec 2026 11:24:48 +0000
+Message-ID: <609787.patch.0383d9672e93@nixpkgs.nixlore.dev>
 In-Reply-To: <609787@nixpkgs.nixlore.dev>
 References: <609787@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609787/commits/ae68517bfb0fcd6f137878afebe432c815d0fa5a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609787/commits/0383d9672e937bfbec211ceafd0daa3eacc5beb6
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Signed-off-by: faukah <fau@faukah.com>
-Change-Id: Icd08740c6dcf40bc366734b0bc4bc94e6a6a6964
+Change-Id: Ifb0a8b7e646be05b1ebb053a185f07266a6a6964
 ---
- pkgs/by-name/tr/trzsz-ssh/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/tu/tuxedo-rs/package.nix | 5 ++---
+ 1 file changed, 2 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/tr/trzsz-ssh/package.nix b/pkgs/by-name/tr/trzsz-ssh/package.nix
-index 7c0a99754d9c..3d9219a48ab6 100644
---- a/pkgs/by-name/tr/trzsz-ssh/package.nix
-+++ b/pkgs/by-name/tr/trzsz-ssh/package.nix
-@@ -27,9 +27,9 @@ buildGoModule (finalAttrs: {
-   # Allow tests to bind to localhost in the Darwin sandbox
-   __darwinAllowLocalNetworking = true;
+diff --git a/pkgs/by-name/tu/tuxedo-rs/package.nix b/pkgs/by-name/tu/tuxedo-rs/package.nix
+index 3f611a5a32e6..89d37d03a6cd 100644
+--- a/pkgs/by-name/tu/tuxedo-rs/package.nix
++++ b/pkgs/by-name/tu/tuxedo-rs/package.nix
+@@ -22,9 +22,8 @@ rustPlatform.buildRustPackage (finalAttrs: {
  
--  nativeCheckInputs = [
+   cargoHash = "sha256-jQoW4rwP/5q4PdEQ0ln/Hzn+XQcz5xI1LoWGFbuAGBo=";
+ 
+-  nativeInstallCheckInputs = [
 -    versionCheckHook
 -  ];
 +  doInstallCheck = true;
 +  nativeInstallCheckInputs = [ versionCheckHook ];
-+  versionCheckProgramArg = "-v";
+   versionCheckProgram = "${placeholder "out"}/bin/${finalAttrs.meta.mainProgram}";
  
-   passthru.updateScript = nix-update-script { };
- 
+   postInstall = ''
