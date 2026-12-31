@@ -1,15 +1,15 @@
 From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 097/100] jq: enable LTO (#608507)
-Date: Thu, 31 Dec 2026 11:25:55 +0000
-Message-ID: <609787.patch.848b0c390940@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_098/100]_nixos/wrappers:_Fix_build_for_systems_without_P?= =?utf-8?q?IE_support_(armv7l_32_=E2=80=A6?=
+Date: Thu, 31 Dec 2026 11:25:56 +0000
+Message-ID: <609787.patch.e063346517cc@nixpkgs.nixlore.dev>
 In-Reply-To: <609787@nixpkgs.nixlore.dev>
 References: <609787@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609787/commits/848b0c3909404fcc8a2b834e90d34601a8cfada5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609787/commits/e063346517cc5a515046c14131dcab65d6644e8c
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 848b0c3909404fcc8a2b834e90d34601a8cfada5 is a merge and has no patch of its own.]
+[nixlore: commit e063346517cc5a515046c14131dcab65d6644e8c is a merge and has no patch of its own.]
