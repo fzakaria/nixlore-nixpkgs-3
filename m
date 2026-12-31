@@ -1,16 +1,37 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.oelint-parser: 8.14.1 -> 8.15.0
-Date: Thu, 31 Dec 2026 13:05:01 +0000
-Message-ID: <609746.c8254770224@nixpkgs.nixlore.dev>
-In-Reply-To: <609746@nixpkgs.nixlore.dev>
-References: <609746@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gomplate: 5.3.2 -> 5.3.3
+Date: Thu, 31 Dec 2026 13:06:02 +0000
+Message-ID: <609747.c8254793076@nixpkgs.nixlore.dev>
+In-Reply-To: <609747@nixpkgs.nixlore.dev>
+References: <609747@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609746#issuecomment-8254770224
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609747#issuecomment-8254793076
+X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.11`:
-- #609809
+## [`npb`](https://github.com/samestep/npb/tree/v1.3.1) · fd0e8a74fb582cbd0eb49a9d71ecaf30e8ba13b5 → 6a087d2bbd3b7289f54b18014159178ba59ebbdc
+```sh
+npb --no-merge -s x86_64-linux -s aarch64-linux --base fd0e8a74fb582cbd0eb49a9d71ecaf30e8ba13b5 --head 6a087d2bbd3b7289f54b18014159178ba59ebbdc
+```
+Logs: https://github.com/iedame/nixpkgs-review-gha/actions/runs/52962850419
+
+Expand this for a legend of all symbols below.
+- ✅ = successfully built
+- ❌ = failed to build
+- 🚫 = dependency failed to build
+- ❔ = couldn't try to build
+- ⏩ = failed to evaluate
+- ➖ = doesn't exist
+
+### `x86_64-linux`
+
+✅ → ✅ · 1 package
+- `gomplate`
+
+### `aarch64-linux`
+
+✅ → ✅ · 1 package
+- `gomplate`
