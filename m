@@ -1,17 +1,17 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Shangshui0302" <Shangshui0302@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.fastmcp: disable broken test on darwin
-Date: Thu, 31 Dec 2026 13:10:32 +0000
-Message-ID: <609804.r6574404990@nixpkgs.nixlore.dev>
-In-Reply-To: <609804@nixpkgs.nixlore.dev>
-References: <609804@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] strata: init at 1.5.0
+Date: Thu, 31 Dec 2026 13:10:59 +0000
+Message-ID: <570118.c8254903515@nixpkgs.nixlore.dev>
+In-Reply-To: <570118@nixpkgs.nixlore.dev>
+References: <570118@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609804#pullrequestreview-6574404990
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570118#issuecomment-8254903515
+X-GitHub-Login: Shangshui0302
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> https://github.com/lgse/strata/releases/tag/v1.6.0
 
-Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>
+Thanks for the heads-up! I'll package v1.6.0 in a follow-up PR once this initial packaging PR is merged, to avoid delaying the current review.
