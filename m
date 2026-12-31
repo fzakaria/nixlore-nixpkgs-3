@@ -1,17 +1,15 @@
-From: "nimakalantar" <nimakalantar@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] python3Packages.{hassette,hassette-client,hassette-wire}: init at 0.70.0
-Date: Thu, 31 Dec 2026 13:33:39 +0000
-Message-ID: <582923.rc5109556095@nixpkgs.nixlore.dev>
-In-Reply-To: <582923.rc5104621089@nixpkgs.nixlore.dev>
-References: <582923@nixpkgs.nixlore.dev> <582923.rc5104621089@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.11] python3Packages.oelint-parser: 8.14.1 -> 8.15.0
+Date: Thu, 31 Dec 2026 13:34:17 +0000
+Message-ID: <609809.merged.1798724057@nixpkgs.nixlore.dev>
+In-Reply-To: <609809@nixpkgs.nixlore.dev>
+References: <609809@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582923#discussion_r5109556095
-X-GitHub-Login: nimakalantar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609809
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/hassette/default.nix b/pkgs/development/python-modules/hassette/default.nix
-
-`tests/conftest.py` always loads `tests.coverage_integrity`, which imports `coverage`. Without the package, pytest errors during startup, so it’s needed in `nativeCheckInputs`.
+Merged into release-26.11 as 98d086da713c3470493e0ca79e0df96c6139ce9a.
