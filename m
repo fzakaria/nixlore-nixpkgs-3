@@ -1,15 +1,19 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pikepdf: 10.19.0 -> 10.20.0
-Date: Thu, 31 Dec 2026 16:44:57 +0000
-Message-ID: <609305.reopened.1798735497@nixpkgs.nixlore.dev>
-In-Reply-To: <609305@nixpkgs.nixlore.dev>
-References: <609305@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fclones: fix build
+Date: Thu, 31 Dec 2026 16:45:07 +0000
+Message-ID: <609530.r6576451689@nixpkgs.nixlore.dev>
+In-Reply-To: <609530@nixpkgs.nixlore.dev>
+References: <609530@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609305
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609530#pullrequestreview-6576451689
+X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+Approved.
+
+LGTM
+
+Reviewed-by: iedame <iedame@users.noreply.github.com>
