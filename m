@@ -1,53 +1,37 @@
-From: "PhiliPdB" <PhiliPdB@users.noreply.github.com>
+From: "PhiliPdB" <phlpdbrn@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] libmediainfo: 26.10 -> 26.12
-Date: Thu, 31 Dec 2026 11:57:03 +0000
-Message-ID: <609797@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] libmediainfo: 26.10 -> 26.12
+Date: Thu, 31 Dec 2026 11:57:04 +0000
+Message-ID: <609797.patch.93d5c6ff25ea@nixpkgs.nixlore.dev>
+In-Reply-To: <609797@nixpkgs.nixlore.dev>
+References: <609797@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609797
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609797/commits/93d5c6ff25eaaa3910ea91fbad64d6fc1d2f7350
 X-GitHub-Login: PhiliPdB
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Changelog: https://github.com/MediaArea/MediaInfo/releases/tag/v26.12
-
-Seems like this also fixes the current build issues on [hydra](https://hydra.nixos.org/build/359067547).
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/609797
-base-commit: 86722a8e195f452713b7931643c213f15fc78665
+ pkgs/by-name/li/libmediainfo/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/li/libmediainfo/package.nix b/pkgs/by-name/li/libmediainfo/package.nix
+index d563cb7ab009..781cf0c58eb7 100644
+--- a/pkgs/by-name/li/libmediainfo/package.nix
++++ b/pkgs/by-name/li/libmediainfo/package.nix
+@@ -14,11 +14,11 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "libmediainfo";
+-  version = "26.10";
++  version = "26.12";
+ 
+   src = fetchurl {
+     url = "https://mediaarea.net/download/source/libmediainfo/${finalAttrs.version}/libmediainfo_${finalAttrs.version}.tar.xz";
+-    hash = "sha256-qAb9NlklSaA+gQSG9BWmhY1NjxQGa/vpezKkR81etZA=";
++    hash = "sha256-nSQMi1X6VYHquO90It+mDTgMVfJQPHk/tFO7ayqIQTo=";
+   };
+ 
+   nativeBuildInputs = [
