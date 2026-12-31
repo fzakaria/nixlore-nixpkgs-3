@@ -1,51 +1,61 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] essh: 0.4.1 -> 0.4.2
-Date: Thu, 31 Dec 2026 13:06:30 +0000
-Message-ID: <609813@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] essh: 0.4.1 -> 0.4.2
+Date: Thu, 31 Dec 2026 13:06:31 +0000
+Message-ID: <609813.patch.dc219da8c532@nixpkgs.nixlore.dev>
+In-Reply-To: <609813@nixpkgs.nixlore.dev>
+References: <609813@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609813
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609813/commits/dc219da8c5325908b09e2a0645565761894845ad
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Changelog: https://github.com/matthart1983/essh/releases/tag/v0.4.2
-
-## Things done
-
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/609813
-base-commit: b4899bf1e3e5e70595f1761ad5b057dca260c46a
+ pkgs/by-name/es/essh/package.nix | 12 ++++++++----
+ 1 file changed, 8 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/by-name/es/essh/package.nix b/pkgs/by-name/es/essh/package.nix
+index 208719da1055..5a6c6fa5f878 100644
+--- a/pkgs/by-name/es/essh/package.nix
++++ b/pkgs/by-name/es/essh/package.nix
+@@ -1,6 +1,7 @@
+ {
+   lib,
+   stdenv,
++  aws-lc,
+   fetchFromGitHub,
+   pkg-config,
+   rustPlatform,
+@@ -10,22 +11,25 @@
+ 
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "essh";
+-  version = "0.4.1";
++  version = "0.4.2";
+ 
+   src = fetchFromGitHub {
+     owner = "matthart1983";
+     repo = "essh";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-amv4//HWf928oKHiZEdhJo4EzeFDCDXSz2fy7PT0CIs=";
++    hash = "sha256-HuHnjMhRFZ4Ef7ADaDVtO5hvjsPLAK6zU7ODA9+UrJ4=";
+   };
+ 
+   __structuredAttrs = true;
+ 
+-  cargoHash = "sha256-DWWzQ4T2FiOy8JzepAgsV0fr73RMSaNuoCDp55vaaJo=";
++  cargoHash = "sha256-qFlROzE3K55Sb0y1ceZQ6mpn1YnreN06pVoJCi4bi9w=";
+ 
+   nativeBuildInputs = [ pkg-config ];
+ 
+-  buildInputs = [ sqlite ];
++  buildInputs = [
++    aws-lc
++    sqlite
++  ];
+ 
+   nativeCheckInputs = [ versionCheckHook ];
+ 
