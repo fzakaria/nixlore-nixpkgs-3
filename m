@@ -1,15 +1,43 @@
-From: "evanwporter" <evanwporter@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_25/74]_python3Packages.prometheus-fastapi-instrumentator?= =?utf-8?q?:_8.1.0_->_8.1.1_(#6=E2=80=A6?=
-Date: Thu, 31 Dec 2026 04:00:23 +0000
-Message-ID: <609704.patch.01e48b64bf64@nixpkgs.nixlore.dev>
+Subject: [PATCH 26/74] xsystem4: 1.0.0-unstable-2026-12-17 -> 1.0.0-unstable-2026-12-22
+Date: Thu, 31 Dec 2026 04:00:24 +0000
+Message-ID: <609704.patch.2d57cf12fc39@nixpkgs.nixlore.dev>
 In-Reply-To: <609704@nixpkgs.nixlore.dev>
 References: <609704@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609704/commits/01e48b64bf646583fa0dce322ba22aa6be966032
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609704/commits/2d57cf12fc3916d178f0aa506d3e62cefb13dfcf
 X-GitHub-Login: evanwporter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 01e48b64bf646583fa0dce322ba22aa6be966032 is a merge and has no patch of its own.]
+---
+ pkgs/by-name/xs/xsystem4/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/xs/xsystem4/package.nix b/pkgs/by-name/xs/xsystem4/package.nix
+index 716ace751123..f31b5d3fb787 100644
+--- a/pkgs/by-name/xs/xsystem4/package.nix
++++ b/pkgs/by-name/xs/xsystem4/package.nix
+@@ -27,7 +27,7 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "xsystem4";
+-  version = "1.0.0-unstable-2026-12-17";
++  version = "1.0.0-unstable-2026-12-22";
+ 
+   __structuredAttrs = true;
+   strictDeps = true;
+@@ -35,9 +35,9 @@ stdenv.mkDerivation (finalAttrs: {
+   src = fetchFromGitHub {
+     owner = "nunuhara";
+     repo = "xsystem4";
+-    rev = "65427de689f7df33538abe172b453dd1874a3851";
++    rev = "5d7336a6eee927b63833bbba4c40316360238f35";
+     fetchSubmodules = true;
+-    hash = "sha256-Ab3qxWjzu2H2/eZLqJTP2QW9HfLxA55iMwwyhKMOvfY=";
++    hash = "sha256-3ihpChAMRebhU1M72+/f6ryOkfkHGQPaOWnq7N97Anw=";
+   };
+ 
+   postPatch = ''
