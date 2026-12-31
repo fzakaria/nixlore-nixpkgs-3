@@ -1,17 +1,17 @@
 From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] python3Packages.{hassette,hassette-client,hassette-wire}: init at 0.70.0
-Date: Thu, 31 Dec 2026 00:41:43 +0000
-Message-ID: <582923.rc5104621089@nixpkgs.nixlore.dev>
+Date: Thu, 31 Dec 2026 00:41:50 +0000
+Message-ID: <582923.rc5104621784@nixpkgs.nixlore.dev>
 In-Reply-To: <582923.patch.827d9a36ee1c@nixpkgs.nixlore.dev>
 References: <582923@nixpkgs.nixlore.dev> <582923.patch.827d9a36ee1c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582923#discussion_r5104621089
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582923#discussion_r5104621784
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261231004143.l7CirR0Imeg4lL4bMN6vrXLfg_DcCjLAkHsPcyasZhI@z>
+Message-ID: <20261231004150.P5jucfxOtANcSVpzi0IrD0X2ugEzT-GQA77dWVPaoBQ@z>
 
 > diff --git a/pkgs/development/python-modules/hassette/default.nix b/pkgs/development/python-modules/hassette/default.nix
 
