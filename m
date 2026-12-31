@@ -1,92 +1,18 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] home-assistant-custom-components.waste_collection_schedule: 2.37.2 -> 3.0.0
-Date: Thu, 31 Dec 2026 04:41:26 +0000
-Message-ID: <609709.patch.24ab1f372a9e@nixpkgs.nixlore.dev>
-In-Reply-To: <609709@nixpkgs.nixlore.dev>
-References: <609709@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] musl: add patch for CVE-2026-107891 & OVE-20261229-0001
+Date: Thu, 31 Dec 2026 04:07:04 +0000
+Message-ID: <609704.r6570040283@nixpkgs.nixlore.dev>
+In-Reply-To: <609704@nixpkgs.nixlore.dev>
+References: <609704@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609709/commits/24ab1f372a9ec76a2078676845df371b58c23ad3
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609704#pullrequestreview-6570040283
+X-GitHub-Login: nixpkgs-branch-check
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261231040704.3h_OMAlLIxnMa1j9UmFQUQrRSTdVO7Z5AJviD0_Usig@z>
 
-Diff: https://github.com/mampfes/hacs_waste_collection_schedule/compare/v2.37.2...v3.0.0
+The PR's base branch is set to `master`, but this PR rebuilds all NixOS tests.
 
-Changelog: https://github.com/mampfes/hacs_waste_collection_schedule/releases/tag/v3.0.0
----
- .../waste_collection_schedule/package.nix     | 26 +++++++++++++------
- 1 file changed, 18 insertions(+), 8 deletions(-)
-
-diff --git a/pkgs/servers/home-assistant/custom-components/waste_collection_schedule/package.nix b/pkgs/servers/home-assistant/custom-components/waste_collection_schedule/package.nix
-index ad068b77ba2b..52c140222762 100644
---- a/pkgs/servers/home-assistant/custom-components/waste_collection_schedule/package.nix
-+++ b/pkgs/servers/home-assistant/custom-components/waste_collection_schedule/package.nix
-@@ -2,36 +2,46 @@
-   lib,
-   buildHomeAssistantComponent,
-   fetchFromGitHub,
-+  babel,
-   beautifulsoup4,
-   curl-cffi,
-+  freezegun,
-+  gitMinimal,
-+  holidays,
-   homeassistant,
-   icalendar,
-   icalevents,
--  jinja2,
-   lxml,
-   pdfminer-six,
-   pycryptodome,
-   pypdf,
-+  pytest-asyncio,
-   pytestCheckHook,
--  pyyaml,
--  requests,
- }:
- 
- buildHomeAssistantComponent rec {
-   owner = "mampfes";
-   domain = "waste_collection_schedule";
--  version = "2.37.2";
-+  version = "3.0.0";
- 
-   src = fetchFromGitHub {
-     inherit owner;
-     repo = "hacs_waste_collection_schedule";
-     tag = "v${version}";
--    hash = "sha256-cYUmF19K0KiwFiGfru2TwAaLrhCSvad1PrZgntKvfJI=";
-+    hash = "sha256-0y49UximepfXCCak29iLTbxH+mJ9OSQtO6yMyRALz9A=";
-   };
- 
-+  postPatch = ''
-+    # https://github.com/mampfes/hacs_waste_collection_schedule/pull/8898
-+    substituteInPlace custom_components/waste_collection_schedule/waste_collection_schedule/tls.py \
-+      --replace-fail 'encoding="ascii"' 'encoding="utf-8"'
-+  '';
-+
-   dependencies = [
-+    babel
-     beautifulsoup4
-     curl-cffi
-+    holidays
-     icalendar
-     icalevents
-     lxml
-@@ -41,11 +51,11 @@ buildHomeAssistantComponent rec {
-   ];
- 
-   nativeCheckInputs = [
-+    freezegun
-+    gitMinimal
-     homeassistant
--    jinja2
-+    pytest-asyncio
-     pytestCheckHook
--    pyyaml
--    requests
-   ];
- 
-   meta = {
+Please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging-nixos`).
