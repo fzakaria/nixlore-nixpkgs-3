@@ -1,15 +1,20 @@
 From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.ha-philipsjs: 3.3.4 -> 3.3.1
-Date: Sat, 02 Jan 2027 00:48:32 +0000
-Message-ID: <545073.closed.1798850912@nixpkgs.nixlore.dev>
-In-Reply-To: <545073@nixpkgs.nixlore.dev>
-References: <545073@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.prometheus-client: 0.25.0 -> 0.27.0
+Date: Thu, 31 Dec 2026 02:25:16 +0000
+Message-ID: <609309.c8241776542@nixpkgs.nixlore.dev>
+In-Reply-To: <609309@nixpkgs.nixlore.dev>
+References: <609309@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545073
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609309#issuecomment-8241776542
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261231022516.ALO-SEpnaZTUKnPisbJxsQPeJ0szpTBMxDiWJeXBhJo@z>
 
-Closed without merging.
+This breaks
+
+* [ ] fritz-exporter https://github.com/pdreker/fritz_exporter/pull/835
+* [ ] prometheus-borgmatic-exporter https://github.com/maxim-mityutko/borgmatic-exporter/pull/86
+* [ ] python3Packages.django-rq https://github.com/rq/django-rq/pull/848
