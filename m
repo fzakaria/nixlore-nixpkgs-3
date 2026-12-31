@@ -1,51 +1,66 @@
-From: "iedame" <iedame@users.noreply.github.com>
+From: "Rafael Ieda" <git@ieda.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] libretro.mesen2: init at 0-unstable-2026-12-20
-Date: Thu, 31 Dec 2026 09:57:11 +0000
-Message-ID: <609764@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] libretro.mesen2: init at 0-unstable-2026-12-20
+Date: Thu, 31 Dec 2026 09:57:12 +0000
+Message-ID: <609764.patch.75440b4e2515@nixpkgs.nixlore.dev>
+In-Reply-To: <609764@nixpkgs.nixlore.dev>
+References: <609764@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609764
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609764/commits/75440b4e251537e721e91ae5b62a422baf17b197
 X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-init [libretro.mesen2](https://github.com/libretro/MesenCE), Port of MesenCE to libretro
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+Assisted-by: Claude Code (claude-opus-5-6)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/609764
-base-commit: 8f1f534ea41bb6f1872646567a7c4cd2b0ac2fa0
+ .../li/libretroPackages/cores/mesen2.nix      | 26 +++++++++++++++++++
+ pkgs/by-name/li/libretroPackages/packages.nix |  2 ++
+ 2 files changed, 28 insertions(+)
+ create mode 100644 pkgs/by-name/li/libretroPackages/cores/mesen2.nix
+
+diff --git a/pkgs/by-name/li/libretroPackages/cores/mesen2.nix b/pkgs/by-name/li/libretroPackages/cores/mesen2.nix
+new file mode 100644
+index 000000000000..1074aae55c6d
+--- /dev/null
++++ b/pkgs/by-name/li/libretroPackages/cores/mesen2.nix
+@@ -0,0 +1,26 @@
++{
++  lib,
++  stdenv,
++  fetchFromGitHub,
++  mkLibretroCore,
++}:
++mkLibretroCore {
++  core = "mesen2";
++  version = "0-unstable-2026-12-20";
++
++  src = fetchFromGitHub {
++    owner = "libretro";
++    repo = "MesenCE";
++    rev = "355db60085898d413a5283b754295bc4419b4b69";
++    hash = "sha256-NSRznKRskR2wzA35a7i8GOiFoOG6ABLjdDPTgktfVkU=";
++  };
++
++  # platform=osx needs xcodebuild and targets x86_64 by default
++  makeFlags = lib.optionals stdenv.hostPlatform.isDarwin [ "platform=" ];
++
++  meta = {
++    description = "Port of MesenCE to libretro";
++    homepage = "https://github.com/libretro/MesenCE";
++    license = lib.licenses.gpl3Plus;
++  };
++}
+diff --git a/pkgs/by-name/li/libretroPackages/packages.nix b/pkgs/by-name/li/libretroPackages/packages.nix
+index 549f20dde485..56c72e514c9e 100644
+--- a/pkgs/by-name/li/libretroPackages/packages.nix
++++ b/pkgs/by-name/li/libretroPackages/packages.nix
+@@ -148,6 +148,8 @@ lib.makeScope newScope (self: {
+ 
+   mesen-s = self.callPackage ./cores/mesen-s.nix { };
+ 
++  mesen2 = self.callPackage ./cores/mesen2.nix { };
++
+   meteor = self.callPackage ./cores/meteor.nix { };
+ 
+   mgba = self.callPackage ./cores/mgba.nix { };
