@@ -1,16 +1,16 @@
 From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 043/100] dav1d: 1.5.3 -> 1.6.0 (#608185)
-Date: Thu, 31 Dec 2026 11:25:01 +0000
-Message-ID: <609787.patch.4f320b5f90e9@nixpkgs.nixlore.dev>
+Subject: [PATCH 044/100] python3Packages.hypothesis: 6.168.1 -> 6.178.0 (#608223)
+Date: Thu, 31 Dec 2026 11:25:02 +0000
+Message-ID: <609787.patch.a30db9943b41@nixpkgs.nixlore.dev>
 In-Reply-To: <609787@nixpkgs.nixlore.dev>
 References: <609787@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609787/commits/4f320b5f90e943795e883054403e7b84226ab9b5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609787/commits/a30db9943b413ccc277d324f7492426162767166
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261231112501.mcwbf3E2U2pQobD_p9tPYqqcoX0_4nbaX1RJKhtcJvQ@z>
+Message-ID: <20261231112502.YktB72L0vMlHrqmZuvmlOdqDcrkxFQf4FFTVjmvMNk8@z>
 
-[nixlore: commit 4f320b5f90e943795e883054403e7b84226ab9b5 is a merge and has no patch of its own.]
+[nixlore: commit a30db9943b413ccc277d324f7492426162767166 is a merge and has no patch of its own.]
