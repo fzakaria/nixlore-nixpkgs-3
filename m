@@ -1,15 +1,15 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.connectrpc: fix tests with pytest 9.2, pytest-timeout 2.5
+Subject: Re: [PATCH 0/1] steam: unset GDK_PIXBUF_MODULE_FILE
 Date: Thu, 31 Dec 2026 00:13:42 +0000
-Message-ID: <607759.merged.1798676022@nixpkgs.nixlore.dev>
-In-Reply-To: <607759@nixpkgs.nixlore.dev>
-References: <607759@nixpkgs.nixlore.dev>
+Message-ID: <609586.merged.1798676022@nixpkgs.nixlore.dev>
+In-Reply-To: <609586@nixpkgs.nixlore.dev>
+References: <609586@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607759
-X-GitHub-Login: ethancedwards8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609586
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4edecf37586886aacfe70770cbf58fdd647df8dc.
+Merged into master as afdc91fb8e2f93c121e6b0d43048b996bdb26270.
