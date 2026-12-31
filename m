@@ -1,41 +1,44 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nerva: 1.94.23 -> 1.94.31
-Date: Thu, 31 Dec 2026 16:05:20 +0000
-Message-ID: <609881.patch.f386ce5b107f@nixpkgs.nixlore.dev>
-In-Reply-To: <609881@nixpkgs.nixlore.dev>
-References: <609881@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fclones: fix build
+Date: Thu, 31 Dec 2026 16:05:21 +0000
+Message-ID: <609530.c8259053042@nixpkgs.nixlore.dev>
+In-Reply-To: <609530@nixpkgs.nixlore.dev>
+References: <609530@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609881/commits/f386ce5b107fe1383c8536fb2d81233faa2cd89a
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609530#issuecomment-8259053042
+X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/praetorian-inc/nerva/compare/v1.94.23...v1.94.31
+## [`npb`](https://github.com/samestep/npb/tree/v1.3.1) · d2764391f6c6c829faded73d4246a7296b9e09f3 → 89aa0938e2bd0e14461cb10e3f2e4a763391319a
 
-Changelog: https://github.com/praetorian-inc/nerva/blob/v1.94.31/CHANGELOG.md
----
- pkgs/by-name/ne/nerva/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Generated using [`npb-gha`](https://github.com/iedame/npb-gha)
+```sh
+npb --no-merge -s x86_64-linux -s aarch64-linux -s aarch64-darwin --base d2764391f6c6c829faded73d4246a7296b9e09f3 --head 89aa0938e2bd0e14461cb10e3f2e4a763391319a
+```
+Logs: https://github.com/iedame/npb-gha/actions/runs/52992164042/attempts/1
 
-diff --git a/pkgs/by-name/ne/nerva/package.nix b/pkgs/by-name/ne/nerva/package.nix
-index 109475a6df07..58b773622c81 100644
---- a/pkgs/by-name/ne/nerva/package.nix
-+++ b/pkgs/by-name/ne/nerva/package.nix
-@@ -6,13 +6,13 @@
- 
- buildGo127Module (finalAttrs: {
-   pname = "nerva";
--  version = "1.94.23";
-+  version = "1.94.31";
- 
-   src = fetchFromGitHub {
-     owner = "praetorian-inc";
-     repo = "nerva";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-ONu0iXbLHdXuOX9tdIBMTwVBb6GGlSAYsSBJhmAiD0E=";
-+    hash = "sha256-Nsvo6pAlKPqpHG0qVDpwhtJHlOI3dHSjehS8S/6NNo0=";
-   };
- 
-   vendorHash = "sha256-kViiNlP3IaHyTQ/WqlV+CfJ7fdyhl1YtPONZYFOVcMw=";
+Expand this for a legend of all symbols below.
+- ✅ = successfully built
+- ❌ = failed to build
+- 🚫 = dependency failed to build
+- ❔ = couldn't try to build
+- ⏩ = failed to evaluate
+- ➖ = doesn't exist
+
+### `x86_64-linux`
+
+❌ → ✅ · 1 package
+- `fclones`
+
+### `aarch64-linux`
+
+❌ → ✅ · 1 package
+- `fclones`
+
+### `aarch64-darwin`
+
+✅ → ✅ · 1 package
+- `fclones`
