@@ -1,26 +1,51 @@
-From: "nyakase" <nyakase@users.noreply.github.com>
+From: =?utf-8?q?=C4=B0lkecan_Bozdo=C4=9Fan?= <ilkecan@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] tetrio-plus: add darwin support
+Subject: [PATCH 3/4] nixos/lemurs: start without waiting for other units
 Date: Thu, 31 Dec 2026 13:57:07 +0000
-Message-ID: <609806.rc5109715537@nixpkgs.nixlore.dev>
-In-Reply-To: <609806.rc5109685145@nixpkgs.nixlore.dev>
-References: <609806@nixpkgs.nixlore.dev> <609806.rc5109685145@nixpkgs.nixlore.dev>
+Message-ID: <609838.patch.47cef2b765ea@nixpkgs.nixlore.dev>
+In-Reply-To: <609838@nixpkgs.nixlore.dev>
+References: <609838@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609806#discussion_r5109715537
-X-GitHub-Login: nyakase
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609838/commits/47cef2b765eabcbbc553b3a0463c0bdad3f084a2
+X-GitHub-Login: ilkecan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/te/tetrio-desktop/package.nix b/pkgs/by-name/te/tetrio-desktop/package.nix
-> @@ -23,9 +22,15 @@ let
->        hash = "sha256-/PYQXtzcIdAdJGycrrRDSsNPmPHehOGdFY2YdVv02Lc=";
->        nativeBuildInputs = [ dpkg ];
->      };
-> -    aarch64-darwin = fetchurl {
-> +    aarch64-darwin = fetchzip {
->        url = "https://tetr.io/about/desktop/builds/${version}/TETR.IO%20Setup%20arm64.dmg";
-> -      hash = "sha256-muqL1GUM27XdPzeFpYfOjXvuD7V0i5RsIMcxb3nmwm8=";
-> +      hash = "sha256-pwE18m37v6jTkg738Yy2S2Fo4b6ThiCKS8SrE8zRwhI=";
+`Type=idle` keeps systemd from printing over lemurs by delaying it until
+all start jobs finish, for up to 5 seconds. Hide the status messages
+while lemurs runs instead.
+---
+ nixos/modules/services/display-managers/lemurs.nix | 12 +++++++++++-
+ 1 file changed, 11 insertions(+), 1 deletion(-)
 
-I forgot to update the hash...
+diff --git a/nixos/modules/services/display-managers/lemurs.nix b/nixos/modules/services/display-managers/lemurs.nix
+index 76ba0ed1abc2..64cc47856e91 100644
+--- a/nixos/modules/services/display-managers/lemurs.nix
++++ b/nixos/modules/services/display-managers/lemurs.nix
+@@ -19,6 +19,10 @@ let
+         "args"
+       ]
+     ) rules;
++
++  setShowStatus =
++    mode:
++    ''-${config.systemd.package}/bin/busctl call org.freedesktop.systemd1 /org/freedesktop/systemd1 org.freedesktop.systemd1.Manager SetShowStatus s "${mode}"'';
+ in
+ {
+   imports = [
+@@ -145,7 +149,13 @@ in
+         ];
+       };
+       serviceConfig = {
+-        Type = "idle";
++        # Hide systemd's status messages while lemurs runs. `Type=idle` would also
++        # keep them off the screen, but it delays the start by up to 5 seconds.
++        Type = "simple";
++        ExecStartPre = [ (setShowStatus "no") ];
++        # Restores the configured mode
++        ExecStopPost = [ (setShowStatus "") ];
++
+         # Defaults from lemurs upstream configuration
+         StandardInput = "tty";
+         TTYPath = "/dev/tty1";
