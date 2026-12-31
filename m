@@ -1,15 +1,18 @@
-From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
+From: "kaayzouee" <kaayzouee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/14] [26.11] Combined end-of-year XSAs
-Date: Thu, 31 Dec 2026 14:40:50 +0000
-Message-ID: <609850@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ghidra-extensions.ghidra-firmware-utils: mark as broken
+Date: Thu, 31 Dec 2026 14:55:21 +0000
+Message-ID: <609851@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609850
-X-GitHub-Login: SigmaSquadron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609851
+X-GitHub-Login: kaayzouee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261231144050.qLCtKNr8yRCFc1sJZvP6ssmBN2BzrbetiAReEldGdP0@z>
+
+Mark ghidra-firmware-utils as broken because it is not compatible with Ghidra 12.2 (check [this nixpkgs-review's error](https://github.com/NixOS/nixpkgs/pull/578183#issuecomment-6551878926))
+Tried to [open a PR (upstream)](https://github.com/al3xtjames/ghidra-firmware-utils/pull/45). My PR remains open with no comments or reviews.
+Remove this once my PR is merged.
 
 ## Things done
 
@@ -46,5 +49,5 @@ Message-ID: <20261231144050.qLCtKNr8yRCFc1sJZvP6ssmBN2BzrbetiAReEldGdP0@z>
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/609850
-base-commit: 1df5d514ceed92b9546545d478335b09047a4b83
+GitHub: https://github.com/NixOS/nixpkgs/pull/609851
+base-commit: 62063413dda0f542e91a1ef4fe855793ed5d4571
