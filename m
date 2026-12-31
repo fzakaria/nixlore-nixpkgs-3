@@ -1,16 +1,50 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 053/100] kmod: 34.2 -> 34.4 (#608336)
-Date: Thu, 31 Dec 2026 11:25:11 +0000
-Message-ID: <609787.patch.55d2b2ba685b@nixpkgs.nixlore.dev>
+Subject: [PATCH 054/100] ruff: 0.17.7 -> 0.17.8
+Date: Thu, 31 Dec 2026 11:25:12 +0000
+Message-ID: <609787.patch.e40af94b1915@nixpkgs.nixlore.dev>
 In-Reply-To: <609787@nixpkgs.nixlore.dev>
 References: <609787@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609787/commits/55d2b2ba685b036e5b45604fd7438738565220a3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609787/commits/e40af94b19154f3498839c4c43f112aeec546a2a
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261231112511.e8P-Vqme-i6oz6106xnebSa0LRwzTfxPzcWv5r4dmKI@z>
+Message-ID: <20261231112512.BXLF-nka0Vt1muBQVhV3dK2hvKk3d4B4LVTf3TkP5VQ@z>
 
-[nixlore: commit 55d2b2ba685b036e5b45604fd7438738565220a3 is a merge and has no patch of its own.]
+Diff: https://github.com/astral-sh/ruff/compare/0.17.7...0.17.8
+
+Changelog: https://github.com/astral-sh/ruff/releases/tag/0.17.8
+---
+ pkgs/by-name/ru/ruff/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/ru/ruff/package.nix b/pkgs/by-name/ru/ruff/package.nix
+index 17256942759d..e877abdb03b5 100644
+--- a/pkgs/by-name/ru/ruff/package.nix
++++ b/pkgs/by-name/ru/ruff/package.nix
+@@ -18,7 +18,7 @@
+ 
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "ruff";
+-  version = "0.17.7";
++  version = "0.17.8";
+ 
+   __structuredAttrs = true;
+ 
+@@ -26,12 +26,12 @@ rustPlatform.buildRustPackage (finalAttrs: {
+     owner = "astral-sh";
+     repo = "ruff";
+     tag = finalAttrs.version;
+-    hash = "sha256-WnCm1w6Y95FNADuBtFwAEGK/3XMRPmCQAA6gODeOChc=";
++    hash = "sha256-Po3jauepPt1uU2tkqU6f9JPrQ8KyM8pzBCMwGGSBT6k=";
+   };
+ 
+   cargoBuildFlags = [ "--package=ruff" ];
+ 
+-  cargoHash = "sha256-ImsiJL0U/Wz3Gd4JQvQstnxpfBnMyWwQo/VTPOXkNn0=";
++  cargoHash = "sha256-wvNjilVOeF3k1Kvhouqdy1suILZj9p4yLEDbrE1OLD8=";
+ 
+   nativeBuildInputs = [
+     installShellFiles
