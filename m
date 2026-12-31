@@ -1,17 +1,30 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] python3Packages.datalad: 1.8.1 -> 1.9.0
-Date: Thu, 31 Dec 2026 11:23:51 +0000
-Message-ID: <609080.c8252595334@nixpkgs.nixlore.dev>
-In-Reply-To: <609080@nixpkgs.nixlore.dev>
-References: <609080@nixpkgs.nixlore.dev>
+Subject: [PATCH 000/100] staging-next 2026-12-31
+Date: Thu, 31 Dec 2026 11:24:18 +0000
+Message-ID: <609787@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609080#issuecomment-8252595334
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609787
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Now in draft. There are some changes that should carry over to @GaetanLepage's update. (we don't need postFetch, migrate shell integration into a module, etc.)
+##### Helpful links
 
-Mine was merged.
+- workflow docs: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#staging
+- important jobs:
+  https://hydra.nixos.org/job/nixpkgs/staging-next/tested#tabs-constituents
+  https://hydra.nixos.org/job/nixos/staging-next-small/tested
+- jobsets:
+  https://hydra.nixos.org/jobset/nixpkgs/staging-next
+  https://hydra.nixos.org/jobset/nixos/staging-next-small
+- nix-review reports: https://malob.github.io/nix-review-tools-reports/
+- previous staging-next: https://github.com/NixOS/nixpkgs/pull/601400
+
+##### Important breakages
+_nothing so far :-)_
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/609787
+base-commit: 87645c833caa70fc8ac0e6f8b0833750132759bc
