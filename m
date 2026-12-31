@@ -1,56 +1,53 @@
 From: "Fernando Rodrigues" <alpha@sigmasquadron.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 13/14] xen: patch with XSA-552
-Date: Thu, 31 Dec 2026 14:41:03 +0000
-Message-ID: <609850.patch.0d3170f1e094@nixpkgs.nixlore.dev>
+Subject: [PATCH 14/14] xen: patch with XSA-553
+Date: Thu, 31 Dec 2026 14:41:04 +0000
+Message-ID: <609850.patch.ebe851478661@nixpkgs.nixlore.dev>
 In-Reply-To: <609850@nixpkgs.nixlore.dev>
 References: <609850@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609850/commits/0d3170f1e09493015ccce1d82c7c2ad29ef2c3a2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609850/commits/ebe85147866117b5999632aea22d1a4cdc773426
 X-GitHub-Login: SigmaSquadron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-           Xen Security Advisory CVE-2026-142569 / XSA-552
+           Xen Security Advisory CVE-2026-161219 / XSA-553
 
-    x86: race between update and replacement of a vCPU's time area
+            x86: PV emulation may invoke NULL put-FPU hook
 
-x86 guests can register, for each vCPU, an area of their memory which
-Xen keeps updated with time information.  A guest can modify the
-registration for one vCPU from another vCPU, resulting in an update to
-the time information in the area.  If multiple modifications rate, the
-new contents can be written into an address which has been unmapped, or
-reused for a new purpose.
+PV guests are typically permitted to write to their page tables, with
+those writes being emulated by the hypervisor.  Use of Floating Point Unit
+(FPU, aka x87) instructions to write to page tables is supposed to be
+rejected.  The internal ordering of operations, unfortunately, would then
+result in FPU usage to nevertheless be ended by invoking the respective
+hook.  That hook, for PV page table emulation, is NULL, allowing the guest
+to have code of its own (when placed at the very start of the address
+space) invoked when the SMEP feature is not in use.
 
-A malicious guest may be able to crash Xen, causing Denial of Service
-(DoS) affecting the entire host.  Privilege escalation and information
-leaks cannot be ruled out.
+An unprivileged guest may be able to elevate its privileges to that of
+the host.
 
-https://xenbits.xenproject.org/xsa/advisory-552.html
+https://xenbits.xen.org/xsa/advisory-553.html
 
-Not-cherry-picked-because: Separate patch for Xen 4.20. (master is on 4.22)
+(cherry picked from commit 7ab60957768924720e57c8b84fee582b734d805f)
 
 Signed-off-by: Fernando Rodrigues <alpha@sigmasquadron.net>
 ---
- pkgs/by-name/xe/xen/package.nix | 8 ++++++++
- 1 file changed, 8 insertions(+)
+ pkgs/by-name/xe/xen/package.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
 
 diff --git a/pkgs/by-name/xe/xen/package.nix b/pkgs/by-name/xe/xen/package.nix
-index e2dcb9a225fc..69eaf904a194 100644
+index 69eaf904a194..4fa826158d9c 100644
 --- a/pkgs/by-name/xe/xen/package.nix
 +++ b/pkgs/by-name/xe/xen/package.nix
-@@ -250,6 +250,14 @@ stdenv.mkDerivation (finalAttrs: {
-       url = "https://xenbits.xenproject.org/xsa/xsa551-4.20.patch";
-       hash = "sha256-PSRJDWNaifGX1xyFdLmdT4e9883uf9zQZCUIn925DEg=";
+@@ -258,6 +258,10 @@ stdenv.mkDerivation (finalAttrs: {
+       url = "https://xenbits.xenproject.org/xsa/xsa552/xsa552-4.20-2.patch";
+       hash = "sha256-X8CSFz6bEFAl+GEYsVKT4FbcJnjvT14zdzUE/GWlw6M=";
      })
 +    (fetchpatch {
-+      url = "https://xenbits.xenproject.org/xsa/xsa552/xsa552-4.20-1.patch";
-+      hash = "sha256-mO5oFL+67uHJcEXE3gId2+8nEUVGGk3uUE3dedKhQbY=";
-+    })
-+    (fetchpatch {
-+      url = "https://xenbits.xenproject.org/xsa/xsa552/xsa552-4.20-2.patch";
-+      hash = "sha256-X8CSFz6bEFAl+GEYsVKT4FbcJnjvT14zdzUE/GWlw6M=";
++      url = "https://xenbits.xenproject.org/xsa/xsa553.patch";
++      hash = "sha256-0qq0x0ETuRJq2jxibZQSLjxDPCYQt2M+tEt1SehBJbk=";
 +    })
      (fetchpatch {
        url = "https://xenbits.xenproject.org/xsa/xsa542-4.22.patch";
