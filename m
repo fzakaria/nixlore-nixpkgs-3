@@ -1,31 +1,18 @@
-From: "debtquity" <debtquity@users.noreply.github.com>
+From: "qbisi" <qbisi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pocket-id: 3.5.0 -> 3.6.0
-Date: Thu, 31 Dec 2026 03:52:25 +0000
-Message-ID: <609701.c8243488967@nixpkgs.nixlore.dev>
-In-Reply-To: <609701@nixpkgs.nixlore.dev>
-References: <609701@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/27] Vtk 9.7
+Date: Thu, 31 Dec 2026 01:46:24 +0000
+Message-ID: <609675@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609701#issuecomment-8243488967
-X-GitHub-Login: debtquity
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609675
+X-GitHub-Login: qbisi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261231014624.cZ_cbvh4xGd85Vg1wqqlydWfp8Q43m1PbfM1xxTF4ng@z>
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 609701 --tests`
-Commit: `25282244919e968b1b860b740b1225d2678abc39`
+draft pr by grok bot
 
 ---
-### `x86_64-linux`
-
-  ✅ 1 test built:
-
-- pocket-id.tests.pocket-id
-
-  ✅ 1 package built:
-
-- pocket-id
+GitHub: https://github.com/NixOS/nixpkgs/pull/609675
+base-commit: d125b77e60abca615583d124e238e7d2e9fbf6e5
