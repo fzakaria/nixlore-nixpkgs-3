@@ -1,15 +1,17 @@
-From: "xanderio" <xanderio@users.noreply.github.com>
+From: "pbek" <pbek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] renode-bin: build on macOS
-Date: Thu, 31 Dec 2026 11:42:27 +0000
-Message-ID: <494023.closed.1798717347@nixpkgs.nixlore.dev>
-In-Reply-To: <494023@nixpkgs.nixlore.dev>
-References: <494023@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wowup-cf: add Plarpoon to maintainers
+Date: Thu, 31 Dec 2026 11:43:07 +0000
+Message-ID: <609788.r6573697595@nixpkgs.nixlore.dev>
+In-Reply-To: <609788@nixpkgs.nixlore.dev>
+References: <609788@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494023
-X-GitHub-Login: xanderio
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609788#pullrequestreview-6573697595
+X-GitHub-Login: pbek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Approved.
+
+Reviewed-by: pbek <pbek@users.noreply.github.com>
