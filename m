@@ -1,93 +1,54 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "dmfrpro" <dmfrpro@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.docformatter: 1.7.8 -> 1.8.0
-Date: Fri, 01 Jan 2027 03:09:39 +0000
-Message-ID: <610032.patch.9939743ca090@nixpkgs.nixlore.dev>
-In-Reply-To: <610032@nixpkgs.nixlore.dev>
-References: <610032@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] stubble: init at 0-unstable-2026-12-13
+Date: Thu, 31 Dec 2026 00:44:44 +0000
+Message-ID: <609649@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610032/commits/9939743ca090de9fb9a25f6fa1840a969fd79fce
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609649
+X-GitHub-Login: dmfrpro
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261231004444.To40OpspIIxl-zY-BJ4z64z20MEyO9ToNd8b_M1UatY@z>
 
-Diff: https://github.com/PyCQA/docformatter/compare/v1.7.8...v1.8.0
+This package is used in Ubuntu and Fedora distros for automatic DTB discovery, I decided to split https://github.com/NixOS/nixpkgs/pull/608396 onto several PRs for simplification
 
-Changelog: https://github.com/PyCQA/docformatter/blob/v1.8.0/CHANGELOG.md
+P.S. Unstable branch was chosen because I'd like to ship new devices support ASAP (while current v14 tag is old enouh and has critical bugs)
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
 ---
- .../python-modules/docformatter/default.nix   |  4 +--
- .../docformatter/test-path.patch              | 36 +++++++++----------
- 2 files changed, 18 insertions(+), 22 deletions(-)
-
-diff --git a/pkgs/development/python-modules/docformatter/default.nix b/pkgs/development/python-modules/docformatter/default.nix
-index 8a1ab1cf8dab..03080264dd27 100644
---- a/pkgs/development/python-modules/docformatter/default.nix
-+++ b/pkgs/development/python-modules/docformatter/default.nix
-@@ -11,14 +11,14 @@
- 
- buildPythonPackage rec {
-   pname = "docformatter";
--  version = "1.7.8";
-+  version = "1.8.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "PyCQA";
-     repo = "docformatter";
-     tag = "v${version}";
--    hash = "sha256-Z1ZW5ljWRDnS2mlAmbQyAcE97nU+PrpKaP1aox3VQtQ=";
-+    hash = "sha256-z4DLGrxnKfMcwXP5/PwHwhgnpTrtreWSDQZRMRJ1OkE=";
-   };
- 
-   patches = [ ./test-path.patch ];
-diff --git a/pkgs/development/python-modules/docformatter/test-path.patch b/pkgs/development/python-modules/docformatter/test-path.patch
-index 2959d84704e8..d71200075b3f 100644
---- a/pkgs/development/python-modules/docformatter/test-path.patch
-+++ b/pkgs/development/python-modules/docformatter/test-path.patch
-@@ -1,29 +1,25 @@
- diff --git a/tests/conftest.py b/tests/conftest.py
--index 762d246..7f86763 100644
-+index cf2d65b..330b308 100644
- --- a/tests/conftest.py
- +++ b/tests/conftest.py
--@@ -101,21 +101,9 @@ def run_docformatter(arguments, temporary_file):
-+@@ -105,19 +105,7 @@ def run_docformatter(arguments, temporary_file):
-  
-      Return subprocess object.
-      """
---    if "DOCFORMATTER_COVERAGE" in os.environ and int(
---        os.environ["DOCFORMATTER_COVERAGE"]
---    ):
---        DOCFORMATTER_COMMAND = [
---            "coverage",
---            "run",
---            "--branch",
---            "--parallel",
---            "--omit=*/site-packages/*",
---            os.environ["VIRTUAL_ENV"] + "/bin/docformatter",
---        ]
---    else:
---        DOCFORMATTER_COMMAND = [
---            os.environ["VIRTUAL_ENV"] + "/bin/docformatter",
---        ]  # pragma: no cover
--+    DOCFORMATTER_COMMAND = [
--+        "@docformatter@"
--+    ]
-+-    command = [sys.executable, "-m"]
-+-    if int(os.environ.get("DOCFORMATTER_COVERAGE", "0")):
-+-        command.extend(
-+-            [
-+-                "coverage",
-+-                "run",
-+-                "--branch",
-+-                "--parallel",
-+-                "--omit=*/site-packages/*",
-+-                "-m",
-+-            ]
-+-        )
-+-    command.append("docformatter")
-++    command = ["@docformatter@"]
-  
-      if "-" not in arguments:
-          arguments.append(temporary_file)
+GitHub: https://github.com/NixOS/nixpkgs/pull/609649
+base-commit: 4cd8bc23a113a85c022ce05aa77ac9dc062d56d1
