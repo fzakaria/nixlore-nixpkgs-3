@@ -1,56 +1,44 @@
-From: "faukah" <fau@faukah.com>
+From: =?utf-8?q?Anselm_Sch=C3=BCler?= <mail@anselmschueler.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 034/100] shuffledns: run version check
-Date: Thu, 31 Dec 2026 11:24:52 +0000
-Message-ID: <609787.patch.23e840782395@nixpkgs.nixlore.dev>
+Subject: [PATCH 035/100] cacert: do not make cert bundles executable
+Date: Thu, 31 Dec 2026 11:24:53 +0000
+Message-ID: <609787.patch.b65acc988592@nixpkgs.nixlore.dev>
 In-Reply-To: <609787@nixpkgs.nixlore.dev>
 References: <609787@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609787/commits/23e8407823952703e8268c8b5bd1e9d863a2c3f8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609787/commits/b65acc988592c51da49d35505664788185973117
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261231112452.JSmj11Hw_L6nZOFxEWLxTxaY6QkywlUZWKpvg1CK8HI@z>
+Message-ID: <20261231112453.3gHwE74I_rfVhYyaWQ5GfusyQWT_AN30yG51T-uwtaA@z>
 
-Signed-off-by: faukah <fau@faukah.com>
-Change-Id: Ia26e20776386d077d77b6e712b0961ab6a6a6964
 ---
- pkgs/by-name/sh/shuffledns/package.nix | 11 ++++++++---
- 1 file changed, 8 insertions(+), 3 deletions(-)
+ pkgs/by-name/ca/cacert/package.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/by-name/sh/shuffledns/package.nix b/pkgs/by-name/sh/shuffledns/package.nix
-index 3c6eca9d9541..2421d28af874 100644
---- a/pkgs/by-name/sh/shuffledns/package.nix
-+++ b/pkgs/by-name/sh/shuffledns/package.nix
-@@ -3,6 +3,7 @@
-   buildGoModule,
-   fetchFromGitHub,
-   versionCheckHook,
-+  writableTmpDirAsHomeHook,
- }:
+diff --git a/pkgs/by-name/ca/cacert/package.nix b/pkgs/by-name/ca/cacert/package.nix
+index 0c5f16b2ab7a..cd6c25d55ccd 100644
+--- a/pkgs/by-name/ca/cacert/package.nix
++++ b/pkgs/by-name/ca/cacert/package.nix
+@@ -88,16 +88,16 @@ stdenv.mkDerivation {
+   '';
  
- buildGoModule (finalAttrs: {
-@@ -20,15 +21,19 @@ buildGoModule (finalAttrs: {
+   installPhase = ''
+-    install -D -t "$out/etc/ssl/certs" ca-bundle.crt
++    install -m a=r -D -t "$out/etc/ssl/certs" ca-bundle.crt
  
-   subPackages = [ "cmd/shuffledns" ];
+     # install standard PEM compatible bundle
+-    install -D -t "$out/etc/ssl/certs" ca-no-trust-rules-bundle.crt
++    install -m a=r -D -t "$out/etc/ssl/certs" ca-no-trust-rules-bundle.crt
  
--  nativeInstallCheckInputs = [ versionCheckHook ];
-+  doInstallCheck = true;
-+  nativeInstallCheckInputs = [
-+    versionCheckHook
-+    writableTmpDirAsHomeHook
-+  ];
-+  versionCheckProgramArg = "-version";
-+  versionCheckKeepEnvironment = [ "HOME" ];
+     # install p11-kit specific output to p11kit output
+-    install -D -t "$p11kit/etc/ssl/trust-source" ca-bundle.trust.p11-kit
++    install -m a=r -D -t "$p11kit/etc/ssl/trust-source" ca-bundle.trust.p11-kit
  
-   ldflags = [
-     "-s"
-     "-w"
-   ];
+     # install individual certs in unbundled output
+-    install -D -t "$unbundled/etc/ssl/certs" unbundled/*.crt
++    install -m a=r -D -t "$unbundled/etc/ssl/certs" unbundled/*.crt
  
--  versionCheckProgramArg = "-version";
--
-   meta = {
-     description = "massDNS wrapper to bruteforce and resolve the subdomains with wildcard handling support";
-     longDescription = ''
+     # install hashed certs in hashed output
+     # use cp as install doesn't copy symlinks
