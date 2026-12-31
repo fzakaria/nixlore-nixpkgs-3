@@ -1,19 +1,26 @@
-From: "UlyssesZh" <UlyssesZh@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.11] jellyfin-mpv-shim: switch dependency on mpv to mpv-unwrapped
-Date: Thu, 31 Dec 2026 07:00:52 +0000
-Message-ID: <609724.r6571399459@nixpkgs.nixlore.dev>
-In-Reply-To: <609724@nixpkgs.nixlore.dev>
-References: <609724@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Openfire: init packages, module and test
+Date: Thu, 31 Dec 2026 07:00:54 +0000
+Message-ID: <609727.r6571399772@nixpkgs.nixlore.dev>
+In-Reply-To: <609727@nixpkgs.nixlore.dev>
+References: <609727@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609724#pullrequestreview-6571399459
-X-GitHub-Login: UlyssesZh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609727#pullrequestreview-6571399772
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Thanks for contributing to the documentation.
 
-@NixOS/nixpkgs-merge-bot merge
+Follow the [documentation style guide](https://github.com/NixOS/nixpkgs/blob/master/doc/styleguide.md), especially:
 
-Reviewed-by: UlyssesZh <UlyssesZh@users.noreply.github.com>
+- Show, don’t tell. Start with a minimal working example. Explain after the code.
+- Avoid meta-commentary. Don’t write "This section explains how to…".
+- Use present tense, imperative mood, and active voice. For example: "Run the command," not "The user should run the following command."
+- Avoid vague references like "this" when the referent is unclear. Write "This command creates a folder," not "This will create a folder."
+- Be direct. Avoid "should", "might", "typically", and "usually".
+- Cut filler words like "simply", "just", "easily", and "basically". Use "to" instead of "in order to".
+
+For larger changes, such as adding or removing whole sections, ask the NixOS documentation team for review.
