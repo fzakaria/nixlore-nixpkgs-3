@@ -1,28 +1,22 @@
-From: "evanwporter" <evanwporter@users.noreply.github.com>
+From: "oluceps" <oluceps@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] musl: add patch for CVE-2026-107891 & OVE-20261229-0001
-Date: Thu, 31 Dec 2026 03:59:58 +0000
-Message-ID: <609704@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] maple-font: 7.9 -> 8.0
+Date: Thu, 31 Dec 2026 04:18:17 +0000
+Message-ID: <609706@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609704
-X-GitHub-Login: evanwporter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609706
+X-GitHub-Login: oluceps
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261231035958.3rDi4mLwoT5n3625WJOoWJfsA2R0-Pv3ekmqJRj0ZzI@z>
 
-The patch for `CVE-2026-107891` is an extension to the original patch added in #576916. I guess it was missed the first time around. Same vulnerability, just one more patch.
-
-The second patch is for OVE-20261229-0001.
-
-See here: https://musl.libc.org/
-
+https://github.com/subframe7536/maple-font/releases/tag/v8.0
 ## Things done
 
-- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [X] Follows the [automation/AI policy].
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
 - Built on platform:
-  - [X] x86_64-linux
+  - [x] x86_64-linux
   - [ ] aarch64-linux
   - [ ] aarch64-darwin
 - Tested, as applicable:
@@ -52,5 +46,5 @@ See here: https://musl.libc.org/
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/609704
+GitHub: https://github.com/NixOS/nixpkgs/pull/609706
 base-commit: 7049159d32b132bf6108466467509a6f581a7785
