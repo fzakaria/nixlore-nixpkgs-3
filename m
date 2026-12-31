@@ -1,47 +1,15 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] md-tui: 0.13.1 -> 0.13.2
-Date: Thu, 31 Dec 2026 11:32:55 +0000
-Message-ID: <609791.patch.c9f2bd2f0f25@nixpkgs.nixlore.dev>
-In-Reply-To: <609791@nixpkgs.nixlore.dev>
-References: <609791@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] renode-unstable: 1.17.1-unstable-2026-12-23 -> 1.17.1-unstable-2026-12-30
+Date: Thu, 31 Dec 2026 11:33:07 +0000
+Message-ID: <609760.merged.1798716787@nixpkgs.nixlore.dev>
+In-Reply-To: <609760@nixpkgs.nixlore.dev>
+References: <609760@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609791/commits/c9f2bd2f0f25b1dd539df049a6cdc39bb9050c57
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609760
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/henriklovhaug/md-tui/compare/v0.13.1...v0.13.2
-
-Changelog: https://github.com/henriklovhaug/md-tui/blob/refs/tags/v0.13.2/CHANGELOG.md
----
- pkgs/by-name/md/md-tui/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/by-name/md/md-tui/package.nix b/pkgs/by-name/md/md-tui/package.nix
-index 84caefcb818c..163eed27d9b2 100644
---- a/pkgs/by-name/md/md-tui/package.nix
-+++ b/pkgs/by-name/md/md-tui/package.nix
-@@ -10,7 +10,7 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "md-tui";
--  version = "0.13.1";
-+  version = "0.13.2";
- 
-   __structuredAttrs = true;
- 
-@@ -18,10 +18,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     owner = "henriklovhaug";
-     repo = "md-tui";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-ptYo3Druco07i0ozn0efGoE41DAATdTPldAmy15VnQ8=";
-+    hash = "sha256-LxEzmLs37YqyvMmT3Z4N6Yz2KeXr+QmNaPgYMDxd40M=";
-   };
- 
--  cargoHash = "sha256-OB3VxDP3izQOirUGGr/DLMS1jVrJ1l308chkva+0Q4Y=";
-+  cargoHash = "sha256-VrbOn88PNe1pmA2mqSBtFobgI+m73KRQ+jVU/sEKJNM=";
- 
-   nativeBuildInputs = [ pkg-config ];
- 
+Merged into master as 1a6c24a7e1fb8d2581548bde5def89dcb7eea249.
