@@ -1,66 +1,24 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.cross-web: 0.7.0 -> 0.9.0
-Date: Thu, 21 May 2026 00:43:54 +0000
-Message-ID: <522435.patch.8b79fc1499cf@nixpkgs.nixlore.dev>
-In-Reply-To: <522435@nixpkgs.nixlore.dev>
-References: <522435@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.mkdocs-awesome-nav: fix build
+Date: Thu, 31 Dec 2026 02:02:17 +0000
+Message-ID: <609242.rc5105216220@nixpkgs.nixlore.dev>
+In-Reply-To: <609242.patch.4827e0d0c946@nixpkgs.nixlore.dev>
+References: <609242@nixpkgs.nixlore.dev> <609242.patch.4827e0d0c946@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522435/commits/8b79fc1499cfe5669b2cff1392431433fd40af71
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609242#discussion_r5105216220
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/usecross/cross-web/compare/0.7.0...0.9.0
+> diff --git a/pkgs/development/python-modules/mkdocs-awesome-nav/default.nix b/pkgs/development/python-modules/mkdocs-awesome-nav/default.nix
+> @@ -46,6 +46,10 @@ buildPythonPackage rec {
+>      pytestCheckHook
+>    ];
+>  
+> +  pytestFlags = [
+> +    "--deselect=tests/test_config.py::test_nav_item_arbitrary_dict"
+> +  ];
 
-Changelog: https://github.com/usecross/cross-web/blob/0.9.0/CHANGELOG.md
----
- .../python-modules/cross-web/default.nix            | 13 ++++---------
- 1 file changed, 4 insertions(+), 9 deletions(-)
-
-diff --git a/pkgs/development/python-modules/cross-web/default.nix b/pkgs/development/python-modules/cross-web/default.nix
-index f31f44c211a0..84f08f673591 100644
---- a/pkgs/development/python-modules/cross-web/default.nix
-+++ b/pkgs/development/python-modules/cross-web/default.nix
-@@ -10,7 +10,6 @@
-   hatchling,
-   httpx,
-   litestar,
--  pyprojectVersionPatchHook,
-   pytest-asyncio,
-   pytest-django,
-   pytest9_1CheckHook,
-@@ -26,20 +25,16 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "cross-web";
--  version = "0.7.0";
-+  version = "0.9.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "usecross";
-     repo = "cross-web";
--    rev = finalAttrs.version;
--    hash = "sha256-JxwzTU17jCQMFNCtmcZVAZQnwDZjHNxCGNdKhkCMoPs=";
-+    tag = finalAttrs.version;
-+    hash = "sha256-zINaeqiFHOqWpUA1saQnmF/rkxNGPexDq6i19OnRKmc=";
-   };
- 
--  nativeBuildInputs = [
--    pyprojectVersionPatchHook
--  ];
--
-   build-system = [ hatchling ];
- 
-   dependencies = [ typing-extensions ];
-@@ -87,7 +82,7 @@ buildPythonPackage (finalAttrs: {
-   meta = {
-     description = "Universal web framework adapter for Python";
-     homepage = "https://github.com/usecross/cross-web";
--    changelog = "https://github.com/usecross/cross-web/blob/${finalAttrs.src.rev}/CHANGELOG.md";
-+    changelog = "https://github.com/usecross/cross-web/blob/${finalAttrs.src.tag}/CHANGELOG.md";
-     license = lib.licenses.mit;
-     maintainers = [ ];
-   };
+Why not use `disabledTests` here?
