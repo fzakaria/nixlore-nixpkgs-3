@@ -1,31 +1,43 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "whispers" <whispersofthedawn@duck.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 000/100] staging-next 2026-12-31
-Date: Thu, 31 Dec 2026 11:24:18 +0000
-Message-ID: <609787@nixpkgs.nixlore.dev>
+Subject: [PATCH 001/100] s2n-tls: 1.7.14 -> 1.7.17
+Date: Thu, 31 Dec 2026 11:24:19 +0000
+Message-ID: <609787.patch.e125e55b28ef@nixpkgs.nixlore.dev>
+In-Reply-To: <609787@nixpkgs.nixlore.dev>
+References: <609787@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609787
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609787/commits/e125e55b28ef2c13a7dd53e34693f70b569ff750
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261231112418.B1fTGzny465ZE3B1krVNadAZy4VOer23Yia-kgAmb-A@z>
+Message-ID: <20261231112419.MtFf7-E64HLKNfGofASqLgkDOisA37mGzRMhE6g63h8@z>
 
-##### Helpful links
-
-- workflow docs: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#staging
-- important jobs:
-  https://hydra.nixos.org/job/nixpkgs/staging-next/tested#tabs-constituents
-  https://hydra.nixos.org/job/nixos/staging-next-small/tested
-- jobsets:
-  https://hydra.nixos.org/jobset/nixpkgs/staging-next
-  https://hydra.nixos.org/jobset/nixos/staging-next-small
-- nix-review reports: https://malob.github.io/nix-review-tools-reports/
-- previous staging-next: https://github.com/NixOS/nixpkgs/pull/601400
-
-##### Important breakages
-_nothing so far :-)_
-
+changelog 1.7.15: https://github.com/aws/s2n-tls/releases/tag/v1.7.15
+changelog 1.7.16: https://github.com/aws/s2n-tls/releases/tag/v1.7.16
+changelog 1.7.17: https://github.com/aws/s2n-tls/releases/tag/v1.7.17
+diff: https://github.com/aws/s2n-tls/compare/v1.7.14...v1.7.17
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/609787
-base-commit: 98dd2f06759f9025c01fb82c755fac9f2a47d11f
+ pkgs/by-name/s2/s2n-tls/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/s2/s2n-tls/package.nix b/pkgs/by-name/s2/s2n-tls/package.nix
+index 9fb360fc06f1..42285f4f974b 100644
+--- a/pkgs/by-name/s2/s2n-tls/package.nix
++++ b/pkgs/by-name/s2/s2n-tls/package.nix
+@@ -9,13 +9,13 @@
+ }:
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "s2n-tls";
+-  version = "1.7.14";
++  version = "1.7.17";
+ 
+   src = fetchFromGitHub {
+     owner = "aws";
+     repo = "s2n-tls";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-GkRkhfOZsUn35A7S0EExxNcsVN5nudhdgKuEhfJto+w=";
++    hash = "sha256-AZ9LLyZeRT75DNszWrtlduDQNXhM3EXDyVREsaGUnFA=";
+   };
+ 
+   outputs = [
