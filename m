@@ -1,12 +1,12 @@
 From: "phanirithvij" <phanirithvij2000@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/6] python3Packages.flot: init at 0.7.3
-Date: Thu, 31 Dec 2026 13:29:13 +0000
-Message-ID: <609829.patch.c1c7c6a856bd@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/6] python3Packages.licensedcode-index: init at 33.0.0
+Date: Thu, 31 Dec 2026 13:29:14 +0000
+Message-ID: <609829.patch.f62cc8df4434@nixpkgs.nixlore.dev>
 In-Reply-To: <609829@nixpkgs.nixlore.dev>
 References: <609829@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609829/commits/c1c7c6a856bd37a62d998dc3f4c92dc82c339d45
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609829/commits/f62cc8df443482168687aa070964f67b41fe4730
 X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,84 +14,61 @@ Content-Transfer-Encoding: 8bit
 
 Signed-off-by: phanirithvij <phanirithvij2000@gmail.com>
 ---
- .../python-modules/flot/default.nix           | 57 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 59 insertions(+)
- create mode 100644 pkgs/development/python-modules/flot/default.nix
+ .../licensedcode-index/default.nix            | 34 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 36 insertions(+)
+ create mode 100644 pkgs/development/python-modules/licensedcode-index/default.nix
 
-diff --git a/pkgs/development/python-modules/flot/default.nix b/pkgs/development/python-modules/flot/default.nix
+diff --git a/pkgs/development/python-modules/licensedcode-index/default.nix b/pkgs/development/python-modules/licensedcode-index/default.nix
 new file mode 100644
-index 000000000000..bae063a91c58
+index 000000000000..187a9f2e3892
 --- /dev/null
-+++ b/pkgs/development/python-modules/flot/default.nix
-@@ -0,0 +1,57 @@
++++ b/pkgs/development/python-modules/licensedcode-index/default.nix
+@@ -0,0 +1,34 @@
 +{
 +  lib,
 +  buildPythonPackage,
 +  fetchPypi,
-+  pythonOlder,
-+  tomli,
-+  pytestCheckHook,
-+  responses,
-+  testpath,
++  flot,
 +}:
 +
 +buildPythonPackage (finalAttrs: {
-+  pname = "flot";
-+  version = "0.7.3";
++  pname = "licensedcode-index";
++  version = "33.0.0";
 +  pyproject = true;
 +
 +  src = fetchPypi {
-+    inherit (finalAttrs) pname version;
-+    hash = "sha256-9tHp8qEfopDsyvfxUYBQUDWG9m6W4gIwYogcQQijxsw=";
++    pname = "licensedcode_index";
++    inherit (finalAttrs) version;
++    hash = "sha256-acfcY7Q0kya/LtU64xOh/rXrRTNBURUP+yY3EyP1BgE=";
 +  };
 +
-+  preBuild = ''
-+    export PYTHONPATH="$PWD''${PYTHONPATH:+:$PYTHONPATH}"
-+  '';
++  build-system = [ flot ];
 +
-+  pypaBuildFlags = [ "--skip-dependency-check" ];
-+
-+  dependencies = lib.optionals (pythonOlder "3.11") [
-+    tomli
-+  ];
-+
-+  nativeCheckInputs = [
-+    pytestCheckHook
-+    responses
-+    testpath
-+    tomli
-+  ];
-+
-+  disabledTests = [
-+    # Expects source directory to be named "flot"
-+    "test_editable"
-+  ];
-+
-+  pythonImportsCheck = [ "flot" ];
++  # Data-only pre-built license index package; no test suite
++  doCheck = false;
 +
 +  meta = {
-+    description = "Simple tool to easily build multiple packages from a single repo";
-+    homepage = "https://github.com/aboutcode-org/flot";
++    description = "Pre-built ScanCode licensedb license and license rules index";
++    homepage = "https://github.com/aboutcode-org/scancode-toolkit";
 +    license = with lib.licenses; [
-+      bsd3
-+      bsd2
++      asl20
++      cc-by-40
 +    ];
 +    maintainers = [ ];
 +    teams = with lib.teams; [ ngi ];
-+    mainProgram = "flot";
 +  };
 +})
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 7eeb23414591..1d2b5317a7b5 100644
+index 1d2b5317a7b5..c04cf94804a6 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -6575,6 +6575,8 @@ self: super: with self; {
+@@ -10138,6 +10138,8 @@ self: super: with self; {
  
-   floret = callPackage ../development/python-modules/floret { };
+   license-expression = callPackage ../development/python-modules/license-expression { };
  
-+  flot = callPackage ../development/python-modules/flot { };
++  licensedcode-index = callPackage ../development/python-modules/licensedcode-index { };
 +
-   flow-it-api = callPackage ../development/python-modules/flow-it-api { };
+   licomp = callPackage ../development/python-modules/licomp { };
  
-   flow-record = callPackage ../development/python-modules/flow-record { };
+   licomp-doubleopen = callPackage ../development/python-modules/licomp-doubleopen { };
