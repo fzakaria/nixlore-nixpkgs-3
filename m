@@ -1,15 +1,16 @@
-From: "keenanweaver" <keenanweaver@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libretro.amiberry: init at 8.6.1
-Date: Fri, 01 Jan 2027 13:27:01 +0000
-Message-ID: <609416.merged.1798810021@nixpkgs.nixlore.dev>
-In-Reply-To: <609416@nixpkgs.nixlore.dev>
-References: <609416@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_001/100]_nixos/i18n:_set_SYSTEMD=5FLOCALE=5FDIRECTORY_to?= =?utf-8?q?_/run/current-system/sw/li=E2=80=A6?=
+Date: Thu, 31 Dec 2026 11:24:19 +0000
+Message-ID: <609787.patch.b7ea8f21e567@nixpkgs.nixlore.dev>
+In-Reply-To: <609787@nixpkgs.nixlore.dev>
+References: <609787@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609416
-X-GitHub-Login: keenanweaver
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609787/commits/b7ea8f21e5675422cde80a8e0b4e74a4d11c6eee
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261231112419.O3EbCKAe_jTshJOMjQTbt0zau2NUUt6bTf6-L2vu1oA@z>
 
-Merged into master as 91a2587efa26164c5dc664f37dae2cd40ef2e5fe.
+[nixlore: commit b7ea8f21e5675422cde80a8e0b4e74a4d11c6eee is a merge and has no patch of its own.]
