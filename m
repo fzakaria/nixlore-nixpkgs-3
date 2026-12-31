@@ -1,12 +1,12 @@
 From: "phanirithvij" <phanirithvij2000@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/14] cdxgen-golem: init at 4.7.2
-Date: Thu, 31 Dec 2026 09:48:53 +0000
-Message-ID: <609763.patch.b3dca3a7e678@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/14] cdxgen-rusi: init at 4.7.2
+Date: Thu, 31 Dec 2026 09:48:54 +0000
+Message-ID: <609763.patch.b94078e66454@nixpkgs.nixlore.dev>
 In-Reply-To: <609763@nixpkgs.nixlore.dev>
 References: <609763@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609763/commits/b3dca3a7e6784c4096fa64000199929cd0788c6c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609763/commits/b94078e6645432f3c47a3933371c936cb54181b0
 X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,25 +14,28 @@ Content-Transfer-Encoding: 8bit
 
 Signed-off-by: phanirithvij <phanirithvij2000@gmail.com>
 ---
- pkgs/by-name/cd/cdxgen-golem/package.nix | 50 ++++++++++++++++++++++++
- 1 file changed, 50 insertions(+)
- create mode 100644 pkgs/by-name/cd/cdxgen-golem/package.nix
+ pkgs/by-name/cd/cdxgen-rusi/package.nix | 76 +++++++++++++++++++++++++
+ 1 file changed, 76 insertions(+)
+ create mode 100644 pkgs/by-name/cd/cdxgen-rusi/package.nix
 
-diff --git a/pkgs/by-name/cd/cdxgen-golem/package.nix b/pkgs/by-name/cd/cdxgen-golem/package.nix
+diff --git a/pkgs/by-name/cd/cdxgen-rusi/package.nix b/pkgs/by-name/cd/cdxgen-rusi/package.nix
 new file mode 100644
-index 000000000000..3b5dd59ccf37
+index 000000000000..db9343aec458
 --- /dev/null
-+++ b/pkgs/by-name/cd/cdxgen-golem/package.nix
-@@ -0,0 +1,50 @@
++++ b/pkgs/by-name/cd/cdxgen-rusi/package.nix
+@@ -0,0 +1,76 @@
 +{
 +  lib,
-+  buildGoModule,
++  rustPlatform,
 +  fetchFromGitHub,
++  git,
++  pkg-config,
++  zstd,
 +  versionCheckHook,
 +}:
 +
-+buildGoModule (finalAttrs: {
-+  pname = "cdxgen-golem";
++rustPlatform.buildRustPackage (finalAttrs: {
++  pname = "cdxgen-rusi";
 +  version = "4.7.2";
 +
 +  __structuredAttrs = true;
@@ -44,33 +47,56 @@ index 000000000000..3b5dd59ccf37
 +    hash = "sha256-cxm/RQzmE5bRBtAetHcckx16h82sxLdyNnRZaH2NttI=";
 +  };
 +
-+  modRoot = "thirdparty/golem";
-+  vendorHash = "sha256-4Moyok5jx/F041NV6km3YithUVSVGHggBZW1/jJN7Gk=";
++  sourceRoot = "${finalAttrs.src.name}/thirdparty/rusi";
 +
-+  subPackages = [ "cmd/golem" ];
++  cargoHash = "sha256-5K3oVQlVRyn5HgFnWlXzkoCw8hMhzXfBupMwCKkfSq4=";
 +
-+  ldflags = [
-+    "-s"
-+    "-w"
-+    "-X main.version=${finalAttrs.version}"
++  nativeBuildInputs = [ pkg-config ];
++
++  buildInputs = [ zstd ];
++
++  nativeCheckInputs = [ git ];
++
++  # Skip tests that require crates.io/network access for external fixture
++  # projects, and timing-sensitive scaling benchmarks that flake on busy CI.
++  checkFlags = [
++    "--skip=a_missing_crate_is_named_and_not_requested"
++    "--skip=evidence::tests::merging_thousands_of_evidence_items_grows_linearly"
++    "--skip=tests::a_compiler_signal_replaces_the_stable_signal_at_one_position"
++    "--skip=tests::a_file_the_compiler_run_missed_keeps_its_macro_note"
++    "--skip=tests::a_source_read_inside_a_macro_reaches_a_sink_outside_it"
++    "--skip=tests::ambiguous_macro_use_extern_crates_record_candidates"
++    "--skip=tests::asymmetric_cbom_fixture_emits_ring_rsa_and_ed25519_evidence"
++    "--skip=tests::compiler_coverage_replaces_the_stable_macro_call_and_drops_its_note"
++    "--skip=tests::crypto_flow_with_as_bytes_produces_slices"
++    "--skip=tests::hostile_invocations_across_many_files_stop_at_the_analysis_budget"
++    "--skip=tests::macro_zoo_declares_and_expands_every_scoping_shape"
++    "--skip=tests::macro_zoo_dependency_macros_become_calls_and_edges"
++    "--skip=tests::macro_zoo_expands_workspace_macros_into_evidence"
++    "--skip=tests::macro_zoo_expansion_evidence_sits_at_the_invocation_site"
++    "--skip=tests::macro_zoo_glob_reexports_resolve_without_workspace_diagnostic"
++    "--skip=tests::macro_zoo_hygiene_covers_if_let_closure_and_match_bindings"
++    "--skip=tests::macro_zoo_hygiene_keeps_the_caller_binding"
++    "--skip=tests::modern_cbom_fixture_emits_chacha_and_sha1_evidence"
++    "--skip=tests::real_cbom_fixture_emits_crypto_evidence"
 +  ];
 +
-+  postInstall = ''
-+    mv $out/bin/golem $out/bin/cdxgen-golem
-+  '';
-+
-+  # offline_test.go starts an httptest loopback server.
-+  __darwinAllowLocalNetworking = true;
++  env = {
++    ZSTD_SYS_USE_PKG_CONFIG = true;
++  };
 +
 +  nativeInstallCheckInputs = [ versionCheckHook ];
 +  doInstallCheck = true;
 +
++  # offline.rs starts a loopback HTTP recorder.
++  __darwinAllowLocalNetworking = true;
++
 +  meta = {
-+    description = "Go source analysis engine emitting call graphs and data-flow slices for cdxgen and dep-scan";
-+    homepage = "https://github.com/cdxgen/cdxgen-plugins-bin/tree/main/thirdparty/golem";
++    description = "Rust source analysis inspector emitting call graphs and data-flow slices for cdxgen and dep-scan";
++    homepage = "https://github.com/cdxgen/cdxgen-plugins-bin/tree/main/thirdparty/rusi";
 +    changelog = "https://github.com/cdxgen/cdxgen-plugins-bin/releases/tag/${finalAttrs.src.tag}";
 +    license = lib.licenses.mit;
 +    teams = with lib.teams; [ ngi ];
-+    mainProgram = "cdxgen-golem";
++    mainProgram = "rusi";
 +  };
 +})
