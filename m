@@ -1,16 +1,16 @@
 From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_004/100]_azurite:_enable_structuredAttrs,_fix_unpatched_?= =?utf-8?q?shebang,_use_tag_(#607=E2=80=A6?=
-Date: Thu, 31 Dec 2026 11:24:22 +0000
-Message-ID: <609787.patch.6df3f3842662@nixpkgs.nixlore.dev>
+Subject: [PATCH 005/100] at-spi2-core: 2.62.1 -> 2.62.2 (#600536)
+Date: Thu, 31 Dec 2026 11:24:23 +0000
+Message-ID: <609787.patch.a81ee46903a3@nixpkgs.nixlore.dev>
 In-Reply-To: <609787@nixpkgs.nixlore.dev>
 References: <609787@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609787/commits/6df3f3842662a22b2d5a2e3fddf224ccdb518ed4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609787/commits/a81ee46903a33867837cfe95a1a0fc22ba7a449e
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261231112422.-Mp27OG9KyYq8j4z4ZMVLyuYAo2j7knGDRx5S0X1iiw@z>
+Message-ID: <20261231112423.FxajxO7e0-xaxbsM_6iRy6ii27OUgWZl7LBPCAjCyRc@z>
 
-[nixlore: commit 6df3f3842662a22b2d5a2e3fddf224ccdb518ed4 is a merge and has no patch of its own.]
+[nixlore: commit a81ee46903a33867837cfe95a1a0fc22ba7a449e is a merge and has no patch of its own.]
