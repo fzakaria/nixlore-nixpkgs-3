@@ -1,27 +1,24 @@
-From: "vpayno" <vpayno@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] waypaper: 2.8 -> 2.9
-Date: Thu, 31 Dec 2026 18:34:45 +0000
-Message-ID: <609915.c8262391281@nixpkgs.nixlore.dev>
-In-Reply-To: <609915@nixpkgs.nixlore.dev>
-References: <609915@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.11] cliproxyapi: 8.1.37 -> 8.1.43
+Date: Thu, 31 Dec 2026 18:34:57 +0000
+Message-ID: <609917@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609915#issuecomment-8262391281
-X-GitHub-Login: vpayno
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609917
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Bot-based backport to `release-26.11`, triggered by a label in #609888.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-Command: `nixpkgs-review pr 609915`
-Commit: `fb91e08cc764a1fbcb949ac7b0917092f4d7d77d`
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
 
 ---
-### `x86_64-linux`
-
-  ✅ 1 package built:
-
-- waypaper
+GitHub: https://github.com/NixOS/nixpkgs/pull/609917
+base-commit: e9df5d2b8443561d34cc2df5a2fa3eca23dde595
