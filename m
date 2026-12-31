@@ -1,37 +1,18 @@
-From: "thanegill" <thanegill@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] changedetection-io: 0.70.4 -> 0.71.5, pyppeteer-ng: rc13 -> 2.0.1
-Date: Wed, 30 Dec 2026 07:16:48 +0000
-Message-ID: <606669.c8213365763@nixpkgs.nixlore.dev>
+Date: Thu, 31 Dec 2026 21:24:20 +0000
+Message-ID: <606669.c8265774647@nixpkgs.nixlore.dev>
 In-Reply-To: <606669@nixpkgs.nixlore.dev>
 References: <606669@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606669#issuecomment-8213365763
-X-GitHub-Login: thanegill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606669#issuecomment-8265774647
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261230071648._tMfPN-O2hdxut0m81O9oXy7d26QtGsEYaURWBIaRxE@z>
+Message-ID: <20261231212420.XilPrK1nyCEe7qUSg6fb9YHP-3Humbb-9SibC7SetRk@z>
 
-## `nixpkgs-review` result
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 606669`
-Commit: `2d4694ddc82251cad9f6187a143b42b0d96ac5b8`
-
----
-### `x86_64-linux`
-
-  ✅ 2 packages built:
-
-- python314Packages.pyppeteer-ng
-- changedetection-io
-
----
-### `aarch64-darwin`
-
-  ✅ 2 packages built:
-
-- python314Packages.pyppeteer-ng
-- changedetection-io
+https://discourse.nixos.org/t/prs-ready-for-review/3032/8310
