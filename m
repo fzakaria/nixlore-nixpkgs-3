@@ -1,12 +1,12 @@
 From: "Austin Horstman" <khaneliman12@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/10] vimPlugins.atlas-nvim: 0.9.8 -> 0.10.0
-Date: Thu, 31 Dec 2026 10:26:30 +0000
-Message-ID: <609773.patch.9b9d206e20ea@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/10] vimPlugins.blink-ripgrep-nvim: 2.2.7 -> 2.2.9
+Date: Thu, 31 Dec 2026 10:26:31 +0000
+Message-ID: <609773.patch.86fb83737645@nixpkgs.nixlore.dev>
 In-Reply-To: <609773@nixpkgs.nixlore.dev>
 References: <609773@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609773/commits/9b9d206e20ea00cce429171e8950f1f1e20f6cfa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609773/commits/86fb837376452b9c8ad3a6a613f42be2bc9a86d8
 X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,38 +14,25 @@ Content-Transfer-Encoding: 8bit
 
 ---
  pkgs/applications/editors/vim/plugins/generated.nix | 6 +++---
- pkgs/applications/editors/vim/plugins/overrides.nix | 1 +
- 2 files changed, 4 insertions(+), 3 deletions(-)
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/applications/editors/vim/plugins/generated.nix b/pkgs/applications/editors/vim/plugins/generated.nix
-index c7ce75c5a4b2..d5de394c6254 100644
+index d5de394c6254..630fadeebbec 100644
 --- a/pkgs/applications/editors/vim/plugins/generated.nix
 +++ b/pkgs/applications/editors/vim/plugins/generated.nix
-@@ -1303,12 +1303,12 @@ final: prev: {
+@@ -2129,12 +2129,12 @@ final: prev: {
  
-   atlas-nvim = buildVimPlugin {
-     pname = "atlas.nvim";
--    version = "0.9.8";
-+    version = "0.10.0";
+   blink-ripgrep-nvim = buildVimPlugin {
+     pname = "blink-ripgrep.nvim";
+-    version = "2.2.7";
++    version = "2.2.9";
      src = fetchFromGitHub {
-       owner = "emrearmagan";
-       repo = "atlas.nvim";
--      tag = "0.9.8";
--      hash = "sha256-Zgwyf/6raN/JJw+7gmMKB+zn5kNvNrfV/nA4ZclP1Jw=";
-+      tag = "0.10.0";
-+      hash = "sha256-LNxeUiZCEr+E2pPGxjsEqtQK4Izi8pGTfpJLMcizDeE=";
+       owner = "mikavilpas";
+       repo = "blink-ripgrep.nvim";
+-      tag = "v2.2.7";
+-      hash = "sha256-YN3G91dmGGCqa7CGIVadftGscEcE3oIQzN6I3jnw2QQ=";
++      tag = "v2.2.9";
++      hash = "sha256-ZgIpDjdqRr9bupPA0JnMo33bdgxRbHOjME6BT4wY6xk=";
      };
-     meta.homepage = "https://github.com/emrearmagan/atlas.nvim/";
+     meta.homepage = "https://github.com/mikavilpas/blink-ripgrep.nvim/";
      meta.license = getLicenseFromSpdxId "MIT";
-diff --git a/pkgs/applications/editors/vim/plugins/overrides.nix b/pkgs/applications/editors/vim/plugins/overrides.nix
-index 9e87b1c7cce7..c103e6a1a9c2 100644
---- a/pkgs/applications/editors/vim/plugins/overrides.nix
-+++ b/pkgs/applications/editors/vim/plugins/overrides.nix
-@@ -262,6 +262,7 @@ assertNoAdditions {
-   };
- 
-   atlas-nvim = super.atlas-nvim.overrideAttrs {
-+    buildInputs = [ neovim-unwrapped ];
-     nvimSkipModules = [
-       # Requires Diffview plugin initialization to populate DiffviewGlobal.
-       "atlas.pulls.diff.diffview.keymaps"
