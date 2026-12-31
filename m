@@ -1,27 +1,31 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] iamb: install bundled themes
-Date: Fri, 01 Jan 2027 18:07:53 +0000
-Message-ID: <578820.rc5118115716@nixpkgs.nixlore.dev>
-In-Reply-To: <578820.rc4422248717@nixpkgs.nixlore.dev>
-References: <578820@nixpkgs.nixlore.dev> <578820.rc4422248717@nixpkgs.nixlore.dev>
+Subject: [PATCH 000/100] staging-next 2026-12-31
+Date: Thu, 31 Dec 2026 11:24:18 +0000
+Message-ID: <609787@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578820#discussion_r5118115716
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609787
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261231112418.y5NyYv0o-97p3w8oaTEw9tDSip10JhWZYHBtzeNZZG4@z>
 
-> diff --git a/pkgs/by-name/ia/iamb/package.nix b/pkgs/by-name/ia/iamb/package.nix
-> @@ -24,13 +25,19 @@ rustPlatform.buildRustPackage (finalAttrs: {
-> [...]
->      install -D $src/docs/iamb.metainfo.xml $out/share/appdata/chat.iamb.iamb.appdata.xml
->      install -D $src/iamb.desktop -t $out/share/applications
-> +    install -Dm644 $src/themes/*.toml -t $out/share/iamb/themes
-> +
-> +    # iamb finds its themes only in $XDG_DATA_DIRS/iamb/themes, and neither nix-shell,
-> +    # macOS nor NixOS profiles (share/iamb is not in pathsToLink) put them there
-> +    wrapProgram $out/bin/iamb --suffix XDG_DATA_DIRS : $out/share
->    '';
+##### Helpful links
 
-Still relevant if you don't mind
+- workflow docs: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#staging
+- important jobs:
+  https://hydra.nixos.org/job/nixpkgs/staging-next/tested#tabs-constituents
+  https://hydra.nixos.org/job/nixos/staging-next-small/tested
+- jobsets:
+  https://hydra.nixos.org/jobset/nixpkgs/staging-next
+  https://hydra.nixos.org/jobset/nixos/staging-next-small
+- nix-review reports: https://malob.github.io/nix-review-tools-reports/
+- previous staging-next: https://github.com/NixOS/nixpkgs/pull/601400
+
+##### Important breakages
+_nothing so far :-)_
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/609787
+base-commit: 2538553d50f6d6889775b8101524a74026277ed9
