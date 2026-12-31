@@ -1,34 +1,28 @@
-From: "Keenan Weaver" <keenanweaver@protonmail.com>
+From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] portmod: fix OpenMW version detection on Linux
-Date: Tue, 29 Dec 2026 13:51:52 +0000
-Message-ID: <608937.patch.a38178678a9e@nixpkgs.nixlore.dev>
-In-Reply-To: <608937@nixpkgs.nixlore.dev>
-References: <608937@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] portmod: 2.9.2 -> 2.9.3, modernize
+Date: Thu, 31 Dec 2026 08:29:23 +0000
+Message-ID: <608937.rc5107451586@nixpkgs.nixlore.dev>
+In-Reply-To: <608937.patch.a38178678a9e@nixpkgs.nixlore.dev>
+References: <608937@nixpkgs.nixlore.dev> <608937.patch.a38178678a9e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608937/commits/a38178678a9eb6d9aed5ab25b66baa5d1d1f3ef2
-X-GitHub-Login: keenanweaver
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608937#discussion_r5107451586
+X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261231082923.QIlCnUAShUBwSqcAnOf4J46vqw0887Y2Fc1lZqwh52k@z>
 
----
- pkgs/by-name/po/portmod/package.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+> diff --git a/pkgs/by-name/po/portmod/package.nix b/pkgs/by-name/po/portmod/package.nix
+> @@ -1,159 +1,167 @@
+> [...]
+> +    "${openmw}/share/openmw/resources/version"
+> +  ];
+> 
+> -  preCheck = ''
+> -    cp ${portmod-rust}/lib/libportmod${stdenv.hostPlatform.extensions.sharedLibrary} portmodlib/portmod.so
+> -    export HOME=$(mktemp -d)
+> -  '';
+> +  pyproject = true;
 
-diff --git a/pkgs/by-name/po/portmod/package.nix b/pkgs/by-name/po/portmod/package.nix
-index 7e75fb7240c8..6df4021586b2 100644
---- a/pkgs/by-name/po/portmod/package.nix
-+++ b/pkgs/by-name/po/portmod/package.nix
-@@ -135,6 +135,11 @@ python3Packages.buildPythonApplication (finalAttrs: {
-     "--set-default"
-     "OPENMW_VERSION_FILE"
-     "${openmw}/Applications/OpenMW.app/Contents/Resources/resources/version"
-+  ]
-+  ++ lib.optionals stdenv.hostPlatform.isLinux [
-+    "--set-default"
-+    "OPENMW_VERSION_FILE"
-+    "${openmw}/share/openmw/resources/version"
-   ];
- 
-   pythonImportsCheck = [
+small nit: `pyproject = true;` usually goes near the top, by version
