@@ -1,16 +1,16 @@
 From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 007/100] at-spi2-core: 2.62.1 -> 2.62.2 (#600536)
-Date: Thu, 31 Dec 2026 11:24:25 +0000
-Message-ID: <609787.patch.a81ee46903a3@nixpkgs.nixlore.dev>
+Subject: [PATCH 008/100] closureInfo: enable strictDeps (#607804)
+Date: Thu, 31 Dec 2026 11:24:26 +0000
+Message-ID: <609787.patch.48e4b0af79c9@nixpkgs.nixlore.dev>
 In-Reply-To: <609787@nixpkgs.nixlore.dev>
 References: <609787@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609787/commits/a81ee46903a33867837cfe95a1a0fc22ba7a449e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609787/commits/48e4b0af79c9fa3b28b829b2b87e494d0ebf941f
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261231112425.zYxBFGx0YBhKqkF-dZY1AwS-yLODtIhr0h52lEmRQF8@z>
+Message-ID: <20261231112426.OK2uzbX7V7HTqYNN_rE3PxPhM2NGYaw2Nuxno8V7-Vw@z>
 
-[nixlore: commit a81ee46903a33867837cfe95a1a0fc22ba7a449e is a merge and has no patch of its own.]
+[nixlore: commit 48e4b0af79c9fa3b28b829b2b87e494d0ebf941f is a merge and has no patch of its own.]
