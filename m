@@ -1,57 +1,39 @@
-From: "Invizory" <Invizory@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zotero: 10.0.10 -> 11.0.0
-Date: Wed, 30 Dec 2026 12:30:08 +0000
-Message-ID: <609202.rc5098003553@nixpkgs.nixlore.dev>
-In-Reply-To: <609202.patch.31b21b33de56@nixpkgs.nixlore.dev>
-References: <609202@nixpkgs.nixlore.dev> <609202.patch.31b21b33de56@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] linyaps-box: 2.3.6 -> 2.3.7
+Date: Thu, 31 Dec 2026 15:56:38 +0000
+Message-ID: <609875.patch.f8d2681da883@nixpkgs.nixlore.dev>
+In-Reply-To: <609875@nixpkgs.nixlore.dev>
+References: <609875@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609202#discussion_r5098003553
-X-GitHub-Login: Invizory
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609875/commits/f8d2681da88312ea7ec2edbcec23d7d3121e768c
+X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261230123008.P62maNDPpRFYbb4UlP_f5VTop4DVFdf5CROjNQ688G4@z>
+Message-ID: <20261231155638.AtHt0kGVLA_zez7UCbFwGuVpLbcoBp03TEmm1eozJls@z>
 
-> diff --git a/pkgs/by-name/zo/zotero/package.nix b/pkgs/by-name/zo/zotero/package.nix
-> @@ -32,30 +33,30 @@
-> [...]
->    oneCrl = fetchurl {
->      # https://firefox.settings.services.mozilla.com/v1/buckets/security-state/collections/onecrl/changeset?_expected=0 is probably mutable
-> -    url = "https://web.archive.org/web/20261107133341/https://firefox.settings.services.mozilla.com/v1/buckets/security-state/collections/onecrl/changeset?_expected=0";
-> +    url = "https://web.archive.org/web/20261222103533/https://firefox.settings.services.mozilla.com/v1/buckets/security-state/collections/onecrl/changeset?_expected=0";
->      name = "firefox-onecrl";
-> -    hash = "sha256-dcYd2cPIGHZKqDBYOQra8i866wh4Owl17k7WYoDKbM4=";
-> +    hash = "sha256-EBV2EqLrW5UtPkgitQnJU+0RGaIFMlENItwX9L3oCp8=";
->    };
+---
+ pkgs/by-name/li/linyaps-box/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-I ran into Wayback Machine rate limits (HTTP 429) when fetching `firefox-onecrl`, which caused the Zotero build to fail.
-
-Could we use the [OneCRL dump from Mozilla's repository](https://github.com/mozilla-firefox/firefox/blob/e9c1f763ce22d38b855a22930e120be0f1300225/services/settings/dumps/security-state/onecrl.json), pinned to a specific commit, instead?
-
-Something along these lines:
-
-```nix
-oneCrlDump = fetchurl {
-  name = "firefox-onecrl.json";
-  url = "https://raw.githubusercontent.com/mozilla-firefox/firefox/e9c1f763ce22d38b855a22930e120be0f1300225/services/settings/dumps/security-state/onecrl.json";
-  hash = "sha256-6OWvs+1IpbmMjjEzF8hNliZgVDHvado4oBX6xvwNkSk=";
-};
-
-oneCrl = runCommandLocal "firefox-onecrl" { } ''
-  ${jq}/bin/jq '{changes: .data, timestamp}' ${oneCrlDump} > "$out"
-'';
-```
-
-If keeping the snapshot date visible in the package definition is desirable, we could also use `jq` with an explicit date check:
-
-```nix
-oneCrl = runCommandLocal "firefox-onecrl" { } ''
-  ${jq}/bin/jq -e '
-    if (.timestamp / 1000 | strftime("%Y-%m-%d")) == "2026-12-21"
-    then {changes: .data, timestamp}
-    else error("Unexpected OneCRL snapshot date")
-    end
-  ' ${oneCrlDump} > "$out"
-'';
-```
+diff --git a/pkgs/by-name/li/linyaps-box/package.nix b/pkgs/by-name/li/linyaps-box/package.nix
+index 26de14781633..eadd2968c89b 100644
+--- a/pkgs/by-name/li/linyaps-box/package.nix
++++ b/pkgs/by-name/li/linyaps-box/package.nix
+@@ -14,13 +14,13 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "linyaps-box";
+-  version = "2.3.6";
++  version = "2.3.7";
+ 
+   src = fetchFromGitHub {
+     owner = "OpenAtom-Linyaps";
+     repo = "linyaps-box";
+     rev = finalAttrs.version;
+-    hash = "sha256-a6CaQNvpI4YpJUorzliOludeOE1uOkg5jz5MkpUfIFY=";
++    hash = "sha256-ejnOsgQqKMHO/GwY+43mRVUjUnmw6pSo1xcoFfopygM=";
+   };
+ 
+   nativeBuildInputs = [
