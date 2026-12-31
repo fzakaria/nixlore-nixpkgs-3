@@ -1,58 +1,54 @@
-From: "qbisicwate" <qbisicwate@gmail.com>
+From: "bengsparks" <bengsparks@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 27/27] opencascade-occt: format package expression
-Date: Thu, 31 Dec 2026 01:46:51 +0000
-Message-ID: <609675.patch.1cfdac3bed6c@nixpkgs.nixlore.dev>
-In-Reply-To: <609675@nixpkgs.nixlore.dev>
-References: <609675@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pgschema: 2.0.1 -> 2.1.0
+Date: Thu, 31 Dec 2026 03:02:43 +0000
+Message-ID: <609689@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609675/commits/1cfdac3bed6c09a390c0d6f28370ab4f0b5f8001
-X-GitHub-Login: qbisi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609689
+X-GitHub-Login: bengsparks
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261231030243.V4q3ji_OLfCPiVpExjVptHWkG6l2Zu0KaVsnYobQ9W8@z>
+
+Diff: https://github.com/pgplex/pgschema/compare/v2.0.1...v2.1.0
+
+Changelog: https://github.com/pgplex/pgschema/releases/tag/v2.1.0
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [x] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
- pkgs/by-name/op/opencascade-occt/package.nix | 29 ++++++++++----------
- 1 file changed, 15 insertions(+), 14 deletions(-)
-
-diff --git a/pkgs/by-name/op/opencascade-occt/package.nix b/pkgs/by-name/op/opencascade-occt/package.nix
-index c6ad11e4bca4..336b597a5ab9 100644
---- a/pkgs/by-name/op/opencascade-occt/package.nix
-+++ b/pkgs/by-name/op/opencascade-occt/package.nix
-@@ -28,20 +28,21 @@ stdenv.mkDerivation (finalAttrs: {
-     hash = "sha256-Zp4m+f1wrzynoCrzIwvYELUXsY/NQIBY+HFk5UteufI=";
-   };
- 
--  patches = lib.optionals (lib.versionOlder finalAttrs.version "7.9") [
--    # fix compilation on darwin against latest version of freetype
--    # https://gitlab.freedesktop.org/freetype/freetype/-/merge_requests/330
--    (fetchpatch {
--      url = "https://github.com/Open-Cascade-SAS/OCCT/commit/7236e83dcc1e7284e66dc61e612154617ef715d6.diff";
--      hash = "sha256-NoC2mE3DG78Y0c9UWonx1vmXoU4g5XxFUT3eVXqLU60=";
--    })
--  ]
--  ++ lib.optionals withVtk [
--    # X11/Xutil.h's AllValues macro conflicts with VTK headers
--    ./vtk-allvalues.patch
--    # OCCT undefines X11 Status, but VTK 9.7 vtkX11Functions.h still uses it
--    ./vtk-status.patch
--  ];
-+  patches =
-+    lib.optionals (lib.versionOlder finalAttrs.version "7.9") [
-+      # fix compilation on darwin against latest version of freetype
-+      # https://gitlab.freedesktop.org/freetype/freetype/-/merge_requests/330
-+      (fetchpatch {
-+        url = "https://github.com/Open-Cascade-SAS/OCCT/commit/7236e83dcc1e7284e66dc61e612154617ef715d6.diff";
-+        hash = "sha256-NoC2mE3DG78Y0c9UWonx1vmXoU4g5XxFUT3eVXqLU60=";
-+      })
-+    ]
-+    ++ lib.optionals withVtk [
-+      # X11/Xutil.h's AllValues macro conflicts with VTK headers
-+      ./vtk-allvalues.patch
-+      # OCCT undefines X11 Status, but VTK 9.7 vtkX11Functions.h still uses it
-+      ./vtk-status.patch
-+    ];
- 
-   # Exclude TKIVtkDraw toolkits cause VTK has no glx support on darwin
-   postPatch = lib.optionalString (withVtk && stdenv.hostPlatform.isDarwin) ''
+GitHub: https://github.com/NixOS/nixpkgs/pull/609689
+base-commit: 7049159d32b132bf6108466467509a6f581a7785
