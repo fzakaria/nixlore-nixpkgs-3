@@ -1,27 +1,17 @@
-From: "lemonilemon" <lemonilemon@users.noreply.github.com>
+From: "evanwporter" <evanwporter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] fcitx5-0c: init at 0.9.11
-Date: Thu, 31 Dec 2026 04:35:55 +0000
-Message-ID: <607622.c8244318798@nixpkgs.nixlore.dev>
-In-Reply-To: <607622@nixpkgs.nixlore.dev>
-References: <607622@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] musl: add patch for CVE-2026-107891 & OVE-20261229-0001
+Date: Thu, 31 Dec 2026 04:36:25 +0000
+Message-ID: <609704.c8244327721@nixpkgs.nixlore.dev>
+In-Reply-To: <609704@nixpkgs.nixlore.dev>
+References: <609704@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607622#issuecomment-8244318798
-X-GitHub-Login: lemonilemon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609704#issuecomment-8244327721
+X-GitHub-Login: evanwporter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> The tags look like you'd best target staging-nixos + staging-nixos-26.11.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 607622 --package fcitx5-0c`
-Commit: `fa6b9ba92d9b0e2a6b19dcff78d07a05a118659e`
-
----
-### `x86_64-linux`
-
-  ✅ 1 package built:
-
-- fcitx5-0c
+In the previous PR adding a musl patch, why did you merge it right into main. I read your explanation but I don't quite understand the justification.
