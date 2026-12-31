@@ -1,107 +1,57 @@
-From: =?utf-8?q?Daniels_=C5=A0atcs?= <dev@dshatz.com>
+From: "Deric-W" <Deric-W@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.google-analytics-data: init at 0.23.3
-Date: Sun, 08 Nov 2026 22:27:32 +0000
-Message-ID: <585148.patch.c4af61b8dac0@nixpkgs.nixlore.dev>
-In-Reply-To: <585148@nixpkgs.nixlore.dev>
-References: <585148@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mbuild: fix version mismatch
+Date: Thu, 31 Dec 2026 00:34:17 +0000
+Message-ID: <609640@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585148/commits/c4af61b8dac09c9b723cd7eb0342c164f3d0f352
-X-GitHub-Login: dshatz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609640
+X-GitHub-Login: Deric-W
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261231003417.geD-FYsFzvxrV7lR36UFu63X0TDLNXjj9GOuluxikv0@z>
+
+Currently `mbuild` fails to build, since the version declared by the package is still `0.2496`.
+
+I created an issue upstream (intelxed/mbuild#66) and implemented a workaround by patching the version declared in `setup.py`.
+There are some warnings since the new version is normalized during build (from `2026.08.23` to `2026.8.23`), but I think they can be ignored.
+
+Part of #608011
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
- .../google-analytics-data/default.nix         | 68 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 70 insertions(+)
- create mode 100644 pkgs/development/python-modules/google-analytics-data/default.nix
-
-diff --git a/pkgs/development/python-modules/google-analytics-data/default.nix b/pkgs/development/python-modules/google-analytics-data/default.nix
-new file mode 100644
-index 000000000000..1ac44f172fb6
---- /dev/null
-+++ b/pkgs/development/python-modules/google-analytics-data/default.nix
-@@ -0,0 +1,68 @@
-+{
-+  lib,
-+  buildPythonPackage,
-+  fetchFromGitHub,
-+
-+  # build-system
-+  setuptools,
-+
-+  # dependencies
-+  google-api-core,
-+  google-auth,
-+  grpcio,
-+  proto-plus,
-+  protobuf,
-+
-+  # tests
-+  pytest-asyncio,
-+  pytestCheckHook,
-+}:
-+
-+buildPythonPackage (finalAttrs: {
-+  pname = "google-analytics-data";
-+  version = "0.23.3";
-+  pyproject = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "googleapis";
-+    repo = "google-cloud-python";
-+    tag = "google-analytics-data-v${finalAttrs.version}";
-+    hash = "sha256-b0FYupZU0ZNeIL9xJIqEXgg7ToRCQLjiswJ67YzX7OI=";
-+  };
-+
-+  sourceRoot = "${finalAttrs.src.name}/packages/google-analytics-data";
-+
-+  build-system = [ setuptools ];
-+
-+  dependencies = [
-+    google-api-core
-+    google-auth
-+    grpcio
-+    proto-plus
-+    protobuf
-+  ]
-+  ++ google-api-core.optional-dependencies.grpc;
-+
-+  nativeCheckInputs = [
-+    pytest-asyncio
-+    pytestCheckHook
-+  ];
-+
-+  pythonImportsCheck = [
-+    "google.analytics.data"
-+    "google.analytics.data_v1beta"
-+  ];
-+
-+  passthru = {
-+    # bulk updater uses wrong tag
-+    skipBulkUpdate = true;
-+  };
-+
-+  meta = {
-+    description = "Python Client for Google Analytics Data";
-+    homepage = "https://github.com/googleapis/google-cloud-python/tree/main/packages/google-analytics-data";
-+    changelog = "https://github.com/googleapis/google-cloud-python/blob/${finalAttrs.src.tag}/packages/google-analytics-data/CHANGELOG.md";
-+    license = lib.licenses.asl20;
-+    maintainers = with lib.maintainers; [ dshatz ];
-+  };
-+})
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 1990af046332..6b01b7bf7956 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -7188,6 +7188,8 @@ self: super: with self; {
- 
-   google-air-quality-api = callPackage ../development/python-modules/google-air-quality-api { };
- 
-+  google-analytics-data = callPackage ../development/python-modules/google-analytics-data { };
-+
-   google-api-core = callPackage ../development/python-modules/google-api-core { };
- 
-   google-api-python-client = callPackage ../development/python-modules/google-api-python-client { };
+GitHub: https://github.com/NixOS/nixpkgs/pull/609640
+base-commit: 01e48b64bf646583fa0dce322ba22aa6be966032
