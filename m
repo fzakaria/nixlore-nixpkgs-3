@@ -1,16 +1,16 @@
 From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 020/100] Merge master into staging-nixos
-Date: Thu, 31 Dec 2026 11:24:38 +0000
-Message-ID: <609787.patch.e564731b66f6@nixpkgs.nixlore.dev>
+Subject: [PATCH 021/100] libmemcached: fix `checkPhase` on sandboxed Darwin (#607875)
+Date: Thu, 31 Dec 2026 11:24:39 +0000
+Message-ID: <609787.patch.3880510c2f6d@nixpkgs.nixlore.dev>
 In-Reply-To: <609787@nixpkgs.nixlore.dev>
 References: <609787@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609787/commits/e564731b66f6d3fee889bcad1f0845bc169a81fd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609787/commits/3880510c2f6d290a5c66d4bbe361e882a6558ab6
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261231112438.L5C6EtA3JRR9Fq_Q9TS2iSIdfJdpehu91tEKn7Y27AU@z>
+Message-ID: <20261231112439.IdBVc9NnXPyhnln4XBn582uuerdw2Woyo89753Z1hPM@z>
 
-[nixlore: commit e564731b66f6d3fee889bcad1f0845bc169a81fd is a merge and has no patch of its own.]
+[nixlore: commit 3880510c2f6d290a5c66d4bbe361e882a6558ab6 is a merge and has no patch of its own.]
