@@ -1,74 +1,76 @@
 From: "pchabros" <pawel.chabros@yahoo.pl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] nixos/rstudio-server: `listenPort` option added
-Date: Thu, 31 Dec 2026 10:40:55 +0000
-Message-ID: <609778.patch.e17b03b1346d@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] nixos/rstudio-server: `openFirewall` option added
+Date: Thu, 31 Dec 2026 10:40:56 +0000
+Message-ID: <609778.patch.baf4d18d3572@nixpkgs.nixlore.dev>
 In-Reply-To: <609778@nixpkgs.nixlore.dev>
 References: <609778@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609778/commits/e17b03b1346dedc6407c1d2a4f5ad8f38822d649
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609778/commits/baf4d18d3572b880995d3913b5da04b5db28e8bc
 X-GitHub-Login: pchabros
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../services/development/rstudio-server/default.nix |  9 +++++++++
- nixos/tests/rstudio-server.nix                      | 13 ++++++++++++-
- 2 files changed, 21 insertions(+), 1 deletion(-)
+ .../development/rstudio-server/default.nix       |  7 +++++++
+ nixos/tests/rstudio-server.nix                   | 16 ++++++++++++++++
+ 2 files changed, 23 insertions(+)
 
 diff --git a/nixos/modules/services/development/rstudio-server/default.nix b/nixos/modules/services/development/rstudio-server/default.nix
-index 901a9e49ba8b..9876d5b87c1f 100644
+index 9876d5b87c1f..c0e840c79000 100644
 --- a/nixos/modules/services/development/rstudio-server/default.nix
 +++ b/nixos/modules/services/development/rstudio-server/default.nix
-@@ -11,6 +11,7 @@ let
-   rserver-conf = pkgs.writeText "rserver.conf" ''
-     server-working-dir=${cfg.serverWorkingDir}
-     www-address=${cfg.listenAddr}
-+    www-port=${toString cfg.listenPort}
-     ${cfg.rserverExtraConfig}
-   '';
- 
-@@ -43,6 +44,14 @@ in
+@@ -52,6 +52,12 @@ in
        '';
      };
  
-+    listenPort = lib.mkOption {
-+      type = lib.types.port;
-+      default = 8787;
-+      description = ''
-+        Port number to listen on (www-port in rserver.conf).
-+      '';
++    openFirewall = lib.mkOption {
++      description = "Open port in the firewall for RStudio server.";
++      default = false;
++      type = lib.types.bool;
 +    };
 +
      package = lib.mkPackageOption pkgs "rstudio-server" {
        example = "rstudioServerWrapper.override { packages = [ pkgs.rPackages.ggplot2 ]; }";
      };
-diff --git a/nixos/tests/rstudio-server.nix b/nixos/tests/rstudio-server.nix
-index 6ae0aa9db174..c25707abff4d 100644
---- a/nixos/tests/rstudio-server.nix
-+++ b/nixos/tests/rstudio-server.nix
-@@ -30,11 +30,22 @@
+@@ -112,5 +118,6 @@ in
        };
      };
  
--  testScript = ''
-+  nodes.customPortMachine = {
-+    services.rstudio-server = {
-+      enable = true;
-+      listenPort = 8888;
++    networking.firewall.allowedTCPPorts = lib.optional cfg.openFirewall cfg.listenPort;
+   };
+ }
+diff --git a/nixos/tests/rstudio-server.nix b/nixos/tests/rstudio-server.nix
+index c25707abff4d..ceae662980dc 100644
+--- a/nixos/tests/rstudio-server.nix
++++ b/nixos/tests/rstudio-server.nix
+@@ -37,6 +37,17 @@
+     };
+   };
+ 
++  nodes = {
++    openFirewallMachine = {
++      services.rstudio-server = {
++        enable = true;
++        listenAddr = "0.0.0.0";
++        openFirewall = true;
++      };
 +    };
++    client = { };
 +  };
 +
-+  testScript = /* python */ ''
+   testScript = /* python */ ''
      machine.wait_for_unit("rstudio-server.service")
      machine.succeed("curl -f -vvv -s http://127.0.0.1:8787")
- 
-     customPackageMachine.wait_for_unit("rstudio-server.service")
-     customPackageMachine.succeed("curl -f -vvv -s http://127.0.0.1:8787")
+@@ -47,5 +58,10 @@
+     customPortMachine.wait_for_unit("rstudio-server.service")
+     customPortMachine.fail("curl -f -vvv -s http://127.0.0.1:8787")
+     customPortMachine.succeed("curl -f -vvv -s http://127.0.0.1:8888")
 +
-+    customPortMachine.wait_for_unit("rstudio-server.service")
-+    customPortMachine.fail("curl -f -vvv -s http://127.0.0.1:8787")
-+    customPortMachine.succeed("curl -f -vvv -s http://127.0.0.1:8888")
++    openFirewallMachine.wait_for_unit("rstudio-server.service")
++    client.systemctl("start network-online.target")
++    client.wait_for_unit("network-online.target")
++    client.succeed("curl -f -vvv -s openFirewallMachine:8787")
    '';
  }
