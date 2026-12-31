@@ -1,10 +1,12 @@
-From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
+From: "Fernando Rodrigues" <alpha@sigmasquadron.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] xen: patch with XSA-553
-Date: Thu, 31 Dec 2026 14:04:11 +0000
-Message-ID: <609839@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] xen: patch with XSA-553
+Date: Thu, 31 Dec 2026 14:04:12 +0000
+Message-ID: <609839.patch.7ab609577689@nixpkgs.nixlore.dev>
+In-Reply-To: <609839@nixpkgs.nixlore.dev>
+References: <609839@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609839
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609839/commits/7ab60957768924720e57c8b84fee582b734d805f
 X-GitHub-Login: SigmaSquadron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,46 +16,37 @@ Content-Transfer-Encoding: 8bit
 
             x86: PV emulation may invoke NULL put-FPU hook
 
-PV guests are typically permitted to write to their page tables, with those writes being emulated by the hypervisor.  Use of Floating Point Unit (FPU, aka x87) instructions to write to page tables is supposed to be rejected.  The internal ordering of operations, unfortunately, would then result in FPU usage to nevertheless be ended by invoking the respective hook.  That hook, for PV page table emulation, is NULL, allowing the guest to have code of its own (when placed at the very start of the address space) invoked when the SMEP feature is not in use.
+PV guests are typically permitted to write to their page tables, with
+those writes being emulated by the hypervisor.  Use of Floating Point Unit
+(FPU, aka x87) instructions to write to page tables is supposed to be
+rejected.  The internal ordering of operations, unfortunately, would then
+result in FPU usage to nevertheless be ended by invoking the respective
+hook.  That hook, for PV page table emulation, is NULL, allowing the guest
+to have code of its own (when placed at the very start of the address
+space) invoked when the SMEP feature is not in use.
 
-An unprivileged guest may be able to elevate its privileges to that of the host.
+An unprivileged guest may be able to elevate its privileges to that of
+the host.
 
 https://xenbits.xen.org/xsa/advisory-553.html
 
-## Things done
-
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+Signed-off-by: Fernando Rodrigues <alpha@sigmasquadron.net>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/609839
-base-commit: 161107267ae6b84fa7333c7ad946f4b79f32c9b5
+ pkgs/by-name/xe/xen/package.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
+
+diff --git a/pkgs/by-name/xe/xen/package.nix b/pkgs/by-name/xe/xen/package.nix
+index 592106665a86..e4b0001830cf 100644
+--- a/pkgs/by-name/xe/xen/package.nix
++++ b/pkgs/by-name/xe/xen/package.nix
+@@ -256,6 +256,10 @@ stdenv.mkDerivation (finalAttrs: {
+       url = "https://xenbits.xenproject.org/xsa/xsa552/xsa552-4.22-2.patch";
+       hash = "sha256-zi4+t382n6im3D0frXCOO8+3GvvOCU7h9DCxFNm2TQQ=";
+     })
++    (fetchpatch {
++      url = "https://xenbits.xenproject.org/xsa/xsa553.patch";
++      hash = "sha256-0qq0x0ETuRJq2jxibZQSLjxDPCYQt2M+tEt1SehBJbk=";
++    })
+     (fetchpatch {
+       url = "https://xenbits.xenproject.org/xsa/xsa542-4.22.patch";
+       hash = "sha256-Qmwer2CHMlKe1SSFiyC48dpgBlhM0ViFkfWgtNITX5g=";
