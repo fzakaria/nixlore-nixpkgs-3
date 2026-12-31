@@ -1,15 +1,15 @@
-From: "lanovets" <lanovets@users.noreply.github.com>
+From: "attilaolah" <attilaolah@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] strata: init at 1.5.0
-Date: Thu, 31 Dec 2026 12:58:17 +0000
-Message-ID: <570118.c8254621805@nixpkgs.nixlore.dev>
-In-Reply-To: <570118@nixpkgs.nixlore.dev>
-References: <570118@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.fastmcp: 3.4.7 -> 3.4.18
+Date: Thu, 31 Dec 2026 12:59:58 +0000
+Message-ID: <609134.c8254657090@nixpkgs.nixlore.dev>
+In-Reply-To: <609134@nixpkgs.nixlore.dev>
+References: <609134@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570118#issuecomment-8254621805
-X-GitHub-Login: lanovets
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609134#issuecomment-8254657090
+X-GitHub-Login: attilaolah
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/lgse/strata/releases/tag/v1.6.0
+@Malix-Labs https://github.com/NixOS/nixpkgs/pull/609804
