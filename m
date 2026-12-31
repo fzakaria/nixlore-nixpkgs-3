@@ -1,42 +1,44 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.elkm1-lib: 2.2.17 -> 2.2.18
-Date: Thu, 31 Dec 2026 16:03:56 +0000
-Message-ID: <609877.patch.61a1a68096cb@nixpkgs.nixlore.dev>
-In-Reply-To: <609877@nixpkgs.nixlore.dev>
-References: <609877@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] watson: skip python metadata check
+Date: Thu, 31 Dec 2026 16:04:03 +0000
+Message-ID: <609780.c8259022201@nixpkgs.nixlore.dev>
+In-Reply-To: <609780@nixpkgs.nixlore.dev>
+References: <609780@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609877/commits/61a1a68096cbe9cc0026bdf4656d6552d5724cf6
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609780#issuecomment-8259022201
+X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/gwww/elkm1/compare/2.2.17...2.2.18
+## [`npb`](https://github.com/samestep/npb/tree/v1.3.1) · 2ae5b5bf31930a07af2f154a4c9e784c5ecc5029 → a92fc8050631061eebf8762d5e5b073cf20a3257
 
-Changelog: https://github.com/gwww/elkm1/blob/2.2.18/CHANGELOG.md
----
- pkgs/development/python-modules/elkm1-lib/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Generated using [`npb-gha`](https://github.com/iedame/npb-gha)
+```sh
+npb --no-merge -s x86_64-linux -s aarch64-linux -s aarch64-darwin --base 2ae5b5bf31930a07af2f154a4c9e784c5ecc5029 --head a92fc8050631061eebf8762d5e5b073cf20a3257
+```
+Logs: https://github.com/iedame/npb-gha/actions/runs/52992058099/attempts/1
 
-diff --git a/pkgs/development/python-modules/elkm1-lib/default.nix b/pkgs/development/python-modules/elkm1-lib/default.nix
-index 66f53d75bb68..6cce72f1b77c 100644
---- a/pkgs/development/python-modules/elkm1-lib/default.nix
-+++ b/pkgs/development/python-modules/elkm1-lib/default.nix
-@@ -10,14 +10,14 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "elkm1-lib";
--  version = "2.2.17";
-+  version = "2.2.18";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "gwww";
-     repo = "elkm1";
-     tag = finalAttrs.version;
--    hash = "sha256-bVJtQNlNZXEo6Ey5AxYWod3B8DXNyz/uOFiUuSCaOMw=";
-+    hash = "sha256-wbLbGwB/zcqwpPghS4/Rrxxh4ySIpksD9FhW1yzQuRc=";
-   };
- 
-   build-system = [ hatchling ];
+Expand this for a legend of all symbols below.
+- ✅ = successfully built
+- ❌ = failed to build
+- 🚫 = dependency failed to build
+- ❔ = couldn't try to build
+- ⏩ = failed to evaluate
+- ➖ = doesn't exist
+
+### `x86_64-linux`
+
+❌ → ✅ · 1 package
+- `watson`
+
+### `aarch64-linux`
+
+❌ → ✅ · 1 package
+- `watson`
+
+### `aarch64-darwin`
+
+❌ → ✅ · 1 package
+- `watson`
