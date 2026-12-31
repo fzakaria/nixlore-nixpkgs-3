@@ -1,22 +1,14 @@
-From: "whispersofthedawn" <whispersofthedawn@users.noreply.github.com>
+From: "sachin-sankar" <sachin-sankar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] meson: 1.12.1 -> 1.13.1
-Date: Thu, 31 Dec 2026 17:05:14 +0000
-Message-ID: <609900@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pineconemc: 11.1.2 -> 12.0.0
+Date: Thu, 31 Dec 2026 17:16:18 +0000
+Message-ID: <609903@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609900
-X-GitHub-Login: whispersofthedawn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609903
+X-GitHub-Login: sachin-sankar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261231170514.-_2-21nDdLLptnwwyhTVBmp0G8KWmgyPZIluIQ8Mj4Q@z>
-
-release notes: https://mesonbuild.com/Release-notes-for-1-13-0.html
-diff: https://github.com/mesonbuild/meson/compare/1.12.1...1.13.1
-
-we've tested builds of some basic linux desktop components on x86_64-linux, but we're planning to do much more testing in the next few days. opening this now so other folks can give thoughts or w/e.
-
-ccing darwin-core: fwict, in previous updates someone bootstrapped darwin stdenv to ensure its all still fine. any chance one of y'all would be willing to do so here? we do not have the darwin resources to do so ourselves.
 
 ## Things done
 
@@ -24,10 +16,10 @@ ccing darwin-core: fwict, in previous updates someone bootstrapped darwin stdenv
 - [x] Follows the [automation/AI policy].
 - Built on platform:
   - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] aarch64-darwin (built first in darwin stdenv)
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
 - Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
   - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
   - [ ] [Package tests] at `passthru.tests`.
   - [ ] [NixOS tests] in [nixos/tests].
@@ -53,5 +45,5 @@ ccing darwin-core: fwict, in previous updates someone bootstrapped darwin stdenv
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/609900
-base-commit: e4557c8da9f374a5b2cd5d56a9088c5c1306fe31
+GitHub: https://github.com/NixOS/nixpkgs/pull/609903
+base-commit: 8e740ef66389c2829d126ea9c50c68fe3c9c6b22
