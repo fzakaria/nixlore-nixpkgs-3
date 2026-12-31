@@ -1,19 +1,19 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "squarepear" <squarepear@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.prometheus-client: 0.25.0 -> 0.27.0
-Date: Thu, 31 Dec 2026 02:25:16 +0000
-Message-ID: <609309.c8241776542@nixpkgs.nixlore.dev>
-In-Reply-To: <609309@nixpkgs.nixlore.dev>
-References: <609309@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gdscript-formatter: fix tests
+Date: Thu, 31 Dec 2026 02:26:12 +0000
+Message-ID: <608583.r6569291611@nixpkgs.nixlore.dev>
+In-Reply-To: <608583@nixpkgs.nixlore.dev>
+References: <608583@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609309#issuecomment-8241776542
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608583#pullrequestreview-6569291611
+X-GitHub-Login: squarepear
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This breaks
+Approved.
 
-* [ ] fritz-exporter @nycodeghg
-* [ ] prometheus-borgmatic-exporter @flandweber @weriomat 
-* [ ] python3Packages.django-rq @mweinelt
+Fixes the test for me and seems reasonable to add while waiting for https://github.com/GDQuest/GDScript-formatter/pull/388 to get merged and released. We just need to make sure the patch gets removed once that is the case!
+
+Reviewed-by: squarepear <squarepear@users.noreply.github.com>
