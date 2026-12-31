@@ -1,39 +1,36 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] humanbound: 2.18.0 -> 2.19.0
-Date: Thu, 31 Dec 2026 01:16:51 +0000
-Message-ID: <609666.patch.95176beb8cd7@nixpkgs.nixlore.dev>
-In-Reply-To: <609666@nixpkgs.nixlore.dev>
-References: <609666@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ao3downloader: 2026.7.0 -> 2026.12.0
+Date: Thu, 31 Dec 2026 01:17:00 +0000
+Message-ID: <609645.c8240354077@nixpkgs.nixlore.dev>
+In-Reply-To: <609645@nixpkgs.nixlore.dev>
+References: <609645@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609666/commits/95176beb8cd70caec7ed24f4db10ded863c37749
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609645#issuecomment-8240354077
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/humanbound/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/humanbound/default.nix b/pkgs/development/python-modules/humanbound/default.nix
-index dc86750eb964..0421f90ebc62 100644
---- a/pkgs/development/python-modules/humanbound/default.nix
-+++ b/pkgs/development/python-modules/humanbound/default.nix
-@@ -36,14 +36,14 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "humanbound";
--  version = "2.18.0";
-+  version = "2.19.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "humanbound";
-     repo = "humanbound";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-wtDWlUuSprQYY0QLlhOFrG3xWkgxrfJykw2kZ5VZxZ4=";
-+    hash = "sha256-TX9xMsKTM1QJLB9kCcZO0H6a8mmOvgpPoErihdakWIQ=";
-   };
- 
-   build-system = [ setuptools ];
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`f30609a`](https://github.com/Defelo/nixpkgs-review-gha/commit/f30609a21623c2f1c38db22c75e1982bf927f2fd))
+
+Command: `nixpkgs-review pr 609645`
+Commit: [`f18d982db5a798411c865eb4a1e9fc6559a15727`](https://github.com/NixOS/nixpkgs/commit/f18d982db5a798411c865eb4a1e9fc6559a15727) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/f18d982db5a798411c865eb4a1e9fc6559a15727..pull/609645/head))
+Merge: [`6d676cf5001dfe5275d9a9a1c13654e53f325b83`](https://github.com/NixOS/nixpkgs/commit/6d676cf5001dfe5275d9a9a1c13654e53f325b83)
+
+Triggered by @keenanweaver (37268985)
+Logs: https://github.com/keenanweaver/nixpkgs-review-gha/actions/runs/52877000008/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: 1 package built:
+
+- ao3downloader
+
+---
+### `aarch64-linux`
+:white_check_mark: 1 package built:
+
+- ao3downloader
