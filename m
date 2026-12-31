@@ -1,20 +1,19 @@
-From: "tomfitzhenry" <tomfitzhenry@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jazzy: 0.15.3 -> 0.15.5
-Date: Thu, 31 Dec 2026 01:28:35 +0000
-Message-ID: <602650.r6568804137@nixpkgs.nixlore.dev>
-In-Reply-To: <602650@nixpkgs.nixlore.dev>
-References: <602650@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] release.nix: restore devenv and cachix as channel blockers
+Date: Thu, 31 Dec 2026 01:28:48 +0000
+Message-ID: <609195.c8240607541@nixpkgs.nixlore.dev>
+In-Reply-To: <609195@nixpkgs.nixlore.dev>
+References: <609195@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602650#pullrequestreview-6568804137
-X-GitHub-Login: tomfitzhenry
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609195#issuecomment-8240607541
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+IMO, cachix and devenv were excluded because they don't represent core components of NixOS/Nixpkgs, and I believe they should remain excluded.
 
-LGTM, but:
+Moreover, the list of channel blockers should be restricted to jobs whose failure threatens the basic functionality and usability of the channel. Popularity or importance to a particular subset of users is not enough to justify blocking channel advancement for everyone.
 
-* per [CONTRIBUTING.md#transparency](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#transparency), the `Assisted-by:` trailer needs to include the tool name and model name.
-* "Changelog: https://github.com/realm/jazzy/releases/tag/0.15.5" in the PR description 404s.
+Furthermore, Hydra's tested set should not be abused as a notification mechanism. Its purpose is to gate channel advancement based on the health of critical components, not to ensure that every package maintainer gets notified whenever their package breaks. That responsibility belongs to dedicated monitoring and notification mechanisms.
