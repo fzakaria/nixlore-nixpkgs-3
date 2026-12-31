@@ -1,74 +1,59 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "nokazn" <nokazn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.triton: cleanup
-Date: Mon, 28 Dec 2026 16:31:08 +0000
-Message-ID: <608562.patch.46a19f3e6869@nixpkgs.nixlore.dev>
-In-Reply-To: <608562@nixpkgs.nixlore.dev>
-References: <608562@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] proto: 0.64.0 -> 0.65.3
+Date: Thu, 31 Dec 2026 10:59:21 +0000
+Message-ID: <609779@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608562/commits/46a19f3e6869f8d844400731064396701385677b
-X-GitHub-Login: ConnorBaker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609779
+X-GitHub-Login: nokazn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261231105921.Qijn6AyP4iuBFsu3an9xmp6V-_MHMJlPKxcBQVuC6Cs@z>
+
+Supersedes #608809.
+
+The owner's name of the upstream proto repository has changed in v0.65.3, so this PR includes some fields updates.
+Auto PR #608809 built successfully, but commands like `proto install node` doesn't work.
+
+I have used claude opus 5.6 for investigation and verification of this PR.
+
+Changelog: https://github.com/titon/proto/releases/tag/v0.65.3
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
- .../python-modules/triton/default.nix         | 30 +++++++++----------
- 1 file changed, 14 insertions(+), 16 deletions(-)
-
-diff --git a/pkgs/development/python-modules/triton/default.nix b/pkgs/development/python-modules/triton/default.nix
-index 5ca230d08995..c34806f9c895 100644
---- a/pkgs/development/python-modules/triton/default.nix
-+++ b/pkgs/development/python-modules/triton/default.nix
-@@ -86,21 +86,12 @@ buildPythonPackage.override { stdenv = effectiveStdenv; } (finalAttrs: {
-   ];
- 
-   postPatch =
--    # Allow CMake 4
--    # Upstream issue: https://github.com/triton-lang/triton/issues/8245
--    ''
--      substituteInPlace pyproject.toml \
--        --replace-fail "cmake>=3.20,<4.0" "cmake>=3.20"
--    ''
--    # Upstream pins nanobind to an exact version
--    + ''
--      substituteInPlace pyproject.toml \
--        --replace-fail '"nanobind==2.10.2"' '"nanobind"'
--    ''
-     # Avoid downloading dependencies remove any downloads
--    + ''
-+    ''
-       substituteInPlace setup.py \
--        --replace-fail 'yield ("triton.profiler", "third_party/proton/proton")' 'pass'
-+        --replace-fail \
-+          'yield ("triton.profiler", "third_party/proton/proton")' \
-+          'pass'
-     ''
-     # `is_git_repo` shells out to `git`, which is absent from the sandbox, and only
-     # handles `CalledProcessError`. Upstream already tolerates a missing `git` at the
-@@ -158,15 +149,22 @@ buildPythonPackage.override { stdenv = effectiveStdenv; } (finalAttrs: {
-           '"${lib.getLib cudaPackages.libcublas}/lib/libcublas.so"'
-     '';
- 
-+  pythonRelaxBuildSystem = [
-+    # Allow CMake 4
-+    # Upstream issue: https://github.com/triton-lang/triton/issues/8245
-+    "cmake"
-+
-+    # Upstream pins nanobind to an exact version
-+    "nanobind"
-+  ];
-   build-system = [
-+    cmake
-     nanobind
-+    ninja
-     setuptools
-   ];
- 
-   nativeBuildInputs = [
--    cmake
--    ninja
--
-     # Note for future:
-     # These *probably* should go in depsTargetTarget
-     # ...but we cannot test cross right now anyway
+GitHub: https://github.com/NixOS/nixpkgs/pull/609779
+base-commit: 2ae5b5bf31930a07af2f154a4c9e784c5ecc5029
