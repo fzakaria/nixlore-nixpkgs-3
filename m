@@ -1,65 +1,36 @@
-From: "Dmitry Alekhine" <dmfr2021y@gmail.com>
+From: "ninelore" <ninelore@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] grokmirror: init at 2.0.12
-Date: Thu, 31 Dec 2026 01:03:10 +0000
-Message-ID: <609662.patch.7164af50a138@nixpkgs.nixlore.dev>
-In-Reply-To: <609662@nixpkgs.nixlore.dev>
-References: <609662@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] release.nix: restore devenv and cachix as channel blockers
+Date: Thu, 31 Dec 2026 01:46:02 +0000
+Message-ID: <609195.c8240988076@nixpkgs.nixlore.dev>
+In-Reply-To: <609195@nixpkgs.nixlore.dev>
+References: <609195@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609662/commits/7164af50a13891ab076c930b79b2ef20f9d602f4
-X-GitHub-Login: dmfrpro
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609195#issuecomment-8240988076
+X-GitHub-Login: ninelore
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Dmitry Alekhine <dmfr2021y@gmail.com>
----
- pkgs/by-name/gr/grokmirror/package.nix | 39 ++++++++++++++++++++++++++
- 1 file changed, 39 insertions(+)
- create mode 100644 pkgs/by-name/gr/grokmirror/package.nix
+> > As far as i can see, feedback was given and addressed.
+> > 
+> 
+> sorry, where? you can't just say this with no citation.
 
-diff --git a/pkgs/by-name/gr/grokmirror/package.nix b/pkgs/by-name/gr/grokmirror/package.nix
-new file mode 100644
-index 000000000000..fbc20e50bdf0
---- /dev/null
-+++ b/pkgs/by-name/gr/grokmirror/package.nix
-@@ -0,0 +1,39 @@
-+{
-+  lib,
-+  python3Packages,
-+  fetchFromGitHub,
-+  git,
-+}:
-+
-+python3Packages.buildPythonPackage (finalAttrs: {
-+  pname = "grokmirror";
-+  version = "2.0.12";
-+  format = "setuptools";
-+
-+  src = fetchFromGitHub {
-+    owner = "mricon";
-+    repo = "grokmirror";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-4UwVcE5IYUmAkgbLTFg5Rw5yZUZWkok3iw7LO8pplV4=";
-+  };
-+
-+  postPatch = ''
-+    substituteInPlace grokmirror/__init__.py \
-+      --replace-fail "GITBIN = '/usr/bin/git'" "GITBIN = '${lib.getExe git}'"
-+  '';
-+
-+  propagatedBuildInputs = with python3Packages; [
-+    packaging
-+    requests
-+  ];
-+
-+  meta = {
-+    homepage = "https://github.com/mricon/grokmirror";
-+    description = "Framework to smartly mirror git repositories";
-+    license = lib.licenses.gpl3Only;
-+    maintainers = with lib.maintainers; [
-+      dmfrpro
-+      maxmosk
-+    ];
-+  };
-+})
+please cite what feedback that was not taken. The PR might have been merged fast, however nonetheless nobody can read minds.
+
+> Sure, how do you ensure that these selections are anything other than fully arbitrary? `devenv` has pretty significant market capture. It's spreading `nix` to communities that would otherwise never bother to use it due to excessive complexity. This is less about whatever justification you have for including some other packages and more about why it felt reasonable to arbitrarily ship a quiet, breaking change to drop `devenv`, as a part of what is a supposedly stable release?
+> (...)
+> please link to those reasons? why weren't they in the *original* PR? perhaps I'm especially stupid, but they are *not* immediately evident to me here, as an avid user. perhaps you can consider me one of your "average" users that you should try to target while preparing something like a stable NixOS release.
+
+i dont know where u pull arbitrary from, but that very PR adds short reasons why exact the choices arent arbitrary.
+
+At the time unstable saw extended periods of blocking due to channel blocks that had no benefit. That cleanup was ovedue.
+
+Again: Delaying security fixes, like for browsers, that might be under active exploitation because some half popular tool doesnt build is reckless and stupid. Channel blockers are for ensuring basic functionality of core components.
+
+> That's lovely. does `nix-community` still use cachix? because as far as I'm aware, they (and most other organizations I'm aware of) still do.
+
+Whatever nix-community is using is of no concern, and special treatment just to appease a business relation or a business is certainly a no go. 
+
+If we would channel block for every "valuable utility" or "market capture" we'd see a channel bump every other Chrismas, if at all.
