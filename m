@@ -1,35 +1,33 @@
-From: "timokau" <timokau@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] watson: skip python metadata check
-Date: Thu, 31 Dec 2026 11:04:39 +0000
-Message-ID: <609780@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] md-tui: 0.13.1 -> 0.13.2
+Date: Thu, 31 Dec 2026 11:32:54 +0000
+Message-ID: <609791@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609780
-X-GitHub-Login: timokau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609791
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261231110439.f8miZH_NQBbmWFKOYglYYASdgUxSi_0Nmepyfz-6HGg@z>
+Message-ID: <20261231113254.SYy8tQWdK1q_5aOc2CFs2FAnF5qwX5RtwYPHLKk-hwY@z>
 
-watson currently fails its build due to the new metadata check because the upstream project is called td-watson. We could either change the pname or disable the check. As watson is the more common name, we follow [precedent](https://github.com/NixOS/nixpkgs/pull/608207) of ranger and disable the check.
 
-PR prepared with Claude Code (Opus 5.5).
-```
-Running phase: pythonMetadataCheckPhase
-Executing pythonMetadataCheckPhase
-No package metadata was found for watson
-```
+Diff: https://github.com/henriklovhaug/md-tui/compare/v0.13.1...v0.13.2
+Changelog: https://github.com/henriklovhaug/md-tui/blob/refs/tags/v0.13.2/CHANGELOG.md
+
+cc @0x61nas
+
 ## Things done
 
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
 - Built on platform:
   - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
+  - [x] aarch64-linux
+  - [x] aarch64-darwin
 - Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
   - [ ] [Package tests] at `passthru.tests`.
   - [ ] [NixOS tests] in [nixos/tests].
   - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
@@ -54,5 +52,5 @@ No package metadata was found for watson
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/609780
-base-commit: 2ae5b5bf31930a07af2f154a4c9e784c5ecc5029
+GitHub: https://github.com/NixOS/nixpkgs/pull/609791
+base-commit: 9f258fae50d700e639d87b8de79620b47908bfba
