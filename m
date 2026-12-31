@@ -1,23 +1,18 @@
-From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
+From: "arianvp" <arianvp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/45] systemd: set udev /dev/kvm default mode to 0660
-Date: Thu, 31 Dec 2026 11:07:08 +0000
-Message-ID: <550583.r6573426589@nixpkgs.nixlore.dev>
-In-Reply-To: <550583@nixpkgs.nixlore.dev>
-References: <550583@nixpkgs.nixlore.dev>
+Subject: Re: Support of Cyber Resilience Act
+Date: Thu, 31 Dec 2026 11:09:29 +0000
+Message-ID: <472828.c8252287990@nixpkgs.nixlore.dev>
+In-Reply-To: <472828@nixpkgs.nixlore.dev>
+References: <472828@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550583#pullrequestreview-6573426589
-X-GitHub-Login: nixpkgs-branch-check
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/472828#issuecomment-8252287990
+X-GitHub-Login: arianvp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261231110708.26lgPKKX9YMO8dLWtMNWSpo_MNbyURhT5Po5sedwDno@z>
+Message-ID: <20261231110929.zPkk-GZ9GB84s59EZD5J1MjIzn0GD5ttg_L4wCGc5io@z>
 
-The PR's base branch is set to `staging`, but 84 commits from the `master` branch are included. Make sure you know the [right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions), then:
-- If the changes should go to the `master` branch, [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request).
-- If the changes should go to the `staging` branch, rebase your PR onto the correct merge-base:
-  ```bash
-  # git rebase --onto $(git merge-base upstream/staging HEAD) $(git merge-base upstream/master HEAD)
-  git rebase --onto e61c8c574e1615115e0cbe799afceb9fec7f468b 0c150265f7848558ee51d075959286b667547aca
-  git push --force-with-lease
-  ```
+I feel like all of this is trivial in nixpkgs though? No need to keep derivations. They’re an impl detail and can be reproducibly recomputed from a nixpkgs checkout. A nixpkgs checkout is a complete and accurate record of how you would build a piece of software by construction.
+
+I don’t think you need to keep raw drvs around to have an accurate record. Just your flake.lock files (which are already conveniently in git)
