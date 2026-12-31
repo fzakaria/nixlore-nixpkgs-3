@@ -1,51 +1,54 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.bacpypes3: 0.2.0 -> 0.2.2
-Date: Thu, 31 Dec 2026 16:13:55 +0000
-Message-ID: <609885@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.bacpypes3: 0.2.0 -> 0.2.2
+Date: Thu, 31 Dec 2026 16:13:56 +0000
+Message-ID: <609885.patch.b94635b1271a@nixpkgs.nixlore.dev>
+In-Reply-To: <609885@nixpkgs.nixlore.dev>
+References: <609885@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609885
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609885/commits/b94635b1271aa0d4d46fae9f447f4efeb6287225
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Changelog: https://github.com/JoelBender/bacpypes3/releases/tag/v0.2.2
-
-## Things done
-
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/609885
-base-commit: 810229776536b5c4b0d5582da067b8a96178049e
+ pkgs/development/python-modules/bacpypes3/default.nix | 11 +++++++++--
+ 1 file changed, 9 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/bacpypes3/default.nix b/pkgs/development/python-modules/bacpypes3/default.nix
+index 39aba0e9dd35..0a36e1837f5e 100644
+--- a/pkgs/development/python-modules/bacpypes3/default.nix
++++ b/pkgs/development/python-modules/bacpypes3/default.nix
+@@ -18,14 +18,14 @@
+ 
+ buildPythonPackage (finalAttrs: {
+   pname = "bacpypes3";
+-  version = "0.2.0";
++  version = "0.2.2";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "JoelBender";
+     repo = "bacpypes3";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-Abh/d1X04ujhZ014A03pYk8yez/Rs50w64ULqnX78VE=";
++    hash = "sha256-F1PnJk5XtoHXeh5aKqTFdtEubUhJptUIun70c2tFWtw=";
+   };
+ 
+   build-system = [ hatchling ];
+@@ -52,6 +52,13 @@ buildPythonPackage (finalAttrs: {
+ 
+   pythonImportsCheck = [ "bacpypes3" ];
+ 
++  disabledTests = [
++    # Tests require WS connection
++    "test_object_type_errors"
++    "test_rejected_certificate_raises_tls_alert"
++    "test_rejected_certificate_in_ready"
++  ];
++
+   passthru.updateScript = nix-update-script { };
+ 
+   meta = {
