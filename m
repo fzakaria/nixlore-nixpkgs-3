@@ -1,35 +1,16 @@
-From: "Evan Porter" <evanwporter@gmail.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] musl: add patch for OVE-20261229-0001
-Date: Thu, 31 Dec 2026 04:00:00 +0000
-Message-ID: <609704.patch.cd9cedc89b1b@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] musl: add patch for CVE-2026-107891 & OVE-20261229-0001
+Date: Thu, 31 Dec 2026 04:24:17 +0000
+Message-ID: <609704.closed.1798691057@nixpkgs.nixlore.dev>
 In-Reply-To: <609704@nixpkgs.nixlore.dev>
 References: <609704@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609704/commits/cd9cedc89b1bd3f47f486945723cfe8a08246e23
-X-GitHub-Login: evanwporter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609704
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261231042417.KXQ20InaSEjg4WmrXz62w0gHbO3UISH0rOjnMvKV_Pw@z>
 
-https://www.openwall.com/lists/musl/2026/12/30/1
----
- pkgs/by-name/mu/musl/package.nix | 5 +++++
- 1 file changed, 5 insertions(+)
-
-diff --git a/pkgs/by-name/mu/musl/package.nix b/pkgs/by-name/mu/musl/package.nix
-index b6a43c61b5ee..4825ee2bf0aa 100644
---- a/pkgs/by-name/mu/musl/package.nix
-+++ b/pkgs/by-name/mu/musl/package.nix
-@@ -104,6 +104,11 @@ stdenv.mkDerivation (finalAttrs: {
-       url = "https://www.openwall.com/lists/musl/2026/12/29/1/1";
-       hash = "sha256-R+tlrRn7R5kbq9GFuIXOLH2qvvetnTx9R4nF3nFTl/0=";
-     })
-+    (fetchurl {
-+      name = "OVE-20261229-0001.patch";
-+      url = "https://www.openwall.com/lists/musl/2026/12/30/1/1";
-+      hash = "sha256-9EvT/Z/NRl3ZBytKZi0ZAdmjJcAqqB240VMtI5bDsgQ=";
-+    })
-   ];
- 
-   env = {
+Closed without merging.
