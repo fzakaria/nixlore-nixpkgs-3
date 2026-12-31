@@ -1,18 +1,18 @@
 From: "Andrew Prokhorenkov" <andrew.prokhorenkov@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/9] codex: 0.174.0 -> 0.175.0
-Date: Thu, 31 Dec 2026 21:20:38 +0000
-Message-ID: <609962.patch.61b548c4d6d3@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/9] codex: 0.175.0 -> 0.177.4
+Date: Thu, 31 Dec 2026 21:20:39 +0000
+Message-ID: <609962.patch.cabe1419fec4@nixpkgs.nixlore.dev>
 In-Reply-To: <609962@nixpkgs.nixlore.dev>
 References: <609962@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609962/commits/61b548c4d6d31e18fa8bb65ebc7498974f37defd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609962/commits/cabe1419fec4167953591ff54686aa6b3a2603f4
 X-GitHub-Login: Sha1rholder
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 47f7a02cae20f768a28b93d03956191bf306b430)
+(cherry picked from commit f703eb9ad19fcbb93e8f4df754e84fd6f33a70be)
 
 Assisted-by: openai codex gpt-6.3-astra
 ---
@@ -20,32 +20,32 @@ Assisted-by: openai codex gpt-6.3-astra
  1 file changed, 4 insertions(+), 4 deletions(-)
 
 diff --git a/pkgs/by-name/co/codex/package.nix b/pkgs/by-name/co/codex/package.nix
-index 0e5d7d2a9393..2928f54b0747 100644
+index 2928f54b0747..58839f889dc3 100644
 --- a/pkgs/by-name/co/codex/package.nix
 +++ b/pkgs/by-name/co/codex/package.nix
 @@ -72,21 +72,21 @@ let
  in
  rustPlatform.buildRustPackage (finalAttrs: {
    pname = "codex";
--  version = "0.174.0";
-+  version = "0.175.0";
+-  version = "0.175.0";
++  version = "0.177.4";
  
    src = fetchFromGitHub {
      owner = "openai";
      repo = "codex";
      rev = finalAttrs.buildCommit;
--    hash = "sha256-JkvW9yFohZqonbZNXoyEdsf7Sg1fEH7s1EmZZTN+l90=";
-+    hash = "sha256-LKMtupZo+jW1wm+xZQYoWH6YUeEil71sVrdVUQDe1fo=";
+-    hash = "sha256-LKMtupZo+jW1wm+xZQYoWH6YUeEil71sVrdVUQDe1fo=";
++    hash = "sha256-KPYgvk+sJ68urq3E+J/HlvAhv18s21kSCJ0f+z62ABA=";
    };
  
    # Matching client/helper stamps; build_id() requires a full commit SHA.
--  buildCommit = "2d42293d1d32079068f1e4ed8aa70fdbf146ec01";
-+  buildCommit = "e238de1bcd1053af0d24da373a37391f5dd4df63";
+-  buildCommit = "e238de1bcd1053af0d24da373a37391f5dd4df63";
++  buildCommit = "50c90d2e9294930c2a5ee77eb106498f1e2a096e";
  
    sourceRoot = "${finalAttrs.src.name}/codex-rs";
  
--  cargoHash = "sha256-5xsIONz9mIts27e/116pwa2e+zsQnvFSW6zQsFcJYwk=";
-+  cargoHash = "sha256-djG9FMcOASdj817K+L/IXQdiMhFHh0NJZaE/TrnmnjU=";
+-  cargoHash = "sha256-djG9FMcOASdj817K+L/IXQdiMhFHh0NJZaE/TrnmnjU=";
++  cargoHash = "sha256-VhI0Y14sF+WoMW8TF6tJe1/Km1qcJ0P582tU1Z3zsqs=";
    # Disable bundled Opus so OPUS_LIB_DIR selects nixpkgs' libopus.
    cargoDeps =
      (rustPlatform.fetchCargoVendor {
