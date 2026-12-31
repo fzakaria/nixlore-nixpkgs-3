@@ -1,31 +1,44 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "Skye Soss" <skye@soss.website>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 000/100] staging-next 2026-12-31
-Date: Thu, 31 Dec 2026 11:24:18 +0000
-Message-ID: <609787@nixpkgs.nixlore.dev>
+Subject: [PATCH 001/100] nixos/networkd: assert systemd build options
+Date: Thu, 31 Dec 2026 11:24:19 +0000
+Message-ID: <609787.patch.19a17b787185@nixpkgs.nixlore.dev>
+In-Reply-To: <609787@nixpkgs.nixlore.dev>
+References: <609787@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609787
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609787/commits/19a17b78718544e09888d93cdbd5623feb992f77
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261231112418.boL8vyLnilnPkoG-fLefNwUscBblfJddueswHBL6pLQ@z>
-
-##### Helpful links
-
-- workflow docs: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#staging
-- important jobs:
-  https://hydra.nixos.org/job/nixpkgs/staging-next/tested#tabs-constituents
-  https://hydra.nixos.org/job/nixos/staging-next-small/tested
-- jobsets:
-  https://hydra.nixos.org/jobset/nixpkgs/staging-next
-  https://hydra.nixos.org/jobset/nixos/staging-next-small
-- nix-review reports: https://malob.github.io/nix-review-tools-reports/
-- previous staging-next: https://github.com/NixOS/nixpkgs/pull/601400
-
-##### Important breakages
-_nothing so far :-)_
+Message-ID: <20261231112419.4q1XTttKjTQHSp4w1Yaa9_OnQ1AWpN3bUg0S_e58Aiw@z>
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/609787
-base-commit: 8f8c863f709180757a5eb84a0eb7cbdcc75abe22
+ nixos/modules/system/boot/networkd.nix | 14 ++++++++++++++
+ 1 file changed, 14 insertions(+)
+
+diff --git a/nixos/modules/system/boot/networkd.nix b/nixos/modules/system/boot/networkd.nix
+index e3cedb7bb2ed..00c1706c88b4 100644
+--- a/nixos/modules/system/boot/networkd.nix
++++ b/nixos/modules/system/boot/networkd.nix
+@@ -4358,6 +4358,20 @@ in
+   };
+ 
+   config = mkMerge [
++    {
++      assertions = [
++        {
++          assertion = config.systemd.network.enable -> config.systemd.package.withNetworkd;
++          message = "systemd.network.enable requires systemd.package to be built with withNetworkd.";
++        }
++        {
++          assertion =
++            config.boot.initrd.enable && config.boot.initrd.systemd.network.enable
++            -> config.boot.initrd.systemd.package.withNetworkd;
++          message = "boot.initrd.systemd.network.enable requires config.boot.initrd.systemd.package to be built with withNetworkd.";
++        }
++      ];
++    }
+     stage2Config
+     (mkIf config.boot.initrd.enable {
+       boot.initrd = stage1Config;
