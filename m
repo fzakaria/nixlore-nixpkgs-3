@@ -1,17 +1,32 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "otavio" <otavio@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rpm-ostree: 2026.1 -> 2026.3
-Date: Thu, 31 Dec 2026 09:10:11 +0000
-Message-ID: <529645.r6572406027@nixpkgs.nixlore.dev>
-In-Reply-To: <529645@nixpkgs.nixlore.dev>
-References: <529645@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.oelint-parser: 8.14.1 -> 8.15.0
+Date: Thu, 31 Dec 2026 09:10:15 +0000
+Message-ID: <609746.c8249717188@nixpkgs.nixlore.dev>
+In-Reply-To: <609746@nixpkgs.nixlore.dev>
+References: <609746@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529645#pullrequestreview-6572406027
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609746#issuecomment-8249717188
+X-GitHub-Login: otavio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Reviewed-by: kirillrdy <kirillrdy@users.noreply.github.com>
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 609746`
+Commit: `e4974639b182e5b8006fe7e709f633ed3fc8aba1`
+
+---
+### `x86_64-linux`
+
+  ✅ 6 packages built:
+
+- python314Packages.oelint-parser
+- python314Packages.oelint-data
+- oelint-adv
+- bitbake-language-server
+- python315Packages.oelint-parser
+- python315Packages.oelint-data
