@@ -1,39 +1,53 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.perplexityai: 0.51.1 -> 0.52.0
-Date: Thu, 31 Dec 2026 20:29:23 +0000
-Message-ID: <609939.patch.6dc3e3d64a0a@nixpkgs.nixlore.dev>
-In-Reply-To: <609939@nixpkgs.nixlore.dev>
-References: <609939@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] riffdiff: 3.7.0 -> 3.7.1
+Date: Thu, 31 Dec 2026 20:29:40 +0000
+Message-ID: <609940@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609939/commits/6dc3e3d64a0ac91654120e07b1390fb9fd8f2c6a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609940
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/perplexityai/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Diff: https://github.com/walles/riff/compare/3.7.0...3.7.1
 
-diff --git a/pkgs/development/python-modules/perplexityai/default.nix b/pkgs/development/python-modules/perplexityai/default.nix
-index 7937c592d957..314a40e34007 100644
---- a/pkgs/development/python-modules/perplexityai/default.nix
-+++ b/pkgs/development/python-modules/perplexityai/default.nix
-@@ -25,14 +25,14 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "perplexityai";
--  version = "0.51.1";
-+  version = "0.52.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "perplexityai";
-     repo = "perplexity-py";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-YXHgBrE0q3korYTq/VSc/j0SFAHsXA3PgxCmEj9RBQo=";
-+    hash = "sha256-8vDToeCjVOubREdmK5BuSH4OPEkcCdevA5SAzk3T0gw=";
-   };
- 
-   # The license classifier conflicts with the SPDX license expression
+Changelog: https://github.com/walles/riff/releases/tag/3.7.1
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [x] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/609940
+base-commit: 419009484c023e1657ceedd51660bd038daa9aef
