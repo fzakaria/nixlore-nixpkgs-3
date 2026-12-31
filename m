@@ -1,27 +1,30 @@
-From: "connor-grady" <connor-grady@users.noreply.github.com>
+From: "unode" <unode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] unpackerr: 0.16.1 -> 1.1.1, nixos/unpackerr: configure via environment variables
-Date: Thu, 31 Dec 2026 18:27:16 +0000
-Message-ID: <581672.rc5111722359@nixpkgs.nixlore.dev>
-In-Reply-To: <581672.rc5110044073@nixpkgs.nixlore.dev>
-References: <581672@nixpkgs.nixlore.dev> <581672.rc5110044073@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] raxml: Add Darwin and introduce AVX and AVX2 builds
+Date: Thu, 31 Dec 2026 18:27:48 +0000
+Message-ID: <504364.rc5111725710@nixpkgs.nixlore.dev>
+In-Reply-To: <504364.rc5080490755@nixpkgs.nixlore.dev>
+References: <504364@nixpkgs.nixlore.dev> <504364.rc5080490755@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581672#discussion_r5111722359
-X-GitHub-Login: connor-grady
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504364#discussion_r5111725710
+X-GitHub-Login: unode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/un/unpackerr/package.nix b/pkgs/by-name/un/unpackerr/package.nix
-> @@ -29,12 +39,47 @@ buildGo127Module (finalAttrs: {
+> diff --git a/pkgs/by-name/ra/raxml/package.nix b/pkgs/by-name/ra/raxml/package.nix
+> @@ -19,38 +23,40 @@ stdenv.mkDerivation (finalAttrs: {
 > [...]
-> +    in
-> +    [ "-skip=^${lib.join "$|^" skippedTests}$" ];
-> +
->    doInstallCheck = true;
->    nativeInstallCheckInputs = [ versionCheckHook ];
->  
->    passthru = {
-> +    frontend = buildNpmPackage {
+> -    maintainers = [ lib.maintainers.unode ];
+> +    maintainers = with lib.maintainers; [
+> +      unode
+> +    ];
+>      platforms = [
+> -      "i686-linux"
+>        "x86_64-linux"
+> +      "x86_64-darwin"
 
-I'm not 100%, but I think you would get conflicts like `npmBuildHook` and `buildGoModule` each trying to set `buildPhase` independently. It's also nice right now that the frontend `checkPhase` is isolated from Go completely, and backend-only updates don't force a frontend rebuild too.
+@eveeifyeve could you confirm if `lib.platforms.darwin` adds `aarch64` as a target?
+
+As mentioned above, I don't think `raxml` supports anything but `x86_64`.
+This will likely cause failures if the build system tries to include anything beyond this arch.
