@@ -1,67 +1,29 @@
-From: "irduke" <irduke@users.noreply.github.com>
+From: "Moraxyc" <Moraxyc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] libpisp: fix path to default config
-Date: Fri, 01 Jan 2027 21:48:42 +0000
-Message-ID: <610314@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] grub2: fix cross-musl build and avoid leaking build bash
+Date: Fri, 01 Jan 2027 21:51:50 +0000
+Message-ID: <593013.rc5119090656@nixpkgs.nixlore.dev>
+In-Reply-To: <593013.rc5117634632@nixpkgs.nixlore.dev>
+References: <593013@nixpkgs.nixlore.dev> <593013.rc5117634632@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610314
-X-GitHub-Login: irduke
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593013#discussion_r5119090656
+X-GitHub-Login: Moraxyc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20270101214842.jOvbyRNLDT0sNCj9UFjsPbg-qObkycX9WK09q5wYFiw@z>
+Message-ID: <20270101215150.d9EyvHklRuyw1THH0cIj2xDIB0v96EvYoHs6V96aEvM@z>
 
-## Description
-Raspberry Pi 5 has an image processor chip and `libcamera` uses `libpisp` to set it up. Currently, it fails to find a default settings file when built with nix.
-```
-BE: Could not find config json file: /nix/store/0326qjiw1g9cyb1zdkp8yk0m2qzwyf42-libpisp-1.7.0/lib/libpisp/backend/backend_default_config.json
-```
-`libpisp` thinks it’s in a build folder because `RUNPATH` is not removed by nix.
+> diff --git a/pkgs/by-name/gr/grub2/package.nix b/pkgs/by-name/gr/grub2/package.nix
+> @@ -326,6 +328,9 @@ stdenv.mkDerivation rec {
+>  
+>      patchShebangs $out/lib/grub/*/modinfo.sh
+>      sed -i $out/lib/grub/*/modinfo.sh -e "/grub_target_cppflags=/ s|'.*'|' '|"
+> +  ''
+> +  + lib.optionalString (!lib.systems.equals stdenv.buildPlatform stdenv.hostPlatform) ''
+> +    sed -i "1s|^#!.*|#!${runtimeShell}|" $out/lib/grub/*/modinfo.sh
 
-https://github.com/raspberrypi/libpisp/blob/v1.7.0/src/libpisp/backend/backend_default_config.cpp#L36-L50
+I originally put the `sed` in `postInstall` because I saw the existing `patchShebangs $out/lib/grub/*/modinfo.sh` there and just added it right below without checking how `modinfo.sh` was generated.
 
-This patch makes `is_installed` return true even with a RUNPATH set. `libpisp` then correctly finds `backend_default_config.json`.
+Checking the source now, I missed that `grub-core/modinfo.sh.in` uses `#!@BUILD_SHEBANG@` directly, and that the existing `patchShebangs` call was already a no-op (`modinfo.sh` is installed as non-executable `platform_DATA`, and `BUILD_SHEBANG` already expands to a `/nix/store` path). You're also right about `BUILD_SHEBANG` itself: it's used by `genmod.sh.in`, `gensyminfo.sh.in`, and the tests, so changing it globally would break cross builds.
 
-Related: #429288. This approach causes Boost to fail to load without a `RUNPATH`.
-
-## Testing
-
-Tested on a Raspberry Pi 5 with an IMX708 ribbon camera, running NixOS 26.11. The camera now successfully initializes.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/610314
-base-commit: 32ff6f4fcfe46b0c106e38681f18b147394f7376
+Thanks for catching this! I'll move the substitution into `postPatch` and remove the redundant `patchShebangs` line.
