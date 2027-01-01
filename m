@@ -1,34 +1,50 @@
-From: "naderhaj" <naderhaj@users.noreply.github.com>
+From: "DerDennisOP" <DerDennisOP@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ice-bar: disable automatic update checks by default
-Date: Tue, 29 Dec 2026 14:34:41 +0000
-Message-ID: <608196.r6546392814@nixpkgs.nixlore.dev>
-In-Reply-To: <608196@nixpkgs.nixlore.dev>
-References: <608196@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [26.11] gradient: skip tests broken by libgit2 1.9.8
+Date: Fri, 01 Jan 2027 09:51:55 +0000
+Message-ID: <610097@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608196#pullrequestreview-6546392814
-X-GitHub-Login: naderhaj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610097
+X-GitHub-Login: DerDennisOP
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261229143441.0ugotHn0ZoN5I9B_4fyHdzNutmMjDgp_QDMGzqaDWjs@z>
+Message-ID: <20270101095155.xcI8I0QovWhyN6oD6xm7Q1mAdTLd8HbGsAkAe8qJ-bk@z>
 
-I built the package on `aarch64-darwin`. It opens correctly.
+## Things done
 
-The original app has the hardened runtime flag (runtime), but the re-signed one doesn't. Could you add --code-signature-flags runtime to the rcodesign call?
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
 
-```
-$ nix run nixpkgs#nixpkgs-review -- pr 608196
-1 package built:
-ice-bar
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-$ defaults read "$APP/Contents/Info.plist" SUEnableAutomaticChecks
-0
-# master
-$ codesign -dv "$APP" 2>&1 | grep flags
-CodeDirectory v=20500 size=16383 flags=0x10000(runtime) hashes=501+7 location=embedded
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
-# this PR
-$ codesign -dv "$APP" 2>&1 | grep flags
-CodeDirectory v=20500 size=16372 flags=0x302(adhoc,hard,kill) hashes=501+7 location=embedded
-```
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/610097
+base-commit: f31ae99b6b28d8db6f064f917ed006b7a618a289
