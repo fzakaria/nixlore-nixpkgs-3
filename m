@@ -1,24 +1,27 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "kaayzouee" <kaayzouee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.11] icesl: 2.4.1 -> 20261109
-Date: Fri, 01 Jan 2027 14:34:56 +0000
-Message-ID: <610170@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] misterdownloadmanager: init at 0.6.1
+Date: Fri, 01 Jan 2027 14:34:57 +0000
+Message-ID: <607250.c8283308845@nixpkgs.nixlore.dev>
+In-Reply-To: <607250@nixpkgs.nixlore.dev>
+References: <607250@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610170
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607250#issuecomment-8283308845
+X-GitHub-Login: kaayzouee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.11`, triggered by a label in #522309.
+## `nixpkgs-review` result
 
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+Command: `nixpkgs-review pr 607250`
+Commit: `826f2743fb6368b42aa64fe4b206898731d8c4af`
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/610170
-base-commit: fee29ad2523035546c34066e7f8dbf2bfeae29ed
+### `x86_64-linux`
+
+  ✅ 1 package built:
+
+- misterdownloadmanager
