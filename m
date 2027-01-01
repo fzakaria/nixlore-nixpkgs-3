@@ -1,42 +1,44 @@
-From: "whispers" <vcs@whispers.systems>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gtk-doc: 1.36.1 -> 1.37.1
-Date: Fri, 01 Jan 2027 00:56:20 +0000
-Message-ID: <610007.patch.ca8e2a45c3f5@nixpkgs.nixlore.dev>
-In-Reply-To: <610007@nixpkgs.nixlore.dev>
-References: <610007@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pywalfox-native: disable python metadata check
+Date: Fri, 01 Jan 2027 00:57:03 +0000
+Message-ID: <609708.c8269563799@nixpkgs.nixlore.dev>
+In-Reply-To: <609708@nixpkgs.nixlore.dev>
+References: <609708@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610007/commits/ca8e2a45c3f55e0d17926fd6204637a94c1d9c4f
-X-GitHub-Login: whispersofthedawn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609708#issuecomment-8269563799
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-changelog: https://gitlab.gnome.org/GNOME/gtk-doc/-/blob/1.37.1/NEWS
-diff: https://gitlab.gnome.org/GNOME/gtk-doc/-/compare/1.36.1...1.37.1
----
- pkgs/by-name/gt/gtk-doc/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/gt/gtk-doc/package.nix b/pkgs/by-name/gt/gtk-doc/package.nix
-index 50d82bff7b61..72bc654f8aea 100644
---- a/pkgs/by-name/gt/gtk-doc/package.nix
-+++ b/pkgs/by-name/gt/gtk-doc/package.nix
-@@ -17,7 +17,7 @@
- 
- python3.pkgs.buildPythonApplication (finalAttrs: {
-   pname = "gtk-doc";
--  version = "1.36.1";
-+  version = "1.37.1";
- 
-   outputDevdoc = "out";
- 
-@@ -28,7 +28,7 @@ python3.pkgs.buildPythonApplication (finalAttrs: {
-     owner = "GNOME";
-     repo = "gtk-doc";
-     tag = finalAttrs.version;
--    hash = "sha256-8hB43BCAtT1B7/ak2i0FAlYD3Kb4rNCWfsJ+wqGu3FA=";
-+    hash = "sha256-SrW4DyaFicZO699nREPAjzDsR22UJtWwE80TuLWGR+k=";
-   };
- 
-   postPatch = ''
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`1ddd5dd`](https://github.com/Defelo/nixpkgs-review-gha/commit/1ddd5dd011c4e70d5a16e53d7237e39b1ca3491a))
+
+Command: `nixpkgs-review pr 609708`
+Commit: [`c9980a4726cb8bbc1d2399a8ce743d54ebb8936f`](https://github.com/NixOS/nixpkgs/commit/c9980a4726cb8bbc1d2399a8ce743d54ebb8936f) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/c9980a4726cb8bbc1d2399a8ce743d54ebb8936f..pull/609708/head))
+Merge: [`ecc65b31c521c544dbe589bb4331252f9d4b4d68`](https://github.com/NixOS/nixpkgs/commit/ecc65b31c521c544dbe589bb4331252f9d4b4d68)
+
+Logs: https://github.com/mdaniels5757/nixpkgs-review-gha/actions/runs/53065089283/attempts/1
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- pywalfox-native
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- pywalfox-native
+
+---
+### `aarch64-darwin` (sandbox = false)
+
+  :white_check_mark: 1 package built:
+
+- pywalfox-native
