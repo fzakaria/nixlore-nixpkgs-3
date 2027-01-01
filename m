@@ -1,18 +1,15 @@
-From: "surfaceflinger" <surfaceflinger@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] electrum-ltc: switch to a maintained fork
-Date: Thu, 31 Dec 2026 15:55:03 +0000
-Message-ID: <592169.c8258816648@nixpkgs.nixlore.dev>
-In-Reply-To: <592169@nixpkgs.nixlore.dev>
-References: <592169@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.mhcflurry: 2.5.46 -> 2.5.50
+Date: Fri, 01 Jan 2027 22:26:32 +0000
+Message-ID: <610171.merged.1798842392@nixpkgs.nixlore.dev>
+In-Reply-To: <610171@nixpkgs.nixlore.dev>
+References: <610171@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592169#issuecomment-8258816648
-X-GitHub-Login: surfaceflinger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610171
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261231155503.zawM9hJSxJozKcnTSAx5vrdO4-ZT5sXJMi5G0LJ9jnQ@z>
 
-Force pushed with 4.9.0 update, and fixes like avoiding double-wrapping.
-
-~~Currently blocked by #607741~~ not anymore
+Merged into master as ab557093a1211a85f5c269571d5d05eb5bfc719e.
