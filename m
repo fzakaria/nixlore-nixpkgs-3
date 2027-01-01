@@ -1,31 +1,36 @@
-From: "jcaesar" <jcaesar@users.noreply.github.com>
+From: "Liu-bits" <305512939+Liu-bits@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] iamb: install bundled themes
-Date: Fri, 01 Jan 2027 08:49:54 +0000
-Message-ID: <578820.c8277331301@nixpkgs.nixlore.dev>
-In-Reply-To: <578820@nixpkgs.nixlore.dev>
-References: <578820@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: add liu-bits
+Date: Fri, 01 Jan 2027 08:47:53 +0000
+Message-ID: <610082.patch.da0279ddc38a@nixpkgs.nixlore.dev>
+In-Reply-To: <610082@nixpkgs.nixlore.dev>
+References: <610082@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578820#issuecomment-8277331301
-X-GitHub-Login: jcaesar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610082/commits/da0279ddc38aef931a2089ae045af31c20f38f7f
+X-GitHub-Login: Liu-bits
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-
-There seems to be no more informed opinion. Could we merge it anyway? It is helpful.
-
----
-
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 578820`
-Commit: `b35c4db5c483e324f3d7a5cdcfe8b6b7ecfb62da`
+Message-ID: <20270101084753.stJ368XRBNR7RxMhWeceLSHxmEg7m2e7JiT5iAdNFFw@z>
 
 ---
-### `x86_64-linux`
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
-  ✅ 1 package built:
-
-- iamb
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 1235a65edb5f..55804b75e432 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -17413,6 +17413,12 @@
+     githubId = 61109829;
+     name = "Litchi Pi";
+   };
++  liu-bits = {
++    email = "liu20150413@gmail.com";
++    github = "Liu-bits";
++    githubId = 305512939;
++    name = "Liu-bits";
++  };
+   livnev = {
+     email = "lev@liv.nev.org.uk";
+     github = "livnev";
