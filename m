@@ -1,15 +1,15 @@
-From: "kpbaks" <kpbaks@users.noreply.github.com>
+From: "lhecker" <lhecker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] maki: init at 0.8.3
-Date: Fri, 01 Jan 2027 19:42:19 +0000
-Message-ID: <608661.c8289346584@nixpkgs.nixlore.dev>
-In-Reply-To: <608661@nixpkgs.nixlore.dev>
-References: <608661@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fclones: fix build
+Date: Fri, 01 Jan 2027 19:42:29 +0000
+Message-ID: <609530.c8289349491@nixpkgs.nixlore.dev>
+In-Reply-To: <609530@nixpkgs.nixlore.dev>
+References: <609530@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608661#issuecomment-8289346584
-X-GitHub-Login: kpbaks
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609530#issuecomment-8289349491
+X-GitHub-Login: lhecker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I like your arguments, lets keep it out and have consumers ensure `rtk` is installed.
+This PR should be linked up to and close #608075.
