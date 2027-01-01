@@ -1,32 +1,30 @@
-From: "A Frederick Christensen" <fauxmight@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] webull-desktop: fix nettle dependency for contained custom curl
-Date: Fri, 01 Jan 2027 23:49:59 +0000
-Message-ID: <610361.patch.ec92ff07e423@nixpkgs.nixlore.dev>
-In-Reply-To: <610361@nixpkgs.nixlore.dev>
-References: <610361@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] obs-studio-plugins.obs-tuna: 1.9.12 -> 1.9.13
+Date: Fri, 01 Jan 2027 23:51:09 +0000
+Message-ID: <610305.c8293995336@nixpkgs.nixlore.dev>
+In-Reply-To: <610305@nixpkgs.nixlore.dev>
+References: <610305@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610361/commits/ec92ff07e4232e431a2e5c5c2224aca156111c8a
-X-GitHub-Login: fauxmight
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610305#issuecomment-8293995336
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/we/webull-desktop/package.nix | 3 +++
- 1 file changed, 3 insertions(+)
+@iedame wants to merge this PR.
 
-diff --git a/pkgs/by-name/we/webull-desktop/package.nix b/pkgs/by-name/we/webull-desktop/package.nix
-index 4e8605ea129e..5a5baf6b0b44 100644
---- a/pkgs/by-name/we/webull-desktop/package.nix
-+++ b/pkgs/by-name/we/webull-desktop/package.nix
-@@ -59,6 +59,9 @@ stdenv.mkDerivation (finalAttrs: {
-         hash = "sha256-5rFC8OhelUdZ034mo2J+IngTdZW+gOOoYMQ1PkM15aA=";
-       };
- 
-+      # gnutls >=3.8.14 does not provide -lnettle which is required by curl 8.10.0
-+      buildInputs = ( previousAttrs.buildInputs or []) ++ [ pkgs.nettle_3 ];
-+
-       # Keep the "CURL_GNUTLS_3" symbol which is sought by libwbhttpsclient.so
-       # "fix-wakeup-consumption.patch" that is applied to newer versions of curl
-       #                                is not needed and will not apply to curl-8.10.0
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
+  - :white_check_mark: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: iedame is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
+- :white_check_mark: iedame is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
