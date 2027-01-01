@@ -1,57 +1,51 @@
 From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] python3Packages.plum-dispatch: 2.9.0 -> 2.11.0
-Date: Fri, 01 Jan 2027 17:23:38 +0000
-Message-ID: <610229.patch.3c41689acb4a@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] python3Packages.fasttransform: 0.0.6 -> 0.0.8
+Date: Fri, 01 Jan 2027 17:23:39 +0000
+Message-ID: <610229.patch.a466c1014c3f@nixpkgs.nixlore.dev>
 In-Reply-To: <610229@nixpkgs.nixlore.dev>
 References: <610229@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610229/commits/3c41689acb4ade2ac6b099874a0db4b3329fccf0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610229/commits/a466c1014c3ffd37c80c7b8e17d4d876141d9724
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20270101172338.pRAIIA23R0fgDuV23qZ6sjCN-yz-67FsNF4q1YR4kgU@z>
 
-Diff: https://github.com/beartype/plum/compare/v2.9.0...v2.11.0
+Diff: https://github.com/AnswerDotAI/fasttransform/compare/0.0.6...0.0.8
 
-Changelog: https://github.com/beartype/plum/releases/tag/v2.11.0
+Changelog: https://github.com/AnswerDotAI/fasttransform/releases/tag/0.0.8
 ---
- pkgs/development/python-modules/plum-dispatch/default.nix | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/fasttransform/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/plum-dispatch/default.nix b/pkgs/development/python-modules/plum-dispatch/default.nix
-index be24cb29d1b8..9dee24f08dbb 100644
---- a/pkgs/development/python-modules/plum-dispatch/default.nix
-+++ b/pkgs/development/python-modules/plum-dispatch/default.nix
-@@ -16,19 +16,20 @@
-   ipython,
-   numpy,
-   pytestCheckHook,
-+  pytest-benchmark,
-   sybil,
- }:
+diff --git a/pkgs/development/python-modules/fasttransform/default.nix b/pkgs/development/python-modules/fasttransform/default.nix
+index abbd84dc2531..0e4dcad722df 100644
+--- a/pkgs/development/python-modules/fasttransform/default.nix
++++ b/pkgs/development/python-modules/fasttransform/default.nix
+@@ -14,14 +14,14 @@
  
  buildPythonPackage (finalAttrs: {
-   pname = "plum-dispatch";
--  version = "2.9.0";
-+  version = "2.11.0";
+   pname = "fasttransform";
+-  version = "0.0.6";
++  version = "0.0.8";
    pyproject = true;
  
    src = fetchFromGitHub {
-     owner = "beartype";
-     repo = "plum";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-oQTM2Op/ymNYu0yCOADI9Is2RutwF+AYmhMLAkMe87s=";
-+    hash = "sha256-XN8GRObzm1NddpfiRSMfK05FJxN4tkIf/Iz5/S4jw/w=";
+     owner = "AnswerDotAI";
+     repo = "fasttransform";
+     tag = finalAttrs.version;
+-    hash = "sha256-08DgFIBFRAwXSFiWeXmlDG8KeQ7xTqx9X++U8rlOvGs=";
++    hash = "sha256-NjZSCahuJAAqbYombKivar9HXlVIehlCGkohFpVd0jo=";
    };
  
-   build-system = [
-@@ -48,6 +49,7 @@ buildPythonPackage (finalAttrs: {
-     ipython
-     numpy
-     pytestCheckHook
-+    pytest-benchmark
-     sybil
-   ];
- 
+   build-system = [ setuptools ];
+@@ -40,7 +40,7 @@ buildPythonPackage (finalAttrs: {
+   meta = {
+     description = "Main building block of data pipelines in fastai";
+     homepage = "https://github.com/AnswerDotAI/fasttransform";
+-    changelog = "https://github.com/AnswerDotAI/fasttransform/blob/${finalAttrs.src.tag}/CHANGELOG.md";
++    changelog = "https://github.com/AnswerDotAI/fasttransform/blob/${finalAttrs.src.rev}/CHANGELOG.md";
+     license = lib.licenses.asl20;
+     maintainers = with lib.maintainers; [ GaetanLepage ];
+   };
