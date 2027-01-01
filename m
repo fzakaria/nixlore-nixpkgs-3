@@ -1,30 +1,30 @@
 From: "2kybe3" <kybe@kybe.xyz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 30/36] jellyfinPlugins.trakt: init at 33
-Date: Fri, 01 Jan 2027 03:27:17 +0000
-Message-ID: <610036.patch.9126f89a20e9@nixpkgs.nixlore.dev>
+Subject: [PATCH 31/36] jellyfinPlugins.transcodekiller: init at 5
+Date: Fri, 01 Jan 2027 03:27:18 +0000
+Message-ID: <610036.patch.2ba6361b1d1c@nixpkgs.nixlore.dev>
 In-Reply-To: <610036@nixpkgs.nixlore.dev>
 References: <610036@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610036/commits/9126f89a20e9220d21a6b43c7e4e538e35861bb9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610036/commits/2ba6361b1d1cb5f2957b70d057a2e5363aa80713
 X-GitHub-Login: kybe236
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../je/jellyfin/plugins/trakt/deps.json       | 117 ++++++++++++++++++
- .../je/jellyfin/plugins/trakt/package.nix     |  27 ++++
- 2 files changed, 144 insertions(+)
- create mode 100644 pkgs/by-name/je/jellyfin/plugins/trakt/deps.json
- create mode 100644 pkgs/by-name/je/jellyfin/plugins/trakt/package.nix
+ .../plugins/transcodekiller/deps.json         | 177 ++++++++++++++++++
+ .../plugins/transcodekiller/package.nix       |  27 +++
+ 2 files changed, 204 insertions(+)
+ create mode 100644 pkgs/by-name/je/jellyfin/plugins/transcodekiller/deps.json
+ create mode 100644 pkgs/by-name/je/jellyfin/plugins/transcodekiller/package.nix
 
-diff --git a/pkgs/by-name/je/jellyfin/plugins/trakt/deps.json b/pkgs/by-name/je/jellyfin/plugins/trakt/deps.json
+diff --git a/pkgs/by-name/je/jellyfin/plugins/transcodekiller/deps.json b/pkgs/by-name/je/jellyfin/plugins/transcodekiller/deps.json
 new file mode 100644
-index 000000000000..121a0bcbd81b
+index 000000000000..d202cf2772c8
 --- /dev/null
-+++ b/pkgs/by-name/je/jellyfin/plugins/trakt/deps.json
-@@ -0,0 +1,117 @@
++++ b/pkgs/by-name/je/jellyfin/plugins/transcodekiller/deps.json
+@@ -0,0 +1,177 @@
 +[
 +  {
 +    "pname": "Diacritics",
@@ -107,6 +107,66 @@ index 000000000000..121a0bcbd81b
 +    "hash": "sha256-Ra56SY6M7ANJtS07ND72T4rQRWgEEkIJdD9Oow4YY70="
 +  },
 +  {
++    "pname": "Microsoft.Extensions.Caching.Abstractions",
++    "version": "10.0.14",
++    "hash": "sha256-K+XFw6cOVFHCsHc4r9/c6gKWgu90Zq+EHeZkFVOABEs="
++  },
++  {
++    "pname": "Microsoft.Extensions.Caching.Memory",
++    "version": "10.0.14",
++    "hash": "sha256-MWPEjHpOVA+P4EiLnOBKaflAx9UY90XGVTMQozlO3m8="
++  },
++  {
++    "pname": "Microsoft.Extensions.Caching.Memory",
++    "version": "2.0.0",
++    "hash": "sha256-1fnNvp62KrviVwYlqVl1CbdaZVpCDah9eCZeNDGDbWM="
++  },
++  {
++    "pname": "Microsoft.Extensions.Configuration",
++    "version": "10.0.14",
++    "hash": "sha256-sMoVuQeKRc/12LSIz9HHVzXMQCDRPDDbeXM+QkJu9a0="
++  },
++  {
++    "pname": "Microsoft.Extensions.Configuration.Abstractions",
++    "version": "10.0.14",
++    "hash": "sha256-lsCkICXAFxXnAqGv4i0L0UMEqO8vjmXIy6ZuhellwO0="
++  },
++  {
++    "pname": "Microsoft.Extensions.Configuration.Binder",
++    "version": "10.0.14",
++    "hash": "sha256-1uCl0r+ku7c/ZPcx7sl44kP4CSc6D9TxUNzu07e0Ma8="
++  },
++  {
++    "pname": "Microsoft.Extensions.DependencyInjection",
++    "version": "10.0.14",
++    "hash": "sha256-EU4Bk0tjcAnVW009aOsGoi6xtv/75w2wlEJ2OP53LUk="
++  },
++  {
++    "pname": "Microsoft.Extensions.DependencyInjection.Abstractions",
++    "version": "10.0.14",
++    "hash": "sha256-eaweSAmGYrBSKR5eCCnTf476Zae1RCfsEFQWmVlcrd8="
++  },
++  {
++    "pname": "Microsoft.Extensions.Logging",
++    "version": "10.0.14",
++    "hash": "sha256-/cSTTzhXSCwqHP/UnB0L9ALxCxGwCTOm/GIugbUlJHQ="
++  },
++  {
++    "pname": "Microsoft.Extensions.Logging.Abstractions",
++    "version": "10.0.14",
++    "hash": "sha256-pKLCc8ewhBGk6tCwvMXhrDwDEsobttL41pxWSNALF+A="
++  },
++  {
++    "pname": "Microsoft.Extensions.Options",
++    "version": "10.0.14",
++    "hash": "sha256-KpSvWLe9KPlz2mOI4KQoHWjUbvwZLy7ptm4pV2GY6Cs="
++  },
++  {
++    "pname": "Microsoft.Extensions.Primitives",
++    "version": "10.0.14",
++    "hash": "sha256-8u1dXFbG/Uzw5CN9oSHnbz0Ukulj83eW1cXi3Gh+7iw="
++  },
++  {
 +    "pname": "NEbml",
 +    "version": "1.1.0.5",
 +    "hash": "sha256-MrQLekP6z5y6rfqnCbLefkYv4Fm8di4HqZ/AiYTzBQ4="
@@ -142,11 +202,11 @@ index 000000000000..121a0bcbd81b
 +    "hash": "sha256-aVop7a9r+X2RsZETgngBm3qQPEIiPBWgHzicGSTEymc="
 +  }
 +]
-diff --git a/pkgs/by-name/je/jellyfin/plugins/trakt/package.nix b/pkgs/by-name/je/jellyfin/plugins/trakt/package.nix
+diff --git a/pkgs/by-name/je/jellyfin/plugins/transcodekiller/package.nix b/pkgs/by-name/je/jellyfin/plugins/transcodekiller/package.nix
 new file mode 100644
-index 000000000000..a1e37436f9cd
+index 000000000000..210c696ea69e
 --- /dev/null
-+++ b/pkgs/by-name/je/jellyfin/plugins/trakt/package.nix
++++ b/pkgs/by-name/je/jellyfin/plugins/transcodekiller/package.nix
 @@ -0,0 +1,27 @@
 +{
 +  fetchFromGitHub,
@@ -154,24 +214,24 @@ index 000000000000..a1e37436f9cd
 +  mkPlugin,
 +}:
 +mkPlugin (finalAttrs: {
-+  pname = "jellyfin-plugin-trakt";
-+  version = "33";
++  pname = "jellyfin-plugin-transcodekiller";
++  version = "5";
 +
 +  src = fetchFromGitHub {
 +    owner = "jellyfin";
-+    repo = "jellyfin-plugin-trakt";
++    repo = "jellyfin-plugin-transcodekiller";
 +    tag = "v${finalAttrs.version}";
-+    hash = "sha256-ow6WQlQGweOyXrzo3YHk3wFNAQAR+wrN5kQ+ElAHAqQ=";
++    hash = "sha256-gr8I2KSYzNAmI3wmYKlqnzQlYF526oeW/Rg+3tLf5Js=";
 +  };
 +
-+  projectFile = "Trakt/Trakt.csproj";
++  projectFile = "Jellyfin.Plugin.TranscodeKiller/Jellyfin.Plugin.TranscodeKiller.csproj";
 +  nugetDeps = ./deps.json;
 +
 +  meta = {
-+    description = "Record your watched media with Trakt";
-+    homepage = "https://github.com/jellyfin/jellyfin-plugin-trakt";
-+    changelog = "https://github.com/jellyfin/jellyfin-plugin-trakt/releases/tag/${finalAttrs.src.tag}";
-+    license = lib.licenses.mit;
++    description = "Kills transcodes above set resolutions to prevent server overload";
++    homepage = "https://github.com/jellyfin/jellyfin-plugin-transcodekiller";
++    changelog = "https://github.com/jellyfin/jellyfin-plugin-transcodekiller/releases/tag/${finalAttrs.src.tag}";
++    license = lib.licenses.gpl3Only;
 +    maintainers = [ lib.maintainers.kybe236 ];
 +  };
 +})
