@@ -1,15 +1,15 @@
-From: "llakala" <llakala@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/15] python: performance cleanups
-Date: Fri, 01 Jan 2027 20:54:35 +0000
-Message-ID: <592689.c8290716485@nixpkgs.nixlore.dev>
-In-Reply-To: <592689@nixpkgs.nixlore.dev>
-References: <592689@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openspec: 2.4.1 -> 2.5.0
+Date: Fri, 01 Jan 2027 20:55:08 +0000
+Message-ID: <609674.merged.1798836908@nixpkgs.nixlore.dev>
+In-Reply-To: <609674@nixpkgs.nixlore.dev>
+References: <609674@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592689#issuecomment-8290716485
-X-GitHub-Login: llakala
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609674
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Rebased.
+Merged into master as 3b5937d2e3fb876fd20380c7a9a581f1feec2680.
