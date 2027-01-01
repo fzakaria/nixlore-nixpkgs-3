@@ -1,40 +1,39 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 012/100] python3Packages.aiopnsense: 1.6.2 -> 1.6.4
-Date: Fri, 01 Jan 2027 23:22:30 +0000
-Message-ID: <610352.patch.8fdf7b616ce3@nixpkgs.nixlore.dev>
+Subject: [PATCH 013/100] python3Packages.flake8-bugbear: 26.11.22 -> 26.12.23
+Date: Fri, 01 Jan 2027 23:22:31 +0000
+Message-ID: <610352.patch.a4fafd32d27d@nixpkgs.nixlore.dev>
 In-Reply-To: <610352@nixpkgs.nixlore.dev>
 References: <610352@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610352/commits/8fdf7b616ce39c06d95d5d39411e5988dec44c76
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610352/commits/a4fafd32d27d2ec88504095e483dbb4ec18277af
 X-GitHub-Login: init0-lux
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/aiopnsense/default.nix | 4 ++--
+ pkgs/development/python-modules/flake8-bugbear/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/aiopnsense/default.nix b/pkgs/development/python-modules/aiopnsense/default.nix
-index ddee1ac34767..3acd12c3631c 100644
---- a/pkgs/development/python-modules/aiopnsense/default.nix
-+++ b/pkgs/development/python-modules/aiopnsense/default.nix
-@@ -16,7 +16,7 @@
+diff --git a/pkgs/development/python-modules/flake8-bugbear/default.nix b/pkgs/development/python-modules/flake8-bugbear/default.nix
+index 094cd1a305cd..feb755233648 100644
+--- a/pkgs/development/python-modules/flake8-bugbear/default.nix
++++ b/pkgs/development/python-modules/flake8-bugbear/default.nix
+@@ -12,14 +12,14 @@
  
- buildPythonPackage (finalAttrs: {
-   pname = "aiopnsense";
--  version = "1.6.2";
-+  version = "1.6.4";
+ buildPythonPackage rec {
+   pname = "flake8-bugbear";
+-  version = "26.11.22";
++  version = "26.12.23";
    pyproject = true;
  
-   disabled = pythonOlder "3.14";
-@@ -25,7 +25,7 @@ buildPythonPackage (finalAttrs: {
-     owner = "Snuffy2";
-     repo = "aiopnsense";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-ZXmb4hjrqNHeqYAFhVGgzd1s1MvUQ7vDsZf+Ecr5Jxg=";
-+    hash = "sha256-JmcdaWG8hejAG/jCDA8Pokf2VNQnnT9TWwFkEULydPE=";
+   src = fetchFromGitHub {
+     owner = "PyCQA";
+     repo = "flake8-bugbear";
+     tag = version;
+-    hash = "sha256-PdpgX/RHySM2Dwk4qMxl7OW6SN8P7Ak/V0c9MOZAmUk=";
++    hash = "sha256-I71+qR49YGB+CpZZr6xN1ysUUvsKxrjQuC1rKrZVIPY=";
    };
  
    build-system = [ setuptools ];
