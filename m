@@ -1,51 +1,43 @@
-From: "KamaleiZestri" <KamaleiZestri@users.noreply.github.com>
+From: "Kamalei Zestri" <38802353+KamaleiZestri@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] shoko: Specify service user
-Date: Fri, 01 Jan 2027 23:41:23 +0000
-Message-ID: <610358@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] make user specified
+Date: Fri, 01 Jan 2027 23:41:24 +0000
+Message-ID: <610358.patch.1a7f6910eab2@nixpkgs.nixlore.dev>
+In-Reply-To: <610358@nixpkgs.nixlore.dev>
+References: <610358@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610358
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610358/commits/1a7f6910eab2dfa4511f24ab956ab3418d81ac89
 X-GitHub-Login: KamaleiZestri
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Specify the user in shoko's systemd service to avoid permission-related access issues from DynamicUser interacting with other programs and pre-existing files.
-
-## Things done
-
-- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [X] Follows the [automation/AI policy].
-- Built on platform:
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/610358
-base-commit: 20a1ad82a2c0dbf15ddeeda16a5f6554dc6431b6
+ nixos/modules/services/misc/shoko.nix | 7 ++++++-
+ 1 file changed, 6 insertions(+), 1 deletion(-)
+
+diff --git a/nixos/modules/services/misc/shoko.nix b/nixos/modules/services/misc/shoko.nix
+index 9b41d45ca9c1..8e37c4131461 100644
+--- a/nixos/modules/services/misc/shoko.nix
++++ b/nixos/modules/services/misc/shoko.nix
+@@ -30,6 +30,11 @@ in
+       enable = mkEnableOption "Shoko";
+ 
+       package = mkPackageOption pkgs "shoko" { };
++      user = mkOption {
++        type = types.str;
++        default = "shoko";
++        description = "User account under which Shoko runs.";
++      };
+       webui = mkPackageOption pkgs "shoko-webui" { nullable = true; };
+       plugins = mkOption {
+         type = types.listOf types.package;
+@@ -80,7 +85,7 @@ in
+       serviceConfig = {
+         Type = "simple";
+ 
+-        DynamicUser = true;
++        User = cfg.user;
+         StateDirectory = "shoko";
+         StateDirectoryMode = 750;
+ 
