@@ -1,18 +1,18 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "dramforever" <dramforever@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] qemu: Disable pie if -static-pie/pie is broken
-Date: Fri, 01 Jan 2027 06:29:30 +0000
-Message-ID: <500039.r6581558257@nixpkgs.nixlore.dev>
+Date: Fri, 01 Jan 2027 06:41:02 +0000
+Message-ID: <500039.c8275078086@nixpkgs.nixlore.dev>
 In-Reply-To: <500039@nixpkgs.nixlore.dev>
 References: <500039@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500039#pullrequestreview-6581558257
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500039#issuecomment-8275078086
+X-GitHub-Login: dramforever
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20270101062930.8LT4iwUOj5dA-ojZnpJLnGPuw_jJXR-anWePntOs7sE@z>
+Message-ID: <20270101064102.FgUKYla7JuwFAWEQWYOWPdcc-wu4e7aZIQbVewENSlE@z>
 
-Approved.
+Not yet, I had an idea: Make a runtime test with the meson emulator thingy.
 
-Reviewed-by: zowoq <zowoq@users.noreply.github.com>
+(The emulator is already required because of glibc, so this does not increase the build-time closure size.)
