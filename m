@@ -1,90 +1,56 @@
-From: "Malix - Alix Brunet" <alixbrunetcontact@gmail.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] arbitre: 3.2.0 -> 3.3.0
-Date: Fri, 01 Jan 2027 22:39:09 +0000
-Message-ID: <610333.patch.db6c49671613@nixpkgs.nixlore.dev>
-In-Reply-To: <610333@nixpkgs.nixlore.dev>
-References: <610333@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] markitdown-mcp: 0.1.8 -> 0.1.10
+Date: Fri, 01 Jan 2027 22:22:58 +0000
+Message-ID: <610323@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610333/commits/db6c49671613a39897110f1a62ff01b4cfc0aca9
-X-GitHub-Login: Malix-Labs
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610323
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20270101222258.M1v3Zu7VO64dRuTRp9SMts_GMVCdj8OXhbD9L5aKP8s@z>
 
-Assisted-by: Antigravity (Gemini Helium)
+
+Diff: https://github.com/microsoft/markitdown/compare/v0.1.8...v0.1.10
+Changelog: https://github.com/microsoft/markitdown/releases/tag/v0.1.10
+
+cc @malikwirin
+
+## Things done
+
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
 ---
- pkgs/by-name/ar/arbitre/package.nix | 23 +++++------------------
- 1 file changed, 5 insertions(+), 18 deletions(-)
-
-diff --git a/pkgs/by-name/ar/arbitre/package.nix b/pkgs/by-name/ar/arbitre/package.nix
-index a83f75d6e949..f05ceaec6f97 100644
---- a/pkgs/by-name/ar/arbitre/package.nix
-+++ b/pkgs/by-name/ar/arbitre/package.nix
-@@ -7,9 +7,8 @@
-   pkg-config,
-   aws-lc,
-   cacert,
--  coreutils,
-   gitMinimal,
--  nodejs_24,
-+  nodejs,
-   writableTmpDirAsHomeHook,
-   versionCheckHook,
-   nix-update-script,
-@@ -17,17 +16,17 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "arbitre";
--  version = "3.2.0";
-+  version = "3.3.0";
-   __structuredAttrs = true;
- 
-   src = fetchFromGitHub {
-     owner = "jdx";
-     repo = "arbitre";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-Ub8JLkw7vcxTZ/DPKiA+nrFB3g7PQeaGWOVy+tTbWcM=";
-+    hash = "sha256-1GqxWjevc3SX1Dr7JAmS9GJEprCJk/mYVao+mcYlE2g=";
-   };
- 
--  cargoHash = "sha256-WcpYuNxxDaFYPwqP5mx+trG6RzlDjy7FBavs74shQiY=";
-+  cargoHash = "sha256-WxCOQvV0anA8EO0cZtNrg3qqu1BMHtRa+z+ZKRJf0XI=";
- 
-   nativeBuildInputs = [
-     installShellFiles
-@@ -38,12 +37,6 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     aws-lc
-   ];
- 
--  postPatch = ''
--    # Command::new("sleep").env_clear() clears PATH, so lookup fails outside FHS
--    substituteInPlace crates/arbitre-runner/tests/sandbox_escape/linux.rs \
--      --replace-fail 'Command::new("sleep")' 'Command::new("${lib.getExe' coreutils "sleep"}")'
--  '';
--
-   cargoBuildFlags = [ "--package=arbitre" ];
- 
-   cargoTestFlags = [
-@@ -52,11 +45,6 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     "--exclude=xtask"
-   ];
- 
--  # containers tests assert plain-text output without ANSI color escapes
--  preCheck = ''
--    export NO_COLOR=1
--  '';
--
-   checkFlags = [
-     # Needs network access to fetch jdx/workflows
-     "--skip=own_workflows_plan_and_dry_run"
-@@ -67,8 +55,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
-   nativeCheckInputs = [
-     cacert
-     gitMinimal
--    # node_action_pre_post_state requires Node.js 24 (`using: node24`)
--    nodejs_24
-+    nodejs
-     writableTmpDirAsHomeHook
-   ];
- 
+GitHub: https://github.com/NixOS/nixpkgs/pull/610323
+base-commit: f6993b3cf00fa1530b89f04d8f0a27998c535929
