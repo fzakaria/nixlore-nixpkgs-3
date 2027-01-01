@@ -1,30 +1,30 @@
 From: "2kybe3" <kybe@kybe.xyz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 15/36] jellyfinPlugins.intros: init at 5
-Date: Fri, 01 Jan 2027 03:27:02 +0000
-Message-ID: <610036.patch.bf2e52e3c666@nixpkgs.nixlore.dev>
+Subject: [PATCH 16/36] jellyfinPlugins.kitsu: init at 8
+Date: Fri, 01 Jan 2027 03:27:03 +0000
+Message-ID: <610036.patch.23f3e24fffb6@nixpkgs.nixlore.dev>
 In-Reply-To: <610036@nixpkgs.nixlore.dev>
 References: <610036@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610036/commits/bf2e52e3c6661b97af87d42387471dc930d81c74
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610036/commits/23f3e24fffb63f9f94eedaeb511973fffcc6b4e0
 X-GitHub-Login: kybe236
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../je/jellyfin/plugins/intros/deps.json      | 157 ++++++++++++++++++
- .../je/jellyfin/plugins/intros/package.nix    |  27 +++
- 2 files changed, 184 insertions(+)
- create mode 100644 pkgs/by-name/je/jellyfin/plugins/intros/deps.json
- create mode 100644 pkgs/by-name/je/jellyfin/plugins/intros/package.nix
+ .../je/jellyfin/plugins/kitsu/deps.json       | 222 ++++++++++++++++++
+ .../je/jellyfin/plugins/kitsu/package.nix     |  27 +++
+ 2 files changed, 249 insertions(+)
+ create mode 100644 pkgs/by-name/je/jellyfin/plugins/kitsu/deps.json
+ create mode 100644 pkgs/by-name/je/jellyfin/plugins/kitsu/package.nix
 
-diff --git a/pkgs/by-name/je/jellyfin/plugins/intros/deps.json b/pkgs/by-name/je/jellyfin/plugins/intros/deps.json
+diff --git a/pkgs/by-name/je/jellyfin/plugins/kitsu/deps.json b/pkgs/by-name/je/jellyfin/plugins/kitsu/deps.json
 new file mode 100644
-index 000000000000..5cd4795dc158
+index 000000000000..700adbb3a5f2
 --- /dev/null
-+++ b/pkgs/by-name/je/jellyfin/plugins/intros/deps.json
-@@ -0,0 +1,157 @@
++++ b/pkgs/by-name/je/jellyfin/plugins/kitsu/deps.json
+@@ -0,0 +1,222 @@
 +[
 +  {
 +    "pname": "Diacritics",
@@ -123,8 +123,18 @@ index 000000000000..5cd4795dc158
 +  },
 +  {
 +    "pname": "Microsoft.Extensions.Configuration",
++    "version": "10.0.0",
++    "hash": "sha256-MsLskVPpkCvov5+DWIaALCt1qfRRX4u228eHxvpE0dg="
++  },
++  {
++    "pname": "Microsoft.Extensions.Configuration",
 +    "version": "10.0.14",
 +    "hash": "sha256-sMoVuQeKRc/12LSIz9HHVzXMQCDRPDDbeXM+QkJu9a0="
++  },
++  {
++    "pname": "Microsoft.Extensions.Configuration.Abstractions",
++    "version": "10.0.0",
++    "hash": "sha256-GcgrnTAieCV7AVT13zyOjfwwL86e99iiO/MiMOxPGG0="
 +  },
 +  {
 +    "pname": "Microsoft.Extensions.Configuration.Abstractions",
@@ -133,8 +143,18 @@ index 000000000000..5cd4795dc158
 +  },
 +  {
 +    "pname": "Microsoft.Extensions.Configuration.Binder",
++    "version": "10.0.0",
++    "hash": "sha256-YSiWoA3VQR22k6+bSEAUqeG7UDzZlJfHWDTubUO5V8U="
++  },
++  {
++    "pname": "Microsoft.Extensions.Configuration.Binder",
 +    "version": "10.0.14",
 +    "hash": "sha256-1uCl0r+ku7c/ZPcx7sl44kP4CSc6D9TxUNzu07e0Ma8="
++  },
++  {
++    "pname": "Microsoft.Extensions.DependencyInjection",
++    "version": "10.0.0",
++    "hash": "sha256-LYm9hVlo/R9c2aAKHsDYJ5vY9U0+3Jvclme3ou3BtvQ="
 +  },
 +  {
 +    "pname": "Microsoft.Extensions.DependencyInjection",
@@ -143,8 +163,33 @@ index 000000000000..5cd4795dc158
 +  },
 +  {
 +    "pname": "Microsoft.Extensions.DependencyInjection.Abstractions",
++    "version": "10.0.0",
++    "hash": "sha256-9iodXP39YqgxomnOPOxd/mzbG0JfOSXzFoNU3omT2Ps="
++  },
++  {
++    "pname": "Microsoft.Extensions.DependencyInjection.Abstractions",
 +    "version": "10.0.14",
 +    "hash": "sha256-eaweSAmGYrBSKR5eCCnTf476Zae1RCfsEFQWmVlcrd8="
++  },
++  {
++    "pname": "Microsoft.Extensions.Diagnostics",
++    "version": "10.0.0",
++    "hash": "sha256-o7QkCisEcFIh227qBUfWFci2ns4cgEpLqpX7YvHGToQ="
++  },
++  {
++    "pname": "Microsoft.Extensions.Diagnostics.Abstractions",
++    "version": "10.0.0",
++    "hash": "sha256-cix7QxQ/g3sj6reXu3jn0cRv2RijzceaLLkchEGTt5E="
++  },
++  {
++    "pname": "Microsoft.Extensions.Http",
++    "version": "10.0.0",
++    "hash": "sha256-gnsO9erEi7xLS3QwYukcrzPDpcUgRkNFnGzPARHVjrs="
++  },
++  {
++    "pname": "Microsoft.Extensions.Logging",
++    "version": "10.0.0",
++    "hash": "sha256-P+zPAadLL63k/GqK34/qChqQjY9aIRxZfxlB9lqsSrs="
 +  },
 +  {
 +    "pname": "Microsoft.Extensions.Logging",
@@ -153,13 +198,33 @@ index 000000000000..5cd4795dc158
 +  },
 +  {
 +    "pname": "Microsoft.Extensions.Logging.Abstractions",
++    "version": "10.0.0",
++    "hash": "sha256-BnhgGZc01HwTSxogavq7Ueq4V7iMA3wPnbfRwQ4RhGk="
++  },
++  {
++    "pname": "Microsoft.Extensions.Logging.Abstractions",
 +    "version": "10.0.14",
 +    "hash": "sha256-pKLCc8ewhBGk6tCwvMXhrDwDEsobttL41pxWSNALF+A="
 +  },
 +  {
 +    "pname": "Microsoft.Extensions.Options",
++    "version": "10.0.0",
++    "hash": "sha256-j5MOqZSKeUtxxzmZjzZMGy0vELHdvPraqwTQQQNVsYA="
++  },
++  {
++    "pname": "Microsoft.Extensions.Options",
 +    "version": "10.0.14",
 +    "hash": "sha256-KpSvWLe9KPlz2mOI4KQoHWjUbvwZLy7ptm4pV2GY6Cs="
++  },
++  {
++    "pname": "Microsoft.Extensions.Options.ConfigurationExtensions",
++    "version": "10.0.0",
++    "hash": "sha256-XGAs5DxMvWnmjX8dqRwKY0vsuS40SHvsfJqB1rO4L7k="
++  },
++  {
++    "pname": "Microsoft.Extensions.Primitives",
++    "version": "10.0.0",
++    "hash": "sha256-Dup08KcptLjlnpN5t5//+p4n8FUTgRAq4n/w1s6us+I="
 +  },
 +  {
 +    "pname": "Microsoft.Extensions.Primitives",
@@ -182,11 +247,11 @@ index 000000000000..5cd4795dc158
 +    "hash": "sha256-1AT4Xym9hn2Awgul9WErwXk2bBPN58P9XfRExrIPItg="
 +  }
 +]
-diff --git a/pkgs/by-name/je/jellyfin/plugins/intros/package.nix b/pkgs/by-name/je/jellyfin/plugins/intros/package.nix
+diff --git a/pkgs/by-name/je/jellyfin/plugins/kitsu/package.nix b/pkgs/by-name/je/jellyfin/plugins/kitsu/package.nix
 new file mode 100644
-index 000000000000..31294a87a067
+index 000000000000..d8ca86907d20
 --- /dev/null
-+++ b/pkgs/by-name/je/jellyfin/plugins/intros/package.nix
++++ b/pkgs/by-name/je/jellyfin/plugins/kitsu/package.nix
 @@ -0,0 +1,27 @@
 +{
 +  fetchFromGitHub,
@@ -194,24 +259,24 @@ index 000000000000..31294a87a067
 +  mkPlugin,
 +}:
 +mkPlugin (finalAttrs: {
-+  pname = "jellyfin-plugin-intros";
-+  version = "5";
++  pname = "jellyfin-plugin-kitsu";
++  version = "8";
 +
 +  src = fetchFromGitHub {
 +    owner = "jellyfin";
-+    repo = "jellyfin-plugin-intros";
++    repo = "jellyfin-plugin-kitsu";
 +    tag = "v${finalAttrs.version}";
-+    hash = "sha256-dHSanzalf5/hivWpFl45fGlcg6YHCeEZ3Cqc3K0ENk8=";
++    hash = "sha256-SgA/xTwWRMnXLXoe4a+nBH98mqQB7WBbSa0Bb1VGm3w=";
 +  };
 +
-+  projectFile = "Jellyfin.Plugin.LocalIntros/Jellyfin.Plugin.LocalIntros.csproj";
++  projectFile = "Jellyfin.Plugin.Kitsu/Jellyfin.Plugin.Kitsu.csproj";
 +  nugetDeps = ./deps.json;
 +
 +  meta = {
-+    description = "Plays randomly selected pre-roll videos from local storage";
-+    homepage = "https://github.com/jellyfin/jellyfin-plugin-intros";
-+    changelog = "https://github.com/jellyfin/jellyfin-plugin-intros/releases/tag/${finalAttrs.src.tag}";
-+    license = lib.licenses.gpl3Only;
++    description = "Kitsu metadata provider";
++    homepage = "https://github.com/jellyfin/jellyfin-plugin-kitsu";
++    changelog = "https://github.com/jellyfin/jellyfin-plugin-kitsu/releases/tag/${finalAttrs.src.tag}";
++    license = lib.licenses.gpl2Only;
 +    maintainers = [ lib.maintainers.kybe236 ];
 +  };
 +})
