@@ -1,35 +1,60 @@
 From: "2kybe3" <kybe@kybe.xyz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 24/36] jellyfinPlugins.playbackreporting: init at 19
-Date: Fri, 01 Jan 2027 03:27:11 +0000
-Message-ID: <610036.patch.4258de59f8e3@nixpkgs.nixlore.dev>
+Subject: [PATCH 25/36] jellyfinPlugins.reports: init at 20
+Date: Fri, 01 Jan 2027 03:27:12 +0000
+Message-ID: <610036.patch.e3250e2ce71a@nixpkgs.nixlore.dev>
 In-Reply-To: <610036@nixpkgs.nixlore.dev>
 References: <610036@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610036/commits/4258de59f8e3245a5f47dd4d73e991895bf5e7ef
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610036/commits/e3250e2ce71ae3f3b04a5c98da63d2ef19e891e0
 X-GitHub-Login: kybe236
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../plugins/playbackreporting/deps.json       | 107 ++++++++++++++++++
- .../plugins/playbackreporting/package.nix     |  27 +++++
- 2 files changed, 134 insertions(+)
- create mode 100644 pkgs/by-name/je/jellyfin/plugins/playbackreporting/deps.json
- create mode 100644 pkgs/by-name/je/jellyfin/plugins/playbackreporting/package.nix
+ .../je/jellyfin/plugins/reports/deps.json     | 137 ++++++++++++++++++
+ .../je/jellyfin/plugins/reports/package.nix   |  27 ++++
+ 2 files changed, 164 insertions(+)
+ create mode 100644 pkgs/by-name/je/jellyfin/plugins/reports/deps.json
+ create mode 100644 pkgs/by-name/je/jellyfin/plugins/reports/package.nix
 
-diff --git a/pkgs/by-name/je/jellyfin/plugins/playbackreporting/deps.json b/pkgs/by-name/je/jellyfin/plugins/playbackreporting/deps.json
+diff --git a/pkgs/by-name/je/jellyfin/plugins/reports/deps.json b/pkgs/by-name/je/jellyfin/plugins/reports/deps.json
 new file mode 100644
-index 000000000000..a8fd28f7851b
+index 000000000000..3a24f278f950
 --- /dev/null
-+++ b/pkgs/by-name/je/jellyfin/plugins/playbackreporting/deps.json
-@@ -0,0 +1,107 @@
++++ b/pkgs/by-name/je/jellyfin/plugins/reports/deps.json
+@@ -0,0 +1,137 @@
 +[
++  {
++    "pname": "ClosedXML",
++    "version": "0.105.1",
++    "hash": "sha256-QTOxgkhKknuO8iYvbd+LTHXfvf0BtJh955Re/A/rsdg="
++  },
++  {
++    "pname": "ClosedXML.Parser",
++    "version": "2.0.0",
++    "hash": "sha256-hdQBaNy5+lR4xSxu8mggvu3I4st2RRWQbtNxhVhLo38="
++  },
 +  {
 +    "pname": "Diacritics",
 +    "version": "4.1.8",
 +    "hash": "sha256-LysXZEoee1Ju3HGivfV4TvdFYzTY+f0cu/IU/FpOnzc="
++  },
++  {
++    "pname": "DocumentFormat.OpenXml",
++    "version": "3.1.1",
++    "hash": "sha256-Ae/OjAGkFU6QlS78eh6qrRJZ9lPRqayOdV/Ao1O178w="
++  },
++  {
++    "pname": "DocumentFormat.OpenXml.Framework",
++    "version": "3.1.1",
++    "hash": "sha256-nmmxTIrtTmROSWkufbfqljGVyl0junW9d1bcAKDr8Mo="
++  },
++  {
++    "pname": "ExcelNumberFormat",
++    "version": "1.1.0",
++    "hash": "sha256-xIrzBWCY2PEjIltpwW2BT1j/KJKOH2qPtvumX+NTZvE="
 +  },
 +  {
 +    "pname": "ICU4N",
@@ -122,21 +147,26 @@ index 000000000000..a8fd28f7851b
 +    "hash": "sha256-1AT4Xym9hn2Awgul9WErwXk2bBPN58P9XfRExrIPItg="
 +  },
 +  {
-+    "pname": "SQLitePCL.pretty.netstandard",
-+    "version": "3.1.0",
-+    "hash": "sha256-UMzLOs+NPAG6Zaedi4sWZlNSy2Ydpat/7D5uwdXEU+Q="
++    "pname": "RBush.Signed",
++    "version": "4.0.0",
++    "hash": "sha256-I8/D35ODjUcseJvI8NXXoPom7lsIBAJEiXtnIKm4Kok="
 +  },
 +  {
-+    "pname": "SQLitePCLRaw.core",
-+    "version": "2.0.4",
-+    "hash": "sha256-IUfP6hlLayClMzG3V0cEU2woJrlCqvZ/J6LBQB3fZVE="
++    "pname": "SixLabors.Fonts",
++    "version": "1.0.0",
++    "hash": "sha256-kyAQcZZOdD50Lo7l7z8qnFMerJjlAV66HNBq7BI6TNM="
++  },
++  {
++    "pname": "System.IO.Packaging",
++    "version": "8.0.1",
++    "hash": "sha256-xf0BAfqQvITompBsvfpxiLts/6sRQEzdjNA3f/q/vY4="
 +  }
 +]
-diff --git a/pkgs/by-name/je/jellyfin/plugins/playbackreporting/package.nix b/pkgs/by-name/je/jellyfin/plugins/playbackreporting/package.nix
+diff --git a/pkgs/by-name/je/jellyfin/plugins/reports/package.nix b/pkgs/by-name/je/jellyfin/plugins/reports/package.nix
 new file mode 100644
-index 000000000000..4920b3f845b5
+index 000000000000..011450f38f7f
 --- /dev/null
-+++ b/pkgs/by-name/je/jellyfin/plugins/playbackreporting/package.nix
++++ b/pkgs/by-name/je/jellyfin/plugins/reports/package.nix
 @@ -0,0 +1,27 @@
 +{
 +  fetchFromGitHub,
@@ -144,24 +174,24 @@ index 000000000000..4920b3f845b5
 +  mkPlugin,
 +}:
 +mkPlugin (finalAttrs: {
-+  pname = "jellyfin-plugin-playbackreporting";
-+  version = "19";
++  pname = "jellyfin-plugin-reports";
++  version = "20";
 +
 +  src = fetchFromGitHub {
 +    owner = "jellyfin";
-+    repo = "jellyfin-plugin-playbackreporting";
++    repo = "jellyfin-plugin-reports";
 +    tag = "v${finalAttrs.version}";
-+    hash = "sha256-4i2JIzRbzUeIqTtlfUC9nyEF8kZp/7GWmNsSREfExNs=";
++    hash = "sha256-dOhDxXAOoU2Dk/eN9Fsxatj9XDt9YcdPy3bWVpd9jew=";
 +  };
 +
-+  projectFile = "Jellyfin.Plugin.PlaybackReporting/Jellyfin.Plugin.PlaybackReporting.csproj";
++  projectFile = "Jellyfin.Plugin.Reports/Jellyfin.Plugin.Reports.csproj";
 +  nugetDeps = ./deps.json;
 +
 +  meta = {
-+    description = "Collect and show user play statistics";
-+    homepage = "https://github.com/jellyfin/jellyfin-plugin-playbackreporting";
-+    changelog = "https://github.com/jellyfin/jellyfin-plugin-playbackreporting/releases/tag/${finalAttrs.src.tag}";
-+    license = lib.licenses.gpl3Only;
++    description = "Generate reports of your media library";
++    homepage = "https://github.com/jellyfin/jellyfin-plugin-reports";
++    changelog = "https://github.com/jellyfin/jellyfin-plugin-reports/releases/tag/${finalAttrs.src.tag}";
++    license = lib.licenses.mit;
 +    maintainers = [ lib.maintainers.kybe236 ];
 +  };
 +})
