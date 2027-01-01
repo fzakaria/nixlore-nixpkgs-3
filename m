@@ -1,59 +1,30 @@
-From: "iedame" <iedame@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] microsoft-gsl: 4.2.2 -> 5.0.1, fix build with clang
+Subject: Re: [PATCH 0/1] pineconemc: 11.1.2 -> 12.0.0
 Date: Fri, 01 Jan 2027 16:00:04 +0000
-Message-ID: <607742.c8284980887@nixpkgs.nixlore.dev>
-In-Reply-To: <607742@nixpkgs.nixlore.dev>
-References: <607742@nixpkgs.nixlore.dev>
+Message-ID: <609903.c8284980761@nixpkgs.nixlore.dev>
+In-Reply-To: <609903@nixpkgs.nixlore.dev>
+References: <609903@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607742#issuecomment-8284980887
-X-GitHub-Login: iedame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609903#issuecomment-8284980761
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## [`npb`](https://github.com/samestep/npb/tree/v1.3.1) · 90e04eff4a377574e20bfbb6e4f53226566729ef → 429f2844b3dde622972a5cc31fba6baaf61fdd7e
+@sachin-sankar wants to merge this PR.
 
-Generated using [`npb-gha`](https://github.com/iedame/npb-gha)
-```sh
-npb --no-merge -p microsoft-gsl -p onnxruntime -s x86_64-linux -s aarch64-linux -s aarch64-darwin --base 90e04eff4a377574e20bfbb6e4f53226566729ef --head 429f2844b3dde622972a5cc31fba6baaf61fdd7e
-```
-Logs: https://github.com/iedame/npb-gha/actions/runs/53126494117/attempts/1 (Linux), https://github.com/iedame/npb-gha/actions/runs/53151165789/attempts/1 (macOS)
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :x: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
+  - :white_large_square: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: sachin-sankar is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
+- :white_check_mark: sachin-sankar is a maintainer of all touched packages on the master branch.
 
-Expand this for a legend of all symbols below.
-- ✅ = successfully built
-- ❌ = failed to build
-- 🚫 = dependency failed to build
-- ❔ = couldn't try to build
-- ⏩ = failed to evaluate
-- ➖ = doesn't exist
-
-### `x86_64-linux`
-
-❌ → ❌ · 1 package
-- `onnxruntime`
-
-🚫 → 🚫 · 1 package
-- `onnxruntime.tests.python`
-
-✅ → ✅ · 2 packages
-- `microsoft-gsl.tests.cmake-config`
-- `microsoft-gsl`
-
-### `aarch64-linux`
-
-✅ → ✅ · 4 packages
-- `microsoft-gsl.tests.cmake-config`
-- `microsoft-gsl`
-- `onnxruntime.tests.python`
-- `onnxruntime`
-
-### `aarch64-darwin`
-
-🚫 → ✅ · 3 packages
-- `microsoft-gsl.tests.cmake-config`
-- `onnxruntime.tests.python`
-- `onnxruntime`
-
-❌ → ✅ · 1 package
-- `microsoft-gsl`
+:x: Pull Request could not be merged (#305350)
