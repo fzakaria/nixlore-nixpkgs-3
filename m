@@ -1,31 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "charludo" <charludo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] jelu: init at 0.90.5
-Date: Sun, 20 Dec 2026 17:25:24 +0000
-Message-ID: <473285.rc4994134106@nixpkgs.nixlore.dev>
-In-Reply-To: <473285.patch.be935b1d6bb7@nixpkgs.nixlore.dev>
-References: <473285@nixpkgs.nixlore.dev> <473285.patch.be935b1d6bb7@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] linux-voice-assistant: init at 2.2.1, python3Packages.pymicro-wakeword: init at 2.5.0, python3Packages.pymicro-features: init at 2.0.2
+Date: Fri, 01 Jan 2027 10:30:20 +0000
+Message-ID: <602655.c8278965353@nixpkgs.nixlore.dev>
+In-Reply-To: <602655@nixpkgs.nixlore.dev>
+References: <602655@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473285#discussion_r4994134106
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602655#issuecomment-8278965353
+X-GitHub-Login: charludo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261220172524.TuSembdIGkK5rZkZ1ezNfgwtPMce1Y3cVhAaenmCKyw@z>
 
-> diff --git a/pkgs/by-name/je/jelu/package.nix b/pkgs/by-name/je/jelu/package.nix
-> @@ -0,0 +1,154 @@
-> [...]
-> +      It provides an alternative to online services like Goodreads, giving you
-> +      full control over your reading data.
-> +    '';
-> +    homepage = "https://github.com/bayang/jelu";
-> +    changelog = "https://github.com/bayang/jelu/releases/tag/v${finalAttrs.version}";
-> +    license = lib.licenses.mit;
-> +    maintainers = with lib.maintainers; [ m0streng0 ];
-> +    platforms = lib.intersectLists jdk17.meta.platforms gradle.meta.platforms;
-
-```suggestion
-    platforms = jdk17.meta.platforms;
-```
-They should be the same
+@mweinelt mind taking another look at this?
