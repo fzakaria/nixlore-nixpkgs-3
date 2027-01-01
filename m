@@ -1,18 +1,15 @@
-From: "faukah" <faukah@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] getmail6: fix getmails not finding getmail
-Date: Fri, 01 Jan 2027 20:42:04 +0000
-Message-ID: <610230.c8290483942@nixpkgs.nixlore.dev>
-In-Reply-To: <610230@nixpkgs.nixlore.dev>
-References: <610230@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.docling-mcp: 3.3.0 -> 3.5.1
+Date: Fri, 01 Jan 2027 21:20:19 +0000
+Message-ID: <609893.merged.1798838419@nixpkgs.nixlore.dev>
+In-Reply-To: <609893@nixpkgs.nixlore.dev>
+References: <609893@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610230#issuecomment-8290483942
-X-GitHub-Login: faukah
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609893
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20270101204204.OPG35BhLGZVAWrLzn1rjyJWOluR2Haec8sqG39batD4@z>
 
-> The update is in https://github.com/NixOS/nixpkgs/pull/609923 but the other change looks good to me.
-
-Sorry, i missed that one. I'll fix this pr.
+Merged into master as 6f96c93f0c6b2c48432665d70b47e58fb448d807.
