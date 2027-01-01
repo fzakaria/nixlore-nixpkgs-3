@@ -1,10 +1,12 @@
-From: "yzx9" <yzx9@users.noreply.github.com>
+From: "Zexin Yuan" <git@yzx9.xyz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] envoy: fix build with libc++ 23
-Date: Fri, 01 Jan 2027 10:52:51 +0000
-Message-ID: <610105@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] envoy: fix build with libc++ 23
+Date: Fri, 01 Jan 2027 10:52:52 +0000
+Message-ID: <610105.patch.15902a934bd9@nixpkgs.nixlore.dev>
+In-Reply-To: <610105@nixpkgs.nixlore.dev>
+References: <610105@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610105
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610105/commits/15902a934bd9517f84dd9d14e5d34dfd2f67ddc6
 X-GitHub-Login: yzx9
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -12,41 +14,58 @@ Content-Transfer-Encoding: 8bit
 
 Assisted-by: Claude-Code:GPT-6.3
 Assisted-by: Claude-Code:GLM-5.4
-
-## Things done
-
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/610105
-base-commit: 1b8c7159e4b031f4865d229edd151cf0aed6b5e5
+ pkgs/by-name/en/envoy/module-overrides.bazel | 6 ++++++
+ pkgs/by-name/en/envoy/package.nix            | 8 ++++++++
+ 2 files changed, 14 insertions(+)
+
+diff --git a/pkgs/by-name/en/envoy/module-overrides.bazel b/pkgs/by-name/en/envoy/module-overrides.bazel
+index 655e0a7cbc0a..54c5d377f073 100644
+--- a/pkgs/by-name/en/envoy/module-overrides.bazel
++++ b/pkgs/by-name/en/envoy/module-overrides.bazel
+@@ -5,6 +5,12 @@ single_version_override(
+     patches = ["//bazel/nix:cel_cpp_antlr.patch"],
+ )
+ 
++single_version_override(
++    module_name = "dd-trace-cpp",
++    patch_strip = 1,
++    patches = ["//bazel/nix:dd_trace_cpp_iterator.patch"],
++)
++
+ single_version_override(
+     module_name = "protoc-gen-validate",
+     patch_strip = 1,
+diff --git a/pkgs/by-name/en/envoy/package.nix b/pkgs/by-name/en/envoy/package.nix
+index 2d08ccb01c45..e8846830b6bd 100644
+--- a/pkgs/by-name/en/envoy/package.nix
++++ b/pkgs/by-name/en/envoy/package.nix
+@@ -7,6 +7,7 @@
+   cmake,
+   envoy,
+   fetchFromGitHub,
++  fetchpatch,
+   fetchurl,
+   git,
+   gnumake,
+@@ -53,6 +54,12 @@ let
+   # Include jinja2 for V8's source build (wasmRuntime = "v8"), avoiding @v8_python_deps pip fetches.
+   python3Env = python3.withPackages (ps: [ ps.jinja2 ]);
+ 
++  # Include <iterator> for std::back_inserter with libc++ 23.
++  ddTraceCppIteratorPatch = fetchpatch {
++    url = "https://github.com/DataDog/dd-trace-cpp/commit/b225425c14aef023f1a6597366069381666a7378.patch";
++    hash = "sha256-t5S56MKmVn+mUUPNaDh5vwNonnS+pY8PCyAmGeRSxX8=";
++  };
++
+   cargoBazel = rustPlatform.buildRustPackage (finalAttrs: {
+     pname = "cargo-bazel";
+     version = "0.74.0";
+@@ -352,6 +359,7 @@ stdenv'.mkDerivation (finalAttrs: {
+     substitute ${./rules_java_shebang.patch} bazel/nix/rules_java_shebang.patch \
+       --subst-var-by bash "${stdenv'.shell}"
+     cp ${./cel_cpp_antlr.patch} bazel/nix/cel_cpp_antlr.patch
++    cp ${ddTraceCppIteratorPatch} bazel/nix/dd_trace_cpp_iterator.patch
+     cp ${./rules_buf_no_download.patch} bazel/nix/rules_buf_no_download.patch
+     substitute ${./rules_rust_skip_repin.patch} bazel/nix/rules_rust_skip_repin.patch \
+       --subst-var-by cargo "${cargo}/bin/cargo" \
