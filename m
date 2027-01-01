@@ -1,24 +1,55 @@
-From: "lunagl" <lunagl@users.noreply.github.com>
+From: "markwellis" <markwellis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nitrokey-app2: 2.5.2 -> 2.8.0
-Date: Fri, 01 Jan 2027 16:41:46 +0000
-Message-ID: <604466.rc5117683302@nixpkgs.nixlore.dev>
-In-Reply-To: <604466.rc5111404708@nixpkgs.nixlore.dev>
-References: <604466@nixpkgs.nixlore.dev> <604466.rc5111404708@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] meta-cli: init at 0.4.2
+Date: Fri, 01 Jan 2027 12:32:10 +0000
+Message-ID: <610131@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604466#discussion_r5117683302
-X-GitHub-Login: lunagl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610131
+X-GitHub-Login: markwellis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20270101123210.rLCS4REx3Z_J7noDlGGPVAQ-TqnpyOabHK6-0bSpEsk@z>
 
-> diff --git a/pkgs/by-name/ni/nitrokey-app2/package.nix b/pkgs/by-name/ni/nitrokey-app2/package.nix
-> @@ -15,16 +15,16 @@ let
->      ;
->  in
->  
-> -python3Packages.buildPythonApplication rec {
-> +python3Packages.buildPythonApplication (finalAttrs: {
->    pname = "nitrokey-app2";
+https://github.com/gitkb/meta
 
-`pname` doesn't affect the attribute name in nixpkgs, which would remain `nitrokey-app2`. Or is an alias still necessary?
+Assisted-by: OpenAI Codex (gpt-6.3-astra)
+
+## Things done
+
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/610131
+base-commit: 034e2a1387c818bea90858602e6a7e65a19593f2
