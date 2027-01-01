@@ -1,51 +1,65 @@
-From: "iedame" <iedame@users.noreply.github.com>
+From: "Rafael Ieda" <git@ieda.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] libretro.lowresnx: init at 0-unstable-2026-09-30
-Date: Fri, 01 Jan 2027 12:41:54 +0000
-Message-ID: <610136@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] libretro.lowresnx: init at 0-unstable-2026-09-30
+Date: Fri, 01 Jan 2027 12:41:55 +0000
+Message-ID: <610136.patch.ee2482b71bfb@nixpkgs.nixlore.dev>
+In-Reply-To: <610136@nixpkgs.nixlore.dev>
+References: <610136@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610136
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610136/commits/ee2482b71bfba87fc8412384ac5fd5f28f2b8519
 X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-init [libretro.lowresnx](https://github.com/timoinutilis/lowres-nx), Port of LowRes NX to libretro
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+Assisted-by: Claude Code (claude-opus-5-6)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/610136
-base-commit: c2789de1af1fe02de050416f94bd592b21b3720f
+ .../li/libretroPackages/cores/lowresnx.nix    | 25 +++++++++++++++++++
+ pkgs/by-name/li/libretroPackages/packages.nix |  2 ++
+ 2 files changed, 27 insertions(+)
+ create mode 100644 pkgs/by-name/li/libretroPackages/cores/lowresnx.nix
+
+diff --git a/pkgs/by-name/li/libretroPackages/cores/lowresnx.nix b/pkgs/by-name/li/libretroPackages/cores/lowresnx.nix
+new file mode 100644
+index 000000000000..482bf67310ff
+--- /dev/null
++++ b/pkgs/by-name/li/libretroPackages/cores/lowresnx.nix
+@@ -0,0 +1,25 @@
++{
++  lib,
++  fetchFromGitHub,
++  mkLibretroCore,
++}:
++mkLibretroCore {
++  core = "lowresnx";
++  version = "0-unstable-2026-09-30";
++
++  src = fetchFromGitHub {
++    owner = "timoinutilis";
++    repo = "lowres-nx";
++    rev = "63d5988f74e1eea2ecd6ea0445a8ce260b0a9822";
++    hash = "sha256-Z2JclvJrj8pzH3pDDxprWOh8TtonPdtWMlkqQrCmBlY=";
++  };
++
++  makefile = "Makefile";
++  preBuild = "cd platform/LibRetro";
++
++  meta = {
++    description = "Port of LowRes NX to libretro";
++    homepage = "https://github.com/timoinutilis/lowres-nx";
++    license = lib.licenses.zlib;
++  };
++}
+diff --git a/pkgs/by-name/li/libretroPackages/packages.nix b/pkgs/by-name/li/libretroPackages/packages.nix
+index be167d5ba850..14bfa66ae385 100644
+--- a/pkgs/by-name/li/libretroPackages/packages.nix
++++ b/pkgs/by-name/li/libretroPackages/packages.nix
+@@ -124,6 +124,8 @@ lib.makeScope newScope (self: {
+ 
+   jollycv = self.callPackage ./cores/jollycv.nix { };
+ 
++  lowresnx = self.callPackage ./cores/lowresnx.nix { };
++
+   lutro = self.callPackage ./cores/lutro.nix { };
+ 
+   mame = self.callPackage ./cores/mame.nix { };
