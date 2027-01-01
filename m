@@ -1,28 +1,40 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "A Frederick Christensen" <fauxmight@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libretro.openmsx: init at 0-unstable-2026-12-23
-Date: Fri, 01 Jan 2027 15:08:45 +0000
-Message-ID: <610104.rc5117226542@nixpkgs.nixlore.dev>
-In-Reply-To: <610104.patch.4b96a8b18546@nixpkgs.nixlore.dev>
-References: <610104@nixpkgs.nixlore.dev> <610104.patch.4b96a8b18546@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] webull-desktop: fix nettle dependency for contained custom curl
+Date: Fri, 01 Jan 2027 23:49:59 +0000
+Message-ID: <610361.patch.03f17c4565fc@nixpkgs.nixlore.dev>
+In-Reply-To: <610361@nixpkgs.nixlore.dev>
+References: <610361@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610104#discussion_r5117226542
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610361/commits/03f17c4565fcb7eb448df9c65339c3b4078eb1e4
+X-GitHub-Login: fauxmight
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20270101150845.OGGm17wCt8NfaY3qvjV73bXGkSrWgtrJyRrJSNtSqJo@z>
 
-> diff --git a/pkgs/by-name/li/libretroPackages/cores/openmsx.nix b/pkgs/by-name/li/libretroPackages/cores/openmsx.nix
-> @@ -0,0 +1,100 @@
-> [...]
-> +    rev = "02184f72dfb1e4ee13a403f95eedd2ee79eb76d0";
-> +    hash = "sha256-xNxKkw7S8jLk8fHwejNbQ7rVhkJzILmJGgCTo780sk4=";
-> +  };
-> +
-> +  # Shut down Tcl before the core is unloaded, otherwise RetroArch hangs on exit
-> +  postPatch = ''
-> +    substituteInPlace src/libretro/LibretroCore.cc \
-> +      --replace-fail "void retro_deinit() {}" "void retro_deinit() { Tcl_Finalize(); }"
+---
+ pkgs/by-name/we/webull-desktop/package.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
 
-Can we upstream this instead?
+diff --git a/pkgs/by-name/we/webull-desktop/package.nix b/pkgs/by-name/we/webull-desktop/package.nix
+index 4e8605ea129e..75823893141c 100644
+--- a/pkgs/by-name/we/webull-desktop/package.nix
++++ b/pkgs/by-name/we/webull-desktop/package.nix
+@@ -20,6 +20,7 @@
+   libpq,
+   libthai,
+   libxrandr,
++  nettle_3,
+   nss,
+   p11-kit,
+   unixodbc,
+@@ -59,6 +60,9 @@ stdenv.mkDerivation (finalAttrs: {
+         hash = "sha256-5rFC8OhelUdZ034mo2J+IngTdZW+gOOoYMQ1PkM15aA=";
+       };
+ 
++      # gnutls >=3.8.14 does not provide -lnettle which is required by curl 8.10.0
++      buildInputs = ( previousAttrs.buildInputs or []) ++ [ nettle_3 ];
++
+       # Keep the "CURL_GNUTLS_3" symbol which is sought by libwbhttpsclient.so
+       # "fix-wakeup-consumption.patch" that is applied to newer versions of curl
+       #                                is not needed and will not apply to curl-8.10.0
