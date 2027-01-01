@@ -11,5 +11,7 @@ X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20270101135039.BO6dWnN7YHq9PxMldmzSit2QijM0NI4OtX_G1knZSLE@z>
 
-Why did you remove `echo "applying Jellyfin patch $file"`?
+~Why did you remove `echo "applying Jellyfin patch $file"`?~
+My bad, you added it.
