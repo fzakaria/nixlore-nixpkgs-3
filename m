@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libretro.beetle-pce: 0-unstable-2026-11-22 -> 0-unstable-2026-12-27
-Date: Fri, 01 Jan 2027 23:12:24 +0000
-Message-ID: <610255.c8293281222@nixpkgs.nixlore.dev>
-In-Reply-To: <610255@nixpkgs.nixlore.dev>
-References: <610255@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libretro.amiberry: 8.6.1 -> 8.6.2
+Date: Fri, 01 Jan 2027 23:12:25 +0000
+Message-ID: <610267.c8293281575@nixpkgs.nixlore.dev>
+In-Reply-To: <610267@nixpkgs.nixlore.dev>
+References: <610267@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610255#issuecomment-8293281222
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610267#issuecomment-8293281575
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
