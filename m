@@ -1,27 +1,29 @@
-From: "OPNA2608" <OPNA2608@users.noreply.github.com>
+From: "agowa" <agowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] box86: Migrate to by-name
-Date: Fri, 01 Jan 2027 19:29:40 +0000
-Message-ID: <610247.rc5118486183@nixpkgs.nixlore.dev>
-In-Reply-To: <610247.patch.f2c675654b0c@nixpkgs.nixlore.dev>
-References: <610247@nixpkgs.nixlore.dev> <610247.patch.f2c675654b0c@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] monero: tighten the sandbox
+Date: Fri, 01 Jan 2027 19:30:54 +0000
+Message-ID: <596832.rc5118491134@nixpkgs.nixlore.dev>
+In-Reply-To: <596832.rc5019274401@nixpkgs.nixlore.dev>
+References: <596832@nixpkgs.nixlore.dev> <596832.rc5019274401@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610247#discussion_r5118486183
-X-GitHub-Login: OPNA2608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596832#discussion_r5118491134
+X-GitHub-Login: agowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/bo/box86/package.nix b/pkgs/by-name/bo/box86/package.nix
-> @@ -0,0 +1,114 @@
+> diff --git a/nixos/modules/services/networking/monero.nix b/nixos/modules/services/networking/monero.nix
+> @@ -301,46 +344,109 @@ in
 > [...]
-> +    };
-> +  })
-> +else if stdenv.hostPlatform.isx86_64 then
-> +  pkgsCross.gnu32.callPackage ./package.nix { inherit hello-x86_32; }
-> +else if stdenv.hostPlatform.isAarch64 then
-> +  pkgsCross.armv7l-hf-multiplatform.callPackage ./package.nix { inherit hello-x86_32; }
-> +else if stdenv.hostPlatform.isRiscV64 then
-> +  pkgsCross.riscv32.callPackage ./package.nix { inherit hello-x86_32; }
+> -        StateDirectory = lib.mkIf (lib.strings.hasPrefix "/var/lib/" cfg.dataDir) (
+> -          lib.strings.removePrefix "/var/lib/" cfg.dataDir
+> -        );
+> -        ReadWritePaths = lib.mkIf (!(lib.strings.hasPrefix "/var/lib/" cfg.dataDir)) [ cfg.dataDir ];
+> +        StateDirectory = lib.mkIf dataDirInVarLib (lib.strings.removePrefix "/var/lib/" cfg.dataDir);
+> +        ReadWritePaths = lib.mkIf (!dataDirInVarLib) [ cfg.dataDir ];
+>          WorkingDirectory = "${cfg.dataDir}";
+> +
 
-I *think* I remember reading in PRs to other derivations that pulling in `pkgsCross` like this massively increases evaluation time for everyone. Maybe better to just drop this handling and let the user use `pkgsCross.<whateverExampleWorksForTheirPlatform>.box86`…
+Well but the goal is to abstract things. Otherwise we could just remove all of this and tell people to write their own .service unit entirely as "those have little value to someone that knows how systemd works."
+
+I'll leave this one in for now. esp. because little value is still better than nothing. Or do you have a concrete suggestion for how to improve this?
