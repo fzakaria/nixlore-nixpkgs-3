@@ -1,51 +1,76 @@
-From: "plarpoon" <plarpoon@users.noreply.github.com>
+From: "Alessandro Suha" <plarpoon@zandark.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] maintainers: rename Plarpoon to plarpoon
-Date: Fri, 01 Jan 2027 01:01:21 +0000
-Message-ID: <610009@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] maintainers: rename Plarpoon to plarpoon
+Date: Fri, 01 Jan 2027 01:01:22 +0000
+Message-ID: <610009.patch.adf8b948f989@nixpkgs.nixlore.dev>
+In-Reply-To: <610009@nixpkgs.nixlore.dev>
+References: <610009@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610009
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610009/commits/adf8b948f9895f4cdb7ce1950618553bc8d2807a
 X-GitHub-Login: plarpoon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-I have officially changed my GitHub profile name from "Plarpoon" to "plarpoon" about a month ago and I am currently relying on the automatic forward that GitHub does. I do not know for how long that service will cover me, how reliable it is or if all of this forwarding is just a quirk of lack of case-sensitivity but I believe that in order to avoid any possible issue in the future I should update my name on this repository. My `githubId` is left unchanged.
-
-- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [X] Follows the [automation/AI policy].
-- Built on platform:
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/610009
-base-commit: 0e467292f00553207444cef92a53786c2f5fb378
+ maintainers/maintainer-list.nix              | 4 ++--
+ pkgs/by-name/ps/ps3-disc-dumper/package.nix  | 2 +-
+ pkgs/by-name/tu/tutanota-desktop/package.nix | 2 +-
+ pkgs/by-name/wo/wowup-cf/package.nix         | 2 +-
+ 4 files changed, 5 insertions(+), 5 deletions(-)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 901b88b88b53..cd3a0d6cbe3d 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -24138,9 +24138,9 @@
+     github = "plamper";
+     githubId = 59016721;
+   };
+-  Plarpoon = {
++  plarpoon = {
+     name = "Alessandro Suha";
+-    github = "Plarpoon";
++    github = "plarpoon";
+     githubId = 40299833;
+   };
+   PlasmaPower = {
+diff --git a/pkgs/by-name/ps/ps3-disc-dumper/package.nix b/pkgs/by-name/ps/ps3-disc-dumper/package.nix
+index 640c696f00a8..dc5a729257a0 100644
+--- a/pkgs/by-name/ps/ps3-disc-dumper/package.nix
++++ b/pkgs/by-name/ps/ps3-disc-dumper/package.nix
+@@ -86,7 +86,7 @@ buildDotnetModule (finalAttrs: {
+     maintainers = with lib.maintainers; [
+       evanjs
+       gepbird
+-      Plarpoon
++      plarpoon
+     ];
+     platforms = [ "x86_64-linux" ];
+     mainProgram = "ps3-disc-dumper";
+diff --git a/pkgs/by-name/tu/tutanota-desktop/package.nix b/pkgs/by-name/tu/tutanota-desktop/package.nix
+index b4094331702a..e16a2efd2f52 100644
+--- a/pkgs/by-name/tu/tutanota-desktop/package.nix
++++ b/pkgs/by-name/tu/tutanota-desktop/package.nix
+@@ -37,7 +37,7 @@ let
+     sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
+     maintainers = with lib.maintainers; [
+       s0ssh
+-      Plarpoon
++      plarpoon
+     ];
+     mainProgram = "tutanota-desktop";
+     platforms = lib.platforms.darwin ++ [ "x86_64-linux" ];
+diff --git a/pkgs/by-name/wo/wowup-cf/package.nix b/pkgs/by-name/wo/wowup-cf/package.nix
+index 74c35de6b9b7..e1ff5a24d316 100644
+--- a/pkgs/by-name/wo/wowup-cf/package.nix
++++ b/pkgs/by-name/wo/wowup-cf/package.nix
+@@ -37,7 +37,7 @@ appimageTools.wrapType2 {
+     sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
+     maintainers = with lib.maintainers; [
+       pbek
+-      Plarpoon
++      plarpoon
+     ];
+     platforms = [ "x86_64-linux" ];
+   };
