@@ -1,47 +1,50 @@
 From: "whispers" <vcs@whispers.systems>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] libjpeg_turbo: use system zlib
-Date: Fri, 01 Jan 2027 01:57:00 +0000
-Message-ID: <610022.patch.e1eefa5f1397@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] libjpeg_turbo: 3.2.1 -> 3.2.2
+Date: Fri, 01 Jan 2027 01:57:01 +0000
+Message-ID: <610022.patch.0cfa26f050aa@nixpkgs.nixlore.dev>
 In-Reply-To: <610022@nixpkgs.nixlore.dev>
 References: <610022@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610022/commits/e1eefa5f1397c99ce76fc31858e6e4646450b06a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610022/commits/0cfa26f050aa2e51cf3a0985a76ed0e10ccc9a48
 X-GitHub-Login: whispersofthedawn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+changelog: https://github.com/libjpeg-turbo/libjpeg-turbo/releases/tag/3.2.2
+diff: https://github.com/libjpeg-turbo/libjpeg-turbo/compare/3.2.1...3.2.2
 ---
- pkgs/by-name/li/libjpeg_turbo/package.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+ pkgs/by-name/li/libjpeg_turbo/package.nix | 12 +++++-------
+ 1 file changed, 5 insertions(+), 7 deletions(-)
 
 diff --git a/pkgs/by-name/li/libjpeg_turbo/package.nix b/pkgs/by-name/li/libjpeg_turbo/package.nix
-index 35d678ac11a7..b27fa221450e 100644
+index b27fa221450e..32af13850d88 100644
 --- a/pkgs/by-name/li/libjpeg_turbo/package.nix
 +++ b/pkgs/by-name/li/libjpeg_turbo/package.nix
-@@ -6,6 +6,7 @@
-   nasm,
-   openjdk,
-   jna,
-+  zlib,
-   enableJava ? false, # whether to build the java wrapper
-   enableJpeg7 ? false, # whether to build libjpeg with v7 compatibility
-   enableJpeg8 ? false, # whether to build libjpeg with v8 compatibility
-@@ -66,6 +67,8 @@ stdenv.mkDerivation (finalAttrs: {
-     openjdk
-   ];
+@@ -34,20 +34,18 @@ assert !(enableJpeg7 && enableJpeg8); # pick only one or none, not both
  
-+  buildInputs = [ zlib ];
-+
-   strictDeps = true;
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "libjpeg-turbo";
+-  version = "3.2.1";
++  version = "3.2.2";
  
-   cmakeFlags = [
-@@ -73,6 +76,7 @@ stdenv.mkDerivation (finalAttrs: {
-     (lib.cmakeBool "ENABLE_SHARED" enableShared)
-     (lib.cmakeBool "WITH_JPEG7" enableJpeg7)
-     (lib.cmakeBool "WITH_JPEG8" enableJpeg8)
-+    (lib.cmakeBool "WITH_SYSTEM_ZLIB" true)
-   ]
-   ++ lib.optionals enableJava [
-     (lib.cmakeFeature "WITH_JNA" "${jna}/share/java/jna.jar")
+   src = fetchFromGitHub {
+     owner = "libjpeg-turbo";
+     repo = "libjpeg-turbo";
+     tag = finalAttrs.version;
+-    hash = "sha256-CJFKco3RfZK9QS4Ft16TsFmAxte0j53RgmkWprwIdRE=";
++    hash = "sha256-/SNCLFh9YsEfT5cVEIMbk2M8quj2AtWT3xDDtYfKi+c=";
+   };
+ 
+-  patches =
+-    [ ]
+-    ++ lib.optionals stdenv.hostPlatform.isMinGW [
+-      ./mingw-boolean.patch
+-    ];
++  patches = lib.optionals stdenv.hostPlatform.isMinGW [
++    ./mingw-boolean.patch
++  ];
+ 
+   outputs = [
+     "bin"
