@@ -1,23 +1,30 @@
-From: "assembledev" <assembledev@users.noreply.github.com>
+From: "kamadorueda" <kamadorueda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] programs.opencode: init
-Date: Thu, 24 Dec 2026 17:08:19 +0000
-Message-ID: <602935.rc5048555596@nixpkgs.nixlore.dev>
-In-Reply-To: <602935.patch.daaf01c413a2@nixpkgs.nixlore.dev>
-References: <602935@nixpkgs.nixlore.dev> <602935.patch.daaf01c413a2@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stylelint: 18.2.0 -> 18.3.0
+Date: Fri, 01 Jan 2027 21:46:03 +0000
+Message-ID: <609628.r6586238353@nixpkgs.nixlore.dev>
+In-Reply-To: <609628@nixpkgs.nixlore.dev>
+References: <609628@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602935#discussion_r5048555596
-X-GitHub-Login: assembledev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609628#pullrequestreview-6586238353
+X-GitHub-Login: kamadorueda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261224170819.AFG0ApCO4JFL5lW769Mz9zDjnJpbgRGDXAeXLf6db5g@z>
 
-> diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
-> @@ -1413,6 +1413,7 @@ in
->      _module.args.opencloudPackage = pkgs.opencloud-production;
->      _module.args.name = "opencloud-production";
->    };
-> +  opencode = runTest ./opencode.nix;
+Approved.
 
-[Guidelines](https://github.com/NixOS/nixpkgs/blob/master/nixos/README.md#new-modules) require new module tests to be added to `passthru.tests`.
+Run: https://github.com/kamadorueda/nixpkgs-review-gha/actions/runs/52902305436
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+@NixOS/nixpkgs-merge-bot merge
+
+Reviewed-by: kamadorueda <kamadorueda@users.noreply.github.com>
