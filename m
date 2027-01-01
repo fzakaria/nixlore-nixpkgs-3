@@ -1,24 +1,40 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "misuzu" <bakalolka@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.05] _3proxy: 1.0.5 -> 1.0.6
-Date: Fri, 01 Jan 2027 07:58:37 +0000
-Message-ID: <610074@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] _3proxy: 1.0.5 -> 1.0.6
+Date: Fri, 01 Jan 2027 07:58:38 +0000
+Message-ID: <610074.patch.3201df743541@nixpkgs.nixlore.dev>
+In-Reply-To: <610074@nixpkgs.nixlore.dev>
+References: <610074@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610074
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610074/commits/3201df743541c305f374bddf3443c01edd1cf8e0
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #605154.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+Diff: https://github.com/3proxy/3proxy/compare/1.0.5...1.0.6
+(cherry picked from commit de62ace9d8b8b6c7d71a797c92f1b65872d30fec)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/610074
-base-commit: 71699870b3568e5f1b3023c5e3dc67d9d62cf10e
+ pkgs/by-name/_3/_3proxy/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/_3/_3proxy/package.nix b/pkgs/by-name/_3/_3proxy/package.nix
+index a5aba024a48e..68973994148f 100644
+--- a/pkgs/by-name/_3/_3proxy/package.nix
++++ b/pkgs/by-name/_3/_3proxy/package.nix
+@@ -12,13 +12,13 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "3proxy";
+-  version = "1.0.5";
++  version = "1.0.6";
+ 
+   src = fetchFromGitHub {
+     owner = "3proxy";
+     repo = "3proxy";
+     tag = finalAttrs.version;
+-    hash = "sha256-5ORUknG8lJPoEl06lb50yvgQFN6tra/lUlPMWwq54qA=";
++    hash = "sha256-BNq6kTaVZnv/iUMG77QfHIRoP23G6T0IteLwUpvwsYM=";
+   };
+ 
+   buildInputs = [
