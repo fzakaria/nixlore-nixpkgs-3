@@ -1,50 +1,53 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] grokmirror: init at 2.0.12
-Date: Fri, 01 Jan 2027 03:09:18 +0000
-Message-ID: <609662.c8271793201@nixpkgs.nixlore.dev>
-In-Reply-To: <609662@nixpkgs.nixlore.dev>
-References: <609662@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.docformatter: 1.7.8 -> 1.8.0
+Date: Fri, 01 Jan 2027 03:09:38 +0000
+Message-ID: <610032@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609662#issuecomment-8271793201
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610032
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+Diff: https://github.com/PyCQA/docformatter/compare/v1.7.8...v1.8.0
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`f30609a`](https://github.com/Defelo/nixpkgs-review-gha/commit/f30609a21623c2f1c38db22c75e1982bf927f2fd))
+Changelog: https://github.com/PyCQA/docformatter/blob/v1.8.0/CHANGELOG.md
 
-Command: `nixpkgs-review pr 609662`
-Commit: [`acbf1e54b98dfa8884595685b6a4ba7411a8278e`](https://github.com/NixOS/nixpkgs/commit/acbf1e54b98dfa8884595685b6a4ba7411a8278e) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/acbf1e54b98dfa8884595685b6a4ba7411a8278e..pull/609662/head))
-Merge: [`e7123a5e617ffbd29b5604cb66e8d4a6d6a469db`](https://github.com/NixOS/nixpkgs/commit/e7123a5e617ffbd29b5604cb66e8d4a6d6a469db)
+## Things done
 
-Triggered by @dmfrpro (45668671)
-Logs: https://github.com/dmfrpro/nixpkgs-review-gha/actions/runs/53079825803/attempts/1
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-### `x86_64-linux`
-:fast_forward: 2 packages blacklisted:
-
-- nixos-install-tools
-- tests.nixos-functions.nixos-test
-:white_check_mark: 1 package built:
-
-- grokmirror
-
----
-### `aarch64-linux`
-:fast_forward: 2 packages blacklisted:
-
-- nixos-install-tools
-- tests.nixos-functions.nixos-test
-:white_check_mark: 1 package built:
-
-- grokmirror
-
----
-### `aarch64-darwin` (sandbox = true)
-:white_check_mark: 1 package built:
-
-- grokmirror
+GitHub: https://github.com/NixOS/nixpkgs/pull/610032
+base-commit: 5e5dd5b172ad7d68058031e559608963f0d4353c
