@@ -1,41 +1,15 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/6] home-assistant-custom-components.homematicip_local: 2.15.0 -> 2.16.0
-Date: Fri, 01 Jan 2027 14:22:31 +0000
-Message-ID: <610166.patch.163aca0fa9dd@nixpkgs.nixlore.dev>
-In-Reply-To: <610166@nixpkgs.nixlore.dev>
-References: <610166@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] freelens-bin: 2.1.0 -> 2.2.0
+Date: Fri, 01 Jan 2027 14:22:34 +0000
+Message-ID: <610100.merged.1798813354@nixpkgs.nixlore.dev>
+In-Reply-To: <610100@nixpkgs.nixlore.dev>
+References: <610100@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610166/commits/163aca0fa9ddf5f9a60e196aa1f58746a0cf8e8d
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610100
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/SukramJ/custom_homematic/compare/2.15.0...2.16.0
-
-Changelog: https://github.com/SukramJ/custom_homematic/blob/2.16.0/changelog.md
----
- .../custom-components/homematicip_local/package.nix           | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/servers/home-assistant/custom-components/homematicip_local/package.nix b/pkgs/servers/home-assistant/custom-components/homematicip_local/package.nix
-index 8d13274754f5..8d6b0d821f73 100644
---- a/pkgs/servers/home-assistant/custom-components/homematicip_local/package.nix
-+++ b/pkgs/servers/home-assistant/custom-components/homematicip_local/package.nix
-@@ -17,13 +17,13 @@
- buildHomeAssistantComponent rec {
-   owner = "SukramJ";
-   domain = "homematicip_local";
--  version = "2.15.0";
-+  version = "2.16.0";
- 
-   src = fetchFromGitHub {
-     owner = "SukramJ";
-     repo = "custom_homematic";
-     tag = version;
--    hash = "sha256-CYaee+FOZSQPmik3hcVqZvLCndowMSaositNbKuAhPc=";
-+    hash = "sha256-yWyH2RCd4jrLy1PM0fZXhca3iP92bVDE5kFENjO9B7Y=";
-   };
- 
-   postPatch = ''
+Merged into master as f072bba8ceb779f66cacc1cf06d41bbea4a0c185.
