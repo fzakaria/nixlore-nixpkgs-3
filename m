@@ -1,15 +1,17 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "keenanweaver" <keenanweaver@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] snarkos: 2.2.7 -> 5.1.1
-Date: Fri, 01 Jan 2027 12:48:20 +0000
-Message-ID: <378092.c8281340104@nixpkgs.nixlore.dev>
-In-Reply-To: <378092@nixpkgs.nixlore.dev>
-References: <378092@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] millennium: 3.8.0 -> 3.10.0
+Date: Fri, 01 Jan 2027 12:48:22 +0000
+Message-ID: <610033.r6583402119@nixpkgs.nixlore.dev>
+In-Reply-To: <610033@nixpkgs.nixlore.dev>
+References: <610033@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378092#issuecomment-8281340104
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610033#pullrequestreview-6583402119
+X-GitHub-Login: keenanweaver
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff looks hood, can you run a nixpkgs review
+Approved.
+
+Reviewed-by: keenanweaver <keenanweaver@users.noreply.github.com>
