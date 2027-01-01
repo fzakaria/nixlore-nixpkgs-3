@@ -1,42 +1,42 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 039/100] checkov: 3.4.14 -> 3.4.20
-Date: Fri, 01 Jan 2027 23:56:05 +0000
-Message-ID: <610364.patch.08cb23c9dc06@nixpkgs.nixlore.dev>
+Subject: [PATCH 040/100] python3Packages.fastspec: 0.2.17 -> 0.2.21
+Date: Fri, 01 Jan 2027 23:56:06 +0000
+Message-ID: <610364.patch.0d364b59b719@nixpkgs.nixlore.dev>
 In-Reply-To: <610364@nixpkgs.nixlore.dev>
 References: <610364@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610364/commits/08cb23c9dc062243180f816737e07918d329a243
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610364/commits/0d364b59b719620a17eaed827f2162222c09759b
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/bridgecrewio/checkov/compare/3.4.14...3.4.20
+Diff: https://github.com/AnswerDotAI/fastspec/compare/0.2.17...0.2.21
 
-Changelog: https://github.com/bridgecrewio/checkov/releases/tag/3.4.20
+Changelog: https://github.com/AnswerDotAI/fastspec/blob/refs/tags/0.2.21/CHANGELOG.md
 ---
- pkgs/by-name/ch/checkov/package.nix | 4 ++--
+ pkgs/development/python-modules/fastspec/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/ch/checkov/package.nix b/pkgs/by-name/ch/checkov/package.nix
-index 8ab383804647..48f9d6aad055 100644
---- a/pkgs/by-name/ch/checkov/package.nix
-+++ b/pkgs/by-name/ch/checkov/package.nix
-@@ -7,14 +7,14 @@
+diff --git a/pkgs/development/python-modules/fastspec/default.nix b/pkgs/development/python-modules/fastspec/default.nix
+index 1adb2391a825..b57a35ef70a5 100644
+--- a/pkgs/development/python-modules/fastspec/default.nix
++++ b/pkgs/development/python-modules/fastspec/default.nix
+@@ -10,14 +10,14 @@
  
- python3.pkgs.buildPythonApplication (finalAttrs: {
-   pname = "checkov";
--  version = "3.4.14";
-+  version = "3.4.20";
+ buildPythonPackage (finalAttrs: {
+   pname = "fastspec";
+-  version = "0.2.17";
++  version = "0.2.21";
    pyproject = true;
  
    src = fetchFromGitHub {
-     owner = "bridgecrewio";
-     repo = "checkov";
+     owner = "AnswerDotAI";
+     repo = "fastspec";
      tag = finalAttrs.version;
--    hash = "sha256-epOQaldx8l396GQkXPzuYY75aqxS8CrztS/hNMcMPEA=";
-+    hash = "sha256-QySBV2R/q0HeYI1lPs9ArwyjFkl0QZvcJTEN0n5H2Zo=";
+-    hash = "sha256-zOOykCBVT04x8HnJe+OzjrOPzmTLpiRQ9kAOJd6YRFc=";
++    hash = "sha256-4IKeipfvOQwLASbaFjTdkURIpLfZPFWrNGE3qVwod6Y=";
    };
  
-   pythonRelaxDeps = [
+   build-system = [ setuptools ];
