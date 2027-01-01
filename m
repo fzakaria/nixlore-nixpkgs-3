@@ -1,24 +1,31 @@
-From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
+From: "tomfitzhenry" <tomfitzhenry@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] prefetch-npm-deps: retry interrupted response body reads
-Date: Fri, 01 Jan 2027 23:19:47 +0000
-Message-ID: <610349.r6586669367@nixpkgs.nixlore.dev>
-In-Reply-To: <610349@nixpkgs.nixlore.dev>
-References: <610349@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] coreboot-rom: init, coreboot-toolchain 26.09 -> 26.12, coreboot-utils use the same source
+Date: Fri, 01 Jan 2027 23:19:50 +0000
+Message-ID: <610183.c8293417717@nixpkgs.nixlore.dev>
+In-Reply-To: <610183@nixpkgs.nixlore.dev>
+References: <610183@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610349#pullrequestreview-6586669367
-X-GitHub-Login: nixpkgs-branch-check
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610183#issuecomment-8293417717
+X-GitHub-Login: tomfitzhenry
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Very glad to see this, and see it as an extension of existing builders like buildUBoot and buildBarebox.
 
-The PR's base branch is set to `make-disk-image/no-nix-store`, but at least 10000 commits from the `master` branch are included. Make sure you know the [right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions), then:
-- If the changes should go to the `master` branch, [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request).
-- If the changes should go to the `make-disk-image/no-nix-store` branch, rebase your PR onto the correct merge-base:
-  ```bash
-  # git rebase --onto $(git merge-base upstream/make-disk-image/no-nix-store HEAD) $(git merge-base upstream/master HEAD)
-  git rebase --onto 6d69171610869050b8c1daa07ec2446a5c897c19 90bcaa42a1cc933e758b20f3d6b1cfa24dd94b5f
-  git push --force-with-lease
-  ```
+A few things that would be hard to change if/when this is merged:
+
+- $out should be a directory, so we can include things like .config and fmap files.
+
+- `coreboot-rom` attrset doesn't seem like it should be public. Perhaps `buildCoreboot` function in pkgs/misc/coreboot/default.nix (like buildUBoot and buildBarebox) is smaller and easier to evolve.
+ 
+- Committing to all 3 of config/fullConfig/structuredConfig is hard to walk back once people use it. Perhaps we can start with configFile, which doesn't need a renderer. We can add more later if needed.
+
+For context, a few use cases I have working locally that I intend to use this with:
+
+- Alternative payloads (EDK2, CrabEFI)
+- Real hardware needing 3rdparty blobs, where I use a `files` attribute.
+- Hooks to support things like more flexible fmap builds such as vboot.
+
+cc @elliotbarner who is working on UEFI capsules: https://github.com/NixOS/nixpkgs/pull/589753 and so also might be interested in this.
