@@ -1,32 +1,34 @@
-From: "Sigmanificient" <edhyjox@gmail.com>
+From: "agowa" <agowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] catamaran: set __structuredAttrs, srictDeps
-Date: Fri, 01 Jan 2027 22:30:15 +0000
-Message-ID: <610326.patch.a4bd129b8275@nixpkgs.nixlore.dev>
-In-Reply-To: <610326@nixpkgs.nixlore.dev>
-References: <610326@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] monero: tighten the sandbox
+Date: Fri, 01 Jan 2027 19:30:54 +0000
+Message-ID: <596832.rc5118491134@nixpkgs.nixlore.dev>
+In-Reply-To: <596832.rc5019274401@nixpkgs.nixlore.dev>
+References: <596832@nixpkgs.nixlore.dev> <596832.rc5019274401@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610326/commits/a4bd129b8275127348f2b74d9586ba75690d8a94
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596832#discussion_r5118491134
+X-GitHub-Login: agowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20270101193054.rGqauxGPZtzwrBRiWCJFKgDr1bl6K126srixxzUlAMY@z>
 
----
- pkgs/by-name/ca/catamaran/package.nix | 3 +++
- 1 file changed, 3 insertions(+)
+> diff --git a/nixos/modules/services/networking/monero.nix b/nixos/modules/services/networking/monero.nix
+> @@ -301,46 +344,109 @@ in
+> [...]
+> -        StateDirectory = lib.mkIf (lib.strings.hasPrefix "/var/lib/" cfg.dataDir) (
+> -          lib.strings.removePrefix "/var/lib/" cfg.dataDir
+> -        );
+> -        ReadWritePaths = lib.mkIf (!(lib.strings.hasPrefix "/var/lib/" cfg.dataDir)) [ cfg.dataDir ];
+> +        StateDirectory = lib.mkIf dataDirInVarLib (lib.strings.removePrefix "/var/lib/" cfg.dataDir);
+> +        ReadWritePaths = lib.mkIf (!dataDirInVarLib) [ cfg.dataDir ];
+>          WorkingDirectory = "${cfg.dataDir}";
+> +
 
-diff --git a/pkgs/by-name/ca/catamaran/package.nix b/pkgs/by-name/ca/catamaran/package.nix
-index 32c107f7aa7d..5aca7a9ac1b3 100644
---- a/pkgs/by-name/ca/catamaran/package.nix
-+++ b/pkgs/by-name/ca/catamaran/package.nix
-@@ -8,6 +8,9 @@ stdenvNoCC.mkDerivation {
-   pname = "catamaran";
-   version = "0-unstable-2024-03-02";
- 
-+  __structuredAttrs = true;
-+  strictDeps = true;
-+
-   src = fetchzip {
-     url = "https://www.1001fonts.com/download/catamaran.zip";
-     stripRoot = false;
+Well but the goal is to abstract things. Otherwise we could just remove all of this and tell people to write their own .service unit entirely as "those have little value to someone that knows how systemd works."
+
+I'll leave this one in for now. esp. because little value is still better than nothing. Or do you have a concrete suggestion for how to improve this?
+
+(For me this also serves as self-documenting. So that it is clear that it is not needed when someone else looks at it down the lines)
+
+What I wanted to say with this comment is that the `lib.mkDefault ""` is intentional and has effect instead of being an empty placeholder. Esp. to people not that familiar with systemd it otherwise looks like some hardening is still missing...
