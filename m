@@ -1,15 +1,19 @@
-From: "keenanweaver" <keenanweaver@users.noreply.github.com>
+From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] rustnet: add darwin support
-Date: Fri, 01 Jan 2027 04:18:20 +0000
-Message-ID: <589051.merged.1798777100@nixpkgs.nixlore.dev>
-In-Reply-To: <589051@nixpkgs.nixlore.dev>
-References: <589051@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zapfast: 0.22.1 -> 0.23.0
+Date: Fri, 01 Jan 2027 04:19:15 +0000
+Message-ID: <608968.r6581044798@nixpkgs.nixlore.dev>
+In-Reply-To: <608968@nixpkgs.nixlore.dev>
+References: <608968@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589051
-X-GitHub-Login: keenanweaver
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608968#pullrequestreview-6581044798
+X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as fc4efa950bfb9a0980d1c5d18a4ad057d78da297.
+Approved.
+
+LGTM, thanks!!
+
+Reviewed-by: iedame <iedame@users.noreply.github.com>
