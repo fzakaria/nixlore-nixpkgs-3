@@ -1,51 +1,44 @@
-From: "guylamar2006" <guylamar2006@users.noreply.github.com>
+From: "Guy Chronister" <guychronister@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] pinboard{,-notes-backup}: migrate override wrappers to by-name
-Date: Fri, 01 Jan 2027 16:17:04 +0000
-Message-ID: <610208@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] pinboard: migrate wrapper to by-name
+Date: Fri, 01 Jan 2027 16:17:05 +0000
+Message-ID: <610208.patch.c153af965a7e@nixpkgs.nixlore.dev>
+In-Reply-To: <610208@nixpkgs.nixlore.dev>
+References: <610208@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610208
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610208/commits/c153af965a7e782dd898f632963dc9fd08d23f13
 X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Migrate `pinboard` and `pinboard-notes-backup` to by-name
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/610208
-base-commit: 0e6f6580b20b720631d839bce3aff9231857869b
+ pkgs/by-name/pi/pinboard/package.nix | 5 +++++
+ pkgs/top-level/all-packages.nix      | 2 --
+ 2 files changed, 5 insertions(+), 2 deletions(-)
+ create mode 100644 pkgs/by-name/pi/pinboard/package.nix
+
+diff --git a/pkgs/by-name/pi/pinboard/package.nix b/pkgs/by-name/pi/pinboard/package.nix
+new file mode 100644
+index 000000000000..d921c90af006
+--- /dev/null
++++ b/pkgs/by-name/pi/pinboard/package.nix
+@@ -0,0 +1,5 @@
++{
++  python3Packages,
++}:
++
++python3Packages.toPythonApplication python3Packages.pinboard
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index fb49bc955cd5..d88135a1bb31 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -7857,8 +7857,6 @@ with pkgs;
+     ocamlPackages = ocaml-ng.ocamlPackages_4_14;
+   };
+ 
+-  pinboard = with python3Packages; toPythonApplication pinboard;
+-
+   pinboard-notes-backup = haskell.lib.compose.justStaticExecutables haskellPackages.pinboard-notes-backup;
+ 
+   inherit (callPackage ../applications/virtualization/singularity/packages.nix { })
