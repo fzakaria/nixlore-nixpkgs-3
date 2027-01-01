@@ -1,33 +1,28 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "guylamar2006" <guylamar2006@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.mhcflurry: 2.5.46 -> 2.5.50
-Date: Fri, 01 Jan 2027 14:38:19 +0000
-Message-ID: <610171@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] imagemagick{_light,Big}: migrate lowPrio wrappers to by-name
+Date: Fri, 01 Jan 2027 17:19:05 +0000
+Message-ID: <610225@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610171
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610225
+X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20270101143819.WE3bcJhpXyFHxHhW1vSAM_uQkM7UOe4DhhaSKagzJp0@z>
 
-
-Diff: https://github.com/openvax/mhcflurry/compare/2.5.46...2.5.50
-Changelog: https://github.com/openvax/mhcflurry/releases/tag/2.5.50
-
-cc @samuela
+Migrate `imagemagick_light` and `imagemagickBig` wrappers to by-name
 
 ## Things done
 
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
 - Built on platform:
-  - [ ] x86_64-linux
+  - [x] x86_64-linux
   - [ ] aarch64-linux
   - [ ] aarch64-darwin
 - Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
   - [ ] [Package tests] at `passthru.tests`.
   - [ ] [NixOS tests] in [nixos/tests].
   - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
@@ -52,5 +47,5 @@ cc @samuela
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/610171
+GitHub: https://github.com/NixOS/nixpkgs/pull/610225
 base-commit: 22b38eb5834ae6c81ceb2f5f38d2538f03947c98
