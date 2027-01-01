@@ -1,56 +1,56 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.mhcflurry: 2.5.46 -> 2.5.50
-Date: Fri, 01 Jan 2027 14:38:19 +0000
-Message-ID: <610171@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.mhcflurry: 2.5.46 -> 2.5.49
+Date: Fri, 01 Jan 2027 14:38:20 +0000
+Message-ID: <610171.patch.c3b10d4a9cd5@nixpkgs.nixlore.dev>
+In-Reply-To: <610171@nixpkgs.nixlore.dev>
+References: <610171@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610171
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610171/commits/c3b10d4a9cd5cfc02aa454dab6632e82ae4253b9
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20270101143819.Zh-9rn4TPu1YDSB6z7kaOoXxfanUg6j3MCk7PTf7EWw@z>
-
 
 Diff: https://github.com/openvax/mhcflurry/compare/2.5.46...2.5.49
+
 Changelog: https://github.com/openvax/mhcflurry/releases/tag/2.5.49
-
-cc @samuela
-
-## Things done
-
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/610171
-base-commit: 22b38eb5834ae6c81ceb2f5f38d2538f03947c98
+ pkgs/development/python-modules/mhcflurry/default.nix | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/mhcflurry/default.nix b/pkgs/development/python-modules/mhcflurry/default.nix
+index e93a284f8a93..3e571e25da9d 100644
+--- a/pkgs/development/python-modules/mhcflurry/default.nix
++++ b/pkgs/development/python-modules/mhcflurry/default.nix
+@@ -31,14 +31,14 @@
+ 
+ buildPythonPackage (finalAttrs: {
+   pname = "mhcflurry";
+-  version = "2.5.46";
++  version = "2.5.50";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "openvax";
+     repo = "mhcflurry";
+     tag = finalAttrs.version;
+-    hash = "sha256-feusKOZW8MDdIqYJLRPMHJkrqHOTjHs1RJAgYtrxT1o=";
++    hash = "sha256-gxseiuAHbN9FIaOeYgiC0NDMRIx2rzRJ11vDnThTifU=";
+   };
+ 
+   build-system = [
+@@ -142,11 +142,13 @@ buildPythonPackage (finalAttrs: {
+     "test_interrupted_dual_format_calibration_loads_the_newer_file"
+ 
+     # Release tooling: requires the source tree to be a git checkout
++    "test_attached_slurm_and_gcp_produce_consumable_local_run_dir"
+     "test_brev_postprocess_archive_includes_release_holdout"
+     "test_deploy_creates_draft_noninteractively_with_release_notes"
+     "test_deploy_packages_only_requested_processing_variants"
+     "test_deploy_rejects_artifacts_from_a_different_commit"
+     "test_deploy_trained_models_presentation_only_packages_single_tarball"
++    "test_detached_modal_submission_with_confirm_provision_exits_after_submit"
+     "test_release_workflow_brev_prepare_uses_remote_postprocess"
+     "test_release_workflow_ssh_preflight_is_dry_run_visible"
+     "test_release_workflow_validates_selected_runplz_interpreter"
