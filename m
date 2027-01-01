@@ -1,34 +1,68 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.pythonegardia: patch version
-Date: Fri, 01 Jan 2027 12:06:41 +0000
-Message-ID: <610123.patch.962f1e225f59@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python3Packages.pythonegardia: modernize
+Date: Fri, 01 Jan 2027 12:06:42 +0000
+Message-ID: <610123.patch.bf1416d43551@nixpkgs.nixlore.dev>
 In-Reply-To: <610123@nixpkgs.nixlore.dev>
 References: <610123@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610123/commits/962f1e225f599c37051694ef8a6b9bc39facb090
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610123/commits/bf1416d43551e64b703bacac461f688896bcba1b
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/pythonegardia/default.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+ .../python-modules/pythonegardia/default.nix    | 17 ++++++++++-------
+ 1 file changed, 10 insertions(+), 7 deletions(-)
 
 diff --git a/pkgs/development/python-modules/pythonegardia/default.nix b/pkgs/development/python-modules/pythonegardia/default.nix
-index 9c3c568c895a..57ec1268cdc6 100644
+index 57ec1268cdc6..6deb11665a87 100644
 --- a/pkgs/development/python-modules/pythonegardia/default.nix
 +++ b/pkgs/development/python-modules/pythonegardia/default.nix
-@@ -17,6 +17,11 @@ buildPythonPackage rec {
+@@ -3,26 +3,29 @@
+   buildPythonPackage,
+   fetchFromGitHub,
+   requests,
++  setuptools,
+ }:
+ 
+-buildPythonPackage rec {
++buildPythonPackage (finalAttrs: {
+   pname = "pythonegardia";
+   version = "1.0.52";
+-  format = "setuptools";
++  pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "jeroenterheerdt";
+     repo = "python-egardia";
+-    tag = "v${version}";
++    tag = "v${finalAttrs.version}";
      hash = "sha256-lQ/7tH74MllwFe2kF5OcYSb4rQd+yJU1W6ztG4Z6Y0U=";
    };
  
-+  postPatch = ''
-+    substituteInPlace setup.py \
-+      --replace-fail "version='1.0.51'," "version='${version}',"
-+  '';
+   postPatch = ''
+     substituteInPlace setup.py \
+-      --replace-fail "version='1.0.51'," "version='${version}',"
++      --replace-fail "version='1.0.51'," "version='${finalAttrs.version}',"
+   '';
+ 
+-  propagatedBuildInputs = [ requests ];
++  build-system = [ setuptools ];
 +
-   propagatedBuildInputs = [ requests ];
++  dependencies = [ requests ];
  
    # Project has no tests, only two test file for manual interaction
+   doCheck = false;
+@@ -32,8 +35,8 @@ buildPythonPackage rec {
+   meta = {
+     description = "Python interface with Egardia/Woonveilig alarms";
+     homepage = "https://github.com/jeroenterheerdt/python-egardia";
+-    changelog = "https://github.com/jeroenterheerdt/python-egardia/releases/tag/v${version}";
++    changelog = "https://github.com/jeroenterheerdt/python-egardia/releases/tag/${finalAttrs.src.tag}";
+     license = lib.licenses.mit;
+     maintainers = with lib.maintainers; [ fab ];
+   };
+-}
++})
