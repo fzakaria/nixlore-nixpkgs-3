@@ -1,60 +1,77 @@
-From: "toastal" <toastal@users.noreply.github.com>
+From: =?utf-8?q?=C2=B7=F0=90=91=91=F0=90=91=B4=F0=90=91=95=F0=90=91=91?= =?utf-8?q?=F0=90=91=A9=F0=90=91=A4?= <toastal@posteo.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/movim: H2O paths use lists
-Date: Fri, 01 Jan 2027 07:20:26 +0000
-Message-ID: <610066@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/movim: H2O paths use lists
+Date: Fri, 01 Jan 2027 07:20:27 +0000
+Message-ID: <610066.patch.79c581d61d43@nixpkgs.nixlore.dev>
+In-Reply-To: <610066@nixpkgs.nixlore.dev>
+References: <610066@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610066
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610066/commits/79c581d61d431281d09e7a059d1b4c6cb881d63a
 X-GitHub-Login: toastal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20270101072026.v68wuXXl0SsBa2zDZYYs_ybdRBiKcYZf0SY43MpQlBo@z>
 
-List allow users to get around Nix ordering keys by name, but H2O the order matters
-```nix
-$ nix-build --no-out-link -A nixosTests.movim
-/nix/store/4d7psnylfjkb30vp3nsb2632nra3a1rr-vm-test-run-movim-ejabberd-h2o
-/nix/store/6dvjwicv5nz7dg81gjlm5c5kv8q8q54k-vm-test-run-movim-prosody-nginx
-```
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [x] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
-[^1]
-
-[^1]: Please consider [giving up MS GitHub](https://sfconservancy.org/GiveUpGitHub/) or offering a non-proprietary, non-US-corporate-controlled mirror for this free software project. I wish to delete this Microsoft account in the future, but I need more projects like this to support alternative methods to send patches & contribute.
-
+List allow users to get around Nix ordering keys by name, but H2O the
+order matters
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/610066
-base-commit: 4ea4d77c876478c7753bf43f36af6f6eabf483d9
+ nixos/modules/services/web-apps/movim.nix | 46 ++++++++++++-----------
+ 1 file changed, 25 insertions(+), 21 deletions(-)
+
+diff --git a/nixos/modules/services/web-apps/movim.nix b/nixos/modules/services/web-apps/movim.nix
+index f7dc06377c05..57e633db40d0 100644
+--- a/nixos/modules/services/web-apps/movim.nix
++++ b/nixos/modules/services/web-apps/movim.nix
+@@ -651,27 +651,31 @@ in
+           {
+             settings = {
+               paths = {
+-                "/ws/" = {
+-                  "proxy.preserve-host" = "ON";
+-                  "proxy.tunnel" = "ON";
+-                  "proxy.reverse.url" = "http://${cfg.settings.DAEMON_INTERFACE}:${toString cfg.port}/";
+-                };
+-                "/" = {
+-                  "file.dir" = "${package}/share/php/movim/public";
+-                  "file.index" = [
+-                    "index.php"
+-                    "index.html"
+-                  ];
+-                  redirect = {
+-                    url = "/index.php/";
+-                    internal = "YES";
+-                    status = 307;
+-                  };
+-                  "header.set" = [
+-                    "Content-Security-Policy: ${movimCSP}"
+-                  ];
+-                }
+-                // lib.optionalAttrs (with cfg.precompressStaticFiles; brotli.enable || gzip.enable) {
++                "/ws/" = [
++                  {
++                    "proxy.preserve-host" = "ON";
++                    "proxy.tunnel" = "ON";
++                    "proxy.reverse.url" = "http://${cfg.settings.DAEMON_INTERFACE}:${toString cfg.port}/";
++                  }
++                ];
++                "/" = [
++                  {
++                    "file.dir" = "${package}/share/php/movim/public";
++                    "file.index" = [
++                      "index.php"
++                      "index.html"
++                    ];
++                    redirect = {
++                      url = "/index.php/";
++                      internal = "YES";
++                      status = 307;
++                    };
++                    "header.set" = [
++                      "Content-Security-Policy: ${movimCSP}"
++                    ];
++                  }
++                ]
++                ++ lib.optional (with cfg.precompressStaticFiles; brotli.enable || gzip.enable) {
+                   "file.send-compressed" = "ON";
+                 };
+               };
