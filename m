@@ -1,57 +1,44 @@
-From: "otavio" <otavio@users.noreply.github.com>
+From: "Otavio Salvador" <otavio@ossystems.tech>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] linuxPackages.rtl88x2bu: 0-unstable-2026-12-04 -> 0-unstable-2026-12-31
-Date: Fri, 01 Jan 2027 09:03:33 +0000
-Message-ID: <610084@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] linuxPackages.rtl88x2bu: 0-unstable-2026-12-04 -> 0-unstable-2026-12-31
+Date: Fri, 01 Jan 2027 09:03:34 +0000
+Message-ID: <610084.patch.fdac41bbb3ae@nixpkgs.nixlore.dev>
+In-Reply-To: <610084@nixpkgs.nixlore.dev>
+References: <610084@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610084
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610084/commits/fdac41bbb3aef36b0c041726da4c6bc772fd6790
 X-GitHub-Login: otavio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Update `linuxPackages.rtl88x2bu` to the latest upstream commit.
+The new upstream commit adds support for Linux 7.4 (cfg80211 key_type
+argument in the key callbacks).
 
-Upstream change (https://github.com/RinCat/RTL88x2BU-Linux-Driver/compare/dbbd779cd59bcb65c2dd8e88182de810d27be1fd...3575fc412fdde42124169e00821f6bc1b1118eab):
-
-- `3575fc4` Linux 7.4 compat: key_type. The cfg80211 key callbacks (`add_key`, `get_key`, `del_key`) get `enum nl80211_key_type` instead of `bool pairwise` on Linux 7.4 and later. The new code is guarded by `KERNEL_VERSION(7, 4, 0)`, so builds for older kernels are not changed.
-
-AI use: this update was prepared with Claude Code (claude-opus-5-5) and reviewed by me. Tested on x86_64-linux only.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`. (kernel module: `.ko` present, `modinfo` checked)
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+Assisted-by: Claude Code (claude-opus-5-5)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/610084
-base-commit: b8697b4fbc2b6ef0a9d02a6911be2b4eea5c4763
+ pkgs/os-specific/linux/rtl88x2bu/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/os-specific/linux/rtl88x2bu/default.nix b/pkgs/os-specific/linux/rtl88x2bu/default.nix
+index 3e5e8b63fc3d..0c2afb5b94f6 100644
+--- a/pkgs/os-specific/linux/rtl88x2bu/default.nix
++++ b/pkgs/os-specific/linux/rtl88x2bu/default.nix
+@@ -10,14 +10,14 @@
+ 
+ stdenv.mkDerivation {
+   pname = "rtl88x2bu";
+-  version = "0-unstable-2026-12-04";
++  version = "0-unstable-2026-12-31";
+   __structuredAttrs = true;
+ 
+   src = fetchFromGitHub {
+     owner = "RinCat";
+     repo = "RTL88x2BU-Linux-Driver";
+-    rev = "dbbd779cd59bcb65c2dd8e88182de810d27be1fd";
+-    hash = "sha256-J8dOZbwuoR0SEYr0MY7SZhOoqSwD5pFdfuAdoF91ihs=";
++    rev = "3575fc412fdde42124169e00821f6bc1b1118eab";
++    hash = "sha256-cYhJd5ocZJvXDi7AxJKaXL+OGfe4o7LW1vtw90B7hvM=";
+   };
+ 
+   prePatch = ''
