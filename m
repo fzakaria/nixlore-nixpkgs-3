@@ -1,74 +1,33 @@
-From: "Patka" <patka@patka.dev>
+From: "Hythera" <Hythera@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mago: 1.66.3 -> 1.74.1
-Date: Fri, 01 Jan 2027 10:39:45 +0000
-Message-ID: <610103.patch.b3d82ebed85d@nixpkgs.nixlore.dev>
-In-Reply-To: <610103@nixpkgs.nixlore.dev>
-References: <610103@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mago: 1.66.3 -> 1.74.1
+Date: Fri, 01 Jan 2027 12:00:01 +0000
+Message-ID: <610103.rc5116418187@nixpkgs.nixlore.dev>
+In-Reply-To: <610103.patch.b3d82ebed85d@nixpkgs.nixlore.dev>
+References: <610103@nixpkgs.nixlore.dev> <610103.patch.b3d82ebed85d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610103/commits/b3d82ebed85dd2c69d54fb05fd19293a37283ea9
-X-GitHub-Login: patka-123
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610103#discussion_r5116418187
+X-GitHub-Login: Hythera
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20270101120001.-yx7ko41WrVc4_DNCUGuM4Zs3mr0Moq8H6VpSyhscxE@z>
 
----
- pkgs/by-name/ma/mago/package.nix | 19 +++++++++----------
- 1 file changed, 9 insertions(+), 10 deletions(-)
+> diff --git a/pkgs/by-name/ma/mago/package.nix b/pkgs/by-name/ma/mago/package.nix
+> @@ -3,41 +3,36 @@
+> [...]
+>    nativeBuildInputs = [
+>      installShellFiles
+>      pkg-config
+>    ];
+>  
+>    buildInputs = [
+> -    openssl
+> +    aws-lc
 
-diff --git a/pkgs/by-name/ma/mago/package.nix b/pkgs/by-name/ma/mago/package.nix
-index 1be0d238e01e..59ac7d65658d 100644
---- a/pkgs/by-name/ma/mago/package.nix
-+++ b/pkgs/by-name/ma/mago/package.nix
-@@ -3,33 +3,29 @@
-   lib,
-   rustPlatform,
-   fetchFromGitHub,
-+  aws-lc,
-   gitMinimal,
-   installShellFiles,
-   pkg-config,
--  openssl,
-+  rust-jemalloc-sys,
-   zstd,
-   versionCheckHook,
- }:
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "mago";
--  version = "1.66.3";
-+  version = "1.74.1";
-   __darwinAllowLocalNetworking = true;
- 
-   src = fetchFromGitHub {
-     owner = "carthage-software";
-     repo = "mago";
-     tag = finalAttrs.version;
--    hash = "sha256-1CFCmTsQ6Uu4vfvj7Vqf+y/RijhKHL+sYPLXT38Bijk=";
-+    hash = "sha256-vX4dsIqq9FlH76J84ouMiD9Hx2QTsYiSvuDdLSso/lw=";
-     forceFetchGit = true; # Does not download all files otherwise
-   };
- 
--  cargoHash = "sha256-isOc5BWgzcQFcQwOOwVjswTvQYilbRG8NxIs3f89eX4=";
--
--  env = {
--    # Get openssl-sys to use pkg-config
--    OPENSSL_NO_VENDOR = 1;
--  };
-+  cargoHash = "sha256-YL/QrXevsz02/0v2B8Mwdz7IeeVM3KZ8NicXeCQ5gZQ=";
- 
-   nativeBuildInputs = [
-     installShellFiles
-@@ -37,8 +33,11 @@ rustPlatform.buildRustPackage (finalAttrs: {
-   ];
- 
-   buildInputs = [
--    openssl
-+    aws-lc
-     zstd
-+  ]
-+  ++ lib.optionals stdenv.hostPlatform.isDarwin [
-+    rust-jemalloc-sys
-   ];
- 
-   postInstall = lib.optionalString (stdenv.buildPlatform.canExecute stdenv.hostPlatform) ''
+```suggestion
+    aws-lc
+    rust-jemalloc-sys
+```
+
+For darwin, see https://github.com/NixOS/nixpkgs/pull/610103#issuecomment-8280235687.
