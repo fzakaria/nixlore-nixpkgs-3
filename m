@@ -1,49 +1,32 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] jellyfin-ffmpeg: remove duplicate patch
-Date: Fri, 01 Jan 2027 04:46:47 +0000
-Message-ID: <610048@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] jellyfin-ffmpeg: remove duplicate patch
+Date: Fri, 01 Jan 2027 04:46:48 +0000
+Message-ID: <610048.patch.fb6340b12742@nixpkgs.nixlore.dev>
+In-Reply-To: <610048@nixpkgs.nixlore.dev>
+References: <610048@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610048
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610048/commits/fb6340b12742c289d6da7c05eebe99fe3f634f0e
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/610048
-base-commit: 6350d36700c2cc04ff8f322247ebb1d4400b549d
+ pkgs/by-name/je/jellyfin-ffmpeg/package.nix | 3 +++
+ 1 file changed, 3 insertions(+)
+
+diff --git a/pkgs/by-name/je/jellyfin-ffmpeg/package.nix b/pkgs/by-name/je/jellyfin-ffmpeg/package.nix
+index bca16371e8ca..f5e07ef4e2f3 100644
+--- a/pkgs/by-name/je/jellyfin-ffmpeg/package.nix
++++ b/pkgs/by-name/je/jellyfin-ffmpeg/package.nix
+@@ -34,6 +34,9 @@ in
+       "--extra-version=Jellyfin"
+     ];
+ 
++    # included in debian/patches/0107-backport-fixes-by-comparing-n8.1.4-and-release-8.1.patch
++    patches = lib.filter (p: p.name or "" != "vulkan-headers-1.4.370-compat.patch") old.patches;
++
+     postPatch = ''
+       for file in $(cat debian/patches/series); do
+         patch -p1 < debian/patches/$file
