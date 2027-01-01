@@ -1,49 +1,43 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] keepwn: patch version
-Date: Fri, 01 Jan 2027 13:20:44 +0000
-Message-ID: <610148@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] keepwn: patch version
+Date: Fri, 01 Jan 2027 13:20:45 +0000
+Message-ID: <610148.patch.5591dfde9037@nixpkgs.nixlore.dev>
+In-Reply-To: <610148@nixpkgs.nixlore.dev>
+References: <610148@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610148
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610148/commits/5591dfde9037f16602ab55d21bc2748e02c56547
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/610148
-base-commit: 2acb58342331751d11dd2076ace26d47c367dcdf
+ pkgs/by-name/ke/keepwn/package.nix | 7 ++++++-
+ 1 file changed, 6 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/by-name/ke/keepwn/package.nix b/pkgs/by-name/ke/keepwn/package.nix
+index 2ac9929def7d..2561d8486e84 100644
+--- a/pkgs/by-name/ke/keepwn/package.nix
++++ b/pkgs/by-name/ke/keepwn/package.nix
+@@ -17,6 +17,11 @@ python3.pkgs.buildPythonApplication (finalAttrs: {
+     hash = "sha256-z2+l7zOexcqbwkrdmB3EcYIjnGlproINF51Pcpp7Nz4=";
+   };
+ 
++  postPatch = ''
++    substituteInPlace setup.py \
++      --replace-fail 'version="0.4.0",' 'version="${finalAttrs.version}",'
++  '';
++
+   build-system = with python3.pkgs; [ setuptools ];
+ 
+   dependencies = with python3.pkgs; [
+@@ -41,7 +46,7 @@ python3.pkgs.buildPythonApplication (finalAttrs: {
+   meta = {
+     description = "Tool to automate KeePass discovery and secret extraction";
+     homepage = "https://github.com/Orange-Cyberdefense/KeePwn";
+-    changelog = "https://github.com/Orange-Cyberdefense/KeePwn/releases/tag/${finalAttrs.version}";
++    changelog = "https://github.com/Orange-Cyberdefense/KeePwn/releases/tag/${finalAttrs.src.tag}";
+     license = lib.licenses.gpl3Only;
+     maintainers = with lib.maintainers; [ fab ];
+     mainProgram = "keepwn";
