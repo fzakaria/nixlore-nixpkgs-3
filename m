@@ -1,37 +1,50 @@
-From: "Anish Pallati" <i@anish.land>
+From: "patka-123" <patka-123@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 100/100] openssh: fix CPE
-Date: Thu, 31 Dec 2026 11:25:58 +0000
-Message-ID: <609787.patch.3b997b79750a@nixpkgs.nixlore.dev>
-In-Reply-To: <609787@nixpkgs.nixlore.dev>
-References: <609787@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] phpactor: add fish and zsh completions
+Date: Fri, 01 Jan 2027 11:24:45 +0000
+Message-ID: <610111@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609787/commits/3b997b79750a6250898d0ab8913103bf0e5c3ce9
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610111
+X-GitHub-Login: patka-123
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20270101112445.rEGbm9uZDNP99lkQYZ_MGvKm6OU9Mi4TNaM3AzP2JHc@z>
 
-Signed-off-by: Anish Pallati <i@anish.land>
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
 ---
- pkgs/tools/networking/openssh/common.nix | 7 ++++++-
- 1 file changed, 6 insertions(+), 1 deletion(-)
-
-diff --git a/pkgs/tools/networking/openssh/common.nix b/pkgs/tools/networking/openssh/common.nix
-index 1467c8a060cd..e5975b3e3db8 100644
---- a/pkgs/tools/networking/openssh/common.nix
-+++ b/pkgs/tools/networking/openssh/common.nix
-@@ -306,7 +306,12 @@ stdenv.mkDerivation (finalAttrs: {
-     maintainers = extraMeta.maintainers or [ ];
-     teams = [ lib.teams.security-review ];
-     mainProgram = "ssh";
--    identifiers.cpeParts = lib.meta.cpeFullVersionWithVendor "openbsd" finalAttrs.version;
-+    identifiers.cpeParts = {
-+      vendor = "openbsd";
-+      product = "openssh";
-+      version = lib.head (lib.splitString "p" finalAttrs.version);
-+      update = "p${lib.last (lib.splitString "p" finalAttrs.version)}";
-+    };
-   }
-   // extraMeta;
- })
+GitHub: https://github.com/NixOS/nixpkgs/pull/610111
+base-commit: 2538553d50f6d6889775b8101524a74026277ed9
