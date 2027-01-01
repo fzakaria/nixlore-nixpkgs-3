@@ -1,24 +1,51 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "phanirithvij" <phanirithvij2000@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.11] greenlight: 3.9.3 -> 3.9.5
-Date: Fri, 01 Jan 2027 15:23:19 +0000
-Message-ID: <610189@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] greenlight: 3.9.3 -> 3.9.5
+Date: Fri, 01 Jan 2027 15:23:20 +0000
+Message-ID: <610189.patch.6615d075c0f9@nixpkgs.nixlore.dev>
+In-Reply-To: <610189@nixpkgs.nixlore.dev>
+References: <610189@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610189
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610189/commits/6615d075c0f9764e1e55bbb8fd96745d3e7d8dc7
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.11`, triggered by a label in #609794.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+Signed-off-by: phanirithvij <phanirithvij2000@gmail.com>
+(cherry picked from commit 2d491cf9b56179057ab36d7df564cd8f84ca928a)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/610189
-base-commit: 3d85f26c05d9be6f9455705776216cd0c96105ba
+ pkgs/by-name/gr/greenlight/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/gr/greenlight/package.nix b/pkgs/by-name/gr/greenlight/package.nix
+index ba619142bbe6..eeee1cef437b 100644
+--- a/pkgs/by-name/gr/greenlight/package.nix
++++ b/pkgs/by-name/gr/greenlight/package.nix
+@@ -20,7 +20,7 @@ let
+ in
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "greenlight";
+-  version = "3.9.3";
++  version = "3.9.5";
+ 
+   __structuredAttrs = true;
+   strictDeps = true;
+@@ -29,7 +29,7 @@ stdenv.mkDerivation (finalAttrs: {
+     owner = "bigbluebutton";
+     repo = "greenlight";
+     tag = "release-${finalAttrs.version}";
+-    hash = "sha256-SuNgPguB1r17sEbOEskszgHuEaubNKnrzl/O+u6QxZg=";
++    hash = "sha256-f70oE8Ee8hA8DBVoULD0zJZjera+kTkPDkL+VJwTW9c=";
+   };
+ 
+   patches = [
+@@ -61,7 +61,7 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   npmDeps = fetchNpmDeps {
+     inherit (finalAttrs) src;
+-    hash = "sha256-tU/Bd7jlLkctI6AIN0eehjOr6A5nJ3ARRsA1ashVtyw=";
++    hash = "sha256-dpTMKTzOiB761gUy4tkcTjSsPgMtIlySghf36+Zg1h8=";
+   };
+ 
+   rubyEnv = bundlerEnv {
