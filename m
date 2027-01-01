@@ -1,15 +1,27 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] luastatus: use Lua 5.5
-Date: Fri, 01 Jan 2027 14:28:00 +0000
-Message-ID: <571359.merged.1798813680@nixpkgs.nixlore.dev>
-In-Reply-To: <571359@nixpkgs.nixlore.dev>
-References: <571359@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] gam: 7.43.04 -> 7.57.03
+Date: Fri, 01 Jan 2027 14:25:08 +0000
+Message-ID: <606632.rc5117043452@nixpkgs.nixlore.dev>
+In-Reply-To: <606632.patch.521ac7c18d60@nixpkgs.nixlore.dev>
+References: <606632@nixpkgs.nixlore.dev> <606632.patch.521ac7c18d60@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571359
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606632#discussion_r5117043452
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3562dcb3da99b2e100990fe77f0b612484bdf059.
+> diff --git a/pkgs/by-name/ga/gam/modern-httplib2.nix b/pkgs/by-name/ga/gam/modern-httplib2.nix
+> @@ -0,0 +1,65 @@
+> [...]
+> +  ]
+> +  ++ finalAttrs.passthru.optional-dependencies.socks;
+> +
+> +  __darwinAllowLocalNetworking = true;
+> +
+> +  pythonImportsCheck = [ "modern_httplib2" ];
+> +
+> +  meta = {
+
+Please add `meta.changelog`.
