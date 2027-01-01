@@ -1,337 +1,174 @@
 From: "2kybe3" <kybe@kybe.xyz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 35/36] jellyfinPlugins.webhook: init at 22
-Date: Fri, 01 Jan 2027 03:27:22 +0000
-Message-ID: <610036.patch.28307d7ae62f@nixpkgs.nixlore.dev>
+Subject: [PATCH 36/36] nixos/jellyfin: add declarative plugin management
+Date: Fri, 01 Jan 2027 03:27:23 +0000
+Message-ID: <610036.patch.77cd1c7c112e@nixpkgs.nixlore.dev>
 In-Reply-To: <610036@nixpkgs.nixlore.dev>
 References: <610036@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610036/commits/28307d7ae62f256245348baf2df7948a66bd0528
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610036/commits/77cd1c7c112ec96ec00975d6d4bd0d1307140345
 X-GitHub-Login: kybe236
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../je/jellyfin/plugins/webhook/deps.json     | 277 ++++++++++++++++++
- .../je/jellyfin/plugins/webhook/package.nix   |  27 ++
- 2 files changed, 304 insertions(+)
- create mode 100644 pkgs/by-name/je/jellyfin/plugins/webhook/deps.json
- create mode 100644 pkgs/by-name/je/jellyfin/plugins/webhook/package.nix
+ nixos/modules/services/misc/jellyfin.nix | 65 ++++++++++++++++++++++++
+ nixos/tests/jellyfin.nix                 | 39 ++++++++++++++
+ 2 files changed, 104 insertions(+)
 
-diff --git a/pkgs/by-name/je/jellyfin/plugins/webhook/deps.json b/pkgs/by-name/je/jellyfin/plugins/webhook/deps.json
-new file mode 100644
-index 000000000000..e4281097f0ea
---- /dev/null
-+++ b/pkgs/by-name/je/jellyfin/plugins/webhook/deps.json
-@@ -0,0 +1,277 @@
-+[
-+  {
-+    "pname": "BouncyCastle.Cryptography",
-+    "version": "2.6.2",
-+    "hash": "sha256-Yjk2+x/RcVeccGOQOQcRKCiYzyx1mlFnhS5auCII+Ms="
-+  },
-+  {
-+    "pname": "Diacritics",
-+    "version": "4.1.8",
-+    "hash": "sha256-LysXZEoee1Ju3HGivfV4TvdFYzTY+f0cu/IU/FpOnzc="
-+  },
-+  {
-+    "pname": "Handlebars.Net",
-+    "version": "2.1.6",
-+    "hash": "sha256-NHYBsscfLmPXH9uU2dKM+NWGmVuWXtXx94D8FuvLgkA="
-+  },
-+  {
-+    "pname": "ICU4N",
-+    "version": "60.1.0-alpha.356",
-+    "hash": "sha256-1QyOgO7pNMeoEgBtl6o8IG4o91wD2hFUgRI0jM0ltxY="
-+  },
-+  {
-+    "pname": "ICU4N.Transliterator",
-+    "version": "60.1.0-alpha.356",
-+    "hash": "sha256-RLNwQNVqNz8Omfb/mC/rzQWVq8c7uCnNdG2qi4xJmds="
-+  },
-+  {
-+    "pname": "J2N",
-+    "version": "2.0.0",
-+    "hash": "sha256-YvtIWErlm2O49hg3lIRm5Ha8/owkQkfMudzuldC3EhA="
-+  },
-+  {
-+    "pname": "Jellyfin.Common",
-+    "version": "12.4.0",
-+    "hash": "sha256-Jz/cv7F906dtK3RNqvoy278zidLMXBu5Sz0bLQrJYbg="
-+  },
-+  {
-+    "pname": "Jellyfin.Controller",
-+    "version": "12.4.0",
-+    "hash": "sha256-zbSHWlZL7x+1aMCeB3B3oouJBodeY3rwA2qvagI/+74="
-+  },
-+  {
-+    "pname": "Jellyfin.Data",
-+    "version": "12.4.0",
-+    "hash": "sha256-x0jez7f1+Erqa7/cpxHZilPfb2hIvfxEurkjNEUplbs="
-+  },
-+  {
-+    "pname": "Jellyfin.Database.Implementations",
-+    "version": "12.4.0",
-+    "hash": "sha256-kwA5vH2Dir21CTHfJVB0y+7HyCrUQJ9buNd87OQnN2U="
-+  },
-+  {
-+    "pname": "Jellyfin.Extensions",
-+    "version": "12.4.0",
-+    "hash": "sha256-tenRNluhqYApDVvOM96Q0AiS3L3srcxRyHO+WLr+C+g="
-+  },
-+  {
-+    "pname": "Jellyfin.MediaEncoding.Keyframes",
-+    "version": "12.4.0",
-+    "hash": "sha256-KOz7k2gPZk2MWX5nbUjwntKKaSljCLt6/gXMcbGllao="
-+  },
-+  {
-+    "pname": "Jellyfin.Model",
-+    "version": "12.4.0",
-+    "hash": "sha256-+OckdRISZI7iYgst0aqa19rZWrYmDDkdkKo903+VCNQ="
-+  },
-+  {
-+    "pname": "Jellyfin.Naming",
-+    "version": "12.4.0",
-+    "hash": "sha256-vKJVQfUqXA+sVOmgOLFZ6l4iooDxsSa9p0NNo8veK9g="
-+  },
-+  {
-+    "pname": "MailKit",
-+    "version": "4.16.0",
-+    "hash": "sha256-4yyFxq8pJVTIgAJkyAYcuV2+/ZirENgUSk1OSD/gKIo="
-+  },
-+  {
-+    "pname": "Microsoft.EntityFrameworkCore",
-+    "version": "10.0.14",
-+    "hash": "sha256-ISn7Cc7bF8HUlSniBR5cWsJe3nhS4WvSJlvk0WoVZuU="
-+  },
-+  {
-+    "pname": "Microsoft.EntityFrameworkCore.Abstractions",
-+    "version": "10.0.14",
-+    "hash": "sha256-MNijMSsCCksBDQPfMFvEVFZbmRJUoZy4l10V+82Ysmo="
-+  },
-+  {
-+    "pname": "Microsoft.EntityFrameworkCore.Analyzers",
-+    "version": "10.0.14",
-+    "hash": "sha256-hJePLMTRCBELmZgMaiYK1GC8nJzpSDOLHLDrJIhltRk="
-+  },
-+  {
-+    "pname": "Microsoft.EntityFrameworkCore.Relational",
-+    "version": "10.0.14",
-+    "hash": "sha256-Ra56SY6M7ANJtS07ND72T4rQRWgEEkIJdD9Oow4YY70="
-+  },
-+  {
-+    "pname": "Microsoft.Extensions.Caching.Abstractions",
-+    "version": "10.0.14",
-+    "hash": "sha256-K+XFw6cOVFHCsHc4r9/c6gKWgu90Zq+EHeZkFVOABEs="
-+  },
-+  {
-+    "pname": "Microsoft.Extensions.Caching.Memory",
-+    "version": "10.0.14",
-+    "hash": "sha256-MWPEjHpOVA+P4EiLnOBKaflAx9UY90XGVTMQozlO3m8="
-+  },
-+  {
-+    "pname": "Microsoft.Extensions.Caching.Memory",
-+    "version": "2.0.0",
-+    "hash": "sha256-1fnNvp62KrviVwYlqVl1CbdaZVpCDah9eCZeNDGDbWM="
-+  },
-+  {
-+    "pname": "Microsoft.Extensions.Configuration",
-+    "version": "10.0.0",
-+    "hash": "sha256-MsLskVPpkCvov5+DWIaALCt1qfRRX4u228eHxvpE0dg="
-+  },
-+  {
-+    "pname": "Microsoft.Extensions.Configuration",
-+    "version": "10.0.14",
-+    "hash": "sha256-sMoVuQeKRc/12LSIz9HHVzXMQCDRPDDbeXM+QkJu9a0="
-+  },
-+  {
-+    "pname": "Microsoft.Extensions.Configuration.Abstractions",
-+    "version": "10.0.0",
-+    "hash": "sha256-GcgrnTAieCV7AVT13zyOjfwwL86e99iiO/MiMOxPGG0="
-+  },
-+  {
-+    "pname": "Microsoft.Extensions.Configuration.Abstractions",
-+    "version": "10.0.14",
-+    "hash": "sha256-lsCkICXAFxXnAqGv4i0L0UMEqO8vjmXIy6ZuhellwO0="
-+  },
-+  {
-+    "pname": "Microsoft.Extensions.Configuration.Binder",
-+    "version": "10.0.0",
-+    "hash": "sha256-YSiWoA3VQR22k6+bSEAUqeG7UDzZlJfHWDTubUO5V8U="
-+  },
-+  {
-+    "pname": "Microsoft.Extensions.Configuration.Binder",
-+    "version": "10.0.14",
-+    "hash": "sha256-1uCl0r+ku7c/ZPcx7sl44kP4CSc6D9TxUNzu07e0Ma8="
-+  },
-+  {
-+    "pname": "Microsoft.Extensions.DependencyInjection",
-+    "version": "10.0.0",
-+    "hash": "sha256-LYm9hVlo/R9c2aAKHsDYJ5vY9U0+3Jvclme3ou3BtvQ="
-+  },
-+  {
-+    "pname": "Microsoft.Extensions.DependencyInjection",
-+    "version": "10.0.14",
-+    "hash": "sha256-EU4Bk0tjcAnVW009aOsGoi6xtv/75w2wlEJ2OP53LUk="
-+  },
-+  {
-+    "pname": "Microsoft.Extensions.DependencyInjection.Abstractions",
-+    "version": "10.0.0",
-+    "hash": "sha256-9iodXP39YqgxomnOPOxd/mzbG0JfOSXzFoNU3omT2Ps="
-+  },
-+  {
-+    "pname": "Microsoft.Extensions.DependencyInjection.Abstractions",
-+    "version": "10.0.14",
-+    "hash": "sha256-eaweSAmGYrBSKR5eCCnTf476Zae1RCfsEFQWmVlcrd8="
-+  },
-+  {
-+    "pname": "Microsoft.Extensions.Diagnostics",
-+    "version": "10.0.0",
-+    "hash": "sha256-o7QkCisEcFIh227qBUfWFci2ns4cgEpLqpX7YvHGToQ="
-+  },
-+  {
-+    "pname": "Microsoft.Extensions.Diagnostics.Abstractions",
-+    "version": "10.0.0",
-+    "hash": "sha256-cix7QxQ/g3sj6reXu3jn0cRv2RijzceaLLkchEGTt5E="
-+  },
-+  {
-+    "pname": "Microsoft.Extensions.Http",
-+    "version": "10.0.0",
-+    "hash": "sha256-gnsO9erEi7xLS3QwYukcrzPDpcUgRkNFnGzPARHVjrs="
-+  },
-+  {
-+    "pname": "Microsoft.Extensions.Logging",
-+    "version": "10.0.0",
-+    "hash": "sha256-P+zPAadLL63k/GqK34/qChqQjY9aIRxZfxlB9lqsSrs="
-+  },
-+  {
-+    "pname": "Microsoft.Extensions.Logging",
-+    "version": "10.0.14",
-+    "hash": "sha256-/cSTTzhXSCwqHP/UnB0L9ALxCxGwCTOm/GIugbUlJHQ="
-+  },
-+  {
-+    "pname": "Microsoft.Extensions.Logging.Abstractions",
-+    "version": "10.0.0",
-+    "hash": "sha256-BnhgGZc01HwTSxogavq7Ueq4V7iMA3wPnbfRwQ4RhGk="
-+  },
-+  {
-+    "pname": "Microsoft.Extensions.Logging.Abstractions",
-+    "version": "10.0.14",
-+    "hash": "sha256-pKLCc8ewhBGk6tCwvMXhrDwDEsobttL41pxWSNALF+A="
-+  },
-+  {
-+    "pname": "Microsoft.Extensions.Options",
-+    "version": "10.0.0",
-+    "hash": "sha256-j5MOqZSKeUtxxzmZjzZMGy0vELHdvPraqwTQQQNVsYA="
-+  },
-+  {
-+    "pname": "Microsoft.Extensions.Options",
-+    "version": "10.0.14",
-+    "hash": "sha256-KpSvWLe9KPlz2mOI4KQoHWjUbvwZLy7ptm4pV2GY6Cs="
-+  },
-+  {
-+    "pname": "Microsoft.Extensions.Options.ConfigurationExtensions",
-+    "version": "10.0.0",
-+    "hash": "sha256-XGAs5DxMvWnmjX8dqRwKY0vsuS40SHvsfJqB1rO4L7k="
-+  },
-+  {
-+    "pname": "Microsoft.Extensions.Primitives",
-+    "version": "10.0.0",
-+    "hash": "sha256-Dup08KcptLjlnpN5t5//+p4n8FUTgRAq4n/w1s6us+I="
-+  },
-+  {
-+    "pname": "Microsoft.Extensions.Primitives",
-+    "version": "10.0.14",
-+    "hash": "sha256-8u1dXFbG/Uzw5CN9oSHnbz0Ukulj83eW1cXi3Gh+7iw="
-+  },
-+  {
-+    "pname": "MimeKit",
-+    "version": "4.16.0",
-+    "hash": "sha256-yWGXVm+EHvBSsZlVHdWdD+rVwdf/5hHxsUfJMSd2Afo="
-+  },
-+  {
-+    "pname": "MQTTnet",
-+    "version": "4.3.7.1207",
-+    "hash": "sha256-1XRXD9KztTiJGWjOjNBWeP26OV3/jbCZWFSt7Gt5Y3w="
-+  },
-+  {
-+    "pname": "MQTTnet.Extensions.ManagedClient",
-+    "version": "4.3.7.1207",
-+    "hash": "sha256-Kbv6D2D/0HFzuMkIOj7WzKwBFqTn0UtXyHYL0VTd3hc="
-+  },
-+  {
-+    "pname": "NEbml",
-+    "version": "1.1.0.5",
-+    "hash": "sha256-MrQLekP6z5y6rfqnCbLefkYv4Fm8di4HqZ/AiYTzBQ4="
-+  },
-+  {
-+    "pname": "Polly",
-+    "version": "8.7.0",
-+    "hash": "sha256-iMNusWW+4nuIvkNLUaoru23Roe9vpC140TOIHbLvewE="
-+  },
-+  {
-+    "pname": "Polly.Core",
-+    "version": "8.7.0",
-+    "hash": "sha256-1AT4Xym9hn2Awgul9WErwXk2bBPN58P9XfRExrIPItg="
-+  },
-+  {
-+    "pname": "SerilogAnalyzer",
-+    "version": "0.15.0",
-+    "hash": "sha256-NG0osFNhuVIHDUOd3ZUpygSd0foH3C2QwECURL9nA00="
-+  },
-+  {
-+    "pname": "SmartAnalyzers.MultithreadingAnalyzer",
-+    "version": "1.1.31",
-+    "hash": "sha256-UOhn4T8f5cql/ix8IHecvP6sHUkw2PmnmEfV0jPRZeI="
-+  },
-+  {
-+    "pname": "StyleCop.Analyzers",
-+    "version": "1.2.0-beta.556",
-+    "hash": "sha256-97YYQcr5vZxTvi36608eUkA1wb6xllZQ7UcXbjrYIfU="
-+  },
-+  {
-+    "pname": "StyleCop.Analyzers.Unstable",
-+    "version": "1.2.0.556",
-+    "hash": "sha256-aVop7a9r+X2RsZETgngBm3qQPEIiPBWgHzicGSTEymc="
-+  },
-+  {
-+    "pname": "System.Security.Cryptography.Pkcs",
-+    "version": "10.0.0",
-+    "hash": "sha256-d3sLG+LZ3+N/h/6gdJcVKOgbBO6wYb66NfXalAEDqnE="
-+  }
-+]
-diff --git a/pkgs/by-name/je/jellyfin/plugins/webhook/package.nix b/pkgs/by-name/je/jellyfin/plugins/webhook/package.nix
-new file mode 100644
-index 000000000000..e5857f62ead4
---- /dev/null
-+++ b/pkgs/by-name/je/jellyfin/plugins/webhook/package.nix
-@@ -0,0 +1,27 @@
-+{
-+  fetchFromGitHub,
-+  lib,
-+  mkPlugin,
-+}:
-+mkPlugin (finalAttrs: {
-+  pname = "jellyfin-plugin-webhook";
-+  version = "22";
+diff --git a/nixos/modules/services/misc/jellyfin.nix b/nixos/modules/services/misc/jellyfin.nix
+index 7859144c81ae..4a010162eebe 100644
+--- a/nixos/modules/services/misc/jellyfin.nix
++++ b/nixos/modules/services/misc/jellyfin.nix
+@@ -26,7 +26,9 @@ let
+     bool
+     enum
+     ints
++    listOf
+     nullOr
++    package
+     path
+     str
+     submodule
+@@ -95,6 +97,13 @@ in
+ 
+       package = mkPackageOption pkgs "jellyfin" { };
+ 
++      plugins = mkOption {
++        type = listOf package;
++        default = [ ];
++        example = literalExpression "[ pkgs.jellyfinPlugins.webhook ]";
++        description = "Plugins to install.";
++      };
 +
-+  src = fetchFromGitHub {
-+    owner = "jellyfin";
-+    repo = "jellyfin-plugin-webhook";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-FpRfqEJVDLRh+lklC5lMk5bTEGAREU38zfEbWC2oOZA=";
-+  };
+       user = mkOption {
+         type = str;
+         default = "jellyfin";
+@@ -370,6 +379,10 @@ in
+           mode = "700";
+           inherit (cfg) user group;
+         };
++        "${cfg.dataDir}/plugins"."d" = {
++          mode = "700";
++          inherit (cfg) user group;
++        };
+         "${cfg.configDir}"."d" = {
+           mode = "700";
+           inherit (cfg) user group;
+@@ -383,6 +396,58 @@ in
+           inherit (cfg) user group;
+         };
+       };
++      services.jellyfin-plugins = {
++        description = "Prepare Jellyfin plugins";
++        before = [ "jellyfin.service" ];
++        requiredBy = [ "jellyfin.service" ];
 +
-+  projectFile = "Jellyfin.Plugin.Webhook/Jellyfin.Plugin.Webhook.csproj";
-+  nugetDeps = ./deps.json;
++        serviceConfig = {
++          Type = "oneshot";
++          RemainAfterExit = true;
++          User = cfg.user;
++          Group = cfg.group;
++          UMask = "0077";
++        };
 +
-+  meta = {
-+    description = "Sends notifications to destinations via webhooks.";
-+    homepage = "https://github.com/jellyfin/jellyfin-plugin-webhook";
-+    changelog = "https://github.com/jellyfin/jellyfin-plugin-webhook/releases/tag/${finalAttrs.src.tag}";
-+    license = lib.licenses.gpl3Only;
-+    maintainers = [ lib.maintainers.kybe236 ];
-+  };
-+})
++        script = ''
++          mkdir -p "${cfg.dataDir}/plugins"
++
++          ${lib.concatMapStringsSep "\n" (plugin: ''
++            pluginDir="${cfg.dataDir}/plugins/${plugin.pname}"
++            mkdir -p "$pluginDir"
++
++            touch "$pluginDir/.nix-managed"
++            find "$pluginDir" -maxdepth 1 -type l -delete
++
++            for f in "${plugin}/lib/${plugin.pname}"/*; do
++              ln -sfn "$f" "$pluginDir/$(basename "$f")"
++            done
++          '') cfg.plugins}
++
++          desired=( ${lib.concatMapStringsSep " " (p: ''"${p.pname}"'') cfg.plugins} )
++
++          for dir in "${cfg.dataDir}/plugins"/*; do
++            [ -d "$dir" ] || continue
++            name=$(basename "$dir")
++
++            if [ ! -f "$dir/.nix-managed" ]; then
++              continue
++            fi
++
++            keep=false
++            for wanted in "''${desired[@]}"; do
++              if [ "$name" = "$wanted" ]; then
++                keep=true
++                break
++              fi
++            done
++
++            if [ "$keep" = false ]; then
++              rm -rf "$dir"
++            fi
++          done
++        '';
++      };
+       services.jellyfin = {
+         description = "Jellyfin Media Server";
+         after = [ "network-online.target" ];
+diff --git a/nixos/tests/jellyfin.nix b/nixos/tests/jellyfin.nix
+index 3c89460ff18c..f069232cbc4e 100644
+--- a/nixos/tests/jellyfin.nix
++++ b/nixos/tests/jellyfin.nix
+@@ -12,6 +12,16 @@
+       virtualisation.diskSize = 3 * 1024;
+     };
+ 
++    machineWithPlugins = {
++      services.jellyfin = {
++        enable = true;
++        plugins = [
++          pkgs.jellyfinPlugins.webhook
++        ];
++      };
++      virtualisation.diskSize = 3 * 1024;
++    };
++
+     machineWithTranscoding = {
+       services.jellyfin = {
+         enable = true;
+@@ -224,6 +234,35 @@
+           assert qsv_config.get("HardwareAccelerationType") == "qsv", f"Hardware acceleration type: expected 'qsv', got '{qsv_config.get('HardwareAccelerationType')}'"
+           assert qsv_config.get("QsvDevice") == "/dev/dri/renderD128", f"QSV device: expected '/dev/dri/renderD128', got '{qsv_config.get('QsvDevice')}'"
+ 
++      with subtest("Plugins are loaded"):
++        wait_for_jellyfin(machineWithPlugins)
++
++        machineWithPlugins.wait_until_succeeds(api_get("/Startup/Configuration"))
++        machineWithPlugins.succeed(api_get("/Startup/FirstUser"))
++        machineWithPlugins.succeed(api_post("/Startup/Complete"))
++
++        auth_result = json.loads(machineWithPlugins.succeed(
++          api_post("/Users/AuthenticateByName", "${payloads.auth}")
++        ))
++        token = auth_result["AccessToken"]
++
++        def api_get_with_token(path):
++          return f"curl --fail 'http://localhost:8096{path}' -H 'Authorization:MediaBrowser Client=\"Test\", DeviceId=\"test\", Token={token}'"
++
++        plugins = json.loads(
++          machineWithPlugins.succeed(api_get_with_token("/Plugins"))
++        )
++
++        print(f"Loaded plugins: {json.dumps(plugins, indent=2)}")
++
++        assert any(
++          plugin["Name"] == "jellyfin-plugin-webhook"
++          and plugin["Status"] == "Active"
++          for plugin in plugins
++        ), f"SSO plugin not active: {plugins}"
++
++        machineWithPlugins.shutdown()
++
+ 
+       with machine.nested("Wizard completes"):
+           machine.wait_until_succeeds(api_get("/Startup/Configuration"))
