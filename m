@@ -1,15 +1,27 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "Malix-Labs" <Malix-Labs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/goeland: fix default schedule
-Date: Fri, 01 Jan 2027 22:53:31 +0000
-Message-ID: <609868.merged.1798844011@nixpkgs.nixlore.dev>
-In-Reply-To: <609868@nixpkgs.nixlore.dev>
-References: <609868@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] lib.options: add `optionToDoc`
+Date: Fri, 01 Jan 2027 22:53:36 +0000
+Message-ID: <553364.rc5119350611@nixpkgs.nixlore.dev>
+In-Reply-To: <553364.rc4580423314@nixpkgs.nixlore.dev>
+References: <553364@nixpkgs.nixlore.dev> <553364.rc4580423314@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609868
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553364#discussion_r5119350611
+X-GitHub-Login: Malix-Labs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9a2cc39b15496d718a4dc6b899b0b002c2e37e40.
+> diff --git a/lib/options.nix b/lib/options.nix
+> @@ -564,66 +575,459 @@ rec {
+> [...]
+> +    ```
+> +  */
+> +  optionToDoc' =
+> +    {
+> +      mode ? "input",
+> +    }:
+> +    assert elem mode [
+> +      "input"
+
+I'm keeping this one unresolved just to keep that in mind
