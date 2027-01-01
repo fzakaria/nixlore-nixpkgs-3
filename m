@@ -1,46 +1,22 @@
-From: "Sigmanificient" <edhyjox@gmail.com>
+From: "JonasFranke" <JonasFranke@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] taxi-cli: use finalAttrs, tag
-Date: Fri, 01 Jan 2027 22:40:57 +0000
-Message-ID: <610334.patch.45041326d3ec@nixpkgs.nixlore.dev>
-In-Reply-To: <610334@nixpkgs.nixlore.dev>
-References: <610334@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jinja2-cli: update to v1.1.1
+Date: Fri, 01 Jan 2027 22:41:08 +0000
+Message-ID: <610124.c8292709797@nixpkgs.nixlore.dev>
+In-Reply-To: <610124@nixpkgs.nixlore.dev>
+References: <610124@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610334/commits/45041326d3ec442c3b98d5941b2fba8058629b70
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610124#issuecomment-8292709797
+X-GitHub-Login: JonasFranke
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/taxi/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> > [@mattrobenolt](https://github.com/mattrobenolt) as you are currently not listed in maintainers/maintainer-list.nix you would first need to add yourself there before you can be added as maintainer of this package.
+> > Let me know if you need any help doing that
+> 
+> #610283
+> 
+> I think this is sufficient, lemme know if there's more to it.
 
-diff --git a/pkgs/development/python-modules/taxi/default.nix b/pkgs/development/python-modules/taxi/default.nix
-index 11b3cab3b6e8..fbc01ef41029 100644
---- a/pkgs/development/python-modules/taxi/default.nix
-+++ b/pkgs/development/python-modules/taxi/default.nix
-@@ -9,7 +9,7 @@
-   freezegun,
- }:
- 
--buildPythonPackage rec {
-+buildPythonPackage (finalAttrs: {
-   pname = "taxi";
-   version = "6.3.3";
-   pyproject = true;
-@@ -17,7 +17,7 @@ buildPythonPackage rec {
-   src = fetchFromGitHub {
-     owner = "sephii";
-     repo = "taxi";
--    rev = version;
-+    tag = finalAttrs.version;
-     hash = "sha256-FeAfat5/Dq0y/XHFbZnOEgFix2z+dP5GXvAANLTPFP8=";
-   };
- 
-@@ -44,4 +44,4 @@ buildPythonPackage rec {
-     license = lib.licenses.wtfpl;
-     maintainers = with lib.maintainers; [ jocelynthode ];
-   };
--}
-+})
+like mentioned in https://github.com/NixOS/nixpkgs/pull/610283#issuecomment-8291946324 adding yourself to the package is probably the easiest
