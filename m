@@ -1,18 +1,27 @@
-From: "Guelakais" <Guelakais@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Module-backed config file generation exposed beyond NixOS
-Date: Fri, 01 Jan 2027 15:08:48 +0000
-Message-ID: <564656.c8283959424@nixpkgs.nixlore.dev>
-In-Reply-To: <564656@nixpkgs.nixlore.dev>
-References: <564656@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] libtorrent-rasterbar-1_2_x: 1.2.19 -> 1.2.20; switch to cmake build
+Date: Fri, 01 Jan 2027 15:11:21 +0000
+Message-ID: <608520.rc5117246203@nixpkgs.nixlore.dev>
+In-Reply-To: <608520.patch.0be530ce78b1@nixpkgs.nixlore.dev>
+References: <608520@nixpkgs.nixlore.dev> <608520.patch.0be530ce78b1@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/564656#issuecomment-8283959424
-X-GitHub-Login: Guelakais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608520#discussion_r5117246203
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20270101150848.YkQBngnsDMiG4_YEI86y79i86LVAfEulKoEQp42-CO8@z>
 
-> Sounds like [`home.file`](https://nix-community.github.io/home-manager/usage/dotfiles.html#advanced-file-behavior) from home-manager, no?
+> diff --git a/pkgs/by-name/li/libtorrent-rasterbar-1_2_x/package.nix b/pkgs/by-name/li/libtorrent-rasterbar-1_2_x/package.nix
+> @@ -1,83 +1,119 @@
+> [...]
+> +
+> +    finalPrefix=''${prefix}
+> +
+> +    mapfile -t pyFiles < <(find "$out" \
+> +      \( -type f -name 'libtorrent*.so' \) \
+> +      -o -type d -name 'libtorrent*.egg-info' \
+> +      -o -type d -name 'libtorrent*.dist-info')
+> +    (( ''${#pyFiles[@]} )) || die "python bindings not found in $out"
 
-I have been thinking for some time that we actually need something like this—or perhaps a seamless bridge—that would allow Home Manager to be plugged into NixOS, much like a library or a module. As it stands, these two systems are better understood as distinct distributions whose layers happen to overlap. On a standard NixOS installation with a single user, Home Manager doesn't make much sense to me, since everything it addresses can be handled directly via NixOS itself or through Flakes. Furthermore, at a fundamental level, the lack of portability within the NixOS ecosystem has led to significant duplication of implementation. For instance, what is the actual difference between `programs.<name>` and `services.<name>`—take Sway, for example? Does Sway don't require a service to be properly integrated as a compositor? According to the current [implementation](https://github.com/NixOS/nixpkgs/blob/master/nixos/modules/programs/wayland/sway.nix), it does need a Service. But what does that imply about these two interfaces? There is no clear distinction here.
+Is `die` defined? Perhaps you want `dieHook`?
