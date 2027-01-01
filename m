@@ -1,46 +1,54 @@
-From: "Muhammad Falak R Wani" <falakreyaz@gmail.com>
+From: "DhashS" <DhashS@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] worktrunk: 0.84.0 -> 0.86.0
-Date: Fri, 01 Jan 2027 05:14:04 +0000
-Message-ID: <610056.patch.e6daa8310ec7@nixpkgs.nixlore.dev>
-In-Reply-To: <610056@nixpkgs.nixlore.dev>
-References: <610056@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] nixos/bazelisk: init
+Date: Fri, 01 Jan 2027 04:57:12 +0000
+Message-ID: <610052@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610056/commits/e6daa8310ec7b6e92d0934903aa046763c993b0c
-X-GitHub-Login: mfrw
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610052
+X-GitHub-Login: DhashS
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20270101045712.yaGAz8cNS366y3EigH-ATWdsWh3buVKPkjc_jzzlvlI@z>
 
-Diff: https://github.com/max-sixty/worktrunk/compare/v0.84.0...v0.86.0
-Changelog: https://github.com/max-sixty/worktrunk/blob/v0.86.0/CHANGELOG.md
+Re-submission of #510826 
 
-Signed-off-by: Muhammad Falak R Wani <falakreyaz@gmail.com>
+This gets `bazelisk` working on NixOS by passing `CC` and `CXX` conditionally, using the system linker (not Nix's) and enabling `envfs`, which to my understanding allows applications that expect FHS to run. Makes bazelisk work on my machine.
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [x] Module addition: when adding a new NixOS module.
+  - [x] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
 ---
- pkgs/by-name/wo/worktrunk/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/by-name/wo/worktrunk/package.nix b/pkgs/by-name/wo/worktrunk/package.nix
-index 0f32bcd2a835..19d7e7ac832a 100644
---- a/pkgs/by-name/wo/worktrunk/package.nix
-+++ b/pkgs/by-name/wo/worktrunk/package.nix
-@@ -14,16 +14,16 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "worktrunk";
--  version = "0.84.0";
-+  version = "0.86.0";
- 
-   src = fetchFromGitHub {
-     owner = "max-sixty";
-     repo = "worktrunk";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-0Mc6Mq7hGDqUYnZvYoVS6zt/Zv7q4F6CE+B9AosPuL4=";
-+    hash = "sha256-na/C5hbU79DGa8apJF6xsZo5aDo/b1f1m1Ygp96ThX4=";
-   };
- 
--  cargoHash = "sha256-vtTBbYr4BYR9Sp7x21K83raeKodblhKCgKvN+8ock1k=";
-+  cargoHash = "sha256-o94TEMU9LhjGWnlWabUUtkgQhooduz0V20Ba4gbfETM=";
- 
-   cargoBuildFlags = [ "--package=worktrunk" ];
- 
+GitHub: https://github.com/NixOS/nixpkgs/pull/610052
+base-commit: e10111319b16c5b5fb72a5d9e804e66da063dd61
