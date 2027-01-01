@@ -1,37 +1,54 @@
-From: "Sha1rholder" <main@sha1.dev>
+From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] deepseek-harness-desktop: 0.4.0-rc.1 -> 0.4.0-rc.2
-Date: Mon, 28 Dec 2026 20:30:13 +0000
-Message-ID: <608649.patch.cc19926e0570@nixpkgs.nixlore.dev>
-In-Reply-To: <608649@nixpkgs.nixlore.dev>
-References: <608649@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] libretro.tyrquake: init at 0-unstable-2027-01-01
+Date: Fri, 01 Jan 2027 15:05:22 +0000
+Message-ID: <610184@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608649/commits/cc19926e05705040e6cbbb1170556b8c6f2188c1
-X-GitHub-Login: Sha1rholder
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610184
+X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20270101150522.Dn95GIiwZcxvqsO8Dokd2v2jSX68Hor1mHeV66C4HGM@z>
 
-Assisted-by: openai codex gpt-6.3-astra
+supersedes https://github.com/NixOS/nixpkgs/pull/524934
+
+init [libretro.tyrquake](https://github.com/libretro/tyrquake), Port of TyrQuake to libretro
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
 ---
- pkgs/by-name/de/deepseek-harness-desktop/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/de/deepseek-harness-desktop/package.nix b/pkgs/by-name/de/deepseek-harness-desktop/package.nix
-index e2ebc1cb5033..ba5137ea6a91 100644
---- a/pkgs/by-name/de/deepseek-harness-desktop/package.nix
-+++ b/pkgs/by-name/de/deepseek-harness-desktop/package.nix
-@@ -73,11 +73,11 @@ let
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "deepseek-harness-desktop";
--  version = "0.4.0-rc.1";
-+  version = "0.4.0-rc.2";
- 
-   src = fetchurl {
-     url = "https://download.deepseek.com/dsh-desk/bin/linux-x64/stable/deepseek-harness-${finalAttrs.version}-linux-x86_64.AppImage";
--    hash = "sha256-5BQ6lXbTMbATuGtxtWakrHP4+utwXkJebxBZOIIjJPY=";
-+    hash = "sha256-Er1cYKOTscvg/KoqOc4Y5KwKgs4FJLM3SPtmLuBki0s=";
-   };
- 
-   appimageContents = appimageTools.extract {
+GitHub: https://github.com/NixOS/nixpkgs/pull/610184
+base-commit: 108911158a057d87fa7375acfd745a03d0bc51aa
