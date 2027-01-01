@@ -1,15 +1,53 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "init0-lux" <init0-lux@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.fastmcp: use addBinToPathHook
-Date: Fri, 01 Jan 2027 23:21:59 +0000
-Message-ID: <610344.merged.1798845719@nixpkgs.nixlore.dev>
-In-Reply-To: <610344@nixpkgs.nixlore.dev>
-References: <610344@nixpkgs.nixlore.dev>
+Subject: [PATCH 000/100] Fix #608320
+Date: Fri, 01 Jan 2027 23:22:18 +0000
+Message-ID: <610352@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610344
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610352
+X-GitHub-Login: init0-lux
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 986954aaa3266035d2b1a974da596bddb06b4338.
+## Summary
+
+Fix interrupted HTTP response body downloads in `prefetch-npm-deps`.
+
+When a connection resets during `read_to_end`, isahc's transport error is wrapped in a `std::io::Error`. The existing retry logic only checks for direct `isahc::Error` values, causing transient download failures to terminate immediately.
+
+The change checks both direct and wrapped isahc errors using the existing network and timeout classification. Each retry starts with a fresh buffer, so partial response data is discarded. Unrelated I/O errors and permanent HTTP failures remain non-retryable.
+
+Resolves #608320
+
+Thanks to @Diffumist for the reproducer.
+
+## Testing
+
+Verified on x86_64-linux using a local HTTP/1.1 server.
+
+| Scenario | Before | After |
+| --- | --- | --- |
+| Connection reset during body read | 1 GET, failure | 2 GETs, success |
+| Clean download | 1 GET, success | 1 GET, success |
+| HTTP 404 | 1 GET, failure | 1 GET, failure |
+
+The recovered download produced the same hash as the clean download.
+
+- [x] `cargo test --locked` — 7 tests passed
+- [x] `nix-build -A prefetch-npm-deps` — passed
+- [x] Tested the locally built and Nix-packaged binaries
+- [x] `rustfmt --check` for the changed file
+- [x] `git diff --check`
+
+The crate-wide formatting check reports pre-existing differences in
+three unchanged files. HTTP/2 behavior was outside the scope of this
+change.
+
+## Automation disclosure
+
+OpenAI Codex (GPT-6) assisted with investigation, regression tests, and verification tooling.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/610352
+base-commit: 100ce4c88cac22836547dfa7a520ae229b597a6e
