@@ -1,17 +1,15 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "onny" <onny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libretro.mojozork: init at 0-unstable-2026-09-14
-Date: Fri, 01 Jan 2027 15:12:14 +0000
-Message-ID: <610137.r6584174324@nixpkgs.nixlore.dev>
-In-Reply-To: <610137@nixpkgs.nixlore.dev>
-References: <610137@nixpkgs.nixlore.dev>
+Subject: Re: nixos/manticore: SystemCallFilter lacks mincore
+Date: Fri, 01 Jan 2027 15:12:20 +0000
+Message-ID: <609912.c8284039282@nixpkgs.nixlore.dev>
+In-Reply-To: <609912@nixpkgs.nixlore.dev>
+References: <609912@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610137#pullrequestreview-6584174324
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/609912#issuecomment-8284039282
+X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: thiagokokada <thiagokokada@users.noreply.github.com>
+hi thank you for your report. do you have a patch for this?
