@@ -1,43 +1,52 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jellyfin-ffmpeg: remove duplicate patch
-Date: Fri, 01 Jan 2027 13:46:03 +0000
-Message-ID: <610048.c8282367814@nixpkgs.nixlore.dev>
-In-Reply-To: <610048@nixpkgs.nixlore.dev>
-References: <610048@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] tomlplusplus: 3.5.2 -> 3.5.3
+Date: Fri, 01 Jan 2027 12:59:16 +0000
+Message-ID: <610139@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610048#issuecomment-8282367814
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610139
+X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20270101125916.MXjhZPTjhzyLAWzL1DioqgeCICh2fxtH14a1VJ6uH-0@z>
 
-Of course you can use fetchpatch, that's what ffmpeg's `generic.nix` does.
-```diff
-diff --git a/pkgs/by-name/je/jellyfin-ffmpeg/package.nix b/pkgs/by-name/je/jellyfin-ffmpeg/package.nix
-index 073fb3ae1091..b5f9c25e5aed 100644
---- a/pkgs/by-name/je/jellyfin-ffmpeg/package.nix
-+++ b/pkgs/by-name/je/jellyfin-ffmpeg/package.nix
-@@ -1,6 +1,7 @@
- {
-   ffmpeg_8-full,
-   fetchFromGitHub,
-+  fetchpatch2,
-   lib,
- }:
- 
-@@ -36,7 +37,12 @@ in
- 
-     patches = old.patches ++ [
-       # revert vulkan-headers change we already apply to all ffmpegs
--      ./revert-duplicate-change.patch
-+      (fetchpatch2 {
-+        name = "revert-vulkan-headers-1.4.370-compat.patch";
-+        url = "https://git.ffmpeg.org/gitweb/ffmpeg.git/patch/8538c65284488a4d6fb16e1a2f1624269b98e7bc";
-+        revert = true;
-+        hash = "sha256-UFXlH8BLgtJfPsvtIvwwFhSXAIXHD6zehNLz3Ogfc5w=";
-+      })
-     ];
- 
-     postPatch = ''
-```
+https://github.com/marzer/tomlplusplus/releases/tag/v3.5.3
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/610139
+base-commit: 3ad007ab9a1d977ffed40d7429b418eaa3615dbc
