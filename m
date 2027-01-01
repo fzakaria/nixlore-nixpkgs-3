@@ -1,17 +1,19 @@
 From: "booxter" <booxter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] bash: disable CoreFoundation in bundled gettext on darwin
-Date: Fri, 01 Jan 2027 00:14:30 +0000
-Message-ID: <565511.rc5113680143@nixpkgs.nixlore.dev>
-In-Reply-To: <565511.patch.061db4424665@nixpkgs.nixlore.dev>
-References: <565511@nixpkgs.nixlore.dev> <565511.patch.061db4424665@nixpkgs.nixlore.dev>
+Date: Fri, 01 Jan 2027 00:16:14 +0000
+Message-ID: <565511.r6579993052@nixpkgs.nixlore.dev>
+In-Reply-To: <565511@nixpkgs.nixlore.dev>
+References: <565511@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565511#discussion_r5113680143
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565511#pullrequestreview-6579993052
 X-GitHub-Login: booxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/shells/bash/5.nix b/pkgs/shells/bash/5.nix
+I think this can merge. Please rebase and add links in the comment so that we know when we can drop the hack.
 
-Makes sense. Can you add links to gettext and bash bug reports so that we can later follow up and remove this hack?
+---
+
+Note for other readers: pkgs.gettext is still affected by this bug and may need a separate hack if we are bothered enough before they fix it upstream.
