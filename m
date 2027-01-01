@@ -1,56 +1,33 @@
-From: "DhashS" <DhashS@users.noreply.github.com>
+From: "hesprs" <hesprs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] nixos/bazelisk: init
-Date: Fri, 01 Jan 2027 04:57:12 +0000
-Message-ID: <610052@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bun: 1.4.5 -> 1.5.0
+Date: Fri, 01 Jan 2027 08:42:30 +0000
+Message-ID: <605407.r6582228898@nixpkgs.nixlore.dev>
+In-Reply-To: <605407@nixpkgs.nixlore.dev>
+References: <605407@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610052
-X-GitHub-Login: DhashS
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605407#pullrequestreview-6582228898
+X-GitHub-Login: hesprs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20270101045712.6BnKOaWMmZKdQFO7O31gSeU-LFRmv7uDA-qLpa8Ymws@z>
 
-Re-submission of #510826
+Changes requested.
 
-This gets `bazelisk` working on NixOS by passing `CC` and `CXX` conditionally, enabling `nix-ld` (for the `/lib64/ld-linux-x86-64.so.2` dynamic linker shim) and enabling `envfs`, which to my understanding allows applications that expect FHS to run. Makes bazelisk work on my machine.
-
-bazelisk (in a folder with `.bazelversion`) now works
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [x] [Package tests] at `passthru.tests`.
-  - [x] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [x] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+Please resolve the conflict.
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/610052
-base-commit: e10111319b16c5b5fb72a5d9e804e66da063dd61
+
+Share my small finding here, I'm not acting against any PR.
+
+I saw Bun already had an `updateScript` like most packages, which should make updates fast due to `r-ryantm`. However, I find we still need to wait for months for Nixpkgs to catch up Bun's newest release. I fetched the updater logs and had a surprising finding: the updater is not working mostly because humans are also making PRs around Bun!
+
+The logic of the updater:
+
+- Run the `updateScript` of the package to produce an update.
+- It checks whether there's already an open PR mentioning this package.
+- If there's one, it **drops the update** despite it has already produced one.
+
+Nix committers (the ones who can merge PRs in Nixpkgs) seems to especially favor the PRs made by `r-ryantm`. However human PRs often wait weeks to months. Package maintainers can also self-merge `r-ryantm` PRs without committers.
+
+So the reality is the opposite of how most people believe. Manually opening an update PR often means blocking the auto-updater and wait months. While doing nothing makes `r-ryantm` work and the update can merge within days.
