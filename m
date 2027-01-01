@@ -1,33 +1,31 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "fgaz" <fgaz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.mhcflurry: 2.5.46 -> 2.5.50
-Date: Fri, 01 Jan 2027 14:38:19 +0000
-Message-ID: <610171@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] merecat: remove fgaz from maintainers
+Date: Fri, 01 Jan 2027 17:53:38 +0000
+Message-ID: <610234@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610171
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610234
+X-GitHub-Login: fgaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20270101143819.5k1uKZjBI80EUdtv2TpnzfOIohyrias6WP9BwYyGnc0@z>
+Message-ID: <20270101175338.Zq6gqrsAM92G2S7QtNmJalYn_NxrQ1Fm33pWiwGlQTw@z>
 
+It's being vibe coded since https://github.com/troglobit/merecat/commit/10e5900e22be6bbc06fd2e4d4d8b11c23ed6554d
 
-Diff: https://github.com/openvax/mhcflurry/compare/2.5.46...2.5.50
-Changelog: https://github.com/openvax/mhcflurry/releases/tag/2.5.50
-
-cc @samuela
+I'm no longer interested in maintaining it.
 
 ## Things done
 
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
 - Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] aarch64-darwin
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
 - Tested, as applicable:
   - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
   - [ ] [Package tests] at `passthru.tests`.
   - [ ] [NixOS tests] in [nixos/tests].
   - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
@@ -52,5 +50,5 @@ cc @samuela
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/610171
-base-commit: 22b38eb5834ae6c81ceb2f5f38d2538f03947c98
+GitHub: https://github.com/NixOS/nixpkgs/pull/610234
+base-commit: bd99202a2e7ae030af34d1725dbbe7191ae8f962
