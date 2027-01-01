@@ -1,19 +1,17 @@
-From: "mattrobenolt" <mattrobenolt@users.noreply.github.com>
+From: "brianmay" <brianmay@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] maintainers: add mattrobenolt
-Date: Fri, 01 Jan 2027 21:46:22 +0000
-Message-ID: <610283.c8291689213@nixpkgs.nixlore.dev>
-In-Reply-To: <610283@nixpkgs.nixlore.dev>
-References: <610283@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openterface-qt: 0.5.31 -> 0.5.34
+Date: Fri, 01 Jan 2027 21:46:40 +0000
+Message-ID: <602926.r6586242280@nixpkgs.nixlore.dev>
+In-Reply-To: <602926@nixpkgs.nixlore.dev>
+References: <602926@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610283#issuecomment-8291689213
-X-GitHub-Login: mattrobenolt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602926#pullrequestreview-6586242280
+X-GitHub-Login: brianmay
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Hey there.
-> 
-> It doesn't seem like you're maintaining anything yet. Maintainers in Nixpkgs must maintain at least one package or NixOS module. Please add yourself to the `meta.maintainers` list in the packages you're interested in maintaining.
+Approved.
 
-Sorry, I'm not sure the correct sequence, but I was instructed to add myself here as a prerequisite of https://github.com/NixOS/nixpkgs/pull/610124#issuecomment-8280818035
+Reviewed-by: brianmay <brianmay@users.noreply.github.com>
