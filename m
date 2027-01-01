@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "tebriel" <tebriel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] freelens-bin: 2.1.0 -> 2.2.0
-Date: Fri, 01 Jan 2027 14:22:34 +0000
-Message-ID: <610100.merged.1798813354@nixpkgs.nixlore.dev>
-In-Reply-To: <610100@nixpkgs.nixlore.dev>
-References: <610100@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] rssguard: 5.3.0 -> 5.3.1, add xmpp, fix tests
+Date: Fri, 01 Jan 2027 14:23:57 +0000
+Message-ID: <604756.c8283106246@nixpkgs.nixlore.dev>
+In-Reply-To: <604756@nixpkgs.nixlore.dev>
+References: <604756@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610100
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604756#issuecomment-8283106246
+X-GitHub-Login: tebriel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f072bba8ceb779f66cacc1cf06d41bbea4a0c185.
+@NixOS/nixpkgs-merge-bot merge
