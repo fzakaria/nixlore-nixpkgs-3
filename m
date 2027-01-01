@@ -1,26 +1,15 @@
-From: "delliottxyz" <delliottxyz@users.noreply.github.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/gokapi: set WorkingDirectory to %S/gokapi
-Date: Fri, 01 Jan 2027 15:37:40 +0000
-Message-ID: <609624.rc5117351906@nixpkgs.nixlore.dev>
-In-Reply-To: <609624.patch.d093a253f3d6@nixpkgs.nixlore.dev>
-References: <609624@nixpkgs.nixlore.dev> <609624.patch.d093a253f3d6@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] [Backport release-26.11] codex: 0.171.0 -> 0.180.0
+Date: Fri, 01 Jan 2027 15:40:43 +0000
+Message-ID: <609962.merged.1798818043@nixpkgs.nixlore.dev>
+In-Reply-To: <609962@nixpkgs.nixlore.dev>
+References: <609962@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609624#discussion_r5117351906
-X-GitHub-Login: delliottxyz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609962
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/tests/gokapi.nix b/nixos/tests/gokapi.nix
-> @@ -18,5 +18,8 @@ in
->      machine.wait_for_unit("gokapi.service")
->      machine.wait_for_open_port(${toString port})
->      machine.succeed("curl --fail http://localhost:${toString port}/")
-> +    machine.succeed(
-> +        'test "$(readlink /proc/$(systemctl show -p MainPID --value gokapi.service)/cwd)" = "$(readlink -f /var/lib/gokapi)"'
-> +    )
-
-Is this not just restesting if systemd `WorkingDirectory` works unnecessarily? 
-
-It does not seem harmful, but does seem somewhat unnecessary?
+Merged into release-26.11 as e5683dc0e05587645831633c6647e50380c9e1a9.
