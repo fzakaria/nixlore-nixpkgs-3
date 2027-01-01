@@ -1,15 +1,15 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.aiosyncthing: 0.7.1 -> 0.8.0
+Subject: Re: [PATCH 0/1] python3Packages.whoisdomain: 2.20261218.2 -> 2.20261222.1
 Date: Fri, 01 Jan 2027 20:50:41 +0000
-Message-ID: <610195.merged.1798836641@nixpkgs.nixlore.dev>
-In-Reply-To: <610195@nixpkgs.nixlore.dev>
-References: <610195@nixpkgs.nixlore.dev>
+Message-ID: <610200.merged.1798836641@nixpkgs.nixlore.dev>
+In-Reply-To: <610200@nixpkgs.nixlore.dev>
+References: <610200@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610195
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610200
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 294d7286de8d9490ff14da4dcd55dc4c10aefec5.
+Merged into master as 95b423d78e71d7f6cc747003a0eac0702ffafe55.
