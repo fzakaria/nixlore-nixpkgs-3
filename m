@@ -1,39 +1,39 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 049/100] python3Packages.python-technove: 2.1.3 -> 2.1.4
-Date: Fri, 01 Jan 2027 23:56:15 +0000
-Message-ID: <610364.patch.aa1ac35e44a9@nixpkgs.nixlore.dev>
+Subject: [PATCH 050/100] python3Packages.pysigma-backend-sqlite: 2.3.0 -> 2.4.0
+Date: Fri, 01 Jan 2027 23:56:16 +0000
+Message-ID: <610364.patch.8a56fd992ce8@nixpkgs.nixlore.dev>
 In-Reply-To: <610364@nixpkgs.nixlore.dev>
 References: <610364@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610364/commits/aa1ac35e44a9d9e2771d14515a83a7075b5bcd44
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610364/commits/8a56fd992ce89da6489d51a56c51aa34c1f23e90
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/python-technove/default.nix | 4 ++--
+ .../python-modules/pysigma-backend-sqlite/default.nix         | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/python-technove/default.nix b/pkgs/development/python-modules/python-technove/default.nix
-index 153fe5e95795..7b50f0f558b8 100644
---- a/pkgs/development/python-modules/python-technove/default.nix
-+++ b/pkgs/development/python-modules/python-technove/default.nix
-@@ -17,14 +17,14 @@
+diff --git a/pkgs/development/python-modules/pysigma-backend-sqlite/default.nix b/pkgs/development/python-modules/pysigma-backend-sqlite/default.nix
+index 93e7779bc15b..66ddcac03d4c 100644
+--- a/pkgs/development/python-modules/pysigma-backend-sqlite/default.nix
++++ b/pkgs/development/python-modules/pysigma-backend-sqlite/default.nix
+@@ -10,14 +10,14 @@
  
  buildPythonPackage (finalAttrs: {
-   pname = "python-technove";
--  version = "2.1.3";
-+  version = "2.1.4";
+   pname = "pysigma-backend-sqlite";
+-  version = "2.3.0";
++  version = "2.4.0";
    pyproject = true;
  
    src = fetchFromGitHub {
-     owner = "Moustachauve";
-     repo = "pytechnove";
+     owner = "SigmaHQ";
+     repo = "pySigma-backend-sqlite";
      tag = "v${finalAttrs.version}";
--    hash = "sha256-8POreYBoGBKBsN+4EA7wenj90hKgqgFi1sfMp3S4/7Q=";
-+    hash = "sha256-Ye6lOOrqaj8qh8s9TUJfCzqZVz7YZpzw/V9CXDnrwy8=";
+-    hash = "sha256-xTQwyrqGyDE3e6M3sBvrbn1Q6tNhq2cZ/iHoQ0pbWmE=";
++    hash = "sha256-Gr/VcxY6hm8cNinaBh9NfwWKvyPOraZvv4UYO4eIB5g=";
    };
  
-   build-system = [ poetry-core ];
+   pythonRelaxDeps = [ "pysigma" ];
