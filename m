@@ -1,15 +1,17 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "booxter" <booxter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 94/94] Merge master into staging-nixos
-Date: Thu, 24 Dec 2026 09:07:34 +0000
-Message-ID: <606823.patch.d6359d436f5c@nixpkgs.nixlore.dev>
-In-Reply-To: <606823@nixpkgs.nixlore.dev>
-References: <606823@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bash: disable CoreFoundation in bundled gettext on darwin
+Date: Fri, 01 Jan 2027 00:14:30 +0000
+Message-ID: <565511.rc5113680143@nixpkgs.nixlore.dev>
+In-Reply-To: <565511.patch.061db4424665@nixpkgs.nixlore.dev>
+References: <565511@nixpkgs.nixlore.dev> <565511.patch.061db4424665@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606823/commits/d6359d436f5c39ba4f587b4ea37874bf45b01c3d
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565511#discussion_r5113680143
+X-GitHub-Login: booxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit d6359d436f5c39ba4f587b4ea37874bf45b01c3d is a merge and has no patch of its own.]
+> diff --git a/pkgs/shells/bash/5.nix b/pkgs/shells/bash/5.nix
+
+Makes sense. Can you add links to gettext and bash bug reports so that we can later follow up and remove this hack?
