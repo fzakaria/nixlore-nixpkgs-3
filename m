@@ -1,12 +1,12 @@
 From: "anstylian" <anstylian@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] snarkos: 2.2.7 -> 5.1.1
-Date: Fri, 01 Jan 2027 15:44:26 +0000
-Message-ID: <378092.c8284660179@nixpkgs.nixlore.dev>
-In-Reply-To: <378092@nixpkgs.nixlore.dev>
-References: <378092@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] leo-lang: 3.4.0 -> 4.5.0
+Date: Fri, 01 Jan 2027 15:44:27 +0000
+Message-ID: <588521.c8284660724@nixpkgs.nixlore.dev>
+In-Reply-To: <588521@nixpkgs.nixlore.dev>
+References: <588521@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378092#issuecomment-8284660179
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588521#issuecomment-8284660724
 X-GitHub-Login: anstylian
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,12 +16,12 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 378092`
-Commit: `aab32cf478d0e7e2ccb02f0be94eb791cba48b0f`
+Command: `nixpkgs-review pr 588521`
+Commit: `b55625c400262a95f74b25e80b90da4fa817fe15`
 
 ---
 ### `x86_64-linux`
 
   ✅ 1 package built:
 
-- snarkos
+- leo-lang
