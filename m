@@ -1,15 +1,27 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "KiaraGrouwstra" <KiaraGrouwstra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] rssguard: 5.3.0 -> 5.3.1, add xmpp, fix tests
-Date: Fri, 01 Jan 2027 14:40:52 +0000
-Message-ID: <604756.merged.1798814452@nixpkgs.nixlore.dev>
-In-Reply-To: <604756@nixpkgs.nixlore.dev>
-References: <604756@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] lib.options: add `optionToDoc`
+Date: Fri, 01 Jan 2027 14:40:54 +0000
+Message-ID: <553364.rc5117109239@nixpkgs.nixlore.dev>
+In-Reply-To: <553364.rc4585337928@nixpkgs.nixlore.dev>
+References: <553364@nixpkgs.nixlore.dev> <553364.rc4585337928@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604756
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553364#discussion_r5117109239
+X-GitHub-Login: KiaraGrouwstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 109c549d9c61d1759c53b6e034434b98a319e377.
+> diff --git a/lib/options.nix b/lib/options.nix
+> @@ -564,66 +575,480 @@ rec {
+> [...]
+> +          doc: subDocs: opt:
+>            let
+> -            ss = opt.type.getSubOptions opt.loc;
+> +            tRes = typeToSchema' [ ] opt.type subDocs;
+> +            schema =
+> +              removeAttrs doc (nonStandardKeys ++ optional (doc.description == null) "description")
+> +              // tRes.schema
+> +              // optionalAttrs (opt ? default && isJsonValue opt.default) { default = opt.default; }
+
+thanks. let's mark this thread as resolved then.
