@@ -1,30 +1,32 @@
-From: "TornaxO7" <TornaxO7@users.noreply.github.com>
+From: "Ihar Hrachyshka" <ihar.hrachyshka@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dangerzone: init at 0.11.2
-Date: Fri, 01 Jan 2027 19:16:08 +0000
-Message-ID: <609475.c8288850848@nixpkgs.nixlore.dev>
-In-Reply-To: <609475@nixpkgs.nixlore.dev>
-References: <609475@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] transmission_4-qt: skip QT.filterbar on darwin
+Date: Fri, 01 Jan 2027 19:11:36 +0000
+Message-ID: <610254.patch.0cda3152b750@nixpkgs.nixlore.dev>
+In-Reply-To: <610254@nixpkgs.nixlore.dev>
+References: <610254@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609475#issuecomment-8288850848
-X-GitHub-Login: TornaxO7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610254/commits/0cda3152b7504c66af6a8abea721670ec975e5f2
+X-GitHub-Login: booxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20270101191136.5kwQfoVatXFfixsnoGeUk1IyX5Vne0wvMN7Zs-D3y18@z>
 
-> I see that I'm also meant to have submitted the maintainers list update in a separate PR.
+---
+ pkgs/by-name/tr/transmission_4/package.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-What do you mean with that? https://public-files.tornaxo7.de/emojis/pikaThink.png
-Are you not already in the maintainers-list? If not, then: https://public-files.tornaxo7.de/emojis/peepoYes.png. You need to create a commit first, where you add yourself to the maintainers-list.
-
-> I've now https://github.com/NixOS/nixpkgs/pull/610246 (...)
-
-maybe I should've keep reading before writing this message...
-
-> (...) but suspect that's why the tests here are now failing.
-
-https://public-files.tornaxo7.de/emojis/peepoYes.png (but also due to the commit message title which doesn't follow the convention.)
-
-> Should i close and resubmit this PR once the maintainer list update is approved?
-
-https://public-files.tornaxo7.de/emojis/peepoShrug.png If I'm understanding you correctly, the maintainer-list update is already approved (and merged as you said before?). If so you can either just override the commits of this PR and force-push or create a new PR. Both ways are fine.
+diff --git a/pkgs/by-name/tr/transmission_4/package.nix b/pkgs/by-name/tr/transmission_4/package.nix
+index eab17361093a..31f4c531be0a 100644
+--- a/pkgs/by-name/tr/transmission_4/package.nix
++++ b/pkgs/by-name/tr/transmission_4/package.nix
+@@ -103,7 +103,7 @@ stdenv.mkDerivation (
+ 
+     # These tests fail in darwin sandbox.
+     checkFlags = optionals (stdenv.hostPlatform.isDarwin && enableQt) [
+-      "ARGS=-E '^QT[.](add-data|main-window|dbus-interop)$$'"
++      "ARGS=-E '^QT[.](add-data|filterbar|main-window|dbus-interop)$$'"
+     ];
+ 
+     patches = [
