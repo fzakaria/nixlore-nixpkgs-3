@@ -1,39 +1,52 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "sephii" <sephii@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.mistralai-vibe-harness: 0.1.55 -> 0.1.56
-Date: Sat, 02 Jan 2027 03:08:07 +0000
-Message-ID: <610405.patch.e4a460092dca@nixpkgs.nixlore.dev>
-In-Reply-To: <610405@nixpkgs.nixlore.dev>
-References: <610405@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] python3Packages.wagtail-{localize,modeltranslation}: fix build
+Date: Fri, 01 Jan 2027 20:34:41 +0000
+Message-ID: <610273@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610405/commits/e4a460092dcaefb537ac23a98600244da6330b62
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610273
+X-GitHub-Login: sephii
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20270101203441.s1vR2bNHlS7rnAv_eO6eajfUFfZPL05J_zKvxo6X75g@z>
+
+Both packages depend on an older version of flit_core so we need to relax the dependency. I’ve also cleaned up legacy patches.
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
- .../python-modules/mistralai-vibe-harness/default.nix         | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/mistralai-vibe-harness/default.nix b/pkgs/development/python-modules/mistralai-vibe-harness/default.nix
-index 018d6e61ac0e..53f3d20a7655 100644
---- a/pkgs/development/python-modules/mistralai-vibe-harness/default.nix
-+++ b/pkgs/development/python-modules/mistralai-vibe-harness/default.nix
-@@ -18,14 +18,14 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "mistralai-vibe-harness";
--  version = "0.1.55";
-+  version = "0.1.56";
-   pyproject = true;
- 
-   # The source lives in a private monorepo, only the sdist is published
-   src = fetchPypi {
-     pname = "mistralai_vibe_harness";
-     inherit (finalAttrs) version;
--    hash = "sha256-5xJJIj4TPx/i/FtgFX9ThqZ7N2uhMi/Em6nmdlN9rwg=";
-+    hash = "sha256-TCZyS9hPnAKAGXB38AHNgj8JUW5Byz4yZktnyI9vA2U=";
-   };
- 
-   cargoRoot = "harness/core";
+GitHub: https://github.com/NixOS/nixpkgs/pull/610273
+base-commit: 73c1ca2f2fdb5cb819c5d105705f9a9ff539d18f
