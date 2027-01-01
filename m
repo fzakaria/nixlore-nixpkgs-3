@@ -1,17 +1,32 @@
-From: "noctiro" <noctiro@users.noreply.github.com>
+From: "ilkecan" <ilkecan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bun: 1.4.5 -> 1.5.0
-Date: Fri, 01 Jan 2027 13:53:28 +0000
-Message-ID: <605617.c8282499593@nixpkgs.nixlore.dev>
-In-Reply-To: <605617@nixpkgs.nixlore.dev>
-References: <605617@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-26.11] nixos/snips-sh: don't delete the data directory on boot
+Date: Fri, 01 Jan 2027 13:53:30 +0000
+Message-ID: <610154.c8282500162@nixpkgs.nixlore.dev>
+In-Reply-To: <610154@nixpkgs.nixlore.dev>
+References: <610154@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605617#issuecomment-8282499593
-X-GitHub-Login: noctiro
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610154#issuecomment-8282500162
+X-GitHub-Login: ilkecan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hey! I've closed my PR (#605407) for the same update after learning how the auto-updater works, as [hesprs explained here](https://github.com/NixOS/nixpkgs/pull/605407#pullrequestreview-6582228898).
+## `nixpkgs-review` result
 
-Would you consider closing yours as well so r-ryantm can take over? Automated updates seem to get merged faster, so hopefully this will help get Bun 1.5.0 into nixpkgs sooner.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 610154 --additional-package nixosTests.snips-sh`
+Commit: `21407604fee4cfce89deb8fc6df0ac62f8ce8985`
+
+---
+### `x86_64-linux`
+
+  ⏩ 2 packages blacklisted:
+
+- nixos-install-tools
+- tests.nixos-functions.nixos-test
+
+  ✅ 1 test built:
+
+- nixosTests.snips-sh
