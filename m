@@ -1,41 +1,47 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 052/100] sonora: 0.55.0 -> 0.55.2
-Date: Fri, 01 Jan 2027 23:23:10 +0000
-Message-ID: <610352.patch.8f0725695a31@nixpkgs.nixlore.dev>
+Subject: [PATCH 053/100] tuicr: 0.31.0 -> 0.32.0
+Date: Fri, 01 Jan 2027 23:23:11 +0000
+Message-ID: <610352.patch.7a48c9229a16@nixpkgs.nixlore.dev>
 In-Reply-To: <610352@nixpkgs.nixlore.dev>
 References: <610352@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610352/commits/8f0725695a31a0e29f16152a338d43619fa13180
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610352/commits/7a48c9229a16763eb6079254f0665177cbb2c166
 X-GitHub-Login: init0-lux
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Diff: https://github.com/agavra/tuicr/compare/v0.31.0...v0.32.0
+
+Changelog: https://github.com/agavra/tuicr/blob/v0.32.0/CHANGELOG.md
 ---
- pkgs/by-name/so/sonora/package.nix | 6 +++---
+ pkgs/by-name/tu/tuicr/package.nix | 6 +++---
  1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/so/sonora/package.nix b/pkgs/by-name/so/sonora/package.nix
-index 097e0377a773..24be56e1596c 100644
---- a/pkgs/by-name/so/sonora/package.nix
-+++ b/pkgs/by-name/so/sonora/package.nix
-@@ -74,15 +74,15 @@ rustPlatform.buildRustPackage (finalAttrs: {
-   __darwinAllowLocalNetworking = true;
+diff --git a/pkgs/by-name/tu/tuicr/package.nix b/pkgs/by-name/tu/tuicr/package.nix
+index 017e6c7da56f..d7d9fd20c57c 100644
+--- a/pkgs/by-name/tu/tuicr/package.nix
++++ b/pkgs/by-name/tu/tuicr/package.nix
+@@ -14,7 +14,7 @@
  
-   pname = "sonora";
--  version = "0.55.0";
-+  version = "0.55.2";
-   src = fetchFromGitHub {
-     owner = "sonorahq";
-     repo = "sonora";
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "tuicr";
+-  version = "0.31.0";
++  version = "0.32.0";
+ 
+   __structuredAttrs = true;
+ 
+@@ -22,10 +22,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
+     owner = "agavra";
+     repo = "tuicr";
      tag = "v${finalAttrs.version}";
--    hash = "sha256-L1UvO9KG1MIkznoli/XjqzmhGR1q7jWBUgT809snOHA=";
-+    hash = "sha256-Vq/ucKQ811aIyoa8uhPp8RaTVUhaP6OxsO09jtiX1Sw=";
+-    hash = "sha256-zz5Zk9anj0OcHkb/HDcBR6kn2HtJxanz5iksJiRRke4=";
++    hash = "sha256-up8H4YDc+IDfdeSHzu+shz/TopuWBNGd3aAtrjj/VJc=";
    };
  
--  cargoHash = "sha256-42CTkYVuYaNbOxbJxpizVdXv5rkDwPgi3z3SEay3glI=";
-+  cargoHash = "sha256-sDetFowzT3McNvz7dbumm2PSeDdMOwawZ7rMSPgDsDY=";
+-  cargoHash = "sha256-iX3Tx+/HgkuVNfvs0jLLDw1SI7nNTyKhF8v2uRqocD4=";
++  cargoHash = "sha256-9jWTp8sU3U6W3jpDLnx+ExtRu+htmZ7TFFAyybT4aU0=";
  
-   env = lib.optionalAttrs stdenv.hostPlatform.isLinux {
-     SONORA_SOLOIST_LAUNCHER = soloistLauncher;
+   buildInputs = [
+     aws-lc
