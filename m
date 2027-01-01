@@ -1,48 +1,38 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 006/100] apptainer: 1.6.0 -> 1.6.1
-Date: Fri, 01 Jan 2027 23:22:24 +0000
-Message-ID: <610352.patch.d7a606d12781@nixpkgs.nixlore.dev>
+Subject: [PATCH 007/100] acr: 2.2.8 -> 2.3.0
+Date: Fri, 01 Jan 2027 23:22:25 +0000
+Message-ID: <610352.patch.25b5fb2cb9ab@nixpkgs.nixlore.dev>
 In-Reply-To: <610352@nixpkgs.nixlore.dev>
 References: <610352@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610352/commits/d7a606d127816a20bf11c1dc04701d880c47ad27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610352/commits/25b5fb2cb9abdffb05f723da3329283c8184607c
 X-GitHub-Login: init0-lux
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/apptainer/apptainer/compare/v1.6.0...v1.6.1
-
-Changelog: https://github.com/apptainer/apptainer/releases/tag/v1.6.1
 ---
- pkgs/applications/virtualization/singularity/packages.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/ac/acr/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/virtualization/singularity/packages.nix b/pkgs/applications/virtualization/singularity/packages.nix
-index 44473d8004c7..6acf5f2ac79e 100644
---- a/pkgs/applications/virtualization/singularity/packages.nix
-+++ b/pkgs/applications/virtualization/singularity/packages.nix
-@@ -9,19 +9,19 @@ let
-     callPackage
-       (import ./generic.nix rec {
-         pname = "apptainer";
--        version = "1.6.0";
-+        version = "1.6.1";
-         projectName = "apptainer";
+diff --git a/pkgs/by-name/ac/acr/package.nix b/pkgs/by-name/ac/acr/package.nix
+index c36a415c2442..5a49460501df 100644
+--- a/pkgs/by-name/ac/acr/package.nix
++++ b/pkgs/by-name/ac/acr/package.nix
+@@ -6,13 +6,13 @@
  
-         src = fetchFromGitHub {
-           owner = "apptainer";
-           repo = "apptainer";
-           tag = "v${version}";
--          hash = "sha256-7Z4ihp55Vw8vAa/YONM2LRxZerAf2RJluIG9gZ06u2U=";
-+          hash = "sha256-BIHbliP1biex36y0Jy/AxQiNyuQ9ukkuc4QVdZXAxqU=";
-         };
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "acr";
+-  version = "2.2.8";
++  version = "2.3.0";
  
-         # Override vendorHash with overrideAttrs.
-         # See https://nixos.org/manual/nixpkgs/unstable/#buildGoModule-vendorHash
--        vendorHash = "sha256-tnesOGZDbPumDshMQ6bPoVBH5BJ0iWAYOKNHqSST1hk=";
-+        vendorHash = "sha256-vzFVTshJA7uxLCn8BepG9pnI4PmZ4YjrJL8xyAbzkNs=";
+   src = fetchFromGitHub {
+     owner = "radareorg";
+     repo = "acr";
+     rev = finalAttrs.version;
+-    hash = "sha256-uhjvtwDHXClYNqQVu7ATekWe6Xcy7DvNChlOf0au6T8=";
++    hash = "sha256-BhZsyMFZpMZSPmZlS1SKSB01tpJ64ykXRZ4GcCLk7IA=";
+   };
  
-         extraDescription = " (previously known as Singularity)";
-         extraMeta.homepage = "https://apptainer.org";
+   preConfigure = ''
