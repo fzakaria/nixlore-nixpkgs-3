@@ -1,17 +1,15 @@
-From: "timokau" <timokau@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/snapper: clean up hourly by default
-Date: Fri, 01 Jan 2027 14:51:46 +0000
-Message-ID: <609799.c8283615699@nixpkgs.nixlore.dev>
-In-Reply-To: <609799@nixpkgs.nixlore.dev>
-References: <609799@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zigbee2mqtt: 2.14.4 -> 2.15.0
+Date: Fri, 01 Jan 2027 14:51:51 +0000
+Message-ID: <610143.merged.1798815111@nixpkgs.nixlore.dev>
+In-Reply-To: <610143@nixpkgs.nixlore.dev>
+References: <610143@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609799#issuecomment-8283615699
-X-GitHub-Login: timokau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610143
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I disagree: Its not about the machine not doing work while sleeping. It is about the timer not running. For me personally the name was misleading, as I expected that a 1d cleanup timer would lead to daily cleanup, independent of how long the machine is active.
-
-I don't feel strongly about this though so I'm happy to accept your opinion as the maintainer and I have reverted the rename and added the release notes.
+Merged into master as fae7f96a72664c5a501c009bb0ba136217c44326.
