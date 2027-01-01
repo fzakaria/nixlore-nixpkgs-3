@@ -1,15 +1,17 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "noctiro" <noctiro@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/limine: add expandGenerations and extraEntriesPosition options
-Date: Fri, 01 Jan 2027 13:53:10 +0000
-Message-ID: <594651.merged.1798811590@nixpkgs.nixlore.dev>
-In-Reply-To: <594651@nixpkgs.nixlore.dev>
-References: <594651@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bun: 1.4.5 -> 1.5.0
+Date: Fri, 01 Jan 2027 13:53:28 +0000
+Message-ID: <605617.c8282499593@nixpkgs.nixlore.dev>
+In-Reply-To: <605617@nixpkgs.nixlore.dev>
+References: <605617@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594651
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605617#issuecomment-8282499593
+X-GitHub-Login: noctiro
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d1af33e407733525aed788e4b0b42a9ce8d7d80d.
+Hey! I've closed my PR (#605407) for the same update after learning how the auto-updater works, as [hesprs explained here](https://github.com/NixOS/nixpkgs/pull/605407#pullrequestreview-6582228898).
+
+Would you consider closing yours as well so r-ryantm can take over? Automated updates seem to get merged faster, so hopefully this will help get Bun 1.5.0 into nixpkgs sooner.
