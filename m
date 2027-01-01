@@ -1,42 +1,54 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] models-dev: sdk-v0.0.5-unstable-2026-12-20 -> sdk-v0.0.5-unstable-2027-01-01
-Date: Fri, 01 Jan 2027 17:36:50 +0000
-Message-ID: <610231.patch.95a6ead99a0c@nixpkgs.nixlore.dev>
-In-Reply-To: <610231@nixpkgs.nixlore.dev>
-References: <610231@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] python3Packages.plum-dispatch: 2.9.0 -> 2.11.0
+Date: Fri, 01 Jan 2027 17:23:37 +0000
+Message-ID: <610229@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610231/commits/95a6ead99a0cfaaeefa21f3f28114793f61b3732
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610229
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20270101172337.QlQrY2_kRoKLk7QBI59xb89osJX25FSdlSOcvD860Fg@z>
+
+
+Diff: https://github.com/beartype/plum/compare/v2.9.0...v2.11.0
+Changelog: https://github.com/beartype/plum/releases/tag/v2.11.0
+
+## Things done
+
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
- pkgs/by-name/mo/models-dev/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/by-name/mo/models-dev/package.nix b/pkgs/by-name/mo/models-dev/package.nix
-index 94f3ee6c6dc6..c3fcf0e3c5c5 100644
---- a/pkgs/by-name/mo/models-dev/package.nix
-+++ b/pkgs/by-name/mo/models-dev/package.nix
-@@ -60,7 +60,7 @@ let
- in
- stdenvNoCC.mkDerivation (finalAttrs: {
-   pname = "models-dev";
--  version = "sdk-v0.0.5-unstable-2026-12-20";
-+  version = "sdk-v0.0.5-unstable-2027-01-01";
- 
-   __structuredAttrs = true;
-   strictDeps = true;
-@@ -68,8 +68,8 @@ stdenvNoCC.mkDerivation (finalAttrs: {
-   src = fetchFromGitHub {
-     owner = "anomalyco";
-     repo = "models.dev";
--    rev = "a95f457a5f5f3a88b0ad125d4e6d45abf9c8f79b";
--    hash = "sha256-kfjKgtc9aEVpNm9HNvklm8tSFAKb3cOM9UoolJ+MISg=";
-+    rev = "a9e12b1751959c5d2cc8278bd444b5c078214f1a";
-+    hash = "sha256-LVmnYeWip2BRT/H1VU1jtGc78rG7N7SC85EceE4TSm0=";
-   };
- 
-   node_modules = node_modules finalAttrs;
+GitHub: https://github.com/NixOS/nixpkgs/pull/610229
+base-commit: 9c3674c22aab14945acc968f213500b1d8531753
