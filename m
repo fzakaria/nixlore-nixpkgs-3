@@ -1,35 +1,34 @@
-From: "tomhesse" <tomhesse@users.noreply.github.com>
+From: "piotrkwiecinski" <piotrkwiecinski@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] sonarr, radarr, prowlarr: let Nix handle updates
-Date: Fri, 01 Jan 2027 16:16:52 +0000
-Message-ID: <604374.c8285313482@nixpkgs.nixlore.dev>
-In-Reply-To: <604374@nixpkgs.nixlore.dev>
-References: <604374@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] phpPackages.composer: fix bash completion
+Date: Fri, 01 Jan 2027 16:17:03 +0000
+Message-ID: <610108.rc5117564827@nixpkgs.nixlore.dev>
+In-Reply-To: <610108.patch.97cee104688b@nixpkgs.nixlore.dev>
+References: <610108@nixpkgs.nixlore.dev> <610108.patch.97cee104688b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604374#issuecomment-8285313482
-X-GitHub-Login: tomhesse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610108#discussion_r5117564827
+X-GitHub-Login: piotrkwiecinski
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/development/php-packages/composer/default.nix b/pkgs/development/php-packages/composer/default.nix
+> @@ -47,6 +49,9 @@ php.buildComposerProject2 (finalAttrs: {
+>            xz
+>          ]
+>        }
+> +
+> +    installShellCompletion --cmd composer \
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 604374 --tests`
-Commit: `0ac35f1d2a19cf79dfc11181689211d993187402`
-
----
-### `x86_64-linux`
-
-  ✅ 3 tests built:
-
-- radarr.tests.radarr
-- sonarr.tests.sonarr
-- prowlarr.tests.prowlarr
-
-  ✅ 3 packages built:
-
-- sonarr
-- radarr
-- prowlarr
+shouldn't this be
+```nix
+  postInstall = ''
+    wrapProgram $out/bin/composer \
+      --prefix PATH : ${lib.makeBinPath [ ... ]}
+  ''
+  + lib.optionalString (stdenv.buildPlatform.canExecute stdenv.hostPlatform) ''
+    installShellCompletion --cmd composer \
+      --bash <(php $out/share/php/composer/bin/composer completion bash)
+  '';
+```
+I skipped the content of the wrapper.
