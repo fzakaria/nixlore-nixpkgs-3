@@ -1,51 +1,77 @@
-From: "LeSuisse" <LeSuisse@users.noreply.github.com>
+From: "Thomas Gerbet" <thomas@gerbet.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [Backport staging-26.11] qt{5,6}.qtbase: fix certificate check for IPv6 addresses
-Date: Fri, 01 Jan 2027 17:16:55 +0000
-Message-ID: <610224@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] qt5.qtbase: fix certificate check for IPv6 addresses
+Date: Fri, 01 Jan 2027 17:16:56 +0000
+Message-ID: <610224.patch.29217627b286@nixpkgs.nixlore.dev>
+In-Reply-To: <610224@nixpkgs.nixlore.dev>
+References: <610224@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610224
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610224/commits/29217627b28608849035dd6b3fa9d00edb1b146e
 X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport of https://github.com/NixOS/nixpkgs/pull/609911
+When connecting to an IPv6 address, QSslSocket accepted a certificate
+from a trusted CA whose common name is not a valid host name, for example
+"Some Company" or another IPv6 address.
 
-## Things done
+The patch was supplied with the report by Mohammed al-Ramadany and is not
+upstream yet. This was submitted to linux-distros and to a few others
+distros.
 
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
+OpenBSD ports applied the same fix as reference:
+https://cvsweb.openbsd.org/ports/x11/qt5/qtbase/patches/patch-src_network_ssl_qsslsocket_cpp?rev=1.6
 
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+Assisted-by: claude:opus (based on the information disclosed in the reporter email)
+(cherry picked from commit 2a324e4539c174ad3f2491ce72bb23cc5e393990)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/610224
-base-commit: 99cc0f7ff1350223ab6a7126bac332e6a3c5f061
+ .../libraries/qt-5/5.15/default.nix           |  3 +++
+ ...13-qtbase-fix-ipv6-certificate-check.patch | 24 +++++++++++++++++++
+ 2 files changed, 27 insertions(+)
+ create mode 100644 pkgs/development/libraries/qt-5/5.15/qtbase.patch.d/0013-qtbase-fix-ipv6-certificate-check.patch
+
+diff --git a/pkgs/development/libraries/qt-5/5.15/default.nix b/pkgs/development/libraries/qt-5/5.15/default.nix
+index 5ef17e29aa22..f1ee5173596a 100644
+--- a/pkgs/development/libraries/qt-5/5.15/default.nix
++++ b/pkgs/development/libraries/qt-5/5.15/default.nix
+@@ -52,6 +52,9 @@ let
+         url = "https://salsa.debian.org/qt-kde-team/qt/qtbase/-/raw/6910758e1141f8ea65a8f2359ac30163d65bf6e2/debian/patches/cross_build_mysql.diff";
+         hash = "sha256-tzmmLmMXmeDwRVjdpWekDJvSkrIIlslC12HP7XPcm3E=";
+       })
++      # Reject certificates issued for another name when connecting to an IPv6 address
++      # Not upstream yet, remove once the KDE patchset includes a fix
++      ./qtbase.patch.d/0013-qtbase-fix-ipv6-certificate-check.patch
+     ];
+     qtdeclarative = [
+       ./qtdeclarative.patch
+diff --git a/pkgs/development/libraries/qt-5/5.15/qtbase.patch.d/0013-qtbase-fix-ipv6-certificate-check.patch b/pkgs/development/libraries/qt-5/5.15/qtbase.patch.d/0013-qtbase-fix-ipv6-certificate-check.patch
+new file mode 100644
+index 000000000000..9e84df07bcc9
+--- /dev/null
++++ b/pkgs/development/libraries/qt-5/5.15/qtbase.patch.d/0013-qtbase-fix-ipv6-certificate-check.patch
+@@ -0,0 +1,24 @@
++QSslSocket: do not match certificates when the peer name has no ACE form
++
++QUrl::toAce() returns an empty string for anything that is not a valid host
++name. For an IPv6 peer and a certificate common name such as "Some Company",
++both sides of the comparison were empty and the certificate was accepted.
++
++Reported-by: Mohammed al-Ramadany
++Patch supplied with the report, not yet upstream.
++
++--- a/src/network/ssl/qsslsocket.cpp
+++++ b/src/network/ssl/qsslsocket.cpp
++@@ -3032,6 +3032,12 @@
++     }
++ 
++     const QString lowerPeerName = QString::fromLatin1(QUrl::toAce(peerName));
+++    // toAce() returns an empty string for anything that is not a valid host
+++    // name, for example an IPv6 address. It would also do so for a common name
+++    // like "Some Company", and the two empty strings would match.
+++    if (lowerPeerName.isEmpty())
+++        return false;
+++
++     const QStringList commonNames = cert.subjectInfo(QSslCertificate::CommonName);
++ 
++     for (const QString &commonName : commonNames) {
