@@ -1,70 +1,155 @@
-From: "KiaraGrouwstra" <KiaraGrouwstra@users.noreply.github.com>
+From: "cinereal" <cinereal@riseup.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] lib.types: expose `bounds` on numeric types
-Date: Fri, 01 Jan 2027 14:32:47 +0000
-Message-ID: <610169@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] lib.types: expose `bounds` on numeric types
+Date: Fri, 01 Jan 2027 14:32:48 +0000
+Message-ID: <610169.patch.c3c00e9ab7de@nixpkgs.nixlore.dev>
+In-Reply-To: <610169@nixpkgs.nixlore.dev>
+References: <610169@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610169
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610169/commits/c3c00e9ab7de8b9203a145c4ca9316191d73ea61
 X-GitHub-Login: KiaraGrouwstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20270101143247.FtpOeRMtPLiF2WTup9SFHYUrfXlo79a-YEx3yyQvlw0@z>
 
-Numeric types such as `types.port` and `types.ints.between 1 10` know their range, but keep it only in the `check` function and in the description text. A tool that reads types cannot get the limits without a hardcoded table. This gap came up in the review of the JSON Schema export: https://github.com/NixOS/nixpkgs/pull/553364#discussion_r4593128925
+The range of types such as `port` and `ints.between` is only in the
+`check` function and in the description text. Tools that read types,
+for example to make a JSON Schema, cannot get the limits from these.
 
-This PR adds a `bounds` attribute to the types in `types.ints` and `types.numbers` that have a range, and thus also to `types.port`:
-
-| type | `bounds` |
-|---|---|
-| `ints.between a b`, `numbers.between a b` | `{ min = a; max = b; }` |
-| `ints.{u8,u16,u32,s8,s16,s32}`, `port` | `min` and `max` of the type |
-| `ints.unsigned`, `numbers.nonnegative` | `{ min = 0; }` |
-| `ints.positive` | `{ min = 1; }` |
-| `numbers.positive` | `{ exclusiveMin = 0; }` |
-
-`min` and `max` are inclusive. A limit that does not apply is absent, and types without a range, such as `int`, do not have `bounds`.
-
-- Type checks, descriptions and type merges do not change.
-- `addCheck` keeps the `bounds` of its base type. They stay correct, because the new type accepts only a subset.
-- `bounds` is not in `functor.payload`, because that would change how two declarations of the same option merge. At this time, a merge of two such types gives a plain `int` or `number` without the range check. The merged type thus also has no `bounds`.
-
-## Things done
-
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [x] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+Add a `bounds` attribute to the types in `ints` and `numbers` that have
+a range. `min` and `max` are inclusive, `exclusiveMin` is exclusive.
+Type checks and type merges do not change.
 
 Assisted-by: Claude:claude-opus-5-6
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/610169
-base-commit: 41b72d71dcd37218ba49ae26e11612cbf2e44417
+ lib/tests/misc.nix | 63 ++++++++++++++++++++++++++++++++++++++++++++++
+ lib/types.nix      | 12 +++++++++
+ 2 files changed, 75 insertions(+)
+
+diff --git a/lib/tests/misc.nix b/lib/tests/misc.nix
+index e44bf7cee071..9496cc645991 100644
+--- a/lib/tests/misc.nix
++++ b/lib/tests/misc.nix
+@@ -4729,6 +4729,69 @@ runTests {
+       expected = derivation;
+     };
+ 
++  testTypeBoundsInts = {
++    expr = mapAttrs (_: type: type.bounds) {
++      inherit (types) port;
++      inherit (types.ints)
++        positive
++        s8
++        u8
++        unsigned
++        ;
++      between = types.ints.between (-21) 43;
++    };
++    expected = {
++      between = {
++        min = -21;
++        max = 43;
++      };
++      port = {
++        min = 0;
++        max = 65535;
++      };
++      positive.min = 1;
++      s8 = {
++        min = -128;
++        max = 127;
++      };
++      u8 = {
++        min = 0;
++        max = 255;
++      };
++      unsigned.min = 0;
++    };
++  };
++  testTypeBoundsNumbers = {
++    expr = mapAttrs (_: type: type.bounds) {
++      inherit (types.numbers) nonnegative positive;
++      between = types.numbers.between 0 1.5;
++    };
++    expected = {
++      between = {
++        min = 0;
++        max = 1.5;
++      };
++      nonnegative.min = 0;
++      positive.exclusiveMin = 0;
++    };
++  };
++  testTypeBoundsAddCheck = {
++    expr = (types.addCheck types.port (x: x != 22)).bounds;
++    expected = {
++      min = 0;
++      max = 65535;
++    };
++  };
++  # merged declarations get no range check
++  testTypeBoundsMerged = {
++    expr = (types.mergeTypes types.port types.port) ? bounds;
++    expected = false;
++  };
++  testTypeBoundsUnbounded = {
++    expr = types.int ? bounds || types.number ? bounds;
++    expected = false;
++  };
++
+   testTypeDescriptionInt = {
+     expr = (with types; int).description;
+     expected = "signed integer";
+diff --git a/lib/types.nix b/lib/types.nix
+index f70b39dbfcaf..fc2e623edb48 100644
+--- a/lib/types.nix
++++ b/lib/types.nix
+@@ -621,6 +621,10 @@ rec {
+         // {
+           name = "intBetween";
+           description = "integer between ${betweenDesc lowest highest}";
++          bounds = {
++            min = lowest;
++            max = highest;
++          };
+         };
+       ign =
+         lowest: highest: name: docStart:
+@@ -645,11 +649,13 @@ rec {
+         name = "unsignedInt";
+         description = "unsigned integer, meaning >=0";
+         descriptionClass = "nonRestrictiveClause";
++        bounds.min = 0;
+       };
+       positive = addCheck lib.types.int (x: x > 0) // {
+         name = "positiveInt";
+         description = "positive integer, meaning >0";
+         descriptionClass = "nonRestrictiveClause";
++        bounds.min = 1;
+       };
+       u8 = unsign 8 256;
+       u16 = unsign 16 65536;
+@@ -718,17 +724,23 @@ rec {
+         // {
+           name = "numberBetween";
+           description = "integer or floating point number between ${betweenDesc lowest highest}";
++          bounds = {
++            min = lowest;
++            max = highest;
++          };
+         };
+ 
+       nonnegative = addCheck number (x: x >= 0) // {
+         name = "numberNonnegative";
+         description = "nonnegative integer or floating point number, meaning >=0";
+         descriptionClass = "nonRestrictiveClause";
++        bounds.min = 0;
+       };
+       positive = addCheck number (x: x > 0) // {
+         name = "numberPositive";
+         description = "positive integer or floating point number, meaning >0";
+         descriptionClass = "nonRestrictiveClause";
++        bounds.exclusiveMin = 0;
+       };
+     };
+ 
