@@ -1,29 +1,29 @@
 From: "2kybe3" <kybe@kybe.xyz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 29/36] jellyfinPlugins.tmdbboxsets: init at 15
-Date: Fri, 01 Jan 2027 03:27:16 +0000
-Message-ID: <610036.patch.c7ebbab6d6b5@nixpkgs.nixlore.dev>
+Subject: [PATCH 30/36] jellyfinPlugins.trakt: init at 33
+Date: Fri, 01 Jan 2027 03:27:17 +0000
+Message-ID: <610036.patch.9126f89a20e9@nixpkgs.nixlore.dev>
 In-Reply-To: <610036@nixpkgs.nixlore.dev>
 References: <610036@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610036/commits/c7ebbab6d6b5fe593d81fb41f31d6f7c6802ae26
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610036/commits/9126f89a20e9220d21a6b43c7e4e538e35861bb9
 X-GitHub-Login: kybe236
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../je/jellyfin/plugins/tmdbboxsets/deps.json | 117 ++++++++++++++++++
- .../jellyfin/plugins/tmdbboxsets/package.nix  |  27 ++++
+ .../je/jellyfin/plugins/trakt/deps.json       | 117 ++++++++++++++++++
+ .../je/jellyfin/plugins/trakt/package.nix     |  27 ++++
  2 files changed, 144 insertions(+)
- create mode 100644 pkgs/by-name/je/jellyfin/plugins/tmdbboxsets/deps.json
- create mode 100644 pkgs/by-name/je/jellyfin/plugins/tmdbboxsets/package.nix
+ create mode 100644 pkgs/by-name/je/jellyfin/plugins/trakt/deps.json
+ create mode 100644 pkgs/by-name/je/jellyfin/plugins/trakt/package.nix
 
-diff --git a/pkgs/by-name/je/jellyfin/plugins/tmdbboxsets/deps.json b/pkgs/by-name/je/jellyfin/plugins/tmdbboxsets/deps.json
+diff --git a/pkgs/by-name/je/jellyfin/plugins/trakt/deps.json b/pkgs/by-name/je/jellyfin/plugins/trakt/deps.json
 new file mode 100644
 index 000000000000..121a0bcbd81b
 --- /dev/null
-+++ b/pkgs/by-name/je/jellyfin/plugins/tmdbboxsets/deps.json
++++ b/pkgs/by-name/je/jellyfin/plugins/trakt/deps.json
 @@ -0,0 +1,117 @@
 +[
 +  {
@@ -142,11 +142,11 @@ index 000000000000..121a0bcbd81b
 +    "hash": "sha256-aVop7a9r+X2RsZETgngBm3qQPEIiPBWgHzicGSTEymc="
 +  }
 +]
-diff --git a/pkgs/by-name/je/jellyfin/plugins/tmdbboxsets/package.nix b/pkgs/by-name/je/jellyfin/plugins/tmdbboxsets/package.nix
+diff --git a/pkgs/by-name/je/jellyfin/plugins/trakt/package.nix b/pkgs/by-name/je/jellyfin/plugins/trakt/package.nix
 new file mode 100644
-index 000000000000..d91596cdb4cc
+index 000000000000..a1e37436f9cd
 --- /dev/null
-+++ b/pkgs/by-name/je/jellyfin/plugins/tmdbboxsets/package.nix
++++ b/pkgs/by-name/je/jellyfin/plugins/trakt/package.nix
 @@ -0,0 +1,27 @@
 +{
 +  fetchFromGitHub,
@@ -154,23 +154,23 @@ index 000000000000..d91596cdb4cc
 +  mkPlugin,
 +}:
 +mkPlugin (finalAttrs: {
-+  pname = "jellyfin-plugin-tmdbboxsets";
-+  version = "15";
++  pname = "jellyfin-plugin-trakt";
++  version = "33";
 +
 +  src = fetchFromGitHub {
 +    owner = "jellyfin";
-+    repo = "jellyfin-plugin-tmdbboxsets";
++    repo = "jellyfin-plugin-trakt";
 +    tag = "v${finalAttrs.version}";
-+    hash = "sha256-K7dMuAK5y5TyLSPfFhiafWmy7mpX2CPMmOlkAdc4UlY=";
++    hash = "sha256-ow6WQlQGweOyXrzo3YHk3wFNAQAR+wrN5kQ+ElAHAqQ=";
 +  };
 +
-+  projectFile = "Jellyfin.Plugin.TMDbBoxSets/Jellyfin.Plugin.TMDbBoxSets.csproj";
++  projectFile = "Trakt/Trakt.csproj";
 +  nugetDeps = ./deps.json;
 +
 +  meta = {
-+    description = "Automatically create movie box sets based on TMDb collections";
-+    homepage = "https://github.com/jellyfin/jellyfin-plugin-tmdbboxsets";
-+    changelog = "https://github.com/jellyfin/jellyfin-plugin-tmdbboxsets/releases/tag/${finalAttrs.src.tag}";
++    description = "Record your watched media with Trakt";
++    homepage = "https://github.com/jellyfin/jellyfin-plugin-trakt";
++    changelog = "https://github.com/jellyfin/jellyfin-plugin-trakt/releases/tag/${finalAttrs.src.tag}";
 +    license = lib.licenses.mit;
 +    maintainers = [ lib.maintainers.kybe236 ];
 +  };
