@@ -1,17 +1,27 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vimPlugins.plugman-nvim: init at 0-unstable-2027-01-01
-Date: Fri, 01 Jan 2027 14:04:32 +0000
-Message-ID: <610114.r6583779072@nixpkgs.nixlore.dev>
-In-Reply-To: <610114@nixpkgs.nixlore.dev>
-References: <610114@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] past-time: 0.4.0 -> 0.5.0
+Date: Fri, 01 Jan 2027 14:04:38 +0000
+Message-ID: <610158.c8282707018@nixpkgs.nixlore.dev>
+In-Reply-To: <610158@nixpkgs.nixlore.dev>
+References: <610158@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610114#pullrequestreview-6583779072
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610158#issuecomment-8282707018
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 610158`
+Commit: `65c314b81fb41c41b5ab1e301a784708fcdfd984`
+
+---
+### `x86_64-linux`
+
+  ✅ 1 package built:
+
+- past-time
