@@ -1,52 +1,73 @@
-From: "Rafael Ieda" <git@ieda.me>
+From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] x16: add iedame to maintainers
-Date: Fri, 01 Jan 2027 12:11:46 +0000
-Message-ID: <610126.patch.e54425a9ae45@nixpkgs.nixlore.dev>
-In-Reply-To: <610126@nixpkgs.nixlore.dev>
-References: <610126@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.11] openxr-loader: 1.1.65 -> 1.1.67
+Date: Fri, 01 Jan 2027 12:16:41 +0000
+Message-ID: <609371.c8280789254@nixpkgs.nixlore.dev>
+In-Reply-To: <609371@nixpkgs.nixlore.dev>
+References: <609371@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610126/commits/e54425a9ae45a8d73cb26a407b095ab08b65fa6b
-X-GitHub-Login: iedame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609371#issuecomment-8280789254
+X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Assisted-by: Claude Code (claude-opus-5-6)
----
- pkgs/by-name/x1/x16/package.nix | 5 ++++-
- pkgs/by-name/x1/x16/rom.nix     | 5 ++++-
- 2 files changed, 8 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/x1/x16/package.nix b/pkgs/by-name/x1/x16/package.nix
-index 40fbf352ecb7..51fe637b8f83 100644
---- a/pkgs/by-name/x1/x16/package.nix
-+++ b/pkgs/by-name/x1/x16/package.nix
-@@ -62,7 +62,10 @@ stdenv.mkDerivation (finalAttrs: {
-     description = "Official emulator of CommanderX16 8-bit computer";
-     changelog = "https://github.com/X16Community/x16-emulator/blob/${finalAttrs.src.rev}/RELEASES.md";
-     license = lib.licenses.bsd2;
--    maintainers = with lib.maintainers; [ pluiedev ];
-+    maintainers = with lib.maintainers; [
-+      iedame
-+      pluiedev
-+    ];
-     mainProgram = "x16emu";
-     inherit (SDL2.meta) platforms;
-   };
-diff --git a/pkgs/by-name/x1/x16/rom.nix b/pkgs/by-name/x1/x16/rom.nix
-index 6ef22105f05d..b80d0c1a136c 100644
---- a/pkgs/by-name/x1/x16/rom.nix
-+++ b/pkgs/by-name/x1/x16/rom.nix
-@@ -56,7 +56,10 @@ stdenv.mkDerivation (finalAttrs: {
-     homepage = "https://github.com/X16Community/x16-rom";
-     description = "ROM file for CommanderX16 8-bit computer";
-     license = lib.licenses.bsd2;
--    maintainers = with lib.maintainers; [ pluiedev ];
-+    maintainers = with lib.maintainers; [
-+      iedame
-+      pluiedev
-+    ];
-     inherit (cc65.meta) platforms;
-   };
- })
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 609371`
+Commit: `4dda89c95c50f1335156d816d487e7bfd83bd98c`
+
+---
+### `x86_64-linux`
+
+  ✅ 47 packages built:
+
+- godotPackages.export-template (godotPackages_4.export-template, godotPackages_4_7.export-template)
+- godot (godotPackages_4.godot, godotPackages.godot, godotPackages_4_7.godot, godot_4, godot_4_7)
+- godotPackages_4_5.export-template-mono
+- godot_4_5 (godotPackages_4_5.godot)
+- godot_4_4 (godotPackages_4_4.godot)
+- arrow
+- godotPackages_4_5.export-template
+- godotPackages_4_3.export-template-mono
+- godotPackages_4_6.export-template
+- godotPackages_4_3.export-template
+- godotPackages.export-template-mono (godotPackages_4.export-template-mono, godotPackages_4_7.export-template-mono)
+- godotPackages_4_8.export-template
+- godot_4_3 (godotPackages_4_3.godot)
+- godot_4_6 (godotPackages_4_6.godot)
+- godotPackages_4_6.export-template-mono
+- godotPackages_4_8.export-template-mono
+- godotPackages_4_4.export-template
+- godotPackages_4_4.export-template-mono
+- godot_4_8 (godotPackages_4_8.godot)
+- fteqw
+- godsvg
+- material-maker
+- motoc
+- android-translation-layer
+- openxr-loader
+- oscavmgr
+- pixelorama
+- smb1r
+- stardust-xr-server
+- dorion
+- godot_4_8-mono (godotPackages_4_8.godot-mono)
+- xr-chaperone
+- xrgears
+- xrizer
+- wayvr
+- opengamepadui
+- find-billy
+- wivrn
+- godot_4_5-mono (godotPackages_4_5.godot-mono)
+- godot_4_6-mono (godotPackages_4_6.godot-mono)
+- godot_4_3-mono (godotPackages_4_3.godot-mono)
+- godot-mono (godot_4-mono)
+- godot_4_4-mono (godotPackages_4_4.godot-mono)
+- blender
+- blender-oneapi
+- blendfarm
+- vrcvideocacher
