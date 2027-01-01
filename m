@@ -1,51 +1,50 @@
-From: "jon-garmilla-dev" <jon-garmilla-dev@users.noreply.github.com>
+From: "jon" <jon.garmilla.dev@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] sing-box: 1.14.12 -> 1.14.13
-Date: Fri, 01 Jan 2027 09:36:46 +0000
-Message-ID: <610090@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] sing-box: 1.14.12 -> 1.14.13
+Date: Fri, 01 Jan 2027 09:36:47 +0000
+Message-ID: <610090.patch.2a5d4db68fb9@nixpkgs.nixlore.dev>
+In-Reply-To: <610090@nixpkgs.nixlore.dev>
+References: <610090@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610090
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610090/commits/2a5d4db68fb9ffc6a9b6f3f3bb68ae67c6fa323c
 X-GitHub-Login: jon-garmilla-dev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Diff: https://github.com/SagerNet/sing-box/compare/v1.14.12...v1.14.13
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/610090
-base-commit: ff6504ab42b411ed8e71f9da4e7d3377084fac9e
+ pkgs/by-name/si/sing-box/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/si/sing-box/package.nix b/pkgs/by-name/si/sing-box/package.nix
+index dcca45d54f7a..9a3153e2858e 100644
+--- a/pkgs/by-name/si/sing-box/package.nix
++++ b/pkgs/by-name/si/sing-box/package.nix
+@@ -19,7 +19,7 @@ assert lib.assertMsg (
+ buildGoModule (finalAttrs: {
+   pname = "sing-box";
+   # NOTE: also update cronet-go
+-  version = "1.14.12";
++  version = "1.14.13";
+ 
+   __structuredAttrs = true;
+ 
+@@ -28,7 +28,7 @@ buildGoModule (finalAttrs: {
+     owner = "SagerNet";
+     repo = "sing-box";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-CcU9GuVO1aWV5kJ7lrA555YpBuV3Zqf0lmMTdj/PZO0=";
++    hash = "sha256-sLqmPVL5M2MJ/oXQE1lIwIaRIgeSBacvxze7tjCItx4=";
+   };
+ 
+   # Remove distrusted CA certificates from the embedded root stores.
+@@ -42,7 +42,7 @@ buildGoModule (finalAttrs: {
+       common/certificate/{mozilla,chrome}.go
+   '';
+ 
+-  vendorHash = "sha256-q2vvJn8kZ12ZQW/AcHoLN01EnQ175cHFhtl0Y1DFGYk=";
++  vendorHash = "sha256-ibrm/I0ska12reg+SJIZ16XcgtJ0d59mda9BIa1TFz4=";
+ 
+   tags = [
+     "with_gvisor"
