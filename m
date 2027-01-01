@@ -1,15 +1,15 @@
-From: "llakala" <llakala@users.noreply.github.com>
+From: "numinit" <numinit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/92] make-derivation: cleanup structuredAttrs logic
+Subject: Re: [PATCH 0/1] nixos/mattermost: only empty the temporary directory at boot
 Date: Fri, 01 Jan 2027 21:02:42 +0000
-Message-ID: <557507.c8290867823@nixpkgs.nixlore.dev>
-In-Reply-To: <557507@nixpkgs.nixlore.dev>
-References: <557507@nixpkgs.nixlore.dev>
+Message-ID: <610197.merged.1798837362@nixpkgs.nixlore.dev>
+In-Reply-To: <610197@nixpkgs.nixlore.dev>
+References: <610197@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557507#issuecomment-8290867823
-X-GitHub-Login: llakala
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610197
+X-GitHub-Login: numinit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Rebased.
+Merged into master as 5139e2836f91d7404533f66f6656b7e98e217a24.
