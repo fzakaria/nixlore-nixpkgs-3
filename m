@@ -1,15 +1,15 @@
-From: "sorki" <sorki@users.noreply.github.com>
+From: "attilaolah" <attilaolah@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/qemu-vm: handle ide diskInterface properly
-Date: Fri, 01 Jan 2027 13:51:07 +0000
-Message-ID: <605056.closed.1798811467@nixpkgs.nixlore.dev>
-In-Reply-To: <605056@nixpkgs.nixlore.dev>
-References: <605056@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] headroom: 0.46.0 -> 0.47.0
+Date: Fri, 01 Jan 2027 13:51:17 +0000
+Message-ID: <609985.c8282461059@nixpkgs.nixlore.dev>
+In-Reply-To: <609985@nixpkgs.nixlore.dev>
+References: <609985@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605056
-X-GitHub-Login: sorki
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609985#issuecomment-8282461059
+X-GitHub-Login: attilaolah
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Tested on Linux x86_64 and Darwin.
