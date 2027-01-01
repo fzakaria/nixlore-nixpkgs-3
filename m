@@ -1,68 +1,58 @@
-From: "Rafael Ieda" <git@ieda.me>
+From: "kaayzouee" <kaayzouee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libretro.vitaquake3: init at 0-unstable-2026-12-31
-Date: Fri, 01 Jan 2027 14:44:28 +0000
-Message-ID: <610175.patch.b22f39a67593@nixpkgs.nixlore.dev>
-In-Reply-To: <610175@nixpkgs.nixlore.dev>
-References: <610175@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ghidra-extensions.ghidra-firmware-utils: fix build with Ghidra 12.2
+Date: Fri, 01 Jan 2027 14:41:06 +0000
+Message-ID: <610173@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610175/commits/b22f39a6759308183b0e8314327b4fe16690a85a
-X-GitHub-Login: iedame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610173
+X-GitHub-Login: kaayzouee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20270101144106.ARMyt4lnYXGeXDHWN36NtSE5FL-ccXljNYgdOCc92t0@z>
 
-Assisted-by: Claude Code (claude-opus-5-6)
+Replace deprecated TaskMonitor.checkCanceled() calls with checkCancelled() in CBFSFileSystem and UEFIFirmwareVolumeHeader.
+
+Ghidra 12.2 uses the updated method name and the old calls prevent the extension from compiling against the new API.
+
+Upstream PR (unmerged since Oct 30): https://github.com/al3xtjames/ghidra-firmware-utils/pull/45. Remove this patch once it is merged.
+
+Related: #609851
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
 ---
- .../li/libretroPackages/cores/vitaquake3.nix  | 28 +++++++++++++++++++
- pkgs/by-name/li/libretroPackages/packages.nix |  2 ++
- 2 files changed, 30 insertions(+)
- create mode 100644 pkgs/by-name/li/libretroPackages/cores/vitaquake3.nix
-
-diff --git a/pkgs/by-name/li/libretroPackages/cores/vitaquake3.nix b/pkgs/by-name/li/libretroPackages/cores/vitaquake3.nix
-new file mode 100644
-index 000000000000..d8b10730072a
---- /dev/null
-+++ b/pkgs/by-name/li/libretroPackages/cores/vitaquake3.nix
-@@ -0,0 +1,28 @@
-+{
-+  lib,
-+  stdenv,
-+  fetchFromGitHub,
-+  libGL,
-+  mkLibretroCore,
-+}:
-+mkLibretroCore {
-+  core = "vitaquake3";
-+  version = "0-unstable-2026-12-31";
-+
-+  src = fetchFromGitHub {
-+    owner = "libretro";
-+    repo = "vitaquake3";
-+    rev = "f38d28eeae6c6435b4e3c8e539449d42976ce315";
-+    hash = "sha256-JoGmaVh4zvqaCWeli4UVy7rGJE5+WwoMkAfR3ImASQM=";
-+  };
-+
-+  extraBuildInputs = lib.optionals stdenv.hostPlatform.isLinux [ libGL ];
-+
-+  makefile = "Makefile";
-+
-+  meta = {
-+    description = "Port of vitaQuakeIII to libretro";
-+    homepage = "https://github.com/libretro/vitaquake3";
-+    license = lib.licenses.gpl3Plus;
-+  };
-+}
-diff --git a/pkgs/by-name/li/libretroPackages/packages.nix b/pkgs/by-name/li/libretroPackages/packages.nix
-index 5ce86bb90d70..b876e29aa535 100644
---- a/pkgs/by-name/li/libretroPackages/packages.nix
-+++ b/pkgs/by-name/li/libretroPackages/packages.nix
-@@ -293,6 +293,8 @@ lib.makeScope newScope (self: {
- 
-   vita3k = self.callPackage ./cores/vita3k.nix { };
- 
-+  vitaquake3 = self.callPackage ./cores/vitaquake3.nix { };
-+
-   x1 = self.callPackage ./cores/x1.nix { };
- 
-   yabause = self.callPackage ./cores/yabause.nix { };
+GitHub: https://github.com/NixOS/nixpkgs/pull/610173
+base-commit: 109c549d9c61d1759c53b6e034434b98a319e377
