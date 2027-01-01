@@ -1,44 +1,58 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 068/100] python3Packages.related: migrate to finalAttrs
-Date: Fri, 01 Jan 2027 23:56:34 +0000
-Message-ID: <610364.patch.6af5c724a68b@nixpkgs.nixlore.dev>
+Subject: [PATCH 069/100] ntlmrecon: patch version
+Date: Fri, 01 Jan 2027 23:56:35 +0000
+Message-ID: <610364.patch.1c712a7872e0@nixpkgs.nixlore.dev>
 In-Reply-To: <610364@nixpkgs.nixlore.dev>
 References: <610364@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610364/commits/6af5c724a68b3f024fe4de2b93fa71d2ce13b842
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610364/commits/1c712a7872e04b70b409efafff673138c8d8892f
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/related/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/nt/ntlmrecon/package.nix | 15 +++++++++------
+ 1 file changed, 9 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/development/python-modules/related/default.nix b/pkgs/development/python-modules/related/default.nix
-index 46944acdb73e..966915b532bb 100644
---- a/pkgs/development/python-modules/related/default.nix
-+++ b/pkgs/development/python-modules/related/default.nix
-@@ -10,13 +10,13 @@
-   six,
- }:
- 
--buildPythonPackage rec {
-+buildPythonPackage (finalAttrs: {
-   pname = "related";
-   version = "0.7.3";
-   pyproject = true;
- 
-   src = fetchPypi {
--    inherit pname version;
-+    inherit (finalAttrs) pname version;
-     hash = "sha256-IqmbqAW6PubN9GBXrMs5Je4u1XkgLl9camSGNrlrFJA=";
+diff --git a/pkgs/by-name/nt/ntlmrecon/package.nix b/pkgs/by-name/nt/ntlmrecon/package.nix
+index 1a0f8a9b7161..5afd626b7163 100644
+--- a/pkgs/by-name/nt/ntlmrecon/package.nix
++++ b/pkgs/by-name/nt/ntlmrecon/package.nix
+@@ -13,9 +13,14 @@ python3.pkgs.buildPythonApplication (finalAttrs: {
+     owner = "pwnfoo";
+     repo = "NTLMRecon";
+     tag = "v-${finalAttrs.version}";
+-    sha256 = "0rrx49li2l9xlcax84qxjf60nbzp3fgq77c36yqmsp0pc9i89ah6";
++    hash = "sha256-BqqEYmIXXF2xN4Odg58b9y8LjJMdE9QVoz1REWkiPWc=";
    };
  
-@@ -71,4 +71,4 @@ buildPythonPackage rec {
++  postPatch = ''
++    substituteInPlace setup.py \
++      --replace-fail "version='0.4b0'," "version='${finalAttrs.version}',"
++  '';
++
+   build-system = with python3.pkgs; [ setuptools ];
+ 
+   dependencies = with python3.pkgs; [
+@@ -28,16 +33,14 @@ python3.pkgs.buildPythonApplication (finalAttrs: {
+   # Project has no tests
+   doCheck = false;
+ 
+-  pythonImportsCheck = [
+-    "ntlmrecon"
+-  ];
++  pythonImportsCheck = [ "ntlmrecon" ];
+ 
+   meta = {
+     description = "Information enumerator for NTLM authentication enabled web endpoints";
+-    mainProgram = "ntlmrecon";
+     homepage = "https://github.com/pwnfoo/NTLMRecon";
+-    changelog = "https://github.com/pwnfoo/NTLMRecon/releases/tag/v-${finalAttrs.version}";
++    changelog = "https://github.com/pwnfoo/NTLMRecon/releases/tag/v-${finalAttrs.src.tag}";
      license = lib.licenses.mit;
      maintainers = with lib.maintainers; [ fab ];
++    mainProgram = "ntlmrecon";
    };
--}
-+})
+ })
