@@ -1,15 +1,15 @@
 From: "init0-lux" <init0-lux@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 020/100] btcpayserver-altcoins: 2.5.0 -> 2.5.1 (#600590)
-Date: Fri, 01 Jan 2027 23:11:20 +0000
-Message-ID: <610349.patch.e2aaf53a4216@nixpkgs.nixlore.dev>
+Subject: [PATCH 021/100] nixos/snips-sh: don't delete the data directory on boot (#609059)
+Date: Fri, 01 Jan 2027 23:11:21 +0000
+Message-ID: <610349.patch.02dd555ac5e3@nixpkgs.nixlore.dev>
 In-Reply-To: <610349@nixpkgs.nixlore.dev>
 References: <610349@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610349/commits/e2aaf53a42164b58ab30bc5a7d82ba2676137f0e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610349/commits/02dd555ac5e39a94886a2fd5dbcf920bf2638740
 X-GitHub-Login: init0-lux
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit e2aaf53a42164b58ab30bc5a7d82ba2676137f0e is a merge and has no patch of its own.]
+[nixlore: commit 02dd555ac5e39a94886a2fd5dbcf920bf2638740 is a merge and has no patch of its own.]
