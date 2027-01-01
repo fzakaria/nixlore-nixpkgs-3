@@ -1,17 +1,15 @@
-From: "iedame" <iedame@users.noreply.github.com>
+From: "keenanweaver" <keenanweaver@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] obs-cmd: 1.0.4 -> 1.1.0
-Date: Fri, 01 Jan 2027 13:17:56 +0000
-Message-ID: <609897.r6583542845@nixpkgs.nixlore.dev>
-In-Reply-To: <609897@nixpkgs.nixlore.dev>
-References: <609897@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] depthcharge-tools: change source to upstream, update to 0.8.0
+Date: Fri, 01 Jan 2027 13:18:02 +0000
+Message-ID: <603267.merged.1798809482@nixpkgs.nixlore.dev>
+In-Reply-To: <603267@nixpkgs.nixlore.dev>
+References: <603267@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609897#pullrequestreview-6583542845
-X-GitHub-Login: iedame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603267
+X-GitHub-Login: keenanweaver
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: iedame <iedame@users.noreply.github.com>
+Merged into master as 2acb58342331751d11dd2076ace26d47c367dcdf.
