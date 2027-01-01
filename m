@@ -1,23 +1,17 @@
-From: "agowa" <agowa@users.noreply.github.com>
+From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] monero: tighten the sandbox
-Date: Fri, 01 Jan 2027 19:34:23 +0000
-Message-ID: <596832.rc5118505528@nixpkgs.nixlore.dev>
-In-Reply-To: <596832.rc5019023631@nixpkgs.nixlore.dev>
-References: <596832@nixpkgs.nixlore.dev> <596832.rc5019023631@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] apptainer: 1.6.0 -> 1.6.1
+Date: Fri, 01 Jan 2027 22:12:48 +0000
+Message-ID: <603140.r6586361838@nixpkgs.nixlore.dev>
+In-Reply-To: <603140@nixpkgs.nixlore.dev>
+References: <603140@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596832#discussion_r5118505528
-X-GitHub-Login: agowa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603140#pullrequestreview-6586361838
+X-GitHub-Login: ConnorBaker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20270101193423.hmbfcfedrNe0gkVi12I6wdDa0NcymKr8FDpJZXIBlU4@z>
 
-> diff --git a/nixos/modules/services/networking/monero.nix b/nixos/modules/services/networking/monero.nix
-> @@ -267,6 +289,25 @@ in
->          '';
->        };
->  
-> +      randomxFullMem =
+Approved.
 
-ok
+Reviewed-by: ConnorBaker <ConnorBaker@users.noreply.github.com>
