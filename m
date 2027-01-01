@@ -1,55 +1,57 @@
-From: "Darren Rambaud" <225436867+debtquity@users.noreply.github.com>
+From: "Ihar Hrachyshka" <ihar.hrachyshka@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 098/100] surrealdb-rocksdb: init at 11.0.0-4-unstable-2026-04-27
-Date: Fri, 01 Jan 2027 09:53:33 +0000
-Message-ID: <610097.patch.85d70fdf42f6@nixpkgs.nixlore.dev>
+Subject: [PATCH 099/100] lidarr: fix connections to Jellyfin 12+
+Date: Fri, 01 Jan 2027 09:53:34 +0000
+Message-ID: <610097.patch.3f7802b1964a@nixpkgs.nixlore.dev>
 In-Reply-To: <610097@nixpkgs.nixlore.dev>
 References: <610097@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610097/commits/85d70fdf42f6ea9899fecef51c3d73b81ab778b2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610097/commits/3f7802b1964a732b2c02a7d6d2d72f183e8fa171
 X-GitHub-Login: DerDennisOP
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`surrealdb` with the rocksdb backend no longer builds/compiles with the
-official releases of `rocksdb` since `surrealdb@3.1.0` [1].
+Jellyfin 12 dropped the /mediabrowser prefix and the
+X-MediaBrowser-Token header.
 
-Discovered upstream added custom bindings to support "UDT-aware range delete
-bindings" [2], which is only found in their fork of `rocksdb`. Specifically,
-in the `cloud/11.0.0-4` branch [3,4].
-
-Related to:
-  [1] https://github.com/surrealdb/surrealdb/blob/v3.1.0/Cargo.lock#L7349
-  [2] https://github.com/surrealdb/rust-rocksdb/pull/8
-  [3] https://github.com/surrealdb/rocksdb/commit/c61f6b921d6f1db0bfa1d6f5490f942ebd8ee286
-  [4] https://github.com/surrealdb/rocksdb/pull/1
-
-(cherry picked from commit 6c9158cf191107cc8c476080a253c80e4fb60790)
+(cherry picked from commit 394b1bf7d70de41cc7976b5716671f2640b02039)
 ---
- pkgs/by-name/su/surrealdb-rocksdb/package.nix | 16 ++++++++++++++++
- 1 file changed, 16 insertions(+)
- create mode 100644 pkgs/by-name/su/surrealdb-rocksdb/package.nix
+ pkgs/by-name/li/lidarr/package.nix | 17 +++++++++++++++++
+ 1 file changed, 17 insertions(+)
 
-diff --git a/pkgs/by-name/su/surrealdb-rocksdb/package.nix b/pkgs/by-name/su/surrealdb-rocksdb/package.nix
-new file mode 100644
-index 000000000000..3d94896ceef9
---- /dev/null
-+++ b/pkgs/by-name/su/surrealdb-rocksdb/package.nix
-@@ -0,0 +1,16 @@
-+{
-+  rocksdb,
-+  fetchFromGitHub,
-+  ...
-+}@args:
+diff --git a/pkgs/by-name/li/lidarr/package.nix b/pkgs/by-name/li/lidarr/package.nix
+index 31c09e739fe3..742ef818452e 100644
+--- a/pkgs/by-name/li/lidarr/package.nix
++++ b/pkgs/by-name/li/lidarr/package.nix
+@@ -2,6 +2,7 @@
+   lib,
+   stdenvNoCC,
+   fetchFromGitHub,
++  fetchpatch,
+   buildDotnetModule,
+   dotnetCorePackages,
+   sqlite,
+@@ -31,6 +32,22 @@ buildDotnetModule (finalAttrs: {
+     hash = "sha256-vazxW5aYlUjXo2SNSyspc+hk1HoLHI0brbm7e/qSrk0=";
+   };
+ 
++  patches = [
++    # Fix connections to Jellyfin 12+ (https://github.com/Lidarr/Lidarr/pull/6101).
++    (fetchpatch {
++      url = "https://github.com/Lidarr/Lidarr/commit/608e166d9f678e94a1d36443b9375adc90a9fa23.patch";
++      hash = "sha256-3EaTimNFKhqwPk+LofdSPq7B/aCmuU7l8s86aeZKHfU=";
++    })
++    (fetchpatch {
++      url = "https://github.com/Lidarr/Lidarr/commit/f03db6a885f3ef1bef4b1d5c4f1e6d2a1ec8d8b6.patch";
++      hash = "sha256-JIZk1NEBhHs0hWQTqFx+evOFyziW5mwMIGPfkzT2y5w=";
++    })
++    (fetchpatch {
++      url = "https://github.com/Lidarr/Lidarr/commit/77de65260250020be99e417b027752b1f1730c08.patch";
++      hash = "sha256-xa11hiJDbzRPhzeTQrLjz0xZ6Rz4gemyl0HLC7UDdv4=";
++    })
++  ];
 +
-+(rocksdb.override (builtins.removeAttrs args [ "rocksdb" ])).overrideAttrs rec {
-+  pname = "rocksdb";
-+  version = "11.0.0-4-unstable-2026-04-27";
-+  src = fetchFromGitHub {
-+    owner = "surrealdb";
-+    repo = pname;
-+    rev = "c61f6b921d6f1db0bfa1d6f5490f942ebd8ee286";
-+    hash = "sha256-SINfQtDNnqaDNnvBosqJsB3PcwUqMv4Zeay0zLJjbGg=";
-+  };
-+}
+   postPatch = ''
+     mv src/NuGet.config NuGet.Config
+     rm -r src/Runtimes
