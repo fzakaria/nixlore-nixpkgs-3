@@ -1,19 +1,23 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.11] python3Packages.mobly: 1.13.1 -> 1.14
-Date: Fri, 01 Jan 2027 20:47:40 +0000
-Message-ID: <610277.c8290588345@nixpkgs.nixlore.dev>
-In-Reply-To: <610277@nixpkgs.nixlore.dev>
-References: <610277@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fclones: fix build
+Date: Fri, 01 Jan 2027 20:48:10 +0000
+Message-ID: <609530.rc5118822997@nixpkgs.nixlore.dev>
+In-Reply-To: <609530.rc5116707428@nixpkgs.nixlore.dev>
+References: <609530@nixpkgs.nixlore.dev> <609530.rc5116707428@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610277#issuecomment-8290588345
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609530#discussion_r5118822997
+X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> ### Breaking Changes
-> 
-> * Require Python 3.14 or newer.
+> diff --git a/pkgs/by-name/fc/fclones/package.nix b/pkgs/by-name/fc/fclones/package.nix
+> @@ -29,6 +29,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
+>    checkFlags = [
+>      # ofborg sometimes fails with "Resource temporarily unavailable"
+>      "--skip=cache::test::return_none_if_different_transform_was_used"
+> +    # Nix sandbox returns ENOTSUP for xattrs
+> +    "--skip=reflink::test::test_reflink_command_fills_file_with_content_anyos"
 
-We probably shouldn't backport actually.
+It seems to be a flaky test from what I could tell, IMO I'd just skip it.
