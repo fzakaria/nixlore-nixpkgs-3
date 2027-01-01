@@ -1,42 +1,27 @@
-From: "Sefa Eyeoglu" <contact@scrumplex.net>
+From: "TornaxO7" <TornaxO7@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] tomlplusplus: disable examples by default
-Date: Fri, 01 Jan 2027 12:59:18 +0000
-Message-ID: <610139.patch.491342dbfe4f@nixpkgs.nixlore.dev>
-In-Reply-To: <610139@nixpkgs.nixlore.dev>
-References: <610139@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] times-new-bastard: init at 1.0
+Date: Fri, 01 Jan 2027 13:47:31 +0000
+Message-ID: <608269.c8282393972@nixpkgs.nixlore.dev>
+In-Reply-To: <608269@nixpkgs.nixlore.dev>
+References: <608269@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610139/commits/491342dbfe4f14737434cb70dd7dc78d6ed88538
-X-GitHub-Login: Scrumplex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608269#issuecomment-8282393972
+X-GitHub-Login: TornaxO7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reduces final closure sizes by a bit.
+## `nixpkgs-review` result
 
-Signed-off-by: Sefa Eyeoglu <contact@scrumplex.net>
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 608269`
+Commit: `f0583afc22e09747aa6c674877a573a873988e14`
+
 ---
- pkgs/by-name/to/tomlplusplus/package.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+### `x86_64-linux`
 
-diff --git a/pkgs/by-name/to/tomlplusplus/package.nix b/pkgs/by-name/to/tomlplusplus/package.nix
-index ddc13ad4f088..eac400b7ae5c 100644
---- a/pkgs/by-name/to/tomlplusplus/package.nix
-+++ b/pkgs/by-name/to/tomlplusplus/package.nix
-@@ -9,6 +9,7 @@
-   pkg-config,
-   stdenv,
-   testers,
-+  buildExamples ? false,
- }:
- 
- stdenv.mkDerivation (finalAttrs: {
-@@ -37,7 +38,7 @@ stdenv.mkDerivation (finalAttrs: {
-   ];
- 
-   mesonFlags = [
--    (lib.mesonBool "build_examples" true)
-+    (lib.mesonBool "build_examples" buildExamples)
-     (lib.mesonBool "build_lib" true) # build_tests and build_examples already imply build_lib
-     (lib.mesonBool "build_tests" finalAttrs.finalPackage.doCheck)
-   ];
+  ✅ 1 package built:
+
+- times-new-bastard
