@@ -1,28 +1,20 @@
-From: "sephii" <sephii@users.noreply.github.com>
+From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.wagtail-{localize,modeltranslation}: fix build
-Date: Fri, 01 Jan 2027 20:45:04 +0000
-Message-ID: <610273.c8290539644@nixpkgs.nixlore.dev>
-In-Reply-To: <610273@nixpkgs.nixlore.dev>
-References: <610273@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] ffmpeg_4: drop
+Date: Fri, 01 Jan 2027 18:38:21 +0000
+Message-ID: <604795.c8288122840@nixpkgs.nixlore.dev>
+In-Reply-To: <604795@nixpkgs.nixlore.dev>
+References: <604795@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610273#issuecomment-8290539644
-X-GitHub-Login: sephii
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604795#issuecomment-8288122840
+X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20270101183821.EYl4CgwuModh-TFDls2kIxPmxcPB0Y4Ce0bL1kVNQlM@z>
 
-## `nixpkgs-review` result
+Upstream merged the PR without any changes today.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+I checked and the commit is identical, so no changes are needed in our `fetchpatch2`. I'm not sure when upstream will cut a new release, but are you okay with proceeding with the merged commit as a patch, @Letgamer? It works fine, confirmed by both the author and my testing on Linux.
 
-Command: `nixpkgs-review pr 610273`
-Commit: `f1d858e2d752c1909a7a0ae31b45a4df4d8f9e22`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- python314Packages.wagtail-localize
-- python314Packages.wagtail-modeladmin
+That would finally unblock this drop. I'm fine with waiting upstream to cut a release too if you prefer.
