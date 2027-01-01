@@ -1,42 +1,17 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "ilkecan" <ilkecan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] past-time: 0.4.0 -> 0.5.0
-Date: Fri, 01 Jan 2027 13:53:50 +0000
-Message-ID: <610158.patch.65c314b81fb4@nixpkgs.nixlore.dev>
-In-Reply-To: <610158@nixpkgs.nixlore.dev>
-References: <610158@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-26.11] nixos/snips-sh: don't delete the data directory on boot
+Date: Fri, 01 Jan 2027 13:54:00 +0000
+Message-ID: <610154.r6583717255@nixpkgs.nixlore.dev>
+In-Reply-To: <610154@nixpkgs.nixlore.dev>
+References: <610154@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610158/commits/65c314b81fb41c41b5ab1e301a784708fcdfd984
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610154#pullrequestreview-6583717255
+X-GitHub-Login: ilkecan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/fabaff/past-time/compare/0.4.0...0.5.0
+Approved.
 
-Changelog: https://github.com/fabaff/past-time/releases/tag/0.5.0
----
- pkgs/by-name/pa/past-time/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/pa/past-time/package.nix b/pkgs/by-name/pa/past-time/package.nix
-index 1441882d7f7e..730c9ff1c6e4 100644
---- a/pkgs/by-name/pa/past-time/package.nix
-+++ b/pkgs/by-name/pa/past-time/package.nix
-@@ -6,14 +6,14 @@
- 
- python3.pkgs.buildPythonApplication (finalAttrs: {
-   pname = "past-time";
--  version = "0.4.0";
-+  version = "0.5.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "fabaff";
-     repo = "past-time";
-     tag = finalAttrs.version;
--    hash = "sha256-1t43GAcA3Dd5F2xO0JMmq8f5cbmmcO2I7TIGaVa1ebw=";
-+    hash = "sha256-35hWP+y4+qQet5zls5tTKkXOn09jSwTP2yBTnR5/fyA=";
-   };
- 
-   build-system = with python3.pkgs; [ poetry-core ];
+Reviewed-by: ilkecan <ilkecan@users.noreply.github.com>
