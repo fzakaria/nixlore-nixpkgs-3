@@ -1,66 +1,36 @@
-From: "Sarah Clark" <seclark@nextquestion.net>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 020/100] python3Packages.pytest-test-utils: fix build with pytest 9.2
-Date: Fri, 01 Jan 2027 23:22:38 +0000
-Message-ID: <610352.patch.f73f83256921@nixpkgs.nixlore.dev>
+Subject: [PATCH 021/100] fasmg: l8vn -> lexx
+Date: Fri, 01 Jan 2027 23:22:39 +0000
+Message-ID: <610352.patch.2328a38aee1a@nixpkgs.nixlore.dev>
 In-Reply-To: <610352@nixpkgs.nixlore.dev>
 References: <610352@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610352/commits/f73f83256921f04744c196c077c5dbe3a4d9f4db
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610352/commits/2328a38aee1a827427b9993e00338dd2ae4211a9
 X-GitHub-Login: init0-lux
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Use pytest's public Approx class when available.
-
-Assisted-by: Devin SWE2.1
 ---
- .../pytest-test-utils/default.nix             |  2 ++
- .../pytest-test-utils/pytest-9.2-compat.patch | 24 +++++++++++++++++++
- 2 files changed, 26 insertions(+)
- create mode 100644 pkgs/development/python-modules/pytest-test-utils/pytest-9.2-compat.patch
+ pkgs/by-name/fa/fasmg/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pytest-test-utils/default.nix b/pkgs/development/python-modules/pytest-test-utils/default.nix
-index 06e59b2b087c..288c19a49177 100644
---- a/pkgs/development/python-modules/pytest-test-utils/default.nix
-+++ b/pkgs/development/python-modules/pytest-test-utils/default.nix
-@@ -20,6 +20,8 @@ buildPythonPackage rec {
-     hash = "sha256-19oNAFff++7ntMdlnMXYc2w5I+EzGwWJh+rB1IjNZGk=";
+diff --git a/pkgs/by-name/fa/fasmg/package.nix b/pkgs/by-name/fa/fasmg/package.nix
+index abe45b6ee36a..96882c99643b 100644
+--- a/pkgs/by-name/fa/fasmg/package.nix
++++ b/pkgs/by-name/fa/fasmg/package.nix
+@@ -17,11 +17,11 @@ stdenv.mkDerivation (finalAttrs: {
+   strictDeps = true;
+ 
+   pname = "fasmg";
+-  version = "l8vn";
++  version = "lexx";
+ 
+   src = fetchzip {
+     url = "https://flatassembler.net/fasmg.${finalAttrs.version}.zip";
+-    sha256 = "sha256-/Izf7w7yofmPp1J85BgWbMLIGC4SGsCqXzhdecOo7CE=";
++    sha256 = "sha256-0V5PgE4YHznp7S8SzrvrHJhIUaHywsVIfaBZgln/fnY=";
+     stripRoot = false;
    };
  
-+  patches = [ ./pytest-9.2-compat.patch ];
-+
-   build-system = [
-     setuptools
-     setuptools-scm
-diff --git a/pkgs/development/python-modules/pytest-test-utils/pytest-9.2-compat.patch b/pkgs/development/python-modules/pytest-test-utils/pytest-9.2-compat.patch
-new file mode 100644
-index 000000000000..13148f42065a
---- /dev/null
-+++ b/pkgs/development/python-modules/pytest-test-utils/pytest-9.2-compat.patch
-@@ -0,0 +1,24 @@
-+diff --git a/pytest_test_utils/_approx.py b/pytest_test_utils/_approx.py
-+--- a/pytest_test_utils/_approx.py
-++++ b/pytest_test_utils/_approx.py
-+@@ -1,7 +1,10 @@
-+ from datetime import datetime, timedelta
-+ from typing import Optional
-+ 
-+-from _pytest.python_api import ApproxBase
-++try:
-++    from pytest import Approx as ApproxBase
-++except ImportError:
-++    from _pytest.python_api import ApproxBase
-+ 
-+ # pylint: disable=invalid-name
-+ 
-+@@ -22,7 +25,7 @@ class approx_datetime(ApproxBase):  # pylint: disable=abstract-method
-+         assert isinstance(expected, datetime)
-+         abs = abs or self.default_tolerance
-+         assert abs >= timedelta(0), f"absolute tolerance can't be negative: {abs}"
-+-        super().__init__(expected, abs=abs)
-++        super().__init__(expected, rel=None, abs=abs, nan_ok=False)
-+ 
-+     def __repr__(self) -> str:  # pragma: no cover
-+         """String repr for approx_datetime, shown during failure."""
