@@ -1,59 +1,52 @@
 From: "Tom Hunze" <dev@thunze.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 17/25] lightsoff: use finalAttrs
-Date: Fri, 01 Jan 2027 18:29:47 +0000
-Message-ID: <610238.patch.a439eee1aeb5@nixpkgs.nixlore.dev>
+Subject: [PATCH 18/25] mm-common: use finalAttrs
+Date: Fri, 01 Jan 2027 18:29:48 +0000
+Message-ID: <610238.patch.4544019ee2a1@nixpkgs.nixlore.dev>
 In-Reply-To: <610238@nixpkgs.nixlore.dev>
 References: <610238@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610238/commits/a439eee1aeb5cd6884df6c6a4eda8a5333fc0cec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610238/commits/4544019ee2a1a6e04bec1bd058c4a83dec50530c
 X-GitHub-Login: thunze
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/li/lightsoff/package.nix | 9 ++++-----
- 1 file changed, 4 insertions(+), 5 deletions(-)
+ pkgs/by-name/mm/mm-common/package.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/by-name/li/lightsoff/package.nix b/pkgs/by-name/li/lightsoff/package.nix
-index 6a78861696b2..7525c4fe5efc 100644
---- a/pkgs/by-name/li/lightsoff/package.nix
-+++ b/pkgs/by-name/li/lightsoff/package.nix
-@@ -8,7 +8,6 @@
-   gtk4,
-   libadwaita,
-   gnome,
--  gdk-pixbuf,
-   wrapGAppsHook4,
-   gettext,
-   itstool,
-@@ -18,12 +17,12 @@
-   python3,
+diff --git a/pkgs/by-name/mm/mm-common/package.nix b/pkgs/by-name/mm/mm-common/package.nix
+index d2ed39dd3206..ec8a8497a811 100644
+--- a/pkgs/by-name/mm/mm-common/package.nix
++++ b/pkgs/by-name/mm/mm-common/package.nix
+@@ -9,12 +9,12 @@
+   ninja,
  }:
  
 -stdenv.mkDerivation rec {
 +stdenv.mkDerivation (finalAttrs: {
-   pname = "lightsoff";
-   version = "50.0";
+   pname = "mm-common";
+   version = "1.0.8";
  
    src = fetchurl {
--    url = "mirror://gnome/sources/lightsoff/${lib.versions.major version}/lightsoff-${version}.tar.xz";
-+    url = "mirror://gnome/sources/lightsoff/${lib.versions.major finalAttrs.version}/lightsoff-${finalAttrs.version}.tar.xz";
-     hash = "sha256-uqDBdDHoXu7eXmSfUxYvcLTrHnx6bxak7KowJ7ZTFXg=";
+-    url = "mirror://gnome/sources/mm-common/${lib.versions.majorMinor version}/mm-common-${version}.tar.xz";
++    url = "mirror://gnome/sources/mm-common/${lib.versions.majorMinor finalAttrs.version}/mm-common-${finalAttrs.version}.tar.xz";
+     sha256 = "sYnuY26DnRLADavvrgmf1IirI1jewk0mR2HAEZULAqk=";
    };
  
-@@ -58,11 +57,11 @@ stdenv.mkDerivation rec {
+@@ -34,7 +34,7 @@ stdenv.mkDerivation rec {
  
-   meta = {
-     homepage = "https://gitlab.gnome.org/GNOME/lightsoff";
--    changelog = "https://gitlab.gnome.org/GNOME/lightsoff/-/blob/${version}/NEWS?ref_type=tags";
-+    changelog = "https://gitlab.gnome.org/GNOME/lightsoff/-/blob/${finalAttrs.version}/NEWS?ref_type=tags";
-     description = "Puzzle game, where the objective is to turn off all of the tiles on the board";
-     mainProgram = "lightsoff";
+   passthru = {
+     updateScript = gnome.updateScript {
+-      packageName = pname;
++      packageName = "mm-common";
+       versionPolicy = "none";
+     };
+   };
+@@ -53,4 +53,4 @@ stdenv.mkDerivation rec {
      teams = [ lib.teams.gnome ];
-     license = lib.licenses.gpl2;
-     platforms = lib.platforms.unix;
+     platforms = lib.platforms.linux;
    };
 -}
 +})
