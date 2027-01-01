@@ -1,53 +1,56 @@
-From: "Sergei Volkov" <taranarmo@gmail.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] julia_113: fix aarch64-linux build
-Date: Wed, 30 Dec 2026 15:46:29 +0000
-Message-ID: <609479.patch.1622451af320@nixpkgs.nixlore.dev>
-In-Reply-To: <609479@nixpkgs.nixlore.dev>
-References: <609479@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] tuicr: 0.31.0 -> 0.32.0
+Date: Fri, 01 Jan 2027 09:58:04 +0000
+Message-ID: <610098@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609479/commits/1622451af320bb8d56a1b1b2ddd9045e89f8fa07
-X-GitHub-Login: taranarmo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610098
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20270101095804.3LBNwcvbSwTPLIo6IEESwtLsgu92wrE5ivhznTh8bBg@z>
 
-Backport the USE_BINARYBUILDER_CSL=0 hunk of JuliaLang/julia#61948
-(fixing JuliaLang/julia#61824), which was missed when
-JuliaLang/julia#61652 was backported to release-1.13. Copying GCC's
-libgcc_s.so linker script (GROUP ( libgcc_s.so.1 -lgcc )) instead of
-symlinking libgcc_s.so.1 prevents -L$(build_shlibdir) in deps/llvm.mk
-from shadowing it and dropping static libgcc.a (and its AArch64
-outline-atomics helpers) when linking libLLVM.so.20.1jl and
-libjulia-codegen.so.
 
-Assisted-by: Antigravity (Gemini Neon)
+Diff: https://github.com/agavra/tuicr/compare/v0.31.0...v0.32.0
+Changelog: https://github.com/agavra/tuicr/blob/v0.32.0/CHANGELOG.md
+
+cc @Br1ght0ne
+
+## Things done
+
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
 ---
- pkgs/development/compilers/julia/default.nix | 14 ++++++++++++++
- 1 file changed, 14 insertions(+)
-
-diff --git a/pkgs/development/compilers/julia/default.nix b/pkgs/development/compilers/julia/default.nix
-index 50aa8333538a..bbaf055c9b9c 100644
---- a/pkgs/development/compilers/julia/default.nix
-+++ b/pkgs/development/compilers/julia/default.nix
-@@ -164,6 +164,20 @@ in
-           # On Linux in the Nix sandbox, intermediate build tools like llvm-min-tblgen
-           # need build_shlibdir in RPATH to find bundled libz/libzstd during LLVM compilation.
-           ./patches/1.13/0001-llvm-zlib-rpath.patch
-+          # Copy GCC's libgcc_s.so linker script (GROUP ( libgcc_s.so.1 -lgcc ))
-+          # instead of symlinking libgcc_s.so.1, which shadowed the linker script
-+          # when deps/llvm.mk passed -L$(build_shlibdir) and broke aarch64-linux
-+          # linking with undefined outline-atomics symbols (__aarch64_ldadd*, etc.).
-+          # Upstream fix (USE_BINARYBUILDER_CSL=0 hunk; hunk 2 is for BinaryBuilder
-+          # and conflicts with JuliaLang/julia#63085 on release-1.13):
-+          # https://github.com/JuliaLang/julia/pull/61948
-+          # https://github.com/JuliaLang/julia/issues/61824
-+          (fetchpatch2 {
-+            url = "https://github.com/JuliaLang/julia/commit/cc9d28606f806a0751b81ffb9848e5410b3b36ca.patch?full_index=1";
-+            includes = [ "deps/csl.mk" ];
-+            hunks = [ 1 ];
-+            hash = "sha256-UfoG7cu9zjRoXsPBkQ6kw/C04f8EHswcNQ5HPL1hx2w=";
-+          })
-         ];
-       })
-       (
+GitHub: https://github.com/NixOS/nixpkgs/pull/610098
+base-commit: c98d5cd9bbc7360eb1079bb00cb8cfe26cce65db
