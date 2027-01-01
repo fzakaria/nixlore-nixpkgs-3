@@ -1,15 +1,216 @@
-From: "reckenrode" <reckenrode@users.noreply.github.com>
+From: "oluceps" <oluceps@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] swift: 6.4.2 -> 6.4.4
-Date: Fri, 01 Jan 2027 16:23:51 +0000
-Message-ID: <604038.c8285483970@nixpkgs.nixlore.dev>
-In-Reply-To: <604038@nixpkgs.nixlore.dev>
-References: <604038@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] maple-font: 7.9 -> 8.1
+Date: Fri, 01 Jan 2027 16:24:36 +0000
+Message-ID: <610205.c8285498689@nixpkgs.nixlore.dev>
+In-Reply-To: <610205@nixpkgs.nixlore.dev>
+References: <610205@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604038#issuecomment-8285483970
-X-GitHub-Login: reckenrode
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610205#issuecomment-8285498689
+X-GitHub-Login: oluceps
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I retargeted to staging-next because the CMake changes are on staging-next now. Merging once all checks pass.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 610205`
+Commit: `40c7dae5b0dd0e7ca0c26a1496fdb90a8d03cbaa`
+
+---
+### `x86_64-linux`
+
+  ⏩ 11 packages present in ofBorg's evaluation, but not found in the checkout:
+
+- maple-mono.CN
+- maple-mono.CN-unhinted
+- maple-mono.NL-CN
+- maple-mono.NL-CN-unhinted
+- maple-mono.NL-Variable
+- maple-mono.Normal-CN
+- maple-mono.Normal-CN-unhinted
+- maple-mono.Normal-Variable
+- maple-mono.NormalNL-CN
+- maple-mono.NormalNL-CN-unhinted
+- maple-mono.NormalNL-Variable
+
+  ✅ 176 packages built:
+
+- maple-mono.NF
+- maple-mono.NF-CN
+- maple-mono.NF-CN-VF
+- maple-mono.NF-CN-unhinted
+- maple-mono.NF-JP
+- maple-mono.NF-JP-VF
+- maple-mono.NF-JP-unhinted
+- maple-mono.NF-KR
+- maple-mono.NF-KR-VF
+- maple-mono.NF-KR-unhinted
+- maple-mono.NF-TC
+- maple-mono.NF-TC-VF
+- maple-mono.NF-TC-unhinted
+- maple-mono.NF-VF
+- maple-mono.NF-unhinted
+- maple-mono.NFMono-unhinted
+- maple-mono.NFPropo-unhinted
+- maple-mono.NL-NF
+- maple-mono.NL-NF-CN
+- maple-mono.NL-NF-CN-VF
+- maple-mono.NL-NF-CN-unhinted
+- maple-mono.NL-NF-JP
+- maple-mono.NL-NF-JP-VF
+- maple-mono.NL-NF-JP-unhinted
+- maple-mono.NL-NF-KR
+- maple-mono.NL-NF-KR-VF
+- maple-mono.NL-NF-KR-unhinted
+- maple-mono.NL-NF-TC
+- maple-mono.NL-NF-TC-VF
+- maple-mono.NL-NF-TC-unhinted
+- maple-mono.NL-NF-VF
+- maple-mono.NL-NF-unhinted
+- maple-mono.NL-NFMono-unhinted
+- maple-mono.NL-NFPropo-unhinted
+- maple-mono.NL-OTF
+- maple-mono.NL-TTF
+- maple-mono.NL-TTF-AutoHint
+- maple-mono.NL-VF
+- maple-mono.NL-Woff2
+- maple-mono.NLNR-NF
+- maple-mono.NLNR-NF-CN-unhinted
+- maple-mono.NLNR-NF-JP-unhinted
+- maple-mono.NLNR-NF-KR-unhinted
+- maple-mono.NLNR-NF-TC-unhinted
+- maple-mono.NLNR-NF-unhinted
+- maple-mono.NLNR-OTF
+- maple-mono.NLNR-TTF
+- maple-mono.NLNR-TTF-AutoHint
+- maple-mono.NLNR-VF
+- maple-mono.NLNR-Woff2
+- maple-mono.NLSL-NF
+- maple-mono.NLSL-NF-CN-unhinted
+- maple-mono.NLSL-NF-JP-unhinted
+- maple-mono.NLSL-NF-KR-unhinted
+- maple-mono.NLSL-NF-TC-unhinted
+- maple-mono.NLSL-NF-unhinted
+- maple-mono.NLSL-OTF
+- maple-mono.NLSL-TTF
+- maple-mono.NLSL-TTF-AutoHint
+- maple-mono.NLSL-VF
+- maple-mono.NLSL-Woff2
+- maple-mono.NR-NF
+- maple-mono.NR-NF-CN-unhinted
+- maple-mono.NR-NF-JP-unhinted
+- maple-mono.NR-NF-KR-unhinted
+- maple-mono.NR-NF-TC-unhinted
+- maple-mono.NR-NF-unhinted
+- maple-mono.NR-OTF
+- maple-mono.NR-TTF
+- maple-mono.NR-TTF-AutoHint
+- maple-mono.NR-VF
+- maple-mono.NR-Woff2
+- maple-mono.Normal-NF
+- maple-mono.Normal-NF-CN
+- maple-mono.Normal-NF-CN-VF
+- maple-mono.Normal-NF-CN-unhinted
+- maple-mono.Normal-NF-JP
+- maple-mono.Normal-NF-JP-VF
+- maple-mono.Normal-NF-JP-unhinted
+- maple-mono.Normal-NF-KR
+- maple-mono.Normal-NF-KR-VF
+- maple-mono.Normal-NF-KR-unhinted
+- maple-mono.Normal-NF-TC
+- maple-mono.Normal-NF-TC-VF
+- maple-mono.Normal-NF-TC-unhinted
+- maple-mono.Normal-NF-VF
+- maple-mono.Normal-NF-unhinted
+- maple-mono.Normal-NFMono-unhinted
+- maple-mono.Normal-NFPropo-unhinted
+- maple-mono.Normal-OTF
+- maple-mono.Normal-TTF
+- maple-mono.Normal-TTF-AutoHint
+- maple-mono.Normal-VF
+- maple-mono.Normal-Woff2
+- maple-mono.NormalNL-NF
+- maple-mono.NormalNL-NF-CN
+- maple-mono.NormalNL-NF-CN-VF
+- maple-mono.NormalNL-NF-CN-unhinted
+- maple-mono.NormalNL-NF-JP
+- maple-mono.NormalNL-NF-JP-VF
+- maple-mono.NormalNL-NF-JP-unhinted
+- maple-mono.NormalNL-NF-KR
+- maple-mono.NormalNL-NF-KR-VF
+- maple-mono.NormalNL-NF-KR-unhinted
+- maple-mono.NormalNL-NF-TC
+- maple-mono.NormalNL-NF-TC-VF
+- maple-mono.NormalNL-NF-TC-unhinted
+- maple-mono.NormalNL-NF-VF
+- maple-mono.NormalNL-NF-unhinted
+- maple-mono.NormalNL-NFMono-unhinted
+- maple-mono.NormalNL-NFPropo-unhinted
+- maple-mono.NormalNL-OTF
+- maple-mono.NormalNL-TTF
+- maple-mono.NormalNL-TTF-AutoHint
+- maple-mono.NormalNL-VF
+- maple-mono.NormalNL-Woff2
+- maple-mono.NormalNLNR-NF
+- maple-mono.NormalNLNR-NF-CN-unhinted
+- maple-mono.NormalNLNR-NF-JP-unhinted
+- maple-mono.NormalNLNR-NF-KR-unhinted
+- maple-mono.NormalNLNR-NF-TC-unhinted
+- maple-mono.NormalNLNR-NF-unhinted
+- maple-mono.NormalNLNR-OTF
+- maple-mono.NormalNLNR-TTF
+- maple-mono.NormalNLNR-TTF-AutoHint
+- maple-mono.NormalNLNR-VF
+- maple-mono.NormalNLNR-Woff2
+- maple-mono.NormalNLSL-NF
+- maple-mono.NormalNLSL-NF-CN-unhinted
+- maple-mono.NormalNLSL-NF-JP-unhinted
+- maple-mono.NormalNLSL-NF-KR-unhinted
+- maple-mono.NormalNLSL-NF-TC-unhinted
+- maple-mono.NormalNLSL-NF-unhinted
+- maple-mono.NormalNLSL-OTF
+- maple-mono.NormalNLSL-TTF
+- maple-mono.NormalNLSL-TTF-AutoHint
+- maple-mono.NormalNLSL-VF
+- maple-mono.NormalNLSL-Woff2
+- maple-mono.NormalNR-NF
+- maple-mono.NormalNR-NF-CN-unhinted
+- maple-mono.NormalNR-NF-JP-unhinted
+- maple-mono.NormalNR-NF-KR-unhinted
+- maple-mono.NormalNR-NF-TC-unhinted
+- maple-mono.NormalNR-NF-unhinted
+- maple-mono.NormalNR-OTF
+- maple-mono.NormalNR-TTF
+- maple-mono.NormalNR-TTF-AutoHint
+- maple-mono.NormalNR-VF
+- maple-mono.NormalNR-Woff2
+- maple-mono.NormalSL-NF
+- maple-mono.NormalSL-NF-CN-unhinted
+- maple-mono.NormalSL-NF-JP-unhinted
+- maple-mono.NormalSL-NF-KR-unhinted
+- maple-mono.NormalSL-NF-TC-unhinted
+- maple-mono.NormalSL-NF-unhinted
+- maple-mono.NormalSL-OTF
+- maple-mono.NormalSL-TTF
+- maple-mono.NormalSL-TTF-AutoHint
+- maple-mono.NormalSL-VF
+- maple-mono.NormalSL-Woff2
+- maple-mono.SL-NF
+- maple-mono.SL-NF-CN-unhinted
+- maple-mono.SL-NF-JP-unhinted
+- maple-mono.SL-NF-KR-unhinted
+- maple-mono.SL-NF-TC-unhinted
+- maple-mono.SL-NF-unhinted
+- maple-mono.SL-OTF
+- maple-mono.SL-TTF
+- maple-mono.SL-TTF-AutoHint
+- maple-mono.SL-VF
+- maple-mono.SL-Woff2
+- maple-mono.opentype
+- maple-mono.truetype
+- maple-mono.truetype-autohint
+- maple-mono.variable
+- maple-mono.woff2
