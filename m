@@ -1,80 +1,35 @@
-From: "Rafael Ieda" <git@ieda.me>
+From: "KiaraGrouwstra" <KiaraGrouwstra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libretro.ardens: init at 0.25.16
-Date: Fri, 01 Jan 2027 13:57:01 +0000
-Message-ID: <610159.patch.dc61eb255808@nixpkgs.nixlore.dev>
-In-Reply-To: <610159@nixpkgs.nixlore.dev>
-References: <610159@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] lib.options: add `optionToDoc`
+Date: Fri, 01 Jan 2027 13:58:19 +0000
+Message-ID: <553364.rc5116902184@nixpkgs.nixlore.dev>
+In-Reply-To: <553364.rc4585245298@nixpkgs.nixlore.dev>
+References: <553364@nixpkgs.nixlore.dev> <553364.rc4585245298@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610159/commits/dc61eb255808ccff119b04f1265e8e0ca39377f5
-X-GitHub-Login: iedame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553364#discussion_r5116902184
+X-GitHub-Login: KiaraGrouwstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Assisted-by: Claude Code (claude-opus-5-6)
----
- .../li/libretroPackages/cores/ardens.nix      | 40 +++++++++++++++++++
- pkgs/by-name/li/libretroPackages/packages.nix |  2 +
- 2 files changed, 42 insertions(+)
- create mode 100644 pkgs/by-name/li/libretroPackages/cores/ardens.nix
+> diff --git a/lib/options.nix b/lib/options.nix
+> @@ -564,66 +575,480 @@ rec {
+> [...]
+> +      name = showOption opt.loc;
+> +      visible = opt.visible or true;
+> +    in
+> +    {
+> +      description = opt.description or null;
+> +      declarations = filter (x: x != unknownModule) opt.declarations;
+> +      internal = opt.internal or false;
+> +      visible = if isBool visible then visible else visible == "shallow";
 
-diff --git a/pkgs/by-name/li/libretroPackages/cores/ardens.nix b/pkgs/by-name/li/libretroPackages/cores/ardens.nix
-new file mode 100644
-index 000000000000..88f562bfb904
---- /dev/null
-+++ b/pkgs/by-name/li/libretroPackages/cores/ardens.nix
-@@ -0,0 +1,40 @@
-+{
-+  lib,
-+  cmake,
-+  fetchFromGitHub,
-+  mkLibretroCore,
-+  nix-update-script,
-+}:
-+mkLibretroCore (finalAttrs: {
-+  core = "ardens";
-+  version = "0.25.16";
-+
-+  src = fetchFromGitHub {
-+    owner = "tiberiusbrown";
-+    repo = "Ardens";
-+    tag = "v${finalAttrs.version}";
-+    postCheckout = ''
-+      git -C "$out" submodule update --init --depth 1 deps/miniz
-+    '';
-+    hash = "sha256-enVl/Bri/EiEBVTzHvkZBCW8aOHp1swYZCgxwEhwdaE=";
-+  };
-+
-+  # Otherwise read with git
-+  postPatch = ''
-+    substituteInPlace CMakeLists.txt \
-+      --replace-fail "git_describe(ARDENS_VERSION)" "set(ARDENS_VERSION v${finalAttrs.version})"
-+  '';
-+
-+  extraNativeBuildInputs = [ cmake ];
-+  makefile = "Makefile";
-+  cmakeFlags = [ (lib.cmakeBool "ARDENS_LIBRETRO" true) ];
-+
-+  passthru.updateScript = nix-update-script { };
-+
-+  meta = {
-+    description = "Arduboy emulator core for libretro";
-+    homepage = "https://github.com/tiberiusbrown/Ardens";
-+    changelog = "https://github.com/tiberiusbrown/Ardens/releases/tag/v${finalAttrs.version}";
-+    license = lib.licenses.mit;
-+  };
-+})
-diff --git a/pkgs/by-name/li/libretroPackages/packages.nix b/pkgs/by-name/li/libretroPackages/packages.nix
-index be167d5ba850..01a1a975e6f1 100644
---- a/pkgs/by-name/li/libretroPackages/packages.nix
-+++ b/pkgs/by-name/li/libretroPackages/packages.nix
-@@ -8,6 +8,8 @@ lib.makeScope newScope (self: {
- 
-   applewin = self.callPackage ./cores/applewin.nix { };
- 
-+  ardens = self.callPackage ./cores/ardens.nix { };
-+
-   atari800 = self.callPackage ./cores/atari800.nix { };
- 
-   azahar = self.callPackage ./cores/azahar.nix { };
+> fair point about stock consumers seeing them in properties / required though - maybe optionToDoc' should have a flag to filter out internal/invisible options (or omit them by default)?
+
+maybe yeah.
+
+> submodules that are not visible are not traversed
+
+> x-visible [is] there for individual option metadata so that [things] have the information needed to filter or hide fields as they want
+
+if visible false is skipped, then what distinction is even left there to then still expose in `x-visible`?
