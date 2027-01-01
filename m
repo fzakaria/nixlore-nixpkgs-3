@@ -1,15 +1,29 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pentest-toolkit-*: init at 1.0.0
-Date: Fri, 01 Jan 2027 22:54:09 +0000
-Message-ID: <609630.merged.1798844049@nixpkgs.nixlore.dev>
-In-Reply-To: <609630@nixpkgs.nixlore.dev>
-References: <609630@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] maintainers: add mattrobenolt
+Date: Fri, 01 Jan 2027 22:53:13 +0000
+Message-ID: <610283.rc5119349019@nixpkgs.nixlore.dev>
+In-Reply-To: <610283.patch.91fe7b6ab074@nixpkgs.nixlore.dev>
+References: <610283@nixpkgs.nixlore.dev> <610283.patch.91fe7b6ab074@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609630
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610283#discussion_r5119349019
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as fc8db3a4cce4df80620fa6933a93c777dfff63ad.
+> diff --git a/pkgs/by-name/ji/jinja2-cli/package.nix b/pkgs/by-name/ji/jinja2-cli/package.nix
+> @@ -61,7 +61,7 @@ python3Packages.buildPythonApplication rec {
+>      description = "CLI for Jinja2";
+>      homepage = "https://github.com/mattrobenolt/jinja2-cli";
+>      license = lib.licenses.bsd2;
+> -    maintainers = with lib.maintainers; [ jonasfranke ];
+> +    maintainers = with lib.maintainers; [ jonasfranke mattrobenolt ];
+
+The ci will fail on this
+```suggestion
+    maintainers = with lib.maintainers; [
+      jonasfranke
+      mattrobenolt
+    ];
+```
