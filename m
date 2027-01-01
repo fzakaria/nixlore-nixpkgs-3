@@ -1,54 +1,32 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "Luc Perkins" <lucperkins@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 042/100] python3Packages.aiocoap: 0.4.17 -> 0.4.18
-Date: Fri, 01 Jan 2027 23:56:08 +0000
-Message-ID: <610364.patch.08c0c340b3b9@nixpkgs.nixlore.dev>
+Subject: [PATCH 043/100] nixos/goeland: fix default schedule
+Date: Fri, 01 Jan 2027 23:56:09 +0000
+Message-ID: <610364.patch.c48c9948e95a@nixpkgs.nixlore.dev>
 In-Reply-To: <610364@nixpkgs.nixlore.dev>
 References: <610364@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610364/commits/08c0c340b3b9a5c417717c7fe831f07702fce61e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610364/commits/c48c9948e95afea2f7a7297e076a57f63e2824bf
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/chrysn/aiocoap/releases/tag/0.4.18
+Assisted-by: Claude Code (Claude Opus 5.6)
 ---
- pkgs/development/python-modules/aiocoap/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ nixos/modules/services/mail/goeland.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/development/python-modules/aiocoap/default.nix b/pkgs/development/python-modules/aiocoap/default.nix
-index e97a1ac33322..f698483b8922 100644
---- a/pkgs/development/python-modules/aiocoap/default.nix
-+++ b/pkgs/development/python-modules/aiocoap/default.nix
-@@ -8,26 +8,26 @@
-   fetchFromGitHub,
-   filelock,
-   ge25519,
-+  hatchling,
-   pygments,
-   pytestCheckHook,
--  setuptools,
-   termcolor,
-   websockets,
- }:
- 
- buildPythonPackage (finalAttrs: {
-   pname = "aiocoap";
--  version = "0.4.17";
-+  version = "0.4.18";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "chrysn";
-     repo = "aiocoap";
-     tag = finalAttrs.version;
--    hash = "sha256-l9MChfvBTJn/ABTqrw4i+YUNGJnDZmOJS/kumImaa/s=";
-+    hash = "sha256-mPUz+umZDkWrovPD+TFZeK4cpE7DNfsmA64ijTP5wNs=";
-   };
- 
--  build-system = [ setuptools ];
-+  build-system = [ hatchling ];
- 
-   optional-dependencies = {
-     oscore = [
+diff --git a/nixos/modules/services/mail/goeland.nix b/nixos/modules/services/mail/goeland.nix
+index b6f5e8ae2fc4..b22dcf468a78 100644
+--- a/nixos/modules/services/mail/goeland.nix
++++ b/nixos/modules/services/mail/goeland.nix
+@@ -22,7 +22,7 @@ in
+     };
+     schedule = lib.mkOption {
+       type = lib.types.str;
+-      default = "12h";
++      default = "*-*-* 00/12:00:00";
+       example = "Mon, 00:00:00";
+       description = "How often to run goeland, in systemd time format.";
+     };
