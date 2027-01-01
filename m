@@ -1,27 +1,17 @@
-From: "weriomat" <weriomat@users.noreply.github.com>
+From: "timokau" <timokau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] buildkite-agent-metrics: add mainProgram
-Date: Fri, 01 Jan 2027 14:51:24 +0000
-Message-ID: <610177.c8283608835@nixpkgs.nixlore.dev>
-In-Reply-To: <610177@nixpkgs.nixlore.dev>
-References: <610177@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/snapper: clean up hourly by default
+Date: Fri, 01 Jan 2027 14:51:46 +0000
+Message-ID: <609799.c8283615699@nixpkgs.nixlore.dev>
+In-Reply-To: <609799@nixpkgs.nixlore.dev>
+References: <609799@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610177#issuecomment-8283608835
-X-GitHub-Login: weriomat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609799#issuecomment-8283615699
+X-GitHub-Login: timokau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+I disagree: Its not about the machine not doing work while sleeping. It is about the timer not running. For me personally the name was misleading, as I expected that a 1d cleanup timer would lead to daily cleanup, independent of how long the machine is active.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 610177`
-Commit: `3920958ddb89f39e466eb79c16bacd10d6ab8da4`
-
----
-### `aarch64-linux`
-
-  ✅ 1 package built:
-
-- buildkite-agent-metrics
+I don't feel strongly about this though so I'm happy to accept your opinion as the maintainer and I have reverted the rename and added the release notes.
