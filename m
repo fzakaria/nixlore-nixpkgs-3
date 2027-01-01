@@ -1,44 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "anstylian" <anstylian@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gram: 3.7.0 -> 3.8.2
-Date: Fri, 01 Jan 2027 11:51:02 +0000
-Message-ID: <610119.patch.e892705dbb35@nixpkgs.nixlore.dev>
-In-Reply-To: <610119@nixpkgs.nixlore.dev>
-References: <610119@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] leo-lang: 3.4.0 -> 4.5.0
+Date: Fri, 01 Jan 2027 11:51:26 +0000
+Message-ID: <588521.rc5116382226@nixpkgs.nixlore.dev>
+In-Reply-To: <588521.rc5080694697@nixpkgs.nixlore.dev>
+References: <588521@nixpkgs.nixlore.dev> <588521.rc5080694697@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610119/commits/e892705dbb35a65fc9ccb8423d7e0afaec27c58a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588521#discussion_r5116382226
+X-GitHub-Login: anstylian
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/gr/gram/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/by-name/le/leo-lang/package.nix b/pkgs/by-name/le/leo-lang/package.nix
+> @@ -12,23 +13,34 @@
+> [...]
+> +    openssl
+> +  ]
+> +  ++ lib.optionals stdenv.hostPlatform.isDarwin [ curl ];
+>  
+> -  buildInputs = [ openssl ] ++ lib.optionals stdenv.hostPlatform.isDarwin [ curl ];
+> +  preCheck = ''
+> +    export RUST_LOG=debug
+> +    export HOME=$TMPDIR
 
-diff --git a/pkgs/by-name/gr/gram/package.nix b/pkgs/by-name/gr/gram/package.nix
-index ea4dc4f4a690..b80d3c22ad30 100644
---- a/pkgs/by-name/gr/gram/package.nix
-+++ b/pkgs/by-name/gr/gram/package.nix
-@@ -30,7 +30,7 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "gram";
--  version = "3.7.0";
-+  version = "3.8.2";
- 
-   outputs = [
-     "out"
-@@ -46,10 +46,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     owner = "GramEditor";
-     repo = "gram";
-     tag = finalAttrs.version;
--    hash = "sha256-nTVZjN/JJEaFHwIodyhagpl3HM+qyfM3V8jMaUvKcso=";
-+    hash = "sha256-RqsH4oCJ3OORNL9aAPpzJWgXV+9wrK9mmKIDmnHUh0o=";
-   };
- 
--  cargoHash = "sha256-mOag/m1RqJGGdGgVpBYyg46A2ymLQrFsfIrwaBp84ik=";
-+  cargoHash = "sha256-e4D/iJTksXGD0HBOAUO1pl9qcRjx3kviST05Mw1aPzQ=";
- 
-   __structuredAttrs = true;
- 
+Thanks! Replaced the manual `HOME` export with `writableTmpDirAsHomeHook` in `nativeCheckInputs`. Also updated Leo to 4.5.0.
