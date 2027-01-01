@@ -1,28 +1,27 @@
-From: "ap-1" <ap-1@users.noreply.github.com>
+From: "toastal" <toastal@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nix-prefetch-torrent: init; nix-prefetch-script: add nix-prefetch-torrent
-Date: Thu, 31 Dec 2026 21:13:27 +0000
-Message-ID: <601444.rc5112785101@nixpkgs.nixlore.dev>
-In-Reply-To: <601444.patch.a04424ebc38f@nixpkgs.nixlore.dev>
-References: <601444@nixpkgs.nixlore.dev> <601444.patch.a04424ebc38f@nixpkgs.nixlore.dev>
+Date: Fri, 01 Jan 2027 04:17:59 +0000
+Message-ID: <601444.rc5114619858@nixpkgs.nixlore.dev>
+In-Reply-To: <601444.rc5112742371@nixpkgs.nixlore.dev>
+References: <601444@nixpkgs.nixlore.dev> <601444.rc5112742371@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601444#discussion_r5112785101
-X-GitHub-Login: ap-1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601444#discussion_r5114619858
+X-GitHub-Login: toastal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261231211327.Xuap0p4T48yIIirqwEZ29YJM-5hVNNDa1rMwdvuEZxg@z>
 
 > diff --git a/pkgs/build-support/fetchtorrent/nix-prefetch-torrent b/pkgs/build-support/fetchtorrent/nix-prefetch-torrent
 > @@ -0,0 +1,279 @@
 > [...]
-> +				echo "Error: config file must be valid JSON @ “$config_file”" >&2
-> +				exit 1
-> +			fi
-> +		fi
-> +	fi
+> +		*)
+> +			echo "Error: invalid backend “$backend”" >&2
+> +			exit 1
+> +			;;
+> +	esac
 > +
-> +	tmp_home=$(realpath "$(mktemp -d --tmpdir nix-prefetch-torrent-XXXXXXXX)")
-> +	tmp_torrent=$(realpath "$(mktemp -d --tmpdir nix-prefetch-torrent-out-XXXXXXXX)")
+> +	hash="$(nix-hash --type "$hash_algo" "$hash_format" "$tmp_torrent")"
+> +	final_path=$(nix-store --add-fixed "${recursive_hash:+--recursive}" "$hash_algo" "$tmp_torrent")
 
-I think we should use `--name` (`$tmp/$name`) here so that the lookup on line 113 can find it after it's added to the store on line 249? Right now it seems like earlier downloads are never found because the store path is getting the temp dir's random name
+removed straight quotation marks here too
