@@ -1,18 +1,22 @@
-From: "Frontear" <Frontear@users.noreply.github.com>
+From: "agowa" <agowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] iloader: 2.4.5 -> 2.4.9
-Date: Fri, 01 Jan 2027 19:25:20 +0000
-Message-ID: <608841.c8289025390@nixpkgs.nixlore.dev>
-In-Reply-To: <608841@nixpkgs.nixlore.dev>
-References: <608841@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] monero: tighten the sandbox
+Date: Fri, 01 Jan 2027 19:26:20 +0000
+Message-ID: <596832.rc5118471662@nixpkgs.nixlore.dev>
+In-Reply-To: <596832.rc5018982797@nixpkgs.nixlore.dev>
+References: <596832@nixpkgs.nixlore.dev> <596832.rc5018982797@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608841#issuecomment-8289025390
-X-GitHub-Login: Frontear
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596832#discussion_r5118471662
+X-GitHub-Login: agowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20270101192520.VPdbCiFbTdGmWViJqokXAcLZgwwL2OdA1rioeUG_1L0@z>
 
-> 2.4.9 just came out. Can you bump it, please?
+> diff --git a/nixos/modules/services/networking/monero.nix b/nixos/modules/services/networking/monero.nix
+> @@ -12,6 +12,23 @@ let
+>  
+>    login = (cfg.rpc.user != null && cfg.rpc.password != null);
+>  
+> +  # Everything monerod ever writes - the generated config, the chain and, since
 
-Done!
+Hmm, probably needs some easily discoverable documentation then. I ad-hoc don't know how to do that bind mounting (reliably) myself...
