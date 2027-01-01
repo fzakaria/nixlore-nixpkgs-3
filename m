@@ -1,15 +1,15 @@
-From: "gepbird" <gepbird@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bottom: 0.16.0 -> 0.16.1
-Date: Fri, 01 Jan 2027 16:21:55 +0000
-Message-ID: <609929.merged.1798820515@nixpkgs.nixlore.dev>
-In-Reply-To: <609929@nixpkgs.nixlore.dev>
-References: <609929@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] swift: 6.4.2 -> 6.4.4
+Date: Fri, 01 Jan 2027 16:22:14 +0000
+Message-ID: <604038.closed.1798820534@nixpkgs.nixlore.dev>
+In-Reply-To: <604038@nixpkgs.nixlore.dev>
+References: <604038@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609929
-X-GitHub-Login: gepbird
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604038
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c7224c487e018881093cfb72150111ae872df5c6.
+Closed without merging.
