@@ -1,23 +1,53 @@
-From: "JonasFranke" <JonasFranke@users.noreply.github.com>
+From: "init0-lux" <init0-lux@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jinja2-cli: 1.0.1 -> 1.1.1
-Date: Fri, 01 Jan 2027 22:41:08 +0000
-Message-ID: <610124.c8292709797@nixpkgs.nixlore.dev>
-In-Reply-To: <610124@nixpkgs.nixlore.dev>
-References: <610124@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] prefetch-npm-deps: retry interrupted response body reads
+Date: Fri, 01 Jan 2027 23:11:00 +0000
+Message-ID: <610349@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610124#issuecomment-8292709797
-X-GitHub-Login: JonasFranke
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610349
+X-GitHub-Login: init0-lux
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20270101224108.fHp4h2DLpCqlvwmVPgWyDQFr5oCNmtfbBAMj9UxW6k4@z>
 
-> > [@mattrobenolt](https://github.com/mattrobenolt) as you are currently not listed in maintainers/maintainer-list.nix you would first need to add yourself there before you can be added as maintainer of this package.
-> > Let me know if you need any help doing that
-> 
-> #610283
-> 
-> I think this is sufficient, lemme know if there's more to it.
+## Summary
 
-like mentioned in https://github.com/NixOS/nixpkgs/pull/610283#issuecomment-8291946324 adding yourself to the package is probably the easiest
+Fix interrupted HTTP response body downloads in `prefetch-npm-deps`.
+
+When a connection resets during `read_to_end`, isahc's transport error is wrapped in a `std::io::Error`. The existing retry logic only checks for direct `isahc::Error` values, causing transient download failures to terminate immediately.
+
+The change checks both direct and wrapped isahc errors using the existing network and timeout classification. Each retry starts with a fresh buffer, so partial response data is discarded. Unrelated I/O errors and permanent HTTP failures remain non-retryable.
+
+Resolves #608320
+
+Thanks to @Diffumist for the reproducer.
+
+## Testing
+
+Verified on x86_64-linux using a local HTTP/1.1 server.
+
+| Scenario | Before | After |
+| --- | --- | --- |
+| Connection reset during body read | 1 GET, failure | 2 GETs, success |
+| Clean download | 1 GET, success | 1 GET, success |
+| HTTP 404 | 1 GET, failure | 1 GET, failure |
+
+The recovered download produced the same hash as the clean download.
+
+- [x] `cargo test --locked` — 7 tests passed
+- [x] `nix-build -A prefetch-npm-deps` — passed
+- [x] Tested the locally built and Nix-packaged binaries
+- [x] `rustfmt --check` for the changed file
+- [x] `git diff --check`
+
+The crate-wide formatting check reports pre-existing differences in
+three unchanged files. HTTP/2 behavior was outside the scope of this
+change.
+
+## Automation disclosure
+
+OpenAI Codex (GPT-6) assisted with investigation, regression tests, and verification tooling.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/610349
+base-commit: 8187fe8a15b8094d53c6ab99f3b79723df50424d
