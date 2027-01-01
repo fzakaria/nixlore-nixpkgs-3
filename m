@@ -1,49 +1,73 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] offensive-azure: modernize
-Date: Fri, 01 Jan 2027 13:44:11 +0000
-Message-ID: <610157@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] offensive-azure: modernize
+Date: Fri, 01 Jan 2027 13:44:12 +0000
+Message-ID: <610157.patch.0da575052612@nixpkgs.nixlore.dev>
+In-Reply-To: <610157@nixpkgs.nixlore.dev>
+References: <610157@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610157
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610157/commits/0da57505261285efe1007a78f0370232d3d33d64
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/610157
-base-commit: 77986c67976e3673a01e2aadc06c3c93a3ebc309
+ pkgs/by-name/of/offensive-azure/package.nix | 29 ++++++++-------------
+ 1 file changed, 11 insertions(+), 18 deletions(-)
+
+diff --git a/pkgs/by-name/of/offensive-azure/package.nix b/pkgs/by-name/of/offensive-azure/package.nix
+index cdc24cd6ffe2..2b08cf6d3610 100644
+--- a/pkgs/by-name/of/offensive-azure/package.nix
++++ b/pkgs/by-name/of/offensive-azure/package.nix
+@@ -13,15 +13,20 @@ python3.pkgs.buildPythonApplication (finalAttrs: {
+   src = fetchFromGitHub {
+     owner = "blacklanternsecurity";
+     repo = "offensive-azure";
+-    rev = "v${finalAttrs.version}";
++    tag = "v${finalAttrs.version}";
+     hash = "sha256-5JHix+/uGGhXM89VLimI81g4evci5ZUtNV1c1xopjuI=";
+   };
+ 
+-  nativeBuildInputs = with python3.pkgs; [
+-    poetry-core
++  pythonRelaxDeps = [
++    "python-whois"
++    "pycryptodome"
+   ];
+ 
+-  propagatedBuildInputs = with python3.pkgs; [
++  pythonRemoveDeps = [ "uuid" ];
++
++  build-system = with python3.pkgs; [ poetry-core ];
++
++  dependencies = with python3.pkgs; [
+     certifi
+     charset-normalizer
+     colorama
+@@ -30,23 +35,11 @@ python3.pkgs.buildPythonApplication (finalAttrs: {
+     pycryptodome
+     python-whois
+     requests
+-    requests
+   ];
+ 
+-  nativeCheckInputs = with python3.pkgs; [
+-    pytestCheckHook
+-  ];
+-
+-  postPatch = ''
+-    # Use default Python module
+-    substituteInPlace pyproject.toml \
+-      --replace 'uuid = "^1.30"' "" \
+-      --replace 'python-whois = "^0.7.3"' 'python-whois = "*"'
+-  '';
++  nativeCheckInputs = with python3.pkgs; [ pytestCheckHook ];
+ 
+-  pythonImportsCheck = [
+-    "offensive_azure"
+-  ];
++  pythonImportsCheck = [ "offensive_azure" ];
+ 
+   meta = {
+     description = "Collection of offensive tools targeting Microsoft Azure";
