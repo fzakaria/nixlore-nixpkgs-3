@@ -1,15 +1,91 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Guy Chronister" <guychronister@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] headroom: 0.46.0 -> 0.47.0
+Subject: [PATCH 2/2] imagemagick_light: migrate wrapper to by-name
 Date: Fri, 01 Jan 2027 17:19:07 +0000
-Message-ID: <609985.merged.1798823947@nixpkgs.nixlore.dev>
-In-Reply-To: <609985@nixpkgs.nixlore.dev>
-References: <609985@nixpkgs.nixlore.dev>
+Message-ID: <610225.patch.710d1083aa2f@nixpkgs.nixlore.dev>
+In-Reply-To: <610225@nixpkgs.nixlore.dev>
+References: <610225@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609985
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610225/commits/710d1083aa2f8a723301581444b7abe6d1a77b78
+X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 960791221b64162cdecb1e8d29bcdf1b25e89f0a.
+---
+ pkgs/by-name/im/imagemagick_light/package.nix | 29 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               | 25 ----------------
+ 2 files changed, 29 insertions(+), 25 deletions(-)
+ create mode 100644 pkgs/by-name/im/imagemagick_light/package.nix
+
+diff --git a/pkgs/by-name/im/imagemagick_light/package.nix b/pkgs/by-name/im/imagemagick_light/package.nix
+new file mode 100644
+index 000000000000..797492b27b68
+--- /dev/null
++++ b/pkgs/by-name/im/imagemagick_light/package.nix
+@@ -0,0 +1,29 @@
++{
++  lib,
++  imagemagick,
++}:
++
++lib.lowPrio (
++  imagemagick.override {
++    bzip2Support = false;
++    zlibSupport = false;
++    libX11Support = false;
++    libXtSupport = false;
++    fontconfigSupport = false;
++    freetypeSupport = false;
++    libraqmSupport = false;
++    libjpegSupport = false;
++    djvulibreSupport = false;
++    lcms2Support = false;
++    openexrSupport = false;
++    libjxlSupport = false;
++    libpngSupport = false;
++    liblqr1Support = false;
++    librsvgSupport = false;
++    libtiffSupport = false;
++    libxml2Support = false;
++    openjpegSupport = false;
++    libwebpSupport = false;
++    libheifSupport = false;
++  }
++)
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index a7417a75ee4d..74c3b47eb54d 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -7896,31 +7896,6 @@ with pkgs;
+     subversionSupport = true;
+   };
+ 
+-  imagemagick_light = lowPrio (
+-    imagemagick.override {
+-      bzip2Support = false;
+-      zlibSupport = false;
+-      libX11Support = false;
+-      libXtSupport = false;
+-      fontconfigSupport = false;
+-      freetypeSupport = false;
+-      libraqmSupport = false;
+-      libjpegSupport = false;
+-      djvulibreSupport = false;
+-      lcms2Support = false;
+-      openexrSupport = false;
+-      libjxlSupport = false;
+-      libpngSupport = false;
+-      liblqr1Support = false;
+-      librsvgSupport = false;
+-      libtiffSupport = false;
+-      libxml2Support = false;
+-      openjpegSupport = false;
+-      libwebpSupport = false;
+-      libheifSupport = false;
+-    }
+-  );
+-
+   img2pdf = with python3Packages; toPythonApplication img2pdf;
+ 
+   inkscape = callPackage ../applications/graphics/inkscape {
