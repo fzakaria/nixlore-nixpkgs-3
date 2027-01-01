@@ -11,5 +11,6 @@ X-GitHub-Login: liamthexpl0rer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20270101163241.OUOVX8nS_pM2MP4ySnilvRmjPtxp5GdOlutnU00g5KQ@z>
 
-https://github.com/NixOS/nixpkgs/pull/604466 may fix this issue.
+https://github.com/NixOS/nixpkgs/pull/604466 may fix this issue. @secretmango can you test this?
