@@ -1,34 +1,52 @@
-From: "faukah" <fau@faukah.com>
+From: "faukah" <faukah@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] getmail6: fix getmails not finding getmail
-Date: Fri, 01 Jan 2027 17:27:36 +0000
-Message-ID: <610230.patch.2ec14fdfb666@nixpkgs.nixlore.dev>
-In-Reply-To: <610230@nixpkgs.nixlore.dev>
-References: <610230@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] getmail6: 6.21.04 -> 6.22.00; fix getmails not finding getmail
+Date: Fri, 01 Jan 2027 17:27:34 +0000
+Message-ID: <610230@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610230/commits/2ec14fdfb6665c01009cfb29f58b7574eb5c2ca5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610230
 X-GitHub-Login: faukah
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20270101172734.qQJApUyTeHQ1WO_bfEILIowQ3EVM5ZsbfC-DTf43tUM@z>
 
-Signed-off-by: faukah <fau@faukah.com>
-Change-Id: I65b2ed27ac60b1e79dbabcc9d24c934e6a6a6964
+the sed broke at some point, so I switched to `--replace-fail` 👍
+
+## Things done
+
+- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [X] Follows the [automation/AI policy].
+- Built on platform:
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [X] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
 ---
- pkgs/by-name/ge/getmail6/package.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
-
-diff --git a/pkgs/by-name/ge/getmail6/package.nix b/pkgs/by-name/ge/getmail6/package.nix
-index a884fb746ec6..99177deef13a 100644
---- a/pkgs/by-name/ge/getmail6/package.nix
-+++ b/pkgs/by-name/ge/getmail6/package.nix
-@@ -32,7 +32,8 @@ python3.pkgs.buildPythonApplication (finalAttrs: {
-     # getmail spends a lot of effort to build an absolute path for
-     # documentation installation; too bad it is counterproductive now
-     sed -e '/datadir or prefix,/d' -i setup.py
--    sed -e 's,/usr/bin/getmail,$(dirname $0)/getmail,' -i getmails
-+    substituteInPlace getmails \
-+      --replace-fail 'rcfiles="getmail"' "rcfiles=\"$out/bin/getmail\""
- 
-     substituteInPlace test/test_{mark_read,mock_servers,scram}.py \
-       --replace-fail ' /bin/true' ' ${lib.getExe' coreutils "true"}'
+GitHub: https://github.com/NixOS/nixpkgs/pull/610230
+base-commit: 9c3674c22aab14945acc968f213500b1d8531753
