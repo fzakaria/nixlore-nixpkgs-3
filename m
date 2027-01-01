@@ -1,39 +1,42 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.valetudo-map-parser: 0.3.7 -> 0.3.10
-Date: Fri, 01 Jan 2027 03:06:44 +0000
-Message-ID: <610031.patch.14e2690f0157@nixpkgs.nixlore.dev>
-In-Reply-To: <610031@nixpkgs.nixlore.dev>
-References: <610031@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] scopehal-apps: darwin build fix
+Date: Fri, 01 Jan 2027 03:07:04 +0000
+Message-ID: <609931.c8271757087@nixpkgs.nixlore.dev>
+In-Reply-To: <609931@nixpkgs.nixlore.dev>
+References: <609931@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610031/commits/14e2690f015785e81358f6506ff695b30fac938b
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609931#issuecomment-8271757087
+X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/valetudo-map-parser/default.nix            | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## [`npb`](https://github.com/samestep/npb/tree/v1.3.1) · 5b761becde69e151dd09e12ef969e929d912afc2 → 676c81b618073b0e76a1bd13435534872899e95d
 
-diff --git a/pkgs/development/python-modules/valetudo-map-parser/default.nix b/pkgs/development/python-modules/valetudo-map-parser/default.nix
-index cfcc4964f81a..d1c275486090 100644
---- a/pkgs/development/python-modules/valetudo-map-parser/default.nix
-+++ b/pkgs/development/python-modules/valetudo-map-parser/default.nix
-@@ -14,14 +14,14 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "valetudo-map-parser";
--  version = "0.3.7";
-+  version = "0.3.10";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "sca075";
-     repo = "Python-package-valetudo-map-parser";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-Y7d2wHdvysoVzGjdnF05dlhU936qC33XVSbQBJdWcRI=";
-+    hash = "sha256-ubyXEDV0eRP1wnwwMCtJ+9VNnyIuVRoAB8IbEjDTTpQ=";
-   };
- 
-   build-system = [ poetry-core ];
+Generated using [`npb-gha`](https://github.com/iedame/npb-gha)
+```sh
+npb --no-merge -s x86_64-linux -s aarch64-linux -s aarch64-darwin --base 5b761becde69e151dd09e12ef969e929d912afc2 --head 676c81b618073b0e76a1bd13435534872899e95d
+```
+Logs: https://github.com/iedame/npb-gha/actions/runs/53053937076/attempts/1
+
+Expand this for a legend of all symbols below.
+- ✅ = successfully built
+- ❌ = failed to build
+- 🚫 = dependency failed to build
+- ❔ = couldn't try to build
+- ⏩ = failed to evaluate
+- ➖ = doesn't exist
+
+### `x86_64-linux`
+
+No changes.
+
+### `aarch64-linux`
+
+No changes.
+
+### `aarch64-darwin`
+
+❌ → ✅ · 1 package
+- `scopehal-apps`
