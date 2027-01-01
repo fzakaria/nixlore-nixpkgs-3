@@ -1,54 +1,18 @@
-From: "Sha1rholder" <Sha1rholder@users.noreply.github.com>
+From: "Guelakais" <Guelakais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] Deepseek harness refactor master
-Date: Fri, 01 Jan 2027 14:51:09 +0000
-Message-ID: <610180@nixpkgs.nixlore.dev>
+Subject: Re: Module-backed config file generation exposed beyond NixOS
+Date: Fri, 01 Jan 2027 15:08:48 +0000
+Message-ID: <564656.c8283959424@nixpkgs.nixlore.dev>
+In-Reply-To: <564656@nixpkgs.nixlore.dev>
+References: <564656@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610180
-X-GitHub-Login: Sha1rholder
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/564656#issuecomment-8283959424
+X-GitHub-Login: Guelakais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20270101145109.VQU9T9dNKLxGbVvxOGwhiIh7GI--n9nVl0Uniccp9YQ@z>
+Message-ID: <20270101150848.YkQBngnsDMiG4_YEI86y79i86LVAfEulKoEQp42-CO8@z>
 
-- Refactored packaging of deepseek-harness.
-- Bump deepseek-harness to v0.4.1-alpha.2
-- ~~Add macOS support~~ Due to the requirement for upstream components signed by Apple Developer, the Computer Use feature cannot be loaded. Therefore I give up adding macOS support.
+> Sounds like [`home.file`](https://nix-community.github.io/home-manager/usage/dotfiles.html#advanced-file-behavior) from home-manager, no?
 
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/610180
-base-commit: c5d5486df6bcc06d042b6cd7b41dc6f0a155ff95
+I have been thinking for some time that we actually need something like this—or perhaps a seamless bridge—that would allow Home Manager to be plugged into NixOS, much like a library or a module. As it stands, these two systems are better understood as distinct distributions whose layers happen to overlap. On a standard NixOS installation with a single user, Home Manager doesn't make much sense to me, since everything it addresses can be handled directly via NixOS itself or through Flakes. Furthermore, at a fundamental level, the lack of portability within the NixOS ecosystem has led to significant duplication of implementation. For instance, what is the actual difference between `programs.<name>` and `services.<name>`—take Sway, for example? Does Sway don't require a service to be properly integrated as a compositor? According to the current [implementation](https://github.com/NixOS/nixpkgs/blob/master/nixos/modules/programs/wayland/sway.nix), it does need a Service. But what does that imply about these two interfaces? There is no clear distinction here.
