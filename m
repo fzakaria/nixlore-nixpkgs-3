@@ -1,15 +1,15 @@
-From: "mael-queau" <mael-queau@users.noreply.github.com>
+From: "zimbatm" <zimbatm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/music-assistant: open port for web UI
-Date: Fri, 01 Jan 2027 22:29:32 +0000
-Message-ID: <610318.closed.1798842572@nixpkgs.nixlore.dev>
-In-Reply-To: <610318@nixpkgs.nixlore.dev>
-References: <610318@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] git: compress closure
+Date: Fri, 01 Jan 2027 22:29:42 +0000
+Message-ID: <572595.merged.1798842582@nixpkgs.nixlore.dev>
+In-Reply-To: <572595@nixpkgs.nixlore.dev>
+References: <572595@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610318
-X-GitHub-Login: mael-queau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572595
+X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Merged into staging as 100ce4c88cac22836547dfa7a520ae229b597a6e.
