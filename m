@@ -1,30 +1,30 @@
 From: "2kybe3" <kybe@kybe.xyz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 12/36] jellyfinPlugins.folio: init at 1
-Date: Fri, 01 Jan 2027 03:26:59 +0000
-Message-ID: <610036.patch.af67c5e7fd70@nixpkgs.nixlore.dev>
+Subject: [PATCH 13/36] jellyfinPlugins.googlebooks: init at 3
+Date: Fri, 01 Jan 2027 03:27:00 +0000
+Message-ID: <610036.patch.bba3d89b2297@nixpkgs.nixlore.dev>
 In-Reply-To: <610036@nixpkgs.nixlore.dev>
 References: <610036@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610036/commits/af67c5e7fd70acde9a4d7a961217fd66789573f1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610036/commits/bba3d89b2297ee8b59dc4b5413cb8f882d7ccb3f
 X-GitHub-Login: kybe236
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../je/jellyfin/plugins/folio/deps.json       | 177 ++++++++++++++++++
- .../je/jellyfin/plugins/folio/package.nix     |  27 +++
- 2 files changed, 204 insertions(+)
- create mode 100644 pkgs/by-name/je/jellyfin/plugins/folio/deps.json
- create mode 100644 pkgs/by-name/je/jellyfin/plugins/folio/package.nix
+ .../je/jellyfin/plugins/googlebooks/deps.json | 167 ++++++++++++++++++
+ .../jellyfin/plugins/googlebooks/package.nix  |  27 +++
+ 2 files changed, 194 insertions(+)
+ create mode 100644 pkgs/by-name/je/jellyfin/plugins/googlebooks/deps.json
+ create mode 100644 pkgs/by-name/je/jellyfin/plugins/googlebooks/package.nix
 
-diff --git a/pkgs/by-name/je/jellyfin/plugins/folio/deps.json b/pkgs/by-name/je/jellyfin/plugins/folio/deps.json
+diff --git a/pkgs/by-name/je/jellyfin/plugins/googlebooks/deps.json b/pkgs/by-name/je/jellyfin/plugins/googlebooks/deps.json
 new file mode 100644
-index 000000000000..d202cf2772c8
+index 000000000000..9a4bf8dcf26c
 --- /dev/null
-+++ b/pkgs/by-name/je/jellyfin/plugins/folio/deps.json
-@@ -0,0 +1,177 @@
++++ b/pkgs/by-name/je/jellyfin/plugins/googlebooks/deps.json
+@@ -0,0 +1,167 @@
 +[
 +  {
 +    "pname": "Diacritics",
@@ -182,16 +182,6 @@ index 000000000000..d202cf2772c8
 +    "hash": "sha256-1AT4Xym9hn2Awgul9WErwXk2bBPN58P9XfRExrIPItg="
 +  },
 +  {
-+    "pname": "SerilogAnalyzer",
-+    "version": "0.15.0",
-+    "hash": "sha256-NG0osFNhuVIHDUOd3ZUpygSd0foH3C2QwECURL9nA00="
-+  },
-+  {
-+    "pname": "SmartAnalyzers.MultithreadingAnalyzer",
-+    "version": "1.1.31",
-+    "hash": "sha256-UOhn4T8f5cql/ix8IHecvP6sHUkw2PmnmEfV0jPRZeI="
-+  },
-+  {
 +    "pname": "StyleCop.Analyzers",
 +    "version": "1.2.0-beta.556",
 +    "hash": "sha256-97YYQcr5vZxTvi36608eUkA1wb6xllZQ7UcXbjrYIfU="
@@ -202,11 +192,11 @@ index 000000000000..d202cf2772c8
 +    "hash": "sha256-aVop7a9r+X2RsZETgngBm3qQPEIiPBWgHzicGSTEymc="
 +  }
 +]
-diff --git a/pkgs/by-name/je/jellyfin/plugins/folio/package.nix b/pkgs/by-name/je/jellyfin/plugins/folio/package.nix
+diff --git a/pkgs/by-name/je/jellyfin/plugins/googlebooks/package.nix b/pkgs/by-name/je/jellyfin/plugins/googlebooks/package.nix
 new file mode 100644
-index 000000000000..b6bcee55c1f1
+index 000000000000..7bbf5049f5a0
 --- /dev/null
-+++ b/pkgs/by-name/je/jellyfin/plugins/folio/package.nix
++++ b/pkgs/by-name/je/jellyfin/plugins/googlebooks/package.nix
 @@ -0,0 +1,27 @@
 +{
 +  fetchFromGitHub,
@@ -214,24 +204,24 @@ index 000000000000..b6bcee55c1f1
 +  mkPlugin,
 +}:
 +mkPlugin (finalAttrs: {
-+  pname = "jellyfin-plugin-folio";
-+  version = "1";
++  pname = "jellyfin-plugin-googlebooks";
++  version = "3";
 +
 +  src = fetchFromGitHub {
 +    owner = "jellyfin";
-+    repo = "jellyfin-plugin-folio";
++    repo = "jellyfin-plugin-googlebooks";
 +    tag = "v${finalAttrs.version}";
-+    hash = "sha256-LpqsdzYEe7H0BvnLyjhYAWleh0XsJZx9Ay2IUaDiLDQ=";
++    hash = "sha256-U+9neq4gQuFnX+syOOOkmcq/edi8Ck2axcrATbUydDE=";
 +  };
 +
-+  projectFile = "Jellyfin.Plugin.Folio/Jellyfin.Plugin.Folio.csproj";
++  projectFile = "Jellyfin.Plugin.GoogleBooks/Jellyfin.Plugin.GoogleBooks.csproj";
 +  nugetDeps = ./deps.json;
 +
 +  meta = {
-+    description = "Organizes book series into collections";
-+    homepage = "https://github.com/jellyfin/jellyfin-plugin-folio";
-+    changelog = "https://github.com/jellyfin/jellyfin-plugin-folio/releases/tag/${finalAttrs.src.tag}";
-+    license = lib.licenses.gpl3Only;
++    description = "Pulls book metadata and cover images from Google Books.";
++    homepage = "https://github.com/jellyfin/jellyfin-plugin-googlebooks";
++    changelog = "https://github.com/jellyfin/jellyfin-plugin-googlebooks/releases/tag/${finalAttrs.src.tag}";
++    license = lib.licenses.mit;
 +    maintainers = [ lib.maintainers.kybe236 ];
 +  };
 +})
