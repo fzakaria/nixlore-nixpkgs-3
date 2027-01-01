@@ -1,17 +1,15 @@
-From: "niklaskorz" <niklaskorz@users.noreply.github.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.11] gram: 3.7.0 -> 3.8.2
-Date: Fri, 01 Jan 2027 18:46:00 +0000
-Message-ID: <610222.r6585382191@nixpkgs.nixlore.dev>
-In-Reply-To: <610222@nixpkgs.nixlore.dev>
-References: <610222@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] .github: Bump cachix/install-nix-action from 31.11.5 to 32.1.1
+Date: Fri, 01 Jan 2027 18:46:10 +0000
+Message-ID: <604168.merged.1798829170@nixpkgs.nixlore.dev>
+In-Reply-To: <604168@nixpkgs.nixlore.dev>
+References: <604168@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610222#pullrequestreview-6585382191
-X-GitHub-Login: niklaskorz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604168
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-Needs a newer rustc version
+Merged into master as 2b88390b657598e9995d896b097da0109dfa46a6.
