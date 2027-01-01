@@ -1,29 +1,28 @@
-From: "guylamar2006" <guylamar2006@users.noreply.github.com>
+From: "Guelakais" <Guelakais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] ikiwiki{,-full}: migrate to by-name
-Date: Fri, 01 Jan 2027 18:37:24 +0000
-Message-ID: <610241@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] box86: Migrate to by-name
+Date: Fri, 01 Jan 2027 18:53:52 +0000
+Message-ID: <610247@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610241
-X-GitHub-Login: guylamar2006
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610247
+X-GitHub-Login: Guelakais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20270101183724.sb0zIm9S4MjaiaQetsisLuP04sO543icL14X0FLsTCQ@z>
-
-Migrate `ikiwiki` and `ikiwiki-full` to by-name, migrate imagemagick = imagemagickBig override into let binding, and replacing ImageMagick with perlImageMagick let binding
 
 ## Things done
+- migratet box86 to by-name
+Nothing major, really. Just a simple refactoring.
 
 - [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 - [x] Follows the [automation/AI policy].
 - Built on platform:
   - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
+  - [x] aarch64-linux
+  - [x] aarch64-darwin
 - Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
   - [ ] [Package tests] at `passthru.tests`.
   - [ ] [NixOS tests] in [nixos/tests].
   - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
@@ -48,5 +47,5 @@ Migrate `ikiwiki` and `ikiwiki-full` to by-name, migrate imagemagick = imagemagi
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/610241
-base-commit: e6f7b2e84c9169e17455773e25582112c91e17d1
+GitHub: https://github.com/NixOS/nixpkgs/pull/610247
+base-commit: 2b88390b657598e9995d896b097da0109dfa46a6
