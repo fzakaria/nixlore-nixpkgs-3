@@ -1,15 +1,27 @@
-From: "keenanweaver" <keenanweaver@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libretro.craft: init at 0-unstable-2026-09-20
-Date: Fri, 01 Jan 2027 13:21:09 +0000
-Message-ID: <607921.merged.1798809669@nixpkgs.nixlore.dev>
-In-Reply-To: <607921@nixpkgs.nixlore.dev>
-References: <607921@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.aiobiketrax: relax python-dateutil
+Date: Fri, 01 Jan 2027 13:21:29 +0000
+Message-ID: <610140.c8281921036@nixpkgs.nixlore.dev>
+In-Reply-To: <610140@nixpkgs.nixlore.dev>
+References: <610140@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607921
-X-GitHub-Login: keenanweaver
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610140#issuecomment-8281921036
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1b1317ea0616baef6ea877d628b806dca1a5e7e7.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 610140`
+Commit: `ac8e8d46606e9b6b227e1ca022e5b29a9b90f3a6`
+
+---
+### `x86_64-linux`
+
+  ✅ 1 package built:
+
+- python314Packages.aiobiketrax
