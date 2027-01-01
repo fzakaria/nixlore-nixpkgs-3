@@ -1,23 +1,15 @@
-From: "keenanweaver" <keenanweaver@users.noreply.github.com>
+From: "nilo85" <nilo85@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] netsleuth: init at 1.2.0
-Date: Fri, 01 Jan 2027 15:27:39 +0000
-Message-ID: <413976.r6584243438@nixpkgs.nixlore.dev>
-In-Reply-To: <413976@nixpkgs.nixlore.dev>
-References: <413976@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] microclaw: init at 0.9.0
+Date: Fri, 01 Jan 2027 15:27:53 +0000
+Message-ID: <498144.c8284334806@nixpkgs.nixlore.dev>
+In-Reply-To: <498144@nixpkgs.nixlore.dev>
+References: <498144@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413976#pullrequestreview-6584243438
-X-GitHub-Login: keenanweaver
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498144#issuecomment-8284334806
+X-GitHub-Login: nilo85
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-```
-╭╴                                                                                    09:26
-├╴…/.cache/nixpkgs-review/pr-413976 via  impure (review-shell)
-╰╴⮞ netsleuth
-Traceback (most recent call last):
-  File "/nix/store/kjzcz8pvb0d14k7hr80vs3ppcqxkpd6k-netsleuth-1.1.5/bin/.netsleuth-wrapped", line 39, in <module>
-    from gi.repository import Gio
-ModuleNotFoundError: No module named 'gi'
-```
+@everettjf You abandoned this track? I see you have your own rolled nixpkg in microclaw repo but without it in nixpkg it wont end up in public nix cache (and we need to manually import your flake). Would it make sense to revive this? ❤️ 🙏
