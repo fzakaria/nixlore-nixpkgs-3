@@ -1,33 +1,36 @@
-From: "pbsbot" <pbsbot@users.noreply.github.com>
+From: "sephi" <sephi@nibelheim.ch>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] llama-swap: 280 -> 288
+Subject: [PATCH 2/2] python3Packages.wagtail-localize: fix build
 Date: Fri, 01 Jan 2027 20:34:43 +0000
-Message-ID: <609210.c8290345311@nixpkgs.nixlore.dev>
-In-Reply-To: <609210@nixpkgs.nixlore.dev>
-References: <609210@nixpkgs.nixlore.dev>
+Message-ID: <610273.patch.f1d858e2d752@nixpkgs.nixlore.dev>
+In-Reply-To: <610273@nixpkgs.nixlore.dev>
+References: <610273@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609210#issuecomment-8290345311
-X-GitHub-Login: pbsbot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610273/commits/f1d858e2d752c1909a7a0ae31b45a4df4d8f9e22
+X-GitHub-Login: sephii
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 609210 --tests`
-Commit: `49dbfcd0f225924131f65ff97ff2a81b4c592e61`
-
 ---
-### `x86_64-linux`
+ .../python-modules/wagtail-localize/default.nix            | 7 +++++++
+ 1 file changed, 7 insertions(+)
 
-  ✅ 2 tests built:
-
-- llama-swap-minimal.tests.nixos
-- llama-swap.tests.nixos
-
-  ✅ 2 packages built:
-
-- llama-swap-minimal
-- llama-swap
+diff --git a/pkgs/development/python-modules/wagtail-localize/default.nix b/pkgs/development/python-modules/wagtail-localize/default.nix
+index 6aaa8ed8b104..1a372e67102c 100644
+--- a/pkgs/development/python-modules/wagtail-localize/default.nix
++++ b/pkgs/development/python-modules/wagtail-localize/default.nix
+@@ -87,6 +87,13 @@ buildPythonPackage rec {
+     cp -r ${assets}/src/wagtail_localize/static src/wagtail_localize/
+   '';
+ 
++  # TODO: Remove once https://github.com/wagtail/wagtail-localize/pull/985 has
++  # been merged
++  postPatch = ''
++    substituteInPlace pyproject.toml \
++      --replace-fail 'flit_core >=3.11,<4' 'flit_core'
++  '';
++
+   checkPhase = ''
+     runHook preCheck
+ 
