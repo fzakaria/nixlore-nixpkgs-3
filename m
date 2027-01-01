@@ -1,15 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "LunNova" <LunNova@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] calceph: 5.0.1 -> 5.0.2
-Date: Fri, 01 Jan 2027 20:19:38 +0000
-Message-ID: <609647.merged.1798834778@nixpkgs.nixlore.dev>
-In-Reply-To: <609647@nixpkgs.nixlore.dev>
-References: <609647@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rocmPackages: vendor deleted patches in /7
+Date: Fri, 01 Jan 2027 20:20:06 +0000
+Message-ID: <602167.r6585840628@nixpkgs.nixlore.dev>
+In-Reply-To: <602167@nixpkgs.nixlore.dev>
+References: <602167@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609647
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602167#pullrequestreview-6585840628
+X-GitHub-Login: LunNova
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 02c1dea2d27b97187cbcf103ec21ee347e25ec64.
+Approved.
+
+Reviewed-by: LunNova <LunNova@users.noreply.github.com>
