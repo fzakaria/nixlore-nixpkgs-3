@@ -1,20 +1,18 @@
-From: "Gliczy" <Gliczy@users.noreply.github.com>
+From: "MuntasirSZN" <MuntasirSZN@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] slade: 3.3.2 -> 3.3.3
-Date: Fri, 01 Jan 2027 14:25:18 +0000
-Message-ID: <610167@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] affine: fix build
+Date: Fri, 01 Jan 2027 14:26:01 +0000
+Message-ID: <610168@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610167
-X-GitHub-Login: Gliczy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610168
+X-GitHub-Login: MuntasirSZN
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20270101142518.way_j_LOKtRnI2-7OMU-z0ZY2y0xckwsMXCkbyqfPFs@z>
 
-https://github.com/sirjuddington/SLADE/compare/3.3.2...3.3.3
-https://github.com/sirjuddington/SLADE/releases/tag/3.3.3
+Fixes the affine build after the Node.js 26 switch (#598003). With Node 26, electron-forge make exits silently after Finalizing package because extract-zip’s legacy yauzl@2 dependency never finishes extracting; installPhase then fails to find out/stable/AFFiNE-linux-x64/resources.
 
-Manual bump because the bot got the wrong hash https://github.com/NixOS/nixpkgs/pull/610087.
+This applies the same yauzl@^3.3.1 resolution already used by electron-fiddle and cheating-daddy, and updates the yarnOfflineCache hash. Upstream AFFiNE 0.27.5 still resolves yauzl@2.10.0 (the proper fix is in Electron Forge 8), so an AFFiNE version bump alone won’t fix it. Verified with nix build .#affine -L.
 
 ## Things done
 
@@ -51,5 +49,5 @@ Manual bump because the bot got the wrong hash https://github.com/NixOS/nixpkgs/
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/610167
+GitHub: https://github.com/NixOS/nixpkgs/pull/610168
 base-commit: 1e14f3e70084be0764ecb7d6f166a1cfbf75fce0
