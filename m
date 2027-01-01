@@ -1,31 +1,53 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "qacow37" <qacow37@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.iamdata: 0.1.202612311 -> 0.1.202701011
-Date: Fri, 01 Jan 2027 12:08:21 +0000
-Message-ID: <610113.c8280644175@nixpkgs.nixlore.dev>
-In-Reply-To: <610113@nixpkgs.nixlore.dev>
-References: <610113@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] vimPlugins.cord-nvim: 2.3.29 -> 2.3.30
+Date: Fri, 01 Jan 2027 12:08:33 +0000
+Message-ID: <610125@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610113#issuecomment-8280644175
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610125
+X-GitHub-Login: qacow37
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Changelog: https://github.com/vyfor/cord.nvim/releases/tag/v2.3.30
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Removed temporary patch fixing build error because of `From<ParseError>` impl.
 
-Command: `nixpkgs-review pr 610113`
-Commit: `461a77785c279164779bbcd2d37f14f963d7225c`
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-### `x86_64-linux`
-
-  ✅ 5 packages built:
-
-- python314Packages.iamdata
-- python315Packages.iamdata
-- python315Packages.py-iam-expand
-- python314Packages.py-iam-expand
-- prowler
+GitHub: https://github.com/NixOS/nixpkgs/pull/610125
+base-commit: faa9f75f61999660bb508151f86dfa8868851d0c
