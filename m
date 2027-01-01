@@ -1,52 +1,30 @@
-From: "nikitax44" <nikitax44@users.noreply.github.com>
+From: "nikita_x44" <nikita@okic.ru>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] upower: restart the service whenever its config is updated
-Date: Fri, 01 Jan 2027 15:35:57 +0000
-Message-ID: <610190@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] upower: restart the service whenever its config is updated
+Date: Fri, 01 Jan 2027 15:35:58 +0000
+Message-ID: <610190.patch.e6ef1baa41dd@nixpkgs.nixlore.dev>
+In-Reply-To: <610190@nixpkgs.nixlore.dev>
+References: <610190@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610190
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610190/commits/e6ef1baa41dd132326525a01031f5f1204eabfbe
 X-GitHub-Login: nikitax44
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-UPower's upowerd does not pick up the config changes automatically.
-Because of that, the config changes were not getting applied until the service was manually restarted.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [x] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/610190
-base-commit: 74d0ceecfa35f15626b01c328b9079689b6a53e7
+ nixos/modules/services/hardware/upower.nix | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/nixos/modules/services/hardware/upower.nix b/nixos/modules/services/hardware/upower.nix
+index 8853ea9c1a83..7149559e7b76 100644
+--- a/nixos/modules/services/hardware/upower.nix
++++ b/nixos/modules/services/hardware/upower.nix
+@@ -246,6 +246,7 @@ in
+     services.udev.packages = [ cfg.package ];
+ 
+     systemd.packages = [ cfg.package ];
++    systemd.services.upower.restartTriggers = [ config.environment.etc."UPower/UPower.conf".source ];
+ 
+     environment.etc."UPower/UPower.conf".text = lib.generators.toINI { } {
+       UPower = {
