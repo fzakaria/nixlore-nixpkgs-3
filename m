@@ -1,35 +1,35 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] bulwark-plugins.spam-score: 1.0.0 -> 1.2.1
-Date: Fri, 01 Jan 2027 21:49:12 +0000
-Message-ID: <610315.patch.a2afaca80b07@nixpkgs.nixlore.dev>
-In-Reply-To: <610315@nixpkgs.nixlore.dev>
-References: <610315@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] grub2: fix cross-musl build and avoid leaking build bash
+Date: Fri, 01 Jan 2027 16:30:45 +0000
+Message-ID: <593013.rc5117634632@nixpkgs.nixlore.dev>
+In-Reply-To: <593013.patch.48db7dc8d1e8@nixpkgs.nixlore.dev>
+References: <593013@nixpkgs.nixlore.dev> <593013.patch.48db7dc8d1e8@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610315/commits/a2afaca80b0734591da3326db4dde3cd4c685449
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593013#discussion_r5117634632
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20270101163045.Tkgo0TWgH9CEQLgsbcWOZlY9eTzD02fHieC4xBQUg38@z>
 
----
- pkgs/by-name/bu/bulwark/plugins.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/gr/grub2/package.nix b/pkgs/by-name/gr/grub2/package.nix
+> @@ -326,6 +328,9 @@ stdenv.mkDerivation rec {
+>  
+>      patchShebangs $out/lib/grub/*/modinfo.sh
+>      sed -i $out/lib/grub/*/modinfo.sh -e "/grub_target_cppflags=/ s|'.*'|' '|"
+> +  ''
+> +  + lib.optionalString (!lib.systems.equals stdenv.buildPlatform stdenv.hostPlatform) ''
+> +    sed -i "1s|^#!.*|#!${runtimeShell}|" $out/lib/grub/*/modinfo.sh
 
-diff --git a/pkgs/by-name/bu/bulwark/plugins.nix b/pkgs/by-name/bu/bulwark/plugins.nix
-index a3c55ac1ded8..943467cc44a3 100644
---- a/pkgs/by-name/bu/bulwark/plugins.nix
-+++ b/pkgs/by-name/bu/bulwark/plugins.nix
-@@ -242,10 +242,10 @@ in
-   });
-   spam-score = mkBulwarkPlugin (finalAttrs: {
-     pname = "bulwark-plugin-spam-score";
--    version = "1.0.0";
-+    version = "1.2.1";
-     src = fetchzip {
-       url = "https://extensions.bulwarkmail.org/api/v1/bundle/spam-score/${finalAttrs.version}";
--      hash = "sha256-JmT/r4Xhn9NiiAnPfya6EqWvpW3wpJFXjNpzmznMDcE=";
-+      hash = "sha256-qECB5++5A3PFdqZgpOpGYeix/iwYunGEcjbMXMvTDc8=";
-       extension = "zip";
-       stripRoot = false;
-     };
+These all get generated from `/grub-core/modinfo.sh.in` I think? So we could prolly just do:
+
+
+```suggestion
+    substituteInPlace grub-core/modinfo.sh.in \
+      --replace-fail '#!@BUILD_SHEBANG@' '#!${runtimeShell}'
+```
+
+? (and then move this up into the patch phase ofc)
+
+(I don't *think* `BUILD_SHEBANG` in general can be changed to `runtimeShell`, as it's also used in other scripts that get run at build time? I haven't poked at that though)
