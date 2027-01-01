@@ -1,27 +1,17 @@
-From: "MrAbhi19" <MrAbhi19@users.noreply.github.com>
+From: "dramforever" <dramforever@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gdsfill: init at 0.1.12
-Date: Fri, 01 Jan 2027 06:40:14 +0000
-Message-ID: <610062.c8275065718@nixpkgs.nixlore.dev>
-In-Reply-To: <610062@nixpkgs.nixlore.dev>
-References: <610062@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qemu: Add --disable-pie if isStatic && isAarch64
+Date: Fri, 01 Jan 2027 06:41:02 +0000
+Message-ID: <500039.c8275078086@nixpkgs.nixlore.dev>
+In-Reply-To: <500039@nixpkgs.nixlore.dev>
+References: <500039@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610062#issuecomment-8275065718
-X-GitHub-Login: MrAbhi19
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500039#issuecomment-8275078086
+X-GitHub-Login: dramforever
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Not yet, I had an idea: Make a runtime test with the meson emulator thingy.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 610062`
-Commit: `884df30eb8df9bcefdd7c41c533043361b0869e3`
-
----
-### `x86_64-linux`
-
-  ✅ 1 package built:
-
-- gdsfill
+(The emulator is already required because of glibc, so this does not increase the build-time closure size.)
