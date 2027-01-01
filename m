@@ -1,28 +1,15 @@
-From: "OPNA2608" <OPNA2608@users.noreply.github.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] box86: Migrate to by-name
-Date: Fri, 01 Jan 2027 19:29:40 +0000
-Message-ID: <610247.rc5118486183@nixpkgs.nixlore.dev>
-In-Reply-To: <610247.patch.7c0f0aeb9764@nixpkgs.nixlore.dev>
-References: <610247@nixpkgs.nixlore.dev> <610247.patch.7c0f0aeb9764@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] python3Packages.datalad: 1.8.1 -> 1.9.0
+Date: Fri, 01 Jan 2027 19:53:47 +0000
+Message-ID: <609080.c8289566072@nixpkgs.nixlore.dev>
+In-Reply-To: <609080@nixpkgs.nixlore.dev>
+References: <609080@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610247#discussion_r5118486183
-X-GitHub-Login: OPNA2608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609080#issuecomment-8289566072
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20270101192940.Pc6SuCRkdhoXT_zGkD596v96mpM0aCZq5FFpErtmCgI@z>
 
-> diff --git a/pkgs/by-name/bo/box86/package.nix b/pkgs/by-name/bo/box86/package.nix
-> @@ -0,0 +1,114 @@
-> [...]
-> +    };
-> +  })
-> +else if stdenv.hostPlatform.isx86_64 then
-> +  pkgsCross.gnu32.callPackage ./package.nix { inherit hello-x86_32; }
-> +else if stdenv.hostPlatform.isAarch64 then
-> +  pkgsCross.armv7l-hf-multiplatform.callPackage ./package.nix { inherit hello-x86_32; }
-> +else if stdenv.hostPlatform.isRiscV64 then
-> +  pkgsCross.riscv32.callPackage ./package.nix { inherit hello-x86_32; }
-
-I *think* I remember reading in PRs to other derivations that pulling in `pkgsCross` like this massively increases evaluation time for everyone. Maybe better to just drop this handling and let the user use `pkgsCross.<whateverExampleWorksForTheirPlatform>.box86`…
+@GaetanLepage yes, and I plan to use this to define a proper module for datalad.
