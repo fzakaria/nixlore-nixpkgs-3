@@ -1,20 +1,15 @@
-From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] webkitgtk_{4_1,6_0}: 2.54.3 -> 2.54.6
-Date: Fri, 01 Jan 2027 20:12:46 +0000
-Message-ID: <596781.r6585805982@nixpkgs.nixlore.dev>
-In-Reply-To: <596781@nixpkgs.nixlore.dev>
-References: <596781@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.iamdata: 0.1.202612311 -> 0.1.202701011
+Date: Fri, 01 Jan 2027 20:13:44 +0000
+Message-ID: <610113.merged.1798834424@nixpkgs.nixlore.dev>
+In-Reply-To: <610113@nixpkgs.nixlore.dev>
+References: <610113@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596781#pullrequestreview-6585805982
-X-GitHub-Login: nixpkgs-branch-check
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610113
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-The PR's base branch is set to `master`, and this PR causes 578 rebuilds.
-Please consider whether this PR causes a mass rebuild according to [our conventions](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions).
-If it does cause a mass rebuild, please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging`).
-If it does not cause a mass rebuild, this message can be ignored.
+Merged into master as 416a8df9f8665d4ea7279ddc97bc9b1af2fb7ce0.
