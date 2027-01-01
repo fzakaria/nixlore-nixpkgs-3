@@ -1,30 +1,19 @@
-From: "weriomat" <engel@weriomat.com>
+From: "keysmashes" <keysmashes@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] buildkite-agent-metrics: add mainProgram
-Date: Fri, 01 Jan 2027 14:45:50 +0000
-Message-ID: <610177.patch.3920958ddb89@nixpkgs.nixlore.dev>
-In-Reply-To: <610177@nixpkgs.nixlore.dev>
-References: <610177@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] unicode-paracode: fix build by disabling `pythonMetadataCheckHook`
+Date: Fri, 01 Jan 2027 14:46:00 +0000
+Message-ID: <609031.c8283510421@nixpkgs.nixlore.dev>
+In-Reply-To: <609031@nixpkgs.nixlore.dev>
+References: <609031@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610177/commits/3920958ddb89f39e466eb79c16bacd10d6ab8da4
-X-GitHub-Login: weriomat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609031#issuecomment-8283510421
+X-GitHub-Login: keysmashes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/bu/buildkite-agent-metrics/package.nix | 1 +
- 1 file changed, 1 insertion(+)
+I am happy with any solution, I just want to be able to update my systems 🫠 
 
-diff --git a/pkgs/by-name/bu/buildkite-agent-metrics/package.nix b/pkgs/by-name/bu/buildkite-agent-metrics/package.nix
-index cf7f07a2e3d4..dbeec6d9273a 100644
---- a/pkgs/by-name/bu/buildkite-agent-metrics/package.nix
-+++ b/pkgs/by-name/bu/buildkite-agent-metrics/package.nix
-@@ -34,6 +34,7 @@ buildGoModule (finalAttrs: {
-   meta = {
-     description = "Command-line tool (and Lambda) for collecting Buildkite agent metrics";
-     homepage = "https://github.com/buildkite/buildkite-agent-metrics";
-+    mainProgram = "buildkite-agent-metrics";
-     license = lib.licenses.mit;
-     maintainers = with lib.maintainers; [ cbrxyz ];
-   };
+If https://github.com/NixOS/nixpkgs/pull/609849 lands, it would seem sensible to just set `pythonMetadataCheckName = "unicode"`, but it seems silly to wait for that and leave unicode-paracode broken for an entire staging cycle.
+
+I will push a change to undo the rename and just set `dontCheckPythonMetadata` in a moment...
