@@ -1,29 +1,44 @@
-From: "NyCodeGHG" <NyCodeGHG@users.noreply.github.com>
+From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] sonarr, radarr, prowlarr: let Nix handle updates
-Date: Fri, 01 Jan 2027 15:37:11 +0000
-Message-ID: <604374.rc5117349693@nixpkgs.nixlore.dev>
-In-Reply-To: <604374.patch.0ac35f1d2a19@nixpkgs.nixlore.dev>
-References: <604374@nixpkgs.nixlore.dev> <604374.patch.0ac35f1d2a19@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] affine: fix build
+Date: Fri, 01 Jan 2027 16:05:09 +0000
+Message-ID: <610168.c8285082548@nixpkgs.nixlore.dev>
+In-Reply-To: <610168@nixpkgs.nixlore.dev>
+References: <610168@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604374#discussion_r5117349693
-X-GitHub-Login: NyCodeGHG
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610168#issuecomment-8285082548
+X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20270101153711.S7T_VCeDyxfvSMIQ7mz3Bp7CC_gzHy5wqcIlXRcfY9Y@z>
 
-> diff --git a/pkgs/by-name/pr/prowlarr/package.nix b/pkgs/by-name/pr/prowlarr/package.nix
-> @@ -141,6 +145,13 @@ buildDotnetModule {
-> [...]
->  
->    passthru = {
-> +    package_info = (formats.keyValue { }).generate "${finalAttrs.pname}-package_info" {
-> +      PackageAuthor = "[NixOS](https://nixos.org)";
-> +      PackageVersion = finalAttrs.version;
-> +      UpdateMethod = "External";
-> +      UpdateMethodMessage = "Prowlarr is managed by Nix. Update it through your system configuration.";
-> +    };
+## [`npb`](https://github.com/samestep/npb/tree/v1.3.1) · 1e14f3e70084be0764ecb7d6f166a1cfbf75fce0 → 0a85f05d460b743fa815009de45692113bdd8275
 
-Why is this in passthru?
-I don't really see a reason to expose that
+Generated using [`npb-gha`](https://github.com/iedame/npb-gha)
+```sh
+npb --no-merge -s x86_64-linux -s aarch64-linux -s aarch64-darwin --base 1e14f3e70084be0764ecb7d6f166a1cfbf75fce0 --head 0a85f05d460b743fa815009de45692113bdd8275
+```
+Logs: https://github.com/iedame/npb-gha/actions/runs/53154652044/attempts/1
+
+Expand this for a legend of all symbols below.
+- ✅ = successfully built
+- ❌ = failed to build
+- 🚫 = dependency failed to build
+- ❔ = couldn't try to build
+- ⏩ = failed to evaluate
+- ➖ = doesn't exist
+
+### `x86_64-linux`
+
+❌ → ✅ · 1 package
+- `affine`
+
+### `aarch64-linux`
+
+❌ → ✅ · 1 package
+- `affine`
+
+### `aarch64-darwin`
+
+❌ → ✅ · 1 package
+- `affine`
