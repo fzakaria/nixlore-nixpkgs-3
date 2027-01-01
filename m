@@ -1,15 +1,30 @@
-From: "booxter" <booxter@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] transmission_4-qt: skip QT.filterbar on darwin
-Date: Fri, 01 Jan 2027 19:11:36 +0000
-Message-ID: <610254.patch.0cda3152b750@nixpkgs.nixlore.dev>
-In-Reply-To: <610254@nixpkgs.nixlore.dev>
-References: <610254@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sonora: 0.55.0 -> 0.55.2
+Date: Fri, 01 Jan 2027 19:12:16 +0000
+Message-ID: <610096.c8288775937@nixpkgs.nixlore.dev>
+In-Reply-To: <610096@nixpkgs.nixlore.dev>
+References: <610096@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610254/commits/0cda3152b7504c66af6a8abea721670ec975e5f2
-X-GitHub-Login: booxter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610096#issuecomment-8288775937
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 0cda3152b7504c66af6a8abea721670ec975e5f2 is not available, so this message has no patch.]
+@Ra77a3l3-jar wants to merge this PR.
+
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
+  - :white_check_mark: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: Ra77a3l3-jar is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
+- :white_check_mark: Ra77a3l3-jar is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
