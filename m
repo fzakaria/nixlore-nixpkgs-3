@@ -1,15 +1,34 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "hesprs" <hesprs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 100/100] Merge staging-next into staging
-Date: Thu, 31 Dec 2026 11:25:58 +0000
-Message-ID: <609787.patch.0744c4940bed@nixpkgs.nixlore.dev>
-In-Reply-To: <609787@nixpkgs.nixlore.dev>
-References: <609787@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bun: 1.4.5 -> 1.5.0
+Date: Fri, 01 Jan 2027 08:42:30 +0000
+Message-ID: <605407.r6582228898@nixpkgs.nixlore.dev>
+In-Reply-To: <605407@nixpkgs.nixlore.dev>
+References: <605407@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609787/commits/0744c4940bed291ce19e73cf962eb8ba07467247
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605407#pullrequestreview-6582228898
+X-GitHub-Login: hesprs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20270101084230.k-hG0Fu4I6VRvtuR80_55-Va-9eiYsYCNAh30F-a3p4@z>
 
-[nixlore: commit 0744c4940bed291ce19e73cf962eb8ba07467247 is a merge and has no patch of its own.]
+Changes requested.
+
+Please resolve the conflict.
+
+---
+
+Share my small finding here, I'm not acting against any PR.
+
+I saw Bun already had an `updateScript` like most packages, which should make updates fast due to `r-ryantm`. However, I find we still need to wait for months for Nixpkgs to catch up Bun's newest release. I fetched the updater logs and had a surprising finding: the updater is not working mostly because humans are also making PRs around Bun!
+
+The logic of the updater:
+
+- Run the `updateScript` of the package to produce an update.
+- It checks whether there's already an open PR mentioning this package.
+- If there's one, it **drops the update** despite it has already produced one.
+
+Nix committers (the ones who can merge PRs in Nixpkgs) seems to favor the PRs made by `r-ryantm`; package maintainers can also self-merge `r-ryantm` PRs without requiring committers. However human PRs often wait weeks to months.
+
+So the reality is the opposite of how most people believe. Manually opening an update PR often means blocking the auto-updater and waiting months. While doing nothing makes `r-ryantm` work and an auto-update can merge within days.
