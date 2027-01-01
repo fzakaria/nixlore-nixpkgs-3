@@ -1,35 +1,45 @@
 From: "2kybe3" <kybe@kybe.xyz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 33/36] jellyfinPlugins.tvheadend: init at 15
-Date: Fri, 01 Jan 2027 03:27:20 +0000
-Message-ID: <610036.patch.72c67c628a79@nixpkgs.nixlore.dev>
+Subject: [PATCH 34/36] jellyfinPlugins.tvmaze: init at 14
+Date: Fri, 01 Jan 2027 03:27:21 +0000
+Message-ID: <610036.patch.6df41494c6e4@nixpkgs.nixlore.dev>
 In-Reply-To: <610036@nixpkgs.nixlore.dev>
 References: <610036@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610036/commits/72c67c628a79fa49e811d2b2230d56d5a40a1a9a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610036/commits/6df41494c6e45c8e5c39a83bc4a7c1f2cb93084a
 X-GitHub-Login: kybe236
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../je/jellyfin/plugins/tvheadend/deps.json   | 177 ++++++++++++++++++
- .../je/jellyfin/plugins/tvheadend/package.nix |  27 +++
- 2 files changed, 204 insertions(+)
- create mode 100644 pkgs/by-name/je/jellyfin/plugins/tvheadend/deps.json
- create mode 100644 pkgs/by-name/je/jellyfin/plugins/tvheadend/package.nix
+ .../je/jellyfin/plugins/tvmaze/deps.json      | 267 ++++++++++++++++++
+ .../je/jellyfin/plugins/tvmaze/package.nix    |  27 ++
+ 2 files changed, 294 insertions(+)
+ create mode 100644 pkgs/by-name/je/jellyfin/plugins/tvmaze/deps.json
+ create mode 100644 pkgs/by-name/je/jellyfin/plugins/tvmaze/package.nix
 
-diff --git a/pkgs/by-name/je/jellyfin/plugins/tvheadend/deps.json b/pkgs/by-name/je/jellyfin/plugins/tvheadend/deps.json
+diff --git a/pkgs/by-name/je/jellyfin/plugins/tvmaze/deps.json b/pkgs/by-name/je/jellyfin/plugins/tvmaze/deps.json
 new file mode 100644
-index 000000000000..d202cf2772c8
+index 000000000000..4bad2e252e8a
 --- /dev/null
-+++ b/pkgs/by-name/je/jellyfin/plugins/tvheadend/deps.json
-@@ -0,0 +1,177 @@
++++ b/pkgs/by-name/je/jellyfin/plugins/tvmaze/deps.json
+@@ -0,0 +1,267 @@
 +[
 +  {
 +    "pname": "Diacritics",
 +    "version": "4.1.8",
 +    "hash": "sha256-LysXZEoee1Ju3HGivfV4TvdFYzTY+f0cu/IU/FpOnzc="
++  },
++  {
++    "pname": "Flurl",
++    "version": "3.0.6",
++    "hash": "sha256-PqpYY1vlXC/tbpelm+sH81gYzClT32CGvG4+8NSiAvk="
++  },
++  {
++    "pname": "Flurl.Http",
++    "version": "3.2.4",
++    "hash": "sha256-s3DKhQu+iHTHBH890eSfMbNsElPutHKOjUhEl3NQ5W4="
 +  },
 +  {
 +    "pname": "ICU4N",
@@ -123,13 +133,28 @@ index 000000000000..d202cf2772c8
 +  },
 +  {
 +    "pname": "Microsoft.Extensions.Configuration",
++    "version": "10.0.0",
++    "hash": "sha256-MsLskVPpkCvov5+DWIaALCt1qfRRX4u228eHxvpE0dg="
++  },
++  {
++    "pname": "Microsoft.Extensions.Configuration",
 +    "version": "10.0.14",
 +    "hash": "sha256-sMoVuQeKRc/12LSIz9HHVzXMQCDRPDDbeXM+QkJu9a0="
 +  },
 +  {
 +    "pname": "Microsoft.Extensions.Configuration.Abstractions",
++    "version": "10.0.0",
++    "hash": "sha256-GcgrnTAieCV7AVT13zyOjfwwL86e99iiO/MiMOxPGG0="
++  },
++  {
++    "pname": "Microsoft.Extensions.Configuration.Abstractions",
 +    "version": "10.0.14",
 +    "hash": "sha256-lsCkICXAFxXnAqGv4i0L0UMEqO8vjmXIy6ZuhellwO0="
++  },
++  {
++    "pname": "Microsoft.Extensions.Configuration.Binder",
++    "version": "10.0.0",
++    "hash": "sha256-YSiWoA3VQR22k6+bSEAUqeG7UDzZlJfHWDTubUO5V8U="
 +  },
 +  {
 +    "pname": "Microsoft.Extensions.Configuration.Binder",
@@ -143,8 +168,33 @@ index 000000000000..d202cf2772c8
 +  },
 +  {
 +    "pname": "Microsoft.Extensions.DependencyInjection.Abstractions",
++    "version": "10.0.0",
++    "hash": "sha256-9iodXP39YqgxomnOPOxd/mzbG0JfOSXzFoNU3omT2Ps="
++  },
++  {
++    "pname": "Microsoft.Extensions.DependencyInjection.Abstractions",
 +    "version": "10.0.14",
 +    "hash": "sha256-eaweSAmGYrBSKR5eCCnTf476Zae1RCfsEFQWmVlcrd8="
++  },
++  {
++    "pname": "Microsoft.Extensions.Diagnostics",
++    "version": "10.0.0",
++    "hash": "sha256-o7QkCisEcFIh227qBUfWFci2ns4cgEpLqpX7YvHGToQ="
++  },
++  {
++    "pname": "Microsoft.Extensions.Diagnostics.Abstractions",
++    "version": "10.0.0",
++    "hash": "sha256-cix7QxQ/g3sj6reXu3jn0cRv2RijzceaLLkchEGTt5E="
++  },
++  {
++    "pname": "Microsoft.Extensions.Http",
++    "version": "10.0.0",
++    "hash": "sha256-gnsO9erEi7xLS3QwYukcrzPDpcUgRkNFnGzPARHVjrs="
++  },
++  {
++    "pname": "Microsoft.Extensions.Logging",
++    "version": "10.0.0",
++    "hash": "sha256-P+zPAadLL63k/GqK34/qChqQjY9aIRxZfxlB9lqsSrs="
 +  },
 +  {
 +    "pname": "Microsoft.Extensions.Logging",
@@ -153,13 +203,33 @@ index 000000000000..d202cf2772c8
 +  },
 +  {
 +    "pname": "Microsoft.Extensions.Logging.Abstractions",
++    "version": "10.0.0",
++    "hash": "sha256-BnhgGZc01HwTSxogavq7Ueq4V7iMA3wPnbfRwQ4RhGk="
++  },
++  {
++    "pname": "Microsoft.Extensions.Logging.Abstractions",
 +    "version": "10.0.14",
 +    "hash": "sha256-pKLCc8ewhBGk6tCwvMXhrDwDEsobttL41pxWSNALF+A="
 +  },
 +  {
 +    "pname": "Microsoft.Extensions.Options",
++    "version": "10.0.0",
++    "hash": "sha256-j5MOqZSKeUtxxzmZjzZMGy0vELHdvPraqwTQQQNVsYA="
++  },
++  {
++    "pname": "Microsoft.Extensions.Options",
 +    "version": "10.0.14",
 +    "hash": "sha256-KpSvWLe9KPlz2mOI4KQoHWjUbvwZLy7ptm4pV2GY6Cs="
++  },
++  {
++    "pname": "Microsoft.Extensions.Options.ConfigurationExtensions",
++    "version": "10.0.0",
++    "hash": "sha256-XGAs5DxMvWnmjX8dqRwKY0vsuS40SHvsfJqB1rO4L7k="
++  },
++  {
++    "pname": "Microsoft.Extensions.Primitives",
++    "version": "10.0.0",
++    "hash": "sha256-Dup08KcptLjlnpN5t5//+p4n8FUTgRAq4n/w1s6us+I="
 +  },
 +  {
 +    "pname": "Microsoft.Extensions.Primitives",
@@ -172,9 +242,29 @@ index 000000000000..d202cf2772c8
 +    "hash": "sha256-MrQLekP6z5y6rfqnCbLefkYv4Fm8di4HqZ/AiYTzBQ4="
 +  },
 +  {
++    "pname": "Newtonsoft.Json",
++    "version": "12.0.2",
++    "hash": "sha256-BW7sXT2LKpP3ylsCbTTZ1f6Mg1sR4yL68aJVHaJcTnA="
++  },
++  {
++    "pname": "Newtonsoft.Json",
++    "version": "13.0.3",
++    "hash": "sha256-hy/BieY4qxBWVVsDqqOPaLy1QobiIapkbrESm6v2PHc="
++  },
++  {
++    "pname": "Polly",
++    "version": "8.5.0",
++    "hash": "sha256-oXIqYMkFXoF/9y704LJSX5Non9mry19OSKA7JFviu5Q="
++  },
++  {
 +    "pname": "Polly",
 +    "version": "8.7.0",
 +    "hash": "sha256-iMNusWW+4nuIvkNLUaoru23Roe9vpC140TOIHbLvewE="
++  },
++  {
++    "pname": "Polly.Core",
++    "version": "8.5.0",
++    "hash": "sha256-vN/OoQi5F8+oKNO46FwjPcKrgfhGMGjAQ2yCQUlHtOc="
 +  },
 +  {
 +    "pname": "Polly.Core",
@@ -193,20 +283,20 @@ index 000000000000..d202cf2772c8
 +  },
 +  {
 +    "pname": "StyleCop.Analyzers",
-+    "version": "1.2.0-beta.556",
-+    "hash": "sha256-97YYQcr5vZxTvi36608eUkA1wb6xllZQ7UcXbjrYIfU="
++    "version": "1.1.118",
++    "hash": "sha256-CjC1f5z0sP15F6FeXqIDOtZLHqgjmQTzpsIrRkxXREI="
 +  },
 +  {
-+    "pname": "StyleCop.Analyzers.Unstable",
-+    "version": "1.2.0.556",
-+    "hash": "sha256-aVop7a9r+X2RsZETgngBm3qQPEIiPBWgHzicGSTEymc="
++    "pname": "TvMaze.Api.Client",
++    "version": "0.1.84",
++    "hash": "sha256-Feo1mDlbsxI4++CnLMP+JsGy6Xv2M6IQK/YK6TZ68Zw="
 +  }
 +]
-diff --git a/pkgs/by-name/je/jellyfin/plugins/tvheadend/package.nix b/pkgs/by-name/je/jellyfin/plugins/tvheadend/package.nix
+diff --git a/pkgs/by-name/je/jellyfin/plugins/tvmaze/package.nix b/pkgs/by-name/je/jellyfin/plugins/tvmaze/package.nix
 new file mode 100644
-index 000000000000..491d4db3e48c
+index 000000000000..e0d7792c53f4
 --- /dev/null
-+++ b/pkgs/by-name/je/jellyfin/plugins/tvheadend/package.nix
++++ b/pkgs/by-name/je/jellyfin/plugins/tvmaze/package.nix
 @@ -0,0 +1,27 @@
 +{
 +  fetchFromGitHub,
@@ -214,24 +304,24 @@ index 000000000000..491d4db3e48c
 +  mkPlugin,
 +}:
 +mkPlugin (finalAttrs: {
-+  pname = "jellyfin-plugin-tvheadend";
-+  version = "15";
++  pname = "jellyfin-plugin-tvmaze";
++  version = "14";
 +
 +  src = fetchFromGitHub {
 +    owner = "jellyfin";
-+    repo = "jellyfin-plugin-tvheadend";
++    repo = "jellyfin-plugin-tvmaze";
 +    tag = "v${finalAttrs.version}";
-+    hash = "sha256-drUSsuQo9QOi8/oN2jVl2Rf3jhT7EOBPAzKNhbOlBqs=";
++    hash = "sha256-wPNWYglvphbUWm9EdvAKe+KVPEafMq3g2fq/YHijZMw=";
 +  };
 +
-+  projectFile = "TVHeadEnd/TVHeadEnd.csproj";
++  projectFile = "Jellyfin.Plugin.TvMaze/Jellyfin.Plugin.TvMaze.csproj";
 +  nugetDeps = ./deps.json;
 +
 +  meta = {
-+    description = "Manage TVHeadend from Jellyfin";
-+    homepage = "https://github.com/jellyfin/jellyfin-plugin-tvheadend";
-+    changelog = "https://github.com/jellyfin/jellyfin-plugin-tvheadend/releases/tag/${finalAttrs.src.tag}";
-+    license = lib.licenses.mit;
++    description = "Get TV metadata from TVmaze";
++    homepage = "https://github.com/jellyfin/jellyfin-plugin-tvmaze";
++    changelog = "https://github.com/jellyfin/jellyfin-plugin-tvmaze/releases/tag/${finalAttrs.src.tag}";
++    license = lib.licenses.gpl3Only;
 +    maintainers = [ lib.maintainers.kybe236 ];
 +  };
 +})
