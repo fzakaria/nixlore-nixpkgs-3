@@ -1,15 +1,44 @@
-From: "keenanweaver" <keenanweaver@users.noreply.github.com>
+From: "Mistyttm" <Mistyttm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] intelephense: add updateScript
-Date: Fri, 01 Jan 2027 13:12:28 +0000
-Message-ID: <610127.merged.1798809148@nixpkgs.nixlore.dev>
-In-Reply-To: <610127@nixpkgs.nixlore.dev>
-References: <610127@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] obs-cmd: 1.0.4 -> 1.1.0
+Date: Fri, 01 Jan 2027 13:12:52 +0000
+Message-ID: <609897.c8281767231@nixpkgs.nixlore.dev>
+In-Reply-To: <609897@nixpkgs.nixlore.dev>
+References: <609897@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610127
-X-GitHub-Login: keenanweaver
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609897#issuecomment-8281767231
+X-GitHub-Login: Mistyttm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c0aa1827ea5b17ba2bcacb8afc83738762eeca46.
+## :white_check_mark: `nixpkgs-review` result
+
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`f30609a`](https://github.com/Defelo/nixpkgs-review-gha/commit/f30609a21623c2f1c38db22c75e1982bf927f2fd))
+
+Command: `nixpkgs-review pr 609897`
+Commit: [`9ce65e086fe627c63fd5b70fd3938ff86df09ab3`](https://github.com/NixOS/nixpkgs/commit/9ce65e086fe627c63fd5b70fd3938ff86df09ab3) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/9ce65e086fe627c63fd5b70fd3938ff86df09ab3..pull/609897/head))
+Merge: [`3a8196e680d661fc81ee98a1b752cd76e9cc386a`](https://github.com/NixOS/nixpkgs/commit/3a8196e680d661fc81ee98a1b752cd76e9cc386a)
+
+Logs: https://github.com/Mistyttm/nixpkgs-review-gha/actions/runs/53141457513/attempts/1
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- obs-cmd
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- obs-cmd
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- obs-cmd
