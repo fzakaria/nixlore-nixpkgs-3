@@ -1,31 +1,27 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "ShyAssassin" <ShyAssassin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] modelscan: add pyprojectVersionPatchHook
-Date: Fri, 01 Jan 2027 13:10:26 +0000
-Message-ID: <610141.patch.fbbf1a2a56be@nixpkgs.nixlore.dev>
-In-Reply-To: <610141@nixpkgs.nixlore.dev>
-References: <610141@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.11] monado: 25.1.0 -> 26.0.0
+Date: Fri, 01 Jan 2027 13:11:00 +0000
+Message-ID: <610138.c8281733781@nixpkgs.nixlore.dev>
+In-Reply-To: <610138@nixpkgs.nixlore.dev>
+References: <610138@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610141/commits/fbbf1a2a56bedee88765efa11458ef29e797215a
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610138#issuecomment-8281733781
+X-GitHub-Login: ShyAssassin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/mo/modelscan/package.nix | 2 ++
- 1 file changed, 2 insertions(+)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/mo/modelscan/package.nix b/pkgs/by-name/mo/modelscan/package.nix
-index d6d26b950e93..fcd476490181 100644
---- a/pkgs/by-name/mo/modelscan/package.nix
-+++ b/pkgs/by-name/mo/modelscan/package.nix
-@@ -26,6 +26,8 @@ python3.pkgs.buildPythonApplication (finalAttrs: {
-     poetry-dynamic-versioning
-   ];
- 
-+  nativeBuildInputs= with python3.pkgs; [ pyprojectVersionPatchHook ];
-+
-   dependencies = with python3.pkgs; [
-     click
-     numpy
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 610138`
+Commit: `fc7dfb1801750ac10de3a0fb9def1206ffeead5c`
+
+---
+### `x86_64-linux`
+
+  ✅ 1 package built:
+
+- monado
