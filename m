@@ -1,15 +1,15 @@
-From: "jceb" <jceb@users.noreply.github.com>
+From: "misuzu" <misuzu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.11] sogo: 5.12.14 -> 5.12.15
-Date: Fri, 01 Jan 2027 07:54:47 +0000
-Message-ID: <609728.c8276429498@nixpkgs.nixlore.dev>
-In-Reply-To: <609728@nixpkgs.nixlore.dev>
-References: <609728@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] _3proxy: 1.0.5 -> 1.0.6
+Date: Fri, 01 Jan 2027 07:58:11 +0000
+Message-ID: <605154.merged.1798790291@nixpkgs.nixlore.dev>
+In-Reply-To: <605154@nixpkgs.nixlore.dev>
+References: <605154@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609728#issuecomment-8276429498
-X-GitHub-Login: jceb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605154
+X-GitHub-Login: misuzu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Merged into master as 90e04eff4a377574e20bfbb6e4f53226566729ef.
