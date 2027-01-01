@@ -1,61 +1,40 @@
-From: "folospior" <folospior@users.noreply.github.com>
+From: "evanwporter" <evanwporter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Update_Request:_openssh_10.6p2_=E2=86=92_10.7p1?=
-Date: Fri, 01 Jan 2027 16:37:44 +0000
-Message-ID: <610216@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] musl: add patch for CVE-2026-107891 & OVE-20261229-0001
+Date: Fri, 01 Jan 2027 16:37:54 +0000
+Message-ID: <609704.c8285751468@nixpkgs.nixlore.dev>
+In-Reply-To: <609704@nixpkgs.nixlore.dev>
+References: <609704@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/610216
-X-GitHub-Login: folospior
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609704#issuecomment-8285751468
+X-GitHub-Login: evanwporter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Nixpkgs version
+What are the binaries in question? Like hydra builds?
 
-- Unstable (27.05)
+On Thu, Dec 31, 2026 at 11:59 PM Vladimír Čunát ***@***.***>
+wrote:
 
-### Package name
-
-openssh
-
-### Upstream version
-
-10.7p1
-
-### Nixpkgs version
-
-10.6p2
-
-### Changelog
-
-https://www.openssh.org/releasenotes.html#10.7
-
-### Additional context
-
-Lots of bug fixes, further post-quantum support. Some bugfixes are security-related.
-
-### Notify maintainers
-
-@dasJ @helsinki-Jo @numinit @philiptaron @balsoft @andir @pyrox0
-
----
-
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
-
-
-### I assert that this issue is relevant for Nixpkgs
-
-- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
-- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-- [x] I assert that I have read the [automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy) and that this issue report complies with it.
-
-### Is this issue important to you?
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/610216
+> *vcunat* left a comment (NixOS/nixpkgs#609704)
+> <https://github.com/NixOS/nixpkgs/pull/609704#issuecomment-8276508612>
+>
+> Well, that's explained in those parentheses. It was an exceptional moment
+> back then, but now we're in about normal state.
+>
+> —
+> Reply to this email directly, view it on GitHub
+> <https://github.com/NixOS/nixpkgs/pull/609704?email_source=notifications_comment_author&email_token=A3QHV6NDUJDRQ6TUX2P2APD6A5KF7BFGORXXA2LDOOJYFJLWMFWHKZNHGQ2TIMRXGE3KI5DZOBS2U4TFOBXXG2LUN5ZHTAVFOZQWY5LFVI3TIMBSGIYDQOBQHCSHI6LQMWSWS43TOVSYFJLWMFWHKZNKGYYTKNRVGI2TQOJQUR2HS4DFVRYHK3DML5ZGK4LVMVZXJKTBOR2HE2LCOV2GK442QKSXMYLMOVS2I5DSOVS2I3TBNVS3W5DIOJSWCZC7OBQXE5DJMNUXAYLOORPWCY3UNF3GS5DZQKSXMYLMOVS2I5DSOVS2I3TBNVS2453BORRWQX3BMN2GS5TJOR4YFJLWMFWHKZNMOB2WY3C7OJSXC5LFON2KI3TBNVS2W5DIOJSWCZC7OR4XAZMCUV3GC3DVMWTTCNZYGU4TENNENZQW2ZNIMFRXI33SL5UWJAVFOZQWY5LFVEYTENRVGA3DIMRQURXGC3LFVFUGC427NRQWEZLMQKSXMYLMOVS2SNZTGE3TGNBTG42KI3TBNVS2S2DBONPWYYLCMVWIFJLWMFWHKZNJG4ZTCNZTGU2DEM5ENZQW2ZNJNBQXGX3MMFRGK3ECUV3GC3DVMWVDGNRYHAZDIMZXGI4KI3TBNVS2S2DBONPWYYLCMVWIFJLWMFWHKZNKHEZDANZSGQ4TGMRYURXGC3LFVFUGC427NRQWEZLMQKSXMYLMOVS2WMJTGIYTANZZGE2DQM5ENZQW2ZNJNBQXGX3MMFRGK3FMON2WE2TFMN2F65DZOBS2YSLTON2WKQ3PNVWWK3TUU52HE2LHM5SXFJTDOJSWC5DF&notification_id=%2FNixOS%2Fnixpkgs%2Fpull%2F609704%23issuecomment-8276508612#issuecomment-8276508612>
+> or unsubscribe
+> <https://github.com/notifications/unsubscribe-auth/A3QHV6KNE6JESI3EXGTKA7T6A5KF7BFGORXXA2LDOOJYFJLWMFWHKZNHGQ2TIMRXGE3KI5DZOBS2U4TFOBXXG2LUN5ZHTAVFOZQWY5LFVI3TIMBSGIYDQOBQHCSHI6LQMWSWS43TOVSYFJLWMFWHKZNKGYYTKNRVGI2TQOJQUR2HS4DFVRYHK3DML5ZGK4LVMVZXJKTBOR2HE2LCOV2GK442QKSXMYLMOVS2I5DSOVS2I3TBNVS3W5DIOJSWCZC7OBQXE5DJMNUXAYLOORPWCY3UNF3GS5DZQKSXMYLMOVS2I5DSOVS2I3TBNVS2453BORRWQX3BMN2GS5TJOR4YFJLWMFWHKZNMOB2WY3C7OJSXC5LFON2KI3TBNVS2W5DIOJSWCZC7OR4XAZMCUV3GC3DVMWTTCNZYGU4TENNENZQW2ZNIMFRXI33SL5UWJAVFOZQWY5LFVEYTENRVGA3DIMRQURXGC3LFVFUGC427NRQWEZLMQKSXMYLMOVS2SNZTGE3TGNBTG42KI3TBNVS2S2DBONPWYYLCMVWIFJLWMFWHKZNJG4ZTCNZTGU2DEM5ENZQW2ZNJNBQXGX3MMFRGK3ECUV3GC3DVMWVDGNRYHAZDIMZXGI4KI3TBNVS2S2DBONPWYYLCMVWIFJLWMFWHKZNKHEZDANZSGQ4TGMRYURXGC3LFVFUGC427NRQWEZLMQKSXMYLMOVS2WMJTGIYTANZZGE2DQM5ENZQW2ZNJNBQXGX3MMFRGK3FMON2WE2TFMN2F65DZOBS2YSLTON2WKQ3PNVWWK3TUU52HE2LHM5SXFJTDOJSWC5DF>
+> .
+> You are receiving this email because you commented on the thread.
+>
+> Triage notifications on the go with GitHub Mobile for iOS
+> <https://apps.apple.com/app/apple-store/id1477376905?ct=notification-email&mt=8&pt=524675>
+> or Android
+> <https://play.google.com/store/apps/details?id=com.github.android&referrer=utm_campaign%3Dnotification-email%26utm_medium%3Demail%26utm_source%3Dgithub>
+> .
+>
+>
