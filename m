@@ -1,17 +1,17 @@
-From: "keenanweaver" <keenanweaver@users.noreply.github.com>
+From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/retroarch: add libretro team, modernize
-Date: Fri, 01 Jan 2027 13:17:20 +0000
-Message-ID: <609328.r6583538020@nixpkgs.nixlore.dev>
-In-Reply-To: <609328@nixpkgs.nixlore.dev>
-References: <609328@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] obs-cmd: 1.0.4 -> 1.1.0
+Date: Fri, 01 Jan 2027 13:17:56 +0000
+Message-ID: <609897.r6583542845@nixpkgs.nixlore.dev>
+In-Reply-To: <609897@nixpkgs.nixlore.dev>
+References: <609897@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609328#pullrequestreview-6583538020
-X-GitHub-Login: keenanweaver
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609897#pullrequestreview-6583542845
+X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: keenanweaver <keenanweaver@users.noreply.github.com>
+Reviewed-by: iedame <iedame@users.noreply.github.com>
