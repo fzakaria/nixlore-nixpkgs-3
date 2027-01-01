@@ -1,18 +1,25 @@
-From: "Holiu618" <Holiu618@users.noreply.github.com>
+From: "zozo123" <zozo123@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] nedit: 5.8 -> 5.8.1, adopt
-Date: Fri, 01 Jan 2027 06:45:00 +0000
-Message-ID: <610063@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] boatfactory: init at 12.4.0
+Date: Fri, 01 Jan 2027 06:49:49 +0000
+Message-ID: <610064@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610063
-X-GitHub-Login: Holiu618
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610064
+X-GitHub-Login: zozo123
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20270101064500.R9_6dRCrR2eIXBbP6vlf-ygZJeZacJRGaUj9h5w5rqs@z>
+Message-ID: <20270101064949.yS06Hlf6veuIxZhvmthpAQtvl4kBOBPTKCipNc8ZqeE@z>
 
-nedit: 5.8 -> 5.8.1, adopt
-changelog: https://sourceforge.net/p/nedit/git/ci/REL-5-8-1/tree/ReleaseNotes
+Adds `boatfactory`, a command-line tool that runs coding tasks in disposable Boat sandboxes.
+
+Upstream: https://github.com/zozo123/boat-factory
+
+boatfactory is written in Blood, and upstream publishes prebuilt binaries for Linux and macOS (x86_64 and aarch64). The package installs those binaries, so `sourceProvenance` is `binaryNativeCode`. Linux binaries are patched with `autoPatchelfHook`.
+
+The first commit adds me to the maintainer list.
+
+Automation disclosure: the package expression and this description were drafted with an AI coding assistant (Grok Bot) and reviewed before submission.
 
 ## Things done
 
@@ -24,7 +31,7 @@ changelog: https://sourceforge.net/p/nedit/git/ci/REL-5-8-1/tree/ReleaseNotes
   - [ ] aarch64-darwin
 - Tested, as applicable:
   - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
   - [ ] [Package tests] at `passthru.tests`.
   - [ ] [NixOS tests] in [nixos/tests].
   - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
@@ -42,12 +49,12 @@ changelog: https://sourceforge.net/p/nedit/git/ci/REL-5-8-1/tree/ReleaseNotes
 [automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
 [lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
 [maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[nixos/tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
 [pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
 [pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 [Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/610063
+GitHub: https://github.com/NixOS/nixpkgs/pull/610064
 base-commit: 1e83e8e5beccf2eef383524261d1558225a3d083
