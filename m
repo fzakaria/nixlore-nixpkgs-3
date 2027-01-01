@@ -1,17 +1,56 @@
-From: "llakala" <llakala@users.noreply.github.com>
+From: "attilaolah" <attilaolah@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stdenv/check-meta: check maintainer and team types
-Date: Fri, 01 Jan 2027 00:58:28 +0000
-Message-ID: <609980.c8269587952@nixpkgs.nixlore.dev>
-In-Reply-To: <609980@nixpkgs.nixlore.dev>
-References: <609980@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] python3Packages.ultralytics: 8.4.51 -> 8.4.271
+Date: Fri, 01 Jan 2027 00:23:58 +0000
+Message-ID: <609992@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609980#issuecomment-8269587952
-X-GitHub-Login: llakala
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609992
+X-GitHub-Login: attilaolah
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20270101002358.I_i-GE5MGaFQEOKeAtL_LXfr4urbeG-fquVVAPs1HfI@z>
 
-Reproducing cpu time regressions is difficult, because evaluating all attributes is very painful and slow. But my local stats diff validates the difference seen [in CI](https://github.com/NixOS/nixpkgs/actions/runs/53057879563?pr=609980). There's a 4.2% increase in attrset lookups, a 3.9% increase in primops executed, a 1.8% increase in function calls, and 0.5% increase in total memory usage.
+Diff: https://github.com/ultralytics/ultralytics/compare/v8.4.51...v8.4.271
 
-TLDR, this will absolutely regress CI to some degree. We could minimize the impact - like by adding an attribute `__isActuallyARealMaintainer` to all maintainers / teams - but I wonder if we're not missing a simpler solution. Some kind of diff-based linting that would warn on higher-scope attributes taking `with` precedence seems preferable.
+Changelog: https://github.com/ultralytics/ultralytics/releases/tag/v8.4.271
+
+Required for packaging `sgblur`, the blurring API used in [Panoramax](https://panoramax.fr) instances.
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/609992
+base-commit: 0e467292f00553207444cef92a53786c2f5fb378
