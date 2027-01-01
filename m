@@ -1,27 +1,22 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "thunze" <thunze@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hypseus-singe: 3.0.2 -> 3.0.3
-Date: Fri, 01 Jan 2027 16:11:38 +0000
-Message-ID: <610178.c8285208876@nixpkgs.nixlore.dev>
-In-Reply-To: <610178@nixpkgs.nixlore.dev>
-References: <610178@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] glib-networking: switch from gnutls to openssl
+Date: Fri, 01 Jan 2027 16:11:52 +0000
+Message-ID: <609005.r6584502561@nixpkgs.nixlore.dev>
+In-Reply-To: <609005@nixpkgs.nixlore.dev>
+References: <609005@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610178#issuecomment-8285208876
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609005#pullrequestreview-6584502561
+X-GitHub-Login: thunze
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+I'm not sure this is a good idea. From https://gitlab.gnome.org/GNOME/glib-networking/-/blob/2.90.1/meson_options.txt?ref_type=tags#L1-3:
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+> The OpenSSL backend is provided for systems where licensing considerations prohibit use of certain dependencies of GnuTLS. General-purpose Linux distros should leave it disabled. Please don't second-guess our defaults.
 
-Command: `nixpkgs-review pr 610178`
-Commit: `f3c4aa20ef6e5ca1fe2b94827ddc742ede203003`
+More things I noticed:
 
----
-### `aarch64-darwin`
-
-  ✅ 1 package built:
-
-- hypseus-singe
+- Something's off with your commit signatures (wrong email?), just FYI
+- Your split of the diff into commits looks odd. For example, you're enabling tests in the first commit while claiming you're enabling tests in the second commit
