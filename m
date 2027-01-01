@@ -1,19 +1,15 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "herbetom" <herbetom@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pywalfox-native: disable python metadata check
-Date: Fri, 01 Jan 2027 00:57:04 +0000
-Message-ID: <609708.r6580220405@nixpkgs.nixlore.dev>
-In-Reply-To: <609708@nixpkgs.nixlore.dev>
-References: <609708@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] maintainers: drop simonvandel
+Date: Fri, 01 Jan 2027 00:57:58 +0000
+Message-ID: <602319.merged.1798765078@nixpkgs.nixlore.dev>
+In-Reply-To: <602319@nixpkgs.nixlore.dev>
+References: <602319@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609708#pullrequestreview-6580220405
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602319
+X-GitHub-Login: herbetom
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Approved automatically following the successful run of `nixpkgs-review`.
-
-Reviewed-by: mdaniels5757 <mdaniels5757@users.noreply.github.com>
+Merged into master as 0e467292f00553207444cef92a53786c2f5fb378.
