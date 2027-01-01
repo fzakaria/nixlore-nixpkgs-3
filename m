@@ -1,19 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] getmail6: fix getmails not finding getmail
-Date: Fri, 01 Jan 2027 22:34:58 +0000
-Message-ID: <610230.r6586460203@nixpkgs.nixlore.dev>
-In-Reply-To: <610230@nixpkgs.nixlore.dev>
-References: <610230@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/15] python3Packages.fastmcp: 3.4.18 -> 4.1.8
+Date: Fri, 01 Jan 2027 22:36:36 +0000
+Message-ID: <563493.merged.1798842996@nixpkgs.nixlore.dev>
+In-Reply-To: <563493@nixpkgs.nixlore.dev>
+References: <563493@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610230#pullrequestreview-6586460203
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563493
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Approved automatically following the successful run of `nixpkgs-review`.
-
-Reviewed-by: dotlambda <dotlambda@users.noreply.github.com>
+Merged into master as 90bcaa42a1cc933e758b20f3d6b1cfa24dd94b5f.
