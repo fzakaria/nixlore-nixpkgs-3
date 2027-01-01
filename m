@@ -1,17 +1,32 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "attilaolah" <attilaolah@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] markitdown-mcp: 0.1.8 -> 0.1.10
-Date: Fri, 01 Jan 2027 23:34:47 +0000
-Message-ID: <610323.r6586736320@nixpkgs.nixlore.dev>
-In-Reply-To: <610323@nixpkgs.nixlore.dev>
-References: <610323@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] mcp-atlassian: init at 0.25.2
+Date: Fri, 01 Jan 2027 23:34:58 +0000
+Message-ID: <567590.c8293693760@nixpkgs.nixlore.dev>
+In-Reply-To: <567590@nixpkgs.nixlore.dev>
+References: <567590@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610323#pullrequestreview-6586736320
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567590#issuecomment-8293693760
+X-GitHub-Login: attilaolah
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Reviewed-by: kirillrdy <kirillrdy@users.noreply.github.com>
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 567590`
+Commit: `d31c42be534fd8614991b9eda6060ae1e43a7a1b`
+
+---
+### `x86_64-linux`
+
+  ✅ 6 packages built:
+
+- dukpy (python314Packages.dukpy)
+- python314Packages.pypac
+- python315Packages.dukpy
+- python315Packages.pypac
+- markdown-to-confluence (python314Packages.markdown-to-confluence)
+- mcp-atlassian
