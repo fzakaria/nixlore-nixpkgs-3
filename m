@@ -1,15 +1,24 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] maintainers/github-teams.json: Automated sync
-Date: Fri, 01 Jan 2027 18:46:10 +0000
-Message-ID: <610239.merged.1798829170@nixpkgs.nixlore.dev>
-In-Reply-To: <610239@nixpkgs.nixlore.dev>
-References: <610239@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.11] .github: Bump cachix/install-nix-action from 31.11.5 to 32.1.1
+Date: Fri, 01 Jan 2027 18:46:29 +0000
+Message-ID: <610243@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610239
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610243
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ede117915c0968dff5beb4c3c70bdff469bc04df.
+Bot-based backport to `release-26.11`, triggered by a label in #604168.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/610243
+base-commit: 7752b0a5cd46ba7d98aca4d8d51ee3eaac9f4992
