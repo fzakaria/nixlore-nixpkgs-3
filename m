@@ -1,30 +1,27 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.alibabacloud-ecs20140526: 7.12.1 -> 7.13.3
-Date: Fri, 01 Jan 2027 16:06:35 +0000
-Message-ID: <610194.c8285110391@nixpkgs.nixlore.dev>
-In-Reply-To: <610194@nixpkgs.nixlore.dev>
-References: <610194@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] grub2: fix cross-musl build and avoid leaking build bash
+Date: Fri, 01 Jan 2027 16:06:44 +0000
+Message-ID: <593013.c8285113200@nixpkgs.nixlore.dev>
+In-Reply-To: <593013@nixpkgs.nixlore.dev>
+References: <593013@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610194#issuecomment-8285110391
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593013#issuecomment-8285113200
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> Appalled that the package is orphaned. Please consider adopting.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+I think it's sad, but very understandable.
 
-Command: `nixpkgs-review pr 610194`
-Commit: `5aa2d5b3b9421acf5e2b752618df7f164990699a`
+- it's a load-bearing piece that ppl might not want to mess around with too much
+- it has a history of problematic version updates
+- installation is handled by [a big Perl script](https://github.com/NixOS/nixpkgs/blob/41b72d71dcd37218ba49ae26e11612cbf2e44417/nixos/modules/system/boot/loader/grub/install-grub.pl) with behavioural quirks (#317026)
+- plenty of ppl are more interested in the new & shiny boot options with less platform support (systemd-boot, limine)
+- the package is also currently outdated (#567181) and [vulnerable](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+state%3Aopen++grub+label%3A"1.severity%3A+security").
 
----
-### `x86_64-linux`
+That's kind of a hard sell…
 
-  ✅ 4 packages built:
-
-- python314Packages.alibabacloud-ecs20140526
-- python314Packages.alibabacloud-sas20181203
-- python314Packages.alibabacloud-rds20140815
-- prowler
+@Moraxyc Are you *absolutely sure* that you want to pick up maintenance here?
