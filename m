@@ -1,31 +1,20 @@
-From: "Matt Robenolt" <m@robenolt.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] jinja2-cli: add mattrobenolt to maintainers
-Date: Fri, 01 Jan 2027 20:52:09 +0000
-Message-ID: <610283.patch.91fe7b6ab074@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] maintainers: add mattrobenolt
+Date: Fri, 01 Jan 2027 21:42:48 +0000
+Message-ID: <610283.r6586221830@nixpkgs.nixlore.dev>
 In-Reply-To: <610283@nixpkgs.nixlore.dev>
 References: <610283@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610283/commits/91fe7b6ab074c30023c2a29422f18448218b541c
-X-GitHub-Login: mattrobenolt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610283#pullrequestreview-6586221830
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20270101214248.1duJDcMVuS4zp5b1maiitAD9X-IVL2ToJmhQ9uCtHgQ@z>
 
----
- pkgs/by-name/ji/jinja2-cli/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Changes requested.
 
-diff --git a/pkgs/by-name/ji/jinja2-cli/package.nix b/pkgs/by-name/ji/jinja2-cli/package.nix
-index 88b8e63d37d6..b91316ab2b72 100644
---- a/pkgs/by-name/ji/jinja2-cli/package.nix
-+++ b/pkgs/by-name/ji/jinja2-cli/package.nix
-@@ -61,7 +61,7 @@ python3Packages.buildPythonApplication rec {
-     description = "CLI for Jinja2";
-     homepage = "https://github.com/mattrobenolt/jinja2-cli";
-     license = lib.licenses.bsd2;
--    maintainers = with lib.maintainers; [ jonasfranke ];
-+    maintainers = with lib.maintainers; [ jonasfranke mattrobenolt ];
-     mainProgram = "jinja2";
-   };
- }
+Hey there.
+
+It doesn't seem like you're maintaining anything yet. Maintainers in Nixpkgs must maintain at least one package or NixOS module. Please add yourself to the `meta.maintainers` list in the packages you're interested in maintaining.
