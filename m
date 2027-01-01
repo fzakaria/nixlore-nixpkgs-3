@@ -11,6 +11,7 @@ X-GitHub-Login: starsep
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20270101230544.OqIzomXY8zh_gR6tp6tmq5br4qAxkIvAJS2KuMTLzfI@z>
 
-@kybe236 Could you explain what kind autocompletion of is expected? I tried with `zsh` and couldn't get commands, flags etc. Only files in the current directory.
+@kybe236 Could you explain what kind autocompletion of is expected? I tried with `zsh` and couldn't get commands, flags etc. Only files in the current directory (as already in nixpkgs).
 It's possible that I am not testing properly
