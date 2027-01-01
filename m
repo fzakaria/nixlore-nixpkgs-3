@@ -1,16 +1,27 @@
-From: "Jerryx0709" <Jerryx0709@users.noreply.github.com>
+From: "ilkecan" <ilkecan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mango: 0.19.18 -> 0.19.24
-Date: Fri, 01 Jan 2027 16:33:16 +0000
-Message-ID: <606976.c8285662920@nixpkgs.nixlore.dev>
-In-Reply-To: <606976@nixpkgs.nixlore.dev>
-References: <606976@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] cef-binary: add libpulseaudio to runpath
+Date: Fri, 01 Jan 2027 16:51:47 +0000
+Message-ID: <592714.c8286018895@nixpkgs.nixlore.dev>
+In-Reply-To: <592714@nixpkgs.nixlore.dev>
+References: <592714@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606976#issuecomment-8285662920
-X-GitHub-Login: Jerryx0709
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592714#issuecomment-8286018895
+X-GitHub-Login: ilkecan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20270101163316.M70lJtKT9oKCWtaMVJ2karqQcBznFrx6uUJCEhU1A9I@z>
 
-Could u squash the commits so that we only have one commit? Also, 0.19.24 came out so we could have just `mango: 0.19.18 -> 0.19.24`
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 592714 --package readest`
+Commit: `bbbf536e5ebdd79b92b937a4ac649413652c77ce`
+
+---
+### `x86_64-linux`
+
+  ✅ 1 package built:
+
+- readest
