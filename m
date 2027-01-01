@@ -1,21 +1,17 @@
-From: "patka-123" <patka-123@users.noreply.github.com>
+From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mago: 1.66.3 -> 1.74.1
-Date: Fri, 01 Jan 2027 10:39:44 +0000
-Message-ID: <610103@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] tomlplusplus: 3.5.2 -> 3.5.3
+Date: Fri, 01 Jan 2027 12:59:16 +0000
+Message-ID: <610139@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610103
-X-GitHub-Login: patka-123
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610139
+X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20270101103944.skO6mL-H1v8xO3UKyEbBBh-oopm3z1VI9VW5lWI7cg0@z>
+Message-ID: <20270101125916.XVrkNIbuKl5dFyDBaXy92p965QQZusspx_JeoXatnGY@z>
 
-I was wondering why [the update bot wasn't updating anymore](https://nixpkgs-update-logs.nix-community.org/mago/2026-12-29.log).
-
-It turns out mago's `rustls` now uses `aws-lc-rs` instead of `ring`. Our cargo setup hook makes `aws-lc-sys` use the system library, so the build fails without `aws-lc`. Also drops `openssl`, which was already unused.
-
-Release notes: https://github.com/carthage-software/mago/releases
+https://github.com/marzer/tomlplusplus/releases/tag/v3.5.3
 
 ## Things done
 
@@ -24,10 +20,10 @@ Release notes: https://github.com/carthage-software/mago/releases
 - Built on platform:
   - [x] x86_64-linux
   - [ ] aarch64-linux
-  - [x] aarch64-darwin
+  - [ ] aarch64-darwin
 - Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
   - [ ] [Package tests] at `passthru.tests`.
   - [ ] [NixOS tests] in [nixos/tests].
   - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
@@ -52,5 +48,5 @@ Release notes: https://github.com/carthage-software/mago/releases
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/610103
-base-commit: 1294e81a8dbf794d057c2d7685a2e6ae23d9e6a7
+GitHub: https://github.com/NixOS/nixpkgs/pull/610139
+base-commit: daf2adff6afe66ffcd6cd46b5e6de573e1967986
