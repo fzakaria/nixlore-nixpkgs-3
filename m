@@ -1,49 +1,64 @@
-From: "pyrox0" <pyrox0@users.noreply.github.com>
+From: "dish" <pyrox@pyrox.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] shelfmark: 1.8.0 -> 1.9.1; fix update script
-Date: Fri, 01 Jan 2027 00:30:18 +0000
-Message-ID: <609993@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] shelfmark: 1.8.0 -> 1.9.1; fix update script
+Date: Fri, 01 Jan 2027 00:30:19 +0000
+Message-ID: <609993.patch.f514328df1a2@nixpkgs.nixlore.dev>
+In-Reply-To: <609993@nixpkgs.nixlore.dev>
+References: <609993@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609993
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609993/commits/f514328df1a2081710b68c187bfbe1e1969d1c4c
 X-GitHub-Login: pyrox0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [x] [Package tests] at `passthru.tests`.
-  - [x] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/609993
-base-commit: 14bae43366cb730d894f5b67d85ea135332bd0c8
+ pkgs/by-name/sh/shelfmark/package.nix | 16 ++++------------
+ 1 file changed, 4 insertions(+), 12 deletions(-)
+
+diff --git a/pkgs/by-name/sh/shelfmark/package.nix b/pkgs/by-name/sh/shelfmark/package.nix
+index 5e083ec839f3..4f6a930fecaa 100644
+--- a/pkgs/by-name/sh/shelfmark/package.nix
++++ b/pkgs/by-name/sh/shelfmark/package.nix
+@@ -42,13 +42,13 @@ let
+     socksio
+   ];
+ 
+-  version = "1.8.0";
++  version = "1.9.1";
+ 
+   src = fetchFromGitHub {
+     owner = "calibrain";
+     repo = "shelfmark";
+     tag = "v${version}";
+-    hash = "sha256-4rgWaW1XKYvFw/UGEZEmFHUbr4Pcin/G2i4hdCLBplU=";
++    hash = "sha256-igIsOlDLcJ5jlfgDFIYYGjg2z7xMJ0erxW9T3P+W1/M=";
+   };
+ 
+   frontend = buildNpmPackage (finalAttrs: {
+@@ -57,7 +57,7 @@ let
+ 
+     sourceRoot = "${finalAttrs.src.name}/src/frontend";
+ 
+-    npmDepsHash = "sha256-ngaPaEANDi9gRKkadGkgwWkAhJMN537RD5XhXQkRl48=";
++    npmDepsHash = "sha256-fnb/mIhhlS5ZGMQC9etE6jiNEOSIIy5RPXiroLR+4dw=";
+ 
+     installPhase = ''
+       runHook preInstall
+@@ -111,15 +111,7 @@ stdenv.mkDerivation (finalAttrs: {
+       inherit (nixosTests) shelfmark;
+     };
+ 
+-    updateScript = _experimental-update-script-combinators.sequence [
+-      (nix-update-script { })
+-      (nix-update-script {
+-        extraArgs = [
+-          "--subpackage=frontend"
+-          "--version=skip"
+-        ];
+-      })
+-    ];
++    updateScript = nix-update-script { extraArgs = [ "--subpackage=frontend" ]; };
+   };
+ 
+   meta = {
