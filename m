@@ -1,19 +1,19 @@
-From: "anund" <anund@users.noreply.github.com>
+From: "GraysonTinker" <GraysonTinker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rocmPackages: vendor deleted patches in /7
-Date: Fri, 01 Jan 2027 07:15:36 +0000
-Message-ID: <602167.c8275703510@nixpkgs.nixlore.dev>
-In-Reply-To: <602167@nixpkgs.nixlore.dev>
-References: <602167@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] boatfactory: init at 12.4.0
+Date: Fri, 01 Jan 2027 07:16:32 +0000
+Message-ID: <610064.c8275718335@nixpkgs.nixlore.dev>
+In-Reply-To: <610064@nixpkgs.nixlore.dev>
+References: <610064@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602167#issuecomment-8275703510
-X-GitHub-Login: anund
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610064#issuecomment-8275718335
+X-GitHub-Login: GraysonTinker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20270101071536.PUKoJth8wAshOlcQwJfVXvHtiC7lBf8K_cYliWqZjxE@z>
 
-Merge conflict resolved.
+Welcome to Nixpkgs. Unfortunately, this package doesn't yet meet the requirements for inclusion outlined in [pkgs/README.md](https://github.com/NixOS/Nixpkgs/tree/master/pkgs/README.md) --- specifically, they say that the project should be mature, likely to be long-lasting, and have a realistic chance at being used by other people. At this point that can't be confidently said. For this reason I will close this PR for the time being.
 
-cc @NixOS/rocm
-cc @lovesegfault
+Do you think that this could be better suited for the [Nix User Repository](https://github.com/nix-community/NUR) for the time being? The beauty of Nix is that it's incredibly easy to make and use your own packages; not everything needs to be in Nixpkgs :)
+
+You are of course welcome to reopen this or make a new PR once the package grows more. Hope to see you here again!
