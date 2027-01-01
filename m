@@ -1,55 +1,53 @@
-From: "ilkecan" <ilkecan@users.noreply.github.com>
+From: =?utf-8?q?=C4=B0lkecan_Bozdo=C4=9Fan?= <ilkecan@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/mattermost: only empty the temporary directory at boot
-Date: Fri, 01 Jan 2027 15:40:25 +0000
-Message-ID: <610197@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/mattermost: only empty the temporary directory at boot
+Date: Fri, 01 Jan 2027 15:40:26 +0000
+Message-ID: <610197.patch.0fb511b34312@nixpkgs.nixlore.dev>
+In-Reply-To: <610197@nixpkgs.nixlore.dev>
+References: <610197@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610197
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610197/commits/0fb511b343125eaad533ba7cfcc615ff870bcca7
 X-GitHub-Login: ilkecan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Mattermost stores large uploads and unpacks plugins in its temporary directory. The module has a tmpfiles rule that deletes this directory, which can also happen while Mattermost is running. A switch applies the rule if it is the first one after a boot or if any tmpfiles rule of the system changed, and #609670 would make every switch apply it.
-
-This PR adds the `!` modifier[^1] to the rule, so the directory is only emptied at boot.
-
-[^1]: https://www.freedesktop.org/software/systemd/man/latest/tmpfiles.d.html#Type%20Modifiers
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [x] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+Mattermost stores uploads and unpacks plugins in this directory. A
+switch that applies tmpfiles rules deleted these files while Mattermost
+was using them, which made uploads and plugin installations fail.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/610197
-base-commit: 3c548ffb4dc982c6d8d9ceb038d44683e65aff56
+ nixos/modules/services/web-apps/mattermost.nix | 3 ++-
+ nixos/tests/mattermost/default.nix             | 5 +++++
+ 2 files changed, 7 insertions(+), 1 deletion(-)
+
+diff --git a/nixos/modules/services/web-apps/mattermost.nix b/nixos/modules/services/web-apps/mattermost.nix
+index 26b6ebc171a9..6bdb6ef944c5 100644
+--- a/nixos/modules/services/web-apps/mattermost.nix
++++ b/nixos/modules/services/web-apps/mattermost.nix
+@@ -726,8 +726,9 @@ in
+         "d ${cfg.configDir} 0750 ${cfg.user} ${cfg.group} - -"
+         "d ${mutableDataDir} 0750 ${cfg.user} ${cfg.group} - -"
+ 
++        # Empty tempDir only at boot, since a running Mattermost may be using it.
++        "R!- ${tempDir} - - - - -"
+         # Make sure tempDir exists and is not a symlink.
+-        "R- ${tempDir} - - - - -"
+         "d= ${tempDir} 0750 ${cfg.user} ${cfg.group} - -"
+ 
+         # Ensure that pluginUnpackDir is a directory.
+diff --git a/nixos/tests/mattermost/default.nix b/nixos/tests/mattermost/default.nix
+index bada462d9125..584651e7bb9b 100644
+--- a/nixos/tests/mattermost/default.nix
++++ b/nixos/tests/mattermost/default.nix
+@@ -385,6 +385,11 @@ in
+         # Get the initial config
+         expect_config(mutable, esr, '.AboutLink == "https://nixos.org" and .HelpLink == "https://search.nixos.org"')
+ 
++        # Reapplying tmpfiles rules should not delete files that Mattermost is using
++        mutable.succeed("touch /var/lib/mattermost/data/tmp/in-use")
++        mutable.succeed("systemctl restart systemd-tmpfiles-resetup.service")
++        mutable.succeed("test -e /var/lib/mattermost/data/tmp/in-use")
++
+         # Edit the config and make a post
+         set_config(
+           mutable,
