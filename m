@@ -1,38 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] seqtk: 1.5 -> 1.7
-Date: Fri, 01 Jan 2027 19:07:47 +0000
-Message-ID: <610253.patch.45347a123b57@nixpkgs.nixlore.dev>
-In-Reply-To: <610253@nixpkgs.nixlore.dev>
-References: <610253@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.11] .github: Bump cachix/cachix-action from ae1cbf444b9889291590b7d87f4b676406df16aa to db925c3132f7fabf33e4c53b1da69595cfb2405a
+Date: Fri, 01 Jan 2027 19:08:51 +0000
+Message-ID: <610248.merged.1798830531@nixpkgs.nixlore.dev>
+In-Reply-To: <610248@nixpkgs.nixlore.dev>
+References: <610248@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610253/commits/45347a123b579e072ff46ef9c5ec42a78b564c70
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610248
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/se/seqtk/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/se/seqtk/package.nix b/pkgs/by-name/se/seqtk/package.nix
-index 362507734e6a..e41fc586fe05 100644
---- a/pkgs/by-name/se/seqtk/package.nix
-+++ b/pkgs/by-name/se/seqtk/package.nix
-@@ -9,13 +9,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "seqtk";
--  version = "1.5";
-+  version = "1.7";
- 
-   src = fetchFromGitHub {
-     owner = "lh3";
-     repo = "seqtk";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-IQYBs3hUlV9fr8F2SL//houKKEq0nFViq9ulOppRMcM=";
-+    hash = "sha256-KVtX/1S4b3g3GVplSuhnMv4L1WjEccZEKOGJSnl29wA=";
-   };
- 
-   buildInputs = [
+Merged into release-26.11 as b6f817bec47efc81ace6f1a0931b8dca87ab2c1b.
