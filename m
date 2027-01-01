@@ -1,53 +1,98 @@
-From: "Sergei Volkov" <taranarmo@gmail.com>
+From: "Tohkie" <Tohkie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] julia_113: fix aarch64-linux build
-Date: Wed, 30 Dec 2026 20:43:48 +0000
-Message-ID: <609567.patch.cedd030b457d@nixpkgs.nixlore.dev>
-In-Reply-To: <609567@nixpkgs.nixlore.dev>
-References: <609567@nixpkgs.nixlore.dev>
+Subject: Build failure: steamcmd Curl requests to web.archive.org are now blocked
+Date: Fri, 01 Jan 2027 19:03:53 +0000
+Message-ID: <610250@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609567/commits/cedd030b457d9289d31a8c150fa68020e326ab00
-X-GitHub-Login: taranarmo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/610250
+X-GitHub-Login: Tohkie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20270101190353.Si2iN1Lq9jF4s7oRPOuFl8JZwlbMKxOqmYmklSmsvsY@z>
 
-Backport the USE_BINARYBUILDER_CSL=0 hunk of JuliaLang/julia#61948
-(fixing JuliaLang/julia#61824), which was missed when
-JuliaLang/julia#61652 was backported to release-1.13. Copying GCC's
-libgcc_s.so linker script (GROUP ( libgcc_s.so.1 -lgcc )) instead of
-symlinking libgcc_s.so.1 prevents -L$(build_shlibdir) in deps/llvm.mk
-from shadowing it and dropping static libgcc.a (and its AArch64
-outline-atomics helpers) when linking libLLVM.so.20.1jl and
-libjulia-codegen.so.
+### Nixpkgs version
 
-Assisted-by: Antigravity (Gemini Neon)
+- Unstable (27.05)
+
+### Steps to reproduce
+
+1. add `steamcmd` package to environment
+2. rebuild the environment
+3. encounter 429 error code
+
+### Can Hydra reproduce this build failure?
+
+Hydra doesn’t try to build the package.
+
+### Link to Hydra build job
+
+_No response_
+
+### Relevant log output
+
+```console
+trying https://web.archive.org/web/20240521141411/https://steamcdn-a.akamaihd.net/client/installer/steamcmd_linux.tar.gz
+  % Total    % Received % Xferd  Average Speed  Time    Time    Time   Current
+                                 Dload  Upload  Total   Spent   Left   Speed
+
+  0      0   0      0   0      0      0      0                              0
+curl: (22) The requested URL returned error: 429
+Warning: Problem : HTTP error. Retrying in 1 second. 3 retries left.
+
+  0      0   0      0   0      0      0      0                              0
+curl: (22) The requested URL returned error: 429
+Warning: Problem : HTTP error. Retrying in 2 seconds. 2 retries left.
+
+  0      0   0      0   0      0      0      0                              0
+curl: (22) The requested URL returned error: 429
+Warning: Problem : HTTP error. Retrying in 4 seconds. 1 retry left.
+
+  0      0   0      0   0      0      0      0                              0
+curl: (22) The requested URL returned error: 429
+error: cannot download steamcmd_linux.tar.gz from any mirror
+```
+
+### Additional context
+
+It is evident that web.archive.org is no longer accepting plain curl requests to their domain. Not too sure what direction should be taken but as it currently stands downloading the mirror via curl with default user agent set is being blocked. This goes for any machine/system.
+
+Trying to run `curl https://web.archive.org/` shows this message: 
+
+"Too many requests: Your request is being blocked because our system has flagged it as suspected abusive bot traffic that is degrading the performance of the Wayback Machine. We recognize this might be a false positive designation, that you might be a normal human and browser just trying to use our service. We apologize if that is the case. Please know we are actively working to provide better service to humans and block high-volume robotic traffic that is overloading our systems. We wish that was an easier task. If you would like us to look into this further, please email info@archive.org with your OS/Browser and this reference"
+
+### System metadata
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.18.67, NixOS, 27.05 (Axolotl), 27.05.20261206.f13cc22`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.35.6`
+ - channels(root): `"nixos-25.11"`
+ - nixpkgs: `/nix/store/5nkhmqz763hkvibmrjbwfapcvva1zmcx-source`
+
+### Notify maintainers
+
+
+@tadfisher 
 ---
- pkgs/development/compilers/julia/default.nix | 14 ++++++++++++++
- 1 file changed, 14 insertions(+)
 
-diff --git a/pkgs/development/compilers/julia/default.nix b/pkgs/development/compilers/julia/default.nix
-index 50aa8333538a..bbaf055c9b9c 100644
---- a/pkgs/development/compilers/julia/default.nix
-+++ b/pkgs/development/compilers/julia/default.nix
-@@ -164,6 +164,20 @@ in
-           # On Linux in the Nix sandbox, intermediate build tools like llvm-min-tblgen
-           # need build_shlibdir in RPATH to find bundled libz/libzstd during LLVM compilation.
-           ./patches/1.13/0001-llvm-zlib-rpath.patch
-+          # Copy GCC's libgcc_s.so linker script (GROUP ( libgcc_s.so.1 -lgcc ))
-+          # instead of symlinking libgcc_s.so.1, which shadowed the linker script
-+          # when deps/llvm.mk passed -L$(build_shlibdir) and broke aarch64-linux
-+          # linking with undefined outline-atomics symbols (__aarch64_ldadd*, etc.).
-+          # Upstream fix (USE_BINARYBUILDER_CSL=0 hunk; hunk 2 is for BinaryBuilder
-+          # and conflicts with JuliaLang/julia#63085 on release-1.13):
-+          # https://github.com/JuliaLang/julia/pull/61948
-+          # https://github.com/JuliaLang/julia/issues/61824
-+          (fetchpatch2 {
-+            url = "https://github.com/JuliaLang/julia/commit/cc9d28606f806a0751b81ffb9848e5410b3b36ca.patch?full_index=1";
-+            includes = [ "deps/csl.mk" ];
-+            hunks = [ 1 ];
-+            hash = "sha256-UfoG7cu9zjRoXsPBkQ6kw/C04f8EHswcNQ5HPL1hx2w=";
-+          })
-         ];
-       })
-       (
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%220.kind%3A+build+failure%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+- [x] I assert that I have read the [automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy) and that this issue report complies with it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/610250
