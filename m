@@ -1,54 +1,39 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 041/100] python3Packages.bacpypes3: 0.2.0 -> 0.2.2
-Date: Fri, 01 Jan 2027 23:22:59 +0000
-Message-ID: <610352.patch.b94635b1271a@nixpkgs.nixlore.dev>
+Subject: [PATCH 042/100] python3Packages.docling-mcp: 3.3.0 -> 3.5.1
+Date: Fri, 01 Jan 2027 23:23:00 +0000
+Message-ID: <610352.patch.927d360abd5f@nixpkgs.nixlore.dev>
 In-Reply-To: <610352@nixpkgs.nixlore.dev>
 References: <610352@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610352/commits/b94635b1271aa0d4d46fae9f447f4efeb6287225
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610352/commits/927d360abd5fea043f0906e842a5e9e6ed489f58
 X-GitHub-Login: init0-lux
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/JoelBender/bacpypes3/releases/tag/v0.2.2
 ---
- pkgs/development/python-modules/bacpypes3/default.nix | 11 +++++++++--
- 1 file changed, 9 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/docling-mcp/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/bacpypes3/default.nix b/pkgs/development/python-modules/bacpypes3/default.nix
-index 39aba0e9dd35..0a36e1837f5e 100644
---- a/pkgs/development/python-modules/bacpypes3/default.nix
-+++ b/pkgs/development/python-modules/bacpypes3/default.nix
-@@ -18,14 +18,14 @@
+diff --git a/pkgs/development/python-modules/docling-mcp/default.nix b/pkgs/development/python-modules/docling-mcp/default.nix
+index c86ad875cada..f2fac39e084e 100644
+--- a/pkgs/development/python-modules/docling-mcp/default.nix
++++ b/pkgs/development/python-modules/docling-mcp/default.nix
+@@ -30,14 +30,14 @@
  
  buildPythonPackage (finalAttrs: {
-   pname = "bacpypes3";
--  version = "0.2.0";
-+  version = "0.2.2";
+   pname = "docling-mcp";
+-  version = "3.3.0";
++  version = "3.5.1";
    pyproject = true;
  
    src = fetchFromGitHub {
-     owner = "JoelBender";
-     repo = "bacpypes3";
+     owner = "docling-project";
+     repo = "docling-mcp";
      tag = "v${finalAttrs.version}";
--    hash = "sha256-Abh/d1X04ujhZ014A03pYk8yez/Rs50w64ULqnX78VE=";
-+    hash = "sha256-F1PnJk5XtoHXeh5aKqTFdtEubUhJptUIun70c2tFWtw=";
+-    hash = "sha256-3xSk9EvRPS508bOpxiyLNAsysp7+58AIFiMB64fzkqA=";
++    hash = "sha256-J88aUOvnHPVzoZctiuQR8zq/xwWrYefXrXL2vkRCNJQ=";
    };
  
-   build-system = [ hatchling ];
-@@ -52,6 +52,13 @@ buildPythonPackage (finalAttrs: {
- 
-   pythonImportsCheck = [ "bacpypes3" ];
- 
-+  disabledTests = [
-+    # Tests require WS connection
-+    "test_object_type_errors"
-+    "test_rejected_certificate_raises_tls_alert"
-+    "test_rejected_certificate_in_ready"
-+  ];
-+
-   passthru.updateScript = nix-update-script { };
- 
-   meta = {
+   pythonRemoveDeps = [
