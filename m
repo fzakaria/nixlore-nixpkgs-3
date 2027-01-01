@@ -1,60 +1,52 @@
-From: "Deric-W" <Deric-W@users.noreply.github.com>
+From: "guylamar2006" <guylamar2006@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tftui: 0.13.5 -> 0.14.1
-Date: Sat, 02 Jan 2027 16:26:27 +0000
-Message-ID: <610671.c8311305249@nixpkgs.nixlore.dev>
-In-Reply-To: <610671@nixpkgs.nixlore.dev>
-References: <610671@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] ikiwiki{,-full}: migrate to by-name
+Date: Fri, 01 Jan 2027 18:37:24 +0000
+Message-ID: <610241@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610671#issuecomment-8311305249
-X-GitHub-Login: Deric-W
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610241
+X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20270101183724.WWzBRZYNqzeW7QBnrFBYLP2sDO6s20RlldIMLg7zOV8@z>
 
-## `nixpkgs-review` result
+Migrate `ikiwiki` and `ikiwiki-full` to by-name, add override in perl-packages.nix for ImageMagickBig
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+## Things done
 
-Command: `nixpkgs-review pr 610671 --tests`
-Commit: `64b80d4aebaa453c8d8b1c0e5120de9cf9347610`
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-### `x86_64-linux`
-
-  ⏩ 1 package blacklisted:
-
-- tests.nixos-functions.nixos-test
-
-  ❌ 1 package failed to build:
-
-- nixpkgs-manual.tests.manpage-urls
-
-  ✅ 2 packages built:
-
-- nixpkgs-manual
-- tftui
-
----
-
-nixpkgs-manual.tests.manpage-urls
-<pre>  File &quot;/nix/store/c240z2k3bg73g6f0g6a40n1dnn1fad6f-manpage-urls.py&quot;, line 59, in main
-    count[await status]+=1
-          ^^^^^^^^^^^^
-  File &quot;/nix/store/9xdm5wz44rmygza02q968k91kn2aw0qa-python3-3.14.11-env/lib/python3.14/asyncio/tasks.py&quot;, line 646, in _wait_for_one
-    return f.result() if resolve else f
-           ~~~~~~~~^^
-  File &quot;/nix/store/c240z2k3bg73g6f0g6a40n1dnn1fad6f-manpage-urls.py&quot;, line 32, in check
-    async with session.head(url) as resp:
-               ~~~~~~~~~~~~^^^^^
-  File &quot;/nix/store/9xdm5wz44rmygza02q968k91kn2aw0qa-python3-3.14.11-env/lib/python3.14/site-packages/aiohttp/client.py&quot;, line 1756, in __aenter__
-    self._resp: _RetType_co = await self._coro
-                              ^^^^^^^^^^^^^^^^
-  File &quot;/nix/store/9xdm5wz44rmygza02q968k91kn2aw0qa-python3-3.14.11-env/lib/python3.14/site-packages/aiohttp/client.py&quot;, line 900, in _request
-    resp = await handler(req)
-           ^^^^^^^^^^^^^^^^^^
-  File &quot;/nix/store/9xdm5wz44rmygza02q968k91kn2aw0qa-python3-3.14.11-env/lib/python3.14/site-packages/aiohttp/client.py&quot;, line 858, in _connect_and_send_request
-    raise ConnectionTimeoutError(
-        f&quot;Connection timeout to host {req.url}&quot;
-    ) from exc
-aiohttp.client_exceptions.ConnectionTimeoutError: Connection timeout to host https://www.gnu.org/software/coreutils/manual/html_node/cat-invocation.html</pre>
+GitHub: https://github.com/NixOS/nixpkgs/pull/610241
+base-commit: 42baacf70f514102604374c3cd5cd74d7ff0e983
