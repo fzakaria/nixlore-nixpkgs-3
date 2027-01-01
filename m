@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "TheColorman" <TheColorman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hekatomb: relax pycryptodomex
-Date: Fri, 01 Jan 2027 20:37:01 +0000
-Message-ID: <610147.merged.1798835821@nixpkgs.nixlore.dev>
-In-Reply-To: <610147@nixpkgs.nixlore.dev>
-References: <610147@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] immich: 3.4.3 -> 4.0.0
+Date: Fri, 01 Jan 2027 20:37:24 +0000
+Message-ID: <603364.c8290395793@nixpkgs.nixlore.dev>
+In-Reply-To: <603364@nixpkgs.nixlore.dev>
+References: <603364@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610147
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603364#issuecomment-8290395793
+X-GitHub-Login: TheColorman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ba4fc5ccea2f453bef47bca47cf0da4023ccb14e.
+I see the [release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2705.section.md) haven't bee updated with this breaking change, so I almost didn't catch it in a config update. I've only dipped my toes a little into module system contributing, so I'm not sure what the common practices around it is. If you're not working on a PR adding it to the notes, I'd like to try my hands on it.
