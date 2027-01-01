@@ -1,39 +1,31 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Sigmanificient" <edhyjox@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 012/100] python3Packages.flake8-bugbear: 26.11.22 -> 26.12.23
-Date: Fri, 01 Jan 2027 23:55:38 +0000
-Message-ID: <610364.patch.a4fafd32d27d@nixpkgs.nixlore.dev>
+Subject: [PATCH 013/100] python3Packages.construct-classes: fix build
+Date: Fri, 01 Jan 2027 23:55:39 +0000
+Message-ID: <610364.patch.7b3ac4b932dd@nixpkgs.nixlore.dev>
 In-Reply-To: <610364@nixpkgs.nixlore.dev>
 References: <610364@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610364/commits/a4fafd32d27d2ec88504095e483dbb4ec18277af
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610364/commits/7b3ac4b932dd9fd5686eb03b30f7d6dc90ef3fac
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/flake8-bugbear/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/construct-classes/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/pkgs/development/python-modules/flake8-bugbear/default.nix b/pkgs/development/python-modules/flake8-bugbear/default.nix
-index 094cd1a305cd..feb755233648 100644
---- a/pkgs/development/python-modules/flake8-bugbear/default.nix
-+++ b/pkgs/development/python-modules/flake8-bugbear/default.nix
-@@ -12,14 +12,14 @@
+diff --git a/pkgs/development/python-modules/construct-classes/default.nix b/pkgs/development/python-modules/construct-classes/default.nix
+index 2f7bab65abb9..0e87561ae0a1 100644
+--- a/pkgs/development/python-modules/construct-classes/default.nix
++++ b/pkgs/development/python-modules/construct-classes/default.nix
+@@ -21,6 +21,8 @@ buildPythonPackage rec {
  
- buildPythonPackage rec {
-   pname = "flake8-bugbear";
--  version = "26.11.22";
-+  version = "26.12.23";
-   pyproject = true;
+   build-system = [ flit-core ];
  
-   src = fetchFromGitHub {
-     owner = "PyCQA";
-     repo = "flake8-bugbear";
-     tag = version;
--    hash = "sha256-PdpgX/RHySM2Dwk4qMxl7OW6SN8P7Ak/V0c9MOZAmUk=";
-+    hash = "sha256-I71+qR49YGB+CpZZr6xN1ysUUvsKxrjQuC1rKrZVIPY=";
-   };
++  pythonRelaxBuildSystem = [ "flit-core" ];
++
+   dependencies = [ construct ];
  
-   build-system = [ setuptools ];
+   nativeCheckInputs = [ pytestCheckHook ];
