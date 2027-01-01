@@ -1,33 +1,30 @@
-From: "evanwporter" <evanwporter@users.noreply.github.com>
+From: "attilaolah" <attilaolah@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] musl: add patch for CVE-2026-107891 & OVE-20261229-0001
-Date: Thu, 31 Dec 2026 03:59:58 +0000
-Message-ID: <609704@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] headroom: 0.46.0 -> 0.47.0
+Date: Fri, 01 Jan 2027 00:06:50 +0000
+Message-ID: <609985@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609704
-X-GitHub-Login: evanwporter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609985
+X-GitHub-Login: attilaolah
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261231035958.1iuPu5V_lDcgwSw2LS6yXicS2yW88qlTxdEoX2LFXTw@z>
 
-The patch for `CVE-2026-107891` is an extension to the original patch added in #576916. I guess it was missed the first time around. Same vulnerability, just one more patch. Closes #584416
+Diff: https://github.com/headroomlabs-ai/headroom/compare/v0.46.0...v0.47.0
 
-The second patch is for OVE-20261229-0001. (https://www.openwall.com/lists/musl/2026/12/30/1)
-
-See here: https://musl.libc.org/
+Changelog: https://github.com/headroomlabs-ai/headroom/releases/tag/v0.47.0
 
 ## Things done
 
-- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [X] Follows the [automation/AI policy].
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
 - Built on platform:
-  - [X] x86_64-linux
+  - [x] x86_64-linux
   - [ ] aarch64-linux
-  - [ ] aarch64-darwin
+  - [x] aarch64-darwin
 - Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
   - [ ] [Package tests] at `passthru.tests`.
   - [ ] [NixOS tests] in [nixos/tests].
   - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
@@ -52,5 +49,5 @@ See here: https://musl.libc.org/
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/609704
-base-commit: f138c404c5059a0b51eadacf0a8ebf00c8dbf596
+GitHub: https://github.com/NixOS/nixpkgs/pull/609985
+base-commit: e75803bf7c779f1dcb3805908fdf0690c8150836
