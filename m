@@ -1,42 +1,15 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "sachin-sankar" <sachin-sankar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.whoisdomain: 2.20261218.2 -> 2.20261222.1
-Date: Fri, 01 Jan 2027 15:58:01 +0000
-Message-ID: <610200.patch.516f62dfa243@nixpkgs.nixlore.dev>
-In-Reply-To: <610200@nixpkgs.nixlore.dev>
-References: <610200@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pineconemc: 11.1.2 -> 12.0.0
+Date: Fri, 01 Jan 2027 15:58:33 +0000
+Message-ID: <609903.c8284951965@nixpkgs.nixlore.dev>
+In-Reply-To: <609903@nixpkgs.nixlore.dev>
+References: <609903@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610200/commits/516f62dfa243364bde6a5837eb43d7154512d155
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609903#issuecomment-8284951965
+X-GitHub-Login: sachin-sankar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/mboot-github/WhoisDomain/compare/2.20261218.2...2.20261222.1
-
-Changelog: https://github.com/mboot-github/WhoisDomain/releases/tag/2.20261222.1
----
- pkgs/development/python-modules/whoisdomain/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/whoisdomain/default.nix b/pkgs/development/python-modules/whoisdomain/default.nix
-index a2e76b7ee7ee..bc89f401ced1 100644
---- a/pkgs/development/python-modules/whoisdomain/default.nix
-+++ b/pkgs/development/python-modules/whoisdomain/default.nix
-@@ -9,14 +9,14 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "whoisdomain";
--  version = "2.20261218.2";
-+  version = "2.20261222.1";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "mboot-github";
-     repo = "WhoisDomain";
-     tag = finalAttrs.version;
--    hash = "sha256-7ZjkmAhqp84RSCeqXI1xby8IybYLQbTqAJQg8fgCx34=";
-+    hash = "sha256-kOLZkaIb8X93NT5mohRJbvXILIczCt3iinZsFpvHnAg=";
-   };
- 
-   build-system = [ hatchling ];
+@NixOS/nixpkgs-merge-bot merge
