@@ -1,56 +1,59 @@
-From: "2kybe3" <kybe@kybe.xyz>
+From: "Ross Smyth" <18294397+RossSmyth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 084/100] kanidm: fix shell completions
-Date: Fri, 01 Jan 2027 09:53:19 +0000
-Message-ID: <610097.patch.6f37175369cd@nixpkgs.nixlore.dev>
+Subject: [PATCH 085/100] nixos/immichframe: change from spam link to legit link
+Date: Fri, 01 Jan 2027 09:53:20 +0000
+Message-ID: <610097.patch.eb6b9c5a71dd@nixpkgs.nixlore.dev>
 In-Reply-To: <610097@nixpkgs.nixlore.dev>
 References: <610097@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610097/commits/6f37175369cd8680011132790871974a5a5f3889
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610097/commits/eb6b9c5a71dd60cac4bbf9e47dd86c28e5a52ea6
 X-GitHub-Login: DerDennisOP
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit d596508e04993bd9d87b5257e1943b09d460c018)
+(cherry picked from commit cde0e0b246c87cf95c0e171f9763b465651a7091)
 ---
- pkgs/servers/kanidm/generic.nix | 26 +++++++++++++++-----------
- 1 file changed, 15 insertions(+), 11 deletions(-)
+ nixos/modules/services/web-apps/immichframe.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/servers/kanidm/generic.nix b/pkgs/servers/kanidm/generic.nix
-index 101558ac7b8f..e5a477a653ac 100644
---- a/pkgs/servers/kanidm/generic.nix
-+++ b/pkgs/servers/kanidm/generic.nix
-@@ -128,17 +128,21 @@ rustPlatform.buildRustPackage (finalAttrs: {
-   # A bunch of the tests break due to the sandboxing.
-   doCheck = false;
+diff --git a/nixos/modules/services/web-apps/immichframe.nix b/nixos/modules/services/web-apps/immichframe.nix
+index 147b9912a3b4..31acfa9ea675 100644
+--- a/nixos/modules/services/web-apps/immichframe.nix
++++ b/nixos/modules/services/web-apps/immichframe.nix
+@@ -66,7 +66,7 @@ in
+                       Consider using {option}`ApiKeyFile` instead.
  
--  preFixup = ''
--    installShellCompletion \
--      --bash $releaseDir/build/completions/*.bash \
--      --zsh $releaseDir/build/completions/_* \
--      --fish $releaseDir/build/completions/*.fish
--  ''
--  + lib.optionalString (!stdenv.hostPlatform.isDarwin) ''
--    # PAM and NSS need fix library names
--    mv $out/lib/libnss_kanidm.so $out/lib/libnss_kanidm.so.2
--    mv $out/lib/libpam_kanidm.so $out/lib/pam_kanidm.so
--  '';
-+  preFixup =
-+    let
-+      completions = "$releaseDir/build/{daemon,kanidm_tools,kanidm_unix_int}/completions";
-+    in
-+    ''
-+      installShellCompletion \
-+        --bash ${completions}/*.bash \
-+        --zsh ${completions}/_* \
-+        --fish ${completions}/*.fish
-+    ''
-+    + lib.optionalString (!stdenv.hostPlatform.isDarwin) ''
-+      # PAM and NSS need fix library names
-+      mv $out/lib/libnss_kanidm.so $out/lib/libnss_kanidm.so.2
-+      mv $out/lib/libpam_kanidm.so $out/lib/pam_kanidm.so
-+    '';
+                       See
+-                      <https://immichframe.online/docs/getting-started/configuration#api-key-permissions>
++                      <https://immichframe.dev/docs/getting-started/configuration#api-key-permissions>
+                       for details on what permissions this key needs.
+                     '';
+                   };
+@@ -77,7 +77,7 @@ in
+                       File containing an API key to talk to the Immich server.
  
-   passthru = {
-     tests = {
+                       See
+-                      <https://immichframe.online/docs/getting-started/configuration#api-key-permissions>
++                      <https://immichframe.dev/docs/getting-started/configuration#api-key-permissions>
+                       for details on what permissions this key needs.
+                     '';
+                   };
+@@ -87,7 +87,7 @@ in
+ 
+             description = ''
+               Accounts configuration, multiple are permitted. See
+-              <https://immichframe.online/docs/getting-started/configuration>.
++              <https://immichframe.dev/docs/getting-started/configuration>.
+             '';
+           };
+         };
+@@ -95,7 +95,7 @@ in
+       default = { };
+       description = ''
+         Configuration for ImmichFrame. See
+-        <https://immichframe.online/docs/getting-started/configuration> for
++        <https://immichframe.dev/docs/getting-started/configuration> for
+         options and defaults.
+       '';
+     };
