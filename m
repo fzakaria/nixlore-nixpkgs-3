@@ -1,19 +1,27 @@
-From: "jansol" <jansol@users.noreply.github.com>
+From: "attilaolah" <attilaolah@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.janome: 0.6.0 -> 0.6.1
-Date: Fri, 01 Jan 2027 11:11:22 +0000
-Message-ID: <610045.r6582903505@nixpkgs.nixlore.dev>
-In-Reply-To: <610045@nixpkgs.nixlore.dev>
-References: <610045@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] portable `argv` construction
+Date: Fri, 01 Jan 2027 11:11:36 +0000
+Message-ID: <583340.rc5116195480@nixpkgs.nixlore.dev>
+In-Reply-To: <583340.rc4976261551@nixpkgs.nixlore.dev>
+References: <583340@nixpkgs.nixlore.dev> <583340.rc4976261551@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610045#pullrequestreview-6582903505
-X-GitHub-Login: jansol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583340#discussion_r5116195480
+X-GitHub-Login: attilaolah
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/modules/generic/pkgs/by-name/li/litellm/commands/litellm.nix b/modules/generic/pkgs/by-name/li/litellm/commands/litellm.nix
+> @@ -0,0 +1,68 @@
+> [...]
+> +    host = mkOption {
+> +      type = types.str;
+> +      default = "127.0.0.1";
+> +      example = "0.0.0.0";
+> +      description = ''
+> +        The host address which the LiteLLM server HTTP interface listens to.
+> +      '';
+> +    };
 
-0.6.0 was already the version that addressed that particular security issue, so this update does not change anything in that regard? This bump seems to only affect the build of the standalone CLI and expand the slopper docs.
-
-Reviewed-by: jansol <jansol@users.noreply.github.com>
+I wouldn't restrict it to an IPv4 address. `::1` or `localhost` both seem valid options.
