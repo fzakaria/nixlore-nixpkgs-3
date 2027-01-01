@@ -1,173 +1,41 @@
-From: "J. David Stark" <david@jdavidstark.com>
+From: "Yarny0" <Yarny0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] dangerzone: init at 0.11.2
-Date: Wed, 30 Dec 2026 15:31:59 +0000
-Message-ID: <609475.patch.b9fc27338bcd@nixpkgs.nixlore.dev>
-In-Reply-To: <609475@nixpkgs.nixlore.dev>
-References: <609475@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] iproute2: 7.3.0 -> 7.4.0
+Date: Fri, 01 Jan 2027 18:15:13 +0000
+Message-ID: <609918.r6585207415@nixpkgs.nixlore.dev>
+In-Reply-To: <609918@nixpkgs.nixlore.dev>
+References: <609918@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609475/commits/b9fc27338bcdd94f796df5efd0732ede62289d05
-X-GitHub-Login: dstark
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609918#pullrequestreview-6585207415
+X-GitHub-Login: Yarny0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- maintainers/maintainer-list.nix        |   6 ++
- pkgs/by-name/da/dangerzone/package.nix | 130 +++++++++++++++++++++++++
- 2 files changed, 136 insertions(+)
- create mode 100644 pkgs/by-name/da/dangerzone/package.nix
+Approved.
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 75a49c3e9fdc..744d4ccd8126 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -8090,6 +8090,12 @@
-     github = "dsluijk";
-     githubId = 8537327;
-   };
-+  dstark = {
-+    name = "J. David Stark";
-+    email = "david@jdavidstark.com";
-+    github = "dstark";
-+    githubId = 205528;
-+  };
-   dstathis = {
-     email = "dylan.stephano-shachter@canonical.com";
-     github = "dstathis";
-diff --git a/pkgs/by-name/da/dangerzone/package.nix b/pkgs/by-name/da/dangerzone/package.nix
-new file mode 100644
-index 000000000000..34c22082fffb
---- /dev/null
-+++ b/pkgs/by-name/da/dangerzone/package.nix
-@@ -0,0 +1,130 @@
-+# Prepared with Lumo (https://lumo.proton.me/)
-+# Requires `virtualisation.podman.enable = true;`
-+{
-+  lib,
-+  fetchFromGitHub,
-+  python3Packages,
-+  icoutils,
-+  cosign,
-+  podman,
-+  tesseract,
-+  nix-update-script,
-+}:
-+
-+python3Packages.buildPythonApplication (finalAttrs: {
-+  pname = "dangerzone";
-+  version = "0.11.2";
-+
-+  pyproject = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "freedomofpress";
-+    repo = "dangerzone";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-iRNl5HCHGGLQNxTU09yda4jN5Z+ZUPNG1POISKYeRv8=";
-+  };
-+
-+  build-system = [ python3Packages.poetry-core ];
-+
-+  nativeBuildInputs = [
-+    icoutils
-+  ];
-+
-+  # [tool.poetry.dependencies] in pyproject.toml
-+  dependencies = with python3Packages; [
-+    click
-+    colorama
-+    packaging
-+    platformdirs
-+    pymupdf
-+    pyside6
-+    pyxdg
-+    requests
-+    shiboken6
-+  ];
-+
-+  # Dangerzone shells out to `podman` and expects a working rootless Podman.
-+  # Making the binary resolvable here is all a package can do; NixOS users
-+  # still need `virtualisation.podman.enable = true;` (and
-+  # `virtualisation.containers.enable = true;`), which a package cannot set.
-+  makeWrapperArgs = [
-+    "--prefix"
-+    "PATH"
-+    ":"
-+    (lib.makeBinPath [ podman ])
-+  ];
-+
-+  # The test suite needs Podman, a container image and a Qt display, none of
-+  # which are available in the build sandbox. Uncomment if the default check
-+  # phase fails in OfBorg:
-+  # doCheck = false;
-+
-+  postPatch = ''
-+    # Upstream's metadata declares "PySide6-Essentials", which nixpkgs does
-+    # not ship (there is no Essentials/Addons split). Strip it so
-+    # pythonRuntimeDepsCheckHook passes; pyside6 provides the modules.
-+    sed -i '/^PySide6-Essentials[[:space:]]*=/d' pyproject.toml
-+
-+    # Two Linux assumptions that break under Nix:
-+    #   1. get_resource_path() uses Path(sys.prefix) / "share" / "dangerzone"
-+    #   2. get_tessdata_dir() only probes /usr/share/tessdata, etc.
-+    substituteInPlace dangerzone/util.py \
-+      --replace-fail 'prefix = Path(sys.prefix) / "share" / "dangerzone"' \
-+                     "prefix = Path(\"$out/share/dangerzone\")" \
-+      --replace-fail 'tessdata_dirs = [' \
-+                     "tessdata_dirs = [ Path(\"${tesseract}/share/tessdata\"),"
-+  '';
-+
-+  # Upstream's `poetry run mazette install` populates share/vendor with cosign
-+  # (and podman/gvproxy on macOS only) and share/tessdata. On Linux tessdata
-+  # comes from tesseract and podman from the wrapper above, but cosign is
-+  # required to download and verify the sandbox image signatures
-+  # (dangerzone/updater/cosign.py), so install it into share/vendor/cosign.
-+  # Upstream pins cosign 3.1.6; nixpkgs currently ships 3.1.7.
-+  postInstall = ''
-+    mkdir -p $out/share/dangerzone/vendor
-+
-+    # Verify this directory exists in the source tarball. If share/ is only
-+    # created by `mazette install` (not run here), build the icon instead.
-+    if [ -d share ]; then
-+      cp -r share/. $out/share/dangerzone/
-+    fi
-+
-+    ln -s ${lib.getExe cosign} $out/share/dangerzone/vendor/cosign
-+
-+    # Desktop entry, same file the .deb ships (install/linux/).
-+    # The entry's Exec=dangerzone %F resolves via $out/bin on PATH.
-+    install -Dm644 install/linux/press.freedom.dangerzone.desktop \
-+      $out/share/applications/press.freedom.dangerzone.desktop
-+
-+    # Icons: share/dangerzone.ico bundles every raster size upstream has.
-+    # Extract each size with icotool (filenames NAME_<W>x<H>x<bpp>.png)
-+    # and install into the matching hicolor directory, so GNOME never has
-+    # to scale an icon up.
-+    if [ -f $out/share/dangerzone/dangerzone.ico ]; then
-+      rm -rf icon-extract && mkdir icon-extract
-+      icotool -x -o icon-extract $out/share/dangerzone/dangerzone.ico
-+      for f in icon-extract/*.png; do
-+        dim=$(basename "$f" | sed -E 's/.*_([0-9]+x[0-9]+)x[0-9]+\.png/\1/')
-+        install -Dm644 "$f" \
-+          "$out/share/icons/hicolor/$dim/apps/press.freedom.dangerzone.png"
-+      done
-+
-+      # Legacy fallback for non-hicolor consumers: the largest extracted size.
-+      largest=$(ls -S icon-extract/*.png | head -n1)
-+      install -Dm644 "$largest" \
-+        $out/share/pixmaps/press.freedom.dangerzone.png
-+    fi
-+  '';
-+
-+  passthru.updateScript = nix-update-script { };
-+
-+  meta = {
-+    description = "Take potentially dangerous PDFs, office documents, or images and convert them to safe PDFs";
-+    homepage = "https://dangerzone.rocks";
-+    license = lib.licenses.agpl3Only;
-+    maintainers = with lib.maintainers; [ dstark ];
-+    mainProgram = "dangerzone";
-+    platforms = lib.platforms.linux;
-+  };
-+})
+#### Review per https://github.com/NixOS/nixpkgs/tree/0a961f2ba865a8881a7689536f72d7a37a9b0c9b/pkgs#package-updates
+
+Everything below built/tested on `x86_64-linux`, after cherry-picking [the commit](https://github.com/NixOS/nixpkgs/pull/609918/commits/a66dae0d1ac97806932b660a2f7e4266cc9b77de) onto [current/recent `nixos-unstable`](https://github.com/NixOS/nixpkgs/tree/0a961f2ba865a8881a7689536f72d7a37a9b0c9b).
+
+##### Reviewed points
+
+- [x] package name fits guidelines
+- [x] package version fits guidelines
+- [x] package builds on `x86_64-linux`
+- [ ] executables tested on ARCHITECTURE
+- [x] any change of upstream are verified  (*none*)
+- [x] the motives for any special packaging choices are documented  (*none*)
+- [ ] all depending packages build  (*too many*)
+- [x] patches have a comment describing either the upstream URL or a reason why the patch wasn't upstreamed  (*none*)
+- [x] patches that are remotely available are fetched rather than vendored  (*none*)
+
+More:
+
+- [x] license matches upstream
+- [x] `pkgs{,Cross.aarch64-multiplatform,Static,i686Linux}.iproute2` build
+- [ ] `pkgsCross.musl64.iproute2` cannot be built, as a dependency (`sqlite`) fails, also without the commit
+- [x] `pkgs.iproute2.tests` build/pass  (*also tested by @r-ryantm, see above*)
+- [x] `ip link`, `ip addr`, `ip route` produce plausible output for `pkgs{,Static}.iproute2`
+
+Reviewed-by: Yarny0 <Yarny0@users.noreply.github.com>
