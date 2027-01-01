@@ -1,96 +1,42 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] python3Packages.rdkit: 2026.09.1 -> 2026.09.4
-Date: Sat, 24 Oct 2026 10:51:38 +0000
-Message-ID: <578277.patch.ff841fd19e99@nixpkgs.nixlore.dev>
-In-Reply-To: <578277@nixpkgs.nixlore.dev>
-References: <578277@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] affine: fix build
+Date: Fri, 01 Jan 2027 14:56:07 +0000
+Message-ID: <610168.c8283695003@nixpkgs.nixlore.dev>
+In-Reply-To: <610168@nixpkgs.nixlore.dev>
+References: <610168@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578277/commits/ff841fd19e99d9983fecab9f9ad597b92cc91e93
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610168#issuecomment-8283695003
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Assisted-by: OpenCode (Mistral 5 Flash)
----
- .../python-modules/rdkit/default.nix          | 20 ++++++++++++++-----
- 1 file changed, 15 insertions(+), 5 deletions(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/rdkit/default.nix b/pkgs/development/python-modules/rdkit/default.nix
-index eba2654d7e90..6c794693d48c 100644
---- a/pkgs/development/python-modules/rdkit/default.nix
-+++ b/pkgs/development/python-modules/rdkit/default.nix
-@@ -2,6 +2,7 @@
-   lib,
-   buildPythonPackage,
-   fetchFromGitHub,
-+  fetchurl,
-   fetchzip,
-   replaceVars,
-   cmake,
-@@ -10,6 +11,7 @@
-   catch2_3,
-   cairo,
-   eigen,
-+  expat,
-   python,
-   rapidjson,
-   maeparser,
-@@ -30,11 +32,15 @@ let
-       hash = "sha256-2MuFZgRIHXnkV7Nc1da4fa7wDx57VHUtwLthrmjk+5o=";
-     };
-     chemdraw = fetchFromGitHub {
--      owner = "Glysade";
--      repo = "chemdraw";
-+      owner = "RevvitySignals";
-+      repo = "rdkit-chemdraw-support";
-       tag = "v1.0.14";
-       hash = "sha256-u3MSQqXzA0rGBH7KF96LlxBgR5twerQwY3cM0Rhf530=";
-     };
-+    dashTree = fetchurl {
-+      url = "https://raw.githubusercontent.com/MTLehner/dash-trees/v1/initial_test.dash";
-+      hash = "sha256-jJ419pv52Bzw+xmSIQXN3QRb9bTe9+GEYf7Hu4RaPhs=";
-+    };
-     yaehmop = fetchFromGitHub {
-       owner = "greglandrum";
-       repo = "yaehmop";
-@@ -75,9 +81,8 @@ let
- in
- buildPythonPackage (finalAttrs: {
-   pname = "rdkit";
--  version = "2026.09.1";
-+  version = "2026.09.4";
-   pyproject = false;
--  __structuredAttrs = true;
- 
-   src =
-     let
-@@ -87,7 +92,7 @@ buildPythonPackage (finalAttrs: {
-       owner = "rdkit";
-       repo = "rdkit";
-       tag = "Release_${versionTag}";
--      hash = "sha256-OH9g0qiOBT5f5sLf6944VjMt6obBzRoB3nUfhZd+gTk=";
-+      hash = "sha256-yas3YmfGuiq9EjJBisotl2pqB3Y8Evkp1smrwxjoHVY=";
-     };
- 
-   unpackPhase = ''
-@@ -123,6 +128,10 @@ buildPythonPackage (finalAttrs: {
- 
-     ln -s ${rapidjson} External/rapidjson-1.1.0
-     ln -s ${comic-neue}/share/fonts/truetype/ComicNeue-Regular.ttf Data/Fonts/
-+
-+    # Avoid downloading the default DASH tree during CMake configuration
-+    mkdir -p Data/DASHTree
-+    cp ${external.dashTree} Data/DASHTree/initial_test.dash
-   '';
- 
-   patches = [
-@@ -139,6 +148,7 @@ buildPythonPackage (finalAttrs: {
-     catch2_3
-     coordgenlibs
-     eigen
-+    expat
-     maeparser
-   ];
- 
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`13a455c`](https://github.com/Defelo/nixpkgs-review-gha/commit/13a455c5d5b9f4dca3a5365f74a49aebaf5c7e49))
+
+Command: `nixpkgs-review pr 610168 --tests`
+Commit: [`cb451b02985bf943c9d5ff87d52c282fb662b528`](https://github.com/NixOS/nixpkgs/commit/cb451b02985bf943c9d5ff87d52c282fb662b528) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/cb451b02985bf943c9d5ff87d52c282fb662b528..pull/610168/head))
+Merge: [`0a85f05d460b743fa815009de45692113bdd8275`](https://github.com/NixOS/nixpkgs/commit/0a85f05d460b743fa815009de45692113bdd8275)
+
+Triggered by @MuntasirSZN (161931072)
+Logs: https://github.com/MuntasirSZN/nixpkgs-review-gha/actions/runs/53152173864/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: 1 package built:
+
+- affine
+
+---
+### `aarch64-linux`
+:white_check_mark: 1 package built:
+
+- affine
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:white_check_mark: 1 package built:
+
+- affine
