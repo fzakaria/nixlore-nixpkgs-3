@@ -1,15 +1,24 @@
-From: "numinit" <numinit@users.noreply.github.com>
+From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/mattermost: only empty the temporary directory at boot
-Date: Fri, 01 Jan 2027 21:02:42 +0000
-Message-ID: <610197.merged.1798837362@nixpkgs.nixlore.dev>
-In-Reply-To: <610197@nixpkgs.nixlore.dev>
-References: <610197@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/92] make-derivation: cleanup structuredAttrs logic
+Date: Fri, 01 Jan 2027 21:03:03 +0000
+Message-ID: <557507.r6586041874@nixpkgs.nixlore.dev>
+In-Reply-To: <557507@nixpkgs.nixlore.dev>
+References: <557507@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610197
-X-GitHub-Login: numinit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557507#pullrequestreview-6586041874
+X-GitHub-Login: nixpkgs-branch-check
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5139e2836f91d7404533f66f6656b7e98e217a24.
+Changes requested.
+
+The PR's base branch is set to `staging`, but 87 commits from the `master` branch are included. Make sure you know the [right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions), then:
+- If the changes should go to the `master` branch, [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request).
+- If the changes should go to the `staging` branch, rebase your PR onto the correct merge-base:
+  ```bash
+  # git rebase --onto $(git merge-base upstream/staging HEAD) $(git merge-base upstream/master HEAD)
+  git rebase --onto 2538553d50f6d6889775b8101524a74026277ed9 1b60685a40332e48a7e1da1ee1c3d78cecc23198
+  git push --force-with-lease
+  ```
