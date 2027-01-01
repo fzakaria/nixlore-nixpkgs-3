@@ -1,28 +1,19 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "NyCodeGHG" <NyCodeGHG@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.whoisdomain: 2.20261218.2 -> 2.20261222.1
-Date: Fri, 01 Jan 2027 16:09:01 +0000
-Message-ID: <610200.c8285157342@nixpkgs.nixlore.dev>
-In-Reply-To: <610200@nixpkgs.nixlore.dev>
-References: <610200@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/matterjs-server: add matterPort and matterInterfaces options
+Date: Fri, 01 Jan 2027 16:09:43 +0000
+Message-ID: <609449.r6584484119@nixpkgs.nixlore.dev>
+In-Reply-To: <609449@nixpkgs.nixlore.dev>
+References: <609449@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610200#issuecomment-8285157342
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609449#pullrequestreview-6584484119
+X-GitHub-Login: NyCodeGHG
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Changes requested.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+I don't like relying on this seemingly undocumented option for running with a fixed port while upstream actively discourages doing this.
 
-Command: `nixpkgs-review pr 610200`
-Commit: `516f62dfa243364bde6a5837eb43d7154512d155`
-
----
-### `x86_64-linux`
-
-  ✅ 2 packages built:
-
-- python314Packages.whoisdomain
-- tests.home-assistant-components.whois
+I would prefer recommending increased conntrack timeouts and linking to upstreams requirements file (and maybe provide a nix snippet for these).
