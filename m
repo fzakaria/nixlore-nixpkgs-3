@@ -1,20 +1,16 @@
-From: "VuiMuich" <VuiMuich@users.noreply.github.com>
+From: "whispersofthedawn" <whispersofthedawn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cliamp: 2.5.0 -> 3.1.0
-Date: Mon, 21 Dec 2026 08:45:30 +0000
-Message-ID: <604975.r6437171528@nixpkgs.nixlore.dev>
-In-Reply-To: <604975@nixpkgs.nixlore.dev>
-References: <604975@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_Request:_openssh_10.6p2_=E2=86=92_10.7p1?=
+Date: Fri, 01 Jan 2027 18:06:16 +0000
+Message-ID: <610216.c8287493164@nixpkgs.nixlore.dev>
+In-Reply-To: <610216@nixpkgs.nixlore.dev>
+References: <610216@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604975#pullrequestreview-6437171528
-X-GitHub-Login: VuiMuich
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/610216#issuecomment-8287493164
+X-GitHub-Login: whispersofthedawn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261221084530.WEqmrKzYE6aGkMYf52SFtGKKs6Rvx3lHxqbSugz5b_c@z>
 
-Approved.
-
-Approved automatically following the successful run of `nixpkgs-review`.
-
-Reviewed-by: VuiMuich <VuiMuich@users.noreply.github.com>
+https://github.com/NixOS/nixpkgs/pull/609227
+https://github.com/NixOS/nixpkgs/pull/609116
