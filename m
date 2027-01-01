@@ -1,15 +1,17 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "pbek" <pbek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.triton: fix CUDA tool lookup and SM 8.9 GPU checks
-Date: Fri, 01 Jan 2027 10:01:26 +0000
-Message-ID: <608562.merged.1798797686@nixpkgs.nixlore.dev>
-In-Reply-To: <608562@nixpkgs.nixlore.dev>
-References: <608562@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_voxtype:_1.1.1_=E2=86=92_2.0.0?=
+Date: Fri, 01 Jan 2027 10:01:41 +0000
+Message-ID: <610094.r6582586647@nixpkgs.nixlore.dev>
+In-Reply-To: <610094@nixpkgs.nixlore.dev>
+References: <610094@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608562
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610094#pullrequestreview-6582586647
+X-GitHub-Login: pbek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4ea4d77c876478c7753bf43f36af6f6eabf483d9.
+Approved.
+
+Reviewed-by: pbek <pbek@users.noreply.github.com>
