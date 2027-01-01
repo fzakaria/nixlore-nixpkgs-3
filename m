@@ -1,42 +1,45 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 018/100] python3Packages.fastcore: 2.3.43 -> 2.3.47
-Date: Fri, 01 Jan 2027 23:55:44 +0000
-Message-ID: <610364.patch.087dfde6cc6c@nixpkgs.nixlore.dev>
+Subject: [PATCH 019/100] crc: 2.64.0 -> 2.66.0
+Date: Fri, 01 Jan 2027 23:55:45 +0000
+Message-ID: <610364.patch.217ff832fcfb@nixpkgs.nixlore.dev>
 In-Reply-To: <610364@nixpkgs.nixlore.dev>
 References: <610364@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610364/commits/087dfde6cc6c5642330dc206f65f7ed8b97b90f9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610364/commits/217ff832fcfbf21b64bcc58da31bc54d6818aba2
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/AnswerDotAI/fastcore/compare/2.3.43...2.3.47
-
-Changelog: https://github.com/AnswerDotAI/fastcore/blob/2.3.47/CHANGELOG.md
 ---
- pkgs/development/python-modules/fastcore/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/cr/crc/package.nix | 12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/development/python-modules/fastcore/default.nix b/pkgs/development/python-modules/fastcore/default.nix
-index b11160254c86..b39a124f0038 100644
---- a/pkgs/development/python-modules/fastcore/default.nix
-+++ b/pkgs/development/python-modules/fastcore/default.nix
-@@ -8,14 +8,14 @@
+diff --git a/pkgs/by-name/cr/crc/package.nix b/pkgs/by-name/cr/crc/package.nix
+index 07e1b6880105..61e69acc2999 100644
+--- a/pkgs/by-name/cr/crc/package.nix
++++ b/pkgs/by-name/cr/crc/package.nix
+@@ -8,16 +8,16 @@
+ }:
  
- buildPythonPackage (finalAttrs: {
-   pname = "fastcore";
--  version = "2.3.43";
-+  version = "2.3.47";
-   pyproject = true;
+ let
+-  openShiftVersion = "4.22.14";
+-  okdVersion = "4.22.0-okd-scos.10";
+-  microshiftVersion = "4.22.13";
++  openShiftVersion = "5.0.3";
++  okdVersion = "5.0.0-okd-scos.4";
++  microshiftVersion = "5.0.3";
+   writeKey = "$(MODULEPATH)/pkg/crc/segment.WriteKey=cvpHsNcmGCJqVzf6YxrSnVlwFSAZaYtp";
+-  gitCommit = "4580927327065845e871d77765a92a17500629b7";
+-  gitHash = "sha256-8FT6vGVpuestM9OmeGDQvi1mBBsIN0IyV0WFmtK1z/w=";
++  gitCommit = "4ea4b018f662c806a94e3084067fc9d714270219";
++  gitHash = "sha256-JtQff8LOBxAf5KYhmljRKOZ0KMpbFrSkce+dW4ayppI=";
+ in
+ buildGoModule (finalAttrs: {
+   pname = "crc";
+-  version = "2.64.0";
++  version = "2.66.0";
  
    src = fetchFromGitHub {
-     owner = "AnswerDotAI";
-     repo = "fastcore";
-     tag = finalAttrs.version;
--    hash = "sha256-xYNLBu3q/oN5WI0HAE0wCNb3A92AdktbRxXXQaDJTx4=";
-+    hash = "sha256-432V0MG8pgIT/frYSr4cJvFr+7cvmGoZvizznh5KXsQ=";
-   };
- 
-   build-system = [ setuptools ];
+     owner = "crc-org";
