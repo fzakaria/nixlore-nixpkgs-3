@@ -1,54 +1,15 @@
-From: "Patka" <patka@patka.dev>
+From: "init0-lux" <init0-lux@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 034/100] symfony-cli: fix cross compilation
-Date: Fri, 01 Jan 2027 23:11:34 +0000
-Message-ID: <610349.patch.f1b180cffcec@nixpkgs.nixlore.dev>
+Subject: [PATCH 035/100] nushellPlugins.skim: 0.32.0 -> 0.33.0 (#609216)
+Date: Fri, 01 Jan 2027 23:11:35 +0000
+Message-ID: <610349.patch.38bd158742a2@nixpkgs.nixlore.dev>
 In-Reply-To: <610349@nixpkgs.nixlore.dev>
 References: <610349@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610349/commits/f1b180cffceccb4bd5254f979d1df0d1124a2d45
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610349/commits/38bd158742a2e93050fe455060282460996c8e7b
 X-GitHub-Login: init0-lux
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/sy/symfony-cli/package.nix | 11 +++++++----
- 1 file changed, 7 insertions(+), 4 deletions(-)
-
-diff --git a/pkgs/by-name/sy/symfony-cli/package.nix b/pkgs/by-name/sy/symfony-cli/package.nix
-index 7b59c9db853d..277d1fd777f0 100644
---- a/pkgs/by-name/sy/symfony-cli/package.nix
-+++ b/pkgs/by-name/sy/symfony-cli/package.nix
-@@ -2,6 +2,7 @@
-   buildGoModule,
-   fetchFromGitHub,
-   lib,
-+  stdenv,
-   nix-update-script,
-   testers,
-   symfony-cli,
-@@ -38,9 +39,10 @@ buildGoModule (finalAttrs: {
-     ldflags+=("-X main.buildDate=$(cat SOURCE_DATE)")
-   '';
- 
--  buildInputs = [ makeBinaryWrapper ];
--
--  nativeBuildInputs = [ installShellFiles ];
-+  nativeBuildInputs = [
-+    installShellFiles
-+    makeBinaryWrapper
-+  ];
- 
-   postInstall = ''
-     mkdir $out/libexec
-@@ -48,7 +50,8 @@ buildGoModule (finalAttrs: {
- 
-     makeBinaryWrapper $out/libexec/symfony $out/bin/symfony \
-       --prefix PATH : ${lib.makeBinPath [ nssTools ]}
--
-+  ''
-+  + lib.optionalString (stdenv.buildPlatform.canExecute stdenv.hostPlatform) ''
-     installShellCompletion --cmd symfony \
-       --bash <($out/bin/symfony completion bash) \
-       --fish <($out/bin/symfony completion fish) \
+[nixlore: commit 38bd158742a2e93050fe455060282460996c8e7b is a merge and has no patch of its own.]
