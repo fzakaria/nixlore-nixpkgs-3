@@ -1,52 +1,55 @@
-From: "Scrumplex" <Scrumplex@users.noreply.github.com>
+From: "Sefa Eyeoglu" <contact@scrumplex.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] tomlplusplus: 3.5.2 -> 3.5.3
-Date: Fri, 01 Jan 2027 12:59:16 +0000
-Message-ID: <610139@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] tomlplusplus: split outputs and disable examples by default
+Date: Fri, 01 Jan 2027 12:59:18 +0000
+Message-ID: <610139.patch.ff5db7461162@nixpkgs.nixlore.dev>
+In-Reply-To: <610139@nixpkgs.nixlore.dev>
+References: <610139@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610139
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610139/commits/ff5db746116200f6ecedd965c21b0a838dee5c0a
 X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20270101125916.XVrkNIbuKl5dFyDBaXy92p965QQZusspx_JeoXatnGY@z>
 
-https://github.com/marzer/tomlplusplus/releases/tag/v3.5.3
+Reduces final closure sizes by a bit.
 
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+Signed-off-by: Sefa Eyeoglu <contact@scrumplex.net>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/610139
-base-commit: daf2adff6afe66ffcd6cd46b5e6de573e1967986
+ pkgs/by-name/to/tomlplusplus/package.nix | 9 ++++++++-
+ 1 file changed, 8 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/by-name/to/tomlplusplus/package.nix b/pkgs/by-name/to/tomlplusplus/package.nix
+index ddc13ad4f088..2daa4d58afa1 100644
+--- a/pkgs/by-name/to/tomlplusplus/package.nix
++++ b/pkgs/by-name/to/tomlplusplus/package.nix
+@@ -9,6 +9,7 @@
+   pkg-config,
+   stdenv,
+   testers,
++  buildExamples ? false,
+ }:
+ 
+ stdenv.mkDerivation (finalAttrs: {
+@@ -37,7 +38,7 @@ stdenv.mkDerivation (finalAttrs: {
+   ];
+ 
+   mesonFlags = [
+-    (lib.mesonBool "build_examples" true)
++    (lib.mesonBool "build_examples" buildExamples)
+     (lib.mesonBool "build_lib" true) # build_tests and build_examples already imply build_lib
+     (lib.mesonBool "build_tests" finalAttrs.finalPackage.doCheck)
+   ];
+@@ -47,6 +48,12 @@ stdenv.mkDerivation (finalAttrs: {
+   # libc++abi: terminating due to uncaught exception of type std::runtime_error: collate_byname<char>::collate_byname failed to construct for
+   doCheck = stdenv.hostPlatform.isGnu;
+ 
++  outputs = [
++    "out"
++    "dev"
++  ]
++  ++ lib.optionals buildExamples [ "bin" ];
++
+   passthru = {
+     updateScript = nix-update-script { };
+     tests.pkg-config = testers.hasPkgConfigModules {
