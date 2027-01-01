@@ -1,15 +1,15 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "zimbatm" <zimbatm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.safe-pysha3: 1.0.5 -> 1.0.7
-Date: Fri, 01 Jan 2027 22:22:40 +0000
-Message-ID: <575371.c8292367595@nixpkgs.nixlore.dev>
-In-Reply-To: <575371@nixpkgs.nixlore.dev>
-References: <575371@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] git: compress closure
+Date: Fri, 01 Jan 2027 22:22:53 +0000
+Message-ID: <572595.c8292371473@nixpkgs.nixlore.dev>
+In-Reply-To: <572595@nixpkgs.nixlore.dev>
+References: <572595@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575371#issuecomment-8292367595
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572595#issuecomment-8292371473
+X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Superseded by #591501 (3c3d45c573), we might want to still edit the description tho.
+alright, i'm going to assume everything is fine
