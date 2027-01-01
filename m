@@ -1,30 +1,50 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 073/100] hekatomb: relax pycryptodomex
-Date: Fri, 01 Jan 2027 23:56:39 +0000
-Message-ID: <610364.patch.7b076f2ab30a@nixpkgs.nixlore.dev>
+Subject: [PATCH 074/100] gcp-scanner: add pyprojectVersionPatchHook
+Date: Fri, 01 Jan 2027 23:56:40 +0000
+Message-ID: <610364.patch.97828da41f67@nixpkgs.nixlore.dev>
 In-Reply-To: <610364@nixpkgs.nixlore.dev>
 References: <610364@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610364/commits/7b076f2ab30a6b49c361539e4c1c73f938ab5042
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610364/commits/97828da41f67c6b1289762f5398fdc9a90eed46a
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/he/hekatomb/package.nix | 1 +
- 1 file changed, 1 insertion(+)
+ pkgs/by-name/gc/gcp-scanner/package.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/by-name/he/hekatomb/package.nix b/pkgs/by-name/he/hekatomb/package.nix
-index af138d117a1a..7b3ab9a6e91d 100644
---- a/pkgs/by-name/he/hekatomb/package.nix
-+++ b/pkgs/by-name/he/hekatomb/package.nix
-@@ -19,6 +19,7 @@ python3.pkgs.buildPythonApplication (finalAttrs: {
-   pythonRelaxDeps = [
-     "chardet"
-     "impacket"
-+    "pycryptodomex"
+diff --git a/pkgs/by-name/gc/gcp-scanner/package.nix b/pkgs/by-name/gc/gcp-scanner/package.nix
+index 2d5971151159..c87bdfe79e6d 100644
+--- a/pkgs/by-name/gc/gcp-scanner/package.nix
++++ b/pkgs/by-name/gc/gcp-scanner/package.nix
+@@ -18,12 +18,14 @@ python3.pkgs.buildPythonApplication (finalAttrs: {
+ 
+   pythonRelaxDeps = true;
+ 
+-  nativeBuildInputs = with python3.pkgs; [
++  build-system = with python3.pkgs; [
+     setuptools
+     setuptools-git-versioning
    ];
  
-   build-system = with python3.pkgs; [ poetry-core ];
+-  propagatedBuildInputs = with python3.pkgs; [
++  nativeBuildInputs = with python3.pkgs; [ pyprojectVersionPatchHook ];
++
++  dependencies = with python3.pkgs; [
+     google-api-python-client
+     google-cloud-container
+     google-cloud-iam
+@@ -32,9 +34,7 @@ python3.pkgs.buildPythonApplication (finalAttrs: {
+     requests
+   ];
+ 
+-  nativeCheckInputs = with python3.pkgs; [
+-    pytestCheckHook
+-  ];
++  nativeCheckInputs = with python3.pkgs; [ pytestCheckHook ];
+ 
+   pythonImportsCheck = [
+     "gcp_scanner"
