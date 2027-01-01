@@ -1,52 +1,48 @@
-From: "LRFLEW" <LRFLEW@users.noreply.github.com>
+From: "LRFLEW" <LRFLEW@aol.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/nix-ssh-serve: add nix.sshServe.keyFiles option
-Date: Fri, 01 Jan 2027 05:10:23 +0000
-Message-ID: <610055@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/nix-ssh-serve: add nix.sshServe.keyFiles option
+Date: Fri, 01 Jan 2027 05:10:24 +0000
+Message-ID: <610055.patch.a7d738859aa8@nixpkgs.nixlore.dev>
+In-Reply-To: <610055@nixpkgs.nixlore.dev>
+References: <610055@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610055
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610055/commits/a7d738859aa8efc30227abbd78fa85158b073ca4
 X-GitHub-Login: LRFLEW
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20270101051023.rzvT5qkwxiBPMexE7CkKOwQykrf63z5X7oSKwCaQRVk@z>
-
-This adds a `keyFiles` option for to the nix-ssh-serve module, the same as `users.users.<user>.openssh.authorizedKeys.keyFiles` (and related to `programs.ssh.knownHosts.<host>.publicKeyFile`). With the push to use ML-DSA hybrid keys, which have (IMO) obnoxiously large public keys, I expect that these sorts of key file options are going to become more popular. I noticed the omission in this particular module, so I added it myself.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/610055
-base-commit: faa9f75f61999660bb508151f86dfa8868851d0c
+ nixos/modules/services/misc/nix-ssh-serve.nix | 13 ++++++++++---
+ 1 file changed, 10 insertions(+), 3 deletions(-)
+
+diff --git a/nixos/modules/services/misc/nix-ssh-serve.nix b/nixos/modules/services/misc/nix-ssh-serve.nix
+index 3b09ca0f1be0..61a31773ede4 100644
+--- a/nixos/modules/services/misc/nix-ssh-serve.nix
++++ b/nixos/modules/services/misc/nix-ssh-serve.nix
+@@ -39,7 +39,13 @@ in
+         type = lib.types.listOf lib.types.str;
+         default = [ ];
+         example = [ "ssh-dss AAAAB3NzaC1k... alice@example.org" ];
+-        description = "A list of SSH public keys allowed to access the binary cache via SSH.";
++        description = "A list of verbatim OpenSSH public keys allowed to access the binary cache via SSH.";
++      };
++
++      keyFiles = lib.mkOption {
++        type = lib.types.listOf lib.types.path;
++        default = [ ];
++        description = "A list of files each containing one OpenSSH public key allowed to access the binary cache via SSH.";
+       };
+ 
+       protocol = lib.mkOption {
+@@ -80,7 +86,8 @@ in
+       Match All
+     '';
+ 
+-    users.users.nix-ssh.openssh.authorizedKeys.keys = cfg.keys;
+-
++    users.users.nix-ssh.openssh.authorizedKeys = {
++      inherit keys keyfiles;
++    };
+   };
+ }
