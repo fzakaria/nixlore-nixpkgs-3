@@ -1,38 +1,29 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libconfuse: 3.4 -> 3.5
-Date: Fri, 01 Jan 2027 14:42:58 +0000
-Message-ID: <610174.patch.dd71b365fdc5@nixpkgs.nixlore.dev>
-In-Reply-To: <610174@nixpkgs.nixlore.dev>
-References: <610174@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.customtkinter: 5.2.2 -> 6.0.0
+Date: Fri, 01 Jan 2027 14:43:21 +0000
+Message-ID: <598115.c8283463163@nixpkgs.nixlore.dev>
+In-Reply-To: <598115@nixpkgs.nixlore.dev>
+References: <598115@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610174/commits/dd71b365fdc511a0663a797d41bc65e38dcca95f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598115#issuecomment-8283463163
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/li/libconfuse/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+@4evy wants to merge this PR.
 
-diff --git a/pkgs/by-name/li/libconfuse/package.nix b/pkgs/by-name/li/libconfuse/package.nix
-index 3466b7a16433..574afbd9be68 100644
---- a/pkgs/by-name/li/libconfuse/package.nix
-+++ b/pkgs/by-name/li/libconfuse/package.nix
-@@ -8,13 +8,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "libconfuse";
--  version = "3.4";
-+  version = "3.5";
- 
-   src = fetchFromGitHub {
-     owner = "libconfuse";
-     repo = "libconfuse";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-sC8O6vcMKvRdRCTXpKl6lgmzFUVG8/LBE7XsGX8F9e4=";
-+    hash = "sha256-FAnjEXNPEM3ADshWTjsQ7rWGxjVgVWGoUibwDZDKMP0=";
-   };
- 
-   postPatch = ''
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :x: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
+  - :white_check_mark: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: 4evy is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
+
+:x: Pull Request could not be merged (#305350)
