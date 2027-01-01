@@ -1,27 +1,17 @@
-From: "Guelakais" <Guelakais@users.noreply.github.com>
+From: "HeitorAugustoLN" <HeitorAugustoLN@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] box86: Migrate to by-name, modernize
+Subject: Re: [PATCH 0/1] cosmic-ext-applet-sysinfo: 0-unstable-2026-12-15 -> 0-unstable-2026-12-26
 Date: Fri, 01 Jan 2027 20:27:06 +0000
-Message-ID: <610247.rc5118734662@nixpkgs.nixlore.dev>
-In-Reply-To: <610247.rc5118729774@nixpkgs.nixlore.dev>
-References: <610247@nixpkgs.nixlore.dev> <610247.rc5118729774@nixpkgs.nixlore.dev>
+Message-ID: <610259.r6585871814@nixpkgs.nixlore.dev>
+In-Reply-To: <610259@nixpkgs.nixlore.dev>
+References: <610259@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610247#discussion_r5118734662
-X-GitHub-Login: Guelakais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610259#pullrequestreview-6585871814
+X-GitHub-Login: HeitorAugustoLN
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/emulators/box86/default.nix b/pkgs/applications/emulators/box86/default.nix
-> @@ -7,12 +7,11 @@
-> [...]
-> +  hello,
-> +  pkgsCross,
-> +  hello-x86_32 ? if stdenv.hostPlatform.isx86_32 then hello else pkgsCross.gnu32.hello,
->  }:
->  
-> -# Currently only supported on specific archs
-> -assert withDynarec -> stdenv.hostPlatform.isAarch32;
-> -
+Approved.
 
-???
+Reviewed-by: HeitorAugustoLN <HeitorAugustoLN@users.noreply.github.com>
