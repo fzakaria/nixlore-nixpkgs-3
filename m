@@ -1,37 +1,38 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 016/100] ifstate: 2.5.4 -> 2.5.5
-Date: Fri, 01 Jan 2027 23:22:34 +0000
-Message-ID: <610352.patch.61bc14baa62e@nixpkgs.nixlore.dev>
+Subject: [PATCH 017/100] mimalloc: 3.5.3 -> 3.7.3
+Date: Fri, 01 Jan 2027 23:22:35 +0000
+Message-ID: <610352.patch.48c7d560f316@nixpkgs.nixlore.dev>
 In-Reply-To: <610352@nixpkgs.nixlore.dev>
 References: <610352@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610352/commits/61bc14baa62ee1c9fcc6d7327600e1f07c660f26
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610352/commits/48c7d560f316a19f9c4d1ea775d971641b6e8e47
 X-GitHub-Login: init0-lux
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/if/ifstate/package.nix | 4 ++--
+ pkgs/by-name/mi/mimalloc/package.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/if/ifstate/package.nix b/pkgs/by-name/if/ifstate/package.nix
-index 85ffb37520c4..f7f8b647dd04 100644
---- a/pkgs/by-name/if/ifstate/package.nix
-+++ b/pkgs/by-name/if/ifstate/package.nix
-@@ -17,12 +17,12 @@
- }:
+diff --git a/pkgs/by-name/mi/mimalloc/package.nix b/pkgs/by-name/mi/mimalloc/package.nix
+index 0414492d9967..d36fec25b54b 100644
+--- a/pkgs/by-name/mi/mimalloc/package.nix
++++ b/pkgs/by-name/mi/mimalloc/package.nix
+@@ -12,13 +12,13 @@ let
+ in
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "mimalloc";
+-  version = "3.5.3";
++  version = "3.7.3";
  
- let
--  version = "2.5.4";
-+  version = "2.5.5";
-   src = fetchFromCodeberg {
-     owner = "routerkit";
-     repo = "ifstate";
-     tag = version;
--    hash = "sha256-vE/Ic3KwjnMzvnweyXwPcU4tHQ6BuXjQkAwFzZCyTKs=";
-+    hash = "sha256-h3jc/rcXX1/TpQIuZk0DuSW9p0QR1C2bOeF6KjtVU+Q=";
+   src = fetchFromGitHub {
+     owner = "microsoft";
+     repo = "mimalloc";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-GmLMWdUR2/VXJY7A8dZtwoV9FJIx0sxj8KWI4kG8IrU=";
++    hash = "sha256-2cRFNsg4HcFOGjC35hu8TKrJb36a/3j94n/WYGpLx1g=";
    };
-   mainProgram = "ifstatecli";
  
+   doCheck = !stdenv.hostPlatform.isStatic;
