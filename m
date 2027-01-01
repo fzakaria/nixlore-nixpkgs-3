@@ -1,21 +1,18 @@
-From: "VuiMuich" <VuiMuich@users.noreply.github.com>
+From: "patka-123" <patka-123@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] djv: 3.8.0 -> 3.8.1, tl-render: 0.29.0 -> 0.30.0, feather-tk: 0.21.0 -> 0.22.0
-Date: Tue, 29 Dec 2026 18:24:57 +0000
-Message-ID: <609049@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] phpPackages.composer: fix bash completion
+Date: Fri, 01 Jan 2027 11:03:18 +0000
+Message-ID: <610108@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609049
-X-GitHub-Login: VuiMuich
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610108
+X-GitHub-Login: patka-123
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261229182457.bO15ZhA0exRuUAU5aLMb_Mal7KaN0WsPQ_aXfwojBts@z>
 
-- **tlrender: 0.29.0 -> 0.30.0**
-- **feather-tk: 0.21.0 -> 0.22.0**
-- **djv: 3.8.0 -> 3.8.1**
+I thought I was crazy when the Composer completions didn't work. It turns out they never did!
 
-Also updated the `meta` on the `djv` package.
+It was because the completions were registered for `composer.phar`, which is obviously not going to work for the `composer` command.
 
 ## Things done
 
@@ -26,8 +23,8 @@ Also updated the `meta` on the `djv` package.
   - [ ] aarch64-linux
   - [ ] aarch64-darwin
 - Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
   - [ ] [Package tests] at `passthru.tests`.
   - [ ] [NixOS tests] in [nixos/tests].
   - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
@@ -52,5 +49,5 @@ Also updated the `meta` on the `djv` package.
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/609049
+GitHub: https://github.com/NixOS/nixpkgs/pull/610108
 base-commit: 337a06916109366a44a2f341df953e6f52208051
