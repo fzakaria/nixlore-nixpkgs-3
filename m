@@ -1,28 +1,28 @@
 From: "KiaraGrouwstra" <KiaraGrouwstra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/8] lib.options: add `optionToDoc`
-Date: Fri, 01 Jan 2027 14:40:54 +0000
-Message-ID: <553364.rc5117109239@nixpkgs.nixlore.dev>
-In-Reply-To: <553364.rc4585337928@nixpkgs.nixlore.dev>
-References: <553364@nixpkgs.nixlore.dev> <553364.rc4585337928@nixpkgs.nixlore.dev>
+Date: Fri, 01 Jan 2027 14:41:32 +0000
+Message-ID: <553364.rc5117111563@nixpkgs.nixlore.dev>
+In-Reply-To: <553364.rc4585443251@nixpkgs.nixlore.dev>
+References: <553364@nixpkgs.nixlore.dev> <553364.rc4585443251@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553364#discussion_r5117109239
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553364#discussion_r5117111563
 X-GitHub-Login: KiaraGrouwstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20270101144054.kdi5cz-O6ioSmuT5qLRS6BQ5O94XFti31ITZL_9A9iE@z>
+Message-ID: <20270101144132.uIGmrtumhdFQBY2ovaNyk85MB-FBbydxtBvgy3Ol02w@z>
 
 > diff --git a/lib/options.nix b/lib/options.nix
 > @@ -564,66 +575,480 @@ rec {
 > [...]
-> +          doc: subDocs: opt:
->            let
-> -            ss = opt.type.getSubOptions opt.loc;
-> +            tRes = typeToSchema' [ ] opt.type subDocs;
-> +            schema =
-> +              removeAttrs doc (nonStandardKeys ++ optional (doc.description == null) "description")
-> +              // tRes.schema
-> +              // optionalAttrs (opt ? default && isJsonValue opt.default) { default = opt.default; }
+> +    seen: type: subDocs:
+> +    let
+> +      name = toLower (type.name or "");
+> +      desc = type.description or (type.name or "");
+> +      nested = type.nestedTypes or { };
+> +      mkRef = desc: {
+> +        schema = {
+> +          "$ref" = "#/$defs/${escapeJsonPointer desc}";
 
-thanks. let's mark this thread as resolved then.
+indeed
