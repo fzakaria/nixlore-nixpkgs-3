@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 100/100] Merge staging-next into staging
-Date: Thu, 31 Dec 2026 11:25:58 +0000
-Message-ID: <609787.patch.03bc95eee5f5@nixpkgs.nixlore.dev>
-In-Reply-To: <609787@nixpkgs.nixlore.dev>
-References: <609787@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.charset-normalizer: fix darwin build
+Date: Fri, 01 Jan 2027 12:39:10 +0000
+Message-ID: <610013.merged.1798807150@nixpkgs.nixlore.dev>
+In-Reply-To: <610013@nixpkgs.nixlore.dev>
+References: <610013@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609787/commits/03bc95eee5f5f3953436cf386aa4de4c6c5f2a30
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610013
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 03bc95eee5f5f3953436cf386aa4de4c6c5f2a30 is a merge and has no patch of its own.]
+Merged into staging-next as 98dace483d08ec588eb4e8b0b3f6eb7ca947cbe1.
