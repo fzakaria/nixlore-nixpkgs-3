@@ -1,31 +1,24 @@
-From: "Rafael Ieda" <git@ieda.me>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] rpcs3: add iedame to maintainers
-Date: Fri, 01 Jan 2027 01:09:51 +0000
-Message-ID: <610010.patch.159efec04294@nixpkgs.nixlore.dev>
-In-Reply-To: <610010@nixpkgs.nixlore.dev>
-References: <610010@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.11] ps3-disc-dumper: add Plarpoon to maintainers
+Date: Fri, 01 Jan 2027 01:11:57 +0000
+Message-ID: <610011@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610010/commits/159efec042946861d3fb9a17004a308e3f72a9cb
-X-GitHub-Login: iedame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610011
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Assisted-by: Claude Code (claude-opus-5-6)
----
- pkgs/by-name/rp/rpcs3/package.nix | 1 +
- 1 file changed, 1 insertion(+)
+Bot-based backport to `release-26.11`, triggered by a label in #604867.
 
-diff --git a/pkgs/by-name/rp/rpcs3/package.nix b/pkgs/by-name/rp/rpcs3/package.nix
-index 7209747ac551..bfa2734e32b6 100644
---- a/pkgs/by-name/rp/rpcs3/package.nix
-+++ b/pkgs/by-name/rp/rpcs3/package.nix
-@@ -216,6 +216,7 @@ stdenv.mkDerivation (finalAttrs: {
-     description = "PS3 emulator/debugger";
-     homepage = "https://rpcs3.net/";
-     maintainers = with lib.maintainers; [
-+      iedame
-       ilian
-     ];
-     license = [
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/610011
+base-commit: 03292e200d15c34c975710afd9d94c6bbd39b0fc
