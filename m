@@ -1,42 +1,38 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 016/100] python3Packages.karton-core: 6.1.2 -> 6.2.0
-Date: Fri, 01 Jan 2027 23:55:42 +0000
-Message-ID: <610364.patch.281d36c4c7bb@nixpkgs.nixlore.dev>
+Subject: [PATCH 017/100] mimalloc: 3.5.3 -> 3.7.3
+Date: Fri, 01 Jan 2027 23:55:43 +0000
+Message-ID: <610364.patch.48c7d560f316@nixpkgs.nixlore.dev>
 In-Reply-To: <610364@nixpkgs.nixlore.dev>
 References: <610364@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610364/commits/281d36c4c7bb9840b89c68ceef1ad54ed86635fd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610364/commits/48c7d560f316a19f9c4d1ea775d971641b6e8e47
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/CERT-Polska/karton/compare/v6.1.2...v6.2.0
-
-Changelog: https://github.com/CERT-Polska/karton/releases/tag/v6.2.0
 ---
- pkgs/development/python-modules/karton-core/default.nix | 4 ++--
+ pkgs/by-name/mi/mimalloc/package.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/karton-core/default.nix b/pkgs/development/python-modules/karton-core/default.nix
-index d77968acc9d5..a87abe5e93a2 100644
---- a/pkgs/development/python-modules/karton-core/default.nix
-+++ b/pkgs/development/python-modules/karton-core/default.nix
-@@ -19,14 +19,14 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "karton-core";
--  version = "6.1.2";
-+  version = "6.2.0";
-   pyproject = true;
+diff --git a/pkgs/by-name/mi/mimalloc/package.nix b/pkgs/by-name/mi/mimalloc/package.nix
+index 0414492d9967..d36fec25b54b 100644
+--- a/pkgs/by-name/mi/mimalloc/package.nix
++++ b/pkgs/by-name/mi/mimalloc/package.nix
+@@ -12,13 +12,13 @@ let
+ in
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "mimalloc";
+-  version = "3.5.3";
++  version = "3.7.3";
  
    src = fetchFromGitHub {
-     owner = "CERT-Polska";
-     repo = "karton";
+     owner = "microsoft";
+     repo = "mimalloc";
      tag = "v${finalAttrs.version}";
--    hash = "sha256-misk1DzsyOCFi4So+eV2JIieaja2K0F4cSbiIFLTSII=";
-+    hash = "sha256-CYTPLr470/gjrhoL1W5FekHagb9oeNFrXEWCq34l4lA=";
+-    hash = "sha256-GmLMWdUR2/VXJY7A8dZtwoV9FJIx0sxj8KWI4kG8IrU=";
++    hash = "sha256-2cRFNsg4HcFOGjC35hu8TKrJb36a/3j94n/WYGpLx1g=";
    };
  
-   build-system = [ setuptools ];
+   doCheck = !stdenv.hostPlatform.isStatic;
