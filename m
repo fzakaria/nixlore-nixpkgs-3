@@ -1,46 +1,74 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/6] godevccu: 0.15.0 -> 0.17.0
-Date: Fri, 01 Jan 2027 14:22:26 +0000
-Message-ID: <610166.patch.241d99a4d6fa@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/6] python3Packages.aiohomematic: 2026.12.14 -> 2026.12.17
+Date: Fri, 01 Jan 2027 14:22:27 +0000
+Message-ID: <610166.patch.d0f589b46b52@nixpkgs.nixlore.dev>
 In-Reply-To: <610166@nixpkgs.nixlore.dev>
 References: <610166@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610166/commits/241d99a4d6fa368e6109b53f2cc42d53e0742901
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610166/commits/d0f589b46b524f2962e3f38e0ec920ced6f24e21
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/SukramJ/godevccu/compare/v0.15.0...v0.17.0
+Diff: https://github.com/SukramJ/aiohomematic/compare/2026.12.14...2026.12.17
 
-Changelog: https://github.com/SukramJ/godevccu/blob/v0.17.0/CHANGELOG.md
+Changelog: https://github.com/SukramJ/aiohomematic/blob/2026.12.17/changelog.md
 ---
- pkgs/by-name/go/godevccu/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ .../python-modules/aiohomematic/default.nix           | 11 +++++++++--
+ 1 file changed, 9 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/go/godevccu/package.nix b/pkgs/by-name/go/godevccu/package.nix
-index ab869ca352e5..9fef4f034796 100644
---- a/pkgs/by-name/go/godevccu/package.nix
-+++ b/pkgs/by-name/go/godevccu/package.nix
-@@ -7,17 +7,17 @@
+diff --git a/pkgs/development/python-modules/aiohomematic/default.nix b/pkgs/development/python-modules/aiohomematic/default.nix
+index 740e070dfd18..95ed0913b913 100644
+--- a/pkgs/development/python-modules/aiohomematic/default.nix
++++ b/pkgs/development/python-modules/aiohomematic/default.nix
+@@ -1,11 +1,13 @@
+ {
+   lib,
+   aiohttp,
++  bash,
+   buildPythonPackage,
+   fetchFromGitHub,
+   freezegun,
+   godevccu,
+   openccu-data,
++  openssl,
+   orjson,
+   pydantic,
+   pytest-asyncio,
+@@ -19,7 +21,7 @@
  
- buildGoModule (finalAttrs: {
-   pname = "godevccu";
--  version = "0.15.0";
-+  version = "0.17.0";
-   __structuredAttrs = true;
+ buildPythonPackage (finalAttrs: {
+   pname = "aiohomematic";
+-  version = "2026.12.14";
++  version = "2026.12.17";
+   pyproject = true;
  
-   src = fetchFromGitHub {
+   disabled = pythonOlder "3.14";
+@@ -28,12 +30,16 @@ buildPythonPackage (finalAttrs: {
      owner = "SukramJ";
-     repo = "godevccu";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-TlQ35eH+7lYmurHv/p1XlRMNkpOaDaIXX6/4M2lMVO8=";
-+    hash = "sha256-1DVvGyKvpdVI2zI4vuwCZFWJ6sL2qwITiR/8rGhqrC0=";
+     repo = "aiohomematic";
+     tag = finalAttrs.version;
+-    hash = "sha256-42IqC6VdHa/NTl+ENxp1h55dKBEQ1cRFsaoePJpDVmQ=";
++    hash = "sha256-qENJXVs3YV48+Sei+XPFr0qzTi0nYIx1Iq0Xa78ZhEE=";
    };
  
--  vendorHash = "sha256-xX+cl3EwBvAsJuZLR1Pv+gH2AsoICkKvKM9tco/QamA=";
-+  vendorHash = "sha256-SNl9gB/x++LS4qChvmwz7+35x4n7IWXezMt3veNH1K8=";
+   postPatch = ''
+     test "$(cat .godevccu-version)" = "v${godevccu.version}" \
+       || (echo "error: godevccu version does not match .godevccu-version" && exit 1)
++
++    patchShebangs script/install_godevccu.sh
++    substituteInPlace tests/test_install_godevccu.py \
++      --replace-fail '/usr/bin/env bash' '${lib.getExe bash}'
+   '';
  
-   passthru.updateScript = nix-update-script { };
- 
+   build-system = [ setuptools ];
+@@ -49,6 +55,7 @@ buildPythonPackage (finalAttrs: {
+   nativeCheckInputs = [
+     freezegun
+     godevccu
++    openssl
+     pytest-asyncio
+     pytest-xdist
+     pytest-socket
