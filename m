@@ -1,48 +1,42 @@
-From: "Guy Chronister" <guychronister@outlook.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 007/100] libpostalWithData: migrate override wrapper to by-name
-Date: Fri, 01 Jan 2027 23:55:33 +0000
-Message-ID: <610364.patch.5e439b3cf6f4@nixpkgs.nixlore.dev>
+Subject: [PATCH 008/100] cargo-codspeed: 6.1.0 -> 6.2.0
+Date: Fri, 01 Jan 2027 23:55:34 +0000
+Message-ID: <610364.patch.ddd1b37987f8@nixpkgs.nixlore.dev>
 In-Reply-To: <610364@nixpkgs.nixlore.dev>
 References: <610364@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610364/commits/5e439b3cf6f4f32db3d3bace394a365add6f021e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610364/commits/ddd1b37987f80d79d595b73c877269a0f73cc832
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/li/libpostalWithData/package.nix | 7 +++++++
- pkgs/top-level/all-packages.nix               | 4 ----
- 2 files changed, 7 insertions(+), 4 deletions(-)
- create mode 100644 pkgs/by-name/li/libpostalWithData/package.nix
+ pkgs/by-name/ca/cargo-codspeed/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/li/libpostalWithData/package.nix b/pkgs/by-name/li/libpostalWithData/package.nix
-new file mode 100644
-index 000000000000..60b24aeabc35
---- /dev/null
-+++ b/pkgs/by-name/li/libpostalWithData/package.nix
-@@ -0,0 +1,7 @@
-+{
-+  libpostal,
-+}:
-+
-+libpostal.override {
-+  withData = true;
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 399c3cb87b32..610860e88898 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -9804,10 +9804,6 @@ with pkgs;
+diff --git a/pkgs/by-name/ca/cargo-codspeed/package.nix b/pkgs/by-name/ca/cargo-codspeed/package.nix
+index fd040da710ad..c8f68d931a7d 100644
+--- a/pkgs/by-name/ca/cargo-codspeed/package.nix
++++ b/pkgs/by-name/ca/cargo-codspeed/package.nix
+@@ -11,16 +11,16 @@
  
-   yaziPlugins = recurseIntoAttrs (callPackage ../by-name/ya/yazi/plugins { });
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "cargo-codspeed";
+-  version = "6.1.0";
++  version = "6.2.0";
  
--  libpostalWithData = callPackage ../by-name/li/libpostal/package.nix {
--    withData = true;
--  };
--
-   gpac-unstable = callPackage ../by-name/gp/gpac/package.nix {
-     releaseChannel = "unstable";
+   src = fetchFromGitHub {
+     owner = "CodSpeedHQ";
+     repo = "codspeed-rust";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-usvpvrmz/+kKov9o48yuUQKg1V0T5t1BSYU3kJpWvaI=";
++    hash = "sha256-wbuMiWgjWvq5nVyv8tLQwxZwhINT89fRNKJhIVXmmz8=";
    };
+ 
+-  cargoHash = "sha256-+3tc9E3BsuilejBSpOmcTiXKfNfRNwafNxnhpO0VLiI=";
++  cargoHash = "sha256-WP8n4V5NMAOlIUYDu7YcU/hxj1z5Qhm1PmrvYb4/u/U=";
+ 
+   nativeBuildInputs = [
+     curl
