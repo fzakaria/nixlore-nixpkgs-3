@@ -1,17 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] depthcharge-tools: change source to upstream, update to 0.8.0
-Date: Fri, 01 Jan 2027 13:54:27 +0000
-Message-ID: <603267.r6583719465@nixpkgs.nixlore.dev>
-In-Reply-To: <603267@nixpkgs.nixlore.dev>
-References: <603267@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/19] qt6: fix cross for most modules
+Date: Fri, 01 Jan 2027 13:55:24 +0000
+Message-ID: <550761.merged.1798811724@nixpkgs.nixlore.dev>
+In-Reply-To: <550761@nixpkgs.nixlore.dev>
+References: <550761@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603267#pullrequestreview-6583719465
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550761
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#commit-conventions
+Merged into staging as 9282c871332748e6b12ec6526355dc0e098bcab2.
