@@ -1,76 +1,54 @@
-From: "BlueDrink9" <BlueDrink9@users.noreply.github.com>
+From: "whispersofthedawn" <whispersofthedawn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] swhkd: add package and module
-Date: Wed, 09 Dec 2026 19:28:34 +0000
-Message-ID: <306159.c7563184435@nixpkgs.nixlore.dev>
-In-Reply-To: <306159@nixpkgs.nixlore.dev>
-References: <306159@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gtk-doc: 1.36.1 -> 1.37.1
+Date: Fri, 01 Jan 2027 00:56:19 +0000
+Message-ID: <610007@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306159#issuecomment-7563184435
-X-GitHub-Login: BlueDrink9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610007
+X-GitHub-Login: whispersofthedawn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261209192834.uIq3_6Fc_GBQsdx9JeNhtG4Q_1OlGVxZY4UfHlrxn9s@z>
 
-> > swhkd now no longer requires `pkexec` after this [waycrate/swhkd#270](https://github.com/waycrate/swhkd/pull/270), so this PR needs to be updated
-> 
-> tried building it with help from https://github.com/nix-community/nix-init and was successful. both the server and daemon (with sudo) work as expected. not tested on darwin
-> 
-> ...
-> 
-> here is the derivation it produced, hope this helps!
+changelog: https://gitlab.gnome.org/GNOME/gtk-doc/-/blob/1.37.1/NEWS
+diff: https://gitlab.gnome.org/GNOME/gtk-doc/-/compare/1.36.1...1.37.1
 
-That was incomplete; but this is working for me on fedora:
+diff looks harmless to us.
 
-```nix
-{
-  lib,
-  rustPlatform,
-  fetchFromGitHub,
-  pkg-config,
-  pkgs,
-  udev,
-  stdenv,
-  ...
-}:
+## Things done
 
-rustPlatform.buildRustPackage rec {
-  pname = "swhkd";
-  version = "main";
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
 
-  src = fetchFromGitHub {
-    owner = "waycrate";
-    repo = pname;
-    rev = version;
-    hash = "sha256-Q1EaYUfSMKkwKq+GfBDPIjfe4oS0rhwpPD1sS9nvKpI=";
-  };
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-  cargoHash = "sha256-5gCTNUibgugGowY4T9UVJ763FrPPtOlk+FlVQkB1EWQ=";
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
-  nativeBuildInputs = [
-    pkg-config
-  ];
-
-  buildInputs = [
-    udev
-  ];
-
-  meta = {
-    description = "Sxhkd clone for Wayland (works on TTY and X11 too)";
-    homepage = "https://github.com/waycrate/swhkd/tree/main";
-    changelog = "https://github.com/waycrate/swhkd/blob/${src.rev}/CHANGELOG.md";
-    license = lib.licenses.bsd2;
-    maintainers = with lib.maintainers; [ ];
-    mainProgram = "swhkd";
-  };
-}
-
-```
-
-I installed with home manager and ran via
-```sh
-swhks &
-sudo env -u XDG_RUNTIME_DIR "$(command -v swhkd)" -d
-```
-Unsetting the root runtime dir was needed for it to find the right socket.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/610007
+base-commit: 546cf61b93a91c63a6296134e40e502efca96d5d
