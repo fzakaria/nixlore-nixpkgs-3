@@ -1,15 +1,31 @@
-From: "HeitorAugustoLN" <HeitorAugustoLN@users.noreply.github.com>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cosmic-ext-applet-sysinfo: 0-unstable-2026-12-15 -> 0-unstable-2026-12-26
-Date: Fri, 01 Jan 2027 20:50:41 +0000
-Message-ID: <610259.merged.1798836641@nixpkgs.nixlore.dev>
-In-Reply-To: <610259@nixpkgs.nixlore.dev>
-References: <610259@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] box86: Migrate to by-name, modernize
+Date: Fri, 01 Jan 2027 20:51:28 +0000
+Message-ID: <610247.rc5118838165@nixpkgs.nixlore.dev>
+In-Reply-To: <610247.rc5118729774@nixpkgs.nixlore.dev>
+References: <610247@nixpkgs.nixlore.dev> <610247.rc5118729774@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610259
-X-GitHub-Login: HeitorAugustoLN
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610247#discussion_r5118838165
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9e2ad852f6650409964191180b2a152ba9ffd92a.
+> diff --git a/pkgs/applications/emulators/box86/default.nix b/pkgs/applications/emulators/box86/default.nix
+> @@ -7,12 +7,11 @@
+> [...]
+> +  hello,
+> +  pkgsCross,
+> +  hello-x86_32 ? if stdenv.hostPlatform.isx86_32 then hello else pkgsCross.gnu32.hello,
+>  }:
+>  
+> -# Currently only supported on specific archs
+> -assert withDynarec -> stdenv.hostPlatform.isAarch32;
+> -
+
+Yes, sorry.
+
+---
+
+Actually… What's the reason for dropping this? It makes the installCheckPhase fail if you enable `withDynarec` for a non-ARM target, because the only backend currently supported for it is ARM-only, so there ends up being no implementation. So flipping `withDynarec` ends up doing nothing, which I feel is bad UX.
