@@ -1,29 +1,28 @@
 From: "KiaraGrouwstra" <KiaraGrouwstra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/8] lib.options: add `optionToDoc`
-Date: Fri, 01 Jan 2027 14:54:40 +0000
-Message-ID: <553364.rc5117162824@nixpkgs.nixlore.dev>
-In-Reply-To: <553364.rc4585160569@nixpkgs.nixlore.dev>
-References: <553364@nixpkgs.nixlore.dev> <553364.rc4585160569@nixpkgs.nixlore.dev>
+Date: Fri, 01 Jan 2027 14:57:15 +0000
+Message-ID: <553364.rc5117172889@nixpkgs.nixlore.dev>
+In-Reply-To: <553364.rc4580655750@nixpkgs.nixlore.dev>
+References: <553364@nixpkgs.nixlore.dev> <553364.rc4580655750@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553364#discussion_r5117162824
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553364#discussion_r5117172889
 X-GitHub-Login: KiaraGrouwstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20270101145440.PB03mlSxgJ3o6QsTtdtwljlu4Gg4F3FEyESY0ssT8uQ@z>
+Message-ID: <20270101145715.Hao53d97Gi3EGx27jgrTm86G9J4JSRzzFc165F9_Bec@z>
 
 > diff --git a/lib/options.nix b/lib/options.nix
 > @@ -564,66 +575,480 @@ rec {
 > [...]
+> +          referenced = concatMap (r: r.referenced) results;
+> +          defs = foldl' (acc: r: acc // r.defs) { } results;
+> +        };
 > +
-> +    # Inputs
->  
-> -        subOptions =
-> +    `mode` (optional, default `"input"`)
-> +
-> +    : When `"input"`, only options without defaults are marked in `required`.
-> +      When `"output"`, all evaluated options are marked in `required`.
+> +        base =
+> +          if hasInfix "int" name then
+> +            mkLeaf {
+> +              type = "integer";
 
-thanks for documenting it.
-it might be worth a mention in the PR as a limitation as well, but either way, let's mark this thread resolved then.
+thanks, fair enough - split out to #610169 to get those in first then.
