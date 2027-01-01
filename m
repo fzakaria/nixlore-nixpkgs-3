@@ -1,27 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "keenanweaver" <keenanweaver@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ntlmrecon: patch version
-Date: Fri, 01 Jan 2027 13:01:43 +0000
-Message-ID: <610135.c8281568030@nixpkgs.nixlore.dev>
-In-Reply-To: <610135@nixpkgs.nixlore.dev>
-References: <610135@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] intelephense: add updateScript
+Date: Fri, 01 Jan 2027 13:02:20 +0000
+Message-ID: <610127.r6583465117@nixpkgs.nixlore.dev>
+In-Reply-To: <610127@nixpkgs.nixlore.dev>
+References: <610127@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610135#issuecomment-8281568030
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610127#pullrequestreview-6583465117
+X-GitHub-Login: keenanweaver
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 610135`
-Commit: `1c712a7872e04b70b409efafff673138c8d8892f`
-
----
-### `x86_64-linux`
-
-  ✅ 1 package built:
-
-- ntlmrecon
+Reviewed-by: keenanweaver <keenanweaver@users.noreply.github.com>
