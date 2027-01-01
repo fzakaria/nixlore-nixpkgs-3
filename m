@@ -1,30 +1,30 @@
 From: "2kybe3" <kybe@kybe.xyz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/36] jellyfinPlugins.coverartarchive: init at 10
-Date: Fri, 01 Jan 2027 03:26:55 +0000
-Message-ID: <610036.patch.ebf2ca3972bd@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/36] jellyfinPlugins.discogs: init at 3
+Date: Fri, 01 Jan 2027 03:26:56 +0000
+Message-ID: <610036.patch.4bc4f7e8cf23@nixpkgs.nixlore.dev>
 In-Reply-To: <610036@nixpkgs.nixlore.dev>
 References: <610036@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610036/commits/ebf2ca3972bdb926f7a65d4583876ce376ba355e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610036/commits/4bc4f7e8cf2349f28a34418364644dad7a0a7c60
 X-GitHub-Login: kybe236
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../plugins/coverartarchive/deps.json         | 262 ++++++++++++++++++
- .../plugins/coverartarchive/package.nix       |  27 ++
- 2 files changed, 289 insertions(+)
- create mode 100644 pkgs/by-name/je/jellyfin/plugins/coverartarchive/deps.json
- create mode 100644 pkgs/by-name/je/jellyfin/plugins/coverartarchive/package.nix
+ .../je/jellyfin/plugins/discogs/deps.json     | 182 ++++++++++++++++++
+ .../je/jellyfin/plugins/discogs/package.nix   |  27 +++
+ 2 files changed, 209 insertions(+)
+ create mode 100644 pkgs/by-name/je/jellyfin/plugins/discogs/deps.json
+ create mode 100644 pkgs/by-name/je/jellyfin/plugins/discogs/package.nix
 
-diff --git a/pkgs/by-name/je/jellyfin/plugins/coverartarchive/deps.json b/pkgs/by-name/je/jellyfin/plugins/coverartarchive/deps.json
+diff --git a/pkgs/by-name/je/jellyfin/plugins/discogs/deps.json b/pkgs/by-name/je/jellyfin/plugins/discogs/deps.json
 new file mode 100644
-index 000000000000..858e3347e63c
+index 000000000000..e2f7ea9d52ef
 --- /dev/null
-+++ b/pkgs/by-name/je/jellyfin/plugins/coverartarchive/deps.json
-@@ -0,0 +1,262 @@
++++ b/pkgs/by-name/je/jellyfin/plugins/discogs/deps.json
+@@ -0,0 +1,182 @@
 +[
 +  {
 +    "pname": "Diacritics",
@@ -87,21 +87,6 @@ index 000000000000..858e3347e63c
 +    "hash": "sha256-vKJVQfUqXA+sVOmgOLFZ6l4iooDxsSa9p0NNo8veK9g="
 +  },
 +  {
-+    "pname": "MetaBrainz.Common",
-+    "version": "4.1.1",
-+    "hash": "sha256-UV3VDU7g1DgRe8o+0ahJVJu+8XoOFlQ1Fwn0ak2Y1P8="
-+  },
-+  {
-+    "pname": "MetaBrainz.Common.Json",
-+    "version": "7.2.0",
-+    "hash": "sha256-9VKc62JsuuxAoE8TJ6urCO+SGW8v5rhbeW6HyeKaNVg="
-+  },
-+  {
-+    "pname": "MetaBrainz.MusicBrainz.CoverArt",
-+    "version": "7.1.0",
-+    "hash": "sha256-XuRSXY2qUST9XmfgY6j1bJPYNTAX2/IGEmQ3BwQ/t+Q="
-+  },
-+  {
 +    "pname": "Microsoft.EntityFrameworkCore",
 +    "version": "10.0.14",
 +    "hash": "sha256-ISn7Cc7bF8HUlSniBR5cWsJe3nhS4WvSJlvk0WoVZuU="
@@ -138,18 +123,8 @@ index 000000000000..858e3347e63c
 +  },
 +  {
 +    "pname": "Microsoft.Extensions.Configuration",
-+    "version": "10.0.0",
-+    "hash": "sha256-MsLskVPpkCvov5+DWIaALCt1qfRRX4u228eHxvpE0dg="
-+  },
-+  {
-+    "pname": "Microsoft.Extensions.Configuration",
 +    "version": "10.0.14",
 +    "hash": "sha256-sMoVuQeKRc/12LSIz9HHVzXMQCDRPDDbeXM+QkJu9a0="
-+  },
-+  {
-+    "pname": "Microsoft.Extensions.Configuration.Abstractions",
-+    "version": "10.0.0",
-+    "hash": "sha256-GcgrnTAieCV7AVT13zyOjfwwL86e99iiO/MiMOxPGG0="
 +  },
 +  {
 +    "pname": "Microsoft.Extensions.Configuration.Abstractions",
@@ -158,18 +133,8 @@ index 000000000000..858e3347e63c
 +  },
 +  {
 +    "pname": "Microsoft.Extensions.Configuration.Binder",
-+    "version": "10.0.0",
-+    "hash": "sha256-YSiWoA3VQR22k6+bSEAUqeG7UDzZlJfHWDTubUO5V8U="
-+  },
-+  {
-+    "pname": "Microsoft.Extensions.Configuration.Binder",
 +    "version": "10.0.14",
 +    "hash": "sha256-1uCl0r+ku7c/ZPcx7sl44kP4CSc6D9TxUNzu07e0Ma8="
-+  },
-+  {
-+    "pname": "Microsoft.Extensions.DependencyInjection",
-+    "version": "10.0.0",
-+    "hash": "sha256-LYm9hVlo/R9c2aAKHsDYJ5vY9U0+3Jvclme3ou3BtvQ="
 +  },
 +  {
 +    "pname": "Microsoft.Extensions.DependencyInjection",
@@ -178,33 +143,8 @@ index 000000000000..858e3347e63c
 +  },
 +  {
 +    "pname": "Microsoft.Extensions.DependencyInjection.Abstractions",
-+    "version": "10.0.0",
-+    "hash": "sha256-9iodXP39YqgxomnOPOxd/mzbG0JfOSXzFoNU3omT2Ps="
-+  },
-+  {
-+    "pname": "Microsoft.Extensions.DependencyInjection.Abstractions",
 +    "version": "10.0.14",
 +    "hash": "sha256-eaweSAmGYrBSKR5eCCnTf476Zae1RCfsEFQWmVlcrd8="
-+  },
-+  {
-+    "pname": "Microsoft.Extensions.Diagnostics",
-+    "version": "10.0.0",
-+    "hash": "sha256-o7QkCisEcFIh227qBUfWFci2ns4cgEpLqpX7YvHGToQ="
-+  },
-+  {
-+    "pname": "Microsoft.Extensions.Diagnostics.Abstractions",
-+    "version": "10.0.0",
-+    "hash": "sha256-cix7QxQ/g3sj6reXu3jn0cRv2RijzceaLLkchEGTt5E="
-+  },
-+  {
-+    "pname": "Microsoft.Extensions.Http",
-+    "version": "10.0.0",
-+    "hash": "sha256-gnsO9erEi7xLS3QwYukcrzPDpcUgRkNFnGzPARHVjrs="
-+  },
-+  {
-+    "pname": "Microsoft.Extensions.Logging",
-+    "version": "10.0.0",
-+    "hash": "sha256-P+zPAadLL63k/GqK34/qChqQjY9aIRxZfxlB9lqsSrs="
 +  },
 +  {
 +    "pname": "Microsoft.Extensions.Logging",
@@ -213,18 +153,8 @@ index 000000000000..858e3347e63c
 +  },
 +  {
 +    "pname": "Microsoft.Extensions.Logging.Abstractions",
-+    "version": "10.0.0",
-+    "hash": "sha256-BnhgGZc01HwTSxogavq7Ueq4V7iMA3wPnbfRwQ4RhGk="
-+  },
-+  {
-+    "pname": "Microsoft.Extensions.Logging.Abstractions",
 +    "version": "10.0.14",
 +    "hash": "sha256-pKLCc8ewhBGk6tCwvMXhrDwDEsobttL41pxWSNALF+A="
-+  },
-+  {
-+    "pname": "Microsoft.Extensions.Options",
-+    "version": "10.0.0",
-+    "hash": "sha256-j5MOqZSKeUtxxzmZjzZMGy0vELHdvPraqwTQQQNVsYA="
 +  },
 +  {
 +    "pname": "Microsoft.Extensions.Options",
@@ -232,24 +162,9 @@ index 000000000000..858e3347e63c
 +    "hash": "sha256-KpSvWLe9KPlz2mOI4KQoHWjUbvwZLy7ptm4pV2GY6Cs="
 +  },
 +  {
-+    "pname": "Microsoft.Extensions.Options.ConfigurationExtensions",
-+    "version": "10.0.0",
-+    "hash": "sha256-XGAs5DxMvWnmjX8dqRwKY0vsuS40SHvsfJqB1rO4L7k="
-+  },
-+  {
-+    "pname": "Microsoft.Extensions.Primitives",
-+    "version": "10.0.0",
-+    "hash": "sha256-Dup08KcptLjlnpN5t5//+p4n8FUTgRAq4n/w1s6us+I="
-+  },
-+  {
 +    "pname": "Microsoft.Extensions.Primitives",
 +    "version": "10.0.14",
 +    "hash": "sha256-8u1dXFbG/Uzw5CN9oSHnbz0Ukulj83eW1cXi3Gh+7iw="
-+  },
-+  {
-+    "pname": "Microsoft.Win32.SystemEvents",
-+    "version": "10.0.0",
-+    "hash": "sha256-p0rfcBwM6pkVY+G49ujVcHwwFgrEq46FGPpGFOg0H5w="
 +  },
 +  {
 +    "pname": "NEbml",
@@ -278,20 +193,25 @@ index 000000000000..858e3347e63c
 +  },
 +  {
 +    "pname": "StyleCop.Analyzers",
-+    "version": "1.1.118",
-+    "hash": "sha256-CjC1f5z0sP15F6FeXqIDOtZLHqgjmQTzpsIrRkxXREI="
++    "version": "1.2.0-beta.556",
++    "hash": "sha256-97YYQcr5vZxTvi36608eUkA1wb6xllZQ7UcXbjrYIfU="
 +  },
 +  {
-+    "pname": "System.Drawing.Common",
++    "pname": "StyleCop.Analyzers.Unstable",
++    "version": "1.2.0.556",
++    "hash": "sha256-aVop7a9r+X2RsZETgngBm3qQPEIiPBWgHzicGSTEymc="
++  },
++  {
++    "pname": "System.Threading.RateLimiting",
 +    "version": "10.0.0",
-+    "hash": "sha256-ZFneSifHbDj3O+IbwHSSs5YpDEunTeu9Hnz9APZKOA8="
++    "hash": "sha256-SHo4EflvzsaSHPwv73qlvVq1psKVZ4vK4CyU/+wCqig="
 +  }
 +]
-diff --git a/pkgs/by-name/je/jellyfin/plugins/coverartarchive/package.nix b/pkgs/by-name/je/jellyfin/plugins/coverartarchive/package.nix
+diff --git a/pkgs/by-name/je/jellyfin/plugins/discogs/package.nix b/pkgs/by-name/je/jellyfin/plugins/discogs/package.nix
 new file mode 100644
-index 000000000000..d4afa851a301
+index 000000000000..5aed04e7a025
 --- /dev/null
-+++ b/pkgs/by-name/je/jellyfin/plugins/coverartarchive/package.nix
++++ b/pkgs/by-name/je/jellyfin/plugins/discogs/package.nix
 @@ -0,0 +1,27 @@
 +{
 +  fetchFromGitHub,
@@ -299,23 +219,23 @@ index 000000000000..d4afa851a301
 +  mkPlugin,
 +}:
 +mkPlugin (finalAttrs: {
-+  pname = "jellyfin-plugin-coverartarchive";
-+  version = "10";
++  pname = "jellyfin-plugin-discogs";
++  version = "3";
 +
 +  src = fetchFromGitHub {
 +    owner = "jellyfin";
-+    repo = "jellyfin-plugin-coverartarchive";
++    repo = "jellyfin-plugin-discogs";
 +    tag = "v${finalAttrs.version}";
-+    hash = "sha256-o0QNnsMcntvrhbATYaAXfhdTNPUMOQnq3oMIie3Ktb4=";
++    hash = "sha256-HfmIoMENTJ7M+7akpZC4D6QI7EdEds4d5nklDQ24wwI=";
 +  };
 +
-+  projectFile = "Jellyfin.Plugin.CoverArtArchive/Jellyfin.Plugin.CoverArtArchive.csproj";
++  projectFile = "Jellyfin.Plugin.Discogs/Jellyfin.Plugin.Discogs.csproj";
 +  nugetDeps = ./deps.json;
 +
 +  meta = {
-+    description = "Provides album artwork from the MusicBrainz Cover Art Archive";
-+    homepage = "https://github.com/jellyfin/jellyfin-plugin-coverartarchive";
-+    changelog = "https://github.com/jellyfin/jellyfin-plugin-coverartarchive/releases/tag/${finalAttrs.src.tag}";
++    description = "Get music metadata from Discogs";
++    homepage = "https://github.com/jellyfin/jellyfin-plugin-discogs";
++    changelog = "https://github.com/jellyfin/jellyfin-plugin-discogs/releases/tag/${finalAttrs.src.tag}";
 +    license = lib.licenses.gpl3Only;
 +    maintainers = [ lib.maintainers.kybe236 ];
 +  };
