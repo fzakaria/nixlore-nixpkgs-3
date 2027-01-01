@@ -1,18 +1,27 @@
-From: "booxter" <booxter@users.noreply.github.com>
+From: "KiaraGrouwstra" <KiaraGrouwstra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/snapper: clean up hourly by default
-Date: Thu, 31 Dec 2026 18:35:37 +0000
-Message-ID: <609799.c8262409800@nixpkgs.nixlore.dev>
-In-Reply-To: <609799@nixpkgs.nixlore.dev>
-References: <609799@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] lib.options: add `optionToDoc`
+Date: Fri, 01 Jan 2027 14:46:53 +0000
+Message-ID: <553364.rc5117132718@nixpkgs.nixlore.dev>
+In-Reply-To: <553364.rc4585776220@nixpkgs.nixlore.dev>
+References: <553364@nixpkgs.nixlore.dev> <553364.rc4585776220@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609799#issuecomment-8262409800
-X-GitHub-Login: booxter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553364#discussion_r5117132718
+X-GitHub-Login: KiaraGrouwstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261231183537.EtmxUrZ37UuIINszTxdQP8pr-G0jr-9YomeWkw4gWgM@z>
 
-I agree we should align with upstream but not with the rename or the description expansion. It's obvious that when machine is sleeping it won't do work.
+> diff --git a/lib/options.nix b/lib/options.nix
+> @@ -564,66 +575,480 @@ rec {
+> [...]
+> +          type = "object";
+> +          properties = {
+> +            enable = {
+> +              default = false;
+> +              description = "Enable boot";
+> +              readOnly = false;
+> +              type = "boolean";
+> +              x-declarations = [ ];
 
-I suggest we do the 1h change and also add a release note for 27.05 to advertise it.
+sounds fair yeah
