@@ -1,32 +1,19 @@
-From: "Stefan Lendl" <git@stfl.dev>
+From: "mattrobenolt" <mattrobenolt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cups-brother-hl3140cw: fix lpr source URL
-Date: Fri, 01 Jan 2027 21:46:21 +0000
-Message-ID: <610313.patch.2c9b7f2c53d3@nixpkgs.nixlore.dev>
-In-Reply-To: <610313@nixpkgs.nixlore.dev>
-References: <610313@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] maintainers: add mattrobenolt
+Date: Fri, 01 Jan 2027 21:46:22 +0000
+Message-ID: <610283.c8291689213@nixpkgs.nixlore.dev>
+In-Reply-To: <610283@nixpkgs.nixlore.dev>
+References: <610283@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610313/commits/2c9b7f2c53d3402a47e20ec911c5f095cd0bb9e9
-X-GitHub-Login: stfl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610283#issuecomment-8291689213
+X-GitHub-Login: mattrobenolt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Assisted-by: Claude Code (claude-opus-5-6)
----
- pkgs/misc/cups/drivers/hl3140cw/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> Hey there.
+> 
+> It doesn't seem like you're maintaining anything yet. Maintainers in Nixpkgs must maintain at least one package or NixOS module. Please add yourself to the `meta.maintainers` list in the packages you're interested in maintaining.
 
-diff --git a/pkgs/misc/cups/drivers/hl3140cw/default.nix b/pkgs/misc/cups/drivers/hl3140cw/default.nix
-index 13e801d1d480..289cac38b5c3 100644
---- a/pkgs/misc/cups/drivers/hl3140cw/default.nix
-+++ b/pkgs/misc/cups/drivers/hl3140cw/default.nix
-@@ -25,7 +25,7 @@ let
-     hash = "sha256-NAPXVZyqeI5vpg0MkWrq0mh6Za/eOTUxziartVcu6PI=";
-   };
-   lprdeb = fetchurl {
--    url = "https://support.brother.com/g/b/files/dlf/dlf007068/hl3140cwlpr-1.1.2-1.i386.deb";
-+    url = "https://download.brother.com/welcome/dlf007068/hl3140cwlpr-1.1.2-1.i386.deb";
-     hash = "sha256-YB85K1LtcID3G3gBgYI7uPar/QWRFGtFK6HyPiH5+GU=";
-   };
- in
+Sorry, I'm not sure the correct sequence, but I was instructed to add myself here as a prerequisite of https://github.com/NixOS/nixpkgs/pull/610124#issuecomment-8280818035
