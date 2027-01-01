@@ -1,36 +1,31 @@
 From: "2kybe3" <kybe@kybe.xyz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/36] jellyfinPlugins.anilist: init at 15
-Date: Fri, 01 Jan 2027 03:26:50 +0000
-Message-ID: <610036.patch.c50d1ec18dfc@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/36] jellyfinPlugins.anisearch: init at 0-unstable-2026-09-08
+Date: Fri, 01 Jan 2027 03:26:51 +0000
+Message-ID: <610036.patch.eedd37365620@nixpkgs.nixlore.dev>
 In-Reply-To: <610036@nixpkgs.nixlore.dev>
 References: <610036@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610036/commits/c50d1ec18dfcdb62f9ab2b8fdb8519c7c27e03e0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610036/commits/eedd373656201dea616bd5baed657cfdf71a26ee
 X-GitHub-Login: kybe236
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../je/jellyfin/plugins/anilist/deps.json     | 222 ++++++++++++++++++
- .../je/jellyfin/plugins/anilist/package.nix   |  31 +++
- 2 files changed, 253 insertions(+)
- create mode 100644 pkgs/by-name/je/jellyfin/plugins/anilist/deps.json
- create mode 100644 pkgs/by-name/je/jellyfin/plugins/anilist/package.nix
+ .../je/jellyfin/plugins/anisearch/deps.json   | 222 ++++++++++++++++++
+ .../je/jellyfin/plugins/anisearch/package.nix |  28 +++
+ 2 files changed, 250 insertions(+)
+ create mode 100644 pkgs/by-name/je/jellyfin/plugins/anisearch/deps.json
+ create mode 100644 pkgs/by-name/je/jellyfin/plugins/anisearch/package.nix
 
-diff --git a/pkgs/by-name/je/jellyfin/plugins/anilist/deps.json b/pkgs/by-name/je/jellyfin/plugins/anilist/deps.json
+diff --git a/pkgs/by-name/je/jellyfin/plugins/anisearch/deps.json b/pkgs/by-name/je/jellyfin/plugins/anisearch/deps.json
 new file mode 100644
-index 000000000000..d55a82a126d5
+index 000000000000..700adbb3a5f2
 --- /dev/null
-+++ b/pkgs/by-name/je/jellyfin/plugins/anilist/deps.json
++++ b/pkgs/by-name/je/jellyfin/plugins/anisearch/deps.json
 @@ -0,0 +1,222 @@
 +[
-+  {
-+    "pname": "AnitomySharp.NET6",
-+    "version": "0.5.1",
-+    "hash": "sha256-D3DJQNza/7e4SYUGoKLamMzDFlS8pEs/0l4nI7JxU18="
-+  },
 +  {
 +    "pname": "Diacritics",
 +    "version": "4.1.8",
@@ -158,6 +153,11 @@ index 000000000000..d55a82a126d5
 +  },
 +  {
 +    "pname": "Microsoft.Extensions.DependencyInjection",
++    "version": "10.0.0",
++    "hash": "sha256-LYm9hVlo/R9c2aAKHsDYJ5vY9U0+3Jvclme3ou3BtvQ="
++  },
++  {
++    "pname": "Microsoft.Extensions.DependencyInjection",
 +    "version": "10.0.14",
 +    "hash": "sha256-EU4Bk0tjcAnVW009aOsGoi6xtv/75w2wlEJ2OP53LUk="
 +  },
@@ -247,39 +247,36 @@ index 000000000000..d55a82a126d5
 +    "hash": "sha256-1AT4Xym9hn2Awgul9WErwXk2bBPN58P9XfRExrIPItg="
 +  }
 +]
-diff --git a/pkgs/by-name/je/jellyfin/plugins/anilist/package.nix b/pkgs/by-name/je/jellyfin/plugins/anilist/package.nix
+diff --git a/pkgs/by-name/je/jellyfin/plugins/anisearch/package.nix b/pkgs/by-name/je/jellyfin/plugins/anisearch/package.nix
 new file mode 100644
-index 000000000000..2075e50907a6
+index 000000000000..b1ad23be4da1
 --- /dev/null
-+++ b/pkgs/by-name/je/jellyfin/plugins/anilist/package.nix
-@@ -0,0 +1,31 @@
++++ b/pkgs/by-name/je/jellyfin/plugins/anisearch/package.nix
+@@ -0,0 +1,28 @@
 +{
 +  fetchFromGitHub,
 +  lib,
 +  mkPlugin,
 +}:
 +mkPlugin (finalAttrs: {
-+  pname = "jellyfin-plugin-anilist";
-+  version = "15";
++  pname = "jellyfin-plugin-anisearch";
++  version = "0-unstable-2026-09-08";
 +
 +  src = fetchFromGitHub {
 +    owner = "jellyfin";
-+    repo = "jellyfin-plugin-anilist";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-2O8hMLU4hNU7PbryBMF+0eOtNDIGuB3D9Njn4FPHz0s=";
++    repo = "jellyfin-plugin-anisearch";
++    # Revision pinned by jellyfin-meta-plugins to avoid a Nix evaluation warning.
++    rev = "ed36483a00d17fd4ba1d09bc427ece4d0c17395a";
++    hash = "sha256-koYPZ30M1KVXqhhNYwktzklp1bjSL4zdyC06Y/BDrEw=";
 +  };
 +
-+  postPatch = ''
-+    substituteInPlace ${finalAttrs.projectFile} --replace-fail "10.0.11" "10.0.14"
-+  '';
-+
-+  projectFile = "Jellyfin.Plugin.AniList/Jellyfin.Plugin.AniList.csproj";
++  projectFile = "Jellyfin.Plugin.AniSearch/Jellyfin.Plugin.AniSearch.csproj";
 +  nugetDeps = ./deps.json;
 +
 +  meta = {
-+    description = "AniList metadata provider";
-+    homepage = "https://github.com/jellyfin/jellyfin-plugin-anilist";
-+    changelog = "https://github.com/jellyfin/jellyfin-plugin-anilist/releases/tag/${finalAttrs.src.tag}";
++    description = "AniSearch metadata provider";
++    homepage = "https://github.com/jellyfin/jellyfin-plugin-anisearch";
++    changelog = "https://github.com/jellyfin/jellyfin-plugin-anisearch/commit/${finalAttrs.src.rev}";
 +    license = lib.licenses.gpl2Only;
 +    maintainers = [ lib.maintainers.kybe236 ];
 +  };
