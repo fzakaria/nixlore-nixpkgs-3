@@ -1,75 +1,88 @@
 From: "Guy Chronister" <guychronister@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] imagemagickBig: migrate wrapper to by-name, update override in paperless-ngx
-Date: Fri, 01 Jan 2027 17:19:06 +0000
-Message-ID: <610225.patch.a052c571a052@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] imagemagick_light: migrate wrapper to by-name
+Date: Fri, 01 Jan 2027 17:19:07 +0000
+Message-ID: <610225.patch.e10ec014579a@nixpkgs.nixlore.dev>
 In-Reply-To: <610225@nixpkgs.nixlore.dev>
 References: <610225@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610225/commits/a052c571a05266fdf881f440780d989da45a7bb8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610225/commits/e10ec014579af0e540ed78e55594d0ad9afadb1e
 X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/im/imagemagickBig/package.nix | 9 +++++++++
- pkgs/by-name/pa/paperless-ngx/package.nix  | 7 +++++--
- pkgs/top-level/all-packages.nix            | 6 ------
- 3 files changed, 14 insertions(+), 8 deletions(-)
- create mode 100644 pkgs/by-name/im/imagemagickBig/package.nix
+ pkgs/by-name/im/imagemagick_light/package.nix | 29 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               | 25 ----------------
+ 2 files changed, 29 insertions(+), 25 deletions(-)
+ create mode 100644 pkgs/by-name/im/imagemagick_light/package.nix
 
-diff --git a/pkgs/by-name/im/imagemagickBig/package.nix b/pkgs/by-name/im/imagemagickBig/package.nix
+diff --git a/pkgs/by-name/im/imagemagick_light/package.nix b/pkgs/by-name/im/imagemagick_light/package.nix
 new file mode 100644
-index 000000000000..df0316f3ad56
+index 000000000000..797492b27b68
 --- /dev/null
-+++ b/pkgs/by-name/im/imagemagickBig/package.nix
-@@ -0,0 +1,9 @@
++++ b/pkgs/by-name/im/imagemagick_light/package.nix
+@@ -0,0 +1,29 @@
 +{
-+  imagemagick,
 +  lib,
++  imagemagick,
 +}:
++
 +lib.lowPrio (
 +  imagemagick.override {
-+    ghostscriptSupport = true;
++    bzip2Support = false;
++    zlibSupport = false;
++    libX11Support = false;
++    libXtSupport = false;
++    fontconfigSupport = false;
++    freetypeSupport = false;
++    libraqmSupport = false;
++    libjpegSupport = false;
++    djvulibreSupport = false;
++    lcms2Support = false;
++    openexrSupport = false;
++    libjxlSupport = false;
++    libpngSupport = false;
++    liblqr1Support = false;
++    librsvgSupport = false;
++    libtiffSupport = false;
++    libxml2Support = false;
++    openjpegSupport = false;
++    libwebpSupport = false;
++    libheifSupport = false;
 +  }
 +)
-diff --git a/pkgs/by-name/pa/paperless-ngx/package.nix b/pkgs/by-name/pa/paperless-ngx/package.nix
-index 779b73491712..25b6c56eaec6 100644
---- a/pkgs/by-name/pa/paperless-ngx/package.nix
-+++ b/pkgs/by-name/pa/paperless-ngx/package.nix
-@@ -9,7 +9,7 @@
-   gettext,
-   python3Packages,
-   ghostscript_headless,
--  imagemagickBig,
-+  imagemagick,
-   jbig2enc,
-   optipng,
-   pngquant,
-@@ -36,7 +36,10 @@ let
- 
-   path = lib.makeBinPath [
-     ghostscript_headless
--    (imagemagickBig.override { ghostscript = ghostscript_headless; })
-+    (imagemagick.override {
-+      ghostscriptSupport = true;
-+      ghostscript = ghostscript_headless;
-+    })
-     jbig2enc
-     optipng
-     pngquant
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index fb49bc955cd5..a7417a75ee4d 100644
+index a7417a75ee4d..74c3b47eb54d 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -7921,12 +7921,6 @@ with pkgs;
-     }
-   );
+@@ -7896,31 +7896,6 @@ with pkgs;
+     subversionSupport = true;
+   };
  
--  imagemagickBig = lowPrio (
+-  imagemagick_light = lowPrio (
 -    imagemagick.override {
--      ghostscriptSupport = true;
+-      bzip2Support = false;
+-      zlibSupport = false;
+-      libX11Support = false;
+-      libXtSupport = false;
+-      fontconfigSupport = false;
+-      freetypeSupport = false;
+-      libraqmSupport = false;
+-      libjpegSupport = false;
+-      djvulibreSupport = false;
+-      lcms2Support = false;
+-      openexrSupport = false;
+-      libjxlSupport = false;
+-      libpngSupport = false;
+-      liblqr1Support = false;
+-      librsvgSupport = false;
+-      libtiffSupport = false;
+-      libxml2Support = false;
+-      openjpegSupport = false;
+-      libwebpSupport = false;
+-      libheifSupport = false;
 -    }
 -  );
 -
