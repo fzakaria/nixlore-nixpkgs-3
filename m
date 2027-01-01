@@ -1,17 +1,15 @@
-From: "booxter" <booxter@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bash: disable CoreFoundation in bundled gettext on darwin
-Date: Fri, 01 Jan 2027 18:06:55 +0000
-Message-ID: <565511.rc5118111875@nixpkgs.nixlore.dev>
-In-Reply-To: <565511.rc5113680143@nixpkgs.nixlore.dev>
-References: <565511@nixpkgs.nixlore.dev> <565511.rc5113680143@nixpkgs.nixlore.dev>
+Subject: Re: Periodic merge failure reporting
+Date: Fri, 01 Jan 2027 18:07:05 +0000
+Message-ID: <562905.c8287508982@nixpkgs.nixlore.dev>
+In-Reply-To: <562905@nixpkgs.nixlore.dev>
+References: <562905@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565511#discussion_r5118111875
-X-GitHub-Login: booxter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/562905#issuecomment-8287508982
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/shells/bash/5.nix b/pkgs/shells/bash/5.nix
-
-It depends on the locale. The author uses en_FI which is unsupported by macOS. For en_US, it works fine.
+Periodic merge from `master` into [`staging-nixos`](https://github.com/NixOS/nixpkgs/tree/staging-nixos) has [failed](https://github.com/NixOS/nixpkgs/actions/runs/53177769606).
