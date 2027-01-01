@@ -1,41 +1,41 @@
 From: "Piyush Raj" <hello@piyushraj.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] cef-binary: 151.3.16 -> 158.0.7
-Date: Fri, 01 Jan 2027 20:52:38 +0000
-Message-ID: <610285.patch.880a410896d3@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] readest: allow cef-binary newer than its CEF bindings
+Date: Fri, 01 Jan 2027 20:52:39 +0000
+Message-ID: <610285.patch.b457bab6c0f0@nixpkgs.nixlore.dev>
 In-Reply-To: <610285@nixpkgs.nixlore.dev>
 References: <610285@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610285/commits/880a410896d34d7109aff4dd89e267d861fbb864
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610285/commits/b457bab6c0f08e77ff02520c23e49b07c153d038
 X-GitHub-Login: 0x48piraj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ce/cef-binary/package.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+ pkgs/by-name/re/readest/package.nix | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/ce/cef-binary/package.nix b/pkgs/by-name/ce/cef-binary/package.nix
-index 0d8db5c3ffde..6efc6959c703 100644
---- a/pkgs/by-name/ce/cef-binary/package.nix
-+++ b/pkgs/by-name/ce/cef-binary/package.nix
-@@ -29,13 +29,13 @@
-   libx11,
-   libxshmfence,
-   libxcb,
--  version ? "151.3.16",
--  gitRevision ? "be1e15d",
--  chromiumVersion ? "151.0.7922.109",
-+  version ? "158.0.7",
-+  gitRevision ? "8900448",
-+  chromiumVersion ? "158.0.8127.108",
-   buildType ? "Release",
-   srcHashes ? {
--    aarch64-linux = "sha256-gRYcEylZAUvKTOmV1zw9TyiEkv6FZ0vhVT1mLwne57k=";
--    x86_64-linux = "sha256-6usxPmA53kZIVYk9KHxNXrTscSaXjqg8YWS/SiPcAXo=";
-+    aarch64-linux = "sha256-25j/ziLcdtXK3Epco98LhhoXUV1ZfQURLHlmURNS5AU=";
-+    x86_64-linux = "sha256-wwANHEBdCD7MhgeQihwhGh6gacIIoSneMtH99GI4EIU=";
-   },
-   withAngleLibs ? null,
- }:
+diff --git a/pkgs/by-name/re/readest/package.nix b/pkgs/by-name/re/readest/package.nix
+index 1d762bd15355..f5cc5978009d 100644
+--- a/pkgs/by-name/re/readest/package.nix
++++ b/pkgs/by-name/re/readest/package.nix
+@@ -142,14 +142,15 @@ rustPlatform.buildRustPackage (finalAttrs: {
+     # The Tauri hook enters src-tauri, where discovery finds the Turso plugin.
+     export TAURI_FRONTEND_PATH="$PWD"
+ 
+-    # Assert that `cef-dll-sys` and `cef-binary`'s major versions are the same
++    # Older `cef-dll-sys` bindings work with a newer libcef. Refuse bindings
++    # that expect a newer CEF major than `cef-binary` provides
+     cefMajor=$(
+       grep -A1 '^name = "cef-dll-sys"$' "$cargoDepsLockfile" |
+         sed -nE 's/^version = "([0-9]+)\..*/\1/p'
+     )
+ 
+-    if [ "$cefMajor" != "${lib.versions.major cef-binary.version}" ]; then
+-      echo "readest: Cargo.lock wants CEF major '$cefMajor', but cef-binary is ${cef-binary.version}" >&2
++    if [ "$cefMajor" -gt "${lib.versions.major cef-binary.version}" ]; then
++      echo "readest: Cargo.lock wants CEF major '$cefMajor', but cef-binary is only ${cef-binary.version}" >&2
+       exit 1
+     fi
+ 
