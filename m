@@ -11,7 +11,9 @@ X-GitHub-Login: anund
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20270101071536.PUKoJth8wAshOlcQwJfVXvHtiC7lBf8K_cYliWqZjxE@z>
 
 Merge conflict resolved.
 
 cc @NixOS/rocm
+cc @lovesegfault
