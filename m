@@ -1,30 +1,30 @@
 From: "2kybe3" <kybe@kybe.xyz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/36] jellyfinPlugins.chapter-segments: init at 5
-Date: Fri, 01 Jan 2027 03:26:53 +0000
-Message-ID: <610036.patch.2c51f26d907a@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/36] jellyfinPlugins.comicvine: init at 2
+Date: Fri, 01 Jan 2027 03:26:54 +0000
+Message-ID: <610036.patch.38b5d5343920@nixpkgs.nixlore.dev>
 In-Reply-To: <610036@nixpkgs.nixlore.dev>
 References: <610036@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610036/commits/2c51f26d907ad72a690ce187640fc5508a3df8d4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610036/commits/38b5d5343920d7323a339c0685a70960c7b71fcc
 X-GitHub-Login: kybe236
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../plugins/chapter-segments/deps.json        | 177 ++++++++++++++++++
- .../plugins/chapter-segments/package.nix      |  27 +++
- 2 files changed, 204 insertions(+)
- create mode 100644 pkgs/by-name/je/jellyfin/plugins/chapter-segments/deps.json
- create mode 100644 pkgs/by-name/je/jellyfin/plugins/chapter-segments/package.nix
+ .../je/jellyfin/plugins/comicvine/deps.json   | 167 ++++++++++++++++++
+ .../je/jellyfin/plugins/comicvine/package.nix |  27 +++
+ 2 files changed, 194 insertions(+)
+ create mode 100644 pkgs/by-name/je/jellyfin/plugins/comicvine/deps.json
+ create mode 100644 pkgs/by-name/je/jellyfin/plugins/comicvine/package.nix
 
-diff --git a/pkgs/by-name/je/jellyfin/plugins/chapter-segments/deps.json b/pkgs/by-name/je/jellyfin/plugins/chapter-segments/deps.json
+diff --git a/pkgs/by-name/je/jellyfin/plugins/comicvine/deps.json b/pkgs/by-name/je/jellyfin/plugins/comicvine/deps.json
 new file mode 100644
-index 000000000000..d202cf2772c8
+index 000000000000..9a4bf8dcf26c
 --- /dev/null
-+++ b/pkgs/by-name/je/jellyfin/plugins/chapter-segments/deps.json
-@@ -0,0 +1,177 @@
++++ b/pkgs/by-name/je/jellyfin/plugins/comicvine/deps.json
+@@ -0,0 +1,167 @@
 +[
 +  {
 +    "pname": "Diacritics",
@@ -182,16 +182,6 @@ index 000000000000..d202cf2772c8
 +    "hash": "sha256-1AT4Xym9hn2Awgul9WErwXk2bBPN58P9XfRExrIPItg="
 +  },
 +  {
-+    "pname": "SerilogAnalyzer",
-+    "version": "0.15.0",
-+    "hash": "sha256-NG0osFNhuVIHDUOd3ZUpygSd0foH3C2QwECURL9nA00="
-+  },
-+  {
-+    "pname": "SmartAnalyzers.MultithreadingAnalyzer",
-+    "version": "1.1.31",
-+    "hash": "sha256-UOhn4T8f5cql/ix8IHecvP6sHUkw2PmnmEfV0jPRZeI="
-+  },
-+  {
 +    "pname": "StyleCop.Analyzers",
 +    "version": "1.2.0-beta.556",
 +    "hash": "sha256-97YYQcr5vZxTvi36608eUkA1wb6xllZQ7UcXbjrYIfU="
@@ -202,11 +192,11 @@ index 000000000000..d202cf2772c8
 +    "hash": "sha256-aVop7a9r+X2RsZETgngBm3qQPEIiPBWgHzicGSTEymc="
 +  }
 +]
-diff --git a/pkgs/by-name/je/jellyfin/plugins/chapter-segments/package.nix b/pkgs/by-name/je/jellyfin/plugins/chapter-segments/package.nix
+diff --git a/pkgs/by-name/je/jellyfin/plugins/comicvine/package.nix b/pkgs/by-name/je/jellyfin/plugins/comicvine/package.nix
 new file mode 100644
-index 000000000000..aa736436fcdd
+index 000000000000..0192bb9e1fe8
 --- /dev/null
-+++ b/pkgs/by-name/je/jellyfin/plugins/chapter-segments/package.nix
++++ b/pkgs/by-name/je/jellyfin/plugins/comicvine/package.nix
 @@ -0,0 +1,27 @@
 +{
 +  fetchFromGitHub,
@@ -214,24 +204,24 @@ index 000000000000..aa736436fcdd
 +  mkPlugin,
 +}:
 +mkPlugin (finalAttrs: {
-+  pname = "jellyfin-plugin-chapter-segments";
-+  version = "5";
++  pname = "jellyfin-plugin-comicvine";
++  version = "2";
 +
 +  src = fetchFromGitHub {
 +    owner = "jellyfin";
-+    repo = "jellyfin-plugin-chapter-segments";
++    repo = "jellyfin-plugin-comicvine";
 +    tag = "v${finalAttrs.version}";
-+    hash = "sha256-iux1NTc0tCYzN84dru/xHLJ8zOzWOhNq1AbDMwK4ovw=";
++    hash = "sha256-1TZ08ngB/kOmW6l2anzSwxBuAeBFG+La+KEgV1h4JzA=";
 +  };
 +
-+  projectFile = "Jellyfin.Plugin.ChapterSegments/Jellyfin.Plugin.ChapterSegments.csproj";
++  projectFile = "Jellyfin.Plugin.ComicVine/Jellyfin.Plugin.ComicVine.csproj";
 +  nugetDeps = ./deps.json;
 +
 +  meta = {
-+    description = "Create media segments based on chapters";
-+    homepage = "https://github.com/jellyfin/jellyfin-plugin-chapter-segments";
-+    changelog = "https://github.com/jellyfin/jellyfin-plugin-chapter-segments/releases/tag/${finalAttrs.src.tag}";
-+    license = lib.licenses.gpl3Only;
++    description = "Pulls comic metadata and cover images from Comic Vine";
++    homepage = "https://github.com/jellyfin/jellyfin-plugin-comicvine";
++    changelog = "https://github.com/jellyfin/jellyfin-plugin-comicvine/releases/tag/${finalAttrs.src.tag}";
++    license = lib.licenses.mit;
 +    maintainers = [ lib.maintainers.kybe236 ];
 +  };
 +})
