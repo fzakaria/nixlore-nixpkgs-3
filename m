@@ -1,47 +1,54 @@
-From: "qbisicwate" <qbisicwate@gmail.com>
+From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 27/27] basix, ufcx: enable strictDeps and __structuredAttrs
-Date: Tue, 22 Dec 2026 14:24:38 +0000
-Message-ID: <605994.patch.ce4598261ad4@nixpkgs.nixlore.dev>
-In-Reply-To: <605994@nixpkgs.nixlore.dev>
-References: <605994@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] x16: fix build on darwin, unmark broken on aarch64
+Date: Fri, 01 Jan 2027 12:11:43 +0000
+Message-ID: <610126@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605994/commits/ce4598261ad4a6a5d701e67810cec9bbac2403bc
-X-GitHub-Login: qbisi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610126
+X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20270101121143.IqF36nCyApVv4PK0PnTPXQTwDwagLTjB_vv3CS2xkeY@z>
+
+This fixes the build for `isAarch64`, and adds myself as maintainer.
+
+Found out this package needed this fix while packaging the x16 libretro core.
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
- pkgs/by-name/ba/basix/package.nix | 3 +++
- pkgs/by-name/uf/ufcx/package.nix  | 3 +++
- 2 files changed, 6 insertions(+)
-
-diff --git a/pkgs/by-name/ba/basix/package.nix b/pkgs/by-name/ba/basix/package.nix
-index 72bf2c09471f..d9d327a2ee52 100644
---- a/pkgs/by-name/ba/basix/package.nix
-+++ b/pkgs/by-name/ba/basix/package.nix
-@@ -20,6 +20,9 @@ stdenv.mkDerivation (finalAttrs: {
-     hash = "sha256-Fu3XyoUllNIhI1ppgWgtyAk1k3JHYfxYOryjs9Xg6eg=";
-   };
- 
-+  strictDeps = true;
-+  __structuredAttrs = true;
-+
-   nativeBuildInputs = [
-     cmake
-     pkg-config
-diff --git a/pkgs/by-name/uf/ufcx/package.nix b/pkgs/by-name/uf/ufcx/package.nix
-index db7a6295b3fc..325389300fb4 100644
---- a/pkgs/by-name/uf/ufcx/package.nix
-+++ b/pkgs/by-name/uf/ufcx/package.nix
-@@ -17,6 +17,9 @@ stdenv.mkDerivation (finalAttrs: {
-     hash = "sha256-XbDuhOvYySShHUcORQH9RorJ77ZuMZDaMdr4hPrJciI=";
-   };
- 
-+  strictDeps = true;
-+  __structuredAttrs = true;
-+
-   nativeBuildInputs = [
-     cmake
-   ];
+GitHub: https://github.com/NixOS/nixpkgs/pull/610126
+base-commit: fd67a2570395a26120de3c2717ead7173c5d065b
