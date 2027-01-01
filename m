@@ -1,15 +1,15 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] chezmoi: 2.74.2 -> 2.75.0
+Subject: Re: [PATCH 0/1] fasmg: l8vn -> lexx
 Date: Fri, 01 Jan 2027 22:09:23 +0000
-Message-ID: <599742.merged.1798841363@nixpkgs.nixlore.dev>
-In-Reply-To: <599742@nixpkgs.nixlore.dev>
-References: <599742@nixpkgs.nixlore.dev>
+Message-ID: <609564.merged.1798841363@nixpkgs.nixlore.dev>
+In-Reply-To: <609564@nixpkgs.nixlore.dev>
+References: <609564@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599742
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609564
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3898d6c79b4d2fdbf46350a7f6cf7c65ee3ab722.
+Merged into master as b3df6ebb2be61908ebbb42e41b127858da634ec1.
