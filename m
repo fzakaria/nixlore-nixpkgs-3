@@ -1,29 +1,28 @@
-From: "alfarelcynthesis" <alfarelcynthesis@users.noreply.github.com>
+From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.janome: 0.6.0 -> 0.6.1
-Date: Fri, 01 Jan 2027 04:26:34 +0000
-Message-ID: <610045.c8273009357@nixpkgs.nixlore.dev>
-In-Reply-To: <610045@nixpkgs.nixlore.dev>
-References: <610045@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] tyrquake: init at 0-unstable-2026-05-19
+Date: Fri, 01 Jan 2027 04:28:08 +0000
+Message-ID: <524934.rc5114653816@nixpkgs.nixlore.dev>
+In-Reply-To: <524934.patch.06a9e3d745e1@nixpkgs.nixlore.dev>
+References: <524934@nixpkgs.nixlore.dev> <524934.patch.06a9e3d745e1@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610045#issuecomment-8273009357
-X-GitHub-Login: alfarelcynthesis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524934#discussion_r5114653816
+X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/applications/emulators/libretro/cores/tyrquake.nix b/pkgs/applications/emulators/libretro/cores/tyrquake.nix
+> @@ -0,0 +1,24 @@
+> +{
+> +  lib,
+> +  fetchFromGitHub,
+> +  mkLibretroCore,
+> +}:
+> +mkLibretroCore {
+> +  core = "tyrquake";
+> +  version = "0-unstalble-2026-05-19";
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 610045`
-Commit: `1845c5efe2e97e2e1a76541aed3c6c6b8dca7200`
-
----
-### `x86_64-linux`
-
-  ✅ 3 packages built:
-
-- python314Packages.janome
-- python315Packages.janome
-- tauon
+```suggestion
+  version = "0-unstable-2026-05-19";
+```
