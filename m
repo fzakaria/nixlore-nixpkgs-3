@@ -1,15 +1,27 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "KiaraGrouwstra" <KiaraGrouwstra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jellyfin-ffmpeg: remove duplicate patch
-Date: Fri, 01 Jan 2027 13:51:42 +0000
-Message-ID: <610048.c8282468368@nixpkgs.nixlore.dev>
-In-Reply-To: <610048@nixpkgs.nixlore.dev>
-References: <610048@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] lib.options: add `optionToDoc`
+Date: Fri, 01 Jan 2027 13:51:43 +0000
+Message-ID: <553364.rc5116871382@nixpkgs.nixlore.dev>
+In-Reply-To: <553364.rc4585266036@nixpkgs.nixlore.dev>
+References: <553364@nixpkgs.nixlore.dev> <553364.rc4585266036@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610048#issuecomment-8282468368
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553364#discussion_r5116871382
+X-GitHub-Login: KiaraGrouwstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm keeping that change.
+> diff --git a/lib/options.nix b/lib/options.nix
+> @@ -564,66 +575,480 @@ rec {
+> [...]
+> +        referenced = [ desc ];
+> +        defs = { };
+> +      }
+> +    else
+>        let
+> -        name = showOption opt.loc;
+> -        visible = opt.visible or true;
+> -        docOption = {
+
+ok thanks - let's resolve this thread.
