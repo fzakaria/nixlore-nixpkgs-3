@@ -1,32 +1,56 @@
-From: "attilaolah" <attilaolah@users.noreply.github.com>
+From: "leonewt0n" <leonewt0n@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.ultralytics: 8.4.51 -> 8.4.271
-Date: Fri, 01 Jan 2027 01:44:22 +0000
-Message-ID: <609992.c8270393379@nixpkgs.nixlore.dev>
-In-Reply-To: <609992@nixpkgs.nixlore.dev>
-References: <609992@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] flipclock-glass: init at 1.0.1
+Date: Fri, 01 Jan 2027 01:21:51 +0000
+Message-ID: <610014@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609992#issuecomment-8270393379
-X-GitHub-Login: attilaolah
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610014
+X-GitHub-Login: leonewt0n
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20270101012151.WOq-Fy6x1W21BRJVAkRvzSISO5gHA8ySJSspXDqYs6Q@z>
 
-## `nixpkgs-review` result
+https://github.com/leonewt0n/flipclock
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+https://github.com/leonewt0n/flipclock/releases/tag/v1.0.1
 
-Command: `nixpkgs-review pr 609992`
-Commit: `7152ace1e46a39a531888ae5664600f7cc763923`
+Assisted-by: OpenAI Codex (GPT-6)
+
+## Things done
+
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-### `x86_64-linux`
-
-  ❌ 1 package failed to build:
-
-- ultralytics (python314Packages.ultralytics)
-
-  ✅ 2 packages built:
-
-- python314Packages.ultralytics-thop
-- python314Packages.ultralytics-platform
+GitHub: https://github.com/NixOS/nixpkgs/pull/610014
+base-commit: f9907b29f86b96bd87fea844c316c34054dfc962
