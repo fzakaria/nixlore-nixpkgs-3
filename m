@@ -1,53 +1,71 @@
-From: "iedame" <iedame@users.noreply.github.com>
+From: "Rafael Ieda" <git@ieda.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] libretro.tyrquake: init at 0-unstable-2027-01-01
-Date: Fri, 01 Jan 2027 15:05:22 +0000
-Message-ID: <610184@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] libretro.tyrquake: init at 0-unstable-2027-01-01
+Date: Fri, 01 Jan 2027 15:05:23 +0000
+Message-ID: <610184.patch.ebcd3e8b29a8@nixpkgs.nixlore.dev>
+In-Reply-To: <610184@nixpkgs.nixlore.dev>
+References: <610184@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610184
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610184/commits/ebcd3e8b29a8a5af3b86f9f13ab8c52aafcc65d0
 X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-supersedes https://github.com/NixOS/nixpkgs/pull/524934
-
-init [libretro.tyrquake](https://github.com/libretro/tyrquake), Port of TyrQuake to libretro
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+Assisted-by: Claude Code (claude-opus-5-6)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/610184
-base-commit: 108911158a057d87fa7375acfd745a03d0bc51aa
+ .../li/libretroPackages/cores/tyrquake.nix    | 31 +++++++++++++++++++
+ pkgs/by-name/li/libretroPackages/packages.nix |  2 ++
+ 2 files changed, 33 insertions(+)
+ create mode 100644 pkgs/by-name/li/libretroPackages/cores/tyrquake.nix
+
+diff --git a/pkgs/by-name/li/libretroPackages/cores/tyrquake.nix b/pkgs/by-name/li/libretroPackages/cores/tyrquake.nix
+new file mode 100644
+index 000000000000..d0be156d6f79
+--- /dev/null
++++ b/pkgs/by-name/li/libretroPackages/cores/tyrquake.nix
+@@ -0,0 +1,31 @@
++{
++  lib,
++  fetchFromGitHub,
++  mkLibretroCore,
++}:
++mkLibretroCore {
++  core = "tyrquake";
++  version = "0-unstable-2027-01-01";
++
++  src = fetchFromGitHub {
++    owner = "libretro";
++    repo = "tyrquake";
++    rev = "672a6a81e340756276a77a0e5a8ff61c3ad59c27";
++    hash = "sha256-6in1BaBBOHXBeEcFY8Lab9CuwDGLeYdEZd7ag+yeK4Q=";
++  };
++
++  # Fix the black screen with the "gl" video driver of RetroArch, which leaves its shader in use
++  postPatch = ''
++    substituteInPlace common/hw_gl.c \
++      --replace-fail "gl.Viewport(0, 0, gl_w, gl_h);" \
++        "if (gl_mode != GLM_GLSL && gl.UseProgram) gl.UseProgram(0); gl.Viewport(0, 0, gl_w, gl_h);"
++  '';
++
++  makefile = "Makefile";
++
++  meta = {
++    description = "Port of TyrQuake to libretro";
++    homepage = "https://github.com/libretro/tyrquake";
++    license = lib.licenses.gpl2Plus;
++  };
++}
+diff --git a/pkgs/by-name/li/libretroPackages/packages.nix b/pkgs/by-name/li/libretroPackages/packages.nix
+index 5ce86bb90d70..1e5840b22f23 100644
+--- a/pkgs/by-name/li/libretroPackages/packages.nix
++++ b/pkgs/by-name/li/libretroPackages/packages.nix
+@@ -259,6 +259,8 @@ lib.makeScope newScope (self: {
+ 
+   twenty-fortyeight = self.callPackage ./cores/twenty-fortyeight.nix { };
+ 
++  tyrquake = self.callPackage ./cores/tyrquake.nix { };
++
+   uzdoom = self.callPackage ./cores/uzdoom.nix { };
+ 
+   uzem = self.callPackage ./cores/uzem.nix { };
