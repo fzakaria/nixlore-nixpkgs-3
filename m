@@ -1,30 +1,30 @@
 From: "2kybe3" <kybe@kybe.xyz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 21/36] jellyfinPlugins.opds: init at 8
-Date: Fri, 01 Jan 2027 03:27:08 +0000
-Message-ID: <610036.patch.ce61de733183@nixpkgs.nixlore.dev>
+Subject: [PATCH 22/36] jellyfinPlugins.openlibrary: init at 2
+Date: Fri, 01 Jan 2027 03:27:09 +0000
+Message-ID: <610036.patch.0ef63e938ef2@nixpkgs.nixlore.dev>
 In-Reply-To: <610036@nixpkgs.nixlore.dev>
 References: <610036@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610036/commits/ce61de7331839ec11b80546b0a686b68fb8baca3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610036/commits/0ef63e938ef29c216c106e1a10f0eaf372076512
 X-GitHub-Login: kybe236
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../je/jellyfin/plugins/opds/deps.json        | 117 ++++++++++++++++++
- .../je/jellyfin/plugins/opds/package.nix      |  27 ++++
- 2 files changed, 144 insertions(+)
- create mode 100644 pkgs/by-name/je/jellyfin/plugins/opds/deps.json
- create mode 100644 pkgs/by-name/je/jellyfin/plugins/opds/package.nix
+ .../je/jellyfin/plugins/openlibrary/deps.json | 177 ++++++++++++++++++
+ .../jellyfin/plugins/openlibrary/package.nix  |  27 +++
+ 2 files changed, 204 insertions(+)
+ create mode 100644 pkgs/by-name/je/jellyfin/plugins/openlibrary/deps.json
+ create mode 100644 pkgs/by-name/je/jellyfin/plugins/openlibrary/package.nix
 
-diff --git a/pkgs/by-name/je/jellyfin/plugins/opds/deps.json b/pkgs/by-name/je/jellyfin/plugins/opds/deps.json
+diff --git a/pkgs/by-name/je/jellyfin/plugins/openlibrary/deps.json b/pkgs/by-name/je/jellyfin/plugins/openlibrary/deps.json
 new file mode 100644
-index 000000000000..121a0bcbd81b
+index 000000000000..d202cf2772c8
 --- /dev/null
-+++ b/pkgs/by-name/je/jellyfin/plugins/opds/deps.json
-@@ -0,0 +1,117 @@
++++ b/pkgs/by-name/je/jellyfin/plugins/openlibrary/deps.json
+@@ -0,0 +1,177 @@
 +[
 +  {
 +    "pname": "Diacritics",
@@ -107,6 +107,66 @@ index 000000000000..121a0bcbd81b
 +    "hash": "sha256-Ra56SY6M7ANJtS07ND72T4rQRWgEEkIJdD9Oow4YY70="
 +  },
 +  {
++    "pname": "Microsoft.Extensions.Caching.Abstractions",
++    "version": "10.0.14",
++    "hash": "sha256-K+XFw6cOVFHCsHc4r9/c6gKWgu90Zq+EHeZkFVOABEs="
++  },
++  {
++    "pname": "Microsoft.Extensions.Caching.Memory",
++    "version": "10.0.14",
++    "hash": "sha256-MWPEjHpOVA+P4EiLnOBKaflAx9UY90XGVTMQozlO3m8="
++  },
++  {
++    "pname": "Microsoft.Extensions.Caching.Memory",
++    "version": "2.0.0",
++    "hash": "sha256-1fnNvp62KrviVwYlqVl1CbdaZVpCDah9eCZeNDGDbWM="
++  },
++  {
++    "pname": "Microsoft.Extensions.Configuration",
++    "version": "10.0.14",
++    "hash": "sha256-sMoVuQeKRc/12LSIz9HHVzXMQCDRPDDbeXM+QkJu9a0="
++  },
++  {
++    "pname": "Microsoft.Extensions.Configuration.Abstractions",
++    "version": "10.0.14",
++    "hash": "sha256-lsCkICXAFxXnAqGv4i0L0UMEqO8vjmXIy6ZuhellwO0="
++  },
++  {
++    "pname": "Microsoft.Extensions.Configuration.Binder",
++    "version": "10.0.14",
++    "hash": "sha256-1uCl0r+ku7c/ZPcx7sl44kP4CSc6D9TxUNzu07e0Ma8="
++  },
++  {
++    "pname": "Microsoft.Extensions.DependencyInjection",
++    "version": "10.0.14",
++    "hash": "sha256-EU4Bk0tjcAnVW009aOsGoi6xtv/75w2wlEJ2OP53LUk="
++  },
++  {
++    "pname": "Microsoft.Extensions.DependencyInjection.Abstractions",
++    "version": "10.0.14",
++    "hash": "sha256-eaweSAmGYrBSKR5eCCnTf476Zae1RCfsEFQWmVlcrd8="
++  },
++  {
++    "pname": "Microsoft.Extensions.Logging",
++    "version": "10.0.14",
++    "hash": "sha256-/cSTTzhXSCwqHP/UnB0L9ALxCxGwCTOm/GIugbUlJHQ="
++  },
++  {
++    "pname": "Microsoft.Extensions.Logging.Abstractions",
++    "version": "10.0.14",
++    "hash": "sha256-pKLCc8ewhBGk6tCwvMXhrDwDEsobttL41pxWSNALF+A="
++  },
++  {
++    "pname": "Microsoft.Extensions.Options",
++    "version": "10.0.14",
++    "hash": "sha256-KpSvWLe9KPlz2mOI4KQoHWjUbvwZLy7ptm4pV2GY6Cs="
++  },
++  {
++    "pname": "Microsoft.Extensions.Primitives",
++    "version": "10.0.14",
++    "hash": "sha256-8u1dXFbG/Uzw5CN9oSHnbz0Ukulj83eW1cXi3Gh+7iw="
++  },
++  {
 +    "pname": "NEbml",
 +    "version": "1.1.0.5",
 +    "hash": "sha256-MrQLekP6z5y6rfqnCbLefkYv4Fm8di4HqZ/AiYTzBQ4="
@@ -142,11 +202,11 @@ index 000000000000..121a0bcbd81b
 +    "hash": "sha256-aVop7a9r+X2RsZETgngBm3qQPEIiPBWgHzicGSTEymc="
 +  }
 +]
-diff --git a/pkgs/by-name/je/jellyfin/plugins/opds/package.nix b/pkgs/by-name/je/jellyfin/plugins/opds/package.nix
+diff --git a/pkgs/by-name/je/jellyfin/plugins/openlibrary/package.nix b/pkgs/by-name/je/jellyfin/plugins/openlibrary/package.nix
 new file mode 100644
-index 000000000000..ae5b616f41d7
+index 000000000000..7d6811ad1cd4
 --- /dev/null
-+++ b/pkgs/by-name/je/jellyfin/plugins/opds/package.nix
++++ b/pkgs/by-name/je/jellyfin/plugins/openlibrary/package.nix
 @@ -0,0 +1,27 @@
 +{
 +  fetchFromGitHub,
@@ -154,23 +214,23 @@ index 000000000000..ae5b616f41d7
 +  mkPlugin,
 +}:
 +mkPlugin (finalAttrs: {
-+  pname = "jellyfin-plugin-opds";
-+  version = "8";
++  pname = "jellyfin-plugin-openlibrary";
++  version = "2";
 +
 +  src = fetchFromGitHub {
 +    owner = "jellyfin";
-+    repo = "jellyfin-plugin-opds";
++    repo = "jellyfin-plugin-openlibrary";
 +    tag = "v${finalAttrs.version}";
-+    hash = "sha256-clIJEuQNKDbXneKQ+uz0H22zT/JiPYvTZNQc6GDxsec=";
++    hash = "sha256-s99uicLb5x/bayaMJ17Wcg8Csj9cR1O/Cl/Gsvn1GWo=";
 +  };
 +
-+  projectFile = "Jellyfin.Plugin.Opds/Jellyfin.Plugin.Opds.csproj";
++  projectFile = "Jellyfin.Plugin.OpenLibrary/Jellyfin.Plugin.OpenLibrary.csproj";
 +  nugetDeps = ./deps.json;
 +
 +  meta = {
-+    description = "Provides an OPDS feed for book browsing";
-+    homepage = "https://github.com/jellyfin/jellyfin-plugin-opds";
-+    changelog = "https://github.com/jellyfin/jellyfin-plugin-opds/releases/tag/${finalAttrs.src.tag}";
++    description = "Provides book and author metadata from OpenLibrary";
++    homepage = "https://github.com/jellyfin/jellyfin-plugin-openlibrary";
++    changelog = "https://github.com/jellyfin/jellyfin-plugin-openlibrary/releases/tag/${finalAttrs.src.tag}";
 +    license = lib.licenses.gpl3Only;
 +    maintainers = [ lib.maintainers.kybe236 ];
 +  };
