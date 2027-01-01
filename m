@@ -1,55 +1,51 @@
-From: "arduinohatesme" <awmcmillan128@gmail.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vimPlugins.plugman-nvim: init at 0-unstable-2027-01-01
-Date: Fri, 01 Jan 2027 11:42:58 +0000
-Message-ID: <610114.patch.6635b078c285@nixpkgs.nixlore.dev>
-In-Reply-To: <610114@nixpkgs.nixlore.dev>
-References: <610114@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mago: 1.66.3 -> 1.74.1
+Date: Fri, 01 Jan 2027 11:44:06 +0000
+Message-ID: <610103.c8280235687@nixpkgs.nixlore.dev>
+In-Reply-To: <610103@nixpkgs.nixlore.dev>
+References: <610103@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610114/commits/6635b078c2858b296f7bf3252b5fe05661cc0c33
-X-GitHub-Login: arduinohatesme
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610103#issuecomment-8280235687
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/editors/vim/plugins/generated.nix | 13 +++++++++++++
- .../editors/vim/plugins/vim-plugin-names            |  1 +
- 2 files changed, 14 insertions(+)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/applications/editors/vim/plugins/generated.nix b/pkgs/applications/editors/vim/plugins/generated.nix
-index 34d07e0ff301..1c440488d275 100644
---- a/pkgs/applications/editors/vim/plugins/generated.nix
-+++ b/pkgs/applications/editors/vim/plugins/generated.nix
-@@ -15316,6 +15316,19 @@ final: prev: {
-     meta.hydraPlatforms = [ ];
-   };
- 
-+  plugman-nvim = buildVimPlugin {
-+    pname = "plugman.nvim";
-+    version = "0-unstable-2027-01-01";
-+    src = fetchgit {
-+      url = "https://codeberg.org/arduinohatesme/plugman.nvim";
-+      rev = "ed1fea5c1622abc530e715e9e4c1d090d70e74c7";
-+      hash = "sha256-MFK06RlUnaov7OJBQeHieYB4iAqnbtOGNuzdgMOkDxw=";
-+    };
-+    meta.homepage = "https://codeberg.org/arduinohatesme/plugman.nvim";
-+    meta.license = unfree;
-+    meta.hydraPlatforms = [ ];
-+  };
-+
-   poimandres-nvim = buildVimPlugin {
-     pname = "poimandres.nvim";
-     version = "0.6.0-unstable-2024-10-19";
-diff --git a/pkgs/applications/editors/vim/plugins/vim-plugin-names b/pkgs/applications/editors/vim/plugins/vim-plugin-names
-index 72c54b18bea9..15d1c458e67e 100644
---- a/pkgs/applications/editors/vim/plugins/vim-plugin-names
-+++ b/pkgs/applications/editors/vim/plugins/vim-plugin-names
-@@ -1093,6 +1093,7 @@ https://github.com/motus/pig.vim/,,
- https://github.com/weirongxu/plantuml-previewer.vim/,,
- https://github.com/aklt/plantuml-syntax/,,
- https://github.com/goropikari/plantuml.nvim/,,
-+https://codeberg.org/arduinohatesme/plugman.nvim,,
- https://github.com/olivercederborg/poimandres.nvim/,,
- https://github.com/epwalsh/pomo.nvim/,,
- https://github.com/dleonard0/pony-vim-syntax/,,
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 610103`
+Commit: `7a606b2425d893dd5294eaf006e0ec477967fe2a`
+
+---
+### `aarch64-darwin`
+
+  ❌ 1 package failed to build:
+
+- mago
+
+---
+
+mago
+<pre>Caused by:
+  process didn&#x27;t exit successfully: `/nix/var/nix/builds/nix-92889-273796763/source/target/release/build/tikv-jemalloc-sys/cd7ec0e7b87322ca/out/build_script_build` (exit status: 101)
+  --- stdout
+  TARGET=aarch64-apple-darwin
+  HOST=aarch64-apple-darwin
+  NUM_JOBS=2
+  OUT_DIR=&quot;/nix/var/nix/builds/nix-92889-273796763/source/target/aarch64-apple-darwin/release/build/tikv-jemalloc-sys/5be274711c8988f4/out&quot;
+  BUILD_DIR=&quot;/nix/var/nix/builds/nix-92889-273796763/source/target/aarch64-apple-darwin/release/build/tikv-jemalloc-sys/5be274711c8988f4/out/build&quot;
+  SRC_DIR=&quot;/nix/var/nix/builds/nix-92889-273796763/mago-1.74.1-vendor/source-registry-0/tikv-jemalloc-sys-0.7.1+5.3.1-0-g81034ce1f1373e37dc865038e1bc8eeecf559ce8&quot;
+  cargo:rustc-cfg=prefixed
+  cargo:rerun-if-env-changed=AARCH64_APPLE_DARWIN_JEMALLOC_OVERRIDE
+  cargo:rerun-if-env-changed=JEMALLOC_OVERRIDE
+  jemalloc override set
+
+  --- stderr
+
+  thread &#x27;main&#x27; (15621509) panicked at /nix/var/nix/builds/nix-92889-273796763/mago-1.74.1-vendor/source-registry-0/tikv-jemalloc-sys-0.7.1+5.3.1-0-g81034ce1f1373e37dc865038e1bc8eeecf559ce8/build.rs:135:9:
+  Path to `jemalloc` in `JEMALLOC_OVERRIDE=nixpkgs.PTd4/use/system/library/lib/libjemalloc` does not exist
+  note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+warning: build failed, waiting for other jobs to finish...</pre>
