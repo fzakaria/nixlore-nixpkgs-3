@@ -1,30 +1,30 @@
 From: "2kybe3" <kybe@kybe.xyz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/36] jellyfinPlugins.discogs: init at 3
-Date: Fri, 01 Jan 2027 03:26:56 +0000
-Message-ID: <610036.patch.b661cbc26bdf@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/36] jellyfinPlugins.dlna: init at 14
+Date: Fri, 01 Jan 2027 03:26:57 +0000
+Message-ID: <610036.patch.df2ca3dedc9a@nixpkgs.nixlore.dev>
 In-Reply-To: <610036@nixpkgs.nixlore.dev>
 References: <610036@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610036/commits/b661cbc26bdf6e11885ed9bc87db41625f1d67b7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610036/commits/df2ca3dedc9a2de557d39117082afe01f5487681
 X-GitHub-Login: kybe236
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../je/jellyfin/plugins/discogs/deps.json     | 182 ++++++++++++++++++
- .../je/jellyfin/plugins/discogs/package.nix   |  27 +++
- 2 files changed, 209 insertions(+)
- create mode 100644 pkgs/by-name/je/jellyfin/plugins/discogs/deps.json
- create mode 100644 pkgs/by-name/je/jellyfin/plugins/discogs/package.nix
+ .../je/jellyfin/plugins/dlna/deps.json        | 257 ++++++++++++++++++
+ .../je/jellyfin/plugins/dlna/package.nix      |  27 ++
+ 2 files changed, 284 insertions(+)
+ create mode 100644 pkgs/by-name/je/jellyfin/plugins/dlna/deps.json
+ create mode 100644 pkgs/by-name/je/jellyfin/plugins/dlna/package.nix
 
-diff --git a/pkgs/by-name/je/jellyfin/plugins/discogs/deps.json b/pkgs/by-name/je/jellyfin/plugins/discogs/deps.json
+diff --git a/pkgs/by-name/je/jellyfin/plugins/dlna/deps.json b/pkgs/by-name/je/jellyfin/plugins/dlna/deps.json
 new file mode 100644
-index 000000000000..e2f7ea9d52ef
+index 000000000000..e4fe3e9d15c7
 --- /dev/null
-+++ b/pkgs/by-name/je/jellyfin/plugins/discogs/deps.json
-@@ -0,0 +1,182 @@
++++ b/pkgs/by-name/je/jellyfin/plugins/dlna/deps.json
+@@ -0,0 +1,257 @@
 +[
 +  {
 +    "pname": "Diacritics",
@@ -87,6 +87,16 @@ index 000000000000..e2f7ea9d52ef
 +    "hash": "sha256-vKJVQfUqXA+sVOmgOLFZ6l4iooDxsSa9p0NNo8veK9g="
 +  },
 +  {
++    "pname": "Microsoft.AspNetCore.Authorization",
++    "version": "10.0.0",
++    "hash": "sha256-g1MagKFkZF0LttdK5GLdHCXe4d1qOXv57ngz7XnhRrk="
++  },
++  {
++    "pname": "Microsoft.AspNetCore.Metadata",
++    "version": "10.0.0",
++    "hash": "sha256-TxyiXUx8sWdWFWacBTWFaPeMa3z2+Zmc4VK/Qgq0YRw="
++  },
++  {
 +    "pname": "Microsoft.EntityFrameworkCore",
 +    "version": "10.0.14",
 +    "hash": "sha256-ISn7Cc7bF8HUlSniBR5cWsJe3nhS4WvSJlvk0WoVZuU="
@@ -112,6 +122,11 @@ index 000000000000..e2f7ea9d52ef
 +    "hash": "sha256-K+XFw6cOVFHCsHc4r9/c6gKWgu90Zq+EHeZkFVOABEs="
 +  },
 +  {
++    "pname": "Microsoft.Extensions.Caching.Abstractions",
++    "version": "2.0.0",
++    "hash": "sha256-Eg1MES40kzkGW9tZmjaKtbWI00Kbv7fLJQmjrigjxqk="
++  },
++  {
 +    "pname": "Microsoft.Extensions.Caching.Memory",
 +    "version": "10.0.14",
 +    "hash": "sha256-MWPEjHpOVA+P4EiLnOBKaflAx9UY90XGVTMQozlO3m8="
@@ -123,13 +138,28 @@ index 000000000000..e2f7ea9d52ef
 +  },
 +  {
 +    "pname": "Microsoft.Extensions.Configuration",
++    "version": "10.0.0",
++    "hash": "sha256-MsLskVPpkCvov5+DWIaALCt1qfRRX4u228eHxvpE0dg="
++  },
++  {
++    "pname": "Microsoft.Extensions.Configuration",
 +    "version": "10.0.14",
 +    "hash": "sha256-sMoVuQeKRc/12LSIz9HHVzXMQCDRPDDbeXM+QkJu9a0="
 +  },
 +  {
 +    "pname": "Microsoft.Extensions.Configuration.Abstractions",
++    "version": "10.0.0",
++    "hash": "sha256-GcgrnTAieCV7AVT13zyOjfwwL86e99iiO/MiMOxPGG0="
++  },
++  {
++    "pname": "Microsoft.Extensions.Configuration.Abstractions",
 +    "version": "10.0.14",
 +    "hash": "sha256-lsCkICXAFxXnAqGv4i0L0UMEqO8vjmXIy6ZuhellwO0="
++  },
++  {
++    "pname": "Microsoft.Extensions.Configuration.Binder",
++    "version": "10.0.0",
++    "hash": "sha256-YSiWoA3VQR22k6+bSEAUqeG7UDzZlJfHWDTubUO5V8U="
 +  },
 +  {
 +    "pname": "Microsoft.Extensions.Configuration.Binder",
@@ -143,8 +173,28 @@ index 000000000000..e2f7ea9d52ef
 +  },
 +  {
 +    "pname": "Microsoft.Extensions.DependencyInjection.Abstractions",
++    "version": "10.0.0",
++    "hash": "sha256-9iodXP39YqgxomnOPOxd/mzbG0JfOSXzFoNU3omT2Ps="
++  },
++  {
++    "pname": "Microsoft.Extensions.DependencyInjection.Abstractions",
 +    "version": "10.0.14",
 +    "hash": "sha256-eaweSAmGYrBSKR5eCCnTf476Zae1RCfsEFQWmVlcrd8="
++  },
++  {
++    "pname": "Microsoft.Extensions.DependencyInjection.Abstractions",
++    "version": "2.0.0",
++    "hash": "sha256-H1rEnq/veRWvmp8qmUsrQkQIcVlKilUNzmmKsxJ0md8="
++  },
++  {
++    "pname": "Microsoft.Extensions.Diagnostics",
++    "version": "10.0.0",
++    "hash": "sha256-o7QkCisEcFIh227qBUfWFci2ns4cgEpLqpX7YvHGToQ="
++  },
++  {
++    "pname": "Microsoft.Extensions.Diagnostics.Abstractions",
++    "version": "10.0.0",
++    "hash": "sha256-cix7QxQ/g3sj6reXu3jn0cRv2RijzceaLLkchEGTt5E="
 +  },
 +  {
 +    "pname": "Microsoft.Extensions.Logging",
@@ -153,8 +203,18 @@ index 000000000000..e2f7ea9d52ef
 +  },
 +  {
 +    "pname": "Microsoft.Extensions.Logging.Abstractions",
++    "version": "10.0.0",
++    "hash": "sha256-BnhgGZc01HwTSxogavq7Ueq4V7iMA3wPnbfRwQ4RhGk="
++  },
++  {
++    "pname": "Microsoft.Extensions.Logging.Abstractions",
 +    "version": "10.0.14",
 +    "hash": "sha256-pKLCc8ewhBGk6tCwvMXhrDwDEsobttL41pxWSNALF+A="
++  },
++  {
++    "pname": "Microsoft.Extensions.Options",
++    "version": "10.0.0",
++    "hash": "sha256-j5MOqZSKeUtxxzmZjzZMGy0vELHdvPraqwTQQQNVsYA="
 +  },
 +  {
 +    "pname": "Microsoft.Extensions.Options",
@@ -162,9 +222,29 @@ index 000000000000..e2f7ea9d52ef
 +    "hash": "sha256-KpSvWLe9KPlz2mOI4KQoHWjUbvwZLy7ptm4pV2GY6Cs="
 +  },
 +  {
++    "pname": "Microsoft.Extensions.Options",
++    "version": "2.0.0",
++    "hash": "sha256-EMvaXxGzueI8lT97bYJQr0kAj1IK0pjnAcWN82hTnzw="
++  },
++  {
++    "pname": "Microsoft.Extensions.Options.ConfigurationExtensions",
++    "version": "10.0.0",
++    "hash": "sha256-XGAs5DxMvWnmjX8dqRwKY0vsuS40SHvsfJqB1rO4L7k="
++  },
++  {
++    "pname": "Microsoft.Extensions.Primitives",
++    "version": "10.0.0",
++    "hash": "sha256-Dup08KcptLjlnpN5t5//+p4n8FUTgRAq4n/w1s6us+I="
++  },
++  {
 +    "pname": "Microsoft.Extensions.Primitives",
 +    "version": "10.0.14",
 +    "hash": "sha256-8u1dXFbG/Uzw5CN9oSHnbz0Ukulj83eW1cXi3Gh+7iw="
++  },
++  {
++    "pname": "Microsoft.Extensions.Primitives",
++    "version": "2.0.0",
++    "hash": "sha256-q44LtMvyNEKSvgERvA+BrasKapP92Sc91QR4u2TJ9/Y="
 +  },
 +  {
 +    "pname": "NEbml",
@@ -200,18 +280,13 @@ index 000000000000..e2f7ea9d52ef
 +    "pname": "StyleCop.Analyzers.Unstable",
 +    "version": "1.2.0.556",
 +    "hash": "sha256-aVop7a9r+X2RsZETgngBm3qQPEIiPBWgHzicGSTEymc="
-+  },
-+  {
-+    "pname": "System.Threading.RateLimiting",
-+    "version": "10.0.0",
-+    "hash": "sha256-SHo4EflvzsaSHPwv73qlvVq1psKVZ4vK4CyU/+wCqig="
 +  }
 +]
-diff --git a/pkgs/by-name/je/jellyfin/plugins/discogs/package.nix b/pkgs/by-name/je/jellyfin/plugins/discogs/package.nix
+diff --git a/pkgs/by-name/je/jellyfin/plugins/dlna/package.nix b/pkgs/by-name/je/jellyfin/plugins/dlna/package.nix
 new file mode 100644
-index 000000000000..5aed04e7a025
+index 000000000000..edd7e15afac7
 --- /dev/null
-+++ b/pkgs/by-name/je/jellyfin/plugins/discogs/package.nix
++++ b/pkgs/by-name/je/jellyfin/plugins/dlna/package.nix
 @@ -0,0 +1,27 @@
 +{
 +  fetchFromGitHub,
@@ -219,23 +294,23 @@ index 000000000000..5aed04e7a025
 +  mkPlugin,
 +}:
 +mkPlugin (finalAttrs: {
-+  pname = "jellyfin-plugin-discogs";
-+  version = "3";
++  pname = "jellyfin-plugin-dlna";
++  version = "14";
 +
 +  src = fetchFromGitHub {
 +    owner = "jellyfin";
-+    repo = "jellyfin-plugin-discogs";
++    repo = "jellyfin-plugin-dlna";
 +    tag = "v${finalAttrs.version}";
-+    hash = "sha256-HfmIoMENTJ7M+7akpZC4D6QI7EdEds4d5nklDQ24wwI=";
++    hash = "sha256-BooZ4ait/PXub5+CeEdkyytGwVgTF2GSzZNkAbcj4vM=";
 +  };
 +
-+  projectFile = "Jellyfin.Plugin.Discogs/Jellyfin.Plugin.Discogs.csproj";
++  projectFile = "src/Jellyfin.Plugin.Dlna/Jellyfin.Plugin.Dlna.csproj";
 +  nugetDeps = ./deps.json;
 +
 +  meta = {
-+    description = "Get music metadata from Discogs";
-+    homepage = "https://github.com/jellyfin/jellyfin-plugin-discogs";
-+    changelog = "https://github.com/jellyfin/jellyfin-plugin-discogs/releases/tag/${finalAttrs.src.tag}";
++    description = "Adds DLNA capability to Jellyfin";
++    homepage = "https://github.com/jellyfin/jellyfin-plugin-dlna";
++    changelog = "https://github.com/jellyfin/jellyfin-plugin-dlna/releases/tag/${finalAttrs.src.tag}";
 +    license = lib.licenses.gpl3Only;
 +    maintainers = [ lib.maintainers.kybe236 ];
 +  };
