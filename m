@@ -1,40 +1,29 @@
-From: "irduke" <irduke@users.noreply.github.com>
+From: "taranarmo" <taranarmo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] libpisp: fix path to default config
-Date: Fri, 01 Jan 2027 21:48:42 +0000
-Message-ID: <610314@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] vimPlugins.NotebookNavigator-nvim: fix deprecated hydra.nvim hint.border option
+Date: Fri, 01 Jan 2027 22:04:46 +0000
+Message-ID: <610317@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610314
-X-GitHub-Login: irduke
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610317
+X-GitHub-Login: taranarmo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20270101214842.1S3coANRBNoy1rS2aOGGuA6-d4TPmwh7d21aescncSE@z>
+Message-ID: <20270101220446.4oUGRN_wQ4EBLsPGu-9qCG4qhlkYYJ4RmmKmAp6s6Uw@z>
 
-## Description
-Raspberry Pi 5 has an image processor chip and `libcamera` uses `libpisp` to set it up. Currently, it fails to find a default settings file when built with nix.
-```
-BE: Could not find config json file: /nix/store/0326qjiw1g9cyb1zdkp8yk0m2qzwyf42-libpisp-1.7.0/lib/libpisp/backend/backend_default_config.json
-```
-`libpisp` thinks it’s in a build folder because `RUNPATH` is not removed by nix.
+Patch `hint.border` -> `hint.float_opts.border` for `nvimtools/hydra.nvim` compatibility (`vimPlugins.hydra-nvim`), currently is causes warning on each vim start.
 
-https://github.com/raspberrypi/libpisp/blob/v1.7.0/src/libpisp/backend/backend_default_config.cpp#L36-L50
-
-This patch makes `is_installed` return true even with a RUNPATH set. `libpisp` then correctly finds `backend_default_config.json`.
-
-Related: #429288 -  it caused Boost to fail to load without a `RUNPATH`.
-
-## Testing
-
-Tested on a Raspberry Pi 5 with an IMX708 ribbon camera, running NixOS 26.11. The camera now successfully initializes.
+The upstream is inactive, unfortunately:
+- https://github.com/GCBallesteros/NotebookNavigator.nvim/issues/50
+- https://github.com/GCBallesteros/NotebookNavigator.nvim/pull/63
 
 ## Things done
 
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
 - Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
   - [ ] aarch64-darwin
 - Tested, as applicable:
   - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
@@ -63,5 +52,5 @@ Tested on a Raspberry Pi 5 with an IMX708 ribbon camera, running NixOS 26.11. Th
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/610314
-base-commit: 32ff6f4fcfe46b0c106e38681f18b147394f7376
+GitHub: https://github.com/NixOS/nixpkgs/pull/610317
+base-commit: 651cbd1ea1094e0a8f2a46fbf2512c436de01682
