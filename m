@@ -1,60 +1,35 @@
-From: "zozo123" <zozo123@users.noreply.github.com>
+From: "Yossi Eliaz" <zozo123@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] boatfactory: init at 12.4.0
-Date: Fri, 01 Jan 2027 06:49:49 +0000
-Message-ID: <610064@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] maintainers: add zozo123
+Date: Fri, 01 Jan 2027 06:49:50 +0000
+Message-ID: <610064.patch.a89692c835fe@nixpkgs.nixlore.dev>
+In-Reply-To: <610064@nixpkgs.nixlore.dev>
+References: <610064@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610064
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610064/commits/a89692c835fe41b6b443b0e0c66d9fd38d891ed4
 X-GitHub-Login: zozo123
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20270101064949.yS06Hlf6veuIxZhvmthpAQtvl4kBOBPTKCipNc8ZqeE@z>
-
-Adds `boatfactory`, a command-line tool that runs coding tasks in disposable Boat sandboxes.
-
-Upstream: https://github.com/zozo123/boat-factory
-
-boatfactory is written in Blood, and upstream publishes prebuilt binaries for Linux and macOS (x86_64 and aarch64). The package installs those binaries, so `sourceProvenance` is `binaryNativeCode`. Linux binaries are patched with `autoPatchelfHook`.
-
-The first commit adds me to the maintainer list.
-
-Automation disclosure: the package expression and this description were drafted with an AI coding assistant (Grok Bot) and reviewed before submission.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+Message-ID: <20270101064950.1unxk5UE5Fa8jycl4uFzZd6RUjf1-SBUSF3KmuJn1ac@z>
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/610064
-base-commit: 1e83e8e5beccf2eef383524261d1558225a3d083
+ maintainers/maintainer-list.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 1235a65edb5f..2a9d2671ab15 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -34124,6 +34124,11 @@
+     githubId = 32224410;
+     name = "Zoe Roux";
+   };
++  zozo123 = {
++    github = "zozo123";
++    githubId = 553010;
++    name = "Yossi Eliaz";
++  };
+   zowoq = {
+     github = "zowoq";
+     githubId = 59103226;
