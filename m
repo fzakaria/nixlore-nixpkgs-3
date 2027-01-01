@@ -1,33 +1,28 @@
-From: "taranarmo" <taranarmo@users.noreply.github.com>
+From: "mael-queau" <mael-queau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] vimPlugins.NotebookNavigator-nvim: fix deprecated hydra.nvim hint.border option
-Date: Fri, 01 Jan 2027 22:04:46 +0000
-Message-ID: <610317@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/music-assistant: open port for web UI
+Date: Fri, 01 Jan 2027 22:15:52 +0000
+Message-ID: <610318@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610317
-X-GitHub-Login: taranarmo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610318
+X-GitHub-Login: mael-queau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20270101220446.4oUGRN_wQ4EBLsPGu-9qCG4qhlkYYJ4RmmKmAp6s6Uw@z>
 
-Patch `hint.border` -> `hint.float_opts.border` for `nvimtools/hydra.nvim` compatibility (`vimPlugins.hydra-nvim`), currently is causes warning on each vim start.
-
-The upstream is inactive, unfortunately:
-- https://github.com/GCBallesteros/NotebookNavigator.nvim/issues/50
-- https://github.com/GCBallesteros/NotebookNavigator.nvim/pull/63
+The Web UI port seems to be missing from the `openFirewall` property, so I added it where the stream port `8097` is included.
 
 ## Things done
 
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
 - Built on platform:
-  - [ ] x86_64-linux
+  - [x] x86_64-linux
   - [ ] aarch64-linux
   - [ ] aarch64-darwin
 - Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
   - [ ] [Package tests] at `passthru.tests`.
   - [ ] [NixOS tests] in [nixos/tests].
   - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
@@ -52,5 +47,5 @@ The upstream is inactive, unfortunately:
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/610317
-base-commit: 651cbd1ea1094e0a8f2a46fbf2512c436de01682
+GitHub: https://github.com/NixOS/nixpkgs/pull/610318
+base-commit: 00a98051ecb70ca285ac643a6a2f255e9c602740
