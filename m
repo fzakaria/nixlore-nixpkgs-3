@@ -1,18 +1,24 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.fastmcp: disable broken test on Darwin
-Date: Thu, 31 Dec 2026 13:10:32 +0000
-Message-ID: <609804.r6574404990@nixpkgs.nixlore.dev>
-In-Reply-To: <609804@nixpkgs.nixlore.dev>
-References: <609804@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.inkcut: disable pythonMetadataCheckHook
+Date: Fri, 01 Jan 2027 20:21:36 +0000
+Message-ID: <609423.rc5118711754@nixpkgs.nixlore.dev>
+In-Reply-To: <609423.rc5111644296@nixpkgs.nixlore.dev>
+References: <609423@nixpkgs.nixlore.dev> <609423.rc5111644296@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609804#pullrequestreview-6574404990
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609423#discussion_r5118711754
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261231131032.av51abmt4CDDBDvLQxf49rT-4YvaYgDY_DARlVXIrrY@z>
 
-Approved.
+> diff --git a/pkgs/by-name/in/inkcut/package.nix b/pkgs/by-name/in/inkcut/package.nix
+> @@ -56,6 +56,10 @@ python3.pkgs.buildPythonApplication rec {
+>      "inkcut.preview"
+>    ];
+>  
+> +  # Until https://github.com/inkcut/inkcut/issues/461
+> +  # is resolved (likely next post-2.1.8 release)
+> +  dontCheckPythonMetadata = true;
 
-Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>
+In that case use `substituteInPlace` to patch `inkcut/__init__.py`.
