@@ -1,33 +1,31 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "manfredmacx" <manfredmacx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] tuicr: 0.31.0 -> 0.32.0
-Date: Fri, 01 Jan 2027 09:58:04 +0000
-Message-ID: <610098@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] lastshelf: init at 1.5.2
+Date: Fri, 01 Jan 2027 14:14:39 +0000
+Message-ID: <610163@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610098
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610163
+X-GitHub-Login: manfredmacx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20270101095804.3LBNwcvbSwTPLIo6IEESwtLsgu92wrE5ivhznTh8bBg@z>
 
-
-Diff: https://github.com/agavra/tuicr/compare/v0.31.0...v0.32.0
-Changelog: https://github.com/agavra/tuicr/blob/v0.32.0/CHANGELOG.md
-
-cc @Br1ght0ne
+This PR introduces a web application and backend which can search and download from a shadow library using torrents and seeds them. https://thelastshelf.org
+Also offers the ability to download and seed a significant portion of the entire corpus also searchable and filterable at user discretion.
+I used sonnet 5.6 to draft the changes, then after deploying to a nixos server I tested remotely from my phone that I can search for and download an ebook.
+I checked the diff and noted the maintainers version and prereqs are as I would expect
 
 ## Things done
 
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
 - Built on platform:
   - [x] x86_64-linux
   - [x] aarch64-linux
-  - [x] aarch64-darwin
+  - [ ] aarch64-darwin
 - Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
   - [ ] [Package tests] at `passthru.tests`.
   - [ ] [NixOS tests] in [nixos/tests].
   - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
@@ -52,5 +50,5 @@ cc @Br1ght0ne
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/610098
-base-commit: c98d5cd9bbc7360eb1079bb00cb8cfe26cce65db
+GitHub: https://github.com/NixOS/nixpkgs/pull/610163
+base-commit: d7bdf6e5f3a8a7fab59434f347fcaf0f80fbce7f
