@@ -1,62 +1,50 @@
-From: "weriomat" <engel@weriomat.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] buildkite-agent-metrics: add mainProgram, modernize
-Date: Fri, 01 Jan 2027 14:45:50 +0000
-Message-ID: <610177.patch.0e54a7726f20@nixpkgs.nixlore.dev>
-In-Reply-To: <610177@nixpkgs.nixlore.dev>
-References: <610177@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] python3Packages.html5lib: mark inecure
+Date: Fri, 01 Jan 2027 23:55:26 +0000
+Message-ID: <610364@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610177/commits/0e54a7726f2066f898946374bdfad49589d8aa97
-X-GitHub-Login: weriomat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610364
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20270101235526.hgcL2qfP8cLg4k1zOP87IQJsQonM_6JoJGSsV6mf08s@z>
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
- pkgs/by-name/bu/buildkite-agent-metrics/package.nix | 8 +++++++-
- 1 file changed, 7 insertions(+), 1 deletion(-)
-
-diff --git a/pkgs/by-name/bu/buildkite-agent-metrics/package.nix b/pkgs/by-name/bu/buildkite-agent-metrics/package.nix
-index cf7f07a2e3d4..c83806f6c80d 100644
---- a/pkgs/by-name/bu/buildkite-agent-metrics/package.nix
-+++ b/pkgs/by-name/bu/buildkite-agent-metrics/package.nix
-@@ -3,9 +3,11 @@
-   buildGoModule,
-   fetchFromGitHub,
- }:
-+
- buildGoModule (finalAttrs: {
-   pname = "buildkite-agent-metrics";
-   version = "5.13.0";
-+  __structuredAttrs = true;
- 
-   __darwinAllowLocalNetworking = true;
- 
-@@ -17,7 +19,7 @@ buildGoModule (finalAttrs: {
-   src = fetchFromGitHub {
-     owner = "buildkite";
-     repo = "buildkite-agent-metrics";
--    rev = "v${finalAttrs.version}";
-+    tag = "v${finalAttrs.version}";
-     hash = "sha256-mO+exMGQMHZUpwT5IqlDcLdYL+e0Fo+2/arhHFjixZI=";
-   };
- 
-@@ -26,6 +28,8 @@ buildGoModule (finalAttrs: {
-   # This is a Google Cloud Function and is not needed for compiling the binary
-   excludedPackages = [ "./cloud_function" ];
- 
-+  ldflags = [ "-s" ];
-+
-   postInstall = ''
-     mkdir -p $lambda/bin
-     mv $out/bin/lambda $lambda/bin
-@@ -34,7 +38,9 @@ buildGoModule (finalAttrs: {
-   meta = {
-     description = "Command-line tool (and Lambda) for collecting Buildkite agent metrics";
-     homepage = "https://github.com/buildkite/buildkite-agent-metrics";
-+    changelog = "https://github.com/buildkite/buildkite-agent-metrics/releases/tag/${finalAttrs.src.tag}";
-     license = lib.licenses.mit;
-     maintainers = with lib.maintainers; [ cbrxyz ];
-+    mainProgram = "buildkite-agent-metrics";
-   };
- })
+GitHub: https://github.com/NixOS/nixpkgs/pull/610364
+base-commit: 100ce4c88cac22836547dfa7a520ae229b597a6e
