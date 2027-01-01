@@ -1,28 +1,54 @@
-From: "whispersofthedawn" <whispersofthedawn@users.noreply.github.com>
+From: "attilaolah" <attilaolah@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] llvm: enable zstd support
-Date: Thu, 03 Dec 2026 03:51:46 +0000
-Message-ID: <543183.rc4779672506@nixpkgs.nixlore.dev>
-In-Reply-To: <543183.patch.b97274d13827@nixpkgs.nixlore.dev>
-References: <543183@nixpkgs.nixlore.dev> <543183.patch.b97274d13827@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.ultralytics: 8.4.51 -> 8.4.271
+Date: Fri, 01 Jan 2027 00:23:58 +0000
+Message-ID: <609992@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543183#discussion_r4779672506
-X-GitHub-Login: whispersofthedawn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609992
+X-GitHub-Login: attilaolah
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261203035146.HURv_mI79QigJEbZAlzIA_6o3kJAT9yW99AYCMwLMCQ@z>
+Message-ID: <20270101002358.LE4_daQK96vLmYElk1wFO-GwZW_TSw7hQK2ZFJ_gESE@z>
 
-> diff --git a/pkgs/development/compilers/llvm/common/llvm/default.nix b/pkgs/development/compilers/llvm/common/llvm/default.nix
-> @@ -522,6 +524,10 @@ stdenv.mkDerivation (
->          # multiple targets.
->          (lib.cmakeFeature "LLVM_BINUTILS_INCDIR" "${libbfd.plugin-api-header}/include")
->        ]
-> +      ++ optionals (zstd != null) [
-> +        (lib.cmakeFeature "LLVM_ENABLE_ZSTD" "FORCE_ON")
+Diff: https://github.com/ultralytics/ultralytics/compare/v8.4.51...v8.4.271
 
-not a huge deal, but why force it on instead of letting it just use the default value of `ON`? i think you could replicate the same exact behavior you want by just dropping this entire conditional thing and just having an unconditional `(lib.cmakeBool "LLVM_USE_STATIC_ZSTD" stdenv.hostPlatform.isStatic)`. i've read through the upstream cmake, and it should be doing the autodetection and all automatically fwict.
+Changelog: https://github.com/ultralytics/ultralytics/releases/tag/v8.4.271
 
-actually, from what i can tell, you don't need any of this, not even `LLVM_USE_STATIC_ZSTD`. that too should be auto-detected from the cmake targets that `zstd` itself makes available on the platform. it should naturally also work for dependents of llvm, such as lld.
+## Things done
 
-for example, we don't have any special handling for zlib, which uses the same sort of LLVM_ENABLE options: https://github.com/llvm/llvm-project/blob/d98efb6c2e056b9283645d0431c0a5956da9c8c6/llvm/docs/CMake.md?plain=1#L740-L744
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/609992
+base-commit: 6c9308ca7f358c7027d67e1f62bb934d8685567b
