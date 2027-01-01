@@ -1,68 +1,51 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "JonasFranke" <JonasFranke@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.pythonegardia: modernize
-Date: Fri, 01 Jan 2027 12:06:42 +0000
-Message-ID: <610123.patch.bf1416d43551@nixpkgs.nixlore.dev>
-In-Reply-To: <610123@nixpkgs.nixlore.dev>
-References: <610123@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] jinja2-cli: update to v1.1.1
+Date: Fri, 01 Jan 2027 12:06:56 +0000
+Message-ID: <610124@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610123/commits/bf1416d43551e64b703bacac461f688896bcba1b
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610124
+X-GitHub-Login: JonasFranke
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/pythonegardia/default.nix    | 17 ++++++++++-------
- 1 file changed, 10 insertions(+), 7 deletions(-)
+## Things done
+- updated to package to v1.1.1
+- added upstream maintainer @mattrobenolt as a package maintainer
 
-diff --git a/pkgs/development/python-modules/pythonegardia/default.nix b/pkgs/development/python-modules/pythonegardia/default.nix
-index 57ec1268cdc6..6deb11665a87 100644
---- a/pkgs/development/python-modules/pythonegardia/default.nix
-+++ b/pkgs/development/python-modules/pythonegardia/default.nix
-@@ -3,26 +3,29 @@
-   buildPythonPackage,
-   fetchFromGitHub,
-   requests,
-+  setuptools,
- }:
- 
--buildPythonPackage rec {
-+buildPythonPackage (finalAttrs: {
-   pname = "pythonegardia";
-   version = "1.0.52";
--  format = "setuptools";
-+  pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "jeroenterheerdt";
-     repo = "python-egardia";
--    tag = "v${version}";
-+    tag = "v${finalAttrs.version}";
-     hash = "sha256-lQ/7tH74MllwFe2kF5OcYSb4rQd+yJU1W6ztG4Z6Y0U=";
-   };
- 
-   postPatch = ''
-     substituteInPlace setup.py \
--      --replace-fail "version='1.0.51'," "version='${version}',"
-+      --replace-fail "version='1.0.51'," "version='${finalAttrs.version}',"
-   '';
- 
--  propagatedBuildInputs = [ requests ];
-+  build-system = [ setuptools ];
-+
-+  dependencies = [ requests ];
- 
-   # Project has no tests, only two test file for manual interaction
-   doCheck = false;
-@@ -32,8 +35,8 @@ buildPythonPackage rec {
-   meta = {
-     description = "Python interface with Egardia/Woonveilig alarms";
-     homepage = "https://github.com/jeroenterheerdt/python-egardia";
--    changelog = "https://github.com/jeroenterheerdt/python-egardia/releases/tag/v${version}";
-+    changelog = "https://github.com/jeroenterheerdt/python-egardia/releases/tag/${finalAttrs.src.tag}";
-     license = lib.licenses.mit;
-     maintainers = with lib.maintainers; [ fab ];
-   };
--}
-+})
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/610124
+base-commit: faa9f75f61999660bb508151f86dfa8868851d0c
