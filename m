@@ -1,26 +1,34 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "attilaolah" <attilaolah@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] Fix #608320
-Date: Fri, 01 Jan 2027 23:30:40 +0000
-Message-ID: <610352.r6586717614@nixpkgs.nixlore.dev>
-In-Reply-To: <610352@nixpkgs.nixlore.dev>
-References: <610352@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] mcp-atlassian: init at 0.25.2
+Date: Fri, 01 Jan 2027 23:32:03 +0000
+Message-ID: <567590.c8293641552@nixpkgs.nixlore.dev>
+In-Reply-To: <567590@nixpkgs.nixlore.dev>
+References: <567590@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610352#pullrequestreview-6586717614
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567590#issuecomment-8293641552
+X-GitHub-Login: attilaolah
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for contributing to the documentation.
+## `nixpkgs-review` result
 
-Follow the [documentation style guide](https://github.com/NixOS/nixpkgs/blob/master/doc/styleguide.md), especially:
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-- Show, don’t tell. Start with a minimal working example. Explain after the code.
-- Avoid meta-commentary. Don’t write "This section explains how to…".
-- Use present tense, imperative mood, and active voice. For example: "Run the command," not "The user should run the following command."
-- Avoid vague references like "this" when the referent is unclear. Write "This command creates a folder," not "This will create a folder."
-- Be direct. Avoid "should", "might", "typically", and "usually".
-- Cut filler words like "simply", "just", "easily", and "basically". Use "to" instead of "in order to".
+Command: `nixpkgs-review pr 567590`
+Commit: `d31c42be534fd8614991b9eda6060ae1e43a7a1b`
 
-For larger changes, such as adding or removing whole sections, ask the NixOS documentation team for review.
+---
+### `aarch64-darwin`
+
+  ✅ 8 packages built:
+
+- dukpy (python314Packages.dukpy)
+- markdown-to-confluence (python314Packages.markdown-to-confluence)
+- python314Packages.pyobjc-framework-SystemConfiguration
+- python314Packages.pypac
+- python315Packages.dukpy
+- python315Packages.pyobjc-framework-SystemConfiguration
+- python315Packages.pypac
+- mcp-atlassian
