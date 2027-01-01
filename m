@@ -1,22 +1,19 @@
-From: "kybe236" <kybe236@users.noreply.github.com>
+From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] lazygit: add shell completions
-Date: Fri, 01 Jan 2027 23:14:16 +0000
-Message-ID: <610329.c8293315490@nixpkgs.nixlore.dev>
-In-Reply-To: <610329@nixpkgs.nixlore.dev>
-References: <610329@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] prefetch-npm-deps: retry interrupted response body reads
+Date: Fri, 01 Jan 2027 23:16:19 +0000
+Message-ID: <610349.r6586654348@nixpkgs.nixlore.dev>
+In-Reply-To: <610349@nixpkgs.nixlore.dev>
+References: <610349@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610329#issuecomment-8293315490
-X-GitHub-Login: kybe236
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610349#pullrequestreview-6586654348
+X-GitHub-Login: nixpkgs-branch-check
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20270101231416.AF1wImyD-uywUTE2ofq1AIbOI3H8JEX-iOhcqvfLPec@z>
 
-> [@kybe236](https://github.com/kybe236) Could you explain what kind autocompletion of is expected? I tried with `zsh` and couldn't get commands, flags etc. Only files in the current directory (as already in nixpkgs). It's possible that I am not testing properly
+Changes requested.
 
-It should complete command flags. You have to load the Zsh completions first: `fpath+=(./result/share/zsh/site-functions); compinit`.
-
-https://github.com/user-attachments/assets/45466eca-9b68-42bb-a802-37faf30bb896
-
-Unfortunately, completion for the arguments of those flags isn't very good yet.
+The PR's base branch is set to `master`, but this PR causes 7578 rebuilds.
+It is therefore considered a mass rebuild.
+Please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging`).
