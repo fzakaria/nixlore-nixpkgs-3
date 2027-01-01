@@ -1,51 +1,58 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.aiosyncthing: 0.7.1 -> 0.8.0
-Date: Fri, 01 Jan 2027 15:37:55 +0000
-Message-ID: <610195@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.aiosyncthing: 0.7.1 -> 0.8.0
+Date: Fri, 01 Jan 2027 15:37:56 +0000
+Message-ID: <610195.patch.90e60020e3f5@nixpkgs.nixlore.dev>
+In-Reply-To: <610195@nixpkgs.nixlore.dev>
+References: <610195@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610195
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610195/commits/90e60020e3f5602ccc5fbdaca363dd177e2af289
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Changelog: https://github.com/zhulik/aiosyncthing/releases/tag/v0.8.0
-
-## Things done
-
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/610195
-base-commit: 74d0ceecfa35f15626b01c328b9079689b6a53e7
+ .../python-modules/aiosyncthing/default.nix            | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/development/python-modules/aiosyncthing/default.nix b/pkgs/development/python-modules/aiosyncthing/default.nix
+index 742a6ea1c8e1..a5c9870d9817 100644
+--- a/pkgs/development/python-modules/aiosyncthing/default.nix
++++ b/pkgs/development/python-modules/aiosyncthing/default.nix
+@@ -4,29 +4,29 @@
+   aioresponses,
+   buildPythonPackage,
+   deprecated,
+-  fetchFromGitHub,
+   expects,
++  fetchFromGitHub,
++  hatchling,
+   pytest-asyncio,
+   pytest-cov-stub,
+   pytest-mock,
+   pytestCheckHook,
+-  setuptools,
+   yarl,
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "aiosyncthing";
+-  version = "0.7.1";
++  version = "0.8.0";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "zhulik";
+     repo = "aiosyncthing";
+     tag = "v${version}";
+-    hash = "sha256-0jx61zs6yQqAIwSOO1zCUOkoZES+K/POtIGoWzr29bI=";
++    hash = "sha256-K8a8d6Pz3GJlnv5T1hRoctQcPDMaD1ogRKN8o9OwZFQ=";
+   };
+ 
+-  build-system = [ setuptools ];
++  build-system = [ hatchling ];
+ 
+   dependencies = [
+     aiohttp
