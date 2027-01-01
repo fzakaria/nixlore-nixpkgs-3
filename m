@@ -1,15 +1,48 @@
 From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mcp-searxng: 2.15.0 -> 2.16.0
-Date: Fri, 01 Jan 2027 11:28:30 +0000
-Message-ID: <609913.merged.1798802910@nixpkgs.nixlore.dev>
-In-Reply-To: <609913@nixpkgs.nixlore.dev>
-References: <609913@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] typos: 1.53.0 -> 1.54.0
+Date: Fri, 01 Jan 2027 11:28:33 +0000
+Message-ID: <610039.c8279977960@nixpkgs.nixlore.dev>
+In-Reply-To: <610039@nixpkgs.nixlore.dev>
+References: <610039@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609913
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610039#issuecomment-8279977960
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9f800af0d5699070c0211d4bc597f142e28e22f0.
+## :white_check_mark: `nixpkgs-review` result
+
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`f30609a`](https://github.com/Defelo/nixpkgs-review-gha/commit/f30609a21623c2f1c38db22c75e1982bf927f2fd))
+
+Command: `nixpkgs-review pr 610039`
+Commit: [`2b1811be274e111465222f2458164316bb402a66`](https://github.com/NixOS/nixpkgs/commit/2b1811be274e111465222f2458164316bb402a66) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/2b1811be274e111465222f2458164316bb402a66..pull/610039/head))
+Merge: [`471065875cff744ef7edf033f2ec7c8ccbdbdcde`](https://github.com/NixOS/nixpkgs/commit/471065875cff744ef7edf033f2ec7c8ccbdbdcde)
+
+Logs: https://github.com/drupol/nixpkgs-review-gha/actions/runs/53130721467/attempts/1
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- typos
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- typos
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- typos
