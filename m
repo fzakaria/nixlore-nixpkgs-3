@@ -1,56 +1,44 @@
-From: "OlaoluwaM" <OlaoluwaM@users.noreply.github.com>
+From: "Olaoluwa Mustapha" <37044906+OlaoluwaM@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] protonmail-desktop: 1.16.1 -> 1.17.0
-Date: Fri, 01 Jan 2027 03:48:05 +0000
-Message-ID: <610041@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] chore(protonmail-desktop): Update desktop app to v1.17.0
+Date: Fri, 01 Jan 2027 03:48:06 +0000
+Message-ID: <610041.patch.fd4ad9a55206@nixpkgs.nixlore.dev>
+In-Reply-To: <610041@nixpkgs.nixlore.dev>
+References: <610041@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610041
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610041/commits/fd4ad9a552066ebb65e03f8b6a7bafeca9149570
 X-GitHub-Login: OlaoluwaM
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Update protonmail desktop application to v1.17.0. Proton doesn't publish traditional changelogs for this app. All I could find were:
-
-- [Upstream release](https://github.com/ProtonMail/WebClients/commit/896fb959f7ea32ad644fccacf4a74fdd5eaa5fe8)
-- [Upstream entry point change](https://github.com/ProtonMail/WebClients/blob/proton-inbox-desktop@1.17.0/applications/inbox-desktop/package.json#L12)
-
-This is my first time contributing here, so if I've gotten anything wrong, do let me know
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/610041
-base-commit: 5e5dd5b172ad7d68058031e559608963f0d4353c
+ pkgs/by-name/pr/protonmail-desktop/package.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/by-name/pr/protonmail-desktop/package.nix b/pkgs/by-name/pr/protonmail-desktop/package.nix
+index 6b1bfe239da4..f5aaeb0f2b30 100644
+--- a/pkgs/by-name/pr/protonmail-desktop/package.nix
++++ b/pkgs/by-name/pr/protonmail-desktop/package.nix
+@@ -10,9 +10,9 @@
+ }:
+ let
+   mainProgram = "proton-mail";
+-  version = "1.16.1";
+-  linuxHash = "sha256-rM7M2dOMJoTwRXsIKJpKTbXO+GiODQw3G6d+YxI5wZ4=";
+-  darwinHash = "sha256-nmkm1txsbKpUBPtLTpjZShK6MrIgGzPpOO9G+LtAvuk=";
++  version = "1.17.0";
++  linuxHash = "sha256-C2bo4l62bLzl1+iILG7rgpZ2BoGV3285Jd9eTOFSpgc=";
++  darwinHash = "sha256-QtL1Yf6J5aAoCtjCgBnXGPrErIWxk+mfloGrAug4d9o=";
+ in
+ stdenv.mkDerivation {
+   pname = "protonmail-desktop";
+@@ -48,7 +48,7 @@ stdenv.mkDerivation {
+   preInstall = lib.optionalString stdenv.hostPlatform.isLinux ''
+     asar extract usr/lib/proton-mail/resources/app.asar tmp
+     rm usr/lib/proton-mail/resources/app.asar
+-    substituteInPlace tmp/.webpack/main/index.js \
++    substituteInPlace tmp/.webpack/main/index.cjs \
+       --replace-fail "process.resourcesPath" "'$out/share/proton-mail'"
+     asar pack tmp/ usr/lib/proton-mail/resources/app.asar
+     rm -fr tmp
