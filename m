@@ -1,36 +1,51 @@
-From: "Doron Behar" <doron.behar@gmail.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 100/100] nixos/wrappers: add -static-pie only for selected platforms
-Date: Thu, 31 Dec 2026 11:25:58 +0000
-Message-ID: <609787.patch.3464e925dce9@nixpkgs.nixlore.dev>
-In-Reply-To: <609787@nixpkgs.nixlore.dev>
-References: <609787@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.probatio: skip test broken by hypothesis 6.178.0
+Date: Fri, 01 Jan 2027 00:15:24 +0000
+Message-ID: <609987@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609787/commits/3464e925dce94c974cc506bfcb7caf88c6ad57bd
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609987
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fix https://github.com/NixOS/nixpkgs/issues/606625
----
- nixos/modules/security/wrappers/wrapper.nix | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+see https://github.com/NixOS/nixpkgs/pull/608223#issuecomment-8267661569
 
-diff --git a/nixos/modules/security/wrappers/wrapper.nix b/nixos/modules/security/wrappers/wrapper.nix
-index ae949ba859f7..6361715db554 100644
---- a/nixos/modules/security/wrappers/wrapper.nix
-+++ b/nixos/modules/security/wrappers/wrapper.nix
-@@ -35,8 +35,10 @@ stdenv.mkDerivation {
-   installPhase =
-     # Until something like https://github.com/NixOS/nixpkgs/pull/515233 is
-     # done, hack in static-pie for ASLR. -static is typically appended to in
--    # makeStaticBinaries adapter, so override it entirely.
--    lib.optionalString (stdenv.hostPlatform.isStatic) ''
-+    # makeStaticBinaries adapter, so override it entirely. `-static-pie` is
-+    # enabled only for systems we are sure support PIEs. armv7l for sure
-+    # doesn't support.
-+    lib.optionalString (with stdenv.hostPlatform; isStatic && (isAarch64 || isx86)) ''
-       export NIX_CFLAGS_LINK="-static-pie"
-     ''
-     + ''
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/609987
+base-commit: 6350d36700c2cc04ff8f322247ebb1d4400b549d
