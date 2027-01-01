@@ -1,34 +1,37 @@
-From: "mael-queau" <github.defendant847@passmail.com>
+From: "jamesbrink" <jamesbrink@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/music-assistant: open port for web UI
-Date: Fri, 01 Jan 2027 22:54:23 +0000
-Message-ID: <610342.patch.a4fca45545ff@nixpkgs.nixlore.dev>
-In-Reply-To: <610342@nixpkgs.nixlore.dev>
-References: <610342@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] mcp-nixos: 3.0.2 -> 3.2.5
+Date: Fri, 01 Jan 2027 22:54:26 +0000
+Message-ID: <610343@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610342/commits/a4fca45545ff5533971c22900a6ac0d3eff556e8
-X-GitHub-Login: mael-queau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610343
+X-GitHub-Login: jamesbrink
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/audio/music-assistant.nix | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+Updates `mcp-nixos` from `3.0.2` to `3.2.5` now that FastMCP 4 (`#563493`) has merged, and adds `@Malix-Labs` (`lib.maintainers.malix`) as a co-maintainer (per his request — cc @Malix-Labs to confirm).
 
-diff --git a/nixos/modules/services/audio/music-assistant.nix b/nixos/modules/services/audio/music-assistant.nix
-index 4f5c4fb6bb4e..6b6286eea258 100644
---- a/nixos/modules/services/audio/music-assistant.nix
-+++ b/nixos/modules/services/audio/music-assistant.nix
-@@ -120,7 +120,10 @@ in
- 
-     networking.firewall = lib.mkIf cfg.openFirewall {
-       allowedTCPPorts =
--        lib.optional cfg.enable 8097 # Music Assistant stream port
-+        lib.optional cfg.enable [
-+          8095 # Music Assistant Web UI port
-+          8097 # Music Assistant stream port
-+        ]
-         # https://github.com/music-assistant/server/blob/dev/music_assistant/providers/airplay/pairing.py#L191
-         ++ lib.optionals (lib.elem "airplay" cfg.providers) [
-           5000 # AirPlay 1/RAOP
+Supersedes #602602 (thanks @ciferkey for kicking off the update!).
+
+### Highlights (3.0.2 -> 3.2.5)
+- Changelog: https://github.com/utensils/mcp-nixos/compare/v3.0.2...v3.2.5
+- Migrates to FastMCP 4.x / MCP SDK 2.x (compatible with `fastmcp 4.1.8` on `master`, with bundled SEP-2640 Agent Skills activating automatically once `fastmcp >= 4.2`).
+- Adds shared stateless HTTP session with retries, `<rendered-html>` plain-text decoding, trailing-dot browse support, and `unavailable` reporting for failed stats counts.
+- Sets `__darwinAllowLocalNetworking = true` so the localhost HTTP tests in `tests/test_http.py` pass in the macOS build sandbox.
+
+## Things done
+
+- [x] Built on platform:
+  - [x] `x86_64-linux` (`nix-build -A mcp-nixos`: 516 passed, 3 skipped on `fastmcp 4.1.8`)
+  - [ ] `aarch64-linux`
+  - [ ] `aarch64-darwin`
+- [x] Tested, as applicable:
+  - [x] Basic functionality of all binary files (`mcp-nixos` starts cleanly on `FastMCP 4.1.8`, `v3.2.5`).
+  - [x] Verified formatting with `nixfmt --check`.
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md) and [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md).
+- [x] Follows the [automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy) (AI-assisted).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/610343
+base-commit: fc8db3a4cce4df80620fa6933a93c777dfff63ad
