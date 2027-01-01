@@ -1,47 +1,30 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] bambuddy: 1.4.0 -> 1.4.1
-Date: Fri, 01 Jan 2027 08:07:27 +0000
-Message-ID: <610078.patch.f28f015a9120@nixpkgs.nixlore.dev>
-In-Reply-To: <610078@nixpkgs.nixlore.dev>
-References: <610078@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.11] sogo: 5.12.14 -> 5.12.15
+Date: Fri, 01 Jan 2027 08:07:36 +0000
+Message-ID: <609728.c8276648738@nixpkgs.nixlore.dev>
+In-Reply-To: <609728@nixpkgs.nixlore.dev>
+References: <609728@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610078/commits/f28f015a91205fde21f7f2ce7c71b7b5f3551368
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609728#issuecomment-8276648738
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ba/bambuddy/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+@jceb wants to merge this PR.
 
-diff --git a/pkgs/by-name/ba/bambuddy/package.nix b/pkgs/by-name/ba/bambuddy/package.nix
-index 4928b3917074..9a97e13cca33 100644
---- a/pkgs/by-name/ba/bambuddy/package.nix
-+++ b/pkgs/by-name/ba/bambuddy/package.nix
-@@ -56,13 +56,13 @@ let
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "bambuddy";
--  version = "1.4.0";
-+  version = "1.4.1";
- 
-   src = fetchFromGitHub {
-     owner = "maziggy";
-     repo = "bambuddy";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-sk46AlvpnQDAR7QAMXeERr5T16JIXblSPK4DsNRHPUs=";
-+    hash = "sha256-TKWUUCWB9xyLIS4j0Ky0AeyyO8POScMmX+dIA9YM0x0=";
-   };
- 
-   strictDeps = true;
-@@ -75,7 +75,7 @@ stdenv.mkDerivation (finalAttrs: {
-     inherit (finalAttrs) version src;
- 
-     sourceRoot = "${finalAttrs.src.name}/frontend";
--    npmDepsHash = "sha256-+axLBxcAx1mNzk6yN60SFyGEJR+VdFyXI7qWLRImojw=";
-+    npmDepsHash = "sha256-+8Vtk8erOPzmKPqyyC5zjx1HS4O6drvZsjwZ5OK+qIU=";
- 
-     preBuild = "chmod -R u+w ../static";
- 
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
+  - :white_check_mark: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
+  - :white_large_square: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: jceb is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
+- :white_check_mark: jceb is a maintainer of all touched packages on the release-26.11 branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/release-26.11) for merge (#306934)
