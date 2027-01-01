@@ -1,66 +1,44 @@
-From: "MrAbhi19" <214151262+MrAbhi19@users.noreply.github.com>
+From: "Holiu618" <Holiu618@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gdsfill: init at 0.1.12
-Date: Fri, 01 Jan 2027 06:34:37 +0000
-Message-ID: <610062.patch.39b6c2b4cefd@nixpkgs.nixlore.dev>
-In-Reply-To: <610062@nixpkgs.nixlore.dev>
-References: <610062@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nedit: 5.8 -> 5.8.1, adopt
+Date: Fri, 01 Jan 2027 06:54:46 +0000
+Message-ID: <610063.c8275351583@nixpkgs.nixlore.dev>
+In-Reply-To: <610063@nixpkgs.nixlore.dev>
+References: <610063@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610062/commits/39b6c2b4cefdd34fe06658896038cfbf4cc0fc2e
-X-GitHub-Login: MrAbhi19
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610063#issuecomment-8275351583
+X-GitHub-Login: Holiu618
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/gd/gdsfill/package.nix | 41 +++++++++++++++++++++++++++++
- 1 file changed, 41 insertions(+)
- create mode 100644 pkgs/by-name/gd/gdsfill/package.nix
+## :white_check_mark: `nixpkgs-review` result for [#610063](https://github.com/NixOS/nixpkgs/pull/610063)
 
-diff --git a/pkgs/by-name/gd/gdsfill/package.nix b/pkgs/by-name/gd/gdsfill/package.nix
-new file mode 100644
-index 000000000000..5b521ef6f882
---- /dev/null
-+++ b/pkgs/by-name/gd/gdsfill/package.nix
-@@ -0,0 +1,41 @@
-+{
-+  lib,
-+  fetchFromGitHub,
-+  rustPlatform,
-+  cmake,
-+  nix-update-script,
-+}:
-+
-+rustPlatform.buildRustPackage (finalAttrs: {
-+  pname = "gdsfill";
-+  version = "0.1.12";
-+
-+  src = fetchFromGitHub {
-+    owner = "aesc-silicon";
-+    repo = "gdsfill";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-Fx5gV/FWHRRT9JwjLFNT/TCsIxlA1hcuH7CXtIuxalg=";
-+  };
-+
-+  cargoHash = "sha256-okJeiIUvXduqep7ldYmLx/mDqZZtxZf4xasQ4vk5MnI=";
-+
-+  strictDeps = true;
-+  __structuredAttrs = true;
-+
-+  nativeBuildInputs = [
-+    cmake
-+  ];
-+
-+  passthru.updateScript = nix-update-script { };
-+
-+  meta = {
-+    description = "Open-source dummy metal fill for GDSII layouts";
-+    homepage = "https://github.com/aesc-silicon/gdsfill";
-+    changelog = "https://github.com/aesc-silicon/gdsfill/releases/tag/v${finalAttrs.version}";
-+    license = lib.licenses.agpl3Plus;
-+    maintainers = [
-+      lib.maintainers.MrAbhi19
-+    ];
-+    mainProgram = "gdsfill";
-+  };
-+})
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`b0cc51e`](https://github.com/Defelo/nixpkgs-review-gha/commit/b0cc51ee0f6c9184a573102f314ccaf77a8321a6))
+
+Command: `nixpkgs-review pr 610063`
+Commit: [`2508fb1fb936521ffc520146590b58052c2023ca`](https://github.com/NixOS/nixpkgs/commit/2508fb1fb936521ffc520146590b58052c2023ca) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/2508fb1fb936521ffc520146590b58052c2023ca..pull/610063/head))
+Merge: [`3046e59d798a7f010c6727f59b541829d05e5136`](https://github.com/NixOS/nixpkgs/commit/3046e59d798a7f010c6727f59b541829d05e5136)
+
+Logs: https://github.com/Holiu618/nixpkgs-review-gha/actions/runs/53102810827/attempts/1
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- nedit
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- nedit
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- nedit
