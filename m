@@ -1,27 +1,40 @@
-From: "iedame" <iedame@users.noreply.github.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libretro.rpcs3: init at 0-unstable-2026-12-29
-Date: Fri, 01 Jan 2027 01:23:08 +0000
-Message-ID: <609981.rc5113987169@nixpkgs.nixlore.dev>
-In-Reply-To: <609981.rc5113608139@nixpkgs.nixlore.dev>
-References: <609981@nixpkgs.nixlore.dev> <609981.rc5113608139@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.11] freifunk-meshviewer: 14.0.0 -> 14.1.0
+Date: Fri, 01 Jan 2027 01:24:22 +0000
+Message-ID: <609963.c8270038043@nixpkgs.nixlore.dev>
+In-Reply-To: <609963@nixpkgs.nixlore.dev>
+References: <609963@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609981#discussion_r5113987169
-X-GitHub-Login: iedame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609963#issuecomment-8270038043
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/li/libretroPackages/cores/rpcs3.nix b/pkgs/by-name/li/libretroPackages/cores/rpcs3.nix
-> @@ -0,0 +1,134 @@
-> [...]
-> +
-> +  src = fetchFromGitHub {
-> +    owner = "WizzardSK";
-> +    repo = "rpcs3-libretro";
-> +    rev = "000469e3012540054b521398182ad34d1e0bbcf7";
-> +    postCheckout = ''
-> +      cd $out/3rdparty
-> +      git submodule update --init --depth 1 \
+## :white_check_mark: `nixpkgs-review` result
 
-Yes, it would download all 19 submodules, including the whole LLVM source, and we only need 6 of them. We use the nixpkgs versions for the others. The `rpcs3` package does the same.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`f30609a`](https://github.com/Defelo/nixpkgs-review-gha/commit/f30609a21623c2f1c38db22c75e1982bf927f2fd))
+
+Command: `nixpkgs-review pr 609963`
+Commit: [`6c06f916780947aa859a2b3c2a077189c736686f`](https://github.com/NixOS/nixpkgs/commit/6c06f916780947aa859a2b3c2a077189c736686f) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/6c06f916780947aa859a2b3c2a077189c736686f..pull/609963/head))
+Merge: [`03292e200d15c34c975710afd9d94c6bbd39b0fc`](https://github.com/NixOS/nixpkgs/commit/03292e200d15c34c975710afd9d94c6bbd39b0fc)
+
+Triggered by @delafthi (50531499)
+Logs: https://github.com/delafthi/nixpkgs-review-gha/actions/runs/53067872833/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: 1 package built:
+
+- freifunk-meshviewer
+
+---
+### `aarch64-linux`
+:white_check_mark: 1 package built:
+
+- freifunk-meshviewer
+
+---
+### `aarch64-darwin`
+:white_check_mark: *No rebuilds*
