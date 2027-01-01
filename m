@@ -1,30 +1,30 @@
 From: "2kybe3" <kybe@kybe.xyz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 19/36] jellyfinPlugins.lrclib: init at 5
-Date: Fri, 01 Jan 2027 03:27:06 +0000
-Message-ID: <610036.patch.bfe3bf08fafc@nixpkgs.nixlore.dev>
+Subject: [PATCH 20/36] jellyfinPlugins.nextpvr: init at 15
+Date: Fri, 01 Jan 2027 03:27:07 +0000
+Message-ID: <610036.patch.e62e0b87cdeb@nixpkgs.nixlore.dev>
 In-Reply-To: <610036@nixpkgs.nixlore.dev>
 References: <610036@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610036/commits/bfe3bf08fafcfa4172402a1041049d314de0c89f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610036/commits/e62e0b87cdeb2fabff21fe799e985f9fedc78c5a
 X-GitHub-Login: kybe236
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../je/jellyfin/plugins/lrclib/deps.json      | 242 ++++++++++++++++++
- .../je/jellyfin/plugins/lrclib/package.nix    |  27 ++
- 2 files changed, 269 insertions(+)
- create mode 100644 pkgs/by-name/je/jellyfin/plugins/lrclib/deps.json
- create mode 100644 pkgs/by-name/je/jellyfin/plugins/lrclib/package.nix
+ .../je/jellyfin/plugins/nextpvr/deps.json     | 262 ++++++++++++++++++
+ .../je/jellyfin/plugins/nextpvr/package.nix   |  27 ++
+ 2 files changed, 289 insertions(+)
+ create mode 100644 pkgs/by-name/je/jellyfin/plugins/nextpvr/deps.json
+ create mode 100644 pkgs/by-name/je/jellyfin/plugins/nextpvr/package.nix
 
-diff --git a/pkgs/by-name/je/jellyfin/plugins/lrclib/deps.json b/pkgs/by-name/je/jellyfin/plugins/lrclib/deps.json
+diff --git a/pkgs/by-name/je/jellyfin/plugins/nextpvr/deps.json b/pkgs/by-name/je/jellyfin/plugins/nextpvr/deps.json
 new file mode 100644
-index 000000000000..2a8a6fd7f05a
+index 000000000000..9df2734ea635
 --- /dev/null
-+++ b/pkgs/by-name/je/jellyfin/plugins/lrclib/deps.json
-@@ -0,0 +1,242 @@
++++ b/pkgs/by-name/je/jellyfin/plugins/nextpvr/deps.json
+@@ -0,0 +1,262 @@
 +[
 +  {
 +    "pname": "Diacritics",
@@ -112,6 +112,11 @@ index 000000000000..2a8a6fd7f05a
 +    "hash": "sha256-K+XFw6cOVFHCsHc4r9/c6gKWgu90Zq+EHeZkFVOABEs="
 +  },
 +  {
++    "pname": "Microsoft.Extensions.Caching.Abstractions",
++    "version": "2.0.0",
++    "hash": "sha256-Eg1MES40kzkGW9tZmjaKtbWI00Kbv7fLJQmjrigjxqk="
++  },
++  {
 +    "pname": "Microsoft.Extensions.Caching.Memory",
 +    "version": "10.0.14",
 +    "hash": "sha256-MWPEjHpOVA+P4EiLnOBKaflAx9UY90XGVTMQozlO3m8="
@@ -123,8 +128,8 @@ index 000000000000..2a8a6fd7f05a
 +  },
 +  {
 +    "pname": "Microsoft.Extensions.Configuration",
-+    "version": "10.0.0",
-+    "hash": "sha256-MsLskVPpkCvov5+DWIaALCt1qfRRX4u228eHxvpE0dg="
++    "version": "10.0.12",
++    "hash": "sha256-0G3p03buPSiw/sZFs5aZOj63sE+8HvcJFlSgjZ4ecss="
 +  },
 +  {
 +    "pname": "Microsoft.Extensions.Configuration",
@@ -133,8 +138,8 @@ index 000000000000..2a8a6fd7f05a
 +  },
 +  {
 +    "pname": "Microsoft.Extensions.Configuration.Abstractions",
-+    "version": "10.0.0",
-+    "hash": "sha256-GcgrnTAieCV7AVT13zyOjfwwL86e99iiO/MiMOxPGG0="
++    "version": "10.0.12",
++    "hash": "sha256-9zl98oXLKjTIimkpcQwLjthJEzguKucI9zQGC8CRzlE="
 +  },
 +  {
 +    "pname": "Microsoft.Extensions.Configuration.Abstractions",
@@ -143,8 +148,8 @@ index 000000000000..2a8a6fd7f05a
 +  },
 +  {
 +    "pname": "Microsoft.Extensions.Configuration.Binder",
-+    "version": "10.0.0",
-+    "hash": "sha256-YSiWoA3VQR22k6+bSEAUqeG7UDzZlJfHWDTubUO5V8U="
++    "version": "10.0.12",
++    "hash": "sha256-/iZ7EyG34YMYPtMEIHG8r1460kSoPh0n+wVQcTZ+ukg="
 +  },
 +  {
 +    "pname": "Microsoft.Extensions.Configuration.Binder",
@@ -153,8 +158,8 @@ index 000000000000..2a8a6fd7f05a
 +  },
 +  {
 +    "pname": "Microsoft.Extensions.DependencyInjection",
-+    "version": "10.0.0",
-+    "hash": "sha256-LYm9hVlo/R9c2aAKHsDYJ5vY9U0+3Jvclme3ou3BtvQ="
++    "version": "10.0.12",
++    "hash": "sha256-uXnGMBkfbEi1SMrYZtgiSg7Q5ue+CrqH9FS1dZe2N3k="
 +  },
 +  {
 +    "pname": "Microsoft.Extensions.DependencyInjection",
@@ -163,8 +168,8 @@ index 000000000000..2a8a6fd7f05a
 +  },
 +  {
 +    "pname": "Microsoft.Extensions.DependencyInjection.Abstractions",
-+    "version": "10.0.0",
-+    "hash": "sha256-9iodXP39YqgxomnOPOxd/mzbG0JfOSXzFoNU3omT2Ps="
++    "version": "10.0.12",
++    "hash": "sha256-RmT6sKxLVriTUzP1nunngByKuW3nxXyztuuBkqWmHFU="
 +  },
 +  {
 +    "pname": "Microsoft.Extensions.DependencyInjection.Abstractions",
@@ -172,24 +177,29 @@ index 000000000000..2a8a6fd7f05a
 +    "hash": "sha256-eaweSAmGYrBSKR5eCCnTf476Zae1RCfsEFQWmVlcrd8="
 +  },
 +  {
++    "pname": "Microsoft.Extensions.DependencyInjection.Abstractions",
++    "version": "2.0.0",
++    "hash": "sha256-H1rEnq/veRWvmp8qmUsrQkQIcVlKilUNzmmKsxJ0md8="
++  },
++  {
 +    "pname": "Microsoft.Extensions.Diagnostics",
-+    "version": "10.0.0",
-+    "hash": "sha256-o7QkCisEcFIh227qBUfWFci2ns4cgEpLqpX7YvHGToQ="
++    "version": "10.0.12",
++    "hash": "sha256-btuSRqd5BqC7kbtjF1xPcM33tJMo086q5ubEx7rPieo="
 +  },
 +  {
 +    "pname": "Microsoft.Extensions.Diagnostics.Abstractions",
-+    "version": "10.0.0",
-+    "hash": "sha256-cix7QxQ/g3sj6reXu3jn0cRv2RijzceaLLkchEGTt5E="
++    "version": "10.0.12",
++    "hash": "sha256-Xs4eZg4/cHyy2L2hkDKUBkNLX6q0XV7m6o5RyTx0TsA="
 +  },
 +  {
 +    "pname": "Microsoft.Extensions.Http",
-+    "version": "10.0.0",
-+    "hash": "sha256-gnsO9erEi7xLS3QwYukcrzPDpcUgRkNFnGzPARHVjrs="
++    "version": "10.0.12",
++    "hash": "sha256-eriSK4yWlA8HC0V4J4+qQGwqceeDDR//aaXSt8VtCek="
 +  },
 +  {
 +    "pname": "Microsoft.Extensions.Logging",
-+    "version": "10.0.0",
-+    "hash": "sha256-P+zPAadLL63k/GqK34/qChqQjY9aIRxZfxlB9lqsSrs="
++    "version": "10.0.12",
++    "hash": "sha256-U5kZ3JCVbSc6xn0k6Zrn2SqJOEi279NowdDmHlvJVak="
 +  },
 +  {
 +    "pname": "Microsoft.Extensions.Logging",
@@ -198,8 +208,8 @@ index 000000000000..2a8a6fd7f05a
 +  },
 +  {
 +    "pname": "Microsoft.Extensions.Logging.Abstractions",
-+    "version": "10.0.0",
-+    "hash": "sha256-BnhgGZc01HwTSxogavq7Ueq4V7iMA3wPnbfRwQ4RhGk="
++    "version": "10.0.12",
++    "hash": "sha256-NOqqYK+2HtPYbi4maergxpDQ4jfopwZrpb20WjhnCec="
 +  },
 +  {
 +    "pname": "Microsoft.Extensions.Logging.Abstractions",
@@ -208,8 +218,8 @@ index 000000000000..2a8a6fd7f05a
 +  },
 +  {
 +    "pname": "Microsoft.Extensions.Options",
-+    "version": "10.0.0",
-+    "hash": "sha256-j5MOqZSKeUtxxzmZjzZMGy0vELHdvPraqwTQQQNVsYA="
++    "version": "10.0.12",
++    "hash": "sha256-7skJFvEdhOpB6UK1nL+C8eMnJth+mb5+4rJCTjFXD/c="
 +  },
 +  {
 +    "pname": "Microsoft.Extensions.Options",
@@ -217,19 +227,29 @@ index 000000000000..2a8a6fd7f05a
 +    "hash": "sha256-KpSvWLe9KPlz2mOI4KQoHWjUbvwZLy7ptm4pV2GY6Cs="
 +  },
 +  {
++    "pname": "Microsoft.Extensions.Options",
++    "version": "2.0.0",
++    "hash": "sha256-EMvaXxGzueI8lT97bYJQr0kAj1IK0pjnAcWN82hTnzw="
++  },
++  {
 +    "pname": "Microsoft.Extensions.Options.ConfigurationExtensions",
-+    "version": "10.0.0",
-+    "hash": "sha256-XGAs5DxMvWnmjX8dqRwKY0vsuS40SHvsfJqB1rO4L7k="
++    "version": "10.0.12",
++    "hash": "sha256-ccu5s7F57lHVQWs7hgLXEJvfxhrnQcDDkD/klZ4u1+E="
 +  },
 +  {
 +    "pname": "Microsoft.Extensions.Primitives",
-+    "version": "10.0.0",
-+    "hash": "sha256-Dup08KcptLjlnpN5t5//+p4n8FUTgRAq4n/w1s6us+I="
++    "version": "10.0.12",
++    "hash": "sha256-l+50Kv4MsGNFWCYvklzBErWILQnbjRaVdeVZAx2mOSI="
 +  },
 +  {
 +    "pname": "Microsoft.Extensions.Primitives",
 +    "version": "10.0.14",
 +    "hash": "sha256-8u1dXFbG/Uzw5CN9oSHnbz0Ukulj83eW1cXi3Gh+7iw="
++  },
++  {
++    "pname": "Microsoft.Extensions.Primitives",
++    "version": "2.0.0",
++    "hash": "sha256-q44LtMvyNEKSvgERvA+BrasKapP92Sc91QR4u2TJ9/Y="
 +  },
 +  {
 +    "pname": "NEbml",
@@ -267,11 +287,11 @@ index 000000000000..2a8a6fd7f05a
 +    "hash": "sha256-aVop7a9r+X2RsZETgngBm3qQPEIiPBWgHzicGSTEymc="
 +  }
 +]
-diff --git a/pkgs/by-name/je/jellyfin/plugins/lrclib/package.nix b/pkgs/by-name/je/jellyfin/plugins/lrclib/package.nix
+diff --git a/pkgs/by-name/je/jellyfin/plugins/nextpvr/package.nix b/pkgs/by-name/je/jellyfin/plugins/nextpvr/package.nix
 new file mode 100644
-index 000000000000..5042e7da475a
+index 000000000000..ce120b092fc4
 --- /dev/null
-+++ b/pkgs/by-name/je/jellyfin/plugins/lrclib/package.nix
++++ b/pkgs/by-name/je/jellyfin/plugins/nextpvr/package.nix
 @@ -0,0 +1,27 @@
 +{
 +  fetchFromGitHub,
@@ -279,24 +299,24 @@ index 000000000000..5042e7da475a
 +  mkPlugin,
 +}:
 +mkPlugin (finalAttrs: {
-+  pname = "jellyfin-plugin-lrclib";
-+  version = "5";
++  pname = "jellyfin-plugin-nextpvr";
++  version = "15";
 +
 +  src = fetchFromGitHub {
 +    owner = "jellyfin";
-+    repo = "jellyfin-plugin-lrclib";
++    repo = "jellyfin-plugin-nextpvr";
 +    tag = "v${finalAttrs.version}";
-+    hash = "sha256-HPlilULz96s/LeIyh9TE9oHqXIejBTNO2uxXWNkFJZk=";
++    hash = "sha256-QkPjy/j0VRL3BWc+MnSPifR/T1GiS4AvAuCT4FpBAtA=";
 +  };
 +
-+  projectFile = "Jellyfin.Plugin.LrcLib/Jellyfin.Plugin.LrcLib.csproj";
++  projectFile = "Jellyfin.Plugin.NextPVR/Jellyfin.Plugin.NextPVR.csproj";
 +  nugetDeps = ./deps.json;
 +
 +  meta = {
-+    description = "Download lyrics from https://lrclib.net/";
-+    homepage = "https://github.com/jellyfin/jellyfin-plugin-lrclib";
-+    changelog = "https://github.com/jellyfin/jellyfin-plugin-lrclib/releases/tag/${finalAttrs.src.tag}";
-+    license = lib.licenses.gpl3Only;
++    description = "Provides access to live TV, program guide, and recordings from NextPVR";
++    homepage = "https://github.com/jellyfin/jellyfin-plugin-nextpvr";
++    changelog = "https://github.com/jellyfin/jellyfin-plugin-nextpvr/releases/tag/${finalAttrs.src.tag}";
++    license = lib.licenses.mit;
 +    maintainers = [ lib.maintainers.kybe236 ];
 +  };
 +})
