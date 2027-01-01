@@ -1,17 +1,17 @@
-From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.mhcflurry: 2.5.46 -> 2.5.50
-Date: Fri, 01 Jan 2027 22:16:48 +0000
-Message-ID: <610171.r6586379992@nixpkgs.nixlore.dev>
-In-Reply-To: <610171@nixpkgs.nixlore.dev>
-References: <610171@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] yara: enable strictDeps, structuredAttrs, add pkgConfigModules and test
+Date: Fri, 01 Jan 2027 22:17:17 +0000
+Message-ID: <608931.r6586382087@nixpkgs.nixlore.dev>
+In-Reply-To: <608931@nixpkgs.nixlore.dev>
+References: <608931@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610171#pullrequestreview-6586379992
-X-GitHub-Login: ConnorBaker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608931#pullrequestreview-6586382087
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: ConnorBaker <ConnorBaker@users.noreply.github.com>
+Reviewed-by: Sigmanificient <Sigmanificient@users.noreply.github.com>
