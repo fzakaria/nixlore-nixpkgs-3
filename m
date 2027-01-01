@@ -1,63 +1,53 @@
-From: "Austin Horstman" <khaneliman12@gmail.com>
+From: "patka-123" <patka-123@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] proxmark3: use lua5_4
-Date: Sun, 13 Dec 2026 22:31:08 +0000
-Message-ID: <602092.patch.9226ce27aba3@nixpkgs.nixlore.dev>
-In-Reply-To: <602092@nixpkgs.nixlore.dev>
-References: <602092@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] php/buildPecl: fix loading of extension dependencies
+Date: Fri, 01 Jan 2027 15:08:08 +0000
+Message-ID: <610186@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602092/commits/9226ce27aba3c3414f28718155ef477d71c675a5
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610186
+X-GitHub-Login: patka-123
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The client Makefile only looks up the lua5.4 pkg-config module, so the
-lua5_2_compat input was ignored and the bundled Lua 5.4.7 was built instead.
-FORCELUASYSTEM=1 makes the build fail instead of silently falling back.
+Some PHP extensions need another extension to be loaded first. [A recent refactor](https://github.com/NixOS/nixpkgs/pull/590531) accidentally dropped that information, so extensions like redis failed to load when used without the default set (e.g. `php.withExtensions ({ all, ... }: [ all.redis ])`). This restores it, and now the dependencies load correctly again.
 
-Assisted-by: Claude Code (Claude Opus 5.5)
+I've tested redis, memcached, event, mailparse and pdo_sqlsrv. All of them now load when they are the only requeested extension.
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
 ---
- pkgs/by-name/pr/proxmark3/package.nix | 8 +++-----
- 1 file changed, 3 insertions(+), 5 deletions(-)
-
-diff --git a/pkgs/by-name/pr/proxmark3/package.nix b/pkgs/by-name/pr/proxmark3/package.nix
-index ddc34bc0d718..f6c03c2f5518 100644
---- a/pkgs/by-name/pr/proxmark3/package.nix
-+++ b/pkgs/by-name/pr/proxmark3/package.nix
-@@ -10,7 +10,7 @@
-   jansson,
-   gd,
-   whereami,
--  lua5_2_compat,
-+  lua5_4,
-   lz4,
-   udevCheckHook,
-   nix-update-script,
-@@ -31,9 +31,6 @@
-   hardwarePlatformExtras ? lib.optionalString withBlueshark "BTADDON",
-   standalone ? "LF_SAMYRUN",
- }:
--let
--  lua = lua5_2_compat;
--in
- assert withBlueshark -> withBluez;
- assert withBluez -> stdenv.hostPlatform.isLinux;
- stdenv.mkDerivation (finalAttrs: {
-@@ -73,7 +70,7 @@ stdenv.mkDerivation (finalAttrs: {
-     gd
-     lz4
-     whereami
--    lua
-+    lua5_4
-   ]
-   ++ lib.optional withGui libsForQt5.qtbase
-   ++ lib.optional withPython python3
-@@ -86,6 +83,7 @@ stdenv.mkDerivation (finalAttrs: {
-     "PLATFORM_EXTRAS=${hardwarePlatformExtras}"
-     "STANDALONE=${standalone}"
-     "USE_BREW=0"
-+    "FORCELUASYSTEM=1"
-   ]
-   ++ lib.optional withSmall "PLATFORM_SIZE=256"
-   ++ map (x: "SKIP_${x}=1") withoutFunctions;
+GitHub: https://github.com/NixOS/nixpkgs/pull/610186
+base-commit: 64f0fc822c548fb22096ce879175d7b75a9bed79
