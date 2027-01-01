@@ -1,53 +1,36 @@
-From: "DhashS" <DhashS@users.noreply.github.com>
+From: "dhash" <me@dha.sh>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] nixos/bazelisk: init
-Date: Fri, 01 Jan 2027 04:57:12 +0000
-Message-ID: <610052@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] maintainers: add dhashs
+Date: Fri, 01 Jan 2027 04:57:13 +0000
+Message-ID: <610052.patch.181d021ca6a2@nixpkgs.nixlore.dev>
+In-Reply-To: <610052@nixpkgs.nixlore.dev>
+References: <610052@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610052
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610052/commits/181d021ca6a24a42597f20c8d57971c39f1fdc8a
 X-GitHub-Login: DhashS
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Re-submission of #510826 (rebased on current `master`; adds `programs.nix-ld.enable`, `test --test_env=PATH`, C++ rpath linkopts, release notes, and option examples).
-
-_(Draft opened so I can review the diff and replace this placeholder with my own summary before marking ready for review, per the Automation/AI policy.)_
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [x] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+Assisted-by: Antigravity (Google Gemini)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/610052
-base-commit: e10111319b16c5b5fb72a5d9e804e66da063dd61
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 1235a65edb5f..d8bef5fd939d 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -7520,6 +7520,12 @@
+     githubId = 767083;
+     name = "Derek Guenther";
+   };
++  dhashs = {
++    email = "me@dha.sh";
++    github = "DhashS";
++    githubId = 4737200;
++    name = "Dhash Shrivathsa";
++  };
+   dhkl = {
+     email = "david@davidslab.com";
+     github = "dhl";
