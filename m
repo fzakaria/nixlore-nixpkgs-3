@@ -1,20 +1,32 @@
-From: "Adda0" <Adda0@users.noreply.github.com>
+From: "Hythera" <Hythera@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] anytype-cli: 0.4.0 -> 0.5.4
-Date: Fri, 01 Jan 2027 11:56:42 +0000
-Message-ID: <584013.c8280445648@nixpkgs.nixlore.dev>
-In-Reply-To: <584013@nixpkgs.nixlore.dev>
-References: <584013@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mago: 1.66.3 -> 1.74.1
+Date: Fri, 01 Jan 2027 12:00:01 +0000
+Message-ID: <610103.rc5116418187@nixpkgs.nixlore.dev>
+In-Reply-To: <610103.patch.7a606b2425d8@nixpkgs.nixlore.dev>
+References: <610103@nixpkgs.nixlore.dev> <610103.patch.7a606b2425d8@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584013#issuecomment-8280445648
-X-GitHub-Login: Adda0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610103#discussion_r5116418187
+X-GitHub-Login: Hythera
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20270101115642.qjwUCkX2ZRcC2OJyqQ1DpCsoWJpEmCHA4A9bFQTTGwY@z>
 
-Neither of us are committers. One can merge specific PRs as a non-committer maintainer thorough the @NixOS/nixpkgs-merge-bot when the PR is made by @r-ryantm, or when it is created or approved by another committer. But if that is not the case (as in this case), we cannot merge ourselves. We will have to wait for a committer to check the PR for themselves and merge the PR. Now that the PR is approved by a maintainer, someone will come check it out. If it takes too long, we can ask for help in channels on Matrix or Discourse specifically made for this.
+> diff --git a/pkgs/by-name/ma/mago/package.nix b/pkgs/by-name/ma/mago/package.nix
+> @@ -3,41 +3,36 @@
+> [...]
+>    nativeBuildInputs = [
+>      installShellFiles
+>      pkg-config
+>    ];
+>  
+>    buildInputs = [
+> -    openssl
+> +    aws-lc
 
-Maintainer means we are responsible for maintaining the package (updating, resolving issues etc.), but to lessen the risk of supply chain attacks, merging is left to the committers in most cases. 
+```suggestion
+    aws-lc
+    rust-jemalloc-sys
+```
 
-PS: The checklist in the PR body is wrong. It should be the default checklist: https://github.com/NixOS/nixpkgs/blob/master/.github/PULL_REQUEST_TEMPLATE.md.
+For darwin, see https://github.com/NixOS/nixpkgs/pull/610103#issuecomment-8280235687.
