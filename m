@@ -1,17 +1,17 @@
-From: "kybe236" <kybe236@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/jellyfin: add declarative plugin management
-Date: Fri, 01 Jan 2027 04:42:48 +0000
-Message-ID: <610036.c8273259602@nixpkgs.nixlore.dev>
-In-Reply-To: <610036@nixpkgs.nixlore.dev>
-References: <610036@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] libjpeg_turbo: 3.2.1 -> 3.2.2, use system zlib
+Date: Fri, 01 Jan 2027 04:43:00 +0000
+Message-ID: <610022.c8273262585@nixpkgs.nixlore.dev>
+In-Reply-To: <610022@nixpkgs.nixlore.dev>
+References: <610022@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610036#issuecomment-8273259602
-X-GitHub-Login: kybe236
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610022#issuecomment-8273262585
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> How were the plugins generated?
+> libjpeg-turbo's in-tree version of zlib has been upgraded to v1.4, which fixes multiple bugs and security issues.
 
-Mostly manually.
+so at least the unvendoring should be backported
