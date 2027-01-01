@@ -1,27 +1,26 @@
-From: "KiaraGrouwstra" <KiaraGrouwstra@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] lib.options: add `optionToDoc`
-Date: Fri, 01 Jan 2027 14:59:58 +0000
-Message-ID: <553364.rc5117183613@nixpkgs.nixlore.dev>
-In-Reply-To: <553364.rc4584605179@nixpkgs.nixlore.dev>
-References: <553364@nixpkgs.nixlore.dev> <553364.rc4584605179@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rustPlatform.buildRustPackage: deprecate logLevel
+Date: Fri, 01 Jan 2027 15:00:08 +0000
+Message-ID: <610182.r6584084890@nixpkgs.nixlore.dev>
+In-Reply-To: <610182@nixpkgs.nixlore.dev>
+References: <610182@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553364#discussion_r5117183613
-X-GitHub-Login: KiaraGrouwstra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610182#pullrequestreview-6584084890
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/lib/options.nix b/lib/options.nix
-> @@ -564,66 +575,480 @@ rec {
-> [...]
-> +          properties = {
-> +            enable = {
-> +              default = false;
-> +              description = "Enable boot";
-> +              readOnly = false;
-> +              type = "boolean";
-> +              x-declarations = [ ];
-> +              x-defaultText = { _type = "literalExpression"; text = "false"; };
+Thanks for contributing to the documentation.
 
-ok thanks - let's mark this thread resolved.
+Follow the [documentation style guide](https://github.com/NixOS/nixpkgs/blob/master/doc/styleguide.md), especially:
+
+- Show, don’t tell. Start with a minimal working example. Explain after the code.
+- Avoid meta-commentary. Don’t write "This section explains how to…".
+- Use present tense, imperative mood, and active voice. For example: "Run the command," not "The user should run the following command."
+- Avoid vague references like "this" when the referent is unclear. Write "This command creates a folder," not "This will create a folder."
+- Be direct. Avoid "should", "might", "typically", and "usually".
+- Cut filler words like "simply", "just", "easily", and "basically". Use "to" instead of "in order to".
+
+For larger changes, such as adding or removing whole sections, ask the NixOS documentation team for review.
