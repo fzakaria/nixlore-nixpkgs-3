@@ -1,15 +1,17 @@
-From: "whispersofthedawn" <whispersofthedawn@users.noreply.github.com>
+From: "keenanweaver" <keenanweaver@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gradient: skip tests broken by libgit2 1.9.8
-Date: Fri, 01 Jan 2027 04:11:59 +0000
-Message-ID: <610028.c8272781176@nixpkgs.nixlore.dev>
-In-Reply-To: <610028@nixpkgs.nixlore.dev>
-References: <610028@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] rustnet: add darwin support
+Date: Fri, 01 Jan 2027 04:12:04 +0000
+Message-ID: <589051.r6581018019@nixpkgs.nixlore.dev>
+In-Reply-To: <589051@nixpkgs.nixlore.dev>
+References: <589051@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610028#issuecomment-8272781176
-X-GitHub-Login: whispersofthedawn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589051#pullrequestreview-6581018019
+X-GitHub-Login: keenanweaver
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-staging-next currently has libgit2 1.9.8, and will reach master within a week or so. can you send this fix to there (or straight to master, it's fine if it's not broken yet) and then we'll backport to 26.11?
+Approved.
+
+Reviewed-by: keenanweaver <keenanweaver@users.noreply.github.com>
