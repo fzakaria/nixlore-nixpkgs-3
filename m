@@ -1,15 +1,15 @@
-From: "assembledev" <assembledev@users.noreply.github.com>
+From: "prusnak" <prusnak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] edgepad: 0.4.2 -> 0.5.0
-Date: Fri, 01 Jan 2027 21:07:40 +0000
-Message-ID: <610286.c8290961474@nixpkgs.nixlore.dev>
-In-Reply-To: <610286@nixpkgs.nixlore.dev>
-References: <610286@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.construct-classes: fix build
+Date: Fri, 01 Jan 2027 21:08:18 +0000
+Message-ID: <607741.merged.1798837698@nixpkgs.nixlore.dev>
+In-Reply-To: <607741@nixpkgs.nixlore.dev>
+References: <607741@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610286#issuecomment-8290961474
-X-GitHub-Login: assembledev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607741
+X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Merged into master as c7203c4da6e64ae82935a5fa72be18ba5f27e85a.
