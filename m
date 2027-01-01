@@ -1,56 +1,19 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "pluiedev" <pluiedev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.mhcflurry: 2.5.46 -> 2.5.49
-Date: Fri, 01 Jan 2027 14:38:20 +0000
-Message-ID: <610171.patch.ea7a12427a3c@nixpkgs.nixlore.dev>
-In-Reply-To: <610171@nixpkgs.nixlore.dev>
-References: <610171@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] x16: fix build on darwin, unmark broken on aarch64
+Date: Fri, 01 Jan 2027 17:16:49 +0000
+Message-ID: <610126.r6584885861@nixpkgs.nixlore.dev>
+In-Reply-To: <610126@nixpkgs.nixlore.dev>
+References: <610126@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610171/commits/ea7a12427a3ca53fd936c04f954a7ea6b19c802a
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610126#pullrequestreview-6584885861
+X-GitHub-Login: pluiedev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/openvax/mhcflurry/compare/2.5.46...2.5.49
+Approved.
 
-Changelog: https://github.com/openvax/mhcflurry/releases/tag/2.5.49
----
- pkgs/development/python-modules/mhcflurry/default.nix | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+I had no idea that was a GNU-only flag. Looks great but I don't have any hardware to test this 👍🏼
 
-diff --git a/pkgs/development/python-modules/mhcflurry/default.nix b/pkgs/development/python-modules/mhcflurry/default.nix
-index e93a284f8a93..8df40539a5e3 100644
---- a/pkgs/development/python-modules/mhcflurry/default.nix
-+++ b/pkgs/development/python-modules/mhcflurry/default.nix
-@@ -31,14 +31,14 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "mhcflurry";
--  version = "2.5.46";
-+  version = "2.5.49";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "openvax";
-     repo = "mhcflurry";
-     tag = finalAttrs.version;
--    hash = "sha256-feusKOZW8MDdIqYJLRPMHJkrqHOTjHs1RJAgYtrxT1o=";
-+    hash = "sha256-mWgFFg+9U2E+xe8FoAV6jTKM7F2iuBuB6Akhr2Z4ukM=";
-   };
- 
-   build-system = [
-@@ -142,11 +142,13 @@ buildPythonPackage (finalAttrs: {
-     "test_interrupted_dual_format_calibration_loads_the_newer_file"
- 
-     # Release tooling: requires the source tree to be a git checkout
-+    "test_attached_slurm_and_gcp_produce_consumable_local_run_dir"
-     "test_brev_postprocess_archive_includes_release_holdout"
-     "test_deploy_creates_draft_noninteractively_with_release_notes"
-     "test_deploy_packages_only_requested_processing_variants"
-     "test_deploy_rejects_artifacts_from_a_different_commit"
-     "test_deploy_trained_models_presentation_only_packages_single_tarball"
-+    "test_detached_modal_submission_with_confirm_provision_exits_after_submit"
-     "test_release_workflow_brev_prepare_uses_remote_postprocess"
-     "test_release_workflow_ssh_preflight_is_dry_run_visible"
-     "test_release_workflow_validates_selected_runplz_interpreter"
+Reviewed-by: pluiedev <pluiedev@users.noreply.github.com>
