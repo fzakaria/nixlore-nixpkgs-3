@@ -1,25 +1,53 @@
-From: "dramforever" <dramforever@users.noreply.github.com>
+From: "kybe236" <kybe236@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qemu: Add --disable-pie if isStatic && isAarch64
-Date: Fri, 01 Jan 2027 06:13:05 +0000
-Message-ID: <500039.rc5115020405@nixpkgs.nixlore.dev>
-In-Reply-To: <500039.rc2936628560@nixpkgs.nixlore.dev>
-References: <500039@nixpkgs.nixlore.dev> <500039.rc2936628560@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/36] nixos/jellyfin: add declarative plugin management
+Date: Fri, 01 Jan 2027 03:26:47 +0000
+Message-ID: <610036@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500039#discussion_r5115020405
-X-GitHub-Login: dramforever
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610036
+X-GitHub-Login: kybe236
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20270101032647.Zg23Wc_9KD5WRZJSUOtU3MrSoMvFhaiE5A45ceWXLU0@z>
 
-> diff --git a/pkgs/by-name/qe/qemu/package.nix b/pkgs/by-name/qe/qemu/package.nix
-> @@ -333,7 +333,9 @@ stdenv.mkDerivation (finalAttrs: {
->    ++ lib.optional (!pluginsSupport) "--disable-plugins"
->    ++ lib.optional (!enableBlobs) "--disable-install-blobs"
->    ++ lib.optional userOnly "--disable-system"
-> -  ++ lib.optional stdenv.hostPlatform.isStatic "--static";
-> +  ++ lib.optional stdenv.hostPlatform.isStatic "--static"
-> +  # See: https://github.com/NixOS/nixpkgs/issues/464805
-> +  ++ lib.optional (stdenv.hostPlatform.isStatic && stdenv.hostPlatform.isAarch64) "--disable-pie";
+Limitations:
+- Plugin icons are stored in the repository JSON and are therefore unavailable with this approach.
 
-... it is gone, that's why i couldn't find it https://github.com/NixOS/nixpkgs/pull/442510
+## Things done
+
+- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [X] Follows the [automation/AI policy].
+- Built on platform:
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [X] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [X] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/610036
+base-commit: 9099048a409bc5f8532e295fdd1eca24ba5559b2
