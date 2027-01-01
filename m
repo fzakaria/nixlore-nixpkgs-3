@@ -1,26 +1,15 @@
-From: "PerchunPak" <PerchunPak@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] discord: expose Electron channels separately from Phoenix
-Date: Mon, 28 Dec 2026 17:40:31 +0000
-Message-ID: <608133.rc5076921043@nixpkgs.nixlore.dev>
-In-Reply-To: <608133.patch.efb5322a2bf7@nixpkgs.nixlore.dev>
-References: <608133@nixpkgs.nixlore.dev> <608133.patch.efb5322a2bf7@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] swpui: 0.11.0 -> 0.12.0
+Date: Fri, 01 Jan 2027 09:45:43 +0000
+Message-ID: <609964.merged.1798796743@nixpkgs.nixlore.dev>
+In-Reply-To: <609964@nixpkgs.nixlore.dev>
+References: <609964@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608133#discussion_r5076921043
-X-GitHub-Login: PerchunPak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609964
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261228174031.OddQT5Dm10MpLNYhhV3BxbHmBxrQO4QGnfIt9aJK1kA@z>
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -7624,6 +7624,11 @@ with pkgs;
->  
->    inherit (callPackage ../development/tools/devpod { }) devpod devpod-desktop;
->  
-> +  discord = discord-electron;
-> +  discord-ptb = discord-electron-ptb;
-> +  discord-canary = discord-electron-canary;
-> +  discord-development = discord-electron-development;
-
-The tests for Vencord, Equicord, Moonlight, and OpenAsar still reference the top-level `discord` attribute, so they will break once we link `discord` to `discord-phoenix`. Can we change that now?
+Merged into master as c98d5cd9bbc7360eb1079bb00cb8cfe26cce65db.
