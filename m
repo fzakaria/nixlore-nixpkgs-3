@@ -1,79 +1,71 @@
-From: "faukah" <faukah@users.noreply.github.com>
+From: "faukah" <fau@faukah.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] groff-full: fix eqn2graph, pic2graph and grap2graph
-Date: Fri, 01 Jan 2027 20:03:05 +0000
-Message-ID: <610262@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] groff-full: fix eqn2graph, pic2graph and grap2graph
+Date: Fri, 01 Jan 2027 20:03:06 +0000
+Message-ID: <610262.patch.ef4db5112e4b@nixpkgs.nixlore.dev>
+In-Reply-To: <610262@nixpkgs.nixlore.dev>
+References: <610262@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610262
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610262/commits/ef4db5112e4ba0a9461cff0b80e50aa6dae85079
 X-GitHub-Login: faukah
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-like title. :+1:
-
-`eqn2graph`, `pic2graph` and `grap2graph` call `convert` and need `gs` to read
-PostScript. `grap2graph` also needs `grap`.
-
-I'm putting this behind a new `enableGraphTools` flag, enabled by default in groff-full. The default groff needs to stay unchanged since imagemagick depends on it, enabling this there would cause infinite recursion.
-
-Before:
-```console
-$ echo 'x sup 2' | eqn2graph > out.png
-eqn2graph: line 115: convert: command not found
-eqn2graph: warning: falling back to old '-crop 0x0' trim method
-eqn2graph: line 132: convert: command not found
-$ echo $?
-127
-$ wc -c < out.png
-0
-```
-After:
-```console
-$ echo 'x sup 2' | eqn2graph > out.png
-WARNING: The convert command is deprecated in IMv7, use "magick" instead of "convert" or "magick convert"
-WARNING: The convert command is deprecated in IMv7, use "magick" instead of "convert" or "magick convert"
-$ echo $?
-0
-$ wc -c < out.png
-508
-```
-Found with [nib](https://github.com/manic-systems/nib).
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+Signed-off-by: faukah <fau@faukah.com>
+Change-Id: Id48302673886004a08cce29c8ddbdf416a6a6964
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/610262
-base-commit: 986bead06d2ec061bae3c1cab2b720b135af44a8
+ pkgs/by-name/gr/groff-full/package.nix |  1 +
+ pkgs/by-name/gr/groff/package.nix      | 13 +++++++++++++
+ 2 files changed, 14 insertions(+)
+
+diff --git a/pkgs/by-name/gr/groff-full/package.nix b/pkgs/by-name/gr/groff-full/package.nix
+index 63f6e4a76b01..b094c6143a76 100644
+--- a/pkgs/by-name/gr/groff-full/package.nix
++++ b/pkgs/by-name/gr/groff-full/package.nix
+@@ -9,6 +9,7 @@ groff.override (
+     enableIconv = true;
+     enableLibuchardet = true;
+     enableUrwFonts = true;
++    enableGraphTools = true;
+   }
+   // removeAttrs args [ "groff" ]
+ )
+diff --git a/pkgs/by-name/gr/groff/package.nix b/pkgs/by-name/gr/groff/package.nix
+index d5485e2830ab..6a947c65cbfc 100644
+--- a/pkgs/by-name/gr/groff/package.nix
++++ b/pkgs/by-name/gr/groff/package.nix
+@@ -19,6 +19,9 @@
+   enableLibuchardet ? false,
+   libuchardet, # for detecting input file encoding in preconv(1)
+   enableUrwFonts ? false,
++  enableGraphTools ? false,
++  imagemagick,
++  graplang, # for eqn2graph, pic2graph and grap2graph
+   buildPackages,
+   autoreconfHook,
+   pkg-config,
+@@ -38,6 +41,11 @@ let
+     buildPackages.groff
+     (lib.getOutput "perl" buildPackages.groff)
+   ];
++  graphToolsBinPath = lib.makeBinPath [
++    imagemagick
++    ghostscript
++    graplang
++  ];
+ in
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "groff";
+@@ -185,6 +193,11 @@ stdenv.mkDerivation (finalAttrs: {
+     moveToOutput lib/groff/grog $perl
+ 
+     find $perl/ -type f -print0 | xargs --null sed -i 's|${buildPackages.perl}|${perl}|'
++  ''
++  + lib.optionalString enableGraphTools ''
++    # We can't use wrapProgram here, as the scripts derive their name from $0.
++    sed -i "2i export PATH=$out/bin:${graphToolsBinPath}:\$PATH" \
++      $out/bin/{eqn2graph,pic2graph,grap2graph}
+   '';
+ 
+   meta = {
