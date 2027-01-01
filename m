@@ -1,20 +1,52 @@
-From: "vancluever" <vancluever@users.noreply.github.com>
+From: "guylamar2006" <guylamar2006@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] egl-wayland2: 1.0.2 -> 1.0.3
-Date: Sat, 02 Jan 2027 16:42:28 +0000
-Message-ID: <600963.c8311621930@nixpkgs.nixlore.dev>
-In-Reply-To: <600963@nixpkgs.nixlore.dev>
-References: <600963@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] ikiwiki{,-full}: migrate to by-name
+Date: Fri, 01 Jan 2027 18:37:24 +0000
+Message-ID: <610241@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600963#issuecomment-8311621930
-X-GitHub-Login: vancluever
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610241
+X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20270102164228.YTnZb9WrQR0vjsRplmImKYOQK9sXaiEjRiFbfcUlJI4@z>
+Message-ID: <20270101183724.WbFDQpcWfG-3kNQVZop9mGwehk_gSOO8FiLTQuKPSyE@z>
 
-> Why handle such a simple version bump manually? I’ve set up an update script, and r-ryantm can automatically opens a PR which we can simply merge ourselves.
+Migrate `ikiwiki` and `ikiwiki-full` to by-name, add override in perl-packages.nix for ImageMagickBig
 
-@ccicnce113424 if this was your concern why didn't you voice this to start with?
+## Things done
 
-This is not that much of a labor for me to handle manually, but given that I don't really have a horse in this race anymore, given that I've moved off of my 1080 to an AMD card, I'm just going to remove myself from the maintainer list. You're free then to update it as you see fit.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/610241
+base-commit: 1ba4fdd045dbc164538145f457ca404bf1ce234c
