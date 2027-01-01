@@ -9,6 +9,7 @@ X-GitHub-Login: Colecf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20270101045459.Xwcy7p7kcwZNr7AdRO9YpXHhuR3WCs3Wqy3G6fbeE_w@z>
 
 ### Nixpkgs version
 
@@ -74,7 +75,7 @@ _No response_
 ```
 ### Additional context
 
-_No response_
+An LLM was used for a lot of the debugging here, but I have written most of this bug report by hand.
 
 ### System metadata
 
