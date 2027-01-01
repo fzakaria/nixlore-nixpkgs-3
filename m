@@ -1,57 +1,50 @@
-From: "ilkecan" <ilkecan@users.noreply.github.com>
+From: =?utf-8?q?=C4=B0lkecan_Bozdo=C4=9Fan?= <ilkecan@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] rustPlatform.buildRustPackage: deprecate logLevel
-Date: Fri, 01 Jan 2027 14:59:14 +0000
-Message-ID: <610182@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] rustPlatform.buildRustPackage: deprecate logLevel
+Date: Fri, 01 Jan 2027 14:59:15 +0000
+Message-ID: <610182.patch.249c76250c2e@nixpkgs.nixlore.dev>
+In-Reply-To: <610182@nixpkgs.nixlore.dev>
+References: <610182@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610182
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610182/commits/249c76250c2e24f19c34c99f84c0bd426e4f956f
 X-GitHub-Login: ilkecan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Follow-up to #605959.
-
-`logLevel` only sets `RUST_LOG`, which can already be done with `env.RUST_LOG`. It was added in 2016 (1e04865e87c6), when cargo read `RUST_LOG` for its own log output. Cargo has read `CARGO_LOG` instead [since 1.36](https://github.com/rust-lang/cargo/pull/6918).
-
-`buildRustPackage` now warns when a package passes a non-empty `logLevel`.
-
-No package in the tree passes `logLevel` since #605959, so this causes no package rebuilds. I am targeting `staging` only because that PR has not landed on `master` yet.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+logLevel only sets RUST_LOG, which can already be done with
+env.RUST_LOG. It dates from 2016, when cargo read RUST_LOG for its own
+log output. Cargo has read CARGO_LOG instead since 1.36. No package in
+the tree passes logLevel.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/610182
-base-commit: cce3d4015a5e849d421c059408b1858e4fd85f20
+ doc/release-notes/rl-2705.section.md                   | 2 ++
+ pkgs/build-support/rust/build-rust-package/default.nix | 3 ++-
+ 2 files changed, 4 insertions(+), 1 deletion(-)
+
+diff --git a/doc/release-notes/rl-2705.section.md b/doc/release-notes/rl-2705.section.md
+index 4e409ee1c0ab..928f8f1ade9f 100644
+--- a/doc/release-notes/rl-2705.section.md
++++ b/doc/release-notes/rl-2705.section.md
+@@ -153,6 +153,8 @@
+ 
+ - `zoom-us`'s `*XdgDesktopPortalSupport` arguments are deprecated in favor of `targetPkgs`.
+ 
++- `rustPlatform.buildRustPackage`'s `logLevel` argument is deprecated. Set `env.RUST_LOG` instead.
++
+ - GHC no longer uses the deprecated gold linker on certain GNU platforms. It now always uses the platform's default linker.
+ 
+ - `ente-desktop` has been updated to [2.0.0](https://ente.com/blog/photos-desktop-v2/).
+diff --git a/pkgs/build-support/rust/build-rust-package/default.nix b/pkgs/build-support/rust/build-rust-package/default.nix
+index 9342e233121e..fbeae84297a6 100644
+--- a/pkgs/build-support/rust/build-rust-package/default.nix
++++ b/pkgs/build-support/rust/build-rust-package/default.nix
+@@ -84,7 +84,8 @@ lib.extendMkDerivation {
+         in
+         {
+           PKG_CONFIG_ALLOW_CROSS = if stdenv.buildPlatform != stdenv.hostPlatform then 1 else 0;
+-          ${if logLevel != "" then "RUST_LOG" else null} = logLevel;
++          ${if logLevel != "" then "RUST_LOG" else null} =
++            lib.warn "buildRustPackage: `logLevel` is deprecated, set `env.RUST_LOG` instead" logLevel;
+           # Prevent shadowing *_RUSTFLAGS environment variables
+           ${if args ? RUSTFLAGS || isDarwinDebug then "RUSTFLAGS" else null} =
+             lib.optionalString isDarwinDebug "-C split-debuginfo=packed "
