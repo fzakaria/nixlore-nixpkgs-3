@@ -1,137 +1,48 @@
-From: "Angel J" <78835633+iamanaws@users.noreply.github.com>
+From: "kybe236" <kybe236@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libaacs: 0.11.1 -> 0.12.0
-Date: Sun, 13 Dec 2026 07:48:12 +0000
-Message-ID: <601732.patch.89a1826f41cd@nixpkgs.nixlore.dev>
-In-Reply-To: <601732@nixpkgs.nixlore.dev>
-References: <601732@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] lazygit: add shell completions
+Date: Fri, 01 Jan 2027 22:41:36 +0000
+Message-ID: <610329.c8292718065@nixpkgs.nixlore.dev>
+In-Reply-To: <610329@nixpkgs.nixlore.dev>
+References: <610329@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601732/commits/89a1826f41cdf1300a68332442c883678de23eb2
-X-GitHub-Login: iamanaws
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610329#issuecomment-8292718065
+X-GitHub-Login: kybe236
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fix static linking, add tests, correct licensing and adopt
+## :white_check_mark: `nixpkgs-review` result
 
-Assisted-by: Codex (GPT-6.3-Astra)
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`f30609a`](https://github.com/Defelo/nixpkgs-review-gha/commit/f30609a21623c2f1c38db22c75e1982bf927f2fd))
+
+Command: `nixpkgs-review pr 610329`
+Commit: [`c0c33da21291791054327b8e633e9ea86680cffc`](https://github.com/NixOS/nixpkgs/commit/c0c33da21291791054327b8e633e9ea86680cffc) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/c0c33da21291791054327b8e633e9ea86680cffc..pull/610329/head))
+Merge: [`fe7e7b9ba3857c856523dbd40ec58f4323f37a8f`](https://github.com/NixOS/nixpkgs/commit/fe7e7b9ba3857c856523dbd40ec58f4323f37a8f)
+
+Logs: https://github.com/kybe236/nixpkgs-review-gha/actions/runs/53210068762/attempts/1
+
 ---
- pkgs/by-name/li/libaacs/package.nix | 85 ++++++++++++++++++++---------
- 1 file changed, 59 insertions(+), 26 deletions(-)
+### `x86_64-linux`
 
-diff --git a/pkgs/by-name/li/libaacs/package.nix b/pkgs/by-name/li/libaacs/package.nix
-index 832b3df0f2a2..13164f7290b6 100644
---- a/pkgs/by-name/li/libaacs/package.nix
-+++ b/pkgs/by-name/li/libaacs/package.nix
-@@ -1,52 +1,85 @@
- {
-   lib,
-   stdenv,
--  fetchurl,
--  libgcrypt,
--  libgpg-error,
-+  fetchFromGitLab,
-+  autoreconfHook,
-   bison,
-   flex,
-+  pkg-config,
-+  pkgConfigCheckHook,
-+  validatePkgConfig,
-+  libgcrypt,
-+  libgpg-error,
-+  libudfread,
-+  runCommandCC,
- }:
- 
--# library that allows libbluray to play AACS protected bluray disks
--# libaacs does not infringe DRM's right or copyright. See the legal page of the website for more info.
--
--# Info on how to use / obtain aacs keys:
--# http://vlc-bluray.whoknowsmy.name/
--# https://wiki.archlinux.org/index.php/BluRay
--
- stdenv.mkDerivation (finalAttrs: {
-   pname = "libaacs";
--  version = "0.11.1";
-+  version = "0.12.0";
- 
--  src = fetchurl {
--    url = "https://get.videolan.org/libaacs/${finalAttrs.version}/libaacs-${finalAttrs.version}.tar.bz2";
--    sha256 = "sha256-qIqg6+TJinf3rv/ZKrPvZKxUjGuCLoJIqLkmclvqCjk=";
-+  src = fetchFromGitLab {
-+    domain = "code.videolan.org";
-+    owner = "videolan";
-+    repo = "libaacs";
-+    tag = finalAttrs.version;
-+    hash = "sha256-ZUr8cqUx5yePXY87HUH8MlucClvXU9y/sn51SI8CuyM=";
-   };
- 
--  buildInputs = [
--    libgcrypt
--    libgpg-error
--  ];
--
-   strictDeps = true;
-+  __structuredAttrs = true;
- 
-   nativeBuildInputs = [
-+    autoreconfHook
-     bison
-     flex
-+    pkg-config
-+    validatePkgConfig
-   ];
- 
--  configureFlags = [
--    "--with-libgcrypt-prefix=${lib.getDev libgcrypt}"
--    "--with-libgpg-error-prefix=${lib.getDev libgpg-error}"
-+  buildInputs = [
-+    libgcrypt
-+    libgpg-error
-+    libudfread
-   ];
- 
-+  postPatch = lib.optionalString stdenv.hostPlatform.isStatic ''
-+    echo "Requires.private: libgcrypt gpg-error" >> src/libaacs.pc.in
-+  '';
-+
-+  enableParallelBuilding = true;
-+
-+  doInstallCheck = true;
-+  nativeInstallCheckInputs = [ pkgConfigCheckHook ];
-+  pkgConfigModules = [ "libaacs" ];
-+
-+  passthru.tests.link =
-+    runCommandCC "libaacs-link-test"
-+      {
-+        nativeBuildInputs = [ pkg-config ];
-+        buildInputs = [ finalAttrs.finalPackage ];
-+      }
-+      ''
-+        $CC -x c - -o "$out" $($PKG_CONFIG --cflags --libs libaacs) <<'EOF'
-+        #include <libaacs/aacs.h>
-+        int main(void) {
-+          AACS *aacs = aacs_init();
-+          if (!aacs) return 1;
-+          aacs_close(aacs);
-+          return 0;
-+        }
-+        EOF
-+        ${lib.optionalString (stdenv.buildPlatform.canExecute stdenv.hostPlatform) ''"$out"''}
-+      '';
-+
-   meta = {
-+    description = "Library for playing AACS-protected Blu-ray discs";
-     homepage = "https://www.videolan.org/developers/libaacs.html";
--    description = "Library to access AACS protected Blu-Ray disks";
-+    changelog = "https://code.videolan.org/videolan/libaacs/-/blob/${finalAttrs.src.tag}/ChangeLog";
-+    license = lib.licenses.lgpl21Plus;
-+    maintainers = with lib.maintainers; [ iamanaws ];
-     mainProgram = "aacs_info";
--    license = lib.licenses.lgpl21;
--    maintainers = [ ];
--    platforms = with lib.platforms; unix;
-+    platforms = lib.platforms.unix;
-+    inherit (finalAttrs) pkgConfigModules;
-   };
- })
+  :white_check_mark: 1 package built:
+
+- lazygit
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- lazygit
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- lazygit
