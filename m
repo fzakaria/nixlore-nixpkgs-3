@@ -1,42 +1,52 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Patka" <patka@patka.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 080/100] goshs: 2.1.9 -> 2.2.0
-Date: Fri, 01 Jan 2027 23:23:38 +0000
-Message-ID: <610352.patch.33497ca3beb6@nixpkgs.nixlore.dev>
+Subject: [PATCH 081/100] php/buildPecl: fix loading of extension dependencies
+Date: Fri, 01 Jan 2027 23:23:39 +0000
+Message-ID: <610352.patch.904a06f5a9f2@nixpkgs.nixlore.dev>
 In-Reply-To: <610352@nixpkgs.nixlore.dev>
 References: <610352@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610352/commits/33497ca3beb6f1cbf79e029a16fc36a3e1fc9106
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610352/commits/904a06f5a9f274bb6d676121b772df064876a8f8
 X-GitHub-Login: init0-lux
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/go/goshs/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/build-support/php/build-pecl.nix | 2 ++
+ pkgs/test/php/default.nix             | 9 +++++++++
+ 2 files changed, 11 insertions(+)
 
-diff --git a/pkgs/by-name/go/goshs/package.nix b/pkgs/by-name/go/goshs/package.nix
-index 1ec9eebfa763..be43138095c3 100644
---- a/pkgs/by-name/go/goshs/package.nix
-+++ b/pkgs/by-name/go/goshs/package.nix
-@@ -8,16 +8,16 @@
+diff --git a/pkgs/build-support/php/build-pecl.nix b/pkgs/build-support/php/build-pecl.nix
+index eaaf2b109fcf..d36ee0565a11 100644
+--- a/pkgs/build-support/php/build-pecl.nix
++++ b/pkgs/build-support/php/build-pecl.nix
+@@ -75,6 +75,8 @@ lib.extendMkDerivation {
+       '';
  
- buildGoModule (finalAttrs: {
-   pname = "goshs";
--  version = "2.1.9";
-+  version = "2.2.0";
+       passthru = passthru // {
++        inherit internalDeps peclDeps;
++
+         # These flags were introduced for `nix-update` so that it can update
+         # PHP extensions correctly.
+         # See the corresponding PR: https://github.com/Mic92/nix-update/pull/123
+diff --git a/pkgs/test/php/default.nix b/pkgs/test/php/default.nix
+index c203bc026fce..8f79a9a45ac2 100644
+--- a/pkgs/test/php/default.nix
++++ b/pkgs/test/php/default.nix
+@@ -45,6 +45,15 @@ in
+     $phpWithImagick/bin/php -r 'exit(extension_loaded("imagick") ? 0 : 1);' && ok || nok
+   '';
  
-   src = fetchFromGitHub {
-     owner = "goshs-labs";
-     repo = "goshs";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-btfpsPPZyqzs+UkBDT5moOflvN+2eBFWWvpPVPYM0i4=";
-+    hash = "sha256-ne55PGrSkmPaogcrwxnIOF6tY0Wst8vawwPR6uu8tTM=";
-   };
- 
--  vendorHash = "sha256-ygqRXxPD5gpaZU9xkQVo5bnLDOOIDw73kY0pCjxkhAM=";
-+  vendorHash = "sha256-vQSkof1JqQWlNIyFQ6J9LuosVL60a9PlzihuBJ/lLXM=";
- 
-   patches = [
-     # No upstream fix yet; remove when updating to a release that uses goldmark 1.7.17 or later.
++  # Regression test for https://github.com/NixOS/nixpkgs/pull/610186:
++  # PECL extensions used to lose their `internalDeps` and `peclDeps`, so
++  # `withExtensions` didn't load the extensions they depend on.
++  withExtensions-loads-extension-dependencies = runTest "php-test-withExtensions-loads-extension-dependencies" ''
++    phpWithRedis="${php.withExtensions ({ all, ... }: [ all.redis ])}"
++    checking "that redis extension is present when enabled without its session dependency"
++    $phpWithRedis/bin/php -r 'exit(extension_loaded("redis") ? 0 : 1);' && ok || nok
++  '';
++
+   overrideAttrs-preserves-enabled-extensions =
+     let
+       customPhp = (php.withExtensions ({ all, ... }: [ all.imagick ])).overrideAttrs (attrs: {
