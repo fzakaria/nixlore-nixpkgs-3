@@ -1,40 +1,59 @@
-From: "evanwporter" <evanwporter@users.noreply.github.com>
+From: "trueNAHO" <trueNAHO@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] musl: add patch for CVE-2026-107891 & OVE-20261229-0001
-Date: Fri, 01 Jan 2027 16:37:54 +0000
-Message-ID: <609704.c8285751468@nixpkgs.nixlore.dev>
-In-Reply-To: <609704@nixpkgs.nixlore.dev>
-References: <609704@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] COPYING: 2026 -> 2027
+Date: Fri, 01 Jan 2027 16:38:31 +0000
+Message-ID: <610217@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609704#issuecomment-8285751468
-X-GitHub-Login: evanwporter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610217
+X-GitHub-Login: trueNAHO
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-What are the binaries in question? Like hydra builds?
+The same procedure as every year this decade:
 
-On Thu, Dec 31, 2026 at 11:59 PM Vladimír Čunát ***@***.***>
-wrote:
+- ac0242cb02fe ("COPYING: 2025 -> 2026")
+- 5bff2873b9c0 ("COPYING: 2024 -> 2025")
+- 9bf562b11125 ("COPYING: 2023 -> 2024")
+- faf1736dc409 ("COPYING: 2022 -> 2023")
+- bf601a58aab7 ("COPYING: 2021 -> 2022")
+- c1149a77c144 ("COPYING: 2020 -> 2021")
+- 0ac962e359ed ("COPYING: include 2020")
 
-> *vcunat* left a comment (NixOS/nixpkgs#609704)
-> <https://github.com/NixOS/nixpkgs/pull/609704#issuecomment-8276508612>
->
-> Well, that's explained in those parentheses. It was an exceptional moment
-> back then, but now we're in about normal state.
->
-> —
-> Reply to this email directly, view it on GitHub
-> <https://github.com/NixOS/nixpkgs/pull/609704?email_source=notifications_comment_author&email_token=A3QHV6NDUJDRQ6TUX2P2APD6A5KF7BFGORXXA2LDOOJYFJLWMFWHKZNHGQ2TIMRXGE3KI5DZOBS2U4TFOBXXG2LUN5ZHTAVFOZQWY5LFVI3TIMBSGIYDQOBQHCSHI6LQMWSWS43TOVSYFJLWMFWHKZNKGYYTKNRVGI2TQOJQUR2HS4DFVRYHK3DML5ZGK4LVMVZXJKTBOR2HE2LCOV2GK442QKSXMYLMOVS2I5DSOVS2I3TBNVS3W5DIOJSWCZC7OBQXE5DJMNUXAYLOORPWCY3UNF3GS5DZQKSXMYLMOVS2I5DSOVS2I3TBNVS2453BORRWQX3BMN2GS5TJOR4YFJLWMFWHKZNMOB2WY3C7OJSXC5LFON2KI3TBNVS2W5DIOJSWCZC7OR4XAZMCUV3GC3DVMWTTCNZYGU4TENNENZQW2ZNIMFRXI33SL5UWJAVFOZQWY5LFVEYTENRVGA3DIMRQURXGC3LFVFUGC427NRQWEZLMQKSXMYLMOVS2SNZTGE3TGNBTG42KI3TBNVS2S2DBONPWYYLCMVWIFJLWMFWHKZNJG4ZTCNZTGU2DEM5ENZQW2ZNJNBQXGX3MMFRGK3ECUV3GC3DVMWVDGNRYHAZDIMZXGI4KI3TBNVS2S2DBONPWYYLCMVWIFJLWMFWHKZNKHEZDANZSGQ4TGMRYURXGC3LFVFUGC427NRQWEZLMQKSXMYLMOVS2WMJTGIYTANZZGE2DQM5ENZQW2ZNJNBQXGX3MMFRGK3FMON2WE2TFMN2F65DZOBS2YSLTON2WKQ3PNVWWK3TUU52HE2LHM5SXFJTDOJSWC5DF&notification_id=%2FNixOS%2Fnixpkgs%2Fpull%2F609704%23issuecomment-8276508612#issuecomment-8276508612>
-> or unsubscribe
-> <https://github.com/notifications/unsubscribe-auth/A3QHV6KNE6JESI3EXGTKA7T6A5KF7BFGORXXA2LDOOJYFJLWMFWHKZNHGQ2TIMRXGE3KI5DZOBS2U4TFOBXXG2LUN5ZHTAVFOZQWY5LFVI3TIMBSGIYDQOBQHCSHI6LQMWSWS43TOVSYFJLWMFWHKZNKGYYTKNRVGI2TQOJQUR2HS4DFVRYHK3DML5ZGK4LVMVZXJKTBOR2HE2LCOV2GK442QKSXMYLMOVS2I5DSOVS2I3TBNVS3W5DIOJSWCZC7OBQXE5DJMNUXAYLOORPWCY3UNF3GS5DZQKSXMYLMOVS2I5DSOVS2I3TBNVS2453BORRWQX3BMN2GS5TJOR4YFJLWMFWHKZNMOB2WY3C7OJSXC5LFON2KI3TBNVS2W5DIOJSWCZC7OR4XAZMCUV3GC3DVMWTTCNZYGU4TENNENZQW2ZNIMFRXI33SL5UWJAVFOZQWY5LFVEYTENRVGA3DIMRQURXGC3LFVFUGC427NRQWEZLMQKSXMYLMOVS2SNZTGE3TGNBTG42KI3TBNVS2S2DBONPWYYLCMVWIFJLWMFWHKZNJG4ZTCNZTGU2DEM5ENZQW2ZNJNBQXGX3MMFRGK3ECUV3GC3DVMWVDGNRYHAZDIMZXGI4KI3TBNVS2S2DBONPWYYLCMVWIFJLWMFWHKZNKHEZDANZSGQ4TGMRYURXGC3LFVFUGC427NRQWEZLMQKSXMYLMOVS2WMJTGIYTANZZGE2DQM5ENZQW2ZNJNBQXGX3MMFRGK3FMON2WE2TFMN2F65DZOBS2YSLTON2WKQ3PNVWWK3TUU52HE2LHM5SXFJTDOJSWC5DF>
-> .
-> You are receiving this email because you commented on the thread.
->
-> Triage notifications on the go with GitHub Mobile for iOS
-> <https://apps.apple.com/app/apple-store/id1477376905?ct=notification-email&mt=8&pt=524675>
-> or Android
-> <https://play.google.com/store/apps/details?id=com.github.android&referrer=utm_campaign%3Dnotification-email%26utm_medium%3Demail%26utm_source%3Dgithub>
-> .
->
->
+## Things done
+
+- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [X] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/610217
+base-commit: 506c8bc5cb3287ad6ce9e91b7d165ba616bfb002
