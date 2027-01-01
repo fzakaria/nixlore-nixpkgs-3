@@ -1,27 +1,32 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "nanoyaki" <nanoyaki@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] shoko: 5.3.3 -> 6.0.1; shoko-webui: 2.5.9 -> 2.6.1; luarenamer: 5.10.1 -> 6.4.4+abstr.6.0.1
-Date: Tue, 29 Dec 2026 11:51:01 +0000
-Message-ID: <608900.r6544354636@nixpkgs.nixlore.dev>
-In-Reply-To: <608900@nixpkgs.nixlore.dev>
-References: <608900@nixpkgs.nixlore.dev>
+Date: Fri, 01 Jan 2027 03:27:46 +0000
+Message-ID: <608900.rc5114450889@nixpkgs.nixlore.dev>
+In-Reply-To: <608900.patch.eb4bd5b267cb@nixpkgs.nixlore.dev>
+References: <608900@nixpkgs.nixlore.dev> <608900.patch.eb4bd5b267cb@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608900#pullrequestreview-6544354636
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608900#discussion_r5114450889
+X-GitHub-Login: nanoyaki
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261229115101.OEAKL3YnkyOdgzjC0RGj2IuH65j38B--mXEgQ31NOlk@z>
+Message-ID: <20270101032746.IhjFPqBC3hNph7a3-dsjy9aETugiv_tpGt0Qq2RDFIg@z>
 
-Thanks for contributing to the documentation.
+> diff --git a/pkgs/by-name/lu/luarenamer/package.nix b/pkgs/by-name/lu/luarenamer/package.nix
+> @@ -5,35 +5,42 @@
+> [...]
+>    nugetDeps = ./deps.json;
+>    projectFile = "LuaRenamer/LuaRenamer.csproj";
+>  
+> +  # The tag ends in the version of Shoko.Abstractions it was built for. Without
+> +  # this, Shoko reads that as part of the version and sees a development build.
+> +  preConfigure = ''
+> +    versionForDotnet=${lib.head (lib.splitString "+" finalAttrs.version)}
+> +  '';
 
-Follow the [documentation style guide](https://github.com/NixOS/nixpkgs/blob/master/doc/styleguide.md), especially:
-
-- Show, don’t tell. Start with a minimal working example. Explain after the code.
-- Avoid meta-commentary. Don’t write "This section explains how to…".
-- Use present tense, imperative mood, and active voice. For example: "Run the command," not "The user should run the following command."
-- Avoid vague references like "this" when the referent is unclear. Write "This command creates a folder," not "This will create a folder."
-- Be direct. Avoid "should", "might", "typically", and "usually".
-- Cut filler words like "simply", "just", "easily", and "basically". Use "to" instead of "in order to".
-
-For larger changes, such as adding or removing whole sections, ask the NixOS documentation team for review.
+```suggestion
+  # The tag ends in the version of Shoko.Abstractions it was built for. Without
+  # this, Shoko reads that as part of the version and sees a development build.
+  env.versionForDotnet = lib.head (lib.splitString "+" finalAttrs.version);
+```
