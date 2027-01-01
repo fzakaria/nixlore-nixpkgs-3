@@ -1,43 +1,40 @@
-From: "iedame" <iedame@users.noreply.github.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] rssguard: 5.3.0 -> 5.3.1, add xmpp, fix tests
-Date: Fri, 01 Jan 2027 03:08:57 +0000
-Message-ID: <604756.c8271787665@nixpkgs.nixlore.dev>
-In-Reply-To: <604756@nixpkgs.nixlore.dev>
-References: <604756@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stubble: init at 0-unstable-2026-12-13
+Date: Fri, 01 Jan 2027 03:09:05 +0000
+Message-ID: <609649.c8271789574@nixpkgs.nixlore.dev>
+In-Reply-To: <609649@nixpkgs.nixlore.dev>
+References: <609649@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604756#issuecomment-8271787665
-X-GitHub-Login: iedame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609649#issuecomment-8271789574
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## [`npb`](https://github.com/samestep/npb/tree/v1.3.1) · d2764391f6c6c829faded73d4246a7296b9e09f3 → fb21bbff5354f771a79ebf662669b2bde525fee5
+## :white_check_mark: `nixpkgs-review` result
 
-Generated using [`npb-gha`](https://github.com/iedame/npb-gha)
-```sh
-npb --no-merge -s x86_64-linux -s aarch64-linux --base d2764391f6c6c829faded73d4246a7296b9e09f3 --head fb21bbff5354f771a79ebf662669b2bde525fee5
-```
-Logs: https://github.com/iedame/npb-gha/actions/runs/53006599864/attempts/1
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`f30609a`](https://github.com/Defelo/nixpkgs-review-gha/commit/f30609a21623c2f1c38db22c75e1982bf927f2fd))
 
-Expand this for a legend of all symbols below.
-- ✅ = successfully built
-- ❌ = failed to build
-- 🚫 = dependency failed to build
-- ❔ = couldn't try to build
-- ⏩ = failed to evaluate
-- ➖ = doesn't exist
+Command: `nixpkgs-review pr 609649`
+Commit: [`d6949526ee22b7777c4c48be81ff1e2ecbee86d7`](https://github.com/NixOS/nixpkgs/commit/d6949526ee22b7777c4c48be81ff1e2ecbee86d7) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/d6949526ee22b7777c4c48be81ff1e2ecbee86d7..pull/609649/head))
+Merge: [`26c0a277ff8b057724cc71ece7f3c6670146f2b6`](https://github.com/NixOS/nixpkgs/commit/26c0a277ff8b057724cc71ece7f3c6670146f2b6)
 
+Triggered by @dmfrpro (45668671)
+Logs: https://github.com/dmfrpro/nixpkgs-review-gha/actions/runs/53079782742/attempts/1
+
+---
 ### `x86_64-linux`
+:white_check_mark: 1 package built:
 
-✅ → ✅ · 1 package
-- `rssguard`
+- stubble
 
+---
 ### `aarch64-linux`
+:white_check_mark: 1 package built:
 
-✅ → ✅ · 1 package
-- `rssguard`
+- stubble
 
+---
 ### `aarch64-darwin`
-
-:warning: npb did not finish, see the logs.
+:white_check_mark: *No rebuilds*
