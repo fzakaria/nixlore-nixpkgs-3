@@ -1,19 +1,46 @@
-From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] prefetch-npm-deps: retry interrupted response body reads
-Date: Fri, 01 Jan 2027 23:16:19 +0000
-Message-ID: <610349.r6586654348@nixpkgs.nixlore.dev>
-In-Reply-To: <610349@nixpkgs.nixlore.dev>
-References: <610349@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] markitdown-mcp: 0.1.8 -> 0.1.10
+Date: Fri, 01 Jan 2027 23:17:29 +0000
+Message-ID: <610323.c8293374504@nixpkgs.nixlore.dev>
+In-Reply-To: <610323@nixpkgs.nixlore.dev>
+References: <610323@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610349#pullrequestreview-6586654348
-X-GitHub-Login: nixpkgs-branch-check
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610323#issuecomment-8293374504
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+## `nixpkgs-review` result
 
-The PR's base branch is set to `master`, but this PR causes 7578 rebuilds.
-It is therefore considered a mass rebuild.
-Please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging`).
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 610323`
+Commit: `f50caf29ac9363dcf4e54692152ff625a0cba038`
+
+---
+### `x86_64-linux`
+
+  ✅ 7 packages built:
+
+- markitdown (python314Packages.markitdown)
+- markitdown-mcp
+- smbcrawler
+- hindsight-api-slim
+- adscan
+- convertx
+- alpaca
+
+---
+### `aarch64-linux`
+
+  ✅ 7 packages built:
+
+- markitdown (python314Packages.markitdown)
+- adscan
+- smbcrawler
+- hindsight-api-slim
+- markitdown-mcp
+- alpaca
+- convertx
