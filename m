@@ -1,19 +1,27 @@
-From: "TornaxO7" <TornaxO7@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] cozypkg: init at 1.8.1
-Date: Fri, 01 Jan 2027 13:33:53 +0000
-Message-ID: <609477.r6583620545@nixpkgs.nixlore.dev>
-In-Reply-To: <609477@nixpkgs.nixlore.dev>
-References: <609477@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gcp-scanner: add pyprojectVersionPatchHook
+Date: Fri, 01 Jan 2027 13:34:32 +0000
+Message-ID: <610150.c8282149358@nixpkgs.nixlore.dev>
+In-Reply-To: <610150@nixpkgs.nixlore.dev>
+References: <610150@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609477#pullrequestreview-6583620545
-X-GitHub-Login: TornaxO7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610150#issuecomment-8282149358
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Approved automatically following the successful run of `nixpkgs-review`.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Reviewed-by: TornaxO7 <TornaxO7@users.noreply.github.com>
+Command: `nixpkgs-review pr 610150`
+Commit: `97828da41f67c6b1289762f5398fdc9a90eed46a`
+
+---
+### `x86_64-linux`
+
+  ✅ 1 package built:
+
+- gcp-scanner
