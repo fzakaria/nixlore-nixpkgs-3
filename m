@@ -1,115 +1,155 @@
-From: "Colecf" <Colecf@users.noreply.github.com>
+From: "Liamolucko" <Liamolucko@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: nixos/buildFHSEnv: /etc/localtime symlink to /.host-etc/localtime hides the zone name, so Java falls back to GMT
-Date: Fri, 01 Jan 2027 04:54:59 +0000
-Message-ID: <610050@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libftdi1: fix Darwin build
+Date: Fri, 01 Jan 2027 05:04:25 +0000
+Message-ID: <610027.c8273585800@nixpkgs.nixlore.dev>
+In-Reply-To: <610027@nixpkgs.nixlore.dev>
+References: <610027@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/610050
-X-GitHub-Login: Colecf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610027#issuecomment-8273585800
+X-GitHub-Login: Liamolucko
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20270101045459.T0kgPhyqK6_3QQUFa_VzlgJnhRxJsEXdlPcp-ukqQVs@z>
 
-### Nixpkgs version
+## `nixpkgs-review` result
 
-- Unstable (27.05)
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-### Describe the bug
+Command: `nixpkgs-review pr 610027`
+Commit: `e98a86fe1b1e3f19e4933aebb34566196c872d65`
 
-When running a java-based game (runescape) via appimage-run, the game uses the GMT timezone instead of PST. This is because [openjdk reads the value of the `/etc/localtime` symlink to get the time zone name](https://github.com/openjdk/jdk/blob/22a5f8e8717cbd0f6b1941c4f58e48b7498dc87a/src/java.base/unix/native/libjava/TimeZone_md.c#L271), and with appimage-run, [the symlink is to `/.host-etc/localtime` instead of `zoneinfo/America/Los_Angeles`.](https://github.com/NixOS/nixpkgs/blob/dc44b4534e69d88c54d6d23012a2a350b21dba7e/pkgs/build-support/build-fhsenv-bubblewrap/default.nix#L233). If it fails to read the symlink, it will fall back to reading `/usr/share/zoneinfo`, but that is also not present in the FHS environment, instead, it sets up `/etc/zoneinfo`. Changing either the `localtime` symlink or the `zoneinfo` directory location could fix this problem.
+---
+### `aarch64-darwin`
 
-The fact that `/etc/localtime` is a symlink containing the timezone name is a documented feature, according to `man localtime`:
-```
-The  /etc/localtime file configures the system-wide timezone of the local system that is used by applications
-for presentation to the user. It should be an absolute or relative symbolic link pointing to /etc/zoneinfo/,
-followed by a timezone identifier such as "Europe/Berlin" or "Etc/UTC". The resulting link should lead  to
-the  corresponding bbinary tzfile(5) timezone data for the configured timezone.
+  ❌ 8 packages failed to build:
 
-Because the timezone identifier is extracted from the symlink target name of /etc/localtime, this file may
-not be a normal file or hardlink.
-```
-### Steps to reproduce
-```nix
-# fhs.nix
-let pkgs = import <nixpkgs> {}; in
-pkgs.buildFHSEnv {
-  name = "tz-test";
-  targetPkgs = p: [ p.jdk17_headless p.strace ];
-  runScript = "bash";
-}
-```
-```java
-// Tz.java
-public class Tz {
-  public static void main(String[] a) {
-    System.out.println(java.util.TimeZone.getDefault().getID() + " " + java.time.ZonedDateTime.now());
-  }
-}
-```
-```console
-$ readlink /etc/localtime        # host
-/etc/zoneinfo/America/Los_Angeles
-$ nix-shell -p jdk17_headless --run 'java Tz.java'        # host, good result
-America/Los_Angeles 2026-12-31T19:36:28.178762322-08:00[America/Los_Angeles]
+- cynthion (python314Packages.cynthion)
+- libsigrok
+- libsigrok-sipeed
+- pulseview
+- python314Packages.sigrok
+- python315Packages.sigrok
+- sigrok-cli
+- smuview
 
-$ $(nix-build fhs.nix)/bin/tz-test
-$ readlink /etc/localtime
-/.host-etc/localtime
-$ ls /usr/share/zoneinfo
-ls: cannot access '/usr/share/zoneinfo': No such file or directory
-$ java Tz.java   # bad result
-GMT 2027-01-01T04:01:30.083647317Z[GMT]
-```
-### Expected behaviour
+  ✅ 26 packages built:
 
-We see the correct timezone even under appimage-run / buildFHSEnv.
-
-### Screenshots
-
-_No response_
-
-### Relevant log output
-```console
-
-```
-### Additional context
-
-An LLM was used for a lot of the debugging here, but I have written most of this bug report by hand.
-
-### System metadata
-
- - system: `"x86_64-linux"`
- - host os: `Linux 6.18.67, NixOS, 26.11 (Zokor), 26.11.20261212.ff8c166`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.35.6`
- - channels(root): `"nixos-23.11"`
- - nixpkgs: `/nix/store/plv709pf2qpqbqbzs22ymisasyxryy4k-source`
-
-### Notify maintainers
-
-This bug was introduced in https://github.com/NixOS/nixpkgs/pull/273068 , which introduced the `/.host-etc/...` directory. cc @tejing1.
-
-The `host-etc` behavior was also expanded on in https://github.com/NixOS/nixpkgs/pull/274651, cc @K900.
+- arachne-pnr
+- avrdude
+- bcu
+- blackmagic
+- flashprog
+- flashrom
+- fujprog
+- glasgow
+- go-away
+- icestorm
+- jtag-remote-server
+- libexsid
+- libftdi1
+- libsidplayfp
+- nextpnr
+- openfpgaloader
+- openocd
+- openocd-adi
+- openocd-rp2040
+- python314Packages.pylibftdi
+- python315Packages.pylibftdi
+- qmk
+- ravedude
+- sd-mux-ctrl
+- sidplayfp
+- tinygo
 
 ---
 
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+Error logs: `aarch64-darwin`
 
-### I assert that this issue is relevant for Nixpkgs
+cynthion
+<pre>2027-01-01 04:51:44,488:                  build-gateware:CynthionPlatformRev0D3/analyzer failed with exit code 1
+2027-01-01 04:51:44,488:                  build-gateware:CynthionPlatformRev0D3/facedancer failed with exit code 1
+2027-01-01 04:51:44,488:                  build-gateware:CynthionPlatformRev0D4/analyzer failed with exit code 1
+2027-01-01 04:51:44,488:                  build-gateware:CynthionPlatformRev0D4/facedancer failed with exit code 1
+2027-01-01 04:51:44,488:                  build-gateware:CynthionPlatformRev0D5/analyzer failed with exit code 1
+2027-01-01 04:51:44,488:                  build-gateware:CynthionPlatformRev0D5/facedancer failed with exit code 1
+2027-01-01 04:51:44,488:                  build-gateware:CynthionPlatformRev0D6/analyzer failed with exit code 1
+2027-01-01 04:51:44,488:                  build-gateware:CynthionPlatformRev0D6/facedancer failed with exit code 1
+2027-01-01 04:51:44,488:                  build-gateware:CynthionPlatformRev0D7/analyzer failed with exit code 1
+2027-01-01 04:51:44,488:                  build-gateware:CynthionPlatformRev0D7/facedancer failed with exit code 1
+2027-01-01 04:51:44,488:                  build-gateware:CynthionPlatformRev1D0/analyzer failed with exit code 1
+2027-01-01 04:51:44,488:                  build-gateware:CynthionPlatformRev1D0/facedancer failed with exit code 1
+2027-01-01 04:51:44,488:                  build-gateware:CynthionPlatformRev1D1/analyzer failed with exit code 1
+2027-01-01 04:51:44,489:                  build-gateware:CynthionPlatformRev1D1/facedancer failed with exit code 1
+2027-01-01 04:51:44,489:                  build-gateware:CynthionPlatformRev1D2/analyzer failed with exit code 1
+2027-01-01 04:51:44,489:                  build-gateware:CynthionPlatformRev1D2/facedancer failed with exit code 1
+2027-01-01 04:51:44,489:                  build-gateware:CynthionPlatformRev1D3/analyzer failed with exit code 1
+2027-01-01 04:51:44,489:                  build-gateware:CynthionPlatformRev1D3/facedancer failed with exit code 1
+2027-01-01 04:51:44,489:                  build-gateware:CynthionPlatformRev1D4/analyzer failed with exit code 1
+2027-01-01 04:51:44,489:                  build-gateware:CynthionPlatformRev1D4/facedancer failed with exit code 1</pre>
 
-- [x] I assert that this is a bug and not a support request.
-- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%220.kind%3A+bug%22+label%3A%226.topic%3A+nixos%22).
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-- [x] I assert that I have read the [automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy) and that this issue report complies with it.
+libsigrok
+<pre>src/scpi/vxi_clnt.c:233:3: warning: cast from &#x27;int (*)(XDR *, Device_Error *)&#x27; (aka &#x27;int (*)(struct __rpc_xdr *, struct Device_Error *)&#x27;) to &#x27;xdrproc_t&#x27; (aka &#x27;int (*)(struct __rpc_xdr *, void *, unsigned int)&#x27;) converts to incompatible function type [-Wcast-function-type-mismatch]
+  233 |                 (xdrproc_t) xdr_Device_Error, (caddr_t) &amp;clnt_res,
+      |                 ^~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/nix/store/r2bizi7z4icdkizlm707qkp97q1kjz02-apple-sdk-14.4/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/rpc/clnt.h:197:52: note: expanded from macro &#x27;clnt_call&#x27;
+  197 |         ((*(rh)-&gt;cl_ops-&gt;cl_call)(rh, proc, xargs, argsp, xres, resp, secs))
+      |                                                           ^~~~
+src/scpi/vxi_clnt.c:248:3: warning: cast from &#x27;int (*)(XDR *, Device_Error *)&#x27; (aka &#x27;int (*)(struct __rpc_xdr *, struct Device_Error *)&#x27;) to &#x27;xdrproc_t&#x27; (aka &#x27;int (*)(struct __rpc_xdr *, void *, unsigned int)&#x27;) converts to incompatible function type [-Wcast-function-type-mismatch]
+  248 |                 (xdrproc_t) xdr_Device_Error, (caddr_t) &amp;clnt_res,
+      |                 ^~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/nix/store/r2bizi7z4icdkizlm707qkp97q1kjz02-apple-sdk-14.4/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/rpc/clnt.h:197:52: note: expanded from macro &#x27;clnt_call&#x27;
+  197 |         ((*(rh)-&gt;cl_ops-&gt;cl_call)(rh, proc, xargs, argsp, xres, resp, secs))
+      |                                                           ^~~~
+src/scpi/vxi_clnt.c:262:3: warning: cast from &#x27;int (*)(XDR *, Device_SrqParms *)&#x27; (aka &#x27;int (*)(struct __rpc_xdr *, struct Device_SrqParms *)&#x27;) to &#x27;xdrproc_t&#x27; (aka &#x27;int (*)(struct __rpc_xdr *, void *, unsigned int)&#x27;) converts to incompatible function type [-Wcast-function-type-mismatch]
+  262 |                 (xdrproc_t) xdr_Device_SrqParms, (caddr_t) argp,
+      |                 ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/nix/store/r2bizi7z4icdkizlm707qkp97q1kjz02-apple-sdk-14.4/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/rpc/clnt.h:197:38: note: expanded from macro &#x27;clnt_call&#x27;
+  197 |         ((*(rh)-&gt;cl_ops-&gt;cl_call)(rh, proc, xargs, argsp, xres, resp, secs))
+      |                                             ^~~~~
+32 warnings generated.
+make: *** [Makefile:2304: all] Error 2</pre>
 
-### Is this issue important to you?
+libsigrok-sipeed
+<pre>src/scpi/vxi_clnt.c:233:3: warning: cast from &#x27;int (*)(XDR *, Device_Error *)&#x27; (aka &#x27;int (*)(struct __rpc_xdr *, struct Device_Error *)&#x27;) to &#x27;xdrproc_t&#x27; (aka &#x27;int (*)(struct __rpc_xdr *, void *, unsigned int)&#x27;) converts to incompatible function type [-Wcast-function-type-mismatch]
+  233 |                 (xdrproc_t) xdr_Device_Error, (caddr_t) &amp;clnt_res,
+      |                 ^~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/nix/store/r2bizi7z4icdkizlm707qkp97q1kjz02-apple-sdk-14.4/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/rpc/clnt.h:197:52: note: expanded from macro &#x27;clnt_call&#x27;
+  197 |         ((*(rh)-&gt;cl_ops-&gt;cl_call)(rh, proc, xargs, argsp, xres, resp, secs))
+      |                                                           ^~~~
+src/scpi/vxi_clnt.c:248:3: warning: cast from &#x27;int (*)(XDR *, Device_Error *)&#x27; (aka &#x27;int (*)(struct __rpc_xdr *, struct Device_Error *)&#x27;) to &#x27;xdrproc_t&#x27; (aka &#x27;int (*)(struct __rpc_xdr *, void *, unsigned int)&#x27;) converts to incompatible function type [-Wcast-function-type-mismatch]
+  248 |                 (xdrproc_t) xdr_Device_Error, (caddr_t) &amp;clnt_res,
+      |                 ^~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/nix/store/r2bizi7z4icdkizlm707qkp97q1kjz02-apple-sdk-14.4/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/rpc/clnt.h:197:52: note: expanded from macro &#x27;clnt_call&#x27;
+  197 |         ((*(rh)-&gt;cl_ops-&gt;cl_call)(rh, proc, xargs, argsp, xres, resp, secs))
+      |                                                           ^~~~
+src/scpi/vxi_clnt.c:262:3: warning: cast from &#x27;int (*)(XDR *, Device_SrqParms *)&#x27; (aka &#x27;int (*)(struct __rpc_xdr *, struct Device_SrqParms *)&#x27;) to &#x27;xdrproc_t&#x27; (aka &#x27;int (*)(struct __rpc_xdr *, void *, unsigned int)&#x27;) converts to incompatible function type [-Wcast-function-type-mismatch]
+  262 |                 (xdrproc_t) xdr_Device_SrqParms, (caddr_t) argp,
+      |                 ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/nix/store/r2bizi7z4icdkizlm707qkp97q1kjz02-apple-sdk-14.4/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/rpc/clnt.h:197:38: note: expanded from macro &#x27;clnt_call&#x27;
+  197 |         ((*(rh)-&gt;cl_ops-&gt;cl_call)(rh, proc, xargs, argsp, xres, resp, secs))
+      |                                             ^~~~~
+32 warnings generated.
+make: *** [Makefile:2317: all] Error 2</pre>
 
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/610050
+python315Packages.sigrok
+<pre>      |                 ^~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/nix/store/r2bizi7z4icdkizlm707qkp97q1kjz02-apple-sdk-14.4/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/rpc/clnt.h:197:52: note: expanded from macro &#x27;clnt_call&#x27;
+  197 |         ((*(rh)-&gt;cl_ops-&gt;cl_call)(rh, proc, xargs, argsp, xres, resp, secs))
+      |                                                           ^~~~
+src/scpi/vxi_clnt.c:248:3: warning: cast from &#x27;int (*)(XDR *, Device_Error *)&#x27; (aka &#x27;int (*)(struct __rpc_xdr *, struct Device_Error *)&#x27;) to &#x27;xdrproc_t&#x27; (aka &#x27;int (*)(struct __rpc_xdr *, void *, unsigned int)&#x27;) converts to incompatible function type [-Wcast-function-type-mismatch]
+  248 |                 (xdrproc_t) xdr_Device_Error, (caddr_t) &amp;clnt_res,
+      |                 ^~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/nix/store/r2bizi7z4icdkizlm707qkp97q1kjz02-apple-sdk-14.4/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/rpc/clnt.h:197:52: note: expanded from macro &#x27;clnt_call&#x27;
+  197 |         ((*(rh)-&gt;cl_ops-&gt;cl_call)(rh, proc, xargs, argsp, xres, resp, secs))
+      |                                                           ^~~~
+src/scpi/vxi_clnt.c:262:3: warning: cast from &#x27;int (*)(XDR *, Device_SrqParms *)&#x27; (aka &#x27;int (*)(struct __rpc_xdr *, struct Device_SrqParms *)&#x27;) to &#x27;xdrproc_t&#x27; (aka &#x27;int (*)(struct __rpc_xdr *, void *, unsigned int)&#x27;) converts to incompatible function type [-Wcast-function-type-mismatch]
+  262 |                 (xdrproc_t) xdr_Device_SrqParms, (caddr_t) argp,
+      |                 ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/nix/store/r2bizi7z4icdkizlm707qkp97q1kjz02-apple-sdk-14.4/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/rpc/clnt.h:197:38: note: expanded from macro &#x27;clnt_call&#x27;
+  197 |         ((*(rh)-&gt;cl_ops-&gt;cl_call)(rh, proc, xargs, argsp, xres, resp, secs))
+      |                                             ^~~~~
+make[1]: *** [Makefile:4325: src/scpi/vxi_xdr.lo] Error 1
+make[1]: *** Waiting for unfinished jobs....
+32 warnings generated.
+make: *** [Makefile:2304: all] Error 2</pre>
