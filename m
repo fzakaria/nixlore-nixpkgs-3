@@ -1,64 +1,41 @@
-From: "Alberth Matos" <alberth@matos.cc>
+From: "LorenzBischof" <1837725+LorenzBischof@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 054/100] zapp: 1.0.2 -> 1.2.1
-Date: Fri, 01 Jan 2027 09:52:49 +0000
-Message-ID: <610097.patch.2654a08c493f@nixpkgs.nixlore.dev>
+Subject: [PATCH 055/100] picocrypt-ng: fix build with go 1.27
+Date: Fri, 01 Jan 2027 09:52:50 +0000
+Message-ID: <610097.patch.236331701879@nixpkgs.nixlore.dev>
 In-Reply-To: <610097@nixpkgs.nixlore.dev>
 References: <610097@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610097/commits/2654a08c493f5efa868372b251221135b1cc3ef8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610097/commits/2363317018791791244b17ba0e0e603a99064176
 X-GitHub-Login: DerDennisOP
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Add cacert to nativeCheckInputs on Linux, as suggested by Mr-Stoneman in review.
-
-(cherry picked from commit 9e1af0ca59ac02bf6f7273d7d295e157a22604a5)
+Assisted-by: Claude Code (Claude Opus 5.5)
+(cherry picked from commit 797a2fed0f17aa5e3cf97abdde1cdce2d476c88d)
 ---
- pkgs/by-name/za/zapp/package.nix | 11 ++++++++---
- 1 file changed, 8 insertions(+), 3 deletions(-)
+ pkgs/by-name/pi/picocrypt-ng/package.nix | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/za/zapp/package.nix b/pkgs/by-name/za/zapp/package.nix
-index f07a600143b9..a37012f3552a 100644
---- a/pkgs/by-name/za/zapp/package.nix
-+++ b/pkgs/by-name/za/zapp/package.nix
-@@ -2,6 +2,7 @@
-   lib,
-   udev,
-   stdenv,
-+  cacert,
-   pkg-config,
-   rustPlatform,
-   fetchFromGitHub,
-@@ -11,7 +12,7 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "zapp";
--  version = "1.0.2";
-+  version = "1.2.1";
- 
-   __structuredAttrs = true;
- 
-@@ -19,7 +20,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     owner = "zsa";
-     repo = "zapp";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-K+L8Hyw8BFyYoHGofRJrZqwTwth3Q2ypAq3uj8rO57I=";
-+    hash = "sha256-S2kDRBZKqHMxnyAVeXyKMszrgYcEUWtsjCPSXstzQgU=";
-   };
- 
-   nativeBuildInputs = [
-@@ -30,7 +31,11 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     udev
+diff --git a/pkgs/by-name/pi/picocrypt-ng/package.nix b/pkgs/by-name/pi/picocrypt-ng/package.nix
+index 026dbbad8989..e88f32c819b2 100644
+--- a/pkgs/by-name/pi/picocrypt-ng/package.nix
++++ b/pkgs/by-name/pi/picocrypt-ng/package.nix
+@@ -51,12 +51,15 @@ buildGoModule (finalAttrs: {
+     writableTmpDirAsHomeHook
    ];
  
--  cargoHash = "sha256-4MhPi6Ej37M+O7OE5sgzS7zhUhgawLEwxkNRSadwVcI=";
-+  nativeCheckInputs = lib.optionals stdenv.hostPlatform.isLinux [
-+    cacert
-+  ];
-+
-+  cargoHash = "sha256-0+FVXlEoQgG99AuOOfS8F6NJSsyAahz8ClrH/8pDvno=";
-   passthru.updateScript = nix-update-script { };
-   nativeInstallCheckInputs = [ versionCheckHook ];
-   doInstallCheck = true;
+-  # git ls-files doesn't work as source is not a git repo
+   checkFlags =
+     let
+       skippedTests = [
++        # git ls-files doesn't work as source is not a git repo
+         "TestOldVersionLiteralsAreAllowlisted"
+         "TestLinuxAppIdentityContract"
++        # Go 1.27 changed DEFLATE output, so the generated ZIP no longer exceeds 1000:1.
++        # https://go.dev/doc/go1.27#compressflatepkgcompressflate
++        "TestUnpackRejectsHighlyCompressedFileAboveFloor"
+       ];
+     in
+     [ "-skip=^${builtins.concatStringsSep "$|^" skippedTests}$" ];
