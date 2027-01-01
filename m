@@ -1,22 +1,17 @@
-From: "KiaraGrouwstra" <KiaraGrouwstra@users.noreply.github.com>
+From: "keenanweaver" <keenanweaver@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] lib.options: add `optionToDoc`
-Date: Fri, 01 Jan 2027 13:17:12 +0000
-Message-ID: <553364.rc5116725469@nixpkgs.nixlore.dev>
-In-Reply-To: <553364.rc4580276501@nixpkgs.nixlore.dev>
-References: <553364@nixpkgs.nixlore.dev> <553364.rc4580276501@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/retroarch: add libretro team, modernize
+Date: Fri, 01 Jan 2027 13:17:20 +0000
+Message-ID: <609328.r6583538020@nixpkgs.nixlore.dev>
+In-Reply-To: <609328@nixpkgs.nixlore.dev>
+References: <609328@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553364#discussion_r5116725469
-X-GitHub-Login: KiaraGrouwstra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609328#pullrequestreview-6583538020
+X-GitHub-Login: keenanweaver
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/lib/tests/misc.nix b/lib/tests/misc.nix
-> @@ -3565,6 +3365,446 @@ runTests {
->      ];
->    };
->  
-> +  testOptionToDoc = {
+Approved.
 
-yeah such separate name spaces makes sense
+Reviewed-by: keenanweaver <keenanweaver@users.noreply.github.com>
