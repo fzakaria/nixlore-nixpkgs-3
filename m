@@ -1,24 +1,53 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Patka" <patka@patka.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.11] php/buildPecl: fix loading of extension dependencies
-Date: Fri, 01 Jan 2027 20:52:35 +0000
-Message-ID: <610284@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] php/buildPecl: fix loading of extension dependencies
+Date: Fri, 01 Jan 2027 20:52:36 +0000
+Message-ID: <610284.patch.26356d0e09fa@nixpkgs.nixlore.dev>
+In-Reply-To: <610284@nixpkgs.nixlore.dev>
+References: <610284@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610284
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610284/commits/26356d0e09fa4f07a87c3abaef2531965fcd0113
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.11`, triggered by a label in #610186.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 904a06f5a9f274bb6d676121b772df064876a8f8)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/610284
-base-commit: e5151cbc32874e7f2ea68c09675f118014c4aeef
+ pkgs/build-support/php/build-pecl.nix | 2 ++
+ pkgs/test/php/default.nix             | 9 +++++++++
+ 2 files changed, 11 insertions(+)
+
+diff --git a/pkgs/build-support/php/build-pecl.nix b/pkgs/build-support/php/build-pecl.nix
+index eaaf2b109fcf..d36ee0565a11 100644
+--- a/pkgs/build-support/php/build-pecl.nix
++++ b/pkgs/build-support/php/build-pecl.nix
+@@ -75,6 +75,8 @@ lib.extendMkDerivation {
+       '';
+ 
+       passthru = passthru // {
++        inherit internalDeps peclDeps;
++
+         # These flags were introduced for `nix-update` so that it can update
+         # PHP extensions correctly.
+         # See the corresponding PR: https://github.com/Mic92/nix-update/pull/123
+diff --git a/pkgs/test/php/default.nix b/pkgs/test/php/default.nix
+index c203bc026fce..8f79a9a45ac2 100644
+--- a/pkgs/test/php/default.nix
++++ b/pkgs/test/php/default.nix
+@@ -45,6 +45,15 @@ in
+     $phpWithImagick/bin/php -r 'exit(extension_loaded("imagick") ? 0 : 1);' && ok || nok
+   '';
+ 
++  # Regression test for https://github.com/NixOS/nixpkgs/pull/610186:
++  # PECL extensions used to lose their `internalDeps` and `peclDeps`, so
++  # `withExtensions` didn't load the extensions they depend on.
++  withExtensions-loads-extension-dependencies = runTest "php-test-withExtensions-loads-extension-dependencies" ''
++    phpWithRedis="${php.withExtensions ({ all, ... }: [ all.redis ])}"
++    checking "that redis extension is present when enabled without its session dependency"
++    $phpWithRedis/bin/php -r 'exit(extension_loaded("redis") ? 0 : 1);' && ok || nok
++  '';
++
+   overrideAttrs-preserves-enabled-extensions =
+     let
+       customPhp = (php.withExtensions ({ all, ... }: [ all.imagick ])).overrideAttrs (attrs: {
