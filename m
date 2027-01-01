@@ -1,47 +1,28 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "NyCodeGHG" <NyCodeGHG@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.aioelectricitymaps: 1.2.1 -> 1.2.2
-Date: Fri, 01 Jan 2027 15:37:08 +0000
-Message-ID: <610191.patch.5683c06eefc6@nixpkgs.nixlore.dev>
-In-Reply-To: <610191@nixpkgs.nixlore.dev>
-References: <610191@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] sonarr, radarr, prowlarr: let Nix handle updates
+Date: Fri, 01 Jan 2027 15:37:11 +0000
+Message-ID: <604374.rc5117349693@nixpkgs.nixlore.dev>
+In-Reply-To: <604374.patch.efa7430de0e9@nixpkgs.nixlore.dev>
+References: <604374@nixpkgs.nixlore.dev> <604374.patch.efa7430de0e9@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610191/commits/5683c06eefc64f05538fb2eab64faf0f61a7347f
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604374#discussion_r5117349693
+X-GitHub-Login: NyCodeGHG
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/jpbede/aioelectricitymaps/releases/tag/v1.2.2
----
- .../python-modules/aioelectricitymaps/default.nix        | 9 +++------
- 1 file changed, 3 insertions(+), 6 deletions(-)
+> diff --git a/pkgs/by-name/pr/prowlarr/package.nix b/pkgs/by-name/pr/prowlarr/package.nix
+> @@ -141,6 +145,13 @@ buildDotnetModule {
+> [...]
+>  
+>    passthru = {
+> +    package_info = (formats.keyValue { }).generate "${finalAttrs.pname}-package_info" {
+> +      PackageAuthor = "[NixOS](https://nixos.org)";
+> +      PackageVersion = finalAttrs.version;
+> +      UpdateMethod = "External";
+> +      UpdateMethodMessage = "Prowlarr is managed by Nix. Update it through your system configuration.";
+> +    };
 
-diff --git a/pkgs/development/python-modules/aioelectricitymaps/default.nix b/pkgs/development/python-modules/aioelectricitymaps/default.nix
-index 80b7a30b6100..fc71321eb917 100644
---- a/pkgs/development/python-modules/aioelectricitymaps/default.nix
-+++ b/pkgs/development/python-modules/aioelectricitymaps/default.nix
-@@ -16,20 +16,17 @@
- 
- buildPythonPackage rec {
-   pname = "aioelectricitymaps";
--  version = "1.2.1";
-+  version = "1.2.2";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "jpbede";
-     repo = "aioelectricitymaps";
-     tag = "v${version}";
--    hash = "sha256-9N99xmCFh9/4PGPeKhbk5zmkHKoRVJSKfSJHcFPcGn8=";
-+    hash = "sha256-eydmLW0wxU8y5QRSztbbfmkazSyRYVDSbm4VEa19mdE=";
-   };
- 
--  postPatch = ''
--    substituteInPlace pyproject.toml \
--      --replace-fail "uv_build>=0.13.12,<0.14" "uv_build"
--  '';
-+  pythonRelaxBuildSystem = true;
- 
-   build-system = [ uv-build ];
- 
+Why is this in passthru?
+I don't really see a reason to expose that
