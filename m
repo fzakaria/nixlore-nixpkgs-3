@@ -1,15 +1,15 @@
-From: "keenanweaver" <keenanweaver@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] amiberry: 8.6.0 -> 8.6.1
-Date: Fri, 01 Jan 2027 13:00:29 +0000
-Message-ID: <609716.merged.1798808429@nixpkgs.nixlore.dev>
-In-Reply-To: <609716@nixpkgs.nixlore.dev>
-References: <609716@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] iosevka: 34.9.2 -> 34.10.0
+Date: Fri, 01 Jan 2027 13:01:21 +0000
+Message-ID: <610049.merged.1798808481@nixpkgs.nixlore.dev>
+In-Reply-To: <610049@nixpkgs.nixlore.dev>
+References: <610049@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609716
-X-GitHub-Login: keenanweaver
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610049
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d4c8d003a453bc1fe6882a5fe3e03b3fa14ea124.
+Merged into master as f432ccee1a7c587cf67b2e2d8dfb2f1a56bd9ae8.
