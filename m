@@ -1,28 +1,28 @@
 From: "KiaraGrouwstra" <KiaraGrouwstra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/8] lib.options: add `optionToDoc`
-Date: Fri, 01 Jan 2027 13:49:35 +0000
-Message-ID: <553364.rc5116862930@nixpkgs.nixlore.dev>
-In-Reply-To: <553364.rc4580522252@nixpkgs.nixlore.dev>
-References: <553364@nixpkgs.nixlore.dev> <553364.rc4580522252@nixpkgs.nixlore.dev>
+Date: Fri, 01 Jan 2027 13:51:43 +0000
+Message-ID: <553364.rc5116871382@nixpkgs.nixlore.dev>
+In-Reply-To: <553364.rc4585266036@nixpkgs.nixlore.dev>
+References: <553364@nixpkgs.nixlore.dev> <553364.rc4585266036@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553364#discussion_r5116862930
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553364#discussion_r5116871382
 X-GitHub-Login: KiaraGrouwstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20270101134935.QcN2U0Hz0DDW6WObMGz6exD9u1jrtJtMTEQ6d1LBbXc@z>
+Message-ID: <20270101135143.dRnWrAoItOW2bayv-1HHoga-hrUYliBuFiWtIsN7n7Y@z>
 
 > diff --git a/lib/options.nix b/lib/options.nix
-> @@ -564,66 +575,459 @@ rec {
+> @@ -564,66 +575,480 @@ rec {
 > [...]
-> +  */
-> +  optionToDoc' =
-> +    {
-> +      mode ? "input",
-> +    }:
-> +    assert elem mode [
-> +      "input"
-> +      "output"
+> +        referenced = [ desc ];
+> +        defs = { };
+> +      }
+> +    else
+>        let
+> -        name = showOption opt.loc;
+> -        visible = opt.visible or true;
+> -        docOption = {
 
-thanks for updating the PR description, let's mark this thread as resolved then
+ok thanks - let's resolve this thread.
