@@ -1,15 +1,15 @@
-From: "wucke13" <wucke13@users.noreply.github.com>
+From: "4evy" <4evy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] linuxcnc: module init
+Subject: Re: Discord: can't display participants cam and screen shares
 Date: Fri, 01 Jan 2027 14:49:52 +0000
-Message-ID: <513364.c8283580885@nixpkgs.nixlore.dev>
-In-Reply-To: <513364@nixpkgs.nixlore.dev>
-References: <513364@nixpkgs.nixlore.dev>
+Message-ID: <597743.closed.1798814992@nixpkgs.nixlore.dev>
+In-Reply-To: <597743@nixpkgs.nixlore.dev>
+References: <597743@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513364#issuecomment-8283580885
-X-GitHub-Login: wucke13
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/597743
+X-GitHub-Login: 4evy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Sigmanificient  thank you for the hint, good catch! I squashed your commit into mine and rebased :)
+Closed.
