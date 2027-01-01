@@ -1,55 +1,15 @@
-From: "Yoan Wainmann" <106609173+YoanWai@users.noreply.github.com>
+From: "tejing1" <tejing1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] agent-manager: 0.43.1 -> 0.51.0
-Date: Sat, 24 Oct 2026 16:50:28 +0000
-Message-ID: <578383.patch.329dd4ec0ac3@nixpkgs.nixlore.dev>
-In-Reply-To: <578383@nixpkgs.nixlore.dev>
-References: <578383@nixpkgs.nixlore.dev>
+Subject: Re: nixos/buildFHSEnv: /etc/localtime symlink to /.host-etc/localtime hides the zone name, so Java falls back to GMT
+Date: Fri, 01 Jan 2027 05:10:08 +0000
+Message-ID: <610050.c8273673604@nixpkgs.nixlore.dev>
+In-Reply-To: <610050@nixpkgs.nixlore.dev>
+References: <610050@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578383/commits/329dd4ec0ac3eb46990555c815a6fb19540fefa2
-X-GitHub-Login: YoanWai
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/610050#issuecomment-8273673604
+X-GitHub-Login: tejing1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/YoanWai/agent-manager/releases/tag/v0.51.0
-Assisted-by: Claude Code (Claude Opus 5.6)
----
- pkgs/by-name/ag/agent-manager/package.nix | 10 +++++++---
- 1 file changed, 7 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/by-name/ag/agent-manager/package.nix b/pkgs/by-name/ag/agent-manager/package.nix
-index f9d891473eeb..60a4240fd90d 100644
---- a/pkgs/by-name/ag/agent-manager/package.nix
-+++ b/pkgs/by-name/ag/agent-manager/package.nix
-@@ -13,16 +13,16 @@
- buildGo127Module (finalAttrs: {
-   pname = "agent-manager";
-   __structuredAttrs = true;
--  version = "0.43.1";
-+  version = "0.51.0";
- 
-   src = fetchFromGitHub {
-     owner = "YoanWai";
-     repo = "agent-manager";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-H1vciNZfNeF3WNln7GW6bNB7NMz3soHp9zo4d1GLxos=";
-+    hash = "sha256-ZRmYd+HQNl44L1rHTkJyiileWUo+WawLBxCvwroczc8=";
-   };
- 
--  vendorHash = "sha256-iIYkIqpO2gjcC8z8jCc57akV0As2CjZQ75FguTmtKqA=";
-+  vendorHash = "sha256-LEPWzcxgj1y1ZqHqBEU3867K3QB9JWL7CUqaHC2jW9E=";
- 
-   # only the root package is a program for users; the rest are repo tooling and examples
-   excludedPackages = [
-@@ -62,6 +62,10 @@ buildGo127Module (finalAttrs: {
-         # the build sandbox
-         "TestRunInPaneDeliversALongCommandToAShellWithoutLineEditing"
-         "TestRunInPaneLeavesTheAgentInFrontAndNoScript"
-+
-+        # the test runs /bin/sh through a symlink with another name, which the
-+        # busybox shell of the build sandbox does not support
-+        "TestSessionOfProcessStopsAtClaudesDaemon"
-       ];
-     in
-     [ "-skip=^${lib.concatStringsSep "$|^" skippedTests}$" ];
+Well, given the documentation in `man 5 localtime`, it seems like we need to fix the `/etc/localtime` symlink to be direct whatever the case... much as I don't want to add another special case to this code, it's a better solution as it makes the buildFHSEnv environment match standards (as well the host's environment) better. Java may happen to have a fallback, but that's not actually a documented option for the interface in question.
