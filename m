@@ -1,49 +1,61 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] home-assistant.python3Packages.hassfest: hardcode path to ruff
-Date: Fri, 01 Jan 2027 00:42:48 +0000
-Message-ID: <610002@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] home-assistant.python3Packages.hassfest: hardcode path to ruff
+Date: Fri, 01 Jan 2027 00:42:49 +0000
+Message-ID: <610002.patch.9f7368012e78@nixpkgs.nixlore.dev>
+In-Reply-To: <610002@nixpkgs.nixlore.dev>
+References: <610002@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610002
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610002/commits/9f7368012e78d2a45c89db6032372cd0f41b8afb
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/610002
-base-commit: 54dc58cacd6a7b0fc992e5df4d135b86ba30cabb
+ .../python-modules/hassfest/default.nix             | 13 +++++++++++--
+ 1 file changed, 11 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/servers/home-assistant/python-modules/hassfest/default.nix b/pkgs/servers/home-assistant/python-modules/hassfest/default.nix
+index 142c3d959bcd..ec76e2e81bba 100644
+--- a/pkgs/servers/home-assistant/python-modules/hassfest/default.nix
++++ b/pkgs/servers/home-assistant/python-modules/hassfest/default.nix
+@@ -1,13 +1,16 @@
+ {
+   buildPythonPackage,
+   home-assistant,
++  lib,
+ 
+   # build-system
+   setuptools,
+ 
++  # dependencies
++  ruff,
++
+   # tests
+   pytestCheckHook,
+-  ruff,
+ }:
+ 
+ buildPythonPackage {
+@@ -18,13 +21,19 @@ buildPythonPackage {
+ 
+   sourceRoot = "${home-assistant.src.name}/packages/hassfest";
+ 
++  postPatch = ''
++    substituteInPlace hassfest/serializer.py\
++      --replace-fail 'sys.executable, "-m", "ruff"' '"${lib.getExe ruff}"'
++  '';
++
+   build-system = [ setuptools ];
+ 
++  pythonRemoveDeps = [ "ruff" ];
++
+   pythonImportsCheck = [ "hassfest" ];
+ 
+   nativeCheckInputs = [
+     pytestCheckHook
+-    ruff
+   ];
+ 
+   meta = home-assistant.meta // {
