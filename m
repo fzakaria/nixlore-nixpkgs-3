@@ -1,23 +1,30 @@
-From: "agowa" <agowa@users.noreply.github.com>
+From: "kamadorueda" <kamadorueda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] monero: tighten the sandbox
-Date: Fri, 01 Jan 2027 19:34:23 +0000
-Message-ID: <596832.rc5118505528@nixpkgs.nixlore.dev>
-In-Reply-To: <596832.rc5019023631@nixpkgs.nixlore.dev>
-References: <596832@nixpkgs.nixlore.dev> <596832.rc5019023631@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stylelint: 18.2.0 -> 18.3.0
+Date: Fri, 01 Jan 2027 21:44:52 +0000
+Message-ID: <609628.r6586231024@nixpkgs.nixlore.dev>
+In-Reply-To: <609628@nixpkgs.nixlore.dev>
+References: <609628@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596832#discussion_r5118505528
-X-GitHub-Login: agowa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609628#pullrequestreview-6586231024
+X-GitHub-Login: kamadorueda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20270101193423.im4MQpGY4w3Ob4WXecjKv5GMvXUqUvBCzDsyRoQePK0@z>
 
-> diff --git a/nixos/modules/services/networking/monero.nix b/nixos/modules/services/networking/monero.nix
-> @@ -267,6 +289,25 @@ in
->          '';
->        };
->  
-> +      randomxFullMem =
+Approved.
 
-ok
+Run: https://github.com/kamadorueda/nixpkgs-review-gha/actions/runs/52902305436
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+@NixOS/nixpkgs-merge-bot merge
+
+Reviewed-by: kamadorueda <kamadorueda@users.noreply.github.com>
