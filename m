@@ -1,40 +1,27 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "VuiMuich" <VuiMuich@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] phpExtensions.swoole: 6.3.2 -> 6.3.3
-Date: Fri, 01 Jan 2027 19:49:01 +0000
-Message-ID: <609977.c8289472350@nixpkgs.nixlore.dev>
-In-Reply-To: <609977@nixpkgs.nixlore.dev>
-References: <609977@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cliamp: 2.5.0 -> 3.1.0
+Date: Fri, 01 Jan 2027 19:50:55 +0000
+Message-ID: <604975.c8289509132@nixpkgs.nixlore.dev>
+In-Reply-To: <604975@nixpkgs.nixlore.dev>
+References: <604975@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609977#issuecomment-8289472350
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604975#issuecomment-8289509132
+X-GitHub-Login: VuiMuich
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+## `nixpkgs-review` result
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`f30609a`](https://github.com/Defelo/nixpkgs-review-gha/commit/f30609a21623c2f1c38db22c75e1982bf927f2fd))
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 609977`
-Commit: [`a650a9673e3b89e185690cbe2afd22f0ba96bd34`](https://github.com/NixOS/nixpkgs/commit/a650a9673e3b89e185690cbe2afd22f0ba96bd34) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/a650a9673e3b89e185690cbe2afd22f0ba96bd34..pull/609977/head))
-Merge: [`9751d3efdebed33c24a357233291b0303b1f2494`](https://github.com/NixOS/nixpkgs/commit/9751d3efdebed33c24a357233291b0303b1f2494)
-
-Triggered by @piotrkwiecinski (2151333)
-Logs: https://github.com/piotrkwiecinski/nixpkgs-review-gha/actions/runs/53189552692/attempts/1
+Command: `nixpkgs-review pr 604975`
+Commit: `880366ad3ca3d978e10f8e5234e5534b1c70c8e4`
 
 ---
 ### `x86_64-linux`
-:white_check_mark: 3 packages built:
 
-- phpExtensions.swoole (php85Extensions.swoole)
-- php84Extensions.swoole
-- php83Extensions.swoole
+  ✅ 1 package built:
 
----
-### `aarch64-linux`
-:white_check_mark: 3 packages built:
-
-- phpExtensions.swoole (php85Extensions.swoole)
-- php84Extensions.swoole
-- php83Extensions.swoole
+- cliamp
