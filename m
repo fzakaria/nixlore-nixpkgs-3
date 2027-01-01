@@ -1,49 +1,24 @@
-From: "makefu" <makefu@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] darkice: 1.6 -> 1.8
-Date: Fri, 01 Jan 2027 22:42:08 +0000
-Message-ID: <608835.c8292727806@nixpkgs.nixlore.dev>
-In-Reply-To: <608835@nixpkgs.nixlore.dev>
-References: <608835@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.11] linuxPackages.rtl88x2bu: 0-unstable-2026-10-27 -> 0-unstable-2026-12-04
+Date: Fri, 01 Jan 2027 22:42:21 +0000
+Message-ID: <610337@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608835#issuecomment-8292727806
-X-GitHub-Login: makefu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610337
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'd enable the upstream test suite plus a versionCheck to ensure the software still works (and hopefully PRs go through faster):
+Bot-based backport to `release-26.11`, triggered by a label in #598467.
 
-```diff
-diff --git a/pkgs/by-name/da/darkice/package.nix b/pkgs/by-name/da/darkice/package.nix
-index d9b1afc5f0ae..9fb06fd837eb 100644
---- a/pkgs/by-name/da/darkice/package.nix
-+++ b/pkgs/by-name/da/darkice/package.nix
-@@ -13,6 +13,7 @@
-   libvorbis,
-   libsamplerate,
-   autoreconfHook,
-+  versionCheckHook,
- }:
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
- stdenv.mkDerivation (finalAttrs: {
-@@ -53,10 +54,16 @@ stdenv.mkDerivation (finalAttrs: {
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
 
-   enableParallelBuilding = true;
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
 
-+  doCheck = true;
-+
-+  doInstallCheck = true;
-+  nativeInstallCheckInputs = [ versionCheckHook ];
-+
-   meta = {
-     homepage = "http://darkice.org/";
-     description = "Live audio streamer";
-     license = lib.licenses.gpl3;
-+    mainProgram = "darkice";
-     maintainers = with lib.maintainers; [
-       ikervagyok
-       l33tname
-```
-
-the updater "should" work automatically but i think it failed here because the upstream package dropped "trunk" from the build path
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/610337
+base-commit: ecb1a4f288d212373ce28265d49eeb527ca1ed8e
