@@ -1,15 +1,15 @@
-From: "keenanweaver" <keenanweaver@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/retroarch: add libretro team, modernize
-Date: Fri, 01 Jan 2027 13:23:29 +0000
-Message-ID: <609328.merged.1798809809@nixpkgs.nixlore.dev>
-In-Reply-To: <609328@nixpkgs.nixlore.dev>
-References: <609328@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/limine: add expandGenerations and extraEntriesPosition options
+Date: Fri, 01 Jan 2027 13:24:00 +0000
+Message-ID: <594651.c8281965050@nixpkgs.nixlore.dev>
+In-Reply-To: <594651@nixpkgs.nixlore.dev>
+References: <594651@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609328
-X-GitHub-Login: keenanweaver
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594651#issuecomment-8281965050
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8595006e01df120f1c16b42fe9f8c6ac6b5f8af4.
+Sorry, I have been on leave for a while. Let me take a look.
