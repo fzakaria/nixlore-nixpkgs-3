@@ -1,54 +1,34 @@
 From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] bam: use system lua5_4
-Date: Fri, 01 Jan 2027 16:35:04 +0000
-Message-ID: <610213@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bam: use system lua5_4
+Date: Fri, 01 Jan 2027 20:34:36 +0000
+Message-ID: <610213.c8290343108@nixpkgs.nixlore.dev>
+In-Reply-To: <610213@nixpkgs.nixlore.dev>
+References: <610213@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610213
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610213#issuecomment-8290343108
 X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20270101163504.NwBJjBgIGLv5PcHlH1t9RTEXJmAxgBtiiy8bEJHnV7I@z>
 
-bam's `make_unix.sh` always compiles the bundled Lua, so the `lua5_3` input was ignored. Switched to upstream's Makefile, which links ours. It doesn't compile with 5.5, so I went with `lua5_4`.
+## `nixpkgs-review` result
 
-Part of #570322.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+Command: `nixpkgs-review pr 610213`
+Commit: `485823cd3dfbe8830796eee1466fda15ce283210`
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/610213
-base-commit: e556f55815f119f2ac1d98cc7971099c472319cf
+### `x86_64-linux`
+
+  ✅ 1 package built:
+
+- bam
+
+---
+### `aarch64-linux`
+
+  ✅ 1 package built:
+
+- bam
