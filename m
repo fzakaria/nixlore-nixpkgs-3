@@ -1,42 +1,56 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 093/100] broot: 1.63.0 -> 1.64.0
-Date: Fri, 01 Jan 2027 23:23:51 +0000
-Message-ID: <610352.patch.cf47f778ea8a@nixpkgs.nixlore.dev>
+Subject: [PATCH 094/100] python3Packages.mhcflurry: 2.5.46 -> 2.5.49
+Date: Fri, 01 Jan 2027 23:23:52 +0000
+Message-ID: <610352.patch.c3b10d4a9cd5@nixpkgs.nixlore.dev>
 In-Reply-To: <610352@nixpkgs.nixlore.dev>
 References: <610352@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610352/commits/cf47f778ea8a09020bea908c7ff16393f0dbe06f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610352/commits/c3b10d4a9cd5cfc02aa454dab6632e82ae4253b9
 X-GitHub-Login: init0-lux
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/br/broot/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Diff: https://github.com/openvax/mhcflurry/compare/2.5.46...2.5.49
 
-diff --git a/pkgs/by-name/br/broot/package.nix b/pkgs/by-name/br/broot/package.nix
-index 6ec6a212f203..b7db82353ffe 100644
---- a/pkgs/by-name/br/broot/package.nix
-+++ b/pkgs/by-name/br/broot/package.nix
-@@ -14,16 +14,16 @@
+Changelog: https://github.com/openvax/mhcflurry/releases/tag/2.5.49
+---
+ pkgs/development/python-modules/mhcflurry/default.nix | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/mhcflurry/default.nix b/pkgs/development/python-modules/mhcflurry/default.nix
+index e93a284f8a93..3e571e25da9d 100644
+--- a/pkgs/development/python-modules/mhcflurry/default.nix
++++ b/pkgs/development/python-modules/mhcflurry/default.nix
+@@ -31,14 +31,14 @@
  
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "broot";
--  version = "1.63.0";
-+  version = "1.64.0";
+ buildPythonPackage (finalAttrs: {
+   pname = "mhcflurry";
+-  version = "2.5.46";
++  version = "2.5.50";
+   pyproject = true;
  
    src = fetchFromGitHub {
-     owner = "Canop";
-     repo = "broot";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-2fwZV2dxcsSon8jBEKSTXbYlsio4Zz1/JahfYwK2CDE=";
-+    hash = "sha256-sFSI9WfLUDIBQoqif68sGWZocpBiOnZy4D8qNmtkWGg=";
+     owner = "openvax";
+     repo = "mhcflurry";
+     tag = finalAttrs.version;
+-    hash = "sha256-feusKOZW8MDdIqYJLRPMHJkrqHOTjHs1RJAgYtrxT1o=";
++    hash = "sha256-gxseiuAHbN9FIaOeYgiC0NDMRIx2rzRJ11vDnThTifU=";
    };
  
--  cargoHash = "sha256-s9RsLVDBgnzlkUSKhCjXoqWBNuwzunh/hpHVtE1koG0=";
-+  cargoHash = "sha256-Xfp70dxLtj+5d2pUh2UE6648Pqp3KxToZyVGwYXn3ms=";
+   build-system = [
+@@ -142,11 +142,13 @@ buildPythonPackage (finalAttrs: {
+     "test_interrupted_dual_format_calibration_loads_the_newer_file"
  
-   nativeBuildInputs = [
-     installShellFiles
+     # Release tooling: requires the source tree to be a git checkout
++    "test_attached_slurm_and_gcp_produce_consumable_local_run_dir"
+     "test_brev_postprocess_archive_includes_release_holdout"
+     "test_deploy_creates_draft_noninteractively_with_release_notes"
+     "test_deploy_packages_only_requested_processing_variants"
+     "test_deploy_rejects_artifacts_from_a_different_commit"
+     "test_deploy_trained_models_presentation_only_packages_single_tarball"
++    "test_detached_modal_submission_with_confirm_provision_exits_after_submit"
+     "test_release_workflow_brev_prepare_uses_remote_postprocess"
+     "test_release_workflow_ssh_preflight_is_dry_run_visible"
+     "test_release_workflow_validates_selected_runplz_interpreter"
