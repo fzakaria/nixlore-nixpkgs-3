@@ -1,55 +1,52 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "JonasFranke" <JonasFranke@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.axis: 75 -> 76
-Date: Fri, 01 Jan 2027 12:10:33 +0000
-Message-ID: <610117.c8280683175@nixpkgs.nixlore.dev>
-In-Reply-To: <610117@nixpkgs.nixlore.dev>
-References: <610117@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] jinja2-cli: update to v1.1.1
+Date: Fri, 01 Jan 2027 12:06:56 +0000
+Message-ID: <610124@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610117#issuecomment-8280683175
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610124
+X-GitHub-Login: JonasFranke
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20270101120656.GBt5oUyRdZQggK_PYHLJBOdD2DuWxcB_n5RYYJ9aacI@z>
 
-## `nixpkgs-review` result
+## Things done
+- updated to package to v1.1.1
+- added upstream maintainer @mattrobenolt as a package maintainer
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
 
-Command: `nixpkgs-review pr 610117`
-Commit: `38df423cd97b271d4e8b58c9fd0af26b64fff88a`
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-### `x86_64-linux`
-
-  ❌ 1 package failed to build:
-
-- tests.home-assistant-components.axis
-
-  ✅ 1 package built:
-
-- python314Packages.axis
-
----
-
-tests.home-assistant-components.axis
-<pre>  /build/source/homeassistant/components/http/auth.py:147: NotAppKeyWarning: It is recommended to use web.RequestKey instances for keys.
-  https://docs.aiohttp.org/en/stable/web_advanced.html#request-s-storage
-    request[KEY_HASS_USER] = refresh_token.user
-
-tests/components/axis/test_camera.py::test_camera_stream_closed_on_unload[basic]
-  /build/source/homeassistant/components/http/auth.py:148: NotAppKeyWarning: It is recommended to use web.RequestKey instances for keys.
-  https://docs.aiohttp.org/en/stable/web_advanced.html#request-s-storage
-    request[KEY_HASS_REFRESH_TOKEN_ID] = refresh_token.id
-
-tests/components/axis/test_camera.py::test_camera_stream_closed_on_unload[basic]
-  /build/source/homeassistant/components/http/auth.py:250: NotAppKeyWarning: It is recommended to use web.RequestKey instances for keys.
-  https://docs.aiohttp.org/en/stable/web_advanced.html#request-s-storage
-    request[KEY_AUTHENTICATED] = authenticated
-
--- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
---------------------------- snapshot report summary ----------------------------
-39 snapshots passed.
-=========================== short test summary info ============================
-FAILED tests/components/axis/test_config_flow.py::test_flow_aborts_if_no_serial_number[404] - AssertionError: No mock registered for GET http://1.2.3.4/axis-cgi/usergrou...
-================== 1 failed, 94 passed, 62 warnings in 8.07s ===================</pre>
+GitHub: https://github.com/NixOS/nixpkgs/pull/610124
+base-commit: fd67a2570395a26120de3c2717ead7173c5d065b
