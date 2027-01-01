@@ -1,17 +1,29 @@
-From: "faukah" <faukah@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] getmail6: 6.21.04 -> 6.22.00
-Date: Fri, 01 Jan 2027 20:42:28 +0000
-Message-ID: <609923.r6585941505@nixpkgs.nixlore.dev>
-In-Reply-To: <609923@nixpkgs.nixlore.dev>
-References: <609923@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.rich-argparse-plus: fix build
+Date: Fri, 01 Jan 2027 20:44:14 +0000
+Message-ID: <610271.c8290524166@nixpkgs.nixlore.dev>
+In-Reply-To: <610271@nixpkgs.nixlore.dev>
+References: <610271@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609923#pullrequestreview-6585941505
-X-GitHub-Login: faukah
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610271#issuecomment-8290524166
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Reviewed-by: faukah <faukah@users.noreply.github.com>
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 610271`
+Commit: `1a26f01fd165c7bbc73c5f9303649262c7fdb8c6`
+
+---
+### `x86_64-linux`
+
+  ✅ 3 packages built:
+
+- python314Packages.rich-argparse-plus
+- python315Packages.rich-argparse-plus
+- yaralyzer
