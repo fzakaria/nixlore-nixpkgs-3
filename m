@@ -1,56 +1,122 @@
-From: "attilaolah" <attilaolah@users.noreply.github.com>
+From: =?utf-8?q?Attila_Ol=C3=A1h?= <attila@dorn.haus>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] python3Packages.ultralytics: 8.4.51 -> 8.4.271
-Date: Fri, 01 Jan 2027 00:23:58 +0000
-Message-ID: <609992@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] python3Packages.ultralytics: 8.4.51 -> 8.4.271
+Date: Fri, 01 Jan 2027 00:23:59 +0000
+Message-ID: <609992.patch.382fb629fcd2@nixpkgs.nixlore.dev>
+In-Reply-To: <609992@nixpkgs.nixlore.dev>
+References: <609992@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609992
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609992/commits/382fb629fcd2001c95e6e53f9650b6cb85c82a12
 X-GitHub-Login: attilaolah
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20270101002358.WaJJ-lPFQuMliy5r_nUOvxmt6iSemm5TpVjg5OxP9s8@z>
 
 Diff: https://github.com/ultralytics/ultralytics/compare/v8.4.51...v8.4.271
 
 Changelog: https://github.com/ultralytics/ultralytics/releases/tag/v8.4.271
 
-Required for packaging `sgblur`, the blurring API used in [Panoramax](https://panoramax.fr) instances.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+Assisted-by: Antigravity (Gemini Neon)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/609992
-base-commit: 54dc58cacd6a7b0fc992e5df4d135b86ba30cabb
+ .../python-modules/ultralytics/default.nix    | 44 ++++++-------------
+ 1 file changed, 13 insertions(+), 31 deletions(-)
+
+diff --git a/pkgs/development/python-modules/ultralytics/default.nix b/pkgs/development/python-modules/ultralytics/default.nix
+index 35ddc003b47e..e76a6ef9702d 100644
+--- a/pkgs/development/python-modules/ultralytics/default.nix
++++ b/pkgs/development/python-modules/ultralytics/default.nix
+@@ -3,30 +3,24 @@
+   stdenv,
+   buildPythonPackage,
+   fetchFromGitHub,
++  pythonAtLeast,
+ 
+   # build-system
+   setuptools,
+ 
+   # dependencies
+-  lap,
+-  matplotlib,
++  numpy,
++  nvidia-ml-py,
+   opencv-python,
+-  pandas,
+   pillow,
+-  polars,
+   psutil,
+-  py-cpuinfo,
+-  pyyaml,
+   requests,
+-  scipy,
+-  seaborn,
+   torch,
+   torchvision,
+-  tqdm,
++  ultralytics-platform,
+   ultralytics-thop,
+ 
+   # tests
+-  aiohttp,
+   onnx,
+   onnxruntime,
+   pytestCheckHook,
+@@ -34,50 +28,38 @@
+ 
+ buildPythonPackage (finalAttrs: {
+   pname = "ultralytics";
+-  version = "8.4.51";
++  version = "8.4.271";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "ultralytics";
+     repo = "ultralytics";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-vaedx45NlFi2RbrQj16M0bAWuSz+ZlVL8Ivykp54mQU=";
++    hash = "sha256-UonRFfaaGqu9kOwJO7VvvKQvdR2/ec2iOAnP0PIODoI=";
+   };
+ 
+-  postPatch = ''
+-    substituteInPlace pyproject.toml --replace-fail '"setuptools>=70.0.0,<=82.0.1"' '"setuptools"'
+-  '';
+-
+   build-system = [ setuptools ];
+ 
+-  pythonRelaxDeps = [
+-    "numpy"
+-  ];
+-
+   dependencies = [
+-    lap
+-    matplotlib
++    numpy
+     opencv-python
+-    pandas
+     pillow
+-    polars
+     psutil
+-    py-cpuinfo
+-    pyyaml
+     requests
+-    scipy
+-    scipy
+-    seaborn
+     torch
+     torchvision
+-    tqdm
+     ultralytics-thop
++  ]
++  ++ lib.optionals (!stdenv.hostPlatform.isDarwin) [
++    nvidia-ml-py
++  ]
++  ++ lib.optionals (pythonAtLeast "3.11") [
++    ultralytics-platform
+   ];
+ 
+   pythonImportsCheck = [ "ultralytics" ];
+ 
+   nativeCheckInputs = [
+-    aiohttp
+     onnx
+     onnxruntime
+     pytestCheckHook
