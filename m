@@ -1,47 +1,42 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 088/100] python3Packages.aioelectricitymaps: 1.2.1 -> 1.2.2
-Date: Fri, 01 Jan 2027 23:23:46 +0000
-Message-ID: <610352.patch.5683c06eefc6@nixpkgs.nixlore.dev>
+Subject: [PATCH 089/100] python3Packages.whoisdomain: 2.20261218.2 -> 2.20261222.1
+Date: Fri, 01 Jan 2027 23:23:47 +0000
+Message-ID: <610352.patch.516f62dfa243@nixpkgs.nixlore.dev>
 In-Reply-To: <610352@nixpkgs.nixlore.dev>
 References: <610352@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610352/commits/5683c06eefc64f05538fb2eab64faf0f61a7347f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610352/commits/516f62dfa243364bde6a5837eb43d7154512d155
 X-GitHub-Login: init0-lux
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/jpbede/aioelectricitymaps/releases/tag/v1.2.2
----
- .../python-modules/aioelectricitymaps/default.nix        | 9 +++------
- 1 file changed, 3 insertions(+), 6 deletions(-)
+Diff: https://github.com/mboot-github/WhoisDomain/compare/2.20261218.2...2.20261222.1
 
-diff --git a/pkgs/development/python-modules/aioelectricitymaps/default.nix b/pkgs/development/python-modules/aioelectricitymaps/default.nix
-index 80b7a30b6100..fc71321eb917 100644
---- a/pkgs/development/python-modules/aioelectricitymaps/default.nix
-+++ b/pkgs/development/python-modules/aioelectricitymaps/default.nix
-@@ -16,20 +16,17 @@
+Changelog: https://github.com/mboot-github/WhoisDomain/releases/tag/2.20261222.1
+---
+ pkgs/development/python-modules/whoisdomain/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/whoisdomain/default.nix b/pkgs/development/python-modules/whoisdomain/default.nix
+index a2e76b7ee7ee..bc89f401ced1 100644
+--- a/pkgs/development/python-modules/whoisdomain/default.nix
++++ b/pkgs/development/python-modules/whoisdomain/default.nix
+@@ -9,14 +9,14 @@
  
- buildPythonPackage rec {
-   pname = "aioelectricitymaps";
--  version = "1.2.1";
-+  version = "1.2.2";
+ buildPythonPackage (finalAttrs: {
+   pname = "whoisdomain";
+-  version = "2.20261218.2";
++  version = "2.20261222.1";
    pyproject = true;
  
    src = fetchFromGitHub {
-     owner = "jpbede";
-     repo = "aioelectricitymaps";
-     tag = "v${version}";
--    hash = "sha256-9N99xmCFh9/4PGPeKhbk5zmkHKoRVJSKfSJHcFPcGn8=";
-+    hash = "sha256-eydmLW0wxU8y5QRSztbbfmkazSyRYVDSbm4VEa19mdE=";
+     owner = "mboot-github";
+     repo = "WhoisDomain";
+     tag = finalAttrs.version;
+-    hash = "sha256-7ZjkmAhqp84RSCeqXI1xby8IybYLQbTqAJQg8fgCx34=";
++    hash = "sha256-kOLZkaIb8X93NT5mohRJbvXILIczCt3iinZsFpvHnAg=";
    };
  
--  postPatch = ''
--    substituteInPlace pyproject.toml \
--      --replace-fail "uv_build>=0.13.12,<0.14" "uv_build"
--  '';
-+  pythonRelaxBuildSystem = true;
- 
-   build-system = [ uv-build ];
- 
+   build-system = [ hatchling ];
