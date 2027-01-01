@@ -1,53 +1,559 @@
-From: "fuchsrot" <fuchsrot@users.noreply.github.com>
+From: "Sebastian Kempken" <mail@fuchsrot.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] sublime-merge, sublime-merge-dev: move to by-name
-Date: Fri, 01 Jan 2027 15:12:56 +0000
-Message-ID: <610187@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] sublime-merge, sublime-merge-dev: move to by-name
+Date: Fri, 01 Jan 2027 15:12:57 +0000
+Message-ID: <610187.patch.487dde47214f@nixpkgs.nixlore.dev>
+In-Reply-To: <610187@nixpkgs.nixlore.dev>
+References: <610187@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610187
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610187/commits/487dde47214ffa9ee23626df8edeea245d61b4d3
 X-GitHub-Login: fuchsrot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Move `sublime-merge` and `sublime-merge-dev` to by-name approach to benefit from auto merge bot approach.
-
-## Things done
-
-- Move the sublime packages to by-name folder
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+Assisted-by: Claude Code (Claude Opus 5.6)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/610187
-base-commit: a9c92b832ee62814ceea05b618b743b45ef59849
+ .../sublime-merge/common.nix                  | 224 -----------------
+ .../sublime-merge/default.nix                 |  19 --
+ pkgs/by-name/su/sublime-merge-dev/package.nix |  11 +
+ pkgs/by-name/su/sublime-merge/package.nix     | 238 ++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |   5 -
+ 5 files changed, 249 insertions(+), 248 deletions(-)
+ delete mode 100644 pkgs/applications/version-management/sublime-merge/common.nix
+ delete mode 100644 pkgs/applications/version-management/sublime-merge/default.nix
+ create mode 100644 pkgs/by-name/su/sublime-merge-dev/package.nix
+ create mode 100644 pkgs/by-name/su/sublime-merge/package.nix
+
+diff --git a/pkgs/applications/version-management/sublime-merge/common.nix b/pkgs/applications/version-management/sublime-merge/common.nix
+deleted file mode 100644
+index 6da696577873..000000000000
+--- a/pkgs/applications/version-management/sublime-merge/common.nix
++++ /dev/null
+@@ -1,224 +0,0 @@
+-{
+-  buildVersion,
+-  dev ? false,
+-  aarch64sha256,
+-  x64sha256,
+-}:
+-
+-{
+-  fetchurl,
+-  lib,
+-  stdenv,
+-  libx11,
+-  glib,
+-  libGL,
+-  glibcLocales,
+-  gtk3,
+-  cairo,
+-  pango,
+-  libredirect,
+-  makeWrapper,
+-  wrapGAppsHook3,
+-  pkexecPath ? "/run/wrappers/bin/pkexec",
+-  writeShellScript,
+-  common-updater-scripts,
+-  curl,
+-  gnugrep,
+-  coreutils,
+-}:
+-
+-let
+-  pnameBase = "sublime-merge";
+-  packageAttribute = "sublime-merge${lib.optionalString dev "-dev"}";
+-  binaries = [
+-    "sublime_merge"
+-    crashHandlerBinary
+-    "git-credential-sublime"
+-    "ssh-askpass-sublime"
+-  ];
+-  primaryBinary = "sublime_merge";
+-  primaryBinaryAliases = [
+-    "smerge"
+-  ];
+-  crashHandlerBinary =
+-    if lib.versionAtLeast buildVersion "2086" then "crash_handler" else "crash_reporter";
+-  downloadUrl =
+-    arch: "https://download.sublimetext.com/sublime_merge_build_${buildVersion}_${arch}.tar.xz";
+-  versionUrl = "https://www.sublimemerge.com/${if dev then "dev" else "download"}";
+-  versionFile = toString ./default.nix;
+-
+-  neededLibraries = [
+-    libx11
+-    glib
+-    gtk3
+-    cairo
+-    pango
+-    curl
+-  ];
+-
+-  redirects = [
+-    "/usr/bin/pkexec=${pkexecPath}"
+-    "/bin/true=${coreutils}/bin/true"
+-  ];
+-
+-  binaryPackage = stdenv.mkDerivation rec {
+-    pname = "${pnameBase}-bin";
+-    version = buildVersion;
+-
+-    src = passthru.sources.${stdenv.hostPlatform.system};
+-
+-    dontStrip = true;
+-    dontPatchELF = true;
+-    buildInputs = [
+-      glib
+-      # for GSETTINGS_SCHEMAS_PATH
+-      gtk3
+-    ];
+-    nativeBuildInputs = [
+-      makeWrapper
+-      wrapGAppsHook3
+-    ];
+-
+-    buildPhase = ''
+-      runHook preBuild
+-
+-      for binary in ${builtins.concatStringsSep " " binaries}; do
+-        patchelf \
+-          --interpreter "$(cat $NIX_CC/nix-support/dynamic-linker)" \
+-          --set-rpath ${lib.makeLibraryPath neededLibraries}:${libGL}/lib:${lib.getLib stdenv.cc.cc}/lib${lib.optionalString stdenv.hostPlatform.is64bit "64"} \
+-          $binary
+-      done
+-
+-      # Rewrite pkexec argument. Note that we cannot delete bytes in binary.
+-      sed -i -e 's,/bin/cp\x00,cp\x00\x00\x00\x00\x00\x00,g' ${primaryBinary}
+-
+-      runHook postBuild
+-    '';
+-
+-    installPhase = ''
+-      runHook preInstall
+-
+-      mkdir -p $out
+-      cp -r * $out/
+-
+-      runHook postInstall
+-    '';
+-
+-    dontWrapGApps = true; # non-standard location, need to wrap the executables manually
+-
+-    postFixup = ''
+-      wrapProgram $out/${primaryBinary} \
+-        --set LD_PRELOAD "${libredirect}/lib/libredirect.so" \
+-        --set NIX_REDIRECTS ${builtins.concatStringsSep ":" redirects} \
+-        --set LOCALE_ARCHIVE "${glibcLocales.out}/lib/locale/locale-archive" \
+-        "''${gappsWrapperArgs[@]}"
+-
+-      # We need to replace the ssh-askpass-sublime executable because the default one
+-      # will not function properly, in order to work it needs to pass an argv[0] to
+-      # the sublime_merge binary, and the built-in version will try to call the
+-      # sublime_merge wrapper script which cannot pass through the original argv[0] to
+-      # the sublime_merge binary. Thankfully the ssh-askpass-sublime functionality is
+-      # very simple and can be replaced with a simple wrapper script.
+-      rm $out/ssh-askpass-sublime
+-      makeWrapper $out/.${primaryBinary}-wrapped $out/ssh-askpass-sublime \
+-        --argv0 "/ssh-askpass-sublime"
+-    '';
+-
+-    passthru = {
+-      sources = {
+-        "aarch64-linux" = fetchurl {
+-          url = downloadUrl "arm64";
+-          sha256 = aarch64sha256;
+-        };
+-        "x86_64-linux" = fetchurl {
+-          url = downloadUrl "x64";
+-          sha256 = x64sha256;
+-        };
+-      };
+-    };
+-  };
+-in
+-stdenv.mkDerivation rec {
+-  pname = pnameBase;
+-  version = buildVersion;
+-
+-  dontUnpack = true;
+-
+-  nativeBuildInputs = [
+-    makeWrapper
+-  ];
+-
+-  installPhase = ''
+-    runHook preInstall
+-    mkdir -p "$out/bin"
+-    makeWrapper "${binaryPackage}/${primaryBinary}" "$out/bin/${primaryBinary}"
+-  ''
+-  + builtins.concatStringsSep "" (
+-    map (binaryAlias: "ln -s $out/bin/${primaryBinary} $out/bin/${binaryAlias}\n") primaryBinaryAliases
+-  )
+-  + ''
+-    mkdir -p "$out/share/applications"
+-
+-    substitute \
+-      "${binaryPackage}/${primaryBinary}.desktop" \
+-      "$out/share/applications/${primaryBinary}.desktop" \
+-      --replace-fail "/opt/${primaryBinary}/${primaryBinary}" "${primaryBinary}"
+-
+-    for directory in ${binaryPackage}/Icon/*; do
+-      size=$(basename $directory)
+-      mkdir -p "$out/share/icons/hicolor/$size/apps"
+-      ln -s ${binaryPackage}/Icon/$size/* $out/share/icons/hicolor/$size/apps
+-    done
+-    runHook postInstall
+-  '';
+-
+-  passthru = {
+-    unwrapped = binaryPackage;
+-
+-    updateScript =
+-      let
+-        script = writeShellScript "${packageAttribute}-update-script" ''
+-          set -o errexit
+-          PATH=${
+-            lib.makeBinPath [
+-              common-updater-scripts
+-              curl
+-              gnugrep
+-            ]
+-          }
+-
+-          versionFile=$1
+-          latestVersion=$(curl -s ${versionUrl} | grep -Po '(?<=<p class="latest"><i>Version:</i> Build )([0-9]+)')
+-
+-          if [[ "${buildVersion}" = "$latestVersion" ]]; then
+-              echo "The new version same as the old version."
+-              exit 0
+-          fi
+-
+-          for platform in ${lib.escapeShellArgs meta.platforms}; do
+-              update-source-version "${packageAttribute}".unwrapped "$latestVersion" --ignore-same-version --file="$versionFile" --version-key=buildVersion --source-key="sources.$platform"
+-          done
+-        '';
+-      in
+-      [
+-        script
+-        versionFile
+-      ];
+-  };
+-
+-  meta = {
+-    description = "Git client from the makers of Sublime Text";
+-    homepage = "https://www.sublimemerge.com";
+-    mainProgram = "sublime_merge";
+-    maintainers = with lib.maintainers; [
+-      zookatron
+-      fuchsrot
+-    ];
+-    sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
+-    license = lib.licenses.unfree;
+-    platforms = [
+-      "aarch64-linux"
+-      "x86_64-linux"
+-    ];
+-  };
+-}
+diff --git a/pkgs/applications/version-management/sublime-merge/default.nix b/pkgs/applications/version-management/sublime-merge/default.nix
+deleted file mode 100644
+index 19f5c279748b..000000000000
+--- a/pkgs/applications/version-management/sublime-merge/default.nix
++++ /dev/null
+@@ -1,19 +0,0 @@
+-{ callPackage }:
+-
+-let
+-  common = opts: callPackage (import ./common.nix opts);
+-in
+-{
+-  sublime-merge = common {
+-    buildVersion = "2132";
+-    aarch64sha256 = "70KdQ9lqkhFSfWU9fkhuawJpEkj6bkeU+XlLJIGKK54=";
+-    x64sha256 = "As7Nj3vrEE6JmN/oZ8e4EzhY+qLpPYja7/FJUjDRs9g=";
+-  } { };
+-
+-  sublime-merge-dev = common {
+-    buildVersion = "2126";
+-    dev = true;
+-    aarch64sha256 = "sqrcGszq1Vi0DDbPds7ABsM7i1/6EEErTAC/Og3wwhc=";
+-    x64sha256 = "2Jia6Ep6iVz8PI6G2L52CEMnYpOK+MPZiwC/YVn3O9I=";
+-  } { };
+-}
+diff --git a/pkgs/by-name/su/sublime-merge-dev/package.nix b/pkgs/by-name/su/sublime-merge-dev/package.nix
+new file mode 100644
+index 000000000000..5c1418b92cf3
+--- /dev/null
++++ b/pkgs/by-name/su/sublime-merge-dev/package.nix
+@@ -0,0 +1,11 @@
++{
++  sublime-merge,
++  ...
++}@args:
++
++sublime-merge.override (
++  {
++    dev = true;
++  }
++  // removeAttrs args [ "sublime-merge" ]
++)
+diff --git a/pkgs/by-name/su/sublime-merge/package.nix b/pkgs/by-name/su/sublime-merge/package.nix
+new file mode 100644
+index 000000000000..88f763c7beb9
+--- /dev/null
++++ b/pkgs/by-name/su/sublime-merge/package.nix
+@@ -0,0 +1,238 @@
++{
++  dev ? false,
++  fetchurl,
++  lib,
++  stdenv,
++  libx11,
++  glib,
++  libGL,
++  glibcLocales,
++  gtk3,
++  cairo,
++  pango,
++  libredirect,
++  makeWrapper,
++  wrapGAppsHook3,
++  pkexecPath ? "/run/wrappers/bin/pkexec",
++  writeShellScript,
++  common-updater-scripts,
++  curl,
++  gnugrep,
++  coreutils,
++}:
++
++let
++  inherit
++    (
++      if dev then
++        {
++          buildVersion = "2126";
++          aarch64sha256 = "sqrcGszq1Vi0DDbPds7ABsM7i1/6EEErTAC/Og3wwhc=";
++          x64sha256 = "2Jia6Ep6iVz8PI6G2L52CEMnYpOK+MPZiwC/YVn3O9I=";
++        }
++      else
++        {
++          buildVersion = "2132";
++          aarch64sha256 = "70KdQ9lqkhFSfWU9fkhuawJpEkj6bkeU+XlLJIGKK54=";
++          x64sha256 = "As7Nj3vrEE6JmN/oZ8e4EzhY+qLpPYja7/FJUjDRs9g=";
++        }
++    )
++    buildVersion
++    aarch64sha256
++    x64sha256
++    ;
++
++  pnameBase = "sublime-merge";
++  packageAttribute = "sublime-merge${lib.optionalString dev "-dev"}";
++  binaries = [
++    "sublime_merge"
++    crashHandlerBinary
++    "git-credential-sublime"
++    "ssh-askpass-sublime"
++  ];
++  primaryBinary = "sublime_merge";
++  primaryBinaryAliases = [
++    "smerge"
++  ];
++  crashHandlerBinary =
++    if lib.versionAtLeast buildVersion "2086" then "crash_handler" else "crash_reporter";
++  downloadUrl =
++    arch: "https://download.sublimetext.com/sublime_merge_build_${buildVersion}_${arch}.tar.xz";
++  versionUrl = "https://www.sublimemerge.com/${if dev then "dev" else "download"}";
++  versionFile = toString ./package.nix;
++
++  neededLibraries = [
++    libx11
++    glib
++    gtk3
++    cairo
++    pango
++    curl
++  ];
++
++  redirects = [
++    "/usr/bin/pkexec=${pkexecPath}"
++    "/bin/true=${coreutils}/bin/true"
++  ];
++
++  binaryPackage = stdenv.mkDerivation rec {
++    pname = "${pnameBase}-bin";
++    version = buildVersion;
++
++    src = passthru.sources.${stdenv.hostPlatform.system};
++
++    dontStrip = true;
++    dontPatchELF = true;
++    buildInputs = [
++      glib
++      # for GSETTINGS_SCHEMAS_PATH
++      gtk3
++    ];
++    nativeBuildInputs = [
++      makeWrapper
++      wrapGAppsHook3
++    ];
++
++    buildPhase = ''
++      runHook preBuild
++
++      for binary in ${builtins.concatStringsSep " " binaries}; do
++        patchelf \
++          --interpreter "$(cat $NIX_CC/nix-support/dynamic-linker)" \
++          --set-rpath ${lib.makeLibraryPath neededLibraries}:${libGL}/lib:${lib.getLib stdenv.cc.cc}/lib${lib.optionalString stdenv.hostPlatform.is64bit "64"} \
++          $binary
++      done
++
++      # Rewrite pkexec argument. Note that we cannot delete bytes in binary.
++      sed -i -e 's,/bin/cp\x00,cp\x00\x00\x00\x00\x00\x00,g' ${primaryBinary}
++
++      runHook postBuild
++    '';
++
++    installPhase = ''
++      runHook preInstall
++
++      mkdir -p $out
++      cp -r * $out/
++
++      runHook postInstall
++    '';
++
++    dontWrapGApps = true; # non-standard location, need to wrap the executables manually
++
++    postFixup = ''
++      wrapProgram $out/${primaryBinary} \
++        --set LD_PRELOAD "${libredirect}/lib/libredirect.so" \
++        --set NIX_REDIRECTS ${builtins.concatStringsSep ":" redirects} \
++        --set LOCALE_ARCHIVE "${glibcLocales.out}/lib/locale/locale-archive" \
++        "''${gappsWrapperArgs[@]}"
++
++      # We need to replace the ssh-askpass-sublime executable because the default one
++      # will not function properly, in order to work it needs to pass an argv[0] to
++      # the sublime_merge binary, and the built-in version will try to call the
++      # sublime_merge wrapper script which cannot pass through the original argv[0] to
++      # the sublime_merge binary. Thankfully the ssh-askpass-sublime functionality is
++      # very simple and can be replaced with a simple wrapper script.
++      rm $out/ssh-askpass-sublime
++      makeWrapper $out/.${primaryBinary}-wrapped $out/ssh-askpass-sublime \
++        --argv0 "/ssh-askpass-sublime"
++    '';
++
++    passthru = {
++      sources = {
++        "aarch64-linux" = fetchurl {
++          url = downloadUrl "arm64";
++          sha256 = aarch64sha256;
++        };
++        "x86_64-linux" = fetchurl {
++          url = downloadUrl "x64";
++          sha256 = x64sha256;
++        };
++      };
++    };
++  };
++in
++stdenv.mkDerivation rec {
++  pname = pnameBase;
++  version = buildVersion;
++
++  dontUnpack = true;
++
++  nativeBuildInputs = [
++    makeWrapper
++  ];
++
++  installPhase = ''
++    runHook preInstall
++    mkdir -p "$out/bin"
++    makeWrapper "${binaryPackage}/${primaryBinary}" "$out/bin/${primaryBinary}"
++  ''
++  + builtins.concatStringsSep "" (
++    map (binaryAlias: "ln -s $out/bin/${primaryBinary} $out/bin/${binaryAlias}\n") primaryBinaryAliases
++  )
++  + ''
++    mkdir -p "$out/share/applications"
++
++    substitute \
++      "${binaryPackage}/${primaryBinary}.desktop" \
++      "$out/share/applications/${primaryBinary}.desktop" \
++      --replace-fail "/opt/${primaryBinary}/${primaryBinary}" "${primaryBinary}"
++
++    for directory in ${binaryPackage}/Icon/*; do
++      size=$(basename $directory)
++      mkdir -p "$out/share/icons/hicolor/$size/apps"
++      ln -s ${binaryPackage}/Icon/$size/* $out/share/icons/hicolor/$size/apps
++    done
++    runHook postInstall
++  '';
++
++  passthru = {
++    unwrapped = binaryPackage;
++
++    updateScript =
++      let
++        script = writeShellScript "${packageAttribute}-update-script" ''
++          set -o errexit
++          PATH=${
++            lib.makeBinPath [
++              common-updater-scripts
++              curl
++              gnugrep
++            ]
++          }
++
++          versionFile=$1
++          latestVersion=$(curl -s ${versionUrl} | grep -Po '(?<=<p class="latest"><i>Version:</i> Build )([0-9]+)')
++
++          if [[ "${buildVersion}" = "$latestVersion" ]]; then
++              echo "The new version same as the old version."
++              exit 0
++          fi
++
++          for platform in ${lib.escapeShellArgs meta.platforms}; do
++              update-source-version "${packageAttribute}".unwrapped "$latestVersion" --ignore-same-version --file="$versionFile" --version-key=buildVersion --source-key="sources.$platform"
++          done
++        '';
++      in
++      [
++        script
++        versionFile
++      ];
++  };
++
++  meta = {
++    description = "Git client from the makers of Sublime Text";
++    homepage = "https://www.sublimemerge.com";
++    mainProgram = "sublime_merge";
++    maintainers = with lib.maintainers; [
++      zookatron
++      fuchsrot
++    ];
++    sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
++    license = lib.licenses.unfree;
++    platforms = [
++      "aarch64-linux"
++      "x86_64-linux"
++    ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 7c1e7a295295..e816557b031c 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -8303,11 +8303,6 @@ with pkgs;
+     sublime4-dev
+     ;
+ 
+-  inherit (callPackage ../applications/version-management/sublime-merge { })
+-    sublime-merge
+-    sublime-merge-dev
+-    ;
+-
+   inherit
+     (callPackages ../applications/version-management/subversion {
+       sasl = cyrus_sasl;
