@@ -1,39 +1,49 @@
-From: "me-and" <me-and@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nanosvg-fltk: 2022-12-22 -> 2023-12-02
-Date: Fri, 01 Jan 2027 00:18:37 +0000
-Message-ID: <607645.r6580021639@nixpkgs.nixlore.dev>
-In-Reply-To: <607645@nixpkgs.nixlore.dev>
-References: <607645@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.tldextract: use syrupy_5
+Date: Fri, 01 Jan 2027 00:19:05 +0000
+Message-ID: <609988@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607645#pullrequestreview-6580021639
-X-GitHub-Login: me-and
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609988
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## Things done
 
-## [`npb`](https://github.com/samestep/npb/tree/v1.3.1) · 2996381a2e5e795cb45c4fa0d24255d4684a71f1 → 2996381a2e5e795cb45c4fa0d24255d4684a71f1\*
-```sh
-npb -s x86_64-linux --base 2996381a2e5e795cb45c4fa0d24255d4684a71f1 --head 2996381a2e5e795cb45c4fa0d24255d4684a71f1 --patch 8ff945bad9877925e514ca5475a9866b07f85969...d2c1e9fadfcc395f2dc621393b9a4756c22ebaa1
-```
-Expand this for a legend of all symbols below.
-- ✅ = successfully built
-- ❌ = failed to build
-- 🚫 = dependency failed to build
-- ❔ = couldn't try to build
-- ⏩ = failed to evaluate
-- ➖ = doesn't exist
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
 
-### `x86_64-linux`
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-❌ → ❌ · 1 package
-- `super-slicer-beta`
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
-✅ → ✅ · 4 packages (3 unique)
-- `nanosvg-fltk`
-- `prusa-slicer`
-- `super-slicer` = `super-slicer-latest`
-
-Reviewed-by: me-and <me-and@users.noreply.github.com>
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/609988
+base-commit: 6350d36700c2cc04ff8f322247ebb1d4400b549d
