@@ -1,50 +1,36 @@
 From: "sorki" <srk@48.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/6] coreboot-utils: use same source as coreboot-toolchain
-Date: Fri, 01 Jan 2027 15:04:02 +0000
-Message-ID: <610183.patch.01feafd1aa81@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/6] coreboot-toolchain: 26.09 -> 26.12
+Date: Fri, 01 Jan 2027 15:04:03 +0000
+Message-ID: <610183.patch.36519fe26437@nixpkgs.nixlore.dev>
 In-Reply-To: <610183@nixpkgs.nixlore.dev>
 References: <610183@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610183/commits/01feafd1aa8169e7fdca21231265afe2608a8088
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610183/commits/36519fe26437533bc5a92147fba090453bd8a9d4
 X-GitHub-Login: sorki
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/misc/coreboot-utils/default.nix | 11 +++--------
- 1 file changed, 3 insertions(+), 8 deletions(-)
+ pkgs/development/tools/misc/coreboot-toolchain/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/tools/misc/coreboot-utils/default.nix b/pkgs/tools/misc/coreboot-utils/default.nix
-index 6b48d92fbde9..9b91a05957de 100644
---- a/pkgs/tools/misc/coreboot-utils/default.nix
-+++ b/pkgs/tools/misc/coreboot-utils/default.nix
-@@ -14,11 +14,11 @@
-   gnused,
-   file,
-   buildEnv,
-+  coreboot-toolchain,
- }:
+diff --git a/pkgs/development/tools/misc/coreboot-toolchain/default.nix b/pkgs/development/tools/misc/coreboot-toolchain/default.nix
+index d62d2a4c9393..e8ef3d0d9280 100644
+--- a/pkgs/development/tools/misc/coreboot-toolchain/default.nix
++++ b/pkgs/development/tools/misc/coreboot-toolchain/default.nix
+@@ -21,11 +21,11 @@ let
  
- let
--  version = "26.09";
--
-+  version = coreboot-toolchain.i386.version;
-   commonMeta = {
-     description = "Various coreboot-related tools";
-     homepage = "https://www.coreboot.org";
-@@ -43,12 +43,7 @@ let
-       finalAttrs:
-       {
-         inherit pname version;
--
--        src = fetchgit {
--          url = "https://review.coreboot.org/coreboot";
--          rev = finalAttrs.version;
--          hash = "sha256-Uf+XrL7dU+lsXaKtnWQUfQdJjayNiU2q86jW8QVyacE=";
--        };
-+        inherit (coreboot-toolchain.i386) src;
+       stdenvNoCC.mkDerivation (finalAttrs: {
+         pname = "coreboot-toolchain-${arch}";
+-        version = "26.09";
++        version = "26.12";
  
-         enableParallelBuilding = true;
+         src = fetchzip {
+           url = "https://coreboot.org/releases/coreboot-${finalAttrs.version}.tar.xz";
+-          hash = "sha256-QnX9Ur0J9vxQQ3BdQDcqqEO3+5gyLgfCaGnWki6JXLM=";
++          hash = "sha256-6NrxCvWyigiYge5K/N1ZKNfYxZAuc5IW1NekwSm5898=";
+         };
  
+         archives = ./stable.nix;
