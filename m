@@ -1,45 +1,51 @@
 From: "Tom Hunze" <dev@thunze.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 20/25] pangomm_2_48: use finalAttrs
-Date: Fri, 01 Jan 2027 18:29:50 +0000
-Message-ID: <610238.patch.0d6a45745cbc@nixpkgs.nixlore.dev>
+Subject: [PATCH 21/25] totem-pl-parser: use finalAttrs
+Date: Fri, 01 Jan 2027 18:29:51 +0000
+Message-ID: <610238.patch.1206ea42abf8@nixpkgs.nixlore.dev>
 In-Reply-To: <610238@nixpkgs.nixlore.dev>
 References: <610238@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610238/commits/0d6a45745cbce999bbecf8fb8446713591d41581
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610238/commits/1206ea42abf835f42ea3b2bdf5d40023eafc585e
 X-GitHub-Login: thunze
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/pa/pangomm_2_48/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/to/totem-pl-parser/package.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/by-name/pa/pangomm_2_48/package.nix b/pkgs/by-name/pa/pangomm_2_48/package.nix
-index 5d3d291c65f9..13ed44e59c05 100644
---- a/pkgs/by-name/pa/pangomm_2_48/package.nix
-+++ b/pkgs/by-name/pa/pangomm_2_48/package.nix
-@@ -12,7 +12,7 @@
-   gnome,
+diff --git a/pkgs/by-name/to/totem-pl-parser/package.nix b/pkgs/by-name/to/totem-pl-parser/package.nix
+index beec96d34af0..6971271fd623 100644
+--- a/pkgs/by-name/to/totem-pl-parser/package.nix
++++ b/pkgs/by-name/to/totem-pl-parser/package.nix
+@@ -13,12 +13,12 @@
+   glib,
  }:
  
 -stdenv.mkDerivation rec {
 +stdenv.mkDerivation (finalAttrs: {
-   pname = "pangomm";
-   version = "2.58.0";
- 
-@@ -25,7 +25,7 @@ stdenv.mkDerivation rec {
-   ];
+   pname = "totem-pl-parser";
+   version = "3.26.7";
  
    src = fetchurl {
--    url = "mirror://gnome/sources/pangomm/${lib.versions.majorMinor version}/pangomm-${version}.tar.xz";
-+    url = "mirror://gnome/sources/pangomm/${lib.versions.majorMinor finalAttrs.version}/pangomm-${finalAttrs.version}.tar.xz";
-     hash = "sha256-IXUUwaZQNcL85uaeM7DZK6+iWUzEdOmVpEc0QbEPOjM=";
+-    url = "mirror://gnome/sources/totem-pl-parser/${lib.versions.majorMinor version}/totem-pl-parser-${version}.tar.xz";
++    url = "mirror://gnome/sources/totem-pl-parser/${lib.versions.majorMinor finalAttrs.version}/totem-pl-parser-${finalAttrs.version}.tar.xz";
+     sha256 = "YNUXwayr5UrjN/ZEUSZPx2cwaW6q4mtUgPs3FmaJtfM=";
    };
  
-@@ -66,4 +66,4 @@ stdenv.mkDerivation rec {
-     teams = [ lib.teams.gnome ];
+@@ -32,7 +32,7 @@ stdenv.mkDerivation rec {
+ 
+   passthru = {
+     updateScript = gnome.updateScript {
+-      packageName = pname;
++      packageName = "totem-pl-parser";
+       versionPolicy = "odd-unstable";
+     };
+   };
+@@ -63,4 +63,4 @@ stdenv.mkDerivation rec {
+     license = lib.licenses.lgpl2;
      platforms = lib.platforms.unix;
    };
 -}
