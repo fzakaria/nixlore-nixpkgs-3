@@ -1,18 +1,22 @@
 From: "booxter" <booxter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/9] bash: disable CoreFoundation in bundled gettext on darwin
-Date: Fri, 01 Jan 2027 00:14:30 +0000
-Message-ID: <565511.rc5113680143@nixpkgs.nixlore.dev>
-In-Reply-To: <565511.patch.2d2bc0195d42@nixpkgs.nixlore.dev>
-References: <565511@nixpkgs.nixlore.dev> <565511.patch.2d2bc0195d42@nixpkgs.nixlore.dev>
+Date: Fri, 01 Jan 2027 00:16:14 +0000
+Message-ID: <565511.r6579993052@nixpkgs.nixlore.dev>
+In-Reply-To: <565511@nixpkgs.nixlore.dev>
+References: <565511@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565511#discussion_r5113680143
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565511#pullrequestreview-6579993052
 X-GitHub-Login: booxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20270101001430.vvlpXOZ_Hig58lU1VNbeABG6JZYUCuYiFByYU6hpXBc@z>
+Message-ID: <20270101001614.ymZx4RimtXxSygLng2PIaT-txiHgXOb0UyvXjdt5lQk@z>
 
-> diff --git a/pkgs/shells/bash/5.nix b/pkgs/shells/bash/5.nix
+I think this can merge. Please rebase and add links in the comment so that we know when we can drop the hack.
 
-Makes sense. Can you add links to gettext and bash bug reports so that we can later follow up and remove this hack?
+---
+
+Note for other readers: pkgs.gettext is still affected by this bug and may need a separate hack if we are bothered enough before they fix it upstream.
+
+BTW I'm curious which locales you use. I think it's not reproducible with e.g. `en_US` that is a valid locale. Perhaps there's some issue with the used locale config that trips gettext to fallback to the framework routine?
