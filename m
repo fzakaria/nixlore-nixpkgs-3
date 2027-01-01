@@ -1,38 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "anstylian" <anstylian@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cgl: 0.60.10 -> 0.60.11
-Date: Fri, 01 Jan 2027 15:44:02 +0000
-Message-ID: <610199.patch.077e0d576483@nixpkgs.nixlore.dev>
-In-Reply-To: <610199@nixpkgs.nixlore.dev>
-References: <610199@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] snarkos: 2.2.7 -> 5.1.1
+Date: Fri, 01 Jan 2027 15:44:26 +0000
+Message-ID: <378092.c8284660179@nixpkgs.nixlore.dev>
+In-Reply-To: <378092@nixpkgs.nixlore.dev>
+References: <378092@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610199/commits/077e0d57648318bf8274d3134ac56f2768d88227
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378092#issuecomment-8284660179
+X-GitHub-Login: anstylian
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/cg/cgl/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/cg/cgl/package.nix b/pkgs/by-name/cg/cgl/package.nix
-index 40173729709c..5805f0fd5ec3 100644
---- a/pkgs/by-name/cg/cgl/package.nix
-+++ b/pkgs/by-name/cg/cgl/package.nix
-@@ -10,13 +10,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "cgl";
--  version = "0.60.10";
-+  version = "0.60.11";
- 
-   src = fetchFromGitHub {
-     owner = "coin-or";
-     repo = "Cgl";
-     rev = "releases/${finalAttrs.version}";
--    hash = "sha256-zkq8pdn4m56sGd3I6xID3M+u7BxVp0S5naKBjqAdeyE=";
-+    hash = "sha256-wSUPsZZpgOnBwE9gzXmzisq+/r/uXn8cviCWLxiC4OM=";
-   };
- 
-   nativeBuildInputs = [
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 378092`
+Commit: `aab32cf478d0e7e2ccb02f0be94eb791cba48b0f`
+
+---
+### `x86_64-linux`
+
+  ✅ 1 package built:
+
+- snarkos
