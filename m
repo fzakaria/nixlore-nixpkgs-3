@@ -1,15 +1,15 @@
-From: "iedame" <iedame@users.noreply.github.com>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libretro.chailove: init at 2.2.0
-Date: Fri, 01 Jan 2027 14:19:21 +0000
-Message-ID: <610164.c8283021362@nixpkgs.nixlore.dev>
-In-Reply-To: <610164@nixpkgs.nixlore.dev>
-References: <610164@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] icesl: 2.4.1 -> 2.5.3
+Date: Fri, 01 Jan 2027 14:19:22 +0000
+Message-ID: <602091.closed.1798813162@nixpkgs.nixlore.dev>
+In-Reply-To: <602091@nixpkgs.nixlore.dev>
+References: <602091@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610164#issuecomment-8283021362
-X-GitHub-Login: iedame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602091
+X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/user-attachments/assets/1c596eb1-745a-4934-b642-872689eac8ed
+Closed without merging.
