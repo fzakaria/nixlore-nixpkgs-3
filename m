@@ -1,24 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "chrisportela" <chrisportela@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.11] jellyfin-mpv-shim: support darwin
-Date: Fri, 01 Jan 2027 04:55:55 +0000
-Message-ID: <610051@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rolldown: 1.5.1 -> 1.6.0
+Date: Fri, 01 Jan 2027 04:55:56 +0000
+Message-ID: <610012.c8273457325@nixpkgs.nixlore.dev>
+In-Reply-To: <610012@nixpkgs.nixlore.dev>
+References: <610012@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610051
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610012#issuecomment-8273457325
+X-GitHub-Login: chrisportela
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.11`, triggered by a label in #604033.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/610051
-base-commit: 1da805a7a8c954d34fa62cd1f73428e1ecefe413
+@NixOS/nixpkgs-merge-bot merge
