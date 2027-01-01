@@ -1,28 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/36] nixos/jellyfin: add declarative plugin management
-Date: Fri, 01 Jan 2027 04:35:31 +0000
-Message-ID: <610036.rc5114678174@nixpkgs.nixlore.dev>
-In-Reply-To: <610036.patch.40fe07b5a1c6@nixpkgs.nixlore.dev>
-References: <610036@nixpkgs.nixlore.dev> <610036.patch.40fe07b5a1c6@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] terraform-providers.huaweicloud_huaweicloud: 1.101.0 -> 1.103.0
+Date: Fri, 01 Jan 2027 06:15:41 +0000
+Message-ID: <610059.merged.1798784141@nixpkgs.nixlore.dev>
+In-Reply-To: <610059@nixpkgs.nixlore.dev>
+References: <610059@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610036#discussion_r5114678174
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610059
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20270101043531.ErEFZN377twJzI86qTMiFLBMxxLr71ZUIKGztyiA2uc@z>
 
-> diff --git a/pkgs/by-name/je/jellyfin/plugins/anidb/package.nix b/pkgs/by-name/je/jellyfin/plugins/anidb/package.nix
-> @@ -0,0 +1,25 @@
-> [...]
-> +    tag = "v${finalAttrs.version}";
-> +    hash = "sha256-OeSaRqY8d+ChUHknpQXhvFmEb7z9NcrekrYJ9FERS8w=";
-> +  };
-> +
-> +  projectFile = "Jellyfin.Plugin.AniDB/Jellyfin.Plugin.AniDB.csproj";
-> +  nugetDeps = ./deps.json;
-> +
-> +  meta = {
-
-`meta.maintainers` and `meta.changelog` missing
+Merged into master as 1e83e8e5beccf2eef383524261d1558225a3d083.
