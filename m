@@ -1,53 +1,39 @@
-From: "iedame" <iedame@users.noreply.github.com>
+From: "Rafael Ieda" <git@ieda.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] x16: fix build on darwin, unmark broken on aarch64
-Date: Fri, 01 Jan 2027 12:11:43 +0000
-Message-ID: <610126@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] x16: fix build on darwin, unmark broken on aarch64
+Date: Fri, 01 Jan 2027 12:11:44 +0000
+Message-ID: <610126.patch.fdb807aaf1a3@nixpkgs.nixlore.dev>
+In-Reply-To: <610126@nixpkgs.nixlore.dev>
+References: <610126@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610126
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610126/commits/fdb807aaf1a3b8d15b26f0a186f3dd8ef5deeb0f
 X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This fixes the build for `isAarch64`, and adds myself as maintainer.
-
-Found out this package needed this fix while packaging the x16 libretro core.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+Assisted-by: Claude Code (claude-opus-5-6)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/610126
-base-commit: fd67a2570395a26120de3c2717ead7173c5d065b
+ pkgs/by-name/x1/x16/package.nix | 3 +--
+ 1 file changed, 1 insertion(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/x1/x16/package.nix b/pkgs/by-name/x1/x16/package.nix
+index ce220b559bd4..40fbf352ecb7 100644
+--- a/pkgs/by-name/x1/x16/package.nix
++++ b/pkgs/by-name/x1/x16/package.nix
+@@ -21,7 +21,7 @@ stdenv.mkDerivation (finalAttrs: {
+   };
+ 
+   # fix build w/ glibc-2.44
+-  env.NIX_CFLAGS_COMPILE = "-Wno-error=discarded-qualifiers";
++  env.NIX_CFLAGS_COMPILE = lib.optionalString stdenv.cc.isGNU "-Wno-error=discarded-qualifiers";
+ 
+   postPatch = ''
+     substituteInPlace Makefile \
+@@ -65,6 +65,5 @@ stdenv.mkDerivation (finalAttrs: {
+     maintainers = with lib.maintainers; [ pluiedev ];
+     mainProgram = "x16emu";
+     inherit (SDL2.meta) platforms;
+-    broken = stdenv.hostPlatform.isAarch64; # ofborg fails to compile it
+   };
+ })
