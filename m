@@ -1,30 +1,30 @@
 From: "2kybe3" <kybe@kybe.xyz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 26/36] jellyfinPlugins.sessioncleaner: init at 6
-Date: Fri, 01 Jan 2027 03:27:13 +0000
-Message-ID: <610036.patch.62435382400a@nixpkgs.nixlore.dev>
+Subject: [PATCH 27/36] jellyfinPlugins.simkl: init at 10
+Date: Fri, 01 Jan 2027 03:27:14 +0000
+Message-ID: <610036.patch.8ab5f736214a@nixpkgs.nixlore.dev>
 In-Reply-To: <610036@nixpkgs.nixlore.dev>
 References: <610036@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610036/commits/62435382400ab75de64f6eb3e488b8e21d7f2680
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610036/commits/8ab5f736214a47ecf9e33a95d76aaacb3118979c
 X-GitHub-Login: kybe236
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../jellyfin/plugins/sessioncleaner/deps.json | 177 ++++++++++++++++++
- .../plugins/sessioncleaner/package.nix        |  27 +++
- 2 files changed, 204 insertions(+)
- create mode 100644 pkgs/by-name/je/jellyfin/plugins/sessioncleaner/deps.json
- create mode 100644 pkgs/by-name/je/jellyfin/plugins/sessioncleaner/package.nix
+ .../je/jellyfin/plugins/simkl/deps.json       | 112 ++++++++++++++++++
+ .../je/jellyfin/plugins/simkl/package.nix     |  27 +++++
+ 2 files changed, 139 insertions(+)
+ create mode 100644 pkgs/by-name/je/jellyfin/plugins/simkl/deps.json
+ create mode 100644 pkgs/by-name/je/jellyfin/plugins/simkl/package.nix
 
-diff --git a/pkgs/by-name/je/jellyfin/plugins/sessioncleaner/deps.json b/pkgs/by-name/je/jellyfin/plugins/sessioncleaner/deps.json
+diff --git a/pkgs/by-name/je/jellyfin/plugins/simkl/deps.json b/pkgs/by-name/je/jellyfin/plugins/simkl/deps.json
 new file mode 100644
-index 000000000000..d202cf2772c8
+index 000000000000..ead8190c5e50
 --- /dev/null
-+++ b/pkgs/by-name/je/jellyfin/plugins/sessioncleaner/deps.json
-@@ -0,0 +1,177 @@
++++ b/pkgs/by-name/je/jellyfin/plugins/simkl/deps.json
+@@ -0,0 +1,112 @@
 +[
 +  {
 +    "pname": "Diacritics",
@@ -107,66 +107,6 @@ index 000000000000..d202cf2772c8
 +    "hash": "sha256-Ra56SY6M7ANJtS07ND72T4rQRWgEEkIJdD9Oow4YY70="
 +  },
 +  {
-+    "pname": "Microsoft.Extensions.Caching.Abstractions",
-+    "version": "10.0.14",
-+    "hash": "sha256-K+XFw6cOVFHCsHc4r9/c6gKWgu90Zq+EHeZkFVOABEs="
-+  },
-+  {
-+    "pname": "Microsoft.Extensions.Caching.Memory",
-+    "version": "10.0.14",
-+    "hash": "sha256-MWPEjHpOVA+P4EiLnOBKaflAx9UY90XGVTMQozlO3m8="
-+  },
-+  {
-+    "pname": "Microsoft.Extensions.Caching.Memory",
-+    "version": "2.0.0",
-+    "hash": "sha256-1fnNvp62KrviVwYlqVl1CbdaZVpCDah9eCZeNDGDbWM="
-+  },
-+  {
-+    "pname": "Microsoft.Extensions.Configuration",
-+    "version": "10.0.14",
-+    "hash": "sha256-sMoVuQeKRc/12LSIz9HHVzXMQCDRPDDbeXM+QkJu9a0="
-+  },
-+  {
-+    "pname": "Microsoft.Extensions.Configuration.Abstractions",
-+    "version": "10.0.14",
-+    "hash": "sha256-lsCkICXAFxXnAqGv4i0L0UMEqO8vjmXIy6ZuhellwO0="
-+  },
-+  {
-+    "pname": "Microsoft.Extensions.Configuration.Binder",
-+    "version": "10.0.14",
-+    "hash": "sha256-1uCl0r+ku7c/ZPcx7sl44kP4CSc6D9TxUNzu07e0Ma8="
-+  },
-+  {
-+    "pname": "Microsoft.Extensions.DependencyInjection",
-+    "version": "10.0.14",
-+    "hash": "sha256-EU4Bk0tjcAnVW009aOsGoi6xtv/75w2wlEJ2OP53LUk="
-+  },
-+  {
-+    "pname": "Microsoft.Extensions.DependencyInjection.Abstractions",
-+    "version": "10.0.14",
-+    "hash": "sha256-eaweSAmGYrBSKR5eCCnTf476Zae1RCfsEFQWmVlcrd8="
-+  },
-+  {
-+    "pname": "Microsoft.Extensions.Logging",
-+    "version": "10.0.14",
-+    "hash": "sha256-/cSTTzhXSCwqHP/UnB0L9ALxCxGwCTOm/GIugbUlJHQ="
-+  },
-+  {
-+    "pname": "Microsoft.Extensions.Logging.Abstractions",
-+    "version": "10.0.14",
-+    "hash": "sha256-pKLCc8ewhBGk6tCwvMXhrDwDEsobttL41pxWSNALF+A="
-+  },
-+  {
-+    "pname": "Microsoft.Extensions.Options",
-+    "version": "10.0.14",
-+    "hash": "sha256-KpSvWLe9KPlz2mOI4KQoHWjUbvwZLy7ptm4pV2GY6Cs="
-+  },
-+  {
-+    "pname": "Microsoft.Extensions.Primitives",
-+    "version": "10.0.14",
-+    "hash": "sha256-8u1dXFbG/Uzw5CN9oSHnbz0Ukulj83eW1cXi3Gh+7iw="
-+  },
-+  {
 +    "pname": "NEbml",
 +    "version": "1.1.0.5",
 +    "hash": "sha256-MrQLekP6z5y6rfqnCbLefkYv4Fm8di4HqZ/AiYTzBQ4="
@@ -193,20 +133,15 @@ index 000000000000..d202cf2772c8
 +  },
 +  {
 +    "pname": "StyleCop.Analyzers",
-+    "version": "1.2.0-beta.556",
-+    "hash": "sha256-97YYQcr5vZxTvi36608eUkA1wb6xllZQ7UcXbjrYIfU="
-+  },
-+  {
-+    "pname": "StyleCop.Analyzers.Unstable",
-+    "version": "1.2.0.556",
-+    "hash": "sha256-aVop7a9r+X2RsZETgngBm3qQPEIiPBWgHzicGSTEymc="
++    "version": "1.1.118",
++    "hash": "sha256-CjC1f5z0sP15F6FeXqIDOtZLHqgjmQTzpsIrRkxXREI="
 +  }
 +]
-diff --git a/pkgs/by-name/je/jellyfin/plugins/sessioncleaner/package.nix b/pkgs/by-name/je/jellyfin/plugins/sessioncleaner/package.nix
+diff --git a/pkgs/by-name/je/jellyfin/plugins/simkl/package.nix b/pkgs/by-name/je/jellyfin/plugins/simkl/package.nix
 new file mode 100644
-index 000000000000..abfb18636e05
+index 000000000000..1975b9a8855e
 --- /dev/null
-+++ b/pkgs/by-name/je/jellyfin/plugins/sessioncleaner/package.nix
++++ b/pkgs/by-name/je/jellyfin/plugins/simkl/package.nix
 @@ -0,0 +1,27 @@
 +{
 +  fetchFromGitHub,
@@ -214,23 +149,23 @@ index 000000000000..abfb18636e05
 +  mkPlugin,
 +}:
 +mkPlugin (finalAttrs: {
-+  pname = "jellyfin-plugin-sessioncleaner";
-+  version = "6";
++  pname = "jellyfin-plugin-simkl";
++  version = "10";
 +
 +  src = fetchFromGitHub {
 +    owner = "jellyfin";
-+    repo = "jellyfin-plugin-sessioncleaner";
++    repo = "jellyfin-plugin-simkl";
 +    tag = "v${finalAttrs.version}";
-+    hash = "sha256-izZt7TcF05hwCaGlzahTbSQDochORqgt+klrOd2tXhc=";
++    hash = "sha256-agjVFU1C9IFy1GG+8DnEIALROkFt2tgLo2+nL7IJDG4=";
 +  };
 +
-+  projectFile = "Jellyfin.Plugin.SessionCleaner/Jellyfin.Plugin.SessionCleaner.csproj";
++  projectFile = "Jellyfin.Plugin.Simkl/Jellyfin.Plugin.Simkl.csproj";
 +  nugetDeps = ./deps.json;
 +
 +  meta = {
-+    description = "Removes old sessions (devices)";
-+    homepage = "https://github.com/jellyfin/jellyfin-plugin-sessioncleaner";
-+    changelog = "https://github.com/jellyfin/jellyfin-plugin-sessioncleaner/releases/tag/${finalAttrs.src.tag}";
++    description = "Scrobbles watched movies, TV shows, and anime to Simkl";
++    homepage = "https://github.com/jellyfin/jellyfin-plugin-simkl";
++    changelog = "https://github.com/jellyfin/jellyfin-plugin-simkl/releases/tag/${finalAttrs.src.tag}";
 +    license = lib.licenses.gpl3Only;
 +    maintainers = [ lib.maintainers.kybe236 ];
 +  };
