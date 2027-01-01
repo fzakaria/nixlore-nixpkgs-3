@@ -1,15 +1,24 @@
-From: "reckenrode" <reckenrode@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] swift: 6.4.2 -> 6.4.4
-Date: Fri, 01 Jan 2027 16:39:06 +0000
-Message-ID: <604038.merged.1798821546@nixpkgs.nixlore.dev>
-In-Reply-To: <604038@nixpkgs.nixlore.dev>
-References: <604038@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport staging-26.11] swift: 6.4.2 -> 6.4.4
+Date: Fri, 01 Jan 2027 16:39:24 +0000
+Message-ID: <610218@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604038
-X-GitHub-Login: reckenrode
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610218
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging-next as d1bb94a91c5ab23e3df247aa7762f7b6e6f450ae.
+Bot-based backport to `staging-26.11`, triggered by a label in #604038.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/610218
+base-commit: 99cc0f7ff1350223ab6a7126bac332e6a3c5f061
