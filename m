@@ -1,45 +1,45 @@
 From: "2kybe3" <kybe@kybe.xyz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 34/36] jellyfinPlugins.tvmaze: init at 14
-Date: Fri, 01 Jan 2027 03:27:21 +0000
-Message-ID: <610036.patch.6df41494c6e4@nixpkgs.nixlore.dev>
+Subject: [PATCH 35/36] jellyfinPlugins.webhook: init at 22
+Date: Fri, 01 Jan 2027 03:27:22 +0000
+Message-ID: <610036.patch.28307d7ae62f@nixpkgs.nixlore.dev>
 In-Reply-To: <610036@nixpkgs.nixlore.dev>
 References: <610036@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610036/commits/6df41494c6e45c8e5c39a83bc4a7c1f2cb93084a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610036/commits/28307d7ae62f256245348baf2df7948a66bd0528
 X-GitHub-Login: kybe236
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../je/jellyfin/plugins/tvmaze/deps.json      | 267 ++++++++++++++++++
- .../je/jellyfin/plugins/tvmaze/package.nix    |  27 ++
- 2 files changed, 294 insertions(+)
- create mode 100644 pkgs/by-name/je/jellyfin/plugins/tvmaze/deps.json
- create mode 100644 pkgs/by-name/je/jellyfin/plugins/tvmaze/package.nix
+ .../je/jellyfin/plugins/webhook/deps.json     | 277 ++++++++++++++++++
+ .../je/jellyfin/plugins/webhook/package.nix   |  27 ++
+ 2 files changed, 304 insertions(+)
+ create mode 100644 pkgs/by-name/je/jellyfin/plugins/webhook/deps.json
+ create mode 100644 pkgs/by-name/je/jellyfin/plugins/webhook/package.nix
 
-diff --git a/pkgs/by-name/je/jellyfin/plugins/tvmaze/deps.json b/pkgs/by-name/je/jellyfin/plugins/tvmaze/deps.json
+diff --git a/pkgs/by-name/je/jellyfin/plugins/webhook/deps.json b/pkgs/by-name/je/jellyfin/plugins/webhook/deps.json
 new file mode 100644
-index 000000000000..4bad2e252e8a
+index 000000000000..e4281097f0ea
 --- /dev/null
-+++ b/pkgs/by-name/je/jellyfin/plugins/tvmaze/deps.json
-@@ -0,0 +1,267 @@
++++ b/pkgs/by-name/je/jellyfin/plugins/webhook/deps.json
+@@ -0,0 +1,277 @@
 +[
++  {
++    "pname": "BouncyCastle.Cryptography",
++    "version": "2.6.2",
++    "hash": "sha256-Yjk2+x/RcVeccGOQOQcRKCiYzyx1mlFnhS5auCII+Ms="
++  },
 +  {
 +    "pname": "Diacritics",
 +    "version": "4.1.8",
 +    "hash": "sha256-LysXZEoee1Ju3HGivfV4TvdFYzTY+f0cu/IU/FpOnzc="
 +  },
 +  {
-+    "pname": "Flurl",
-+    "version": "3.0.6",
-+    "hash": "sha256-PqpYY1vlXC/tbpelm+sH81gYzClT32CGvG4+8NSiAvk="
-+  },
-+  {
-+    "pname": "Flurl.Http",
-+    "version": "3.2.4",
-+    "hash": "sha256-s3DKhQu+iHTHBH890eSfMbNsElPutHKOjUhEl3NQ5W4="
++    "pname": "Handlebars.Net",
++    "version": "2.1.6",
++    "hash": "sha256-NHYBsscfLmPXH9uU2dKM+NWGmVuWXtXx94D8FuvLgkA="
 +  },
 +  {
 +    "pname": "ICU4N",
@@ -95,6 +95,11 @@ index 000000000000..4bad2e252e8a
 +    "pname": "Jellyfin.Naming",
 +    "version": "12.4.0",
 +    "hash": "sha256-vKJVQfUqXA+sVOmgOLFZ6l4iooDxsSa9p0NNo8veK9g="
++  },
++  {
++    "pname": "MailKit",
++    "version": "4.16.0",
++    "hash": "sha256-4yyFxq8pJVTIgAJkyAYcuV2+/ZirENgUSk1OSD/gKIo="
 +  },
 +  {
 +    "pname": "Microsoft.EntityFrameworkCore",
@@ -160,6 +165,11 @@ index 000000000000..4bad2e252e8a
 +    "pname": "Microsoft.Extensions.Configuration.Binder",
 +    "version": "10.0.14",
 +    "hash": "sha256-1uCl0r+ku7c/ZPcx7sl44kP4CSc6D9TxUNzu07e0Ma8="
++  },
++  {
++    "pname": "Microsoft.Extensions.DependencyInjection",
++    "version": "10.0.0",
++    "hash": "sha256-LYm9hVlo/R9c2aAKHsDYJ5vY9U0+3Jvclme3ou3BtvQ="
 +  },
 +  {
 +    "pname": "Microsoft.Extensions.DependencyInjection",
@@ -237,34 +247,29 @@ index 000000000000..4bad2e252e8a
 +    "hash": "sha256-8u1dXFbG/Uzw5CN9oSHnbz0Ukulj83eW1cXi3Gh+7iw="
 +  },
 +  {
++    "pname": "MimeKit",
++    "version": "4.16.0",
++    "hash": "sha256-yWGXVm+EHvBSsZlVHdWdD+rVwdf/5hHxsUfJMSd2Afo="
++  },
++  {
++    "pname": "MQTTnet",
++    "version": "4.3.7.1207",
++    "hash": "sha256-1XRXD9KztTiJGWjOjNBWeP26OV3/jbCZWFSt7Gt5Y3w="
++  },
++  {
++    "pname": "MQTTnet.Extensions.ManagedClient",
++    "version": "4.3.7.1207",
++    "hash": "sha256-Kbv6D2D/0HFzuMkIOj7WzKwBFqTn0UtXyHYL0VTd3hc="
++  },
++  {
 +    "pname": "NEbml",
 +    "version": "1.1.0.5",
 +    "hash": "sha256-MrQLekP6z5y6rfqnCbLefkYv4Fm8di4HqZ/AiYTzBQ4="
 +  },
 +  {
-+    "pname": "Newtonsoft.Json",
-+    "version": "12.0.2",
-+    "hash": "sha256-BW7sXT2LKpP3ylsCbTTZ1f6Mg1sR4yL68aJVHaJcTnA="
-+  },
-+  {
-+    "pname": "Newtonsoft.Json",
-+    "version": "13.0.3",
-+    "hash": "sha256-hy/BieY4qxBWVVsDqqOPaLy1QobiIapkbrESm6v2PHc="
-+  },
-+  {
-+    "pname": "Polly",
-+    "version": "8.5.0",
-+    "hash": "sha256-oXIqYMkFXoF/9y704LJSX5Non9mry19OSKA7JFviu5Q="
-+  },
-+  {
 +    "pname": "Polly",
 +    "version": "8.7.0",
 +    "hash": "sha256-iMNusWW+4nuIvkNLUaoru23Roe9vpC140TOIHbLvewE="
-+  },
-+  {
-+    "pname": "Polly.Core",
-+    "version": "8.5.0",
-+    "hash": "sha256-vN/OoQi5F8+oKNO46FwjPcKrgfhGMGjAQ2yCQUlHtOc="
 +  },
 +  {
 +    "pname": "Polly.Core",
@@ -283,20 +288,25 @@ index 000000000000..4bad2e252e8a
 +  },
 +  {
 +    "pname": "StyleCop.Analyzers",
-+    "version": "1.1.118",
-+    "hash": "sha256-CjC1f5z0sP15F6FeXqIDOtZLHqgjmQTzpsIrRkxXREI="
++    "version": "1.2.0-beta.556",
++    "hash": "sha256-97YYQcr5vZxTvi36608eUkA1wb6xllZQ7UcXbjrYIfU="
 +  },
 +  {
-+    "pname": "TvMaze.Api.Client",
-+    "version": "0.1.84",
-+    "hash": "sha256-Feo1mDlbsxI4++CnLMP+JsGy6Xv2M6IQK/YK6TZ68Zw="
++    "pname": "StyleCop.Analyzers.Unstable",
++    "version": "1.2.0.556",
++    "hash": "sha256-aVop7a9r+X2RsZETgngBm3qQPEIiPBWgHzicGSTEymc="
++  },
++  {
++    "pname": "System.Security.Cryptography.Pkcs",
++    "version": "10.0.0",
++    "hash": "sha256-d3sLG+LZ3+N/h/6gdJcVKOgbBO6wYb66NfXalAEDqnE="
 +  }
 +]
-diff --git a/pkgs/by-name/je/jellyfin/plugins/tvmaze/package.nix b/pkgs/by-name/je/jellyfin/plugins/tvmaze/package.nix
+diff --git a/pkgs/by-name/je/jellyfin/plugins/webhook/package.nix b/pkgs/by-name/je/jellyfin/plugins/webhook/package.nix
 new file mode 100644
-index 000000000000..e0d7792c53f4
+index 000000000000..e5857f62ead4
 --- /dev/null
-+++ b/pkgs/by-name/je/jellyfin/plugins/tvmaze/package.nix
++++ b/pkgs/by-name/je/jellyfin/plugins/webhook/package.nix
 @@ -0,0 +1,27 @@
 +{
 +  fetchFromGitHub,
@@ -304,23 +314,23 @@ index 000000000000..e0d7792c53f4
 +  mkPlugin,
 +}:
 +mkPlugin (finalAttrs: {
-+  pname = "jellyfin-plugin-tvmaze";
-+  version = "14";
++  pname = "jellyfin-plugin-webhook";
++  version = "22";
 +
 +  src = fetchFromGitHub {
 +    owner = "jellyfin";
-+    repo = "jellyfin-plugin-tvmaze";
++    repo = "jellyfin-plugin-webhook";
 +    tag = "v${finalAttrs.version}";
-+    hash = "sha256-wPNWYglvphbUWm9EdvAKe+KVPEafMq3g2fq/YHijZMw=";
++    hash = "sha256-FpRfqEJVDLRh+lklC5lMk5bTEGAREU38zfEbWC2oOZA=";
 +  };
 +
-+  projectFile = "Jellyfin.Plugin.TvMaze/Jellyfin.Plugin.TvMaze.csproj";
++  projectFile = "Jellyfin.Plugin.Webhook/Jellyfin.Plugin.Webhook.csproj";
 +  nugetDeps = ./deps.json;
 +
 +  meta = {
-+    description = "Get TV metadata from TVmaze";
-+    homepage = "https://github.com/jellyfin/jellyfin-plugin-tvmaze";
-+    changelog = "https://github.com/jellyfin/jellyfin-plugin-tvmaze/releases/tag/${finalAttrs.src.tag}";
++    description = "Sends notifications to destinations via webhooks.";
++    homepage = "https://github.com/jellyfin/jellyfin-plugin-webhook";
++    changelog = "https://github.com/jellyfin/jellyfin-plugin-webhook/releases/tag/${finalAttrs.src.tag}";
 +    license = lib.licenses.gpl3Only;
 +    maintainers = [ lib.maintainers.kybe236 ];
 +  };
