@@ -1,51 +1,74 @@
-From: "iedame" <iedame@users.noreply.github.com>
+From: "Rafael Ieda" <git@ieda.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] libretro.chailove: init at 2.2.0
-Date: Fri, 01 Jan 2027 14:16:20 +0000
-Message-ID: <610164@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] libretro.chailove: init at 2.2.0
+Date: Fri, 01 Jan 2027 14:16:21 +0000
+Message-ID: <610164.patch.a58d3ab12e20@nixpkgs.nixlore.dev>
+In-Reply-To: <610164@nixpkgs.nixlore.dev>
+References: <610164@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610164
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610164/commits/a58d3ab12e202b8ea90a416ea3e045809f5c2846
 X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-init [libretro.chailove](https://github.com/libretro/ChaiLove), ChaiScript game framework for libretro
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+Assisted-by: Claude Code (claude-opus-5-6)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/610164
-base-commit: d7bdf6e5f3a8a7fab59434f347fcaf0f80fbce7f
+ .../li/libretroPackages/cores/chailove.nix    | 34 +++++++++++++++++++
+ pkgs/by-name/li/libretroPackages/packages.nix |  2 ++
+ 2 files changed, 36 insertions(+)
+ create mode 100644 pkgs/by-name/li/libretroPackages/cores/chailove.nix
+
+diff --git a/pkgs/by-name/li/libretroPackages/cores/chailove.nix b/pkgs/by-name/li/libretroPackages/cores/chailove.nix
+new file mode 100644
+index 000000000000..3155711474da
+--- /dev/null
++++ b/pkgs/by-name/li/libretroPackages/cores/chailove.nix
+@@ -0,0 +1,34 @@
++{
++  lib,
++  fetchFromGitHub,
++  mkLibretroCore,
++  nix-update-script,
++}:
++mkLibretroCore (finalAttrs: {
++  core = "chailove";
++  version = "2.2.0";
++
++  src = fetchFromGitHub {
++    owner = "libretro";
++    repo = "ChaiLove";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-NZLDZyROlIHUw1vsXpMnc7DoXantRfzoOiRkGLd6N1U=";
++    fetchSubmodules = true;
++  };
++
++  makefile = "Makefile";
++
++  passthru.updateScript = nix-update-script { };
++
++  meta = {
++    description = "ChaiScript game framework for libretro";
++    homepage = "https://github.com/libretro/ChaiLove";
++    changelog = "https://github.com/libretro/ChaiLove/releases/tag/v${finalAttrs.version}";
++    license = with lib.licenses; [
++      bsd3 # ChaiScript
++      isc # TinySHA1
++      mit
++      zlib # PhysFS, pntr
++    ];
++  };
++})
+diff --git a/pkgs/by-name/li/libretroPackages/packages.nix b/pkgs/by-name/li/libretroPackages/packages.nix
+index 5ce86bb90d70..ae012abc2f09 100644
+--- a/pkgs/by-name/li/libretroPackages/packages.nix
++++ b/pkgs/by-name/li/libretroPackages/packages.nix
+@@ -60,6 +60,8 @@ lib.makeScope newScope (self: {
+ 
+   cemu = self.callPackage ./cores/cemu.nix { };
+ 
++  chailove = self.callPackage ./cores/chailove.nix { };
++
+   citra = self.callPackage ./cores/citra.nix { };
+ 
+   craft = self.callPackage ./cores/craft.nix { };
