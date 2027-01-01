@@ -1,15 +1,27 @@
-From: "imcvampire" <imcvampire@users.noreply.github.com>
+From: "attilaolah" <attilaolah@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bash: disable CoreFoundation in bundled gettext on darwin
-Date: Fri, 01 Jan 2027 10:39:20 +0000
-Message-ID: <565511.c8279113860@nixpkgs.nixlore.dev>
-In-Reply-To: <565511@nixpkgs.nixlore.dev>
-References: <565511@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] headroom: 0.46.0 -> 0.47.0
+Date: Fri, 01 Jan 2027 10:39:39 +0000
+Message-ID: <609985.c8279118878@nixpkgs.nixlore.dev>
+In-Reply-To: <609985@nixpkgs.nixlore.dev>
+References: <609985@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565511#issuecomment-8279113860
-X-GitHub-Login: imcvampire
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609985#issuecomment-8279118878
+X-GitHub-Login: attilaolah
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 609985`
+Commit: `9d2ee629d535af459712366a81159da92859c567`
+
+---
+### `aarch64-darwin`
+
+  ❌ 1 package failed to build:
+
+- headroom
