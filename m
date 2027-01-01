@@ -1,35 +1,51 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.aiobiketrax: relax python-dateutil
-Date: Fri, 01 Jan 2027 13:04:57 +0000
-Message-ID: <610140.patch.6a62ec235c73@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python3Packages.aiobiketrax: migrate to finalAttrs
+Date: Fri, 01 Jan 2027 13:04:58 +0000
+Message-ID: <610140.patch.ac8e8d46606e@nixpkgs.nixlore.dev>
 In-Reply-To: <610140@nixpkgs.nixlore.dev>
 References: <610140@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610140/commits/6a62ec235c73a8c2d8bdeade43503a170eb0468d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610140/commits/ac8e8d46606e9b6b227e1ca022e5b29a9b90f3a6
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20270101130457.9IifWuAP-UiJZiTF23qgDylxP0wERwoFXkxAFJAgVHQ@z>
 
 ---
- pkgs/development/python-modules/aiobiketrax/default.nix | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+ pkgs/development/python-modules/aiobiketrax/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
 diff --git a/pkgs/development/python-modules/aiobiketrax/default.nix b/pkgs/development/python-modules/aiobiketrax/default.nix
-index f521f8b1c7ef..0f1abf033e2f 100644
+index 0f1abf033e2f..e8bd3dbef758 100644
 --- a/pkgs/development/python-modules/aiobiketrax/default.nix
 +++ b/pkgs/development/python-modules/aiobiketrax/default.nix
-@@ -28,7 +28,10 @@ buildPythonPackage rec {
-       --replace-fail "auth0.v3" "auth0"
-   '';
+@@ -10,7 +10,7 @@
+   python-dateutil,
+ }:
  
--  pythonRelaxDeps = [ "auth0-python" ];
-+  pythonRelaxDeps = [
-+    "auth0-python"
-+    "python-dateutil"
-+  ];
+-buildPythonPackage rec {
++buildPythonPackage (finalAttrs: {
+   pname = "aiobiketrax";
+   version = "1.3.1";
+   pyproject = true;
+@@ -18,7 +18,7 @@ buildPythonPackage rec {
+   src = fetchFromGitHub {
+     owner = "basilfx";
+     repo = "aiobiketrax";
+-    tag = "v${version}";
++    tag = "v${finalAttrs.version}";
+     hash = "sha256-N0v5SCTf3NkW/TCSTQL9VkrDj7/GXEejJGFCvJY4pIc=";
+   };
  
-   build-system = [ poetry-core ];
- 
+@@ -49,8 +49,8 @@ buildPythonPackage rec {
+   meta = {
+     description = "Library for interacting with the PowUnity BikeTrax GPS tracker";
+     homepage = "https://github.com/basilfx/aiobiketrax";
+-    changelog = "https://github.com/basilfx/aiobiketrax/blob/v${version}/CHANGELOG.md";
++    changelog = "https://github.com/basilfx/aiobiketrax/blob/v${finalAttrs.src.tag}/CHANGELOG.md";
+     license = lib.licenses.mit;
+     maintainers = with lib.maintainers; [ fab ];
+   };
+-}
++})
