@@ -1,15 +1,15 @@
-From: "4evy" <4evy@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.customtkinter: 5.2.2 -> 6.0.0
-Date: Fri, 01 Jan 2027 14:42:15 +0000
-Message-ID: <598115.c8283443358@nixpkgs.nixlore.dev>
-In-Reply-To: <598115@nixpkgs.nixlore.dev>
-References: <598115@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.django-permissionedforms: rename from permissionedforms
+Date: Fri, 01 Jan 2027 14:42:28 +0000
+Message-ID: <609358.merged.1798814548@nixpkgs.nixlore.dev>
+In-Reply-To: <609358@nixpkgs.nixlore.dev>
+References: <609358@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598115#issuecomment-8283443358
-X-GitHub-Login: 4evy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609358
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Merged into master as d90ee5d258c0f1a6ad3182f3e2285a94d782f058.
