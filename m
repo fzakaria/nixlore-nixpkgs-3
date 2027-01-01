@@ -1,27 +1,17 @@
-From: "KiaraGrouwstra" <KiaraGrouwstra@users.noreply.github.com>
+From: "keenanweaver" <keenanweaver@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] lib.options: add `optionToDoc`
-Date: Fri, 01 Jan 2027 15:32:27 +0000
-Message-ID: <553364.rc5117330757@nixpkgs.nixlore.dev>
-In-Reply-To: <553364.rc4580645815@nixpkgs.nixlore.dev>
-References: <553364@nixpkgs.nixlore.dev> <553364.rc4580645815@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] slade: 3.3.2 -> 3.3.3
+Date: Fri, 01 Jan 2027 15:33:03 +0000
+Message-ID: <610167.r6584267294@nixpkgs.nixlore.dev>
+In-Reply-To: <610167@nixpkgs.nixlore.dev>
+References: <610167@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553364#discussion_r5117330757
-X-GitHub-Login: KiaraGrouwstra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610167#pullrequestreview-6584267294
+X-GitHub-Login: keenanweaver
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/lib/options.nix b/lib/options.nix
-> @@ -564,66 +575,480 @@ rec {
-> [...]
-> +    ];
-> +    assert isBool xExtensions;
-> +    options:
-> +    let
-> +      ext = name: if xExtensions then "x-${name}" else name;
-> +      nonStandardKeys = [
-> +        "type"
-> +        "default"
+Approved.
 
-as with the other thread, given this makes an assumption about downstream reading of JSON Schema's 'SHOULD', we may want to ensure this is documented (if it hadn't been yet) or even offer a toggle so as to support both readings
+Reviewed-by: keenanweaver <keenanweaver@users.noreply.github.com>
