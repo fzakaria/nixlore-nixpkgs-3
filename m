@@ -1,39 +1,15 @@
-From: "Sergei Volkov" <taranarmo@gmail.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] julia: match upstream JULIA_CPU_TARGET on aarch64-darwin
-Date: Wed, 30 Dec 2026 20:43:47 +0000
-Message-ID: <609567.patch.2ad9710133af@nixpkgs.nixlore.dev>
-In-Reply-To: <609567@nixpkgs.nixlore.dev>
-References: <609567@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mimalloc: 3.5.3 -> 3.7.3
+Date: Fri, 01 Jan 2027 22:02:47 +0000
+Message-ID: <593996.merged.1798840967@nixpkgs.nixlore.dev>
+In-Reply-To: <593996@nixpkgs.nixlore.dev>
+References: <593996@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609567/commits/2ad9710133afa50159fb43b6533a165f07ab22f7
-X-GitHub-Login: taranarmo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593996
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Upstream JuliaCI/julia-buildkite (utilities/build_envs.sh) builds generic;apple-m1,clone_all on macOS rather than the 6 Linux AArch64 server targets (cortex-a57, thunderx2t99, carmel, neoverse-512tvb). Matching it avoids unnecessary sysimage compilation time and memory usage on aarch64-darwin.
-
-Assisted-by: Antigravity (Gemini Neon)
----
- pkgs/development/compilers/julia/generic.nix | 7 ++++++-
- 1 file changed, 6 insertions(+), 1 deletion(-)
-
-diff --git a/pkgs/development/compilers/julia/generic.nix b/pkgs/development/compilers/julia/generic.nix
-index 2914a1d1c1c9..8db7d8d26211 100644
---- a/pkgs/development/compilers/julia/generic.nix
-+++ b/pkgs/development/compilers/julia/generic.nix
-@@ -143,7 +143,12 @@ stdenv.mkDerivation (finalAttrs: {
-     "OPENBLAS_DYNAMIC_ARCH=1"
-   ]
-   ++ lib.optionals stdenv.hostPlatform.isAarch64 [
--    "JULIA_CPU_TARGET=generic;cortex-a57;thunderx2t99;carmel,clone_all;apple-m1,base(3);neoverse-512tvb,base(3)"
-+    (
-+      if stdenv.hostPlatform.isDarwin then
-+        "JULIA_CPU_TARGET=generic;apple-m1,clone_all"
-+      else
-+        "JULIA_CPU_TARGET=generic;cortex-a57;thunderx2t99;carmel,clone_all;apple-m1,base(3);neoverse-512tvb,base(3)"
-+    )
-   ];
- 
-   postInstall = ''
+Merged into master as 5db0de974f4e5d6cf48b72b502ba1a6025e85b26.
