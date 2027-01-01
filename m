@@ -9,7 +9,7 @@ X-GitHub-Login: MrAbhi19
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20270101063436.IVxv8AhSjPeqtUBRuKzFfbgLnd84FFn9qPRBicg8eBw@z>
+Message-ID: <20270101063436.jljsccxoXBmp7zYjL2vw0kc6NDJJbPjAm4x_TQ3xe1w@z>
 
 Initializes `gdsfill` at `0.1.12` under `pkgs/by-name/gd/gdsfill/package.nix`.
 
@@ -27,7 +27,7 @@ Initializes `gdsfill` at `0.1.12` under `pkgs/by-name/gd/gdsfill/package.nix`.
   - [ ] aarch64-darwin
 - Tested, as applicable:
   - [X] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
   - [ ] [Package tests] at `passthru.tests`.
   - [ ] [NixOS tests] in [nixos/tests].
   - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
