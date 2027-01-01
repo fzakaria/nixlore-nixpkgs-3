@@ -1,49 +1,24 @@
-From: "LRFLEW" <LRFLEW@aol.com>
+From: "tejing1" <tejing1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/nix-ssh-serve: add nix.sshServe.keyFiles option
-Date: Fri, 01 Jan 2027 05:10:24 +0000
-Message-ID: <610055.patch.07eb8840e6f4@nixpkgs.nixlore.dev>
-In-Reply-To: <610055@nixpkgs.nixlore.dev>
-References: <610055@nixpkgs.nixlore.dev>
+Subject: Re: nixos/buildFHSEnv: /etc/localtime symlink to /.host-etc/localtime hides the zone name, so Java falls back to GMT
+Date: Fri, 01 Jan 2027 05:10:08 +0000
+Message-ID: <610050.c8273673604@nixpkgs.nixlore.dev>
+In-Reply-To: <610050@nixpkgs.nixlore.dev>
+References: <610050@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610055/commits/07eb8840e6f4d28fabf27c976464fa3c5860d36f
-X-GitHub-Login: LRFLEW
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/610050#issuecomment-8273673604
+X-GitHub-Login: tejing1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20270101051008.gs-QrOs-wOC6AkJZViNI9-FFReDqFwhaWkQL9IOylnc@z>
 
----
- nixos/modules/services/misc/nix-ssh-serve.nix | 14 +++++++++++---
- 1 file changed, 11 insertions(+), 3 deletions(-)
+Well, given the documentation in `man 5 localtime`, it seems like we need to fix the `/etc/localtime` symlink to be direct whatever the case... much as I don't want to add another special case to this code, it's a better solution as it makes the buildFHSEnv environment match standards (as well the host's environment) better. Java may happen to have a fallback, but that's not actually a documented option for the interface in question.
 
-diff --git a/nixos/modules/services/misc/nix-ssh-serve.nix b/nixos/modules/services/misc/nix-ssh-serve.nix
-index 3b09ca0f1be0..052c81997ab1 100644
---- a/nixos/modules/services/misc/nix-ssh-serve.nix
-+++ b/nixos/modules/services/misc/nix-ssh-serve.nix
-@@ -39,7 +39,13 @@ in
-         type = lib.types.listOf lib.types.str;
-         default = [ ];
-         example = [ "ssh-dss AAAAB3NzaC1k... alice@example.org" ];
--        description = "A list of SSH public keys allowed to access the binary cache via SSH.";
-+        description = "A list of verbatim OpenSSH public keys allowed to access the binary cache via SSH.";
-+      };
-+
-+      keyFiles = lib.mkOption {
-+        type = lib.types.listOf lib.types.path;
-+        default = [ ];
-+        description = "A list of files each containing one OpenSSH public key allowed to access the binary cache via SSH.";
-       };
- 
-       protocol = lib.mkOption {
-@@ -80,7 +86,9 @@ in
-       Match All
-     '';
- 
--    users.users.nix-ssh.openssh.authorizedKeys.keys = cfg.keys;
--
-+    users.users.nix-ssh.openssh.authorizedKeys = {
-+      keys = cfg.keys;
-+      keyFiles = cfg.keyFiles;
-+    };
-   };
- }
+> as localtime is not technically required to be a symlink,
+
+Actually, according to `man 5 localtime`, it absolutely *is* required to be a symlink:
+
+```
+Because the timezone identifier is extracted from the symlink target name of /etc/localtime, this file may not be a normal file or hardlink.
+```
