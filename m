@@ -1,15 +1,17 @@
-From: "djahandarie" <djahandarie@users.noreply.github.com>
+From: "keenanweaver" <keenanweaver@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] speex: fix CVE-2026-116741
-Date: Fri, 01 Jan 2027 12:53:12 +0000
-Message-ID: <603434.c8281422165@nixpkgs.nixlore.dev>
-In-Reply-To: <603434@nixpkgs.nixlore.dev>
-References: <603434@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] yafc-ce: 2.21.0 -> 2.22.0
+Date: Fri, 01 Jan 2027 12:53:26 +0000
+Message-ID: <609905.r6583428733@nixpkgs.nixlore.dev>
+In-Reply-To: <609905@nixpkgs.nixlore.dev>
+References: <609905@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603434#issuecomment-8281422165
-X-GitHub-Login: djahandarie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609905#pullrequestreview-6583428733
+X-GitHub-Login: keenanweaver
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@SFrijters Since you recently worked on the Speex derivation, would you mind reviewing this upstream security backport? Thanks!
+Approved.
+
+Reviewed-by: keenanweaver <keenanweaver@users.noreply.github.com>
