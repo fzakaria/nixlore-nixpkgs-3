@@ -11,6 +11,7 @@ X-GitHub-Login: quantenzitrone
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20270101004704.S1hcJkRLcm2UW8K-Tul506cseODgiOGukTRXVNNBVCc@z>
 
 no they are logically separate
-2 different scripts
+2 different (but very similar) scripts for generating them
