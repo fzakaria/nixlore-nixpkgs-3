@@ -1,65 +1,56 @@
-From: "MrAbhi19" <214151262+MrAbhi19@users.noreply.github.com>
+From: "MrAbhi19" <MrAbhi19@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gdsfill: init at 0.1.12
-Date: Fri, 01 Jan 2027 06:34:37 +0000
-Message-ID: <610062.patch.884df30eb8df@nixpkgs.nixlore.dev>
-In-Reply-To: <610062@nixpkgs.nixlore.dev>
-References: <610062@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gdsfill: init at 0.1.12
+Date: Fri, 01 Jan 2027 06:34:36 +0000
+Message-ID: <610062@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610062/commits/884df30eb8df9bcefdd7c41c533043361b0869e3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610062
 X-GitHub-Login: MrAbhi19
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20270101063436.IVxv8AhSjPeqtUBRuKzFfbgLnd84FFn9qPRBicg8eBw@z>
+
+Initializes `gdsfill` at `0.1.12` under `pkgs/by-name/gd/gdsfill/package.nix`.
+
+`gdsfill` is an open-source tool written in Rust for inserting dummy metal fill into GDSII semiconductor layouts (https://github.com/aesc-silicon/gdsfill).
+
+- Includes `passthru.updateScript = nix-update-script { };` (tested with `maintainers/scripts/update.nix`).
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [X] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
- pkgs/by-name/gd/gdsfill/package.nix | 40 +++++++++++++++++++++++++++++
- 1 file changed, 40 insertions(+)
- create mode 100644 pkgs/by-name/gd/gdsfill/package.nix
-
-diff --git a/pkgs/by-name/gd/gdsfill/package.nix b/pkgs/by-name/gd/gdsfill/package.nix
-new file mode 100644
-index 000000000000..1bf1457458c0
---- /dev/null
-+++ b/pkgs/by-name/gd/gdsfill/package.nix
-@@ -0,0 +1,40 @@
-+{
-+  lib,
-+  fetchFromGitHub,
-+  rustPlatform,
-+  cmake,
-+  nix-update-script,
-+}:
-+
-+rustPlatform.buildRustPackage (finalAttrs: {
-+  pname = "gdsfill";
-+  version = "0.1.12";
-+
-+  src = fetchFromGitHub {
-+    owner = "aesc-silicon";
-+    repo = "gdsfill";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-Fx5gV/FWHRRT9JwjLFNT/TCsIxlA1hcuH7CXtIuxalg=";
-+  };
-+
-+  cargoHash = "sha256-okJeiIUvXduqep7ldYmLx/mDqZZtxZf4xasQ4vk5MnI=";
-+
-+  strictDeps = true;
-+
-+  nativeBuildInputs = [
-+    cmake
-+  ];
-+
-+  passthru.updateScript = nix-update-script { };
-+
-+  meta = {
-+    description = "Open-source dummy metal fill for GDSII layouts";
-+    homepage = "https://github.com/aesc-silicon/gdsfill";
-+    changelog = "https://github.com/aesc-silicon/gdsfill/releases/tag/v${finalAttrs.version}";
-+    license = lib.licenses.agpl3Plus;
-+    maintainers = [
-+      lib.maintainers.MrAbhi19
-+    ];
-+    mainProgram = "gdsfill";
-+  };
-+})
+GitHub: https://github.com/NixOS/nixpkgs/pull/610062
+base-commit: 1e83e8e5beccf2eef383524261d1558225a3d083
