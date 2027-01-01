@@ -1,52 +1,53 @@
-From: "sephii" <sephii@users.noreply.github.com>
+From: "sephi" <sephi@nibelheim.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python3Packages.wagtail-{localize,modeltranslation}: fix build
-Date: Fri, 01 Jan 2027 20:34:41 +0000
-Message-ID: <610273@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.wagtail-modeladmin: fix build, clean up legacy patches
+Date: Fri, 01 Jan 2027 20:34:42 +0000
+Message-ID: <610273.patch.211d729c3f42@nixpkgs.nixlore.dev>
+In-Reply-To: <610273@nixpkgs.nixlore.dev>
+References: <610273@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610273
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610273/commits/211d729c3f424574c7ac772e0442d77fcb3cfb2e
 X-GitHub-Login: sephii
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20270101203441.s1vR2bNHlS7rnAv_eO6eajfUFfZPL05J_zKvxo6X75g@z>
-
-Both packages depend on an older version of flit_core so we need to relax the dependency. I’ve also cleaned up legacy patches.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/610273
-base-commit: 73c1ca2f2fdb5cb819c5d105705f9a9ff539d18f
+ .../wagtail-modeladmin/default.nix               | 16 ++++------------
+ 1 file changed, 4 insertions(+), 12 deletions(-)
+
+diff --git a/pkgs/development/python-modules/wagtail-modeladmin/default.nix b/pkgs/development/python-modules/wagtail-modeladmin/default.nix
+index 4f2109307a17..5d65c6dba248 100644
+--- a/pkgs/development/python-modules/wagtail-modeladmin/default.nix
++++ b/pkgs/development/python-modules/wagtail-modeladmin/default.nix
+@@ -20,16 +20,11 @@ buildPythonPackage rec {
+     hash = "sha256-yrmG1Qyx2ULkKhKY/ltip3RE1TdzZqtC8nwdU+7wMxM=";
+   };
+ 
+-  # Fail with `AssertionError`
+-  # AssertionError: <Warning: level=30,... > not found in [<Warning: ...>]
++  # TODO: remove once
++  # https://github.com/wagtail-nest/wagtail-modeladmin/pull/67 has been merged
+   postPatch = ''
+-    substituteInPlace wagtail_modeladmin/test/tests/test_simple_modeladmin.py \
+-      --replace-fail \
+-        "def test_model_with_single_tabbed_panel_only(" \
+-        "def no_test_model_with_single_tabbed_panel_only(" \
+-      --replace-fail \
+-        "def test_model_with_two_tabbed_panels_only(" \
+-        "def no_test_model_with_two_tabbed_panels_only("
++    substituteInPlace pyproject.toml \
++      --replace-fail 'flit_core >=3.2,<4' 'flit_core'
+   '';
+ 
+   build-system = [ flit-core ];
+@@ -45,9 +40,6 @@ buildPythonPackage rec {
+   checkPhase = ''
+     runHook preCheck
+ 
+-    # AssertionError: 3 != 1 : Found 3 instances of 'error-message' in response (expected 1)
+-    rm wagtail_modeladmin/test/tests/test_simple_modeladmin.py
+-
+     ${python.interpreter} testmanage.py test
+ 
+     runHook postCheck
