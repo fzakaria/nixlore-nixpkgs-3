@@ -1,27 +1,16 @@
-From: "OPNA2608" <OPNA2608@users.noreply.github.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] box86: Migrate to by-name, modernize
-Date: Fri, 01 Jan 2027 20:25:54 +0000
-Message-ID: <610247.rc5118729774@nixpkgs.nixlore.dev>
-In-Reply-To: <610247.patch.1d57445242df@nixpkgs.nixlore.dev>
-References: <610247@nixpkgs.nixlore.dev> <610247.patch.1d57445242df@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openspec: 2.4.1 -> 2.5.0
+Date: Fri, 01 Jan 2027 20:26:05 +0000
+Message-ID: <609674.c8290181639@nixpkgs.nixlore.dev>
+In-Reply-To: <609674@nixpkgs.nixlore.dev>
+References: <609674@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610247#discussion_r5118729774
-X-GitHub-Login: OPNA2608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609674#issuecomment-8290181639
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20270101202605.GI7PT04ImfOVwansANoQa6VliF31HZmSp6HKU2BNhX4@z>
 
-> diff --git a/pkgs/applications/emulators/box86/default.nix b/pkgs/applications/emulators/box86/default.nix
-> @@ -7,12 +7,11 @@
-> [...]
-> +  hello,
-> +  pkgsCross,
-> +  hello-x86_32 ? if stdenv.hostPlatform.isx86_32 then hello else pkgsCross.gnu32.hello,
->  }:
->  
-> -# Currently only supported on specific archs
-> -assert withDynarec -> stdenv.hostPlatform.isAarch32;
-> -
-
-Part of the wrong commit.
+@NixOS/nixpkgs-merge-bot merge
