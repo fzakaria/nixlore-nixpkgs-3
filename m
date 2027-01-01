@@ -1,19 +1,27 @@
-From: "TornaxO7" <TornaxO7@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] photofield: 0.18.0 -> 0.25.2
-Date: Fri, 01 Jan 2027 13:44:26 +0000
-Message-ID: <609124.r6583673868@nixpkgs.nixlore.dev>
-In-Reply-To: <609124@nixpkgs.nixlore.dev>
-References: <609124@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] knowsmore: patch version
+Date: Fri, 01 Jan 2027 13:45:12 +0000
+Message-ID: <610151.c8282352796@nixpkgs.nixlore.dev>
+In-Reply-To: <610151@nixpkgs.nixlore.dev>
+References: <610151@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609124#pullrequestreview-6583673868
-X-GitHub-Login: TornaxO7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610151#issuecomment-8282352796
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Approved automatically following the successful run of `nixpkgs-review`.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Reviewed-by: TornaxO7 <TornaxO7@users.noreply.github.com>
+Command: `nixpkgs-review pr 610151`
+Commit: `bae3d9aa9cdee8a4bb5d1c7d886a464cbbe6a4bd`
+
+---
+### `x86_64-linux`
+
+  ✅ 1 package built:
+
+- knowsmore
