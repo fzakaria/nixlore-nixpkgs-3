@@ -1,35 +1,67 @@
-From: "OPNA2608" <OPNA2608@users.noreply.github.com>
+From: "irduke" <irduke@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] grub2: fix cross-musl build and avoid leaking build bash
-Date: Fri, 01 Jan 2027 16:30:45 +0000
-Message-ID: <593013.rc5117634632@nixpkgs.nixlore.dev>
-In-Reply-To: <593013.patch.919d35bde7f1@nixpkgs.nixlore.dev>
-References: <593013@nixpkgs.nixlore.dev> <593013.patch.919d35bde7f1@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] libpisp: fix path to default config
+Date: Fri, 01 Jan 2027 21:48:42 +0000
+Message-ID: <610314@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593013#discussion_r5117634632
-X-GitHub-Login: OPNA2608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610314
+X-GitHub-Login: irduke
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20270101163045.mBDWNeTSJfUqm89ya2iowVP-kbebB4gkfq2eInz_27Q@z>
+Message-ID: <20270101214842.jOvbyRNLDT0sNCj9UFjsPbg-qObkycX9WK09q5wYFiw@z>
 
-> diff --git a/pkgs/by-name/gr/grub2/package.nix b/pkgs/by-name/gr/grub2/package.nix
-> @@ -326,6 +328,9 @@ stdenv.mkDerivation rec {
->  
->      patchShebangs $out/lib/grub/*/modinfo.sh
->      sed -i $out/lib/grub/*/modinfo.sh -e "/grub_target_cppflags=/ s|'.*'|' '|"
-> +  ''
-> +  + lib.optionalString (!lib.systems.equals stdenv.buildPlatform stdenv.hostPlatform) ''
-> +    sed -i "1s|^#!.*|#!${runtimeShell}|" $out/lib/grub/*/modinfo.sh
-
-These all get generated from `/grub-core/modinfo.sh.in` I think? So we could prolly just do:
-
-
-```suggestion
-    substituteInPlace grub-core/modinfo.sh.in \
-      --replace-fail '#!@BUILD_SHEBANG@' '#!${runtimeShell}'
+## Description
+Raspberry Pi 5 has an image processor chip and `libcamera` uses `libpisp` to set it up. Currently, it fails to find a default settings file when built with nix.
 ```
+BE: Could not find config json file: /nix/store/0326qjiw1g9cyb1zdkp8yk0m2qzwyf42-libpisp-1.7.0/lib/libpisp/backend/backend_default_config.json
+```
+`libpisp` thinks it’s in a build folder because `RUNPATH` is not removed by nix.
 
-? (and then move this up into the patch phase ofc)
+https://github.com/raspberrypi/libpisp/blob/v1.7.0/src/libpisp/backend/backend_default_config.cpp#L36-L50
 
-(I don't *think* `BUILD_SHEBANG` in general can be changed to `runtimeShell`, as it's also used in other scripts that get run at build time? I haven't poked at that though)
+This patch makes `is_installed` return true even with a RUNPATH set. `libpisp` then correctly finds `backend_default_config.json`.
+
+Related: #429288. This approach causes Boost to fail to load without a `RUNPATH`.
+
+## Testing
+
+Tested on a Raspberry Pi 5 with an IMX708 ribbon camera, running NixOS 26.11. The camera now successfully initializes.
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/610314
+base-commit: 32ff6f4fcfe46b0c106e38681f18b147394f7376
