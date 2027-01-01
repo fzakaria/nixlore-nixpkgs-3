@@ -1,42 +1,51 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "JonasFranke" <JonasFranke@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] mcp-nixos: 3.0.2 -> 3.2.5
-Date: Fri, 01 Jan 2027 23:08:55 +0000
-Message-ID: <610343.c8293217712@nixpkgs.nixlore.dev>
-In-Reply-To: <610343@nixpkgs.nixlore.dev>
-References: <610343@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] jinja2-cli: 1.0.1 -> 1.1.1
+Date: Fri, 01 Jan 2027 12:06:56 +0000
+Message-ID: <610124@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610343#issuecomment-8293217712
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610124
+X-GitHub-Login: JonasFranke
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20270101120656.9lAM4bzVfuan-LXjgkSJTc7dwfHyEWMiGjLCiq-agS8@z>
 
-## :white_check_mark: `nixpkgs-review` result
+## Things done
+- updated to package to v1.1.1
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`13a455c`](https://github.com/Defelo/nixpkgs-review-gha/commit/13a455c5d5b9f4dca3a5365f74a49aebaf5c7e49))
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
 
-Command: `nixpkgs-review pr 610343`
-Commit: [`3cb25a444f1fa062937ff2263a4e183cd098f6e4`](https://github.com/NixOS/nixpkgs/commit/3cb25a444f1fa062937ff2263a4e183cd098f6e4) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/3cb25a444f1fa062937ff2263a4e183cd098f6e4..pull/610343/head))
-Merge: [`c342672d67fdbeb740127768922248600f87b9f6`](https://github.com/NixOS/nixpkgs/commit/c342672d67fdbeb740127768922248600f87b9f6)
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-Triggered by @Malix-Labs (76160668)
-Logs: https://github.com/Malix-Labs/nixpkgs-review-gha/actions/runs/53213055469/attempts/1
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-### `x86_64-linux`
-:white_check_mark: 1 package built:
-
-- mcp-nixos
-
----
-### `aarch64-linux`
-:white_check_mark: 1 package built:
-
-- mcp-nixos
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-:white_check_mark: 1 package built:
-
-- mcp-nixos
+GitHub: https://github.com/NixOS/nixpkgs/pull/610124
+base-commit: fd67a2570395a26120de3c2717ead7173c5d065b
