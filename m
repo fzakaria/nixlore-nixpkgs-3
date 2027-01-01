@@ -1,12 +1,12 @@
 From: "dhash" <me@dha.sh>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] maintainers: add dhashs
-Date: Fri, 01 Jan 2027 04:57:13 +0000
-Message-ID: <610052.patch.181d021ca6a2@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] nixos/bazelisk: init
+Date: Fri, 01 Jan 2027 04:57:14 +0000
+Message-ID: <610052.patch.c5c8a4f9aca2@nixpkgs.nixlore.dev>
 In-Reply-To: <610052@nixpkgs.nixlore.dev>
 References: <610052@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610052/commits/181d021ca6a24a42597f20c8d57971c39f1fdc8a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610052/commits/c5c8a4f9aca23bddd8dcb5d917d2a65392c2850c
 X-GitHub-Login: DhashS
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,23 +14,298 @@ Content-Transfer-Encoding: 8bit
 
 Assisted-by: Antigravity (Google Gemini)
 ---
- maintainers/maintainer-list.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+ nixos/doc/manual/redirects.json               |   3 +
+ .../manual/release-notes/rl-2705.section.md   |   2 +
+ nixos/modules/module-list.nix                 |   1 +
+ nixos/modules/programs/bazelisk.md            |  11 ++
+ nixos/modules/programs/bazelisk.nix           | 130 ++++++++++++++++++
+ nixos/tests/all-tests.nix                     |   1 +
+ nixos/tests/bazelisk.nix                      |  73 ++++++++++
+ 7 files changed, 221 insertions(+)
+ create mode 100644 nixos/modules/programs/bazelisk.md
+ create mode 100644 nixos/modules/programs/bazelisk.nix
+ create mode 100644 nixos/tests/bazelisk.nix
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 1235a65edb5f..d8bef5fd939d 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -7520,6 +7520,12 @@
-     githubId = 767083;
-     name = "Derek Guenther";
-   };
-+  dhashs = {
-+    email = "me@dha.sh";
-+    github = "DhashS";
-+    githubId = 4737200;
-+    name = "Dhash Shrivathsa";
+diff --git a/nixos/doc/manual/redirects.json b/nixos/doc/manual/redirects.json
+index 9a969bba96a5..77c75fb7237b 100644
+--- a/nixos/doc/manual/redirects.json
++++ b/nixos/doc/manual/redirects.json
+@@ -2011,6 +2011,9 @@
+   "module-security-acme-reload-dependencies": [
+     "index.html#module-security-acme-reload-dependencies"
+   ],
++  "module-programs-bazelisk": [
++    "index.html#module-programs-bazelisk"
++  ],
+   "module-programs-zsh-ohmyzsh": [
+     "index.html#module-programs-zsh-ohmyzsh"
+   ],
+diff --git a/nixos/doc/manual/release-notes/rl-2705.section.md b/nixos/doc/manual/release-notes/rl-2705.section.md
+index 5cc895c79330..d1ed8287672f 100644
+--- a/nixos/doc/manual/release-notes/rl-2705.section.md
++++ b/nixos/doc/manual/release-notes/rl-2705.section.md
+@@ -16,6 +16,8 @@
+ 
+ - [w3m](https://git.sr.ht/~rkta/w3m), a text-mode web browser. Available as [programs.w3m](#opt-programs.w3m.enable).
+ 
++- [Bazelisk](https://github.com/bazelbuild/bazelisk), a version-switching launcher for Bazel with NixOS FHS compatibility (`nix-ld`, `envfs`, and `/etc/bazel.bazelrc`). Available as [programs.bazelisk](#opt-programs.bazelisk.enable).
++
+ - [Edgepad](https://github.com/assembledev/edgepad), a touchpad edge gesture daemon. Available as [services.edgepad](#opt-services.edgepad.enable).
+ 
+ - [Cleanuparr](https://github.com/Cleanuparr/Cleanuparr), a download queue cleaner for the *arr ecosystem. Available as [services.cleanuparr](#opt-services.cleanuparr.enable).
+diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
+index cec0b41d2ca9..e8b364d1e360 100644
+--- a/nixos/modules/module-list.nix
++++ b/nixos/modules/module-list.nix
+@@ -182,6 +182,7 @@
+   ./programs/bash/undistract-me.nix
+   ./programs/bat.nix
+   ./programs/bazecor.nix
++  ./programs/bazelisk.nix
+   ./programs/bcc.nix
+   ./programs/benchexec.nix
+   ./programs/brave.nix
+diff --git a/nixos/modules/programs/bazelisk.md b/nixos/modules/programs/bazelisk.md
+new file mode 100644
+index 000000000000..cf5d2ecdf529
+--- /dev/null
++++ b/nixos/modules/programs/bazelisk.md
+@@ -0,0 +1,11 @@
++# Bazelisk {#module-programs-bazelisk}
++
++The `programs.bazelisk` module installs Bazelisk as both {command}`bazelisk`
++and {command}`bazel`, enables {option}`programs.nix-ld.enable` and
++{option}`services.envfs.enable` so unpatched upstream Bazel binaries can run
++and resolve `/bin/bash`, and writes {file}`/etc/bazel.bazelrc` with Nix store
++paths for common action and test tools.
++
++Set {option}`programs.bazelisk.cc` and {option}`programs.bazelisk.cxx` when a
++project needs C or C++ toolchain detection through `rules_cc`. Project-specific
++flags still belong in {file}`.bazelrc.user`.
+diff --git a/nixos/modules/programs/bazelisk.nix b/nixos/modules/programs/bazelisk.nix
+new file mode 100644
+index 000000000000..653dfe4fc8a3
+--- /dev/null
++++ b/nixos/modules/programs/bazelisk.nix
+@@ -0,0 +1,130 @@
++{
++  config,
++  lib,
++  pkgs,
++  ...
++}:
++
++let
++  cfg = config.programs.bazelisk;
++
++  defaultActionPath = lib.makeBinPath (
++    with pkgs;
++    [
++      bash
++      binutils
++      coreutils
++      findutils
++      gawk
++      gnugrep
++      gnused
++      gnutar
++      gzip
++      which
++      unzip
++    ]
++    ++ cfg.extraPackages
++  );
++
++  bazelrc = pkgs.writeText "bazel.bazelrc" ''
++    # Generated by NixOS programs.bazelisk module.
++    # NixOS needs an explicit PATH for Bazel actions and tests since tools
++    # live in the Nix store and are not at standard FHS locations.
++    build --action_env=PATH=${defaultActionPath}
++    build --host_action_env=PATH=${defaultActionPath}
++    test --test_env=PATH=${defaultActionPath}
++    ${
++      lib.optionalString (cfg.cc != null) ''
++        build --repo_env=CC=${cfg.cc}
++        build --action_env=CC=${cfg.cc}
++      ''
++    }${
++      lib.optionalString (cfg.cxx != null) ''
++        build --repo_env=CXX=${cfg.cxx}
++        build --action_env=CXX=${cfg.cxx}
++      ''
++    }${
++      lib.optionalString (cfg.cc != null || cfg.cxx != null) ''
++        build --linkopt=-Wl,-rpath,${pkgs.stdenv.cc.cc.lib}/lib
++        build --host_linkopt=-Wl,-rpath,${pkgs.stdenv.cc.cc.lib}/lib
++      ''
++    }${cfg.extraBazelrc}
++  '';
++in
++{
++  options.programs.bazelisk = {
++    enable = lib.mkEnableOption "Bazelisk, a version-switching launcher for Bazel";
++
++    package = lib.mkPackageOption pkgs "bazelisk" { };
++
++    cc = lib.mkOption {
++      type = lib.types.nullOr (lib.types.coercedTo lib.types.path toString lib.types.str);
++      default = null;
++      example = lib.literalExpression "lib.getExe pkgs.clang";
++      description = ''
++        Path to the C compiler. Set via `--repo_env=CC` and `--action_env=CC`
++        in {file}`/etc/bazel.bazelrc` so that `rules_cc` toolchain detection
++        works, along with `libstdc++` rpath link options for compiled host tools.
++      '';
++    };
++
++    cxx = lib.mkOption {
++      type = lib.types.nullOr (lib.types.coercedTo lib.types.path toString lib.types.str);
++      default = null;
++      example = lib.literalExpression ''lib.getExe' pkgs.clang "clang++"'';
++      description = ''
++        Path to the C++ compiler. Set via `--repo_env=CXX` and
++        `--action_env=CXX` in {file}`/etc/bazel.bazelrc` so that `rules_cc`
++        toolchain detection works, along with `libstdc++` rpath link options
++        for compiled host tools.
++      '';
++    };
++
++    extraPackages = lib.mkOption {
++      type = lib.types.listOf lib.types.package;
++      default = [ ];
++      example = lib.literalExpression "with pkgs; [ git python3 ]";
++      description = ''
++        Additional packages whose `bin/` directories are added to the Bazel
++        action and test `PATH` in {file}`/etc/bazel.bazelrc`.
++      '';
++    };
++
++    extraBazelrc = lib.mkOption {
++      type = lib.types.lines;
++      default = "";
++      example = ''
++        build --disk_cache=/var/cache/bazel
++      '';
++      description = ''
++        Extra lines appended to the system {file}`/etc/bazel.bazelrc`.
++      '';
++    };
 +  };
-   dhkl = {
-     email = "david@davidslab.com";
-     github = "dhl";
++
++  config = lib.mkIf cfg.enable {
++    environment.systemPackages = [
++      (pkgs.symlinkJoin {
++        name = "bazelisk-with-bazel";
++        paths = [ cfg.package ];
++        postBuild = "ln -sf bazelisk $out/bin/bazel";
++      })
++    ];
++
++    # Unpatched upstream Bazel binaries and their embedded JDK require a
++    # standard dynamic linker and /bin/bash.
++    programs.nix-ld.enable = lib.mkDefault true;
++
++    services.envfs.enable = lib.mkDefault true;
++    services.envfs.extraFallbackPathCommands = ''
++      ln -sf ${lib.getExe pkgs.bash} $out/bash
++    '';
++
++    environment.etc."bazel.bazelrc".source = bazelrc;
++  };
++
++  meta = {
++    doc = ./bazelisk.md;
++    maintainers = with lib.maintainers; [ dhashs ];
++  };
++}
+diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
+index b884ac60b3b6..61c199cf9017 100644
+--- a/nixos/tests/all-tests.nix
++++ b/nixos/tests/all-tests.nix
+@@ -330,6 +330,7 @@ in
+   babeld = runTest ./babeld.nix;
+   bash = runTest ./bash.nix;
+   bazarr = runTest ./bazarr.nix;
++  bazelisk = runTest ./bazelisk.nix;
+   bcache = runTestOn [ "x86_64-linux" "aarch64-linux" ] ./bcache.nix;
+   bcachefs = runTestOn [ "x86_64-linux" "aarch64-linux" ] ./bcachefs.nix;
+   beanstalkd = runTest ./beanstalkd.nix;
+diff --git a/nixos/tests/bazelisk.nix b/nixos/tests/bazelisk.nix
+new file mode 100644
+index 000000000000..911dde6f51de
+--- /dev/null
++++ b/nixos/tests/bazelisk.nix
+@@ -0,0 +1,73 @@
++{
++  lib,
++  pkgs,
++  ...
++}:
++
++let
++  fakeBazelisk = pkgs.writeShellScriptBin "bazelisk" ''
++    echo "fake bazelisk $*"
++  '';
++
++  fakeCc = pkgs.writeShellScriptBin "bazelisk-test-cc" ''
++    exit 0
++  '';
++
++  fakeCxx = pkgs.writeShellScriptBin "bazelisk-test-cxx" ''
++    exit 0
++  '';
++
++  extraTool = pkgs.writeShellScriptBin "bazelisk-extra-tool" ''
++    echo "extra tool"
++  '';
++in
++{
++  name = "bazelisk";
++
++  meta.maintainers = with lib.maintainers; [ dhashs ];
++
++  nodes.machine = {
++    programs.bazelisk = {
++      enable = true;
++      package = fakeBazelisk;
++      cc = "${fakeCc}/bin/bazelisk-test-cc";
++      cxx = "${fakeCxx}/bin/bazelisk-test-cxx";
++      extraPackages = [ extraTool ];
++      extraBazelrc = ''
++        build --action_env=BAZELISK_TEST=1
++      '';
++    };
++  };
++
++  testScript = ''
++    start_all()
++
++    machine.wait_until_succeeds("mountpoint -q /usr/bin")
++    machine.wait_until_succeeds("test -e /bin/bash")
++
++    machine.succeed("test -x /run/current-system/sw/bin/bazelisk")
++    machine.succeed("test -x /run/current-system/sw/bin/bazel")
++    machine.succeed("bazel --version | grep 'fake bazelisk --version'")
++    machine.succeed("PATH= /bin/bash --version")
++    machine.succeed("test -e /run/current-system/sw/share/nix-ld/lib/ld.so")
++
++    bazelrc = machine.succeed("cat /etc/bazel.bazelrc")
++    for expected in [
++        "build --action_env=PATH=",
++        "build --host_action_env=PATH=",
++        "test --test_env=PATH=",
++        "${pkgs.bash}/bin",
++        "${pkgs.binutils}/bin",
++        "${pkgs.coreutils}/bin",
++        "${extraTool}/bin",
++        "build --repo_env=CC=${fakeCc}/bin/bazelisk-test-cc",
++        "build --action_env=CC=${fakeCc}/bin/bazelisk-test-cc",
++        "build --repo_env=CXX=${fakeCxx}/bin/bazelisk-test-cxx",
++        "build --action_env=CXX=${fakeCxx}/bin/bazelisk-test-cxx",
++        "build --linkopt=-Wl,-rpath,${pkgs.stdenv.cc.cc.lib}/lib",
++        "build --host_linkopt=-Wl,-rpath,${pkgs.stdenv.cc.cc.lib}/lib",
++        "build --action_env=BAZELISK_TEST=1",
++    ]:
++        assert expected in bazelrc, f"{expected!r} missing from bazelrc"
++  '';
++}
