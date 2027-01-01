@@ -1,39 +1,35 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "otavio" <otavio@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] slade: 3.3.2 -> 3.3.3
-Date: Fri, 01 Jan 2027 09:06:08 +0000
-Message-ID: <610087.patch.1380959cc533@nixpkgs.nixlore.dev>
-In-Reply-To: <610087@nixpkgs.nixlore.dev>
-References: <610087@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linuxPackages.rtl88x2bu: 0-unstable-2026-12-04 -> 0-unstable-2026-12-31
+Date: Fri, 01 Jan 2027 09:12:03 +0000
+Message-ID: <610084.c8277692583@nixpkgs.nixlore.dev>
+In-Reply-To: <610084@nixpkgs.nixlore.dev>
+References: <610084@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610087/commits/1380959cc5332fc59afb7c924592582121bac62a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610084#issuecomment-8277692583
+X-GitHub-Login: otavio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20270101090608.mt2s64h38-HWe-u1uYChoiPAPmU38MEMTb_5KG6Slig@z>
+
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 610084`
+Commit: `fdac41bbb3aef36b0c041726da4c6bc772fd6790`
 
 ---
- pkgs/by-name/sl/slade/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### `x86_64-linux`
 
-diff --git a/pkgs/by-name/sl/slade/package.nix b/pkgs/by-name/sl/slade/package.nix
-index 400c2254b77c..91134f6e337a 100644
---- a/pkgs/by-name/sl/slade/package.nix
-+++ b/pkgs/by-name/sl/slade/package.nix
-@@ -31,13 +31,13 @@ in
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "slade";
--  version = "3.3.2";
-+  version = "3.3.3";
- 
-   src = fetchFromGitHub {
-     owner = "sirjuddington";
-     repo = "SLADE";
-     tag = finalAttrs.version;
--    hash = "sha256-ZcMF4ISxYvQZyefDGw1/eB/ewoAy4Uq9M09yoApGpEc=";
-+    hash = "sha256-z3Psq/S/e9GoCGmuXDDEUxBAu3R/FCuAb+zEZw75/FQ=";
-   };
- 
-   patches = [ ./remove-fetchcontent.patch ];
+  ✅ 9 packages built:
+
+- linuxKernel.packages.linux_6_1.rtl88x2bu
+- linuxPackages.rtl88x2bu (linuxKernel.packages.linux_6_18.rtl88x2bu)
+- linuxPackages_zen.rtl88x2bu (linuxKernel.packages.linux_zen.rtl88x2bu)
+- linuxKernel.packages.linux_6_12.rtl88x2bu
+- linuxPackages_latest.rtl88x2bu (linuxKernel.packages.linux_7_4.rtl88x2bu)
+- linuxPackages_xanmod_latest.rtl88x2bu (linuxPackages_xanmod_stable.rtl88x2bu, linuxKernel.packages.linux_xanmod_stable.rtl88x2bu, linuxKernel.packages.linux_xanmod_latest.rtl88x2bu)
+- linuxPackages_xanmod.rtl88x2bu (linuxKernel.packages.linux_xanmod.rtl88x2bu)
+- linuxKernel.packages.linux_6_6.rtl88x2bu
+- linuxKernel.packages.linux_7_3.rtl88x2bu
