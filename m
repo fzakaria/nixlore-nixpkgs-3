@@ -1,54 +1,46 @@
-From: "Guelakais" <Guelakais@users.noreply.github.com>
+From: "GueLaKais" <koroyeldiores@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] box86: Migrate to by-name, modernize
-Date: Fri, 01 Jan 2027 18:53:52 +0000
-Message-ID: <610247@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] box86: modernizing
+Date: Fri, 01 Jan 2027 18:53:54 +0000
+Message-ID: <610247.patch.69d1dac8c6f8@nixpkgs.nixlore.dev>
+In-Reply-To: <610247@nixpkgs.nixlore.dev>
+References: <610247@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610247
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610247/commits/69d1dac8c6f88a217be52fe410e9aec01a48bcd0
 X-GitHub-Login: Guelakais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20270101185352.msopsi7IDaq8UzaduSqY9MGVvLBWHNpd1aRF9NQWGeo@z>
-
-## Things done
-- [box86: Migrate to by-name](https://github.com/NixOS/nixpkgs/pull/610247/changes/1d57445242dfdd48cee739886fa3f70e393c1252)
-- [box86: modernizing](https://github.com/NixOS/nixpkgs/pull/610247/changes/c1a8eea47aee30b5cf10944ee255ffd0689b1d44)
-
-Nothing major, really. Just a simple refactoring. The migration turned out to be a bit more involved than I had anticipated, as I also had to modernize the package itself. That’s all set now, so there shouldn’t be anything standing in the way of the migration anymore.
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/610247
-base-commit: 8434b26634988a9fbe51022826b852f28f092d1e
+ pkgs/by-name/bo/box86/package.nix | 7 +++++--
+ 1 file changed, 5 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/bo/box86/package.nix b/pkgs/by-name/bo/box86/package.nix
+index c01ceccb0c21..e4dde72285ba 100644
+--- a/pkgs/by-name/bo/box86/package.nix
++++ b/pkgs/by-name/bo/box86/package.nix
+@@ -22,10 +22,13 @@ stdenv.mkDerivation (finalAttrs: {
+   src = fetchFromGitHub {
+     owner = "ptitSeb";
+     repo = "box86";
+-    rev = "v${finalAttrs.version}";
++    tag = "v${finalAttrs.version}";
+     hash = "sha256-/xeyb4NK5ZzPevlAjjSnc6JAmsmqnx3slaMfPLL9dYI=";
+   };
+ 
++  __structuredAttrs = true;
++  strictDeps = true;
++
+   nativeBuildInputs = [
+     cmake
+     python3
+@@ -86,7 +89,7 @@ stdenv.mkDerivation (finalAttrs: {
+   meta = {
+     homepage = "https://box86.org/";
+     description = "Lets you run x86 Linux programs on non-x86 Linux systems";
+-    changelog = "https://github.com/ptitSeb/box86/releases/tag/v${finalAttrs.version}";
++    changelog = "https://github.com/ptitSeb/box86/releases/tag/${finalAttrs.src.tag}";
+     license = lib.licenses.mit;
+     maintainers = with lib.maintainers; [
+       gador
