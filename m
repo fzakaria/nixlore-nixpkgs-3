@@ -1,69 +1,53 @@
-From: "Patka" <patka@patka.dev>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mago: 1.66.3 -> 1.74.1
-Date: Fri, 01 Jan 2027 10:39:45 +0000
-Message-ID: <610103.patch.7a606b2425d8@nixpkgs.nixlore.dev>
-In-Reply-To: <610103@nixpkgs.nixlore.dev>
-References: <610103@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] python3Packages.litex, python3Packages.litedram: init at 2026.08
+Date: Fri, 01 Jan 2027 10:40:06 +0000
+Message-ID: <590718.c8279125783@nixpkgs.nixlore.dev>
+In-Reply-To: <590718@nixpkgs.nixlore.dev>
+References: <590718@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610103/commits/7a606b2425d893dd5294eaf006e0ec477967fe2a
-X-GitHub-Login: patka-123
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590718#issuecomment-8279125783
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ma/mago/package.nix | 15 +++++----------
- 1 file changed, 5 insertions(+), 10 deletions(-)
+## :x: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ma/mago/package.nix b/pkgs/by-name/ma/mago/package.nix
-index 1be0d238e01e..57cd2a32ebc9 100644
---- a/pkgs/by-name/ma/mago/package.nix
-+++ b/pkgs/by-name/ma/mago/package.nix
-@@ -3,33 +3,28 @@
-   lib,
-   rustPlatform,
-   fetchFromGitHub,
-+  aws-lc,
-   gitMinimal,
-   installShellFiles,
-   pkg-config,
--  openssl,
-   zstd,
-   versionCheckHook,
- }:
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "mago";
--  version = "1.66.3";
-+  version = "1.74.1";
-   __darwinAllowLocalNetworking = true;
- 
-   src = fetchFromGitHub {
-     owner = "carthage-software";
-     repo = "mago";
-     tag = finalAttrs.version;
--    hash = "sha256-1CFCmTsQ6Uu4vfvj7Vqf+y/RijhKHL+sYPLXT38Bijk=";
-+    hash = "sha256-vX4dsIqq9FlH76J84ouMiD9Hx2QTsYiSvuDdLSso/lw=";
-     forceFetchGit = true; # Does not download all files otherwise
-   };
- 
--  cargoHash = "sha256-isOc5BWgzcQFcQwOOwVjswTvQYilbRG8NxIs3f89eX4=";
--
--  env = {
--    # Get openssl-sys to use pkg-config
--    OPENSSL_NO_VENDOR = 1;
--  };
-+  cargoHash = "sha256-YL/QrXevsz02/0v2B8Mwdz7IeeVM3KZ8NicXeCQ5gZQ=";
- 
-   nativeBuildInputs = [
-     installShellFiles
-@@ -37,7 +32,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
-   ];
- 
-   buildInputs = [
--    openssl
-+    aws-lc
-     zstd
-   ];
- 
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`bfa707b`](https://github.com/Defelo/nixpkgs-review-gha/commit/bfa707b6886559a5de1a37f382be1963e1d22ad8))
+
+Command: `nixpkgs-review pr 590718`
+Commit: [`0bbe56afe29f871a2461adfba761a7b9cc8bb0c6`](https://github.com/NixOS/nixpkgs/commit/0bbe56afe29f871a2461adfba761a7b9cc8bb0c6) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/0bbe56afe29f871a2461adfba761a7b9cc8bb0c6..pull/590718/head))
+Merge: [`55a88f4082afa12b1edd37f6be0b95981bbbe74b`](https://github.com/NixOS/nixpkgs/commit/55a88f4082afa12b1edd37f6be0b95981bbbe74b)
+
+Triggered by @gonsolo (2041764)
+Logs: https://github.com/gonsolo/nixpkgs-review-gha/actions/runs/53118037875/attempts/2
+
+---
+### `x86_64-linux`
+:white_check_mark: 4 packages built:
+
+- python314Packages.litex
+- python315Packages.litex
+- python314Packages.litedram
+- python315Packages.litedram
+
+---
+### `aarch64-linux`
+:white_check_mark: 4 packages built:
+
+- python314Packages.litex
+- python314Packages.litedram
+- python315Packages.litex
+- python315Packages.litedram
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:x: 2 packages failed to build:
+
+- python315Packages.litedram
+- python315Packages.litex
+:white_check_mark: 2 packages built:
+
+- python314Packages.litedram
+- python314Packages.litex
