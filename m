@@ -1,33 +1,20 @@
-From: "Rafael Ieda" <git@ieda.me>
+From: "Adda0" <Adda0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] electron-bin: keep license files on darwin
-Date: Fri, 01 Jan 2027 12:36:03 +0000
-Message-ID: <610133.patch.7fb8cbe0d027@nixpkgs.nixlore.dev>
-In-Reply-To: <610133@nixpkgs.nixlore.dev>
-References: <610133@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] anytype-cli: 0.4.0 -> 0.5.4
+Date: Fri, 01 Jan 2027 11:56:42 +0000
+Message-ID: <584013.c8280445648@nixpkgs.nixlore.dev>
+In-Reply-To: <584013@nixpkgs.nixlore.dev>
+References: <584013@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610133/commits/7fb8cbe0d027f9cfbe6f39f3a58a0f8dbf028937
-X-GitHub-Login: iedame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584013#issuecomment-8280445648
+X-GitHub-Login: Adda0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20270101115642.HF-zJI4V2f6Co8CRVM-xB1yUt6Rfv6UzoJvWZyL4Ueg@z>
 
-Assisted-by: Claude Code (claude-opus-5-6)
----
- pkgs/development/tools/electron/binary/generic.nix | 3 +++
- 1 file changed, 3 insertions(+)
+Neither of us are committers. One can merge specific PRs as a non-committer maintainer through the @NixOS/nixpkgs-merge-bot when the PR is made by @r-ryantm, or when it is created or approved by another committer. But if that is not the case (as in this case), we cannot merge ourselves. We will have to wait for a committer to check the PR for themselves and merge the PR. Now that the PR is approved by a maintainer, someone will come check it out. If it takes too long, we can ask for help in channels on Matrix or Discourse specifically made for this.
 
-diff --git a/pkgs/development/tools/electron/binary/generic.nix b/pkgs/development/tools/electron/binary/generic.nix
-index cf8860c50a09..885d00ad12df 100644
---- a/pkgs/development/tools/electron/binary/generic.nix
-+++ b/pkgs/development/tools/electron/binary/generic.nix
-@@ -201,6 +201,9 @@ let
-     buildCommand = ''
-       mkdir -p $out/Applications
-       unzip $src
-+      # electron-builder keeps the licenses here too, and only copies the app
-+      mv LICENSE Electron.app/Contents/Resources/LICENSE.electron.txt
-+      mv LICENSES.chromium.html Electron.app/Contents/Resources
-       mv Electron.app $out/Applications
-       mkdir -p $out/bin
-       makeWrapper $out/Applications/Electron.app/Contents/MacOS/Electron $out/bin/electron
+Maintainer means we are responsible for maintaining the package (updating, resolving issues etc.), but to lessen the risk of supply chain attacks, merging is left to the committers in most cases. 
+
+PS: The checklist in the PR body is wrong. It should be the default checklist: https://github.com/NixOS/nixpkgs/blob/master/.github/PULL_REQUEST_TEMPLATE.md.
