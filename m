@@ -1,25 +1,17 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: python3Packages.tensorboard: vendors bleach, webendcodings
-Date: Fri, 01 Jan 2027 23:45:15 +0000
-Message-ID: <610359@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.timm: 1.0.32 -> 1.1.0
+Date: Fri, 01 Jan 2027 23:48:15 +0000
+Message-ID: <610268.r6586800294@nixpkgs.nixlore.dev>
+In-Reply-To: <610268@nixpkgs.nixlore.dev>
+References: <610268@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/610359
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610268#pullrequestreview-6586800294
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20270101234515.xTgMHTZJWXO2-CJfgdWIvbki0i4Glg8D8G5SMhuP0Dk@z>
 
-```
-$ ls tensorboard/_vendor
-bleach  __init__.py  webencodings
-```
- 
-* bleach is no longer maintained: https://github.com/NixOS/nixpkgs/pull/599526
-* the vendored version of bleach is 6.2.0 but some vulnerabilities were fixed in 6.4.0: https://github.com/mozilla/bleach/blob/main/CHANGES
+Approved.
 
-cc @GaetanLepage
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/610359
+Reviewed-by: kirillrdy <kirillrdy@users.noreply.github.com>
