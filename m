@@ -1,48 +1,54 @@
-From: "shimun" <shimun@shimun.net>
+From: "patka-123" <patka-123@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] etesync-dav: update to 0.37.0
-Date: Thu, 17 Dec 2026 18:29:54 +0000
-Message-ID: <603878.patch.d18f108f4722@nixpkgs.nixlore.dev>
-In-Reply-To: <603878@nixpkgs.nixlore.dev>
-References: <603878@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] phpPackages.composer: fix bash completion
+Date: Fri, 01 Jan 2027 11:03:18 +0000
+Message-ID: <610108@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603878/commits/d18f108f47223572185a5fb7cb2cacd492ef56d3
-X-GitHub-Login: shimunn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610108
+X-GitHub-Login: patka-123
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20270101110318.BxhiiPVK240ST43I8xdGJ6rCr2XSDf5zqfZYbwr3N_4@z>
+
+I thought I was crazy when the Composer completions didn't work. It turns out they never did!
+
+They were not installed for `phpPackages.composer` at all. And the ones we had for `composer-phar` were registered for `composer.phar`, but you run the `composer` command in that case. So let's fix both issues.
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
- pkgs/by-name/et/etesync-dav/package.nix | 11 +++--------
- 1 file changed, 3 insertions(+), 8 deletions(-)
-
-diff --git a/pkgs/by-name/et/etesync-dav/package.nix b/pkgs/by-name/et/etesync-dav/package.nix
-index 980b8fa8cb2f..1e1082e894b8 100644
---- a/pkgs/by-name/et/etesync-dav/package.nix
-+++ b/pkgs/by-name/et/etesync-dav/package.nix
-@@ -16,22 +16,17 @@ let
- in
- pythonPackages.buildPythonApplication (finalAttrs: {
-   pname = "etesync-dav";
--  version = "0.35.1";
-+  version = "0.37.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "etesync";
-     repo = "etesync-dav";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-y4BhU2kSn+RWqc5+pJQFhbwfat9cMWD0ED0EXJp25cY=";
-+    hash = "sha256-6QH0ps/lQ25V5Z2QSg3onYtd7mQnDHVz+oEss6b8wzg=";
-   };
- 
--  patches = [
--    # https://github.com/etesync/etesync-dav/pull/365
--    ./radicale-3-6-compat.patch
--  ];
--
--  build-system = with pythonPackages; [ setuptools ];
-+  build-system = with pythonPackages; [ setuptools hatchling ];
- 
-   pythonRelaxDeps = [ "radicale" ];
- 
+GitHub: https://github.com/NixOS/nixpkgs/pull/610108
+base-commit: 2538553d50f6d6889775b8101524a74026277ed9
