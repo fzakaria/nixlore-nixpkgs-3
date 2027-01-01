@@ -1,15 +1,15 @@
-From: "prusnak" <prusnak@users.noreply.github.com>
+From: "keenanweaver" <keenanweaver@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] taproot-assets: 0.8.9 -> 0.9.2
-Date: Fri, 01 Jan 2027 13:06:38 +0000
-Message-ID: <609767.merged.1798808798@nixpkgs.nixlore.dev>
-In-Reply-To: <609767@nixpkgs.nixlore.dev>
-References: <609767@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bookorbit: 3.13.0 -> 3.14.0
+Date: Fri, 01 Jan 2027 13:07:50 +0000
+Message-ID: <608683.merged.1798808870@nixpkgs.nixlore.dev>
+In-Reply-To: <608683@nixpkgs.nixlore.dev>
+References: <608683@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609767
-X-GitHub-Login: prusnak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608683
+X-GitHub-Login: keenanweaver
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as daf2adff6afe66ffcd6cd46b5e6de573e1967986.
+Merged into master as 317eae561593e2c7ccd47763c8fe083aa29b8f73.
