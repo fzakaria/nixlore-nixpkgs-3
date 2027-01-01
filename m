@@ -1,71 +1,48 @@
-From: "Konrad Malik" <konrad.malik@gmail.com>
+From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 005/100] litestream: 0.5.19 -> 0.5.21
-Date: Fri, 01 Jan 2027 23:22:23 +0000
-Message-ID: <610352.patch.43355db28c05@nixpkgs.nixlore.dev>
+Subject: [PATCH 006/100] apptainer: 1.6.0 -> 1.6.1
+Date: Fri, 01 Jan 2027 23:22:24 +0000
+Message-ID: <610352.patch.d7a606d12781@nixpkgs.nixlore.dev>
 In-Reply-To: <610352@nixpkgs.nixlore.dev>
 References: <610352@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610352/commits/43355db28c057a4d32fa32e0248b0335b7a97285
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610352/commits/d7a606d127816a20bf11c1dc04701d880c47ad27
 X-GitHub-Login: init0-lux
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/li/litestream/package.nix | 26 +++++++++++++++++++++++---
- 1 file changed, 23 insertions(+), 3 deletions(-)
+Diff: https://github.com/apptainer/apptainer/compare/v1.6.0...v1.6.1
 
-diff --git a/pkgs/by-name/li/litestream/package.nix b/pkgs/by-name/li/litestream/package.nix
-index 5b5feded79a6..f28e286c411a 100644
---- a/pkgs/by-name/li/litestream/package.nix
-+++ b/pkgs/by-name/li/litestream/package.nix
-@@ -3,17 +3,18 @@
-   fetchFromGitHub,
-   lib,
-   nixosTests,
-+  stdenv,
-   testers,
- }:
- buildGoModule (finalAttrs: {
-   pname = "litestream";
--  version = "0.5.19";
-+  version = "0.5.21";
+Changelog: https://github.com/apptainer/apptainer/releases/tag/v1.6.1
+---
+ pkgs/applications/virtualization/singularity/packages.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/applications/virtualization/singularity/packages.nix b/pkgs/applications/virtualization/singularity/packages.nix
+index 44473d8004c7..6acf5f2ac79e 100644
+--- a/pkgs/applications/virtualization/singularity/packages.nix
++++ b/pkgs/applications/virtualization/singularity/packages.nix
+@@ -9,19 +9,19 @@ let
+     callPackage
+       (import ./generic.nix rec {
+         pname = "apptainer";
+-        version = "1.6.0";
++        version = "1.6.1";
+         projectName = "apptainer";
  
-   src = fetchFromGitHub {
-     owner = "benbjohnson";
-     repo = "litestream";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-EGVeRauq6LmV35LxIvmNP6aAtaWjAOWq4ny9kKxvhUY=";
-+    hash = "sha256-zOTgqUa1+2SG2IlkPe/ujx3RZxfZ/LTqSyWT6pAci5U=";
-   };
+         src = fetchFromGitHub {
+           owner = "apptainer";
+           repo = "apptainer";
+           tag = "v${version}";
+-          hash = "sha256-7Z4ihp55Vw8vAa/YONM2LRxZerAf2RJluIG9gZ06u2U=";
++          hash = "sha256-BIHbliP1biex36y0Jy/AxQiNyuQ9ukkuc4QVdZXAxqU=";
+         };
  
-   ldflags = [
-@@ -22,7 +23,26 @@ buildGoModule (finalAttrs: {
-     "-X main.Version=${finalAttrs.version}"
-   ];
+         # Override vendorHash with overrideAttrs.
+         # See https://nixos.org/manual/nixpkgs/unstable/#buildGoModule-vendorHash
+-        vendorHash = "sha256-tnesOGZDbPumDshMQ6bPoVBH5BJ0iWAYOKNHqSST1hk=";
++        vendorHash = "sha256-vzFVTshJA7uxLCn8BepG9pnI4PmZ4YjrJL8xyAbzkNs=";
  
--  vendorHash = "sha256-tK5+dTwWV+aKhkV2rKorLpeDufTDLTRBJ7CG0cDU6e8=";
-+  vendorHash = "sha256-DwOwa/dbkiVgZ7kaHbLpAyHMmnjeCIpIAzYGV4z1DWY=";
-+
-+  # Only contains files behind the vfs build tag
-+  excludedPackages = [ "cmd/litestream-vfs" ];
-+
-+  # In the darwin sandbox, Security.framework cannot reach trustd, so Go's
-+  # platform verifier fails with OSStatus -26276 instead of reporting an
-+  # unknown authority. The tests only need to see TLS verification reject the
-+  # untrusted certificate, so accept any certificate verification error.
-+  postPatch = lib.optionalString stdenv.hostPlatform.isDarwin ''
-+    substituteInPlace s3/replica_client_test.go \
-+      --replace-fail \
-+        'errors.AsType[x509.UnknownAuthorityError](err)' \
-+        'errors.AsType[*tls.CertificateVerificationError](err)'
-+  '';
-+
-+  checkFlags = [
-+    # flaky: times out waiting for the write lock
-+    "-skip=^TestDB_CloseUnderConcurrentWrites$"
-+  ];
- 
-   # httptest servers in tests
-   __darwinAllowLocalNetworking = true;
+         extraDescription = " (previously known as Singularity)";
+         extraMeta.homepage = "https://apptainer.org";
