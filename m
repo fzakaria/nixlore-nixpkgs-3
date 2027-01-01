@@ -1,29 +1,49 @@
-From: "ninelore" <ninelore@users.noreply.github.com>
+From: "pyrox0" <pyrox0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nightscout: init at 15.0.9, nixos/nightscout: init
-Date: Fri, 01 Jan 2027 00:28:02 +0000
-Message-ID: <609765.rc5113760364@nixpkgs.nixlore.dev>
-In-Reply-To: <609765.rc5108826713@nixpkgs.nixlore.dev>
-References: <609765@nixpkgs.nixlore.dev> <609765.rc5108826713@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] shelfmark: 1.8.0 -> 1.9.1; fix update script
+Date: Fri, 01 Jan 2027 00:30:18 +0000
+Message-ID: <609993@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609765#discussion_r5113760364
-X-GitHub-Login: ninelore
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609993
+X-GitHub-Login: pyrox0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-apps/nightscout.nix b/nixos/modules/services/web-apps/nightscout.nix
-> @@ -0,0 +1,136 @@
-> [...]
-> +      default = null;
-> +      description = ''
-> +        Path to an environment file containing sensitive configuration such as `API_SECRET` and `MONGODB_URI`.
-> +
-> +        Values in this file override those specified in {option}`${opt.settings}`.
-> +      '';
-> +      example = "/run/secrets/nightscout.env";
-> +    };
+## Things done
 
-Ideally, if I read the RFC correctly, the RFC tells to avoid non-attrset settings. Not sure if thats doable in this case. I'd wait for someone else more familiar with the schemes to comment/review.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [x] [Package tests] at `passthru.tests`.
+  - [x] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
 
-Btw had a quick look at sops. Judging by the README `config.sops.secrets."some-secret".path` seems to be actually a string type and not a path type.
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/609993
+base-commit: 14bae43366cb730d894f5b67d85ea135332bd0c8
