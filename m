@@ -1,38 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libretro.amiberry: 8.6.1 -> 8.6.2
-Date: Fri, 01 Jan 2027 20:17:52 +0000
-Message-ID: <610267.patch.38333da840b4@nixpkgs.nixlore.dev>
-In-Reply-To: <610267@nixpkgs.nixlore.dev>
-References: <610267@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] calceph: 5.0.1 -> 5.0.2
+Date: Fri, 01 Jan 2027 20:19:38 +0000
+Message-ID: <609647.merged.1798834778@nixpkgs.nixlore.dev>
+In-Reply-To: <609647@nixpkgs.nixlore.dev>
+References: <609647@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610267/commits/38333da840b47efdbf61f7fc838bd48e165f4eee
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609647
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/li/libretroPackages/cores/amiberry.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/li/libretroPackages/cores/amiberry.nix b/pkgs/by-name/li/libretroPackages/cores/amiberry.nix
-index b27622b25bd1..d2bf684c34fa 100644
---- a/pkgs/by-name/li/libretroPackages/cores/amiberry.nix
-+++ b/pkgs/by-name/li/libretroPackages/cores/amiberry.nix
-@@ -8,13 +8,13 @@
- }:
- mkLibretroCore (finalAttrs: {
-   core = "amiberry";
--  version = "8.6.1";
-+  version = "8.6.2";
- 
-   src = fetchFromGitHub {
-     owner = "BlitterStudio";
-     repo = "amiberry";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-SMfCwyssdRbuVqsm+nrNMup9YgJ+fmCKLAUxhwF+tzA=";
-+    hash = "sha256-tLFxyFcbFya1/aHd/KkL9Rf5g2seZ1TlZ6YKm7Fo/cE=";
-     fetchSubmodules = true;
-   };
- 
+Merged into master as 02c1dea2d27b97187cbcf103ec21ee347e25ec64.
