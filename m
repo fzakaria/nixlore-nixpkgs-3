@@ -1,21 +1,21 @@
-From: "patka-123" <patka-123@users.noreply.github.com>
+From: "fuchsrot" <fuchsrot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] php/buildPecl: fix loading of extension dependencies
-Date: Fri, 01 Jan 2027 15:08:08 +0000
-Message-ID: <610186@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] sublime-merge, sublime-merge-dev: move to by-name
+Date: Fri, 01 Jan 2027 15:12:56 +0000
+Message-ID: <610187@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610186
-X-GitHub-Login: patka-123
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610187
+X-GitHub-Login: fuchsrot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20270101150808.FJEdVDpKwwwrhbQuDjMCAKNVyjlBieyj8Lf2lDi4rqI@z>
+Message-ID: <20270101151256.Sk8SxcRXbkMYIYYJIzUE_5sgWxesEg75LsLhqm84_gY@z>
 
-Some PHP extensions need another extension to be loaded first. [A recent refactor](https://github.com/NixOS/nixpkgs/pull/590531) accidentally dropped that information, so extensions like redis failed to load when used without the default set (e.g. `php.withExtensions ({ all, ... }: [ all.redis ])`). This restores it, and now the dependencies load correctly again.
-
-I've tested redis, memcached, event, mailparse and pdo_sqlsrv. All of them now load when they are the only requeested extension.
+Move `sublime-merge` and `sublime-merge-dev` to by-name approach to benefit from auto merge bot approach.
 
 ## Things done
+
+- Move the sublime packages to by-name folder
 
 - [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 - [x] Follows the [automation/AI policy].
@@ -24,11 +24,11 @@ I've tested redis, memcached, event, mailparse and pdo_sqlsrv. All of them now l
   - [ ] aarch64-linux
   - [ ] aarch64-darwin
 - Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
   - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
   - [ ] [Package tests] at `passthru.tests`.
   - [ ] [NixOS tests] in [nixos/tests].
-  - [x] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
 - [Nixpkgs Release Notes]
   - [ ] Package update: when the change is major or breaking.
 - [NixOS Release Notes]
@@ -50,5 +50,5 @@ I've tested redis, memcached, event, mailparse and pdo_sqlsrv. All of them now l
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/610186
-base-commit: 379b1f879da33e9e2447800df99ea38dba467e42
+GitHub: https://github.com/NixOS/nixpkgs/pull/610187
+base-commit: a9c92b832ee62814ceea05b618b743b45ef59849
