@@ -1,28 +1,36 @@
 From: "KiaraGrouwstra" <KiaraGrouwstra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/8] lib.options: add `optionToDoc`
-Date: Fri, 01 Jan 2027 13:51:43 +0000
-Message-ID: <553364.rc5116871382@nixpkgs.nixlore.dev>
-In-Reply-To: <553364.rc4585266036@nixpkgs.nixlore.dev>
-References: <553364@nixpkgs.nixlore.dev> <553364.rc4585266036@nixpkgs.nixlore.dev>
+Date: Fri, 01 Jan 2027 13:58:19 +0000
+Message-ID: <553364.rc5116902184@nixpkgs.nixlore.dev>
+In-Reply-To: <553364.rc4585245298@nixpkgs.nixlore.dev>
+References: <553364@nixpkgs.nixlore.dev> <553364.rc4585245298@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553364#discussion_r5116871382
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553364#discussion_r5116902184
 X-GitHub-Login: KiaraGrouwstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20270101135143.dRnWrAoItOW2bayv-1HHoga-hrUYliBuFiWtIsN7n7Y@z>
+Message-ID: <20270101135819.ZStVnKPMuR5vAcynkHNj7b37fLKe21oP0erdt-S8h5o@z>
 
 > diff --git a/lib/options.nix b/lib/options.nix
 > @@ -564,66 +575,480 @@ rec {
 > [...]
-> +        referenced = [ desc ];
-> +        defs = { };
-> +      }
-> +    else
->        let
-> -        name = showOption opt.loc;
-> -        visible = opt.visible or true;
-> -        docOption = {
+> +      name = showOption opt.loc;
+> +      visible = opt.visible or true;
+> +    in
+> +    {
+> +      description = opt.description or null;
+> +      declarations = filter (x: x != unknownModule) opt.declarations;
+> +      internal = opt.internal or false;
+> +      visible = if isBool visible then visible else visible == "shallow";
 
-ok thanks - let's resolve this thread.
+> fair point about stock consumers seeing them in properties / required though - maybe optionToDoc' should have a flag to filter out internal/invisible options (or omit them by default)?
+
+maybe yeah.
+
+> submodules that are not visible are not traversed
+
+> x-visible [is] there for individual option metadata so that [things] have the information needed to filter or hide fields as they want
+
+if visible false is skipped, then what distinction is even left there to then still expose in `x-visible`?
