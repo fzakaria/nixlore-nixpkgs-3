@@ -1,27 +1,25 @@
-From: "OPNA2608" <OPNA2608@users.noreply.github.com>
+From: "agowa" <agowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] box86: Migrate to by-name
-Date: Fri, 01 Jan 2027 19:25:23 +0000
-Message-ID: <610247.rc5118467703@nixpkgs.nixlore.dev>
-In-Reply-To: <610247.patch.f2c675654b0c@nixpkgs.nixlore.dev>
-References: <610247@nixpkgs.nixlore.dev> <610247.patch.f2c675654b0c@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] monero: tighten the sandbox
+Date: Fri, 01 Jan 2027 19:26:20 +0000
+Message-ID: <596832.rc5118471662@nixpkgs.nixlore.dev>
+In-Reply-To: <596832.rc5018982797@nixpkgs.nixlore.dev>
+References: <596832@nixpkgs.nixlore.dev> <596832.rc5018982797@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610247#discussion_r5118467703
-X-GitHub-Login: OPNA2608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596832#discussion_r5118471662
+X-GitHub-Login: agowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20270101192620.vvXeCCFt9sD7Gh82LzQ7rJvXZpaffLBHvSCa8UaH1vI@z>
 
-> diff --git a/pkgs/by-name/bo/box86/package.nix b/pkgs/by-name/bo/box86/package.nix
-> @@ -0,0 +1,114 @@
-> [...]
-> +    meta = {
-> +      homepage = "https://box86.org/";
-> +      description = "Lets you run x86 Linux programs on non-x86 Linux systems";
-> +      changelog = "https://github.com/ptitSeb/box86/releases/tag/v${finalAttrs.version}";
-> +      license = lib.licenses.mit;
-> +      maintainers = with lib.maintainers; [
-> +        gador
-> +        guelakais
+> diff --git a/nixos/modules/services/networking/monero.nix b/nixos/modules/services/networking/monero.nix
+> @@ -12,6 +12,23 @@ let
+>  
+>    login = (cfg.rpc.user != null && cfg.rpc.password != null);
+>  
+> +  # Everything monerod ever writes - the generated config, the chain and, since
 
-Don't do this without first asking the other maintainers. And please don't lump it together with this kind of migration, as it completely obscures the addition…
+Hmm, probably needs some easily discoverable documentation then. I ad-hoc don't know how to do that bind mounting (reliably) myself...
+
+(At least the hint of being able to use bind mounts to archive this should go somewhere, people can google the rest)
