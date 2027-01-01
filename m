@@ -1,15 +1,27 @@
-From: "nilo85" <nilo85@users.noreply.github.com>
+From: "KiaraGrouwstra" <KiaraGrouwstra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] microclaw: init at 0.9.0
-Date: Fri, 01 Jan 2027 15:27:53 +0000
-Message-ID: <498144.c8284334806@nixpkgs.nixlore.dev>
-In-Reply-To: <498144@nixpkgs.nixlore.dev>
-References: <498144@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] lib.options: add `optionToDoc`
+Date: Fri, 01 Jan 2027 15:28:26 +0000
+Message-ID: <553364.rc5117314706@nixpkgs.nixlore.dev>
+In-Reply-To: <553364.rc4580636842@nixpkgs.nixlore.dev>
+References: <553364@nixpkgs.nixlore.dev> <553364.rc4580636842@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498144#issuecomment-8284334806
-X-GitHub-Login: nilo85
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553364#discussion_r5117314706
+X-GitHub-Login: KiaraGrouwstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@everettjf You abandoned this track? I see you have your own rolled nixpkg in microclaw repo but without it in nixpkg it wont end up in public nix cache (and we need to manually import your flake). Would it make sense to revive this? ❤️ 🙏
+> diff --git a/lib/options.nix b/lib/options.nix
+> @@ -564,66 +575,480 @@ rec {
+> [...]
+> +          properties = {
+> +            enable = {
+> +              default = false;
+> +              description = "Enable boot";
+> +              readOnly = false;
+> +              type = "boolean";
+> +              x-declarations = [ ];
+> +              x-defaultText = { _type = "literalExpression"; text = "false"; };
+
+i'd imagine such downstream consumers might not all work the same way in this respect. could it make sense to then have a toggle such that both could be supported?
