@@ -1,44 +1,44 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 051/100] fatou: 1.0.1 -> 1.0.2
-Date: Fri, 01 Jan 2027 23:56:17 +0000
-Message-ID: <610364.patch.f0eaebc9555e@nixpkgs.nixlore.dev>
+Subject: [PATCH 052/100] bomly: 0.30.2 -> 0.30.3
+Date: Fri, 01 Jan 2027 23:56:18 +0000
+Message-ID: <610364.patch.a45f6531a728@nixpkgs.nixlore.dev>
 In-Reply-To: <610364@nixpkgs.nixlore.dev>
 References: <610364@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610364/commits/f0eaebc9555eb11e1832e8099bd5a3a8b5afaf87
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610364/commits/a45f6531a7284022f3ea767d2a1ca389e3fa40d7
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/fa/fatou/package.nix | 6 +++---
+ pkgs/by-name/bo/bomly/package.nix | 6 +++---
  1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/fa/fatou/package.nix b/pkgs/by-name/fa/fatou/package.nix
-index ad1a511fcaca..5e8ac9a7378a 100644
---- a/pkgs/by-name/fa/fatou/package.nix
-+++ b/pkgs/by-name/fa/fatou/package.nix
-@@ -9,7 +9,7 @@
+diff --git a/pkgs/by-name/bo/bomly/package.nix b/pkgs/by-name/bo/bomly/package.nix
+index 0e68cf9c7cb7..3ca65626f4fa 100644
+--- a/pkgs/by-name/bo/bomly/package.nix
++++ b/pkgs/by-name/bo/bomly/package.nix
+@@ -11,7 +11,7 @@
  
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "fatou";
--  version = "1.0.1";
-+  version = "1.0.2";
+ buildGoModule (finalAttrs: {
+   pname = "bomly";
+-  version = "0.30.2";
++  version = "0.30.3";
  
    __structuredAttrs = true;
  
-@@ -17,10 +17,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     owner = "jolars";
-     repo = "fatou";
+@@ -19,10 +19,10 @@ buildGoModule (finalAttrs: {
+     owner = "bomly-dev";
+     repo = "bomly-cli";
      tag = "v${finalAttrs.version}";
--    hash = "sha256-LmaeWl0x4gTgHYh9R8CwvSsvXdaBcuaPWJUFd6FrmVE=";
-+    hash = "sha256-6gWwAY6h/aoWj4+WakGOayDjfgS0rK32+8bOXOn8OoY=";
+-    hash = "sha256-Kr/YkBh4jNvgGckuqpGMLSBmqRFH/nfmv+Yl+aW0aqU=";
++    hash = "sha256-4rHDwlZPlI+sWhpGD1L4ItLbRH+1husH01FrqCxfP14=";
    };
  
--  cargoHash = "sha256-GqquKfEN29M9HctQotIHGcMKjb997lcIHohg9X7FAUs=";
-+  cargoHash = "sha256-IdRy+bxhjjDdc9K+gB05e6teerLPudHSBS3L2px86t0=";
+-  vendorHash = "sha256-kihiOYHLzuEQ8zvokfec0byphislP2XtWo6nH4y55j0=";
++  vendorHash = "sha256-fZqZrTYB2CvF7Tv1Xrqzr6TRtdsD4lNSORmCLoMXLSI=";
  
-   nativeBuildInputs = [
-     installShellFiles
+   # .gitattributes excludes all testdata from the GitHub tarball
+   postPatch = ''
