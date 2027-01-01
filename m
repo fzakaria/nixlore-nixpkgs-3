@@ -1,56 +1,32 @@
 From: "ilkecan" <ilkecan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/mattermost: only empty the temporary directory at boot
-Date: Fri, 01 Jan 2027 15:40:25 +0000
-Message-ID: <610197@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/mattermost: only empty the temporary directory at boot
+Date: Fri, 01 Jan 2027 15:51:24 +0000
+Message-ID: <610197.c8284816518@nixpkgs.nixlore.dev>
+In-Reply-To: <610197@nixpkgs.nixlore.dev>
+References: <610197@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610197
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610197#issuecomment-8284816518
 X-GitHub-Login: ilkecan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20270101154025.WS5qV8Qy39y6YU3DZf1pDFoYGvvcp_BSj6jKfPuyvc4@z>
 
-Mattermost stores large uploads and unpacks plugins in its temporary directory. The module has a tmpfiles rule that deletes this directory, which can also happen while Mattermost is running. A switch applies the rule if it is the first one after a boot or if any tmpfiles rule of the system changed, and #609670 would make every switch apply it.
+## `nixpkgs-review` result
 
-This PR adds the `!` modifier[^1] to the rule, so the directory is only emptied at boot.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-[^1]: https://www.freedesktop.org/software/systemd/man/latest/tmpfiles.d.html#Type%20Modifiers
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [x] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+Command: `nixpkgs-review pr 610197 --additional-package nixosTests.mattermost`
+Commit: `0fb511b343125eaad533ba7cfcc615ff870bcca7`
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/610197
-base-commit: 3c548ffb4dc982c6d8d9ceb038d44683e65aff56
+### `x86_64-linux`
+
+  ⏩ 2 packages blacklisted:
+
+- nixos-install-tools
+- tests.nixos-functions.nixos-test
+
+  ✅ 1 test built:
+
+- nixosTests.mattermost
