@@ -1,10 +1,12 @@
-From: "debtquity" <debtquity@users.noreply.github.com>
+From: "Darren Rambaud" <225436867+debtquity@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] openthread-border-router: 2026.11.0 -> 2027.01.0
-Date: Fri, 01 Jan 2027 22:28:54 +0000
-Message-ID: <610325@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] openthread-border-router: 2026.11.0 -> 2027.01.0
+Date: Fri, 01 Jan 2027 22:28:55 +0000
+Message-ID: <610325.patch.2549ae164f7e@nixpkgs.nixlore.dev>
+In-Reply-To: <610325@nixpkgs.nixlore.dev>
+References: <610325@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610325
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610325/commits/2549ae164f7e363926b36a6ab982946a8a87d5f6
 X-GitHub-Login: debtquity
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -12,41 +14,27 @@ Content-Transfer-Encoding: 8bit
 
 * changelog: https://github.com/openthread/ot-br-posix/releases/tag/v2027.01.0
 * diff: https://github.com/openthread/ot-br-posix/compare/v2026.11.0...v2027.01.0
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/610325
-base-commit: 494397d7509feecd226a83beb2df8553fd0a7ae8
+ pkgs/by-name/op/openthread-border-router/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/op/openthread-border-router/package.nix b/pkgs/by-name/op/openthread-border-router/package.nix
+index 281a45bb5c12..c5e56a42dcb5 100644
+--- a/pkgs/by-name/op/openthread-border-router/package.nix
++++ b/pkgs/by-name/op/openthread-border-router/package.nix
+@@ -19,13 +19,13 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "openthread-border-router";
+-  version = "2026.11.0";
++  version = "2027.01.0";
+ 
+   src = fetchFromGitHub {
+     owner = "openthread";
+     repo = "ot-br-posix";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-Bjzfi2w3atDCWMJwZ71nDx2SCDrkNZsujOmtsLMjaEA=";
++    hash = "sha256-W7k5/+P8mNG1H2521AeqViDrGH0BtRSUueRN1sBqR5Y=";
+     fetchSubmodules = true;
+   };
+ 
