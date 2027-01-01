@@ -1,28 +1,56 @@
-From: "RossSmyth" <RossSmyth@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] man-db: use in-process zlib reader for faster decompression
-Date: Tue, 08 Dec 2026 18:18:02 +0000
-Message-ID: <599501.rc4845522954@nixpkgs.nixlore.dev>
-In-Reply-To: <599501.patch.837f041068f4@nixpkgs.nixlore.dev>
-References: <599501@nixpkgs.nixlore.dev> <599501.patch.837f041068f4@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.mhcflurry: 2.5.46 -> 2.5.50
+Date: Fri, 01 Jan 2027 14:38:19 +0000
+Message-ID: <610171@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599501#discussion_r4845522954
-X-GitHub-Login: RossSmyth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610171
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261208181802.CRLbJkg1Mrni9AG916jnMLAyQKt8xlkC8G8C-U9Lvmc@z>
+Message-ID: <20270101143819.Zh-9rn4TPu1YDSB6z7kaOoXxfanUg6j3MCk7PTf7EWw@z>
 
-> diff --git a/pkgs/by-name/ma/man-db/package.nix b/pkgs/by-name/ma/man-db/package.nix
-> @@ -63,11 +68,17 @@ stdenv.mkDerivation (finalAttrs: {
-> [...]
->    ]
-> +  ++ lib.optionals withZlib [ zlib ]
->    ++ lib.optionals (lib.meta.availableOn stdenv.hostPlatform libseccomp) [ libseccomp ];
->    nativeCheckInputs = [ libiconv' ]; # for 'iconv' binary; make very sure it matches buildinput libiconv
->  
->    patches = [
->      ./systemwide-man-db-conf.patch
-> +    # Preserve unterminated final lines in the zlib reader (man-db!25).
 
-Are gitlab mr commits stable? This one is not merged so it has the potential to be pushed to. On github this can result in the old commit being garbage collected, so we vendor patches that have not been merged yet.
+Diff: https://github.com/openvax/mhcflurry/compare/2.5.46...2.5.49
+Changelog: https://github.com/openvax/mhcflurry/releases/tag/2.5.49
+
+cc @samuela
+
+## Things done
+
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/610171
+base-commit: 22b38eb5834ae6c81ceb2f5f38d2538f03947c98
