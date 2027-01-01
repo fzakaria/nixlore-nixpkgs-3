@@ -1,38 +1,48 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 030/100] mattermost: 11.7.16 -> 11.7.18
-Date: Fri, 01 Jan 2027 09:52:25 +0000
-Message-ID: <610097.patch.be454ea4bb9d@nixpkgs.nixlore.dev>
+Subject: [PATCH 031/100] tailscale: 1.106.3 -> 1.106.4
+Date: Fri, 01 Jan 2027 09:52:26 +0000
+Message-ID: <610097.patch.dc8487d35df4@nixpkgs.nixlore.dev>
 In-Reply-To: <610097@nixpkgs.nixlore.dev>
 References: <610097@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610097/commits/be454ea4bb9dbd95487859088ee4016b35bf1709
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610097/commits/dc8487d35df40b8514d859b092677fc4f96ae3a2
 X-GitHub-Login: DerDennisOP
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 6afcf407d6bb6d06aff3047db29f3e48774ad72d)
----
- pkgs/by-name/ma/mattermost/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+Diff: https://github.com/tailscale/tailscale/compare/v1.106.3...v1.106.4
 
-diff --git a/pkgs/by-name/ma/mattermost/package.nix b/pkgs/by-name/ma/mattermost/package.nix
-index a88904968823..02e76ae74e5d 100644
---- a/pkgs/by-name/ma/mattermost/package.nix
-+++ b/pkgs/by-name/ma/mattermost/package.nix
-@@ -27,10 +27,10 @@
-     #
-     # Ensure you also check ../mattermostLatest/package.nix.
-     regex = "^v(11\\.7\\.[0-9]+)$";
--    version = "11.7.16";
--    srcHash = "sha256-3a7glTg1AE3VEFyBxr2kbZj3oh+2t+LQsE4NJIdlwWw=";
--    vendorHash = "sha256-X4tuQhPdwh9Fo2AfyyI6bWtWp1HZmk/330r6Kx+6qTs=";
--    npmDepsHash = "sha256-NdZ5EyZnrVQ4xxm/JGCtymuIdkRVj6O27P5tUjvZqKA=";
-+    version = "11.7.18";
-+    srcHash = "sha256-8HgViWdDKCAnaAiJeSixp6iGq8FWZFAXrAayORoLYxU=";
-+    vendorHash = "sha256-Abk3Cj/kwMywtc8MMoHoiql8jwhc4lZNFW24Mo3KfUg=";
-+    npmDepsHash = "sha256-Y1ofzaooz01czA+MVpQjD3VjRE33qJl0hjgH0XsOgiE=";
-     lockfileOverlay = ''
-       .packages["node_modules/rollup"] |= (del(.resolved, .integrity) | .version = "2.80.0")
-     '';
+Changelog: https://tailscale.com/changelog#client
+(cherry picked from commit 753fca24ffec8bec92c572541bc886ac1b32f94b)
+---
+ pkgs/by-name/ta/tailscale/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/ta/tailscale/package.nix b/pkgs/by-name/ta/tailscale/package.nix
+index 76a52717e81f..25359ad8aaa4 100644
+--- a/pkgs/by-name/ta/tailscale/package.nix
++++ b/pkgs/by-name/ta/tailscale/package.nix
+@@ -28,7 +28,7 @@
+ 
+ buildGo127Module (finalAttrs: {
+   pname = "tailscale";
+-  version = "1.106.3";
++  version = "1.106.4";
+ 
+   outputs = [
+     "out"
+@@ -39,10 +39,10 @@ buildGo127Module (finalAttrs: {
+     owner = "tailscale";
+     repo = "tailscale";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-xdNOzdp+ZI4y2zL4nYnvccFxq/cchQ+S3AG3Qwyf2/w=";
++    hash = "sha256-Mgi9NeM+U/Abkz1HCHg0vTrEOS4FJpASmJBGIvIVnPE=";
+   };
+ 
+-  vendorHash = "sha256-OtxkMh/cpH2wN0+yThIRCVgtTwzK7rCqDl0LDgrVEYg=";
++  vendorHash = "sha256-NCb6McDN52eo4QAeLyMTg7U7pNPeX91yy85LGv9sNJA=";
+ 
+   nativeBuildInputs = [
+     makeWrapper
