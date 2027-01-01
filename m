@@ -1,27 +1,15 @@
-From: "Letgamer" <Letgamer@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] ffmpeg_4: drop
-Date: Fri, 01 Jan 2027 20:49:19 +0000
-Message-ID: <604795.rc5118828335@nixpkgs.nixlore.dev>
-In-Reply-To: <604795.patch.311c56bf3e30@nixpkgs.nixlore.dev>
-References: <604795@nixpkgs.nixlore.dev> <604795.patch.311c56bf3e30@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ntlmrecon: patch version
+Date: Fri, 01 Jan 2027 20:49:40 +0000
+Message-ID: <610135.merged.1798836580@nixpkgs.nixlore.dev>
+In-Reply-To: <610135@nixpkgs.nixlore.dev>
+References: <610135@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604795#discussion_r5118828335
-X-GitHub-Login: Letgamer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610135
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/ffmpeg/generic.nix b/pkgs/development/libraries/ffmpeg/generic.nix
-> @@ -421,13 +418,8 @@ assert withGPLv3 -> withGPL && withVersion3;
-> [...]
-> -assert
-> -  buildFfmpeg
-> -  -> buildAvcodec && buildAvfilter && buildAvformat && (buildSwresample || buildAvresample);
-> -assert
-> -  buildFfplay
-> -  ->
-> -    buildAvcodec && buildAvformat && buildSwscale && (buildSwresample || buildAvresample) && withSdl2;
-> +assert buildFfmpeg -> buildAvcodec && buildAvfilter && buildAvformat && buildSwresample;
-
-And any reason why the formatting was changed here?
+Merged into master as 69a0420b5fd618ed212275b8c4b9e7f1baf26500.
