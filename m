@@ -1,56 +1,58 @@
-From: "attilaolah" <attilaolah@users.noreply.github.com>
+From: =?utf-8?q?Attila_Ol=C3=A1h?= <attila@dorn.haus>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] python3Packages.ultralytics: 8.4.51 -> 8.4.271
-Date: Fri, 01 Jan 2027 00:23:58 +0000
-Message-ID: <609992@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] python3Packages.ultralytics-thop: 2.0.19 -> 2.2.7
+Date: Fri, 01 Jan 2027 00:23:59 +0000
+Message-ID: <609992.patch.5d2b7aac54b1@nixpkgs.nixlore.dev>
+In-Reply-To: <609992@nixpkgs.nixlore.dev>
+References: <609992@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609992
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609992/commits/5d2b7aac54b1fa95f69cf0e4914afbb7496c0cf0
 X-GitHub-Login: attilaolah
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20270101002358.I_i-GE5MGaFQEOKeAtL_LXfr4urbeG-fquVVAPs1HfI@z>
 
-Diff: https://github.com/ultralytics/ultralytics/compare/v8.4.51...v8.4.271
+Diff: https://github.com/ultralytics/thop/compare/v2.0.19...v2.2.7
 
-Changelog: https://github.com/ultralytics/ultralytics/releases/tag/v8.4.271
+Changelog: https://github.com/ultralytics/thop/releases/tag/v2.2.7
 
-Required for packaging `sgblur`, the blurring API used in [Panoramax](https://panoramax.fr) instances.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+Assisted-by: Antigravity (Gemini Neon)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/609992
-base-commit: 0e467292f00553207444cef92a53786c2f5fb378
+ .../development/python-modules/ultralytics-thop/default.nix | 6 ++----
+ 1 file changed, 2 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/development/python-modules/ultralytics-thop/default.nix b/pkgs/development/python-modules/ultralytics-thop/default.nix
+index 55d7601dedea..7dca65660294 100644
+--- a/pkgs/development/python-modules/ultralytics-thop/default.nix
++++ b/pkgs/development/python-modules/ultralytics-thop/default.nix
+@@ -7,7 +7,6 @@
+   setuptools,
+ 
+   # dependencies
+-  numpy,
+   torch,
+ 
+   # tests
+@@ -16,20 +15,19 @@
+ 
+ buildPythonPackage rec {
+   pname = "ultralytics-thop";
+-  version = "2.0.19";
++  version = "2.2.7";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "ultralytics";
+     repo = "thop";
+     tag = "v${version}";
+-    hash = "sha256-icBfJagsK2DabMC8xgWNT1o3EdDGL+U2UyIf/LfugYc=";
++    hash = "sha256-7zJHprqARG9hV+V+i1bkVxGvh7U7sKLgCcdLQoAzWRE=";
+   };
+ 
+   build-system = [ setuptools ];
+ 
+   dependencies = [
+-    numpy
+     torch
+   ];
+ 
