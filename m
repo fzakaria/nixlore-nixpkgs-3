@@ -1,51 +1,56 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "patka-123" <patka-123@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.aiobiketrax: migrate to finalAttrs
-Date: Fri, 01 Jan 2027 13:04:58 +0000
-Message-ID: <610140.patch.ac8e8d46606e@nixpkgs.nixlore.dev>
-In-Reply-To: <610140@nixpkgs.nixlore.dev>
-References: <610140@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mago: 1.66.3 -> 1.74.1
+Date: Fri, 01 Jan 2027 10:39:44 +0000
+Message-ID: <610103@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610140/commits/ac8e8d46606e9b6b227e1ca022e5b29a9b90f3a6
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610103
+X-GitHub-Login: patka-123
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20270101103944.skO6mL-H1v8xO3UKyEbBBh-oopm3z1VI9VW5lWI7cg0@z>
+
+I was wondering why [the update bot wasn't updating anymore](https://nixpkgs-update-logs.nix-community.org/mago/2026-12-29.log).
+
+It turns out mago's `rustls` now uses `aws-lc-rs` instead of `ring`. Our cargo setup hook makes `aws-lc-sys` use the system library, so the build fails without `aws-lc`. Also drops `openssl`, which was already unused.
+
+Release notes: https://github.com/carthage-software/mago/releases
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
- pkgs/development/python-modules/aiobiketrax/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
-
-diff --git a/pkgs/development/python-modules/aiobiketrax/default.nix b/pkgs/development/python-modules/aiobiketrax/default.nix
-index 0f1abf033e2f..e8bd3dbef758 100644
---- a/pkgs/development/python-modules/aiobiketrax/default.nix
-+++ b/pkgs/development/python-modules/aiobiketrax/default.nix
-@@ -10,7 +10,7 @@
-   python-dateutil,
- }:
- 
--buildPythonPackage rec {
-+buildPythonPackage (finalAttrs: {
-   pname = "aiobiketrax";
-   version = "1.3.1";
-   pyproject = true;
-@@ -18,7 +18,7 @@ buildPythonPackage rec {
-   src = fetchFromGitHub {
-     owner = "basilfx";
-     repo = "aiobiketrax";
--    tag = "v${version}";
-+    tag = "v${finalAttrs.version}";
-     hash = "sha256-N0v5SCTf3NkW/TCSTQL9VkrDj7/GXEejJGFCvJY4pIc=";
-   };
- 
-@@ -49,8 +49,8 @@ buildPythonPackage rec {
-   meta = {
-     description = "Library for interacting with the PowUnity BikeTrax GPS tracker";
-     homepage = "https://github.com/basilfx/aiobiketrax";
--    changelog = "https://github.com/basilfx/aiobiketrax/blob/v${version}/CHANGELOG.md";
-+    changelog = "https://github.com/basilfx/aiobiketrax/blob/v${finalAttrs.src.tag}/CHANGELOG.md";
-     license = lib.licenses.mit;
-     maintainers = with lib.maintainers; [ fab ];
-   };
--}
-+})
+GitHub: https://github.com/NixOS/nixpkgs/pull/610103
+base-commit: 1294e81a8dbf794d057c2d7685a2e6ae23d9e6a7
