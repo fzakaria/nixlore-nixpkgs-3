@@ -1,76 +1,62 @@
-From: "wucke13" <wucke13+github@gmail.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] linux_tinyconfig: init
-Date: Wed, 23 Dec 2026 13:05:38 +0000
-Message-ID: <606403.patch.36deab6c061c@nixpkgs.nixlore.dev>
-In-Reply-To: <606403@nixpkgs.nixlore.dev>
-References: <606403@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.django-permissionedforms: rename from permissionedforms
+Date: Fri, 01 Jan 2027 14:35:12 +0000
+Message-ID: <609358.c8283313495@nixpkgs.nixlore.dev>
+In-Reply-To: <609358@nixpkgs.nixlore.dev>
+References: <609358@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606403/commits/36deab6c061c115da23f9241f54d0b0762aeeff8
-X-GitHub-Login: wucke13
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609358#issuecomment-8283313495
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Adds a truly minimal linux kernel build via the generic Linux builder
-infrastructure.
+## `nixpkgs-review` result
 
-Signed-off-by: wucke13 <wucke13+github@gmail.com>
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 609358`
+Commit: `b9be43c31498e1bbbaacf83038bbc15ef93dc2bf`
+
 ---
- pkgs/os-specific/linux/kernel/tinyconfig.nix | 18 ++++++++++++++++++
- pkgs/top-level/all-packages.nix              |  3 +++
- pkgs/top-level/linux-kernels.nix             |  2 ++
- 3 files changed, 23 insertions(+)
- create mode 100644 pkgs/os-specific/linux/kernel/tinyconfig.nix
+### `x86_64-linux`
 
-diff --git a/pkgs/os-specific/linux/kernel/tinyconfig.nix b/pkgs/os-specific/linux/kernel/tinyconfig.nix
-new file mode 100644
-index 000000000000..d288b90023e6
---- /dev/null
-+++ b/pkgs/os-specific/linux/kernel/tinyconfig.nix
-@@ -0,0 +1,18 @@
-+{
-+  buildLinux,
-+  lib,
-+  linux,
-+}:
-+
-+buildLinux {
-+  inherit (linux) src version;
-+  autoModules = false;
-+  kernelPreferBuiltin = true;
-+  # only use our `structuredExtraConfig`, don't inject stuff from `hostPlatform.linux-kernel.extraConfig`
-+  enableCommonConfig = false;
-+  defconfig = "tinyconfig";
-+  structuredExtraConfig = with lib.kernel; {
-+    MODULES = no;
-+  };
-+  ignoreConfigErrors = false;
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index fb49bc955cd5..cbf13acdc2ac 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -7018,6 +7018,9 @@ with pkgs;
-   linuxPackages_testing = linuxKernel.packages.linux_testing;
-   linux_testing = linuxKernel.kernels.linux_testing;
- 
-+  # Tinyconfig kernel
-+  linux_tinyconfig = linuxKernel.kernels.linux_tinyconfig;
-+
-   # zen-kernel
-   linuxPackages_zen = linuxKernel.packages.linux_zen;
-   linux_zen = linuxPackages_zen.kernel;
-diff --git a/pkgs/top-level/linux-kernels.nix b/pkgs/top-level/linux-kernels.nix
-index 676324225482..84bd5cedcf3a 100644
---- a/pkgs/top-level/linux-kernels.nix
-+++ b/pkgs/top-level/linux-kernels.nix
-@@ -111,6 +111,8 @@ in
- 
-         linux_latest = packageAliases.linux_latest.kernel;
- 
-+        linux_tinyconfig = callPackage ../os-specific/linux/kernel/tinyconfig.nix { };
-+
-         linux_zen = callPackage ../os-specific/linux/kernel/zen-kernels.nix {
-           kernelPatches = [
-             kernelPatches.bridge_stp_helper
+  ⏩ 1 package present in ofBorg's evaluation, but not found in the checkout:
+
+- python314Packages.permissionedforms
+
+  ❌ 2 packages failed to build:
+
+- python314Packages.wagtail-modeladmin
+- python314Packages.wagtail-localize
+
+  ✅ 3 packages built:
+
+- python314Packages.django-permissionedforms
+- python314Packages.wagtail
+- python314Packages.wagtail-factories
+
+---
+
+python314Packages.wagtail-modeladmin
+<pre>Sourcing python-namespaces-hook
+Sourcing python-catch-conflicts-hook.sh
+Running phase: unpackPhase
+unpacking source archive /nix/store/4g71nv6l9gs4lp3f3bk13dbblxd90mn7-source
+source root is source
+setting SOURCE_DATE_EPOCH to timestamp 315619200 of file &quot;source/wagtail_modeladmin/wagtail_hooks.py&quot;
+Running phase: patchPhase
+Running phase: updateAutotoolsGnuConfigScriptsPhase
+Running phase: configurePhase
+no configure script, doing nothing
+Running phase: buildPhase
+Executing pypaBuildPhase
+Creating a wheel...
+pypa build flags: --no-isolation --outdir dist/ --wheel
+* Getting build dependencies for wheel...
+
+ERROR Unmet dependencies (checked against /nix/store/m25558qh08q0f75xw8nkmffjhnrm55n6-python3-3.14.11/bin/python3.14):
+        flit_core&lt;4,&gt;=3.2
+                wanted: &lt;4,&gt;=3.2
+                found: 4.2.0</pre>
