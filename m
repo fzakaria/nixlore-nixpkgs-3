@@ -1,41 +1,17 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "nanoyaki" <nanoyaki@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.mhcflurry: 2.5.46 -> 2.5.50
-Date: Fri, 01 Jan 2027 17:53:43 +0000
-Message-ID: <610171.c8287252469@nixpkgs.nixlore.dev>
-In-Reply-To: <610171@nixpkgs.nixlore.dev>
-References: <610171@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] shoko: 5.3.3 -> 6.0.1; shoko-webui: 2.5.9 -> 2.6.1; luarenamer: 5.10.1 -> 6.4.4+abstr.6.0.1
+Date: Fri, 01 Jan 2027 17:55:07 +0000
+Message-ID: <608900.r6585114630@nixpkgs.nixlore.dev>
+In-Reply-To: <608900@nixpkgs.nixlore.dev>
+References: <608900@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610171#issuecomment-8287252469
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608900#pullrequestreview-6585114630
+X-GitHub-Login: nanoyaki
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 610171`
-Commit: `c3b10d4a9cd5cfc02aa454dab6632e82ae4253b9`
-
----
-### `x86_64-linux`
-
-  ✅ 1 package built:
-
-- python314Packages.mhcflurry
-
----
-### `aarch64-linux`
-
-  ✅ 1 package built:
-
-- python314Packages.mhcflurry
-
----
-### `aarch64-darwin`
-
-  ✅ 1 package built:
-
-- python314Packages.mhcflurry
+Reviewed-by: nanoyaki <nanoyaki@users.noreply.github.com>
