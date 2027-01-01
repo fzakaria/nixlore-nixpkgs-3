@@ -1,15 +1,19 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "ReStranger" <ReStranger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.bacpypes3: 0.2.0 -> 0.2.2
-Date: Fri, 01 Jan 2027 20:55:08 +0000
-Message-ID: <609885.merged.1798836908@nixpkgs.nixlore.dev>
-In-Reply-To: <609885@nixpkgs.nixlore.dev>
-References: <609885@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bun: 1.4.5 -> 1.5.0
+Date: Fri, 01 Jan 2027 20:55:25 +0000
+Message-ID: <605617.c8290731930@nixpkgs.nixlore.dev>
+In-Reply-To: <605617@nixpkgs.nixlore.dev>
+References: <605617@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609885
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605617#issuecomment-8290731930
+X-GitHub-Login: ReStranger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 75e45fcfd0e634ba6811fbb640ed8e1d27bc2158.
+> Hey! I've closed my PR ([#605407](https://github.com/NixOS/nixpkgs/pull/605407)) for the same update after learning how the auto-updater works, as [hesprs explained here](https://github.com/NixOS/nixpkgs/pull/605407#pullrequestreview-6582228898).
+> 
+> Would you consider closing yours as well so r-ryantm can take over? Automated updates seem to get merged faster, so hopefully this will help get Bun 1.5.0 into nixpkgs sooner.
+
+Thanks for writing; I didn't know
