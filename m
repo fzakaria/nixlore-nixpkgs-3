@@ -1,15 +1,41 @@
-From: "herbetom" <herbetom@users.noreply.github.com>
+From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.11] maintainers: drop simonvandel
-Date: Fri, 01 Jan 2027 01:16:47 +0000
-Message-ID: <610008.merged.1798766207@nixpkgs.nixlore.dev>
-In-Reply-To: <610008@nixpkgs.nixlore.dev>
-References: <610008@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] rpcs3: add darwin support
+Date: Fri, 01 Jan 2027 01:17:43 +0000
+Message-ID: <610010.c8269923031@nixpkgs.nixlore.dev>
+In-Reply-To: <610010@nixpkgs.nixlore.dev>
+References: <610010@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610008
-X-GitHub-Login: herbetom
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610010#issuecomment-8269923031
+X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.11 as 3d4bd19d502f972614cc385fefd6e30b11c4894a.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 610010`
+Commit: `159efec042946861d3fb9a17004a308e3f72a9cb`
+
+---
+### `x86_64-linux`
+
+  ✅ 1 package built:
+
+- rpcs3
+
+---
+### `aarch64-linux`
+
+  ✅ 1 package built:
+
+- rpcs3
+
+---
+### `aarch64-darwin`
+
+  ✅ 1 package built:
+
+- rpcs3
