@@ -1,79 +1,24 @@
-From: "Steven Allen" <steven@stebalien.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] llama-swap: 280 -> 288
-Date: Wed, 30 Dec 2026 00:18:05 +0000
-Message-ID: <609210.patch.49dbfcd0f225@nixpkgs.nixlore.dev>
-In-Reply-To: <609210@nixpkgs.nixlore.dev>
-References: <609210@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.11] maintainers: add dstark
+Date: Fri, 01 Jan 2027 19:03:07 +0000
+Message-ID: <610249@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609210/commits/49dbfcd0f225924131f65ff97ff2a81b4c592e61
-X-GitHub-Login: Stebalien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610249
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Exclude cmd/svg-generator, used upstream to generate animated SVGs for
-the README; it tripped the install-phase guard and broke nixpkgs-update.
+Bot-based backport to `release-26.11`, triggered by a label in #610246.
 
-Release notes:
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-- https://github.com/mostlygeek/llama-swap/blob/main/changelog/v281.md
-- https://github.com/mostlygeek/llama-swap/blob/main/changelog/v282.md
-- https://github.com/mostlygeek/llama-swap/blob/main/changelog/v283.md
-- https://github.com/mostlygeek/llama-swap/blob/main/changelog/v284.md
-- https://github.com/mostlygeek/llama-swap/blob/main/changelog/v285.md
-- https://github.com/mostlygeek/llama-swap/blob/main/changelog/v286.md
-- https://github.com/mostlygeek/llama-swap/blob/main/changelog/v287.md
-- https://github.com/mostlygeek/llama-swap/blob/main/changelog/v288.md
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
 
-Assisted-By: Qwen3.8-Flash-Next in pi/1.12.0.
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
 ---
- pkgs/by-name/ll/llama-swap/package.nix | 7 +++++--
- pkgs/by-name/ll/llama-swap/ui.nix      | 2 +-
- 2 files changed, 6 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/by-name/ll/llama-swap/package.nix b/pkgs/by-name/ll/llama-swap/package.nix
-index e8164c2d2742..93552aa8af4f 100644
---- a/pkgs/by-name/ll/llama-swap/package.nix
-+++ b/pkgs/by-name/ll/llama-swap/package.nix
-@@ -21,7 +21,7 @@ let
- in
- buildGo127Module (finalAttrs: {
-   pname = "llama-swap";
--  version = "280";
-+  version = "288";
- 
-   outputs = [
-     "out"
-@@ -35,7 +35,7 @@ buildGo127Module (finalAttrs: {
-     owner = "mostlygeek";
-     repo = "llama-swap";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-6rN/iTjQvxPFrZxHGfgh82dJowmumlG+hASr/HCMrj0=";
-+    hash = "sha256-vhYlomsSGxq4FZZfLeVxRciAVrOfFIGItSwn6PmG5TA=";
-     # populate values that require us to use git. By doing this in postFetch we
-     # can delete .git afterwards and maintain better reproducibility of the src.
-     leaveDotGit = true;
-@@ -100,6 +100,9 @@ buildGo127Module (finalAttrs: {
-     "docbot/gensource"
-     # development tool run via `go generate ./docs`; not a user-facing binary
-     "docs/gen"
-+    # development tool run via `go run ./cmd/svg-generator` to regenerate the
-+    # animated README tour; not a user-facing binary
-+    "cmd/svg-generator"
-   ]
-   ++ lib.optionals finalAttrs.doCheck [
-     # some tests expect to execute `simple-something`; if it can't be executed
-diff --git a/pkgs/by-name/ll/llama-swap/ui.nix b/pkgs/by-name/ll/llama-swap/ui.nix
-index eb5f71f725d1..2f57e8072ec3 100644
---- a/pkgs/by-name/ll/llama-swap/ui.nix
-+++ b/pkgs/by-name/ll/llama-swap/ui.nix
-@@ -7,7 +7,7 @@
- buildNpmPackage (finalAttrs: {
-   pname = "${llama-swap.pname}-ui";
-   inherit (llama-swap) version src;
--  npmDepsHash = "sha256-VDw00KHXSyShQgMXop4+3lSDcXMtQmdMeOak9HX8msk=";
-+  npmDepsHash = "sha256-pd8HRJu0qW4CPKeGf6pbV05KinZwrZAvC8AbOMlcRjE=";
- 
-   postPatch = ''
-     substituteInPlace vite.config.ts \
+GitHub: https://github.com/NixOS/nixpkgs/pull/610249
+base-commit: 31ae8d8fe292548a1891edaff0fa81da6a3b84da
