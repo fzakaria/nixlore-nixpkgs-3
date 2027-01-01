@@ -1,16 +1,19 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "kybe236" <kybe236@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gprojector: 3.4.8 -> 3.4.9, add updateScript, add mainProgram, use finalAttrs
-Date: Thu, 31 Dec 2026 11:45:05 +0000
-Message-ID: <520914.r6573717594@nixpkgs.nixlore.dev>
-In-Reply-To: <520914@nixpkgs.nixlore.dev>
-References: <520914@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] lazygit: add shell completions
+Date: Fri, 01 Jan 2027 23:14:16 +0000
+Message-ID: <610329.c8293315490@nixpkgs.nixlore.dev>
+In-Reply-To: <610329@nixpkgs.nixlore.dev>
+References: <610329@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520914#pullrequestreview-6573717594
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610329#issuecomment-8293315490
+X-GitHub-Login: kybe236
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261231114505.APgqI4uRWuuh-UdkcPpn41aiaHBDRURfQR0hHj2QhdU@z>
 
-Can you rebase to take account of https://github.com/NixOS/nixpkgs/commit/2aad8f2d7378630f9f935842e4f0b876fe503c60 ?
+> [@kybe236](https://github.com/kybe236) Could you explain what kind autocompletion of is expected? I tried with `zsh` and couldn't get commands, flags etc. Only files in the current directory (as already in nixpkgs). It's possible that I am not testing properly
+
+It should complete command flags. You have to load the Zsh completions first: `fpath+=(./result/share/zsh/site-functions); compinit`
+
+https://github.com/user-attachments/assets/45466eca-9b68-42bb-a802-37faf30bb896
