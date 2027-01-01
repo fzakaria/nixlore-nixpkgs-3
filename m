@@ -1,35 +1,25 @@
-From: "OPNA2608" <OPNA2608@users.noreply.github.com>
+From: "agowa" <agowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] grub2: fix cross-musl build and avoid leaking build bash
-Date: Fri, 01 Jan 2027 16:30:45 +0000
-Message-ID: <593013.rc5117634632@nixpkgs.nixlore.dev>
-In-Reply-To: <593013.patch.8670bdb01810@nixpkgs.nixlore.dev>
-References: <593013@nixpkgs.nixlore.dev> <593013.patch.8670bdb01810@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] monero: tighten the sandbox
+Date: Fri, 01 Jan 2027 19:26:20 +0000
+Message-ID: <596832.rc5118471662@nixpkgs.nixlore.dev>
+In-Reply-To: <596832.rc5018982797@nixpkgs.nixlore.dev>
+References: <596832@nixpkgs.nixlore.dev> <596832.rc5018982797@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593013#discussion_r5117634632
-X-GitHub-Login: OPNA2608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596832#discussion_r5118471662
+X-GitHub-Login: agowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20270101163045.NGuTJc1Abc4oV_nbq6HO0DqiajwUg1GG7KFOHgc_x7M@z>
+Message-ID: <20270101192620.EnxYu5DZWDBdjIBNpFKeIWIxPlrsbW2yHHKI4L8XqxY@z>
 
-> diff --git a/pkgs/by-name/gr/grub2/package.nix b/pkgs/by-name/gr/grub2/package.nix
-> @@ -326,6 +328,9 @@ stdenv.mkDerivation rec {
+> diff --git a/nixos/modules/services/networking/monero.nix b/nixos/modules/services/networking/monero.nix
+> @@ -12,6 +12,23 @@ let
 >  
->      patchShebangs $out/lib/grub/*/modinfo.sh
->      sed -i $out/lib/grub/*/modinfo.sh -e "/grub_target_cppflags=/ s|'.*'|' '|"
-> +  ''
-> +  + lib.optionalString (!lib.systems.equals stdenv.buildPlatform stdenv.hostPlatform) ''
-> +    sed -i "1s|^#!.*|#!${runtimeShell}|" $out/lib/grub/*/modinfo.sh
+>    login = (cfg.rpc.user != null && cfg.rpc.password != null);
+>  
+> +  # Everything monerod ever writes - the generated config, the chain and, since
 
-These all get generated from `/grub-core/modinfo.sh.in` I think? So we could prolly just do:
+Hmm, probably needs some easily discoverable documentation then. I ad-hoc don't know how to do that bind mounting (reliably) myself...
 
-
-```suggestion
-    substituteInPlace grub-core/modinfo.sh.in \
-      --replace-fail '#!@BUILD_SHEBANG@' '#!${runtimeShell}'
-```
-
-? (and then move this up into the patch phase ofc)
-
-(I don't *think* `BUILD_SHEBANG` in general can be changed to `runtimeShell`, as it's also used in other scripts that get run at build time? I haven't poked at that though)
+(At least the hint of being able to use bind mounts to archive this should go somewhere, people can google the rest)
