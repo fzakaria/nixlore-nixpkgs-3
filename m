@@ -1,28 +1,36 @@
-From: "ap-1" <ap-1@users.noreply.github.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nix-prefetch-torrent: init; nix-prefetch-script: add nix-prefetch-torrent
-Date: Thu, 31 Dec 2026 21:13:27 +0000
-Message-ID: <601444.rc5112785101@nixpkgs.nixlore.dev>
-In-Reply-To: <601444.patch.d03cfb15ccd6@nixpkgs.nixlore.dev>
-References: <601444@nixpkgs.nixlore.dev> <601444.patch.d03cfb15ccd6@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kata-runtime: 3.32.0 -> 4.5.0, switch to runtime-rs
+Date: Fri, 01 Jan 2027 04:05:35 +0000
+Message-ID: <572500.c8272679087@nixpkgs.nixlore.dev>
+In-Reply-To: <572500@nixpkgs.nixlore.dev>
+References: <572500@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601444#discussion_r5112785101
-X-GitHub-Login: ap-1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572500#issuecomment-8272679087
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261231211327.70shLfjBIr-EU5QEWDykl40_GQXpw-t4HhbnVHTmRWk@z>
 
-> diff --git a/pkgs/build-support/fetchtorrent/nix-prefetch-torrent b/pkgs/build-support/fetchtorrent/nix-prefetch-torrent
-> @@ -0,0 +1,279 @@
-> [...]
-> +				echo "Error: config file must be valid JSON @ “$config_file”" >&2
-> +				exit 1
-> +			fi
-> +		fi
-> +	fi
-> +
-> +	tmp_home=$(realpath "$(mktemp -d --tmpdir nix-prefetch-torrent-XXXXXXXX)")
-> +	tmp_torrent=$(realpath "$(mktemp -d --tmpdir nix-prefetch-torrent-out-XXXXXXXX)")
+## :white_check_mark: `nixpkgs-review` result
 
-I think we should use `--name` (`$tmp/$name`) here so that the lookup on line 113 can find it after it's added to the store on line 249? Right now it seems like earlier downloads are never found because the store path is getting the temp dir's random name
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`a0a3a8d`](https://github.com/Defelo/nixpkgs-review-gha/commit/a0a3a8d4d39bb1d3194f269c61a9b7e3ef2e8bb9))
+
+Command: `nixpkgs-review pr 572500`
+Commit: [`19bf314afa76fd790aa9665301e4fc053690adb4`](https://github.com/NixOS/nixpkgs/commit/19bf314afa76fd790aa9665301e4fc053690adb4) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/19bf314afa76fd790aa9665301e4fc053690adb4..pull/572500/head))
+Merge: [`cc70c9704cf398b8baa39210a062e1baec1cba9d`](https://github.com/NixOS/nixpkgs/commit/cc70c9704cf398b8baa39210a062e1baec1cba9d)
+
+Triggered by @starcraft66 (1858154)
+Logs: https://github.com/starcraft66/nixpkgs-review-gha/actions/runs/53084858128/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: 1 package built:
+
+- kata-runtime
+
+---
+### `aarch64-linux`
+:white_check_mark: 1 package built:
+
+- kata-runtime
