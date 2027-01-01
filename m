@@ -1,28 +1,27 @@
-From: "nyanloutre" <nyanloutre@users.noreply.github.com>
+From: "NyCodeGHG" <NyCodeGHG@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] sonarr, radarr, prowlarr: let Nix handle updates
-Date: Mon, 21 Dec 2026 09:44:33 +0000
-Message-ID: <604374.rc4999360337@nixpkgs.nixlore.dev>
-In-Reply-To: <604374.patch.50dead8958b5@nixpkgs.nixlore.dev>
-References: <604374@nixpkgs.nixlore.dev> <604374.patch.50dead8958b5@nixpkgs.nixlore.dev>
+Date: Fri, 01 Jan 2027 15:35:51 +0000
+Message-ID: <604374.rc5117344341@nixpkgs.nixlore.dev>
+In-Reply-To: <604374.patch.0ac35f1d2a19@nixpkgs.nixlore.dev>
+References: <604374@nixpkgs.nixlore.dev> <604374.patch.0ac35f1d2a19@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604374#discussion_r4999360337
-X-GitHub-Login: nyanloutre
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604374#discussion_r5117344341
+X-GitHub-Login: NyCodeGHG
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261221094433.L-HRihyuBBRLAfW5id_wWyMF72OPczKRreWs1RRYNBA@z>
+Message-ID: <20270101153551.8q5XP-lx1KXQL_vdA2BozsSshtmuwykVDpl_TJlO_0A@z>
 
-> diff --git a/pkgs/by-name/ra/radarr/package.nix b/pkgs/by-name/ra/radarr/package.nix
-> @@ -66,13 +67,16 @@ buildDotnetModule {
-> [...]
-> -      ln -s -- "$ffprobe" "$out/lib/radarr/ffprobe"
-> +      rm -- "$dotnetInstallPath"/ffprobe
-> +      ln -s -- "$ffprobe" "$dotnetInstallPath"/ffprobe
->      ''
->      + ''
-> -      cp -a -- _output/UI "$out/lib/radarr/UI"
-> +      cp -a -- _output/UI "$dotnetInstallPath"/UI
-> +      cp -- ${finalAttrs.passthru.package_info} "$dotnetInstallPath"/../package_info
+> diff --git a/nixos/tests/prowlarr.nix b/nixos/tests/prowlarr.nix
+> @@ -25,6 +25,10 @@
+>        wait_for_prowlarr()
+>        prowlarr_api("tag", """--json '{"label": "migrated"}'""")
+>  
+> +    with subtest("Prowlarr leaves updates to Nix"):
+> +      status = json.loads(prowlarr_api("system/status"))
+> +      assert status["packageUpdateMechanism"] == "external", status
 
-Again the same difference with installPath and dotnetInstallPath
+```suggestion
+      t.assertEqual(status["packageUpdateMechanism"], "external")
+```
