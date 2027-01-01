@@ -1,18 +1,15 @@
-From: "ojii3" <ojii3@users.noreply.github.com>
+From: "4evy" <4evy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gwq: 0.1.2 -> 0.2.0
-Date: Fri, 25 Dec 2026 16:43:35 +0000
-Message-ID: <606858.r6509173672@nixpkgs.nixlore.dev>
-In-Reply-To: <606858@nixpkgs.nixlore.dev>
-References: <606858@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ice-bar: disable automatic update checks by default
+Date: Fri, 01 Jan 2027 14:32:50 +0000
+Message-ID: <608196.c8283269922@nixpkgs.nixlore.dev>
+In-Reply-To: <608196@nixpkgs.nixlore.dev>
+References: <608196@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606858#pullrequestreview-6509173672
-X-GitHub-Login: ojii3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608196#issuecomment-8283269922
+X-GitHub-Login: 4evy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261225164335.FS5TDsoeFcJY0gKqQqQasTPD2ogqQRB6pxh92TQVw_Y@z>
 
-Approved.
-
-Reviewed-by: ojii3 <ojii3@users.noreply.github.com>
+@naderhaj done
