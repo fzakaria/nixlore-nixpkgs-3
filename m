@@ -1,29 +1,17 @@
-From: "agowa" <agowa@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] monero: tighten the sandbox
-Date: Fri, 01 Jan 2027 19:32:58 +0000
-Message-ID: <596832.rc5118499456@nixpkgs.nixlore.dev>
-In-Reply-To: <596832.rc5019260977@nixpkgs.nixlore.dev>
-References: <596832@nixpkgs.nixlore.dev> <596832.rc5019260977@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zword: init at 0.2.7
+Date: Fri, 01 Jan 2027 19:33:14 +0000
+Message-ID: <608227.c8289175313@nixpkgs.nixlore.dev>
+In-Reply-To: <608227@nixpkgs.nixlore.dev>
+References: <608227@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596832#discussion_r5118499456
-X-GitHub-Login: agowa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608227#issuecomment-8289175313
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/monero.nix b/nixos/modules/services/networking/monero.nix
-> @@ -301,46 +344,109 @@ in
-> [...]
-> +        # proof-of-work with RandomX, which JIT-compiles and so needs memory that is
-> +        # writable first and executable afterwards; with that option the daemon fails
-> +        # at startup. The two settings above still keep it from executing any file on
-> +        # disk, and they need no executable mapping of their own.
-> +      };
-> +    };
-> +
-> +    systemd.sockets.monero = {
+Good point ! Upstream keeps `gui/` as a separate standalone Cargo workspace (with its own `gui/Cargo.lock`) and treats `zword-gui` as an **optional desktop client** so headless/CLI/MCP users don't pull in graphics dependencies (libGL, Wayland/X11, libxkbcommon, fontconfig, etc, etc...).
 
-It's not unrelated. But fine, I can put it into a separate PR.
-
-I think it is related because of the SocketMode, Directory and file permissions. (Also it slipped in from my personal changes as I prefer unix sockets over RPC. I overlooked that the unix socket part wasn't part of upstream at all yet...)
+I have added `zword-gui` as a separate package in this PR. Going to push in a few minutes, when tests are finished. TY !
