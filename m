@@ -1,17 +1,29 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "KiaraGrouwstra" <KiaraGrouwstra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vimPlugins.cord-nvim: 2.3.29 -> 2.3.30
-Date: Fri, 01 Jan 2027 14:05:02 +0000
-Message-ID: <610125.r6583782325@nixpkgs.nixlore.dev>
-In-Reply-To: <610125@nixpkgs.nixlore.dev>
-References: <610125@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] lib.options: add `optionToDoc`
+Date: Fri, 01 Jan 2027 14:04:54 +0000
+Message-ID: <553364.rc5116930298@nixpkgs.nixlore.dev>
+In-Reply-To: <553364.rc4580351197@nixpkgs.nixlore.dev>
+References: <553364@nixpkgs.nixlore.dev> <553364.rc4580351197@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610125#pullrequestreview-6583782325
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553364#discussion_r5116930298
+X-GitHub-Login: KiaraGrouwstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/lib/options.nix b/lib/options.nix
+> @@ -564,66 +575,459 @@ rec {
+> [...]
+> +                type = "integer";
+> +              }
+> +              // optionalAttrs (all isBool vals) {
+> +                type = "boolean";
+> +              }
+>              )
+> +          else if name == "nullor" then
+> +            combineAnyOf [
 
-Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>
+yeah, feel free to explicitly out-scope merging at the PR description - tho `nullOr` may be more lower-hanging fruit.
+
+(fwiw those branches probably could be merged for AND semantics, in which case their intersection would end up a non-validating type. iirc JSON Schema had a way to express that, like say 'false'.)
