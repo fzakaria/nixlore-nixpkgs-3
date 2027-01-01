@@ -1,38 +1,48 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Guy Chronister" <guychronister@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 006/100] acr: 2.2.8 -> 2.3.0
-Date: Fri, 01 Jan 2027 23:55:32 +0000
-Message-ID: <610364.patch.25b5fb2cb9ab@nixpkgs.nixlore.dev>
+Subject: [PATCH 007/100] libpostalWithData: migrate override wrapper to by-name
+Date: Fri, 01 Jan 2027 23:55:33 +0000
+Message-ID: <610364.patch.5e439b3cf6f4@nixpkgs.nixlore.dev>
 In-Reply-To: <610364@nixpkgs.nixlore.dev>
 References: <610364@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610364/commits/25b5fb2cb9abdffb05f723da3329283c8184607c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610364/commits/5e439b3cf6f4f32db3d3bace394a365add6f021e
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ac/acr/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/li/libpostalWithData/package.nix | 7 +++++++
+ pkgs/top-level/all-packages.nix               | 4 ----
+ 2 files changed, 7 insertions(+), 4 deletions(-)
+ create mode 100644 pkgs/by-name/li/libpostalWithData/package.nix
 
-diff --git a/pkgs/by-name/ac/acr/package.nix b/pkgs/by-name/ac/acr/package.nix
-index c36a415c2442..5a49460501df 100644
---- a/pkgs/by-name/ac/acr/package.nix
-+++ b/pkgs/by-name/ac/acr/package.nix
-@@ -6,13 +6,13 @@
+diff --git a/pkgs/by-name/li/libpostalWithData/package.nix b/pkgs/by-name/li/libpostalWithData/package.nix
+new file mode 100644
+index 000000000000..60b24aeabc35
+--- /dev/null
++++ b/pkgs/by-name/li/libpostalWithData/package.nix
+@@ -0,0 +1,7 @@
++{
++  libpostal,
++}:
++
++libpostal.override {
++  withData = true;
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 399c3cb87b32..610860e88898 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -9804,10 +9804,6 @@ with pkgs;
  
- stdenv.mkDerivation (finalAttrs: {
-   pname = "acr";
--  version = "2.2.8";
-+  version = "2.3.0";
+   yaziPlugins = recurseIntoAttrs (callPackage ../by-name/ya/yazi/plugins { });
  
-   src = fetchFromGitHub {
-     owner = "radareorg";
-     repo = "acr";
-     rev = finalAttrs.version;
--    hash = "sha256-uhjvtwDHXClYNqQVu7ATekWe6Xcy7DvNChlOf0au6T8=";
-+    hash = "sha256-BhZsyMFZpMZSPmZlS1SKSB01tpJ64ykXRZ4GcCLk7IA=";
+-  libpostalWithData = callPackage ../by-name/li/libpostal/package.nix {
+-    withData = true;
+-  };
+-
+   gpac-unstable = callPackage ../by-name/gp/gpac/package.nix {
+     releaseChannel = "unstable";
    };
- 
-   preConfigure = ''
