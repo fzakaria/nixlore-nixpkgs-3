@@ -1,42 +1,35 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] obs-cmd: 1.0.4 -> 1.1.0
-Date: Fri, 01 Jan 2027 13:08:00 +0000
-Message-ID: <609897.c8281679804@nixpkgs.nixlore.dev>
-In-Reply-To: <609897@nixpkgs.nixlore.dev>
-References: <609897@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] octavePackages.statistics: 2.1.4 -> 2.1.5
+Date: Fri, 01 Jan 2027 13:08:05 +0000
+Message-ID: <609761.c8281681161@nixpkgs.nixlore.dev>
+In-Reply-To: <609761@nixpkgs.nixlore.dev>
+References: <609761@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609897#issuecomment-8281679804
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609761#issuecomment-8281681161
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+## `nixpkgs-review` result
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`ec410f9`](https://github.com/Defelo/nixpkgs-review-gha/commit/ec410f96b9d80040ed7a587000a7d8f76731cc23))
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 609897 --tests`
-Commit: [`9ce65e086fe627c63fd5b70fd3938ff86df09ab3`](https://github.com/NixOS/nixpkgs/commit/9ce65e086fe627c63fd5b70fd3938ff86df09ab3) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/9ce65e086fe627c63fd5b70fd3938ff86df09ab3..pull/609897/head))
-Merge: [`3a8196e680d661fc81ee98a1b752cd76e9cc386a`](https://github.com/NixOS/nixpkgs/commit/3a8196e680d661fc81ee98a1b752cd76e9cc386a)
-
-Triggered by @iedame (60272)
-Logs: https://github.com/iedame/nixpkgs-review-gha/actions/runs/53142025748/attempts/1
+Command: `nixpkgs-review pr 609761`
+Commit: `c05b3b98c99ad1bb54e6a0468138fba4440011f3`
 
 ---
-### `x86_64-linux`
-:white_check_mark: 1 package built:
+### `aarch64-darwin`
 
-- obs-cmd
+  ⏩ 2 packages marked as broken and skipped:
 
----
-### `aarch64-linux`
-:white_check_mark: 1 package built:
+- octavePackages.data-smoothing
+- octavePackages.econometrics
 
-- obs-cmd
+  ✅ 4 packages built:
 
----
-### `aarch64-darwin` (sandbox = relaxed)
-:white_check_mark: 1 package built:
-
-- obs-cmd
+- octavePackages.financial
+- octavePackages.statistics
+- octavePackages.ncarray
+- octavePackages.optim
