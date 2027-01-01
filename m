@@ -1,19 +1,15 @@
-From: "ilkecan" <ilkecan@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] cef-binary: 151.3.16 -> 158.0.7
-Date: Fri, 01 Jan 2027 23:55:56 +0000
-Message-ID: <610285.r6586843038@nixpkgs.nixlore.dev>
-In-Reply-To: <610285@nixpkgs.nixlore.dev>
-References: <610285@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.bleach: mark insecure
+Date: Fri, 01 Jan 2027 23:56:14 +0000
+Message-ID: <599526.c8294088048@nixpkgs.nixlore.dev>
+In-Reply-To: <599526@nixpkgs.nixlore.dev>
+References: <599526@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610285#pullrequestreview-6586843038
-X-GitHub-Login: ilkecan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599526#issuecomment-8294088048
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-This also fixes `graphite`, which currently crashes at startup on `master`.
-
-Reviewed-by: ilkecan <ilkecan@users.noreply.github.com>
+I noticed that bleach vendors html5lib in which it fixed at least one vulnerability not fixed in our html5lib package, so let's start by marking that one insecure in https://github.com/NixOS/nixpkgs/pull/610364.
