@@ -1,21 +1,19 @@
-From: "RoGreat" <RoGreat@users.noreply.github.com>
+From: "Sha1rholder" <Sha1rholder@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] home-assistant-custom-components.eero: 1.8.1 -> 1.11.0
-Date: Mon, 21 Dec 2026 03:22:18 +0000
-Message-ID: <605325@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] Deepseek harness refactor master
+Date: Fri, 01 Jan 2027 14:51:09 +0000
+Message-ID: <610180@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605325
-X-GitHub-Login: RoGreat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610180
+X-GitHub-Login: Sha1rholder
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261221032218.YlG-ylIEL0YzKy46qBehg7tokQLrL9DCoDFpRN37xWM@z>
+Message-ID: <20270101145109.VQU9T9dNKLxGbVvxOGwhiIh7GI--n9nVl0Uniccp9YQ@z>
 
-Changes: https://github.com/schmittx/home-assistant-eero/releases
-
-There is a new dependency added. The version requirement for it is not exact this time, so it is not ignored.
-
-Also reformat with pedantix, a few changes to simplify it (don't think I need to ignore check or use a nix-update).
+- Refactored packaging of deepseek-harness.
+- Bump deepseek-harness to v0.4.1-alpha.2
+- ~~Add macOS support~~ Due to the requirement for upstream components signed by Apple Developer, the Computer Use feature cannot be loaded. Therefore I give up adding macOS support.
 
 ## Things done
 
@@ -27,7 +25,7 @@ Also reformat with pedantix, a few changes to simplify it (don't think I need to
   - [ ] aarch64-darwin
 - Tested, as applicable:
   - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
   - [ ] [Package tests] at `passthru.tests`.
   - [ ] [NixOS tests] in [nixos/tests].
   - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
@@ -52,5 +50,5 @@ Also reformat with pedantix, a few changes to simplify it (don't think I need to
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/605325
-base-commit: 64f0fc822c548fb22096ce879175d7b75a9bed79
+GitHub: https://github.com/NixOS/nixpkgs/pull/610180
+base-commit: c5d5486df6bcc06d042b6cd7b41dc6f0a155ff95
