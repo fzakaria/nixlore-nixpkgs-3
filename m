@@ -1,38 +1,20 @@
-From: "jon" <jon.garmilla.dev@gmail.com>
+From: "mael-queau" <mael-queau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gnome-text-editor: 51.0 -> 51.1
-Date: Sat, 02 Jan 2027 16:30:45 +0000
-Message-ID: <610672.patch.772f7b53d09b@nixpkgs.nixlore.dev>
-In-Reply-To: <610672@nixpkgs.nixlore.dev>
-References: <610672@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] deezer-python-gql: init at 0.25.1
+Date: Fri, 01 Jan 2027 20:38:20 +0000
+Message-ID: <604964.c8290413475@nixpkgs.nixlore.dev>
+In-Reply-To: <604964@nixpkgs.nixlore.dev>
+References: <604964@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610672/commits/772f7b53d09bc6bfe2efca38bfe50ff0ad7b627c
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604964#issuecomment-8290413475
+X-GitHub-Login: mael-queau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20270101203820.J_Q2Mo_Y311YimtXcxP8alBsZhbvtJ1LxcqwpDkZ1c4@z>
 
-Changelog: https://gitlab.gnome.org/GNOME/gnome-text-editor/-/blob/51.1/NEWS?ref_type=tags
-(cherry picked from commit 54079115477a071f8a79c7924536d78c94b52803)
----
- pkgs/by-name/gn/gnome-text-editor/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+I think @SuperSandro2000 coincidentally created a commit changing how missing dependencies are handled for Music Assistant providers at about the same time you created your PR. Even though I don't think it really has an impact on your work, it might be beneficial to try a rebase and run `update-providers.py` again, if only to see whether Deezer still lands in the newly created `providersWithMissingDependencies` afterwards.
 
-diff --git a/pkgs/by-name/gn/gnome-text-editor/package.nix b/pkgs/by-name/gn/gnome-text-editor/package.nix
-index 13e67aca39aa..bf80c74591d2 100644
---- a/pkgs/by-name/gn/gnome-text-editor/package.nix
-+++ b/pkgs/by-name/gn/gnome-text-editor/package.nix
-@@ -23,11 +23,11 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "gnome-text-editor";
--  version = "51.0";
-+  version = "51.1";
- 
-   src = fetchurl {
-     url = "mirror://gnome/sources/gnome-text-editor/${lib.versions.major finalAttrs.version}/gnome-text-editor-${finalAttrs.version}.tar.xz";
--    hash = "sha256-K3bm2hUGNGxUs2uho67tzSj0y31qh5PSF/IJRWyS3Uw=";
-+    hash = "sha256-Fs6RHEU/nrfYgWR9FG9K7g00/nmWTTbEGYmblk+zN/Y=";
-   };
- 
-   nativeBuildInputs = [
+I ran into the missing dependency build error and found this PR after looking around for a potential solution, so I thought I'd mention it. 🙂
+
+Here's the commit I'm talking about: 795cac8de63a4f65307bb031aed1ca735f563b3d
