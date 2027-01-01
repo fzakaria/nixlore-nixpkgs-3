@@ -1,55 +1,54 @@
-From: "Sefa Eyeoglu" <contact@scrumplex.net>
+From: "markwellis" <markwellis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] monado: 25.1.0 -> 26.0.0
-Date: Fri, 01 Jan 2027 12:31:45 +0000
-Message-ID: <610130.patch.13044e4dcb41@nixpkgs.nixlore.dev>
-In-Reply-To: <610130@nixpkgs.nixlore.dev>
-References: <610130@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] meta-cli: init at 0.4.2
+Date: Fri, 01 Jan 2027 12:32:10 +0000
+Message-ID: <610131@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610130/commits/13044e4dcb41c18016f2776c55e36e4864dddf55
-X-GitHub-Login: Scrumplex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610131
+X-GitHub-Login: markwellis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.freedesktop.org/monado/monado/-/releases/v26.0.0
+https://github.com/gitkb/meta
 
-Signed-off-by: Sefa Eyeoglu <contact@scrumplex.net>
+Assisted-by: OpenAI Codex (gpt-6.3-astra)
+
+## Things done
+
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
 ---
- pkgs/by-name/mo/monado/package.nix | 14 ++------------
- 1 file changed, 2 insertions(+), 12 deletions(-)
-
-diff --git a/pkgs/by-name/mo/monado/package.nix b/pkgs/by-name/mo/monado/package.nix
-index 7adcd5e822da..340c5932bb79 100644
---- a/pkgs/by-name/mo/monado/package.nix
-+++ b/pkgs/by-name/mo/monado/package.nix
-@@ -64,7 +64,7 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "monado";
--  version = "25.1.0";
-+  version = "26.0.0";
- 
-   strictDeps = true;
-   __structuredAttrs = true;
-@@ -74,19 +74,9 @@ stdenv.mkDerivation (finalAttrs: {
-     owner = "monado";
-     repo = "monado";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-hUSm76PV+FhvzhiYMUbGcNDQMK1TZCPYh1PNADJmdSU=";
-+    hash = "sha256-5RaBUiEuNLmIEe6+QZi+isWnC7JmKD8DdFdpLjmP3C8=";
-   };
- 
--  patches = [
--    # Resolves issues with wayvr
--    # See https://github.com/NixOS/nixpkgs/pull/489154#issuecomment-4018732528
--    (fetchpatch {
--      name = "monado-cylinder-aspectRatio.patch";
--      url = "https://gitlab.freedesktop.org/monado/monado/-/commit/69834fe93b84640170f8efa54b4700e5e0dc03c1.diff";
--      hash = "sha256-6lD4j7CMQk52btfxD8hOm0GWZaOxSgc1jel9hyXqktA=";
--    })
--  ];
--
-   nativeBuildInputs = [
-     cmake
-     doxygen
+GitHub: https://github.com/NixOS/nixpkgs/pull/610131
+base-commit: 034e2a1387c818bea90858602e6a7e65a19593f2
