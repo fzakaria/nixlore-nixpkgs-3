@@ -1,44 +1,58 @@
-From: "Otavio Salvador" <otavio@ossystems.tech>
+From: "MrAbhi19" <MrAbhi19@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] linuxPackages.rtl88x2bu: 0-unstable-2026-12-04 -> 0-unstable-2026-12-31
-Date: Fri, 01 Jan 2027 09:03:34 +0000
-Message-ID: <610084.patch.fdac41bbb3ae@nixpkgs.nixlore.dev>
-In-Reply-To: <610084@nixpkgs.nixlore.dev>
-References: <610084@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] davinci: init at 1.4.0
+Date: Fri, 01 Jan 2027 09:03:45 +0000
+Message-ID: <610085@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610084/commits/fdac41bbb3aef36b0c041726da4c6bc772fd6790
-X-GitHub-Login: otavio
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610085
+X-GitHub-Login: MrAbhi19
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The new upstream commit adds support for Linux 7.4 (cfg80211 key_type
-argument in the key callbacks).
+Adds `davinci` (v1.4.0), a hierarchical DRC (Design Rule Check) engine for large IC layouts developed by IHP and Mabrains.
+Homepage: https://github.com/IHP-GmbH/davinci
 
-Assisted-by: Claude Code (claude-opus-5-5)
+- Built from the `python/` subdirectory using `buildPythonPackage` (`pyproject = true`).
+- Sets `DAVINCI_MARCH = "generic"` for portable x86-64 binaries instead of `-march=native`.
+- Sets `NIX_CFLAGS_COMPILE = "-include climits"` to work around a missing `<climits>` include in `src/kernel/port/report/calibrate.cpp` with newer GCC.
+- Includes `nix-update-script` and passes `pythonImportsCheck` for `davinci`.
+- Tested on `x86_64-linux` (`davinci-lyrdb2layout` runs cleanly).
+
+## Things done
+
+- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [X] Follows the [automation/AI policy].
+- Built on platform:
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [X] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
 ---
- pkgs/os-specific/linux/rtl88x2bu/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/os-specific/linux/rtl88x2bu/default.nix b/pkgs/os-specific/linux/rtl88x2bu/default.nix
-index 3e5e8b63fc3d..0c2afb5b94f6 100644
---- a/pkgs/os-specific/linux/rtl88x2bu/default.nix
-+++ b/pkgs/os-specific/linux/rtl88x2bu/default.nix
-@@ -10,14 +10,14 @@
- 
- stdenv.mkDerivation {
-   pname = "rtl88x2bu";
--  version = "0-unstable-2026-12-04";
-+  version = "0-unstable-2026-12-31";
-   __structuredAttrs = true;
- 
-   src = fetchFromGitHub {
-     owner = "RinCat";
-     repo = "RTL88x2BU-Linux-Driver";
--    rev = "dbbd779cd59bcb65c2dd8e88182de810d27be1fd";
--    hash = "sha256-J8dOZbwuoR0SEYr0MY7SZhOoqSwD5pFdfuAdoF91ihs=";
-+    rev = "3575fc412fdde42124169e00821f6bc1b1118eab";
-+    hash = "sha256-cYhJd5ocZJvXDi7AxJKaXL+OGfe4o7LW1vtw90B7hvM=";
-   };
- 
-   prePatch = ''
+GitHub: https://github.com/NixOS/nixpkgs/pull/610085
+base-commit: b8697b4fbc2b6ef0a9d02a6911be2b4eea5c4763
