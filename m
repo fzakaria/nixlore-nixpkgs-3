@@ -1,31 +1,54 @@
-From: "tomfitzhenry" <tomfitzhenry@users.noreply.github.com>
+From: "init0-lux" <init0-lux@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] coreboot-rom: init, coreboot-toolchain 26.09 -> 26.12, coreboot-utils use the same source
-Date: Fri, 01 Jan 2027 23:19:50 +0000
-Message-ID: <610183.c8293417717@nixpkgs.nixlore.dev>
-In-Reply-To: <610183@nixpkgs.nixlore.dev>
-References: <610183@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] prefetch-npm-deps: retry interrupted response body reads
+Date: Fri, 01 Jan 2027 23:11:00 +0000
+Message-ID: <610349@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610183#issuecomment-8293417717
-X-GitHub-Login: tomfitzhenry
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610349
+X-GitHub-Login: init0-lux
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20270101231100.x_d22EJnanFXY5CV4nFg4rH3BClHOhNorRTiCbAN_q8@z>
 
-Very glad to see this, and see it as an extension of existing builders like buildUBoot and buildBarebox.
+## Summary
 
-A few things that would be hard to change if/when this is merged:
+Fix interrupted HTTP response body downloads in `prefetch-npm-deps`.
 
-- $out should be a directory, so we can include things like .config and fmap files.
+When a connection resets during `read_to_end`, isahc's transport error is wrapped in a `std::io::Error`. The existing retry logic only checks for direct `isahc::Error` values, causing transient download failures to terminate immediately.
 
-- `coreboot-rom` attrset doesn't seem like it should be public. Perhaps `buildCoreboot` function in pkgs/misc/coreboot/default.nix (like buildUBoot and buildBarebox) is smaller and easier to evolve.
- 
-- Committing to all 3 of config/fullConfig/structuredConfig is hard to walk back once people use it. Perhaps we can start with configFile, which doesn't need a renderer. We can add more later if needed.
+The change checks both direct and wrapped isahc errors using the existing network and timeout classification. Each retry starts with a fresh buffer, so partial response data is discarded. Unrelated I/O errors and permanent HTTP failures remain non-retryable.
 
-For context, a few use cases I have working locally that I intend to use this with:
+Resolves #608320
 
-- Alternative payloads (EDK2, CrabEFI)
-- Real hardware needing 3rdparty blobs, where I use a `files` attribute.
-- Hooks to support things like more flexible fmap builds such as vboot.
+Thanks to @Diffumist for the reproducer.
 
-cc @elliotbarner who is working on UEFI capsules: https://github.com/NixOS/nixpkgs/pull/589753 and so also might be interested in this.
+## Testing
+
+Verified on x86_64-linux using a local HTTP/1.1 server.
+
+| Scenario | Before | After |
+| --- | --- | --- |
+| Connection reset during body read | 1 GET, failure | 2 GETs, success |
+| Clean download | 1 GET, success | 1 GET, success |
+| HTTP 404 | 1 GET, failure | 1 GET, failure |
+
+The recovered download produced the same hash as the clean download.
+
+- [x] `cargo test --locked` — 7 tests passed
+- [x] `nix-build -A prefetch-npm-deps` — passed
+- [x] Tested the locally built and Nix-packaged binaries
+- [x] `rustfmt --check` for the changed file
+- [x] `git diff --check`
+
+The crate-wide formatting check reports pre-existing differences in
+three unchanged files. HTTP/2 behavior was outside the scope of this
+change.
+
+## Automation disclosure
+
+OpenAI Codex (GPT-6) assisted with investigation, regression tests, and verification tooling.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/610349
+base-commit: fe7408fabc6ee5c880fbab28b63a881119d122fc
