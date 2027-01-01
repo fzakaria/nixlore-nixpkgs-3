@@ -1,55 +1,52 @@
 From: "Tom Hunze" <dev@thunze.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/25] gexiv2_0_10: use finalAttrs
-Date: Fri, 01 Jan 2027 18:29:31 +0000
-Message-ID: <610238.patch.ca2affb80248@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/25] glade: use finalAttrs
+Date: Fri, 01 Jan 2027 18:29:32 +0000
+Message-ID: <610238.patch.ea56e992384b@nixpkgs.nixlore.dev>
 In-Reply-To: <610238@nixpkgs.nixlore.dev>
 References: <610238@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610238/commits/ca2affb80248a4039c0a4cb54887228030e126a4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610238/commits/ea56e992384b279ade2a2a8ef9ab99acee529096
 X-GitHub-Login: thunze
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ge/gexiv2_0_10/package.nix | 8 ++++----
+ pkgs/by-name/gl/glade/package.nix | 8 ++++----
  1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/by-name/ge/gexiv2_0_10/package.nix b/pkgs/by-name/ge/gexiv2_0_10/package.nix
-index 23579adef8af..800df1916ad3 100644
---- a/pkgs/by-name/ge/gexiv2_0_10/package.nix
-+++ b/pkgs/by-name/ge/gexiv2_0_10/package.nix
-@@ -17,7 +17,7 @@
-   python3,
+diff --git a/pkgs/by-name/gl/glade/package.nix b/pkgs/by-name/gl/glade/package.nix
+index 68604106d021..2ed1c8ad6b5f 100644
+--- a/pkgs/by-name/gl/glade/package.nix
++++ b/pkgs/by-name/gl/glade/package.nix
+@@ -25,12 +25,12 @@
+   gsettings-desktop-schemas,
  }:
  
 -stdenv.mkDerivation rec {
 +stdenv.mkDerivation (finalAttrs: {
-   pname = "gexiv2";
-   version = "0.14.6";
- 
-@@ -31,7 +31,7 @@ stdenv.mkDerivation rec {
-   ];
+   pname = "glade";
+   version = "3.40.0";
  
    src = fetchurl {
--    url = "mirror://gnome/sources/gexiv2/${lib.versions.majorMinor version}/gexiv2-${version}.tar.xz";
-+    url = "mirror://gnome/sources/gexiv2/${lib.versions.majorMinor finalAttrs.version}/gexiv2-${finalAttrs.version}.tar.xz";
-     sha256 = "YGwoqq57Hz71yOq+Xn3/18WhyGbSW3Zx+4R/4oenK4s=";
+-    url = "mirror://gnome/sources/glade/${lib.versions.majorMinor version}/glade-${version}.tar.xz";
++    url = "mirror://gnome/sources/glade/${lib.versions.majorMinor finalAttrs.version}/glade-${finalAttrs.version}.tar.xz";
+     sha256 = "McmtrqhJlyq5UXtWThmsGZd8qXdYsQntwxZwCPU+PZw=";
    };
  
-@@ -81,7 +81,7 @@ stdenv.mkDerivation rec {
+@@ -74,7 +74,7 @@ stdenv.mkDerivation rec {
+ 
    passthru = {
      updateScript = gnome.updateScript {
-       attrPath = "gexiv2_0_10";
 -      packageName = pname;
-+      packageName = "gexiv2";
-       versionPolicy = "odd-unstable";
-       freeze = true;
++      packageName = "glade";
      };
-@@ -94,4 +94,4 @@ stdenv.mkDerivation rec {
+   };
+ 
+@@ -85,4 +85,4 @@ stdenv.mkDerivation rec {
+     license = lib.licenses.lgpl2;
      platforms = lib.platforms.unix;
-     teams = [ lib.teams.gnome ];
    };
 -}
 +})
