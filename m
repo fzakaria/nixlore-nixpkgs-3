@@ -1,26 +1,16 @@
-From: "NyCodeGHG" <NyCodeGHG@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] sonarr, radarr, prowlarr: let Nix handle updates
-Date: Fri, 01 Jan 2027 15:35:51 +0000
-Message-ID: <604374.rc5117344341@nixpkgs.nixlore.dev>
-In-Reply-To: <604374.patch.efa7430de0e9@nixpkgs.nixlore.dev>
-References: <604374@nixpkgs.nixlore.dev> <604374.patch.efa7430de0e9@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] python3Packages.numpy: 2.5.5 -> 2.6.0
+Date: Fri, 01 Jan 2027 15:36:06 +0000
+Message-ID: <608874.c8284488948@nixpkgs.nixlore.dev>
+In-Reply-To: <608874@nixpkgs.nixlore.dev>
+References: <608874@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604374#discussion_r5117344341
-X-GitHub-Login: NyCodeGHG
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608874#issuecomment-8284488948
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20270101153606.zfuHijcxo7jren0JkQJzuJ3OBqwrRxs1I1MKEqbySu8@z>
 
-> diff --git a/nixos/tests/prowlarr.nix b/nixos/tests/prowlarr.nix
-> @@ -25,6 +25,10 @@
->        wait_for_prowlarr()
->        prowlarr_api("tag", """--json '{"label": "migrated"}'""")
->  
-> +    with subtest("Prowlarr leaves updates to Nix"):
-> +      status = json.loads(prowlarr_api("system/status"))
-> +      assert status["packageUpdateMechanism"] == "external", status
-
-```suggestion
-      t.assertEqual(status["packageUpdateMechanism"], "external")
-```
+Broke librosa, tensorflow and probably others. Please learn who your big consumers are and help out fixing them.
