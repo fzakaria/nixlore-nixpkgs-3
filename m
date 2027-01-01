@@ -1,30 +1,30 @@
 From: "2kybe3" <kybe@kybe.xyz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/36] jellyfinPlugins.fanart: init at 15
-Date: Fri, 01 Jan 2027 03:26:58 +0000
-Message-ID: <610036.patch.17a70b91896c@nixpkgs.nixlore.dev>
+Subject: [PATCH 12/36] jellyfinPlugins.folio: init at 1
+Date: Fri, 01 Jan 2027 03:26:59 +0000
+Message-ID: <610036.patch.db123a99a7d7@nixpkgs.nixlore.dev>
 In-Reply-To: <610036@nixpkgs.nixlore.dev>
 References: <610036@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610036/commits/17a70b91896ce8690cc1dbbd991d6e72e180bb4c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610036/commits/db123a99a7d77bb69331679f16873cb5a42140f7
 X-GitHub-Login: kybe236
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../je/jellyfin/plugins/fanart/deps.json      | 237 ++++++++++++++++++
- .../je/jellyfin/plugins/fanart/package.nix    |  27 ++
- 2 files changed, 264 insertions(+)
- create mode 100644 pkgs/by-name/je/jellyfin/plugins/fanart/deps.json
- create mode 100644 pkgs/by-name/je/jellyfin/plugins/fanart/package.nix
+ .../je/jellyfin/plugins/folio/deps.json       | 177 ++++++++++++++++++
+ .../je/jellyfin/plugins/folio/package.nix     |  27 +++
+ 2 files changed, 204 insertions(+)
+ create mode 100644 pkgs/by-name/je/jellyfin/plugins/folio/deps.json
+ create mode 100644 pkgs/by-name/je/jellyfin/plugins/folio/package.nix
 
-diff --git a/pkgs/by-name/je/jellyfin/plugins/fanart/deps.json b/pkgs/by-name/je/jellyfin/plugins/fanart/deps.json
+diff --git a/pkgs/by-name/je/jellyfin/plugins/folio/deps.json b/pkgs/by-name/je/jellyfin/plugins/folio/deps.json
 new file mode 100644
-index 000000000000..e99f8f5dae58
+index 000000000000..d202cf2772c8
 --- /dev/null
-+++ b/pkgs/by-name/je/jellyfin/plugins/fanart/deps.json
-@@ -0,0 +1,237 @@
++++ b/pkgs/by-name/je/jellyfin/plugins/folio/deps.json
+@@ -0,0 +1,177 @@
 +[
 +  {
 +    "pname": "Diacritics",
@@ -123,18 +123,8 @@ index 000000000000..e99f8f5dae58
 +  },
 +  {
 +    "pname": "Microsoft.Extensions.Configuration",
-+    "version": "10.0.0",
-+    "hash": "sha256-MsLskVPpkCvov5+DWIaALCt1qfRRX4u228eHxvpE0dg="
-+  },
-+  {
-+    "pname": "Microsoft.Extensions.Configuration",
 +    "version": "10.0.14",
 +    "hash": "sha256-sMoVuQeKRc/12LSIz9HHVzXMQCDRPDDbeXM+QkJu9a0="
-+  },
-+  {
-+    "pname": "Microsoft.Extensions.Configuration.Abstractions",
-+    "version": "10.0.0",
-+    "hash": "sha256-GcgrnTAieCV7AVT13zyOjfwwL86e99iiO/MiMOxPGG0="
 +  },
 +  {
 +    "pname": "Microsoft.Extensions.Configuration.Abstractions",
@@ -143,18 +133,8 @@ index 000000000000..e99f8f5dae58
 +  },
 +  {
 +    "pname": "Microsoft.Extensions.Configuration.Binder",
-+    "version": "10.0.0",
-+    "hash": "sha256-YSiWoA3VQR22k6+bSEAUqeG7UDzZlJfHWDTubUO5V8U="
-+  },
-+  {
-+    "pname": "Microsoft.Extensions.Configuration.Binder",
 +    "version": "10.0.14",
 +    "hash": "sha256-1uCl0r+ku7c/ZPcx7sl44kP4CSc6D9TxUNzu07e0Ma8="
-+  },
-+  {
-+    "pname": "Microsoft.Extensions.DependencyInjection",
-+    "version": "10.0.0",
-+    "hash": "sha256-LYm9hVlo/R9c2aAKHsDYJ5vY9U0+3Jvclme3ou3BtvQ="
 +  },
 +  {
 +    "pname": "Microsoft.Extensions.DependencyInjection",
@@ -163,33 +143,8 @@ index 000000000000..e99f8f5dae58
 +  },
 +  {
 +    "pname": "Microsoft.Extensions.DependencyInjection.Abstractions",
-+    "version": "10.0.0",
-+    "hash": "sha256-9iodXP39YqgxomnOPOxd/mzbG0JfOSXzFoNU3omT2Ps="
-+  },
-+  {
-+    "pname": "Microsoft.Extensions.DependencyInjection.Abstractions",
 +    "version": "10.0.14",
 +    "hash": "sha256-eaweSAmGYrBSKR5eCCnTf476Zae1RCfsEFQWmVlcrd8="
-+  },
-+  {
-+    "pname": "Microsoft.Extensions.Diagnostics",
-+    "version": "10.0.0",
-+    "hash": "sha256-o7QkCisEcFIh227qBUfWFci2ns4cgEpLqpX7YvHGToQ="
-+  },
-+  {
-+    "pname": "Microsoft.Extensions.Diagnostics.Abstractions",
-+    "version": "10.0.0",
-+    "hash": "sha256-cix7QxQ/g3sj6reXu3jn0cRv2RijzceaLLkchEGTt5E="
-+  },
-+  {
-+    "pname": "Microsoft.Extensions.Http",
-+    "version": "10.0.0",
-+    "hash": "sha256-gnsO9erEi7xLS3QwYukcrzPDpcUgRkNFnGzPARHVjrs="
-+  },
-+  {
-+    "pname": "Microsoft.Extensions.Logging",
-+    "version": "10.0.0",
-+    "hash": "sha256-P+zPAadLL63k/GqK34/qChqQjY9aIRxZfxlB9lqsSrs="
 +  },
 +  {
 +    "pname": "Microsoft.Extensions.Logging",
@@ -198,33 +153,13 @@ index 000000000000..e99f8f5dae58
 +  },
 +  {
 +    "pname": "Microsoft.Extensions.Logging.Abstractions",
-+    "version": "10.0.0",
-+    "hash": "sha256-BnhgGZc01HwTSxogavq7Ueq4V7iMA3wPnbfRwQ4RhGk="
-+  },
-+  {
-+    "pname": "Microsoft.Extensions.Logging.Abstractions",
 +    "version": "10.0.14",
 +    "hash": "sha256-pKLCc8ewhBGk6tCwvMXhrDwDEsobttL41pxWSNALF+A="
 +  },
 +  {
 +    "pname": "Microsoft.Extensions.Options",
-+    "version": "10.0.0",
-+    "hash": "sha256-j5MOqZSKeUtxxzmZjzZMGy0vELHdvPraqwTQQQNVsYA="
-+  },
-+  {
-+    "pname": "Microsoft.Extensions.Options",
 +    "version": "10.0.14",
 +    "hash": "sha256-KpSvWLe9KPlz2mOI4KQoHWjUbvwZLy7ptm4pV2GY6Cs="
-+  },
-+  {
-+    "pname": "Microsoft.Extensions.Options.ConfigurationExtensions",
-+    "version": "10.0.0",
-+    "hash": "sha256-XGAs5DxMvWnmjX8dqRwKY0vsuS40SHvsfJqB1rO4L7k="
-+  },
-+  {
-+    "pname": "Microsoft.Extensions.Primitives",
-+    "version": "10.0.0",
-+    "hash": "sha256-Dup08KcptLjlnpN5t5//+p4n8FUTgRAq4n/w1s6us+I="
 +  },
 +  {
 +    "pname": "Microsoft.Extensions.Primitives",
@@ -252,6 +187,11 @@ index 000000000000..e99f8f5dae58
 +    "hash": "sha256-NG0osFNhuVIHDUOd3ZUpygSd0foH3C2QwECURL9nA00="
 +  },
 +  {
++    "pname": "SmartAnalyzers.MultithreadingAnalyzer",
++    "version": "1.1.31",
++    "hash": "sha256-UOhn4T8f5cql/ix8IHecvP6sHUkw2PmnmEfV0jPRZeI="
++  },
++  {
 +    "pname": "StyleCop.Analyzers",
 +    "version": "1.2.0-beta.556",
 +    "hash": "sha256-97YYQcr5vZxTvi36608eUkA1wb6xllZQ7UcXbjrYIfU="
@@ -262,11 +202,11 @@ index 000000000000..e99f8f5dae58
 +    "hash": "sha256-aVop7a9r+X2RsZETgngBm3qQPEIiPBWgHzicGSTEymc="
 +  }
 +]
-diff --git a/pkgs/by-name/je/jellyfin/plugins/fanart/package.nix b/pkgs/by-name/je/jellyfin/plugins/fanart/package.nix
+diff --git a/pkgs/by-name/je/jellyfin/plugins/folio/package.nix b/pkgs/by-name/je/jellyfin/plugins/folio/package.nix
 new file mode 100644
-index 000000000000..e8c53ff55d4c
+index 000000000000..b6bcee55c1f1
 --- /dev/null
-+++ b/pkgs/by-name/je/jellyfin/plugins/fanart/package.nix
++++ b/pkgs/by-name/je/jellyfin/plugins/folio/package.nix
 @@ -0,0 +1,27 @@
 +{
 +  fetchFromGitHub,
@@ -274,24 +214,24 @@ index 000000000000..e8c53ff55d4c
 +  mkPlugin,
 +}:
 +mkPlugin (finalAttrs: {
-+  pname = "jellyfin-plugin-fanart";
-+  version = "15";
++  pname = "jellyfin-plugin-folio";
++  version = "1";
 +
 +  src = fetchFromGitHub {
 +    owner = "jellyfin";
-+    repo = "jellyfin-plugin-fanart";
++    repo = "jellyfin-plugin-folio";
 +    tag = "v${finalAttrs.version}";
-+    hash = "sha256-i0whRANN3ntE/wXWiYdZxdUAxqeYcIrVxXdMlVnlLuI=";
++    hash = "sha256-LpqsdzYEe7H0BvnLyjhYAWleh0XsJZx9Ay2IUaDiLDQ=";
 +  };
 +
-+  projectFile = "Jellyfin.Plugin.Fanart/Jellyfin.Plugin.Fanart.csproj";
++  projectFile = "Jellyfin.Plugin.Folio/Jellyfin.Plugin.Folio.csproj";
 +  nugetDeps = ./deps.json;
 +
 +  meta = {
-+    description = "Scrape poster images for movies, shows, and artists in your library";
-+    homepage = "https://github.com/jellyfin/jellyfin-plugin-fanart";
-+    changelog = "https://github.com/jellyfin/jellyfin-plugin-fanart/releases/tag/${finalAttrs.src.tag}";
-+    license = lib.licenses.mit;
++    description = "Organizes book series into collections";
++    homepage = "https://github.com/jellyfin/jellyfin-plugin-folio";
++    changelog = "https://github.com/jellyfin/jellyfin-plugin-folio/releases/tag/${finalAttrs.src.tag}";
++    license = lib.licenses.gpl3Only;
 +    maintainers = [ lib.maintainers.kybe236 ];
 +  };
 +})
