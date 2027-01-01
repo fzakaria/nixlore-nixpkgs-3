@@ -1,28 +1,15 @@
-From: "Moraxyc" <Moraxyc@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/openlist: init
-Date: Tue, 01 Dec 2026 12:58:41 +0000
-Message-ID: <543514.rc4754439228@nixpkgs.nixlore.dev>
-In-Reply-To: <543514.patch.70c0c4de9152@nixpkgs.nixlore.dev>
-References: <543514@nixpkgs.nixlore.dev> <543514.patch.70c0c4de9152@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.internetarchive: 5.11.1 -> 5.13.0
+Date: Fri, 01 Jan 2027 04:51:55 +0000
+Message-ID: <609991.merged.1798779115@nixpkgs.nixlore.dev>
+In-Reply-To: <609991@nixpkgs.nixlore.dev>
+References: <609991@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543514#discussion_r4754439228
-X-GitHub-Login: Moraxyc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609991
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261201125841.TK8JaSpYxym6YIgGeT1_aEeaeetXAe7N543-JaNo4kE@z>
 
-> diff --git a/nixos/modules/services/web-apps/openlist.nix b/nixos/modules/services/web-apps/openlist.nix
-> @@ -0,0 +1,343 @@
-> [...]
-> +            ++ cfg.extraFlags
-> +          );
-> +
-> +          Restart = "on-failure";
-> +          RestartSec = "10s";
-> +
-> +          StateDirectory = lib.optional (cfg.stateDir == "/var/lib/openlist") "openlist";
-> +          StateDirectoryMode = "0700";
-
-nit: `StateDirectory = "openlist"` already makes `/var/lib/openlist` writable, so `StateDirectoryMode` can be gated on `isDefaultStateDir` (`cfg.stateDir == "/var/lib/openlist"`) and `ReadWritePaths` on line 309 can be gated on `!isDefaultStateDir` (`lib.mkIf (!isDefaultStateDir) [ cfg.stateDir ]`).
+Merged into master as e10111319b16c5b5fb72a5d9e804e66da063dd61.
