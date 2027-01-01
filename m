@@ -1,60 +1,72 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] python3Packages.jiter: 0.18.0 -> 0.21.0
-Date: Fri, 01 Jan 2027 15:58:44 +0000
-Message-ID: <610201.patch.cd840994e819@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] python3Packages.lookyloo-models: 0.5.1 -> 0.5.6
+Date: Fri, 01 Jan 2027 15:58:45 +0000
+Message-ID: <610201.patch.023217c725b1@nixpkgs.nixlore.dev>
 In-Reply-To: <610201@nixpkgs.nixlore.dev>
 References: <610201@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610201/commits/cd840994e8198746c3d02a26af28e328f9c7ee9a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610201/commits/023217c725b13c3f64497bd90a183d21b1d41f57
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/pydantic/jiter/releases/tag/v0.21.0
+Changelog: https://github.com/Lookyloo/lookyloo-models/releases/tag/vv0.5.6
 ---
- pkgs/development/python-modules/jiter/default.nix | 15 +++++++--------
- 1 file changed, 7 insertions(+), 8 deletions(-)
+ .../python-modules/lookyloo-models/default.nix     | 14 ++++++++------
+ 1 file changed, 8 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/development/python-modules/jiter/default.nix b/pkgs/development/python-modules/jiter/default.nix
-index 72c3f301ba3a..456407d0ffb8 100644
---- a/pkgs/development/python-modules/jiter/default.nix
-+++ b/pkgs/development/python-modules/jiter/default.nix
-@@ -11,21 +11,20 @@
+diff --git a/pkgs/development/python-modules/lookyloo-models/default.nix b/pkgs/development/python-modules/lookyloo-models/default.nix
+index d3d733065bdb..3300dc3d8d3a 100644
+--- a/pkgs/development/python-modules/lookyloo-models/default.nix
++++ b/pkgs/development/python-modules/lookyloo-models/default.nix
+@@ -1,25 +1,26 @@
+ {
+   lib,
+   buildPythonPackage,
+-  fetchFromGitHub,
+-  uv-build,
+   dateparser,
++  fetchFromGitHub,
++  jiter,
+   orjson,
+-  pydantic,
+   pydantic-extra-types,
++  pydantic,
+   ua-parser,
++  uv-build,
+ }:
  
  buildPythonPackage (finalAttrs: {
-   pname = "jiter";
--  version = "0.18.0";
-+  version = "0.21.0";
+   pname = "lookyloo-models";
+-  version = "0.5.1";
++  version = "0.5.6";
    pyproject = true;
  
    src = fetchFromGitHub {
-     owner = "pydantic";
-     repo = "jiter";
+     owner = "Lookyloo";
+     repo = "lookyloo-models";
      tag = "v${finalAttrs.version}";
--    hash = "sha256-FhDiGOVgEQ/Y9emj1xWVHIHC5Ueqkh9FcQD/Pv89z/M=";
-+    hash = "sha256-Lm3X43NLaPn6yCEUg9UDxCyNyNUdpGVZipiHIKcHDPs=";
+-    hash = "sha256-IIQSkLYTGxT5nIGHzN+O121UFmlQBIkEGnLnKWoAY/k=";
++    hash = "sha256-gTyRIfCHyGzGaZAHd04/KpB2SbbxA5fwO6TwKSoiA0Q=";
    };
  
--  postPatch = ''
--    cp ${finalAttrs.cargoDeps.lockFile} Cargo.lock
--  '';
--
--  cargoDeps = rustPlatform.importCargoLock { lockFile = ./Cargo.lock; };
-+  cargoDeps = rustPlatform.fetchCargoVendor {
-+    inherit (finalAttrs) pname version src;
-+    hash = "sha256-bGQXQRkeTbf/RMbXNoqOp0IL/iLAah/CPHiOwXjA8QM=";
-+  };
+   postPatch = ''
+@@ -36,6 +37,7 @@ buildPythonPackage (finalAttrs: {
  
-   buildAndTestSubdir = "crates/jiter-python";
- 
-@@ -47,7 +46,7 @@ buildPythonPackage (finalAttrs: {
+   dependencies = [
+     dateparser
++    jiter
+     orjson
+     pydantic
+     pydantic-extra-types
+@@ -50,7 +52,7 @@ buildPythonPackage (finalAttrs: {
    meta = {
-     description = "Fast iterable JSON parser";
-     homepage = "https://github.com/pydantic/jiter/";
--    changelog = "https://github.com/pydantic/jiter/releases/tag/v${finalAttrs.version}";
-+    changelog = "https://github.com/pydantic/jiter/releases/tag/${finalAttrs.src.tag}";
-     license = lib.licenses.mit;
-     maintainers = with lib.maintainers; [
-       natsukium
+     description = "Set of models representing data passed around across the toolchain";
+     homepage = "https://github.com/Lookyloo/lookyloo-models";
+-    changelog = "https://github.com/Lookyloo/lookyloo-models/releases/tag/v${finalAttrs.src.tag}";
++    changelog = "https://github.com/Lookyloo/lookyloo-models/releases/tag/${finalAttrs.src.tag}";
+     license = lib.licenses.bsd3;
+     maintainers = with lib.maintainers; [ fab ];
+   };
