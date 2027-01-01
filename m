@@ -1,15 +1,27 @@
-From: "Malix-Labs" <Malix-Labs@users.noreply.github.com>
+From: "starsep" <starsep@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mcp-nixos: 3.0.2 -> 3.2.4
-Date: Fri, 01 Jan 2027 22:57:59 +0000
-Message-ID: <602602.closed.1798844279@nixpkgs.nixlore.dev>
-In-Reply-To: <602602@nixpkgs.nixlore.dev>
-References: <602602@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] lazygit: add shell completions
+Date: Fri, 01 Jan 2027 22:58:16 +0000
+Message-ID: <610329.c8293021230@nixpkgs.nixlore.dev>
+In-Reply-To: <610329@nixpkgs.nixlore.dev>
+References: <610329@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602602
-X-GitHub-Login: Malix-Labs
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610329#issuecomment-8293021230
+X-GitHub-Login: starsep
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 610329`
+Commit: `c0c33da21291791054327b8e633e9ea86680cffc`
+
+---
+### `x86_64-linux`
+
+  ✅ 1 package built:
+
+- lazygit
