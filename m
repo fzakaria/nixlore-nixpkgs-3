@@ -1,27 +1,27 @@
 From: "NyCodeGHG" <NyCodeGHG@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] sonarr, radarr, prowlarr: let Nix handle updates
-Date: Fri, 01 Jan 2027 15:36:16 +0000
-Message-ID: <604374.rc5117346153@nixpkgs.nixlore.dev>
-In-Reply-To: <604374.patch.d73a30282407@nixpkgs.nixlore.dev>
-References: <604374@nixpkgs.nixlore.dev> <604374.patch.d73a30282407@nixpkgs.nixlore.dev>
+Date: Fri, 01 Jan 2027 15:36:49 +0000
+Message-ID: <604374.rc5117348298@nixpkgs.nixlore.dev>
+In-Reply-To: <604374.patch.c6ca487ed72f@nixpkgs.nixlore.dev>
+References: <604374@nixpkgs.nixlore.dev> <604374.patch.c6ca487ed72f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604374#discussion_r5117346153
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604374#discussion_r5117348298
 X-GitHub-Login: NyCodeGHG
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/tests/radarr.nix b/nixos/tests/radarr.nix
+> diff --git a/nixos/tests/sonarr.nix b/nixos/tests/sonarr.nix
 > @@ -7,12 +7,23 @@
 > [...]
 > +
-> +      machine.wait_for_unit("radarr.service")
-> +      machine.wait_for_open_port(7878)
-> +      machine.succeed("curl --fail http://localhost:7878/")
+> +      machine.wait_for_unit("sonarr.service")
+> +      machine.wait_for_open_port(8989)
+> +      machine.succeed("curl --fail http://localhost:8989/")
 > +
-> +      with subtest("Radarr leaves updates to Nix"):
-> +        status = json.loads(machine.succeed("curl --fail --header 'X-Api-Key: ${nodes.machine.services.radarr.settings.auth.apikey}' http://localhost:7878/api/v3/system/status"))
+> +      with subtest("Sonarr leaves updates to Nix"):
+> +        status = json.loads(machine.succeed("curl --fail --header 'X-Api-Key: ${nodes.machine.services.sonarr.settings.auth.apikey}' http://localhost:8989/api/v3/system/status"))
 > +        assert status["packageUpdateMechanism"] == "external", status
 
 ```suggestion
