@@ -1,38 +1,30 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] yquake2: 8.80 -> 8.81
-Date: Fri, 01 Jan 2027 09:38:14 +0000
-Message-ID: <610091.patch.10a108e7f8a5@nixpkgs.nixlore.dev>
-In-Reply-To: <610091@nixpkgs.nixlore.dev>
-References: <610091@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] swpui: 0.11.0 -> 0.12.0
+Date: Fri, 01 Jan 2027 09:39:42 +0000
+Message-ID: <609964.c8278142250@nixpkgs.nixlore.dev>
+In-Reply-To: <609964@nixpkgs.nixlore.dev>
+References: <609964@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610091/commits/10a108e7f8a505c673977b370174765364118fac
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609964#issuecomment-8278142250
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/yq/yquake2/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+@beeb wants to merge this PR.
 
-diff --git a/pkgs/by-name/yq/yquake2/package.nix b/pkgs/by-name/yq/yquake2/package.nix
-index bbf28e4043fd..7bee21495b3d 100644
---- a/pkgs/by-name/yq/yquake2/package.nix
-+++ b/pkgs/by-name/yq/yquake2/package.nix
-@@ -14,13 +14,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "yquake2";
--  version = "8.80";
-+  version = "8.81";
- 
-   src = fetchFromGitHub {
-     owner = "yquake2";
-     repo = "yquake2";
-     rev = "QUAKE2_${builtins.replaceStrings [ "." ] [ "_" ] version}";
--    sha256 = "sha256-/00P7Y0PiOMOuH4XNJuBhtfwCvrWlWrflbn/EPxXKHs=";
-+    sha256 = "sha256-oY6pO8K+USEAXVOF2faQxs7ux3vwv/lH1+2N6i0CEQw=";
-   };
- 
-   postPatch = ''
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
+  - :white_check_mark: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: beeb is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
+- :white_check_mark: beeb is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
