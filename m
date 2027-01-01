@@ -1,27 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "isabelroses" <isabelroses@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gcp-scanner: add pyprojectVersionPatchHook
-Date: Fri, 01 Jan 2027 13:34:32 +0000
-Message-ID: <610150.c8282149358@nixpkgs.nixlore.dev>
-In-Reply-To: <610150@nixpkgs.nixlore.dev>
-References: <610150@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/snips-sh: don't delete the data directory on boot
+Date: Fri, 01 Jan 2027 13:34:41 +0000
+Message-ID: <609059.merged.1798810481@nixpkgs.nixlore.dev>
+In-Reply-To: <609059@nixpkgs.nixlore.dev>
+References: <609059@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610150#issuecomment-8282149358
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609059
+X-GitHub-Login: isabelroses
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 610150`
-Commit: `97828da41f67c6b1289762f5398fdc9a90eed46a`
-
----
-### `x86_64-linux`
-
-  ✅ 1 package built:
-
-- gcp-scanner
+Merged into master as 02dd555ac5e39a94886a2fd5dbcf920bf2638740.
