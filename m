@@ -1,28 +1,27 @@
-From: "ap-1" <ap-1@users.noreply.github.com>
+From: "toastal" <toastal@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nix-prefetch-torrent: init; nix-prefetch-script: add nix-prefetch-torrent
-Date: Thu, 31 Dec 2026 21:13:27 +0000
-Message-ID: <601444.rc5112785101@nixpkgs.nixlore.dev>
-In-Reply-To: <601444.patch.586ba266aad4@nixpkgs.nixlore.dev>
-References: <601444@nixpkgs.nixlore.dev> <601444.patch.586ba266aad4@nixpkgs.nixlore.dev>
+Date: Fri, 01 Jan 2027 04:00:11 +0000
+Message-ID: <601444.rc5114561226@nixpkgs.nixlore.dev>
+In-Reply-To: <601444.rc5112705993@nixpkgs.nixlore.dev>
+References: <601444@nixpkgs.nixlore.dev> <601444.rc5112705993@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601444#discussion_r5112785101
-X-GitHub-Login: ap-1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601444#discussion_r5114561226
+X-GitHub-Login: toastal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261231211327.ChUz86POnAoUtwQUv3gw173GXyVtLuVu-2u3becQNjA@z>
 
 > diff --git a/pkgs/build-support/fetchtorrent/nix-prefetch-torrent b/pkgs/build-support/fetchtorrent/nix-prefetch-torrent
 > @@ -0,0 +1,279 @@
 > [...]
-> +				echo "Error: config file must be valid JSON @ “$config_file”" >&2
-> +				exit 1
-> +			fi
+> +		# Choose a random port & assert it’s free
+> +		# WARNING: technically could port could be taken in a race with something
+> +		# else, but let’s be practical
+> +		port="$(shuf -n 1 -i 49152-65535)"
+> +		if ! ss -H -lntu | awk '{print $5}' | grep -qE "[:.]$port$"; then
+> +			break
 > +		fi
-> +	fi
-> +
-> +	tmp_home=$(realpath "$(mktemp -d --tmpdir nix-prefetch-torrent-XXXXXXXX)")
-> +	tmp_torrent=$(realpath "$(mktemp -d --tmpdir nix-prefetch-torrent-out-XXXXXXXX)")
+> +	done
 
-I think we should use `--name` (`$tmp/$name`) here so that the lookup on line 113 can find it after it's added to the store on line 249? Right now it seems like earlier downloads are never found because the store path is getting the temp dir's random name
+This does match what the FOD is doing, but it still seems a bit brittle to spin the roulette on ports
