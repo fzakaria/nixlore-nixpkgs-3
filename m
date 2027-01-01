@@ -1,23 +1,17 @@
-From: "kaayzouee" <kaayzouee@users.noreply.github.com>
+From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ghidra-extensions.ghidra-firmware-utils: fix build with Ghidra 12.2
-Date: Fri, 01 Jan 2027 14:41:06 +0000
-Message-ID: <610173@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] libretro.vitaquake3: init at 0-unstable-2026-12-31
+Date: Fri, 01 Jan 2027 14:44:27 +0000
+Message-ID: <610175@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610173
-X-GitHub-Login: kaayzouee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610175
+X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20270101144106.ARMyt4lnYXGeXDHWN36NtSE5FL-ccXljNYgdOCc92t0@z>
+Message-ID: <20270101144427.QRbiFLYIhbtNMIjb2SYxDTxDl1ZhfUr20T9_CITCPyw@z>
 
-Replace deprecated TaskMonitor.checkCanceled() calls with checkCancelled() in CBFSFileSystem and UEFIFirmwareVolumeHeader.
-
-Ghidra 12.2 uses the updated method name and the old calls prevent the extension from compiling against the new API.
-
-Upstream PR (unmerged since Oct 30): https://github.com/al3xtjames/ghidra-firmware-utils/pull/45. Remove this patch once it is merged.
-
-Related: #609851
+init [libretro.vitaquake3](https://github.com/libretro/vitaquake3), Port of vitaQuakeIII to libretro
 
 ## Things done
 
@@ -25,8 +19,8 @@ Related: #609851
 - [x] Follows the [automation/AI policy].
 - Built on platform:
   - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
+  - [x] aarch64-linux
+  - [x] aarch64-darwin
 - Tested, as applicable:
   - [x] Basic functionality of all binary files, usually in `./result/bin/`.
   - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
@@ -54,5 +48,5 @@ Related: #609851
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/610173
-base-commit: 109c549d9c61d1759c53b6e034434b98a319e377
+GitHub: https://github.com/NixOS/nixpkgs/pull/610175
+base-commit: d90ee5d258c0f1a6ad3182f3e2285a94d782f058
