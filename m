@@ -1,24 +1,16 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport staging-nixos-26.11] dhcpcd: enable upstream tests
-Date: Fri, 01 Jan 2027 00:37:28 +0000
-Message-ID: <609998@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dhcpcd: enable upstream tests
+Date: Fri, 01 Jan 2027 00:37:29 +0000
+Message-ID: <595911.c8269218895@nixpkgs.nixlore.dev>
+In-Reply-To: <595911@nixpkgs.nixlore.dev>
+References: <595911@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609998
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595911#issuecomment-8269218895
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `staging-nixos-26.11`, triggered by a label in #595911.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/609998
-base-commit: 19b19db4c024f93c0cc229555b72eb486865b0ba
+Successfully created backport PR for `staging-nixos-26.11`:
+- #609998
