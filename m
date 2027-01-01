@@ -1,30 +1,30 @@
 From: "2kybe3" <kybe@kybe.xyz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/36] jellyfinPlugins.anisearch: init at 0-unstable-2026-09-08
-Date: Fri, 01 Jan 2027 03:26:51 +0000
-Message-ID: <610036.patch.83d09d80f8fe@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/36] jellyfinPlugins.artwork: init at 3
+Date: Fri, 01 Jan 2027 03:26:52 +0000
+Message-ID: <610036.patch.702afa0843e6@nixpkgs.nixlore.dev>
 In-Reply-To: <610036@nixpkgs.nixlore.dev>
 References: <610036@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610036/commits/83d09d80f8fe157ffa2d8b70a81ca09a25512506
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610036/commits/702afa0843e69977d67e8cf3b30a0a308d967a8d
 X-GitHub-Login: kybe236
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../je/jellyfin/plugins/anisearch/deps.json   | 222 ++++++++++++++++++
- .../je/jellyfin/plugins/anisearch/package.nix |  28 +++
- 2 files changed, 250 insertions(+)
- create mode 100644 pkgs/by-name/je/jellyfin/plugins/anisearch/deps.json
- create mode 100644 pkgs/by-name/je/jellyfin/plugins/anisearch/package.nix
+ .../je/jellyfin/plugins/artwork/deps.json     | 237 ++++++++++++++++++
+ .../je/jellyfin/plugins/artwork/package.nix   |  27 ++
+ 2 files changed, 264 insertions(+)
+ create mode 100644 pkgs/by-name/je/jellyfin/plugins/artwork/deps.json
+ create mode 100644 pkgs/by-name/je/jellyfin/plugins/artwork/package.nix
 
-diff --git a/pkgs/by-name/je/jellyfin/plugins/anisearch/deps.json b/pkgs/by-name/je/jellyfin/plugins/anisearch/deps.json
+diff --git a/pkgs/by-name/je/jellyfin/plugins/artwork/deps.json b/pkgs/by-name/je/jellyfin/plugins/artwork/deps.json
 new file mode 100644
-index 000000000000..700adbb3a5f2
+index 000000000000..cd405598a914
 --- /dev/null
-+++ b/pkgs/by-name/je/jellyfin/plugins/anisearch/deps.json
-@@ -0,0 +1,222 @@
++++ b/pkgs/by-name/je/jellyfin/plugins/artwork/deps.json
+@@ -0,0 +1,237 @@
 +[
 +  {
 +    "pname": "Diacritics",
@@ -245,39 +245,53 @@ index 000000000000..700adbb3a5f2
 +    "pname": "Polly.Core",
 +    "version": "8.7.0",
 +    "hash": "sha256-1AT4Xym9hn2Awgul9WErwXk2bBPN58P9XfRExrIPItg="
++  },
++  {
++    "pname": "SerilogAnalyzer",
++    "version": "0.15.0",
++    "hash": "sha256-NG0osFNhuVIHDUOd3ZUpygSd0foH3C2QwECURL9nA00="
++  },
++  {
++    "pname": "SmartAnalyzers.MultithreadingAnalyzer",
++    "version": "1.1.31",
++    "hash": "sha256-UOhn4T8f5cql/ix8IHecvP6sHUkw2PmnmEfV0jPRZeI="
++  },
++  {
++    "pname": "StyleCop.Analyzers",
++    "version": "1.1.118",
++    "hash": "sha256-CjC1f5z0sP15F6FeXqIDOtZLHqgjmQTzpsIrRkxXREI="
 +  }
 +]
-diff --git a/pkgs/by-name/je/jellyfin/plugins/anisearch/package.nix b/pkgs/by-name/je/jellyfin/plugins/anisearch/package.nix
+diff --git a/pkgs/by-name/je/jellyfin/plugins/artwork/package.nix b/pkgs/by-name/je/jellyfin/plugins/artwork/package.nix
 new file mode 100644
-index 000000000000..b1ad23be4da1
+index 000000000000..67a4fdd5af62
 --- /dev/null
-+++ b/pkgs/by-name/je/jellyfin/plugins/anisearch/package.nix
-@@ -0,0 +1,28 @@
++++ b/pkgs/by-name/je/jellyfin/plugins/artwork/package.nix
+@@ -0,0 +1,27 @@
 +{
 +  fetchFromGitHub,
 +  lib,
 +  mkPlugin,
 +}:
 +mkPlugin (finalAttrs: {
-+  pname = "jellyfin-plugin-anisearch";
-+  version = "0-unstable-2026-09-08";
++  pname = "jellyfin-plugin-artwork";
++  version = "3";
 +
 +  src = fetchFromGitHub {
 +    owner = "jellyfin";
-+    repo = "jellyfin-plugin-anisearch";
-+    # Revision pinned by jellyfin-meta-plugins to avoid a Nix evaluation warning.
-+    rev = "ed36483a00d17fd4ba1d09bc427ece4d0c17395a";
-+    hash = "sha256-koYPZ30M1KVXqhhNYwktzklp1bjSL4zdyC06Y/BDrEw=";
++    repo = "jellyfin-plugin-artwork";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-0fz6YT3F434NcaL3f6JSWZ7XrAvchFDVXELrJi47VKI=";
 +  };
 +
-+  projectFile = "Jellyfin.Plugin.AniSearch/Jellyfin.Plugin.AniSearch.csproj";
++  projectFile = "Jellyfin.Plugin.Artwork/Jellyfin.Plugin.Artwork.csproj";
 +  nugetDeps = ./deps.json;
 +
 +  meta = {
-+    description = "AniSearch metadata provider";
-+    homepage = "https://github.com/jellyfin/jellyfin-plugin-anisearch";
-+    changelog = "https://github.com/jellyfin/jellyfin-plugin-anisearch/commit/${finalAttrs.src.rev}";
-+    license = lib.licenses.gpl2Only;
++    description = "Downloads artwork for various media types";
++    homepage = "https://github.com/jellyfin/jellyfin-plugin-artwork";
++    changelog = "https://github.com/jellyfin/jellyfin-plugin-artwork/releases/tag/${finalAttrs.src.tag}";
++    license = lib.licenses.gpl3Only;
 +    maintainers = [ lib.maintainers.kybe236 ];
 +  };
 +})
