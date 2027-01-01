@@ -1,15 +1,15 @@
-From: "iedame" <iedame@users.noreply.github.com>
+From: "keenanweaver" <keenanweaver@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libretro.mojozork: init at 0-unstable-2026-09-14
-Date: Fri, 01 Jan 2027 12:54:28 +0000
-Message-ID: <610137.c8281443758@nixpkgs.nixlore.dev>
-In-Reply-To: <610137@nixpkgs.nixlore.dev>
-References: <610137@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rocksndiamonds: 4.4.2.4 -> 4.4.3.0
+Date: Fri, 01 Jan 2027 12:56:01 +0000
+Message-ID: <606227.merged.1798808161@nixpkgs.nixlore.dev>
+In-Reply-To: <606227@nixpkgs.nixlore.dev>
+References: <606227@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610137#issuecomment-8281443758
-X-GitHub-Login: iedame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606227
+X-GitHub-Login: keenanweaver
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/user-attachments/assets/e885cf9f-5fe2-487b-a154-7b0d46edcb85
+Merged into master as 00b08ad0f2ad564c14e1cc8ff756fda67046c73f.
