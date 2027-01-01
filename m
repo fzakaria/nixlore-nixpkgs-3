@@ -1,15 +1,27 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "debtquity" <debtquity@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] memray: 1.20.0 -> 1.21.1
-Date: Sat, 12 Dec 2026 11:42:29 +0000
-Message-ID: <601275.patch.0e740417fa90@nixpkgs.nixlore.dev>
-In-Reply-To: <601275@nixpkgs.nixlore.dev>
-References: <601275@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] calibre-bin: init at 9.22.0; calibre: update meta attrs
+Date: Fri, 01 Jan 2027 21:27:20 +0000
+Message-ID: <599133.c8291332578@nixpkgs.nixlore.dev>
+In-Reply-To: <599133@nixpkgs.nixlore.dev>
+References: <599133@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601275/commits/0e740417fa90c0edbb52f2bda1cdbe2996b767dd
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599133#issuecomment-8291332578
+X-GitHub-Login: debtquity
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 0e740417fa90c0edbb52f2bda1cdbe2996b767dd is not available, so this message has no patch.]
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 599133`
+Commit: `4894af2fd124aa281b78bb31e71f8545fa802ed5`
+
+---
+### `aarch64-darwin`
+
+  ✅ 1 package built:
+
+- calibre-bin
