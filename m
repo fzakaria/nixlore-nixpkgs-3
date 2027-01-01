@@ -1,30 +1,30 @@
 From: "2kybe3" <kybe@kybe.xyz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 18/36] jellyfinPlugins.ldapauth: init at 24
-Date: Fri, 01 Jan 2027 03:27:05 +0000
-Message-ID: <610036.patch.73f111838773@nixpkgs.nixlore.dev>
+Subject: [PATCH 19/36] jellyfinPlugins.lrclib: init at 5
+Date: Fri, 01 Jan 2027 03:27:06 +0000
+Message-ID: <610036.patch.a237807baec9@nixpkgs.nixlore.dev>
 In-Reply-To: <610036@nixpkgs.nixlore.dev>
 References: <610036@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610036/commits/73f1118387730f23ad4b1b12e46c874e6b3590c7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610036/commits/a237807baec9ad03c3ea8f5d6e8a4154c4c11f79
 X-GitHub-Login: kybe236
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../je/jellyfin/plugins/ldapauth/deps.json    | 187 ++++++++++++++++++
- .../je/jellyfin/plugins/ldapauth/package.nix  |  27 +++
- 2 files changed, 214 insertions(+)
- create mode 100644 pkgs/by-name/je/jellyfin/plugins/ldapauth/deps.json
- create mode 100644 pkgs/by-name/je/jellyfin/plugins/ldapauth/package.nix
+ .../je/jellyfin/plugins/lrclib/deps.json      | 242 ++++++++++++++++++
+ .../je/jellyfin/plugins/lrclib/package.nix    |  27 ++
+ 2 files changed, 269 insertions(+)
+ create mode 100644 pkgs/by-name/je/jellyfin/plugins/lrclib/deps.json
+ create mode 100644 pkgs/by-name/je/jellyfin/plugins/lrclib/package.nix
 
-diff --git a/pkgs/by-name/je/jellyfin/plugins/ldapauth/deps.json b/pkgs/by-name/je/jellyfin/plugins/ldapauth/deps.json
+diff --git a/pkgs/by-name/je/jellyfin/plugins/lrclib/deps.json b/pkgs/by-name/je/jellyfin/plugins/lrclib/deps.json
 new file mode 100644
-index 000000000000..7b25c0f21fe5
+index 000000000000..2a8a6fd7f05a
 --- /dev/null
-+++ b/pkgs/by-name/je/jellyfin/plugins/ldapauth/deps.json
-@@ -0,0 +1,187 @@
++++ b/pkgs/by-name/je/jellyfin/plugins/lrclib/deps.json
+@@ -0,0 +1,242 @@
 +[
 +  {
 +    "pname": "Diacritics",
@@ -123,8 +123,18 @@ index 000000000000..7b25c0f21fe5
 +  },
 +  {
 +    "pname": "Microsoft.Extensions.Configuration",
++    "version": "10.0.0",
++    "hash": "sha256-MsLskVPpkCvov5+DWIaALCt1qfRRX4u228eHxvpE0dg="
++  },
++  {
++    "pname": "Microsoft.Extensions.Configuration",
 +    "version": "10.0.14",
 +    "hash": "sha256-sMoVuQeKRc/12LSIz9HHVzXMQCDRPDDbeXM+QkJu9a0="
++  },
++  {
++    "pname": "Microsoft.Extensions.Configuration.Abstractions",
++    "version": "10.0.0",
++    "hash": "sha256-GcgrnTAieCV7AVT13zyOjfwwL86e99iiO/MiMOxPGG0="
 +  },
 +  {
 +    "pname": "Microsoft.Extensions.Configuration.Abstractions",
@@ -133,8 +143,18 @@ index 000000000000..7b25c0f21fe5
 +  },
 +  {
 +    "pname": "Microsoft.Extensions.Configuration.Binder",
++    "version": "10.0.0",
++    "hash": "sha256-YSiWoA3VQR22k6+bSEAUqeG7UDzZlJfHWDTubUO5V8U="
++  },
++  {
++    "pname": "Microsoft.Extensions.Configuration.Binder",
 +    "version": "10.0.14",
 +    "hash": "sha256-1uCl0r+ku7c/ZPcx7sl44kP4CSc6D9TxUNzu07e0Ma8="
++  },
++  {
++    "pname": "Microsoft.Extensions.DependencyInjection",
++    "version": "10.0.0",
++    "hash": "sha256-LYm9hVlo/R9c2aAKHsDYJ5vY9U0+3Jvclme3ou3BtvQ="
 +  },
 +  {
 +    "pname": "Microsoft.Extensions.DependencyInjection",
@@ -143,8 +163,33 @@ index 000000000000..7b25c0f21fe5
 +  },
 +  {
 +    "pname": "Microsoft.Extensions.DependencyInjection.Abstractions",
++    "version": "10.0.0",
++    "hash": "sha256-9iodXP39YqgxomnOPOxd/mzbG0JfOSXzFoNU3omT2Ps="
++  },
++  {
++    "pname": "Microsoft.Extensions.DependencyInjection.Abstractions",
 +    "version": "10.0.14",
 +    "hash": "sha256-eaweSAmGYrBSKR5eCCnTf476Zae1RCfsEFQWmVlcrd8="
++  },
++  {
++    "pname": "Microsoft.Extensions.Diagnostics",
++    "version": "10.0.0",
++    "hash": "sha256-o7QkCisEcFIh227qBUfWFci2ns4cgEpLqpX7YvHGToQ="
++  },
++  {
++    "pname": "Microsoft.Extensions.Diagnostics.Abstractions",
++    "version": "10.0.0",
++    "hash": "sha256-cix7QxQ/g3sj6reXu3jn0cRv2RijzceaLLkchEGTt5E="
++  },
++  {
++    "pname": "Microsoft.Extensions.Http",
++    "version": "10.0.0",
++    "hash": "sha256-gnsO9erEi7xLS3QwYukcrzPDpcUgRkNFnGzPARHVjrs="
++  },
++  {
++    "pname": "Microsoft.Extensions.Logging",
++    "version": "10.0.0",
++    "hash": "sha256-P+zPAadLL63k/GqK34/qChqQjY9aIRxZfxlB9lqsSrs="
 +  },
 +  {
 +    "pname": "Microsoft.Extensions.Logging",
@@ -153,18 +198,33 @@ index 000000000000..7b25c0f21fe5
 +  },
 +  {
 +    "pname": "Microsoft.Extensions.Logging.Abstractions",
++    "version": "10.0.0",
++    "hash": "sha256-BnhgGZc01HwTSxogavq7Ueq4V7iMA3wPnbfRwQ4RhGk="
++  },
++  {
++    "pname": "Microsoft.Extensions.Logging.Abstractions",
 +    "version": "10.0.14",
 +    "hash": "sha256-pKLCc8ewhBGk6tCwvMXhrDwDEsobttL41pxWSNALF+A="
 +  },
 +  {
-+    "pname": "Microsoft.Extensions.Logging.Abstractions",
-+    "version": "5.0.0",
-+    "hash": "sha256-jJtcchUS8Spt/GddcDtWa4lN1RAVQ2sxDnu1cgwa6vs="
++    "pname": "Microsoft.Extensions.Options",
++    "version": "10.0.0",
++    "hash": "sha256-j5MOqZSKeUtxxzmZjzZMGy0vELHdvPraqwTQQQNVsYA="
 +  },
 +  {
 +    "pname": "Microsoft.Extensions.Options",
 +    "version": "10.0.14",
 +    "hash": "sha256-KpSvWLe9KPlz2mOI4KQoHWjUbvwZLy7ptm4pV2GY6Cs="
++  },
++  {
++    "pname": "Microsoft.Extensions.Options.ConfigurationExtensions",
++    "version": "10.0.0",
++    "hash": "sha256-XGAs5DxMvWnmjX8dqRwKY0vsuS40SHvsfJqB1rO4L7k="
++  },
++  {
++    "pname": "Microsoft.Extensions.Primitives",
++    "version": "10.0.0",
++    "hash": "sha256-Dup08KcptLjlnpN5t5//+p4n8FUTgRAq4n/w1s6us+I="
 +  },
 +  {
 +    "pname": "Microsoft.Extensions.Primitives",
@@ -175,11 +235,6 @@ index 000000000000..7b25c0f21fe5
 +    "pname": "NEbml",
 +    "version": "1.1.0.5",
 +    "hash": "sha256-MrQLekP6z5y6rfqnCbLefkYv4Fm8di4HqZ/AiYTzBQ4="
-+  },
-+  {
-+    "pname": "Novell.Directory.Ldap.NETStandard",
-+    "version": "3.6.0",
-+    "hash": "sha256-gXJimDjCeWzBOdrVBm/OTyHPcA5i+Q+/HqK6ZatiYrA="
 +  },
 +  {
 +    "pname": "Polly",
@@ -212,11 +267,11 @@ index 000000000000..7b25c0f21fe5
 +    "hash": "sha256-aVop7a9r+X2RsZETgngBm3qQPEIiPBWgHzicGSTEymc="
 +  }
 +]
-diff --git a/pkgs/by-name/je/jellyfin/plugins/ldapauth/package.nix b/pkgs/by-name/je/jellyfin/plugins/ldapauth/package.nix
+diff --git a/pkgs/by-name/je/jellyfin/plugins/lrclib/package.nix b/pkgs/by-name/je/jellyfin/plugins/lrclib/package.nix
 new file mode 100644
-index 000000000000..4556927f1a28
+index 000000000000..5042e7da475a
 --- /dev/null
-+++ b/pkgs/by-name/je/jellyfin/plugins/ldapauth/package.nix
++++ b/pkgs/by-name/je/jellyfin/plugins/lrclib/package.nix
 @@ -0,0 +1,27 @@
 +{
 +  fetchFromGitHub,
@@ -224,24 +279,24 @@ index 000000000000..4556927f1a28
 +  mkPlugin,
 +}:
 +mkPlugin (finalAttrs: {
-+  pname = "jellyfin-plugin-ldapauth";
-+  version = "24";
++  pname = "jellyfin-plugin-lrclib";
++  version = "5";
 +
 +  src = fetchFromGitHub {
 +    owner = "jellyfin";
-+    repo = "jellyfin-plugin-ldapauth";
++    repo = "jellyfin-plugin-lrclib";
 +    tag = "v${finalAttrs.version}";
-+    hash = "sha256-g1zajkpRxTI/ZaYawDHTwUBwIx3sD71gnQ88iLgCU3I=";
++    hash = "sha256-HPlilULz96s/LeIyh9TE9oHqXIejBTNO2uxXWNkFJZk=";
 +  };
 +
-+  projectFile = "LDAP-Auth/LDAP-Auth.csproj";
++  projectFile = "Jellyfin.Plugin.LrcLib/Jellyfin.Plugin.LrcLib.csproj";
 +  nugetDeps = ./deps.json;
 +
 +  meta = {
-+    description = "Authenticates Jellyfin users against an LDAP database with optional automatic user creation";
-+    homepage = "https://github.com/jellyfin/jellyfin-plugin-ldapauth";
-+    changelog = "https://github.com/jellyfin/jellyfin-plugin-ldapauth/releases/tag/${finalAttrs.src.tag}";
-+    license = lib.licenses.mit;
++    description = "Download lyrics from https://lrclib.net/";
++    homepage = "https://github.com/jellyfin/jellyfin-plugin-lrclib";
++    changelog = "https://github.com/jellyfin/jellyfin-plugin-lrclib/releases/tag/${finalAttrs.src.tag}";
++    license = lib.licenses.gpl3Only;
 +    maintainers = [ lib.maintainers.kybe236 ];
 +  };
 +})
