@@ -1,41 +1,48 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "er0k" <er0k@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.gliner: 0.2.30 -> 0.2.31
-Date: Fri, 01 Jan 2027 17:35:08 +0000
-Message-ID: <610109.c8286883759@nixpkgs.nixlore.dev>
-In-Reply-To: <610109@nixpkgs.nixlore.dev>
-References: <610109@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] aws-vault: 7.19.3 -> 7.19.7
+Date: Fri, 01 Jan 2027 17:35:58 +0000
+Message-ID: <603897.c8286900245@nixpkgs.nixlore.dev>
+In-Reply-To: <603897@nixpkgs.nixlore.dev>
+References: <603897@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610109#issuecomment-8286883759
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603897#issuecomment-8286900245
+X-GitHub-Login: er0k
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+## :white_check_mark: `nixpkgs-review` result
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`b0cc51e`](https://github.com/Defelo/nixpkgs-review-gha/commit/b0cc51ee0f6c9184a573102f314ccaf77a8321a6))
 
-Command: `nixpkgs-review pr 610109`
-Commit: `a3a304c336668f8036cb2b76b43f5a4a1e1a5f35`
+Command: `nixpkgs-review pr 603897`
+Commit: [`11a2540e2db860fc18291a0c9f657f9c0aea7d16`](https://github.com/NixOS/nixpkgs/commit/11a2540e2db860fc18291a0c9f657f9c0aea7d16) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/11a2540e2db860fc18291a0c9f657f9c0aea7d16..pull/603897/head))
+Merge: [`c60884e0ebe52243ce5d2fec5e804742984186c9`](https://github.com/NixOS/nixpkgs/commit/c60884e0ebe52243ce5d2fec5e804742984186c9)
+
+Logs: https://github.com/er0k/nixpkgs-review-gha/actions/runs/52864941067/attempts/2
 
 ---
 ### `x86_64-linux`
 
-  ✅ 1 package built:
+  :white_check_mark: 1 package built:
 
-- python314Packages.gliner
+- aws-vault
 
 ---
 ### `aarch64-linux`
 
-  ✅ 1 package built:
+  :white_check_mark: 1 package built:
 
-- python314Packages.gliner
+- aws-vault
 
 ---
-### `aarch64-darwin`
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
 
-  ❌ 1 package failed to build:
+---
+### `aarch64-darwin` (sandbox = relaxed)
 
-- python314Packages.gliner
+  :white_check_mark: 1 package built:
+
+- aws-vault
