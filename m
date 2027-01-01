@@ -1,38 +1,48 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 024/100] calceph: 5.0.1 -> 5.0.2
-Date: Fri, 01 Jan 2027 23:22:42 +0000
-Message-ID: <610352.patch.a1e08c6cb46f@nixpkgs.nixlore.dev>
+Subject: [PATCH 025/100] openspec: 2.4.1 -> 2.5.0
+Date: Fri, 01 Jan 2027 23:22:43 +0000
+Message-ID: <610352.patch.49c0da730cd8@nixpkgs.nixlore.dev>
 In-Reply-To: <610352@nixpkgs.nixlore.dev>
 References: <610352@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610352/commits/a1e08c6cb46f3f29584cfc52d4545dba8ad33ade
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610352/commits/49c0da730cd874b2720126a4bd4b06f90c130913
 X-GitHub-Login: init0-lux
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ca/calceph/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/op/openspec/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/ca/calceph/package.nix b/pkgs/by-name/ca/calceph/package.nix
-index 0556f3038167..e38c5c932485 100644
---- a/pkgs/by-name/ca/calceph/package.nix
-+++ b/pkgs/by-name/ca/calceph/package.nix
-@@ -7,13 +7,13 @@
- }:
- stdenv.mkDerivation (finalAttrs: {
-   pname = "calceph";
--  version = "5.0.1";
-+  version = "5.0.2";
-   src = fetchFromGitLab {
-     domain = "gitlab.obspm.fr";
-     owner = "imcce_calceph";
-     repo = "calceph";
-     tag = "calceph_${builtins.replaceStrings [ "." ] [ "_" ] finalAttrs.version}";
--    hash = "sha256-UZ7u+T00b3CcmLPmOqqHMm4jJ2Ik6lM13fNIBJpdYXY=";
-+    hash = "sha256-lWDj3zkWzcXc8IQIEWuGqDEfInzWeCoiHsUw9vSDerc=";
+diff --git a/pkgs/by-name/op/openspec/package.nix b/pkgs/by-name/op/openspec/package.nix
+index 8310c99ab73b..21e32da77629 100644
+--- a/pkgs/by-name/op/openspec/package.nix
++++ b/pkgs/by-name/op/openspec/package.nix
+@@ -13,7 +13,7 @@
+ 
+ stdenvNoCC.mkDerivation (finalAttrs: {
+   pname = "openspec";
+-  version = "2.4.1";
++  version = "2.5.0";
+   __structuredAttrs = true;
+   strictDeps = true;
+ 
+@@ -21,14 +21,14 @@ stdenvNoCC.mkDerivation (finalAttrs: {
+     owner = "Fission-AI";
+     repo = "OpenSpec";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-49CxxtsfSjxFrMl/9nCf4aXH/5I7PgTX8/2odLGDKmE=";
++    hash = "sha256-/QkQTu1xD8EeskOtyg+V/Hb4M00QPDIIKtcDwcQYLds=";
+   };
+ 
+   pnpmDeps = fetchPnpmDeps {
+     inherit (finalAttrs) pname version src;
+     pnpm = pnpm_10;
+     fetcherVersion = 3;
+-    hash = "sha256-wJvekAALhgVkZlWOGVIQER3lgAEeOUE4wTilCpoDS5E=";
++    hash = "sha256-qI10VOLcSTuDVjYiDmamzqIBESxiwiS1apGgdgswwHs=";
    };
  
    nativeBuildInputs = [
