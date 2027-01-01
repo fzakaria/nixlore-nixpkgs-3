@@ -1,24 +1,27 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.11] supersonic: fix local network permissions on darwin
-Date: Fri, 01 Jan 2027 13:29:40 +0000
-Message-ID: <610152@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hekatomb: relax pycryptodomex
+Date: Fri, 01 Jan 2027 13:29:41 +0000
+Message-ID: <610147.c8282063041@nixpkgs.nixlore.dev>
+In-Reply-To: <610147@nixpkgs.nixlore.dev>
+References: <610147@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610152
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610147#issuecomment-8282063041
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.11`, triggered by a label in #609404.
+## `nixpkgs-review` result
 
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+Command: `nixpkgs-review pr 610147`
+Commit: `7b076f2ab30a6b49c361539e4c1c73f938ab5042`
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/610152
-base-commit: 1dd64b2b154ac43d545b6e8033c570359f64f7fe
+### `x86_64-linux`
+
+  ✅ 1 package built:
+
+- hekatomb
