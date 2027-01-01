@@ -1,16 +1,28 @@
-From: "leiserfg" <leiserfg@users.noreply.github.com>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] zword: init at 0.2.7
-Date: Fri, 01 Jan 2027 18:58:24 +0000
-Message-ID: <608227.c8288508749@nixpkgs.nixlore.dev>
-In-Reply-To: <608227@nixpkgs.nixlore.dev>
-References: <608227@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] box86: Migrate to by-name
+Date: Fri, 01 Jan 2027 19:25:23 +0000
+Message-ID: <610247.rc5118467703@nixpkgs.nixlore.dev>
+In-Reply-To: <610247.patch.5b874dcf1025@nixpkgs.nixlore.dev>
+References: <610247@nixpkgs.nixlore.dev> <610247.patch.5b874dcf1025@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608227#issuecomment-8288508749
-X-GitHub-Login: leiserfg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610247#discussion_r5118467703
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20270101185824.EvZ7L7t6DjJla0hKkdfp8bquOQBYbBhTOh-Vls0fb-8@z>
+Message-ID: <20270101192523.JxsqIZmqXHC6Wm241xjbp3cxL7PyeHy4ZuO7E9os4gs@z>
 
-Should not this include `zword-gui`?
+> diff --git a/pkgs/by-name/bo/box86/package.nix b/pkgs/by-name/bo/box86/package.nix
+> @@ -0,0 +1,114 @@
+> [...]
+> +    meta = {
+> +      homepage = "https://box86.org/";
+> +      description = "Lets you run x86 Linux programs on non-x86 Linux systems";
+> +      changelog = "https://github.com/ptitSeb/box86/releases/tag/v${finalAttrs.version}";
+> +      license = lib.licenses.mit;
+> +      maintainers = with lib.maintainers; [
+> +        gador
+> +        guelakais
+
+Don't do this without first asking the other maintainers. And please don't lump it together with this kind of migration, as it completely obscures the addition…
