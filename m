@@ -1,17 +1,19 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "Hythera" <Hythera@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.charset-normalizer: fix darwin build
-Date: Fri, 01 Jan 2027 12:29:09 +0000
-Message-ID: <610013.c8281001689@nixpkgs.nixlore.dev>
-In-Reply-To: <610013@nixpkgs.nixlore.dev>
-References: <610013@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mago: 1.66.3 -> 1.74.1
+Date: Fri, 01 Jan 2027 12:30:22 +0000
+Message-ID: <610103.r6583317689@nixpkgs.nixlore.dev>
+In-Reply-To: <610103@nixpkgs.nixlore.dev>
+References: <610103@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610013#issuecomment-8281001689
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610103#pullrequestreview-6583317689
+X-GitHub-Login: Hythera
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://hydra.nixos.org/build/359786252#tabs-constituents
+Approved.
 
-Merging as this is blocking most of the darwin tested jobs.
+Thanks for applying the suggestion. Squashing the commits makes more sense IMO since the fix is par the update. Otherwise LGTM.
+
+Reviewed-by: Hythera <Hythera@users.noreply.github.com>
