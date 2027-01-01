@@ -1,35 +1,66 @@
-From: "OPNA2608" <OPNA2608@users.noreply.github.com>
+From: "tricktron" <tricktron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] grub2: fix cross-musl build and avoid leaking build bash
-Date: Fri, 01 Jan 2027 16:30:45 +0000
-Message-ID: <593013.rc5117634632@nixpkgs.nixlore.dev>
-In-Reply-To: <593013.patch.48db7dc8d1e8@nixpkgs.nixlore.dev>
-References: <593013@nixpkgs.nixlore.dev> <593013.patch.48db7dc8d1e8@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] samba4: fix build on darwin
+Date: Fri, 01 Jan 2027 21:49:41 +0000
+Message-ID: <609521.c8291750115@nixpkgs.nixlore.dev>
+In-Reply-To: <609521@nixpkgs.nixlore.dev>
+References: <609521@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593013#discussion_r5117634632
-X-GitHub-Login: OPNA2608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609521#issuecomment-8291750115
+X-GitHub-Login: tricktron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20270101163045.Tkgo0TWgH9CEQLgsbcWOZlY9eTzD02fHieC4xBQUg38@z>
 
-> diff --git a/pkgs/by-name/gr/grub2/package.nix b/pkgs/by-name/gr/grub2/package.nix
-> @@ -326,6 +328,9 @@ stdenv.mkDerivation rec {
->  
->      patchShebangs $out/lib/grub/*/modinfo.sh
->      sed -i $out/lib/grub/*/modinfo.sh -e "/grub_target_cppflags=/ s|'.*'|' '|"
-> +  ''
-> +  + lib.optionalString (!lib.systems.equals stdenv.buildPlatform stdenv.hostPlatform) ''
-> +    sed -i "1s|^#!.*|#!${runtimeShell}|" $out/lib/grub/*/modinfo.sh
+## `nixpkgs-review` result
 
-These all get generated from `/grub-core/modinfo.sh.in` I think? So we could prolly just do:
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
+Command: `nixpkgs-review pr 609521`
+Commit: `7e184f33e1e49120404900e58223f5ee434f81e3`
 
-```suggestion
-    substituteInPlace grub-core/modinfo.sh.in \
-      --replace-fail '#!@BUILD_SHEBANG@' '#!${runtimeShell}'
-```
+---
+### `aarch64-darwin`
 
-? (and then move this up into the patch phase ofc)
+  ❌ 1 package failed to build:
 
-(I don't *think* `BUILD_SHEBANG` in general can be changed to `runtimeShell`, as it's also used in other scripts that get run at build time? I haven't poked at that though)
+- legba
+
+  ✅ 12 packages built:
+
+- enum4linux
+- enum4linux-ng
+- php83Extensions.smbclient
+- php84Extensions.smbclient
+- phpExtensions.smbclient (php85Extensions.smbclient)
+- python314Packages.pysmbc
+- python315Packages.pysmbc
+- qemu_full
+- quickemu
+- samba (samba4)
+- sambaFull (samba4Full)
+- thc-hydra
+
+---
+
+legba
+<pre>              Authentication
+              AuthenticationSaslContinue
+              AuthenticationSaslFinal
+              BackendKeyData
+              CommandComplete
+              CopyData&lt;sqlx_core::bytes::Bytes&gt;
+              CopyDone
+            and 10 others
+    = note: this error might have been caused by changes to Rust&#x27;s type-inference algorithm (see issue #148922 &lt;https://github.com/rust-lang/rust/issues/148922&gt; for more information)
+    = help: you might have intended to use the type `()` here instead
+note: required by a bound in `PgStream::recv_expect`
+   --&gt; /nix/var/nix/builds/nix-7357-3059877822/legba-0.11.0-vendor/source-registry-0/sqlx-postgres-0.7.4/src/connection/stream.rs:68:45
+    |
+ 41 | impl PgStream {
+...
+ 68 |     pub(crate) async fn recv_expect&lt;&#x27;de, T: Decode&lt;&#x27;de&gt;&gt;(
+    |                                             ^^^^^^^^^^^ required by this bound in `PgStream::recv_expect`
+
+For more information about this error, try `rustc --explain E0277`.
+error: could not compile `sqlx-postgres` (lib) due to 15 previous errors</pre>
