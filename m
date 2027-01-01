@@ -1,27 +1,15 @@
-From: "OPNA2608" <OPNA2608@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] box86: Migrate to by-name, modernize
-Date: Fri, 01 Jan 2027 20:27:59 +0000
-Message-ID: <610247.rc5118738127@nixpkgs.nixlore.dev>
-In-Reply-To: <610247.rc5118729774@nixpkgs.nixlore.dev>
-References: <610247@nixpkgs.nixlore.dev> <610247.rc5118729774@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] getmail6: 6.21.04 -> 6.22.00; fix getmails not finding getmail
+Date: Fri, 01 Jan 2027 20:28:02 +0000
+Message-ID: <610230.c8290218193@nixpkgs.nixlore.dev>
+In-Reply-To: <610230@nixpkgs.nixlore.dev>
+References: <610230@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610247#discussion_r5118738127
-X-GitHub-Login: OPNA2608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610230#issuecomment-8290218193
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/emulators/box86/default.nix b/pkgs/applications/emulators/box86/default.nix
-> @@ -7,12 +7,11 @@
-> [...]
-> +  hello,
-> +  pkgsCross,
-> +  hello-x86_32 ? if stdenv.hostPlatform.isx86_32 then hello else pkgsCross.gnu32.hello,
->  }:
->  
-> -# Currently only supported on specific archs
-> -assert withDynarec -> stdenv.hostPlatform.isAarch32;
-> -
-
-It's part of `box86: Migrate to by-name`.
+The update is in https://github.com/NixOS/nixpkgs/pull/609923/changes but the other change looks good to me.
