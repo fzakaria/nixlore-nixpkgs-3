@@ -1,42 +1,140 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Michael Daniels" <mdaniels5757@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 009/100] cargo-codspeed: 6.1.0 -> 6.2.0
-Date: Fri, 01 Jan 2027 23:22:27 +0000
-Message-ID: <610352.patch.ddd1b37987f8@nixpkgs.nixlore.dev>
+Subject: [PATCH 010/100] man-pages: use resholve for scripts
+Date: Fri, 01 Jan 2027 23:22:28 +0000
+Message-ID: <610352.patch.7a92404c176b@nixpkgs.nixlore.dev>
 In-Reply-To: <610352@nixpkgs.nixlore.dev>
 References: <610352@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610352/commits/ddd1b37987f80d79d595b73c877269a0f73cc832
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610352/commits/7a92404c176b82662b192df1ade8973e71cf9622
 X-GitHub-Login: init0-lux
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ca/cargo-codspeed/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/ma/man-pages/package.nix | 85 ++++++++++++++++++++++++---
+ 1 file changed, 78 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/by-name/ca/cargo-codspeed/package.nix b/pkgs/by-name/ca/cargo-codspeed/package.nix
-index fd040da710ad..c8f68d931a7d 100644
---- a/pkgs/by-name/ca/cargo-codspeed/package.nix
-+++ b/pkgs/by-name/ca/cargo-codspeed/package.nix
-@@ -11,16 +11,16 @@
+diff --git a/pkgs/by-name/ma/man-pages/package.nix b/pkgs/by-name/ma/man-pages/package.nix
+index 4ebcddbd6c43..6934244305c3 100644
+--- a/pkgs/by-name/ma/man-pages/package.nix
++++ b/pkgs/by-name/ma/man-pages/package.nix
+@@ -1,13 +1,21 @@
+ {
+   lib,
+   stdenv,
++  resholve,
+   fetchurl,
++  bash,
++  coreutils,
++  diffutils,
+   directoryListingUpdater,
+-  gawk,
++  findutils,
++  git,
++  gnugrep,
++  gnused,
+   groff,
+   man,
+-  pcre2,
+   nixosTests,
++  pcre2,
++  xdg-utils,
+ }:
  
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "cargo-codspeed";
--  version = "6.1.0";
-+  version = "6.2.0";
+ stdenv.mkDerivation (finalAttrs: {
+@@ -35,11 +43,7 @@ stdenv.mkDerivation (finalAttrs: {
+       --replace-fail '.so man7/groff_man.7' '.so ${lib.getMan groff}/share/man/man7/groff_man.7'
+   '';
  
-   src = fetchFromGitHub {
-     owner = "CodSpeedHQ";
-     repo = "codspeed-rust";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-usvpvrmz/+kKov9o48yuUQKg1V0T5t1BSYU3kJpWvaI=";
-+    hash = "sha256-wbuMiWgjWvq5nVyv8tLQwxZwhINT89fRNKJhIVXmmz8=";
+-  nativeInstallCheckInputs = [
+-    gawk
+-    man
+-    pcre2
+-  ];
++  nativeInstallCheckInputs = [ man ];
+ 
+   dontBuild = true;
+   enableParallelInstalling = true;
+@@ -63,6 +67,10 @@ stdenv.mkDerivation (finalAttrs: {
+     export DISTDATE="$(date --utc --date="@$SOURCE_DATE_EPOCH")"
+   '';
+ 
++  preFixup = lib.concatStringsSep "\n" (
++    map (resholve.phraseSolution "man-pages-resholved") finalAttrs.passthru.solutions
++  );
++
+   installCheckPhase = ''
+     runHook preInstallCheck
+ 
+@@ -79,6 +87,69 @@ stdenv.mkDerivation (finalAttrs: {
+     updateScript = directoryListingUpdater {
+       url = "https://www.kernel.org/pub/linux/docs/man-pages/";
+     };
++    solutions = [
++      {
++        scripts = [
++          "bin/diffman-git"
++          "bin/git-bisect-rebase--callback"
++          "bin/git-bisect-rebase--continue"
++          "bin/git-bisect-rebase--iteration"
++          "bin/git-bisect-rebase"
++          "bin/lman"
++          "bin/mansect"
++          "bin/mansectf"
++          "bin/pdfman"
++          "bin/sortman"
++        ];
++        interpreter = lib.getExe bash;
++        inputs = [
++          "bin"
++          bash
++          coreutils
++          diffutils
++          findutils
++          findutils
++          git
++          gnugrep
++          gnused
++          groff
++          man
++          pcre2
++          xdg-utils
++        ];
++        execer = [
++          "cannot:${lib.getExe git}"
++          "cannot:${lib.getExe' diffutils "diff"}"
++          "cannot:${lib.getExe' pcre2 "pcre2grep"}"
++          "cannot:${lib.getExe' xdg-utils "xdg-open"}"
++          "cannot:bin/git-bisect-rebase--continue"
++          "cannot:bin/git-bisect-rebase--iteration"
++          "cannot:bin/lman"
++          "cannot:bin/mansect"
++          "cannot:bin/sortman"
++        ];
++      }
++
++      {
++        # grepc_c and grepc_mk aren't parsable by resholve/oil.
++        # Fortunately, they don't have any external dependencies.
++        scripts = [ "bin/grepc" ];
++        interpreter = lib.getExe bash;
++        inputs = [
++          bash
++          coreutils
++          findutils
++          gnugrep
++          pcre2
++        ];
++        keep = {
++          "$x" = true;
++        };
++        execer = [
++          "cannot:${lib.getExe' pcre2 "pcre2grep"}"
++        ];
++      }
++    ];
    };
  
--  cargoHash = "sha256-+3tc9E3BsuilejBSpOmcTiXKfNfRNwafNxnhpO0VLiI=";
-+  cargoHash = "sha256-WP8n4V5NMAOlIUYDu7YcU/hxj1z5Qhm1PmrvYb4/u/U=";
- 
-   nativeBuildInputs = [
-     curl
+   meta = {
