@@ -1,15 +1,17 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "debtquity" <debtquity@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bam: use system lua5_4
-Date: Fri, 01 Jan 2027 20:35:27 +0000
-Message-ID: <610213.c8290359194@nixpkgs.nixlore.dev>
-In-Reply-To: <610213@nixpkgs.nixlore.dev>
-References: <610213@nixpkgs.nixlore.dev>
+Subject: Re: Meilisearch through 1.60.1 Tenant Token Filter Bypass via Foreign Key Hydration
+Date: Fri, 01 Jan 2027 20:36:00 +0000
+Message-ID: <603722.c8290369813@nixpkgs.nixlore.dev>
+In-Reply-To: <603722@nixpkgs.nixlore.dev>
+References: <603722@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610213#issuecomment-8290359194
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/603722#issuecomment-8290369813
+X-GitHub-Login: debtquity
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@7c6f434c since you brought it up on #570393, bam links our Lua now instead of compiling its own. Any objections to merging this?
+stable/unstable/master currently at 1.60.2.
+
+no need to backport to 26.05 since it has reached EOL
