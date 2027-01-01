@@ -1,56 +1,28 @@
-From: "faukah" <faukah@users.noreply.github.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] likwid: fix feedGnuplot not finding gnuplot
-Date: Fri, 01 Jan 2027 20:15:20 +0000
-Message-ID: <610266@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.perplexityai: 0.51.1 -> 0.52.0
+Date: Fri, 01 Jan 2027 20:15:55 +0000
+Message-ID: <609939.c8289989080@nixpkgs.nixlore.dev>
+In-Reply-To: <609939@nixpkgs.nixlore.dev>
+References: <609939@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610266
-X-GitHub-Login: faukah
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609939#issuecomment-8289989080
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20270101201520.ALix-zQPKpi7QwWXkgssJc6pEUMkGwfancKvENb8cXY@z>
 
-like title :+1:
+## `nixpkgs-review` result
 
-makes feedGnuplot where even when it's not on PATH.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Found with [nib](https://github.com/manic-systems/nib).
-
-## Things done
-
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+Command: `nixpkgs-review pr 609939 --checkout commit`
+Commit: `6dc3e3d64a0ac91654120e07b1390fb9fd8f2c6a`
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/610266
-base-commit: 83592cbd986d96560a6307c08fc6a9bdc91ec0f8
+### `aarch64-darwin`
+
+  ✅ 2 packages built:
+
+- python314Packages.perplexityai
+- python314Packages.langchain-perplexity
