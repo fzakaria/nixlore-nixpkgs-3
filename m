@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mimalloc: 3.5.3 -> 3.7.3
-Date: Fri, 01 Jan 2027 21:50:45 +0000
-Message-ID: <593996.c8291769976@nixpkgs.nixlore.dev>
-In-Reply-To: <593996@nixpkgs.nixlore.dev>
-References: <593996@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stylelint: 18.2.0 -> 18.3.0
+Date: Fri, 01 Jan 2027 21:50:47 +0000
+Message-ID: <609628.c8291770570@nixpkgs.nixlore.dev>
+In-Reply-To: <609628@nixpkgs.nixlore.dev>
+References: <609628@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593996#issuecomment-8291769976
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609628#issuecomment-8291770570
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
