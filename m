@@ -1,27 +1,17 @@
-From: "anstylian" <anstylian@users.noreply.github.com>
+From: "Guelakais" <Guelakais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] snarkos: 2.2.7 -> 5.1.1
-Date: Fri, 01 Jan 2027 15:08:14 +0000
-Message-ID: <378092.c8283943177@nixpkgs.nixlore.dev>
-In-Reply-To: <378092@nixpkgs.nixlore.dev>
-References: <378092@nixpkgs.nixlore.dev>
+Subject: Re: Module-backed config file generation exposed beyond NixOS
+Date: Fri, 01 Jan 2027 15:08:48 +0000
+Message-ID: <564656.c8283959424@nixpkgs.nixlore.dev>
+In-Reply-To: <564656@nixpkgs.nixlore.dev>
+References: <564656@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378092#issuecomment-8283943177
-X-GitHub-Login: anstylian
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/564656#issuecomment-8283959424
+X-GitHub-Login: Guelakais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> Sounds like [`home.file`](https://nix-community.github.io/home-manager/usage/dotfiles.html#advanced-file-behavior) from home-manager, no?
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 378092`
-Commit: `aab32cf478d0e7e2ccb02f0be94eb791cba48b0f`
-
----
-### `x86_64-linux`
-
-  ✅ 1 package built:
-
-- snarkos
+I have been thinking for some time that we actually need something like this—or perhaps a seamless bridge—that would allow Home Manager to be plugged into NixOS, much like a library or a module. As it stands, these two systems are better understood as distinct distributions whose layers happen to overlap. On a standard NixOS installation with a single user, Home Manager doesn't make much sense to me, since everything it addresses can be handled directly via NixOS itself or through Flakes. Furthermore, at a fundamental level, the lack of portability within the NixOS ecosystem has led to significant duplication of implementation. For instance, what is the actual difference between `programs.<name>` and `services.<name>`—take Sway, for example? Does Sway suddenly no longer require a service to be properly integrated as a compositor? According to the current implementation, it does. But what does that imply about these two interfaces? There is no clear distinction here.
