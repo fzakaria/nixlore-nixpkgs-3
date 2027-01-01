@@ -1,27 +1,29 @@
-From: "yzx9" <yzx9@users.noreply.github.com>
+From: "rcouto" <rcouto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] envoy: fix build with libc++ 23
-Date: Fri, 01 Jan 2027 10:52:51 +0000
-Message-ID: <610105@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] abcde: add missing runtime dependencies
+Date: Fri, 01 Jan 2027 14:10:50 +0000
+Message-ID: <610161@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610105
-X-GitHub-Login: yzx9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610161
+X-GitHub-Login: rcouto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20270101105251.Qlv5uLuDf4qP3jE9Cy47m5GReIbYRDO8Bxj3TeRIUZ0@z>
 
-Assisted-by: Claude-Code:GPT-6.3
-Assisted-by: Claude-Code:GLM-5.4
+Including missing dependencies for abcde.
+
+During tests, I received errors of missing commands and artist tags were silently being dropped due to missing `xargs`.
+
+Assisted-by: OpenAI Codex (gpt-6.3-astra) — `patch`, `tests`, `PR submission`
 
 ## Things done
 
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
 - Built on platform:
   - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] aarch64-darwin
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
 - Tested, as applicable:
   - [x] Basic functionality of all binary files, usually in `./result/bin/`.
   - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
@@ -49,5 +51,5 @@ Assisted-by: Claude-Code:GLM-5.4
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/610105
-base-commit: 1b8c7159e4b031f4865d229edd151cf0aed6b5e5
+GitHub: https://github.com/NixOS/nixpkgs/pull/610161
+base-commit: dbcf898160fa106d3266c02fbff6c87ae3d52cc1
