@@ -1,28 +1,28 @@
-From: "ap-1" <ap-1@users.noreply.github.com>
+From: "toastal" <toastal@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nix-prefetch-torrent: init; nix-prefetch-script: add nix-prefetch-torrent
-Date: Thu, 31 Dec 2026 21:13:27 +0000
-Message-ID: <601444.rc5112785101@nixpkgs.nixlore.dev>
-In-Reply-To: <601444.patch.fa56f461e8d8@nixpkgs.nixlore.dev>
-References: <601444@nixpkgs.nixlore.dev> <601444.patch.fa56f461e8d8@nixpkgs.nixlore.dev>
+Date: Fri, 01 Jan 2027 04:09:33 +0000
+Message-ID: <601444.rc5114592449@nixpkgs.nixlore.dev>
+In-Reply-To: <601444.rc5112740378@nixpkgs.nixlore.dev>
+References: <601444@nixpkgs.nixlore.dev> <601444.rc5112740378@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601444#discussion_r5112785101
-X-GitHub-Login: ap-1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601444#discussion_r5114592449
+X-GitHub-Login: toastal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261231211327.m6WLbi-36qlLEquowxndK8QggZhCY9edFdlEglW7w2Y@z>
+Message-ID: <20270101040933.Zf_su2NU2-rbAbLcwouyAZ73vjC_BuK7NpVCfQXkC2w@z>
 
 > diff --git a/pkgs/build-support/fetchtorrent/nix-prefetch-torrent b/pkgs/build-support/fetchtorrent/nix-prefetch-torrent
 > @@ -0,0 +1,279 @@
 > [...]
-> +				echo "Error: config file must be valid JSON @ “$config_file”" >&2
-> +				exit 1
-> +			fi
-> +		fi
-> +	fi
+> +hash_algo="${NIX_HASH_ALGO:-"sha256"}"
+> +hash_format="${hashFormat:-"--base32"}"
+> +final_path=
+> +final_config=
 > +
-> +	tmp_home=$(realpath "$(mktemp -d --tmpdir nix-prefetch-torrent-XXXXXXXX)")
-> +	tmp_torrent=$(realpath "$(mktemp -d --tmpdir nix-prefetch-torrent-out-XXXXXXXX)")
+> +# If the hash was given, a file with that hash may already be in the store.
+> +if [ -n "$exp_hash" ]; then
+> +	final_path=$(nix-store --print-fixed-path "${recursive_hash:+--recursive}" "$hash_algo" "$exp_hash" "$name")
 
-I think we should use `--name` (`$tmp/$name`) here so that the lookup on line 113 can find it after it's added to the store on line 249? Right now it seems like earlier downloads are never found because the store path is getting the temp dir's random name
+Oh derp. That’s overcorrecting quotation marks… cleaned up.
