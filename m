@@ -1,42 +1,30 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] broot: 1.63.0 -> 1.64.0
-Date: Fri, 01 Jan 2027 16:53:47 +0000
-Message-ID: <610221.patch.cf47f778ea8a@nixpkgs.nixlore.dev>
-In-Reply-To: <610221@nixpkgs.nixlore.dev>
-References: <610221@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] aerospike: 8.0.0.10 -> 8.2.0.1
+Date: Fri, 01 Jan 2027 16:57:59 +0000
+Message-ID: <610214.c8286136242@nixpkgs.nixlore.dev>
+In-Reply-To: <610214@nixpkgs.nixlore.dev>
+References: <610214@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610221/commits/cf47f778ea8a09020bea908c7ff16393f0dbe06f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610214#issuecomment-8286136242
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/br/broot/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/br/broot/package.nix b/pkgs/by-name/br/broot/package.nix
-index 6ec6a212f203..b7db82353ffe 100644
---- a/pkgs/by-name/br/broot/package.nix
-+++ b/pkgs/by-name/br/broot/package.nix
-@@ -14,16 +14,16 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "broot";
--  version = "1.63.0";
-+  version = "1.64.0";
- 
-   src = fetchFromGitHub {
-     owner = "Canop";
-     repo = "broot";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-2fwZV2dxcsSon8jBEKSTXbYlsio4Zz1/JahfYwK2CDE=";
-+    hash = "sha256-sFSI9WfLUDIBQoqif68sGWZocpBiOnZy4D8qNmtkWGg=";
-   };
- 
--  cargoHash = "sha256-s9RsLVDBgnzlkUSKhCjXoqWBNuwzunh/hpHVtE1koG0=";
-+  cargoHash = "sha256-Xfp70dxLtj+5d2pUh2UE6648Pqp3KxToZyVGwYXn3ms=";
- 
-   nativeBuildInputs = [
-     installShellFiles
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`13a455c`](https://github.com/Defelo/nixpkgs-review-gha/commit/13a455c5d5b9f4dca3a5365f74a49aebaf5c7e49))
+
+Command: `nixpkgs-review pr 610214`
+Commit: [`fddeb9fd35b9aafdf9fc4855c19394e7b072ee53`](https://github.com/NixOS/nixpkgs/commit/fddeb9fd35b9aafdf9fc4855c19394e7b072ee53) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/fddeb9fd35b9aafdf9fc4855c19394e7b072ee53..pull/610214/head))
+Merge: [`6caa004cc3171b0ccb9a2c91667fc96a17b9b56c`](https://github.com/NixOS/nixpkgs/commit/6caa004cc3171b0ccb9a2c91667fc96a17b9b56c)
+
+Triggered by @MuntasirSZN (161931072)
+Logs: https://github.com/MuntasirSZN/nixpkgs-review-gha/actions/runs/53168212073/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: 1 package built:
+
+- aerospike
