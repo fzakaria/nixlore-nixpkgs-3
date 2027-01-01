@@ -1,19 +1,15 @@
-From: "iedame" <iedame@users.noreply.github.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] ffmpeg_4: drop
-Date: Fri, 01 Jan 2027 18:38:21 +0000
-Message-ID: <604795.c8288122840@nixpkgs.nixlore.dev>
-In-Reply-To: <604795@nixpkgs.nixlore.dev>
-References: <604795@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.11] .github: Bump peter-evans/create-pull-request from 8.1.4 to 8.1.5
+Date: Fri, 01 Jan 2027 18:38:41 +0000
+Message-ID: <610210.merged.1798828721@nixpkgs.nixlore.dev>
+In-Reply-To: <610210@nixpkgs.nixlore.dev>
+References: <610210@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604795#issuecomment-8288122840
-X-GitHub-Login: iedame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610210
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Upstream merged the PR without any changes today.
-
-I checked and the commit is identical, so no changes are need in our `fetchpatch2`. I'm not sure when upstream will cut a new release, but are you okay with proceeding with the merged commit as a patch, @Letgamer? It works fine, confirmed by both the author and my testing on Linux.
-
-That would finally unblock this drop. I'm fine with waiting upstream to cut a release too if you prefer.
+Merged into release-26.11 as 7752b0a5cd46ba7d98aca4d8d51ee3eaac9f4992.
