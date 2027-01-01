@@ -1,30 +1,30 @@
 From: "2kybe3" <kybe@kybe.xyz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 31/36] jellyfinPlugins.transcodekiller: init at 5
-Date: Fri, 01 Jan 2027 03:27:18 +0000
-Message-ID: <610036.patch.2ba6361b1d1c@nixpkgs.nixlore.dev>
+Subject: [PATCH 32/36] jellyfinPlugins.tvdb: init at 24
+Date: Fri, 01 Jan 2027 03:27:19 +0000
+Message-ID: <610036.patch.c431381a76e8@nixpkgs.nixlore.dev>
 In-Reply-To: <610036@nixpkgs.nixlore.dev>
 References: <610036@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610036/commits/2ba6361b1d1cb5f2957b70d057a2e5363aa80713
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610036/commits/c431381a76e8a384fa9c4a8e208d73994cdc3e03
 X-GitHub-Login: kybe236
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../plugins/transcodekiller/deps.json         | 177 ++++++++++++++++++
- .../plugins/transcodekiller/package.nix       |  27 +++
- 2 files changed, 204 insertions(+)
- create mode 100644 pkgs/by-name/je/jellyfin/plugins/transcodekiller/deps.json
- create mode 100644 pkgs/by-name/je/jellyfin/plugins/transcodekiller/package.nix
+ .../je/jellyfin/plugins/tvdb/deps.json        | 237 ++++++++++++++++++
+ .../je/jellyfin/plugins/tvdb/package.nix      |  27 ++
+ 2 files changed, 264 insertions(+)
+ create mode 100644 pkgs/by-name/je/jellyfin/plugins/tvdb/deps.json
+ create mode 100644 pkgs/by-name/je/jellyfin/plugins/tvdb/package.nix
 
-diff --git a/pkgs/by-name/je/jellyfin/plugins/transcodekiller/deps.json b/pkgs/by-name/je/jellyfin/plugins/transcodekiller/deps.json
+diff --git a/pkgs/by-name/je/jellyfin/plugins/tvdb/deps.json b/pkgs/by-name/je/jellyfin/plugins/tvdb/deps.json
 new file mode 100644
-index 000000000000..d202cf2772c8
+index 000000000000..ef4e0241d7a6
 --- /dev/null
-+++ b/pkgs/by-name/je/jellyfin/plugins/transcodekiller/deps.json
-@@ -0,0 +1,177 @@
++++ b/pkgs/by-name/je/jellyfin/plugins/tvdb/deps.json
+@@ -0,0 +1,237 @@
 +[
 +  {
 +    "pname": "Diacritics",
@@ -123,13 +123,28 @@ index 000000000000..d202cf2772c8
 +  },
 +  {
 +    "pname": "Microsoft.Extensions.Configuration",
++    "version": "10.0.0",
++    "hash": "sha256-MsLskVPpkCvov5+DWIaALCt1qfRRX4u228eHxvpE0dg="
++  },
++  {
++    "pname": "Microsoft.Extensions.Configuration",
 +    "version": "10.0.14",
 +    "hash": "sha256-sMoVuQeKRc/12LSIz9HHVzXMQCDRPDDbeXM+QkJu9a0="
 +  },
 +  {
 +    "pname": "Microsoft.Extensions.Configuration.Abstractions",
++    "version": "10.0.0",
++    "hash": "sha256-GcgrnTAieCV7AVT13zyOjfwwL86e99iiO/MiMOxPGG0="
++  },
++  {
++    "pname": "Microsoft.Extensions.Configuration.Abstractions",
 +    "version": "10.0.14",
 +    "hash": "sha256-lsCkICXAFxXnAqGv4i0L0UMEqO8vjmXIy6ZuhellwO0="
++  },
++  {
++    "pname": "Microsoft.Extensions.Configuration.Binder",
++    "version": "10.0.0",
++    "hash": "sha256-YSiWoA3VQR22k6+bSEAUqeG7UDzZlJfHWDTubUO5V8U="
 +  },
 +  {
 +    "pname": "Microsoft.Extensions.Configuration.Binder",
@@ -143,8 +158,33 @@ index 000000000000..d202cf2772c8
 +  },
 +  {
 +    "pname": "Microsoft.Extensions.DependencyInjection.Abstractions",
++    "version": "10.0.0",
++    "hash": "sha256-9iodXP39YqgxomnOPOxd/mzbG0JfOSXzFoNU3omT2Ps="
++  },
++  {
++    "pname": "Microsoft.Extensions.DependencyInjection.Abstractions",
 +    "version": "10.0.14",
 +    "hash": "sha256-eaweSAmGYrBSKR5eCCnTf476Zae1RCfsEFQWmVlcrd8="
++  },
++  {
++    "pname": "Microsoft.Extensions.Diagnostics",
++    "version": "10.0.0",
++    "hash": "sha256-o7QkCisEcFIh227qBUfWFci2ns4cgEpLqpX7YvHGToQ="
++  },
++  {
++    "pname": "Microsoft.Extensions.Diagnostics.Abstractions",
++    "version": "10.0.0",
++    "hash": "sha256-cix7QxQ/g3sj6reXu3jn0cRv2RijzceaLLkchEGTt5E="
++  },
++  {
++    "pname": "Microsoft.Extensions.Http",
++    "version": "10.0.0",
++    "hash": "sha256-gnsO9erEi7xLS3QwYukcrzPDpcUgRkNFnGzPARHVjrs="
++  },
++  {
++    "pname": "Microsoft.Extensions.Logging",
++    "version": "10.0.0",
++    "hash": "sha256-P+zPAadLL63k/GqK34/qChqQjY9aIRxZfxlB9lqsSrs="
 +  },
 +  {
 +    "pname": "Microsoft.Extensions.Logging",
@@ -153,13 +193,33 @@ index 000000000000..d202cf2772c8
 +  },
 +  {
 +    "pname": "Microsoft.Extensions.Logging.Abstractions",
++    "version": "10.0.0",
++    "hash": "sha256-BnhgGZc01HwTSxogavq7Ueq4V7iMA3wPnbfRwQ4RhGk="
++  },
++  {
++    "pname": "Microsoft.Extensions.Logging.Abstractions",
 +    "version": "10.0.14",
 +    "hash": "sha256-pKLCc8ewhBGk6tCwvMXhrDwDEsobttL41pxWSNALF+A="
 +  },
 +  {
 +    "pname": "Microsoft.Extensions.Options",
++    "version": "10.0.0",
++    "hash": "sha256-j5MOqZSKeUtxxzmZjzZMGy0vELHdvPraqwTQQQNVsYA="
++  },
++  {
++    "pname": "Microsoft.Extensions.Options",
 +    "version": "10.0.14",
 +    "hash": "sha256-KpSvWLe9KPlz2mOI4KQoHWjUbvwZLy7ptm4pV2GY6Cs="
++  },
++  {
++    "pname": "Microsoft.Extensions.Options.ConfigurationExtensions",
++    "version": "10.0.0",
++    "hash": "sha256-XGAs5DxMvWnmjX8dqRwKY0vsuS40SHvsfJqB1rO4L7k="
++  },
++  {
++    "pname": "Microsoft.Extensions.Primitives",
++    "version": "10.0.0",
++    "hash": "sha256-Dup08KcptLjlnpN5t5//+p4n8FUTgRAq4n/w1s6us+I="
 +  },
 +  {
 +    "pname": "Microsoft.Extensions.Primitives",
@@ -193,20 +253,20 @@ index 000000000000..d202cf2772c8
 +  },
 +  {
 +    "pname": "StyleCop.Analyzers",
-+    "version": "1.2.0-beta.556",
-+    "hash": "sha256-97YYQcr5vZxTvi36608eUkA1wb6xllZQ7UcXbjrYIfU="
++    "version": "1.1.118",
++    "hash": "sha256-CjC1f5z0sP15F6FeXqIDOtZLHqgjmQTzpsIrRkxXREI="
 +  },
 +  {
-+    "pname": "StyleCop.Analyzers.Unstable",
-+    "version": "1.2.0.556",
-+    "hash": "sha256-aVop7a9r+X2RsZETgngBm3qQPEIiPBWgHzicGSTEymc="
++    "pname": "Tvdb.Sdk",
++    "version": "4.7.10",
++    "hash": "sha256-gztGHgGp7wujW8RWWjAgmlKvxszWXdnI9lCwtodHuHI="
 +  }
 +]
-diff --git a/pkgs/by-name/je/jellyfin/plugins/transcodekiller/package.nix b/pkgs/by-name/je/jellyfin/plugins/transcodekiller/package.nix
+diff --git a/pkgs/by-name/je/jellyfin/plugins/tvdb/package.nix b/pkgs/by-name/je/jellyfin/plugins/tvdb/package.nix
 new file mode 100644
-index 000000000000..210c696ea69e
+index 000000000000..7b8fbf7d084d
 --- /dev/null
-+++ b/pkgs/by-name/je/jellyfin/plugins/transcodekiller/package.nix
++++ b/pkgs/by-name/je/jellyfin/plugins/tvdb/package.nix
 @@ -0,0 +1,27 @@
 +{
 +  fetchFromGitHub,
@@ -214,23 +274,23 @@ index 000000000000..210c696ea69e
 +  mkPlugin,
 +}:
 +mkPlugin (finalAttrs: {
-+  pname = "jellyfin-plugin-transcodekiller";
-+  version = "5";
++  pname = "jellyfin-plugin-tvdb";
++  version = "24";
 +
 +  src = fetchFromGitHub {
 +    owner = "jellyfin";
-+    repo = "jellyfin-plugin-transcodekiller";
++    repo = "jellyfin-plugin-tvdb";
 +    tag = "v${finalAttrs.version}";
-+    hash = "sha256-gr8I2KSYzNAmI3wmYKlqnzQlYF526oeW/Rg+3tLf5Js=";
++    hash = "sha256-/n+f/6ZuNwHquWGwVqwLYi7TIhg1dBUhKUwcN90Btcg=";
 +  };
 +
-+  projectFile = "Jellyfin.Plugin.TranscodeKiller/Jellyfin.Plugin.TranscodeKiller.csproj";
++  projectFile = "Jellyfin.Plugin.Tvdb/Jellyfin.Plugin.Tvdb.csproj";
 +  nugetDeps = ./deps.json;
 +
 +  meta = {
-+    description = "Kills transcodes above set resolutions to prevent server overload";
-+    homepage = "https://github.com/jellyfin/jellyfin-plugin-transcodekiller";
-+    changelog = "https://github.com/jellyfin/jellyfin-plugin-transcodekiller/releases/tag/${finalAttrs.src.tag}";
++    description = "Get TV metadata from TheTvdb";
++    homepage = "https://github.com/jellyfin/jellyfin-plugin-tvdb";
++    changelog = "https://github.com/jellyfin/jellyfin-plugin-tvdb/releases/tag/${finalAttrs.src.tag}";
 +    license = lib.licenses.gpl3Only;
 +    maintainers = [ lib.maintainers.kybe236 ];
 +  };
