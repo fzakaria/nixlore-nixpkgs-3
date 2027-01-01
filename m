@@ -1,38 +1,71 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Konrad Malik" <konrad.malik@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 004/100] buildkit: 0.35.1 -> 0.35.2
-Date: Fri, 01 Jan 2027 23:22:22 +0000
-Message-ID: <610352.patch.d7b35a687e8f@nixpkgs.nixlore.dev>
+Subject: [PATCH 005/100] litestream: 0.5.19 -> 0.5.21
+Date: Fri, 01 Jan 2027 23:22:23 +0000
+Message-ID: <610352.patch.43355db28c05@nixpkgs.nixlore.dev>
 In-Reply-To: <610352@nixpkgs.nixlore.dev>
 References: <610352@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610352/commits/d7b35a687e8f5042f5ba243604f233b4fe8204cc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610352/commits/43355db28c057a4d32fa32e0248b0335b7a97285
 X-GitHub-Login: init0-lux
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/bu/buildkit/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/li/litestream/package.nix | 26 +++++++++++++++++++++++---
+ 1 file changed, 23 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/bu/buildkit/package.nix b/pkgs/by-name/bu/buildkit/package.nix
-index f471a6746f0f..e5b200393a6d 100644
---- a/pkgs/by-name/bu/buildkit/package.nix
-+++ b/pkgs/by-name/bu/buildkit/package.nix
-@@ -7,13 +7,13 @@
- 
+diff --git a/pkgs/by-name/li/litestream/package.nix b/pkgs/by-name/li/litestream/package.nix
+index 5b5feded79a6..f28e286c411a 100644
+--- a/pkgs/by-name/li/litestream/package.nix
++++ b/pkgs/by-name/li/litestream/package.nix
+@@ -3,17 +3,18 @@
+   fetchFromGitHub,
+   lib,
+   nixosTests,
++  stdenv,
+   testers,
+ }:
  buildGoModule (finalAttrs: {
-   pname = "buildkit";
--  version = "0.35.1";
-+  version = "0.35.2";
+   pname = "litestream";
+-  version = "0.5.19";
++  version = "0.5.21";
  
    src = fetchFromGitHub {
-     owner = "moby";
-     repo = "buildkit";
+     owner = "benbjohnson";
+     repo = "litestream";
      rev = "v${finalAttrs.version}";
--    hash = "sha256-OECy7lSY3kMKTIfv1H0eviLr0oJQpPCh1RFk8YEOOIA=";
-+    hash = "sha256-6rfD8B7YigySUaxOcePm6lEROHwT0RbfHVmTIRsj55E=";
+-    hash = "sha256-EGVeRauq6LmV35LxIvmNP6aAtaWjAOWq4ny9kKxvhUY=";
++    hash = "sha256-zOTgqUa1+2SG2IlkPe/ujx3RZxfZ/LTqSyWT6pAci5U=";
    };
  
-   vendorHash = null;
+   ldflags = [
+@@ -22,7 +23,26 @@ buildGoModule (finalAttrs: {
+     "-X main.Version=${finalAttrs.version}"
+   ];
+ 
+-  vendorHash = "sha256-tK5+dTwWV+aKhkV2rKorLpeDufTDLTRBJ7CG0cDU6e8=";
++  vendorHash = "sha256-DwOwa/dbkiVgZ7kaHbLpAyHMmnjeCIpIAzYGV4z1DWY=";
++
++  # Only contains files behind the vfs build tag
++  excludedPackages = [ "cmd/litestream-vfs" ];
++
++  # In the darwin sandbox, Security.framework cannot reach trustd, so Go's
++  # platform verifier fails with OSStatus -26276 instead of reporting an
++  # unknown authority. The tests only need to see TLS verification reject the
++  # untrusted certificate, so accept any certificate verification error.
++  postPatch = lib.optionalString stdenv.hostPlatform.isDarwin ''
++    substituteInPlace s3/replica_client_test.go \
++      --replace-fail \
++        'errors.AsType[x509.UnknownAuthorityError](err)' \
++        'errors.AsType[*tls.CertificateVerificationError](err)'
++  '';
++
++  checkFlags = [
++    # flaky: times out waiting for the write lock
++    "-skip=^TestDB_CloseUnderConcurrentWrites$"
++  ];
+ 
+   # httptest servers in tests
+   __darwinAllowLocalNetworking = true;
