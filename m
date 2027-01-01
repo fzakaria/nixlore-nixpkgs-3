@@ -1,15 +1,14 @@
 From: "pyrox0" <pyrox0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] shelfmark: 1.8.0 -> 1.9.1; fix update script
-Date: Fri, 01 Jan 2027 00:30:18 +0000
-Message-ID: <609993@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] bichon: 2.4.6 -> 2.5.0
+Date: Fri, 01 Jan 2027 01:36:33 +0000
+Message-ID: <610017@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609993
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610017
 X-GitHub-Login: pyrox0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20270101003018.QLmo4-T-WTXOfdNThPytAJGE9GbS5D_GHtqaCJQO7vs@z>
 
 ## Things done
 
@@ -21,9 +20,9 @@ Message-ID: <20270101003018.QLmo4-T-WTXOfdNThPytAJGE9GbS5D_GHtqaCJQO7vs@z>
   - [ ] aarch64-darwin
 - Tested, as applicable:
   - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [x] [Package tests] at `passthru.tests`.
-  - [x] [NixOS tests] in [nixos/tests].
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
   - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
 - [Nixpkgs Release Notes]
   - [ ] Package update: when the change is major or breaking.
@@ -46,5 +45,5 @@ Message-ID: <20270101003018.QLmo4-T-WTXOfdNThPytAJGE9GbS5D_GHtqaCJQO7vs@z>
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/609993
+GitHub: https://github.com/NixOS/nixpkgs/pull/610017
 base-commit: f9907b29f86b96bd87fea844c316c34054dfc962
