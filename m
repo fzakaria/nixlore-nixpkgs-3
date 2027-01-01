@@ -1,31 +1,36 @@
 From: "2kybe3" <kybe@kybe.xyz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/36] jellyfinPlugins.anidb: init at 14
-Date: Fri, 01 Jan 2027 03:26:49 +0000
-Message-ID: <610036.patch.a0546b227a73@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/36] jellyfinPlugins.anilist: init at 15
+Date: Fri, 01 Jan 2027 03:26:50 +0000
+Message-ID: <610036.patch.c50d1ec18dfc@nixpkgs.nixlore.dev>
 In-Reply-To: <610036@nixpkgs.nixlore.dev>
 References: <610036@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610036/commits/a0546b227a731fbb089e2d982ea1c21aff94870d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610036/commits/c50d1ec18dfcdb62f9ab2b8fdb8519c7c27e03e0
 X-GitHub-Login: kybe236
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../je/jellyfin/plugins/anidb/deps.json       | 352 ++++++++++++++++++
- .../je/jellyfin/plugins/anidb/package.nix     |  27 ++
- 2 files changed, 379 insertions(+)
- create mode 100644 pkgs/by-name/je/jellyfin/plugins/anidb/deps.json
- create mode 100644 pkgs/by-name/je/jellyfin/plugins/anidb/package.nix
+ .../je/jellyfin/plugins/anilist/deps.json     | 222 ++++++++++++++++++
+ .../je/jellyfin/plugins/anilist/package.nix   |  31 +++
+ 2 files changed, 253 insertions(+)
+ create mode 100644 pkgs/by-name/je/jellyfin/plugins/anilist/deps.json
+ create mode 100644 pkgs/by-name/je/jellyfin/plugins/anilist/package.nix
 
-diff --git a/pkgs/by-name/je/jellyfin/plugins/anidb/deps.json b/pkgs/by-name/je/jellyfin/plugins/anidb/deps.json
+diff --git a/pkgs/by-name/je/jellyfin/plugins/anilist/deps.json b/pkgs/by-name/je/jellyfin/plugins/anilist/deps.json
 new file mode 100644
-index 000000000000..2877baf33a2e
+index 000000000000..d55a82a126d5
 --- /dev/null
-+++ b/pkgs/by-name/je/jellyfin/plugins/anidb/deps.json
-@@ -0,0 +1,352 @@
++++ b/pkgs/by-name/je/jellyfin/plugins/anilist/deps.json
+@@ -0,0 +1,222 @@
 +[
++  {
++    "pname": "AnitomySharp.NET6",
++    "version": "0.5.1",
++    "hash": "sha256-D3DJQNza/7e4SYUGoKLamMzDFlS8pEs/0l4nI7JxU18="
++  },
 +  {
 +    "pname": "Diacritics",
 +    "version": "4.1.8",
@@ -85,21 +90,6 @@ index 000000000000..2877baf33a2e
 +    "pname": "Jellyfin.Naming",
 +    "version": "12.4.0",
 +    "hash": "sha256-vKJVQfUqXA+sVOmgOLFZ6l4iooDxsSa9p0NNo8veK9g="
-+  },
-+  {
-+    "pname": "Microsoft.ApplicationInsights",
-+    "version": "2.23.0",
-+    "hash": "sha256-5sf3bg7CZZjHseK+F3foOchEhmVeioePxMZVvS6Rjb0="
-+  },
-+  {
-+    "pname": "Microsoft.Bcl.AsyncInterfaces",
-+    "version": "6.0.0",
-+    "hash": "sha256-49+H/iFwp+AfCICvWcqo9us4CzxApPKC37Q5Eqrw+JU="
-+  },
-+  {
-+    "pname": "Microsoft.CodeCoverage",
-+    "version": "18.9.0",
-+    "hash": "sha256-fubaxGJ8F22BnbJGfx9B7DVZcKPqHopri6eD6gcvwz0="
 +  },
 +  {
 +    "pname": "Microsoft.EntityFrameworkCore",
@@ -165,11 +155,6 @@ index 000000000000..2877baf33a2e
 +    "pname": "Microsoft.Extensions.Configuration.Binder",
 +    "version": "10.0.14",
 +    "hash": "sha256-1uCl0r+ku7c/ZPcx7sl44kP4CSc6D9TxUNzu07e0Ma8="
-+  },
-+  {
-+    "pname": "Microsoft.Extensions.DependencyInjection",
-+    "version": "10.0.0",
-+    "hash": "sha256-LYm9hVlo/R9c2aAKHsDYJ5vY9U0+3Jvclme3ou3BtvQ="
 +  },
 +  {
 +    "pname": "Microsoft.Extensions.DependencyInjection",
@@ -247,46 +232,6 @@ index 000000000000..2877baf33a2e
 +    "hash": "sha256-8u1dXFbG/Uzw5CN9oSHnbz0Ukulj83eW1cXi3Gh+7iw="
 +  },
 +  {
-+    "pname": "Microsoft.NET.Test.Sdk",
-+    "version": "18.9.0",
-+    "hash": "sha256-PBkxJ1SimRYLr8sZIQTFdxmEnwVYmzrl/tLiHbz09bA="
-+  },
-+  {
-+    "pname": "Microsoft.Testing.Extensions.Telemetry",
-+    "version": "2.3.3",
-+    "hash": "sha256-Doo1IAwnDlbqyg2Q6p82RuYYAQ7VkJnY4Pn9MDZqCOs="
-+  },
-+  {
-+    "pname": "Microsoft.Testing.Extensions.TrxReport.Abstractions",
-+    "version": "2.3.3",
-+    "hash": "sha256-YAgHS3B0LwRvIHer285QuSrYCO5FcSpAXazL5pNHB4Y="
-+  },
-+  {
-+    "pname": "Microsoft.Testing.Platform",
-+    "version": "2.3.3",
-+    "hash": "sha256-sH0AyrX0ny0JgVkgRLrvPXIKB55pQWAcd5AERYSzF0o="
-+  },
-+  {
-+    "pname": "Microsoft.Testing.Platform.MSBuild",
-+    "version": "2.3.3",
-+    "hash": "sha256-JeU3+8OebODA2k6KSorm2P7piuQZRdS1hhJKAwdfSJA="
-+  },
-+  {
-+    "pname": "Microsoft.TestPlatform.ObjectModel",
-+    "version": "18.9.0",
-+    "hash": "sha256-/RJOUlUCKDgC0qZ9ALc3nTm7nGa6hFktzxm3OQDscIo="
-+  },
-+  {
-+    "pname": "Microsoft.TestPlatform.TestHost",
-+    "version": "18.9.0",
-+    "hash": "sha256-RSJCqMGYoaT0XlSij6PEyjqAuSSbvN8sAv2bgYwC0e4="
-+  },
-+  {
-+    "pname": "Microsoft.Win32.Registry",
-+    "version": "5.0.0",
-+    "hash": "sha256-9kylPGfKZc58yFqNKa77stomcoNnMeERXozWJzDcUIA="
-+  },
-+  {
 +    "pname": "NEbml",
 +    "version": "1.1.0.5",
 +    "hash": "sha256-MrQLekP6z5y6rfqnCbLefkYv4Fm8di4HqZ/AiYTzBQ4="
@@ -300,112 +245,41 @@ index 000000000000..2877baf33a2e
 +    "pname": "Polly.Core",
 +    "version": "8.7.0",
 +    "hash": "sha256-1AT4Xym9hn2Awgul9WErwXk2bBPN58P9XfRExrIPItg="
-+  },
-+  {
-+    "pname": "SerilogAnalyzer",
-+    "version": "0.15.0",
-+    "hash": "sha256-NG0osFNhuVIHDUOd3ZUpygSd0foH3C2QwECURL9nA00="
-+  },
-+  {
-+    "pname": "SmartAnalyzers.MultithreadingAnalyzer",
-+    "version": "1.1.31",
-+    "hash": "sha256-UOhn4T8f5cql/ix8IHecvP6sHUkw2PmnmEfV0jPRZeI="
-+  },
-+  {
-+    "pname": "StyleCop.Analyzers",
-+    "version": "1.2.0-beta.556",
-+    "hash": "sha256-97YYQcr5vZxTvi36608eUkA1wb6xllZQ7UcXbjrYIfU="
-+  },
-+  {
-+    "pname": "StyleCop.Analyzers.Unstable",
-+    "version": "1.2.0.556",
-+    "hash": "sha256-aVop7a9r+X2RsZETgngBm3qQPEIiPBWgHzicGSTEymc="
-+  },
-+  {
-+    "pname": "System.Security.AccessControl",
-+    "version": "6.0.1",
-+    "hash": "sha256-Ri4m95ZBfopDUGVahbvUIzuUy9D3FQwcXprP2I6IUUE="
-+  },
-+  {
-+    "pname": "xunit.analyzers",
-+    "version": "2.0.0",
-+    "hash": "sha256-nQQNKEqXKsUNxrFJy9f3aTPzCwPpIUkDsdzX0RezCK8="
-+  },
-+  {
-+    "pname": "xunit.runner.visualstudio",
-+    "version": "4.0.0",
-+    "hash": "sha256-1CY2ZY7UEnMdeTFXW4dX4xHD1mB4VWuU1Rsa8ROHcQE="
-+  },
-+  {
-+    "pname": "xunit.v3",
-+    "version": "4.0.0",
-+    "hash": "sha256-zK6hRa/FEtiYqMXwrL5hmyujWn03Fpd95DCflgsQwJU="
-+  },
-+  {
-+    "pname": "xunit.v3.assert",
-+    "version": "4.0.0",
-+    "hash": "sha256-WOBBoTK6gJKqeHeWFv6VOuLl7JEC4rSAv2d2qSl9UdE="
-+  },
-+  {
-+    "pname": "xunit.v3.common",
-+    "version": "4.0.0",
-+    "hash": "sha256-Flp2nc6RTPiUdEx2xkHYTsEmh9NmooI78RAh1MRx8ls="
-+  },
-+  {
-+    "pname": "xunit.v3.core.mtp-v2",
-+    "version": "4.0.0",
-+    "hash": "sha256-aj8zl/awEE4vtV4Pi9l9QJIQUl6zxz1Jfv1xaincxLI="
-+  },
-+  {
-+    "pname": "xunit.v3.extensibility.core",
-+    "version": "4.0.0",
-+    "hash": "sha256-bkiaI3cgFp+Rulmw2AFJWijNyVY5mZWvpp96rqCZLBE="
-+  },
-+  {
-+    "pname": "xunit.v3.mtp-v2",
-+    "version": "4.0.0",
-+    "hash": "sha256-sTGom1kUHOXdGtiac24OLpWaRNWVHVluVI0MejGCVQc="
-+  },
-+  {
-+    "pname": "xunit.v3.runner.common",
-+    "version": "4.0.0",
-+    "hash": "sha256-MowqSUNkZL9UxA1eVEki9yJSubyNvNMi3+rV5SQgu5Q="
-+  },
-+  {
-+    "pname": "xunit.v3.runner.inproc.console",
-+    "version": "4.0.0",
-+    "hash": "sha256-FEazmxxvQ2Ypk9caU9UVl7b/WEn0+TaeQqD1gI9xiaU="
 +  }
 +]
-diff --git a/pkgs/by-name/je/jellyfin/plugins/anidb/package.nix b/pkgs/by-name/je/jellyfin/plugins/anidb/package.nix
+diff --git a/pkgs/by-name/je/jellyfin/plugins/anilist/package.nix b/pkgs/by-name/je/jellyfin/plugins/anilist/package.nix
 new file mode 100644
-index 000000000000..c8684447a8ca
+index 000000000000..2075e50907a6
 --- /dev/null
-+++ b/pkgs/by-name/je/jellyfin/plugins/anidb/package.nix
-@@ -0,0 +1,27 @@
++++ b/pkgs/by-name/je/jellyfin/plugins/anilist/package.nix
+@@ -0,0 +1,31 @@
 +{
 +  fetchFromGitHub,
 +  lib,
 +  mkPlugin,
 +}:
 +mkPlugin (finalAttrs: {
-+  pname = "jellyfin-plugin-anidb";
-+  version = "13";
++  pname = "jellyfin-plugin-anilist";
++  version = "15";
 +
 +  src = fetchFromGitHub {
 +    owner = "jellyfin";
-+    repo = "jellyfin-plugin-anidb";
++    repo = "jellyfin-plugin-anilist";
 +    tag = "v${finalAttrs.version}";
-+    hash = "sha256-OeSaRqY8d+ChUHknpQXhvFmEb7z9NcrekrYJ9FERS8w=";
++    hash = "sha256-2O8hMLU4hNU7PbryBMF+0eOtNDIGuB3D9Njn4FPHz0s=";
 +  };
 +
-+  projectFile = "Jellyfin.Plugin.AniDB/Jellyfin.Plugin.AniDB.csproj";
++  postPatch = ''
++    substituteInPlace ${finalAttrs.projectFile} --replace-fail "10.0.11" "10.0.14"
++  '';
++
++  projectFile = "Jellyfin.Plugin.AniList/Jellyfin.Plugin.AniList.csproj";
 +  nugetDeps = ./deps.json;
 +
 +  meta = {
-+    description = "AniDB metadata provider";
-+    homepage = "https://github.com/jellyfin/jellyfin-plugin-anidb";
-+    changelog = "https://github.com/jellyfin/jellyfin-plugin-anidb/releases/tag/${finalAttrs.src.tag}";
++    description = "AniList metadata provider";
++    homepage = "https://github.com/jellyfin/jellyfin-plugin-anilist";
++    changelog = "https://github.com/jellyfin/jellyfin-plugin-anilist/releases/tag/${finalAttrs.src.tag}";
 +    license = lib.licenses.gpl2Only;
 +    maintainers = [ lib.maintainers.kybe236 ];
 +  };
