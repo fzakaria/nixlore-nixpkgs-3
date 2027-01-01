@@ -1,17 +1,27 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.perplexityai: 0.51.1 -> 0.52.0
-Date: Fri, 01 Jan 2027 20:16:19 +0000
-Message-ID: <609939.r6585822898@nixpkgs.nixlore.dev>
-In-Reply-To: <609939@nixpkgs.nixlore.dev>
-References: <609939@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] box86: Migrate to by-name
+Date: Fri, 01 Jan 2027 20:16:55 +0000
+Message-ID: <610247.rc5118692485@nixpkgs.nixlore.dev>
+In-Reply-To: <610247.patch.112ca55cb0ad@nixpkgs.nixlore.dev>
+References: <610247@nixpkgs.nixlore.dev> <610247.patch.112ca55cb0ad@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609939#pullrequestreview-6585822898
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610247#discussion_r5118692485
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/bo/box86/package.nix b/pkgs/by-name/bo/box86/package.nix
+> @@ -7,20 +7,22 @@
+> [...]
+> -
+>  stdenv.mkDerivation (finalAttrs: {
+>    pname = "box86";
+>    version = "0.3.8";
+>  
+> +  __structuredAttrs = true;
+> +  strictDeps = true;
+> +
 
-Reviewed-by: sarahec <sarahec@users.noreply.github.com>
+Please separate these kinds of changes into a second commit. They make this more than just a migration.
