@@ -1,15 +1,15 @@
 From: "keenanweaver" <keenanweaver@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libretro.openlara: fix build on darwin
-Date: Fri, 01 Jan 2027 13:22:05 +0000
-Message-ID: <608681.merged.1798809725@nixpkgs.nixlore.dev>
-In-Reply-To: <608681@nixpkgs.nixlore.dev>
-References: <608681@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] opensurge: add app bundle on darwin, adopt
+Date: Fri, 01 Jan 2027 13:22:41 +0000
+Message-ID: <609249.merged.1798809761@nixpkgs.nixlore.dev>
+In-Reply-To: <609249@nixpkgs.nixlore.dev>
+References: <609249@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608681
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609249
 X-GitHub-Login: keenanweaver
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1b6b8c3d52e350331c291bec95682f04beb133e5.
+Merged into master as 1a05a7c26d8afe3c47e6d7c25e1da4c9029f7f7d.
