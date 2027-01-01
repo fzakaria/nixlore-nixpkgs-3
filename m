@@ -1,16 +1,25 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "agowa" <agowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] monero: tighten the sandbox
-Date: Tue, 22 Dec 2026 15:28:33 +0000
-Message-ID: <596832.r6462279654@nixpkgs.nixlore.dev>
-In-Reply-To: <596832@nixpkgs.nixlore.dev>
-References: <596832@nixpkgs.nixlore.dev>
+Date: Fri, 01 Jan 2027 19:26:20 +0000
+Message-ID: <596832.rc5118471662@nixpkgs.nixlore.dev>
+In-Reply-To: <596832.rc5018982797@nixpkgs.nixlore.dev>
+References: <596832@nixpkgs.nixlore.dev> <596832.rc5018982797@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596832#pullrequestreview-6462279654
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596832#discussion_r5118471662
+X-GitHub-Login: agowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261222152833.t8s9VjsOgZceoAhAp0sLV9-dP49hLlPE737hT0nCjYc@z>
+Message-ID: <20270101192620.spSWOARAFJDm110vmO65Gg5-nLfFntjJdvwPcw2Qskc@z>
 
-Changes requested.
+> diff --git a/nixos/modules/services/networking/monero.nix b/nixos/modules/services/networking/monero.nix
+> @@ -12,6 +12,23 @@ let
+>  
+>    login = (cfg.rpc.user != null && cfg.rpc.password != null);
+>  
+> +  # Everything monerod ever writes - the generated config, the chain and, since
+
+Hmm, probably needs some easily discoverable documentation then. I ad-hoc don't know how to do that bind mounting (reliably) myself...
+
+(At least the hint of being able to use bind mounts to archive this should go somewhere, people can google the rest)
