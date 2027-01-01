@@ -1,15 +1,15 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "keenanweaver" <keenanweaver@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] shelfmark: 1.8.0 -> 1.9.1; fix update script
+Subject: Re: [PATCH 0/1] slade: 3.3.2 -> 3.3.3
 Date: Fri, 01 Jan 2027 15:39:25 +0000
-Message-ID: <609993.merged.1798817965@nixpkgs.nixlore.dev>
-In-Reply-To: <609993@nixpkgs.nixlore.dev>
-References: <609993@nixpkgs.nixlore.dev>
+Message-ID: <610167.merged.1798817965@nixpkgs.nixlore.dev>
+In-Reply-To: <610167@nixpkgs.nixlore.dev>
+References: <610167@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609993
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610167
+X-GitHub-Login: keenanweaver
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3c548ffb4dc982c6d8d9ceb038d44683e65aff56.
+Merged into master as 48315e44856b29a50a52e271e09cc20370a06b42.
