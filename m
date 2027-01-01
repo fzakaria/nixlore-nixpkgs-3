@@ -1,58 +1,33 @@
-From: "Andreas Wendleder" <andreas.wendleder@proton.me>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] python3Packages.litedram: skip only the tests that need litex-boards
-Date: Fri, 20 Nov 2026 02:45:37 +0000
-Message-ID: <590718.patch.e33e1a2f38c8@nixpkgs.nixlore.dev>
-In-Reply-To: <590718@nixpkgs.nixlore.dev>
-References: <590718@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] python3Packages.litex, python3Packages.litedram: init at 2026.08
+Date: Fri, 01 Jan 2027 17:41:49 +0000
+Message-ID: <590718.rc5117994455@nixpkgs.nixlore.dev>
+In-Reply-To: <590718.patch.84c1ff858637@nixpkgs.nixlore.dev>
+References: <590718@nixpkgs.nixlore.dev> <590718.patch.84c1ff858637@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590718/commits/e33e1a2f38c8cf0c7921ddb62fd94107b0a424b6
-X-GitHub-Login: gonsolo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590718#discussion_r5117994455
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20270101174149.aphn1i0C32sHBLI9Hk-3ZAbI9ynRYSwJnLNRFnTf6gk@z>
 
-Deselecting test_ddr3 by node id also dropped test_ddr3_dll_off and
-test_ddr3_electrical_settings, whose names start the same.
+> diff --git a/pkgs/development/python-modules/litex/default.nix b/pkgs/development/python-modules/litex/default.nix
+> @@ -0,0 +1,98 @@
+> [...]
+> +    tag = finalAttrs.version;
+> +    hash = "sha256-Z2QK3EvzZ/EypPzrOwhshInDXnDzG329p3+umkZpNX0=";
+> +  };
+> +
+> +  # The darwin sandbox shares /tmp between build users.
+> +  postPatch = ''
+> +    substituteInPlace test/build/test_gowin_toolchain.py \
+> +      --replace-fail '"/tmp/test_apicula_gw5"' 'os.path.join(tempfile.gettempdir(), "test_apicula_gw5")'
 
-Assisted-by: Claude Code (Claude Opus 5.5, claude-opus-5-5)
-Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
-Claude-Session: https://claude.ai/code/session_015ELuVQnxYfvRGHKgZVYXSZ
----
- .../python-modules/litedram/default.nix           | 15 +++++++++++----
- 1 file changed, 11 insertions(+), 4 deletions(-)
-
-diff --git a/pkgs/development/python-modules/litedram/default.nix b/pkgs/development/python-modules/litedram/default.nix
-index ed1fdb49c2c5..04c8b0a729e5 100644
---- a/pkgs/development/python-modules/litedram/default.nix
-+++ b/pkgs/development/python-modules/litedram/default.nix
-@@ -35,6 +35,16 @@ buildPythonPackage (finalAttrs: {
-     })
-   ];
- 
-+  # These build boards from litex-boards, which depends on litedram; a deselect would also drop
-+  # test_ddr3_dll_off and test_ddr3_electrical_settings, whose names start the same.
-+  postPatch = ''
-+    for t in sdr ddr3 ddr4; do
-+      substituteInPlace test/test_init.py \
-+        --replace-fail "    def test_$t(self):" "    @unittest.skip('needs litex-boards')
-+        def test_$t(self):"
-+    done
-+  '';
-+
-   build-system = [ setuptools ];
- 
-   dependencies = [
-@@ -45,11 +55,8 @@ buildPythonPackage (finalAttrs: {
-   nativeCheckInputs = [ pytestCheckHook ];
- 
-   disabledTestPaths = [
--    # Need a VexRiscv CPU package, litex-boards, or Verilator and pexpect.
-+    # Need a VexRiscv CPU package, or Verilator and pexpect.
-     "test/test_examples.py"
--    "test/test_init.py::TestInit::test_ddr3"
--    "test/test_init.py::TestInit::test_ddr4"
--    "test/test_init.py::TestInit::test_sdr"
-     "test/test_lpddr4.py::VerilatorLPDDR4Tests"
-     "test/test_lpddr5.py::VerilatorLPDDR5Tests"
-   ];
+```suggestion
+    substituteInPlace test/build/test_gowin_toolchain.py \
+      --replace-fail \
+        '"/tmp/test_apicula_gw5"' \
+        'os.path.join(tempfile.gettempdir(), "test_apicula_gw5")'
+```
