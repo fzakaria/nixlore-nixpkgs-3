@@ -1,34 +1,54 @@
-From: "agowa" <agowa@users.noreply.github.com>
+From: "RudiOnTheAir" <RudiOnTheAir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] monero: tighten the sandbox
-Date: Fri, 01 Jan 2027 19:30:54 +0000
-Message-ID: <596832.rc5118491134@nixpkgs.nixlore.dev>
-In-Reply-To: <596832.rc5019274401@nixpkgs.nixlore.dev>
-References: <596832@nixpkgs.nixlore.dev> <596832.rc5019274401@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] stereotool: 10.71 -> 10.75
+Date: Fri, 01 Jan 2027 22:19:12 +0000
+Message-ID: <610319@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596832#discussion_r5118491134
-X-GitHub-Login: agowa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610319
+X-GitHub-Login: RudiOnTheAir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20270101193054.rGqauxGPZtzwrBRiWCJFKgDr1bl6K126srixxzUlAMY@z>
+Message-ID: <20270101221912.42AM0sGJZBWTCgNhycvbE08gORzoZ4wg3lgGJmadFns@z>
 
-> diff --git a/nixos/modules/services/networking/monero.nix b/nixos/modules/services/networking/monero.nix
-> @@ -301,46 +344,109 @@ in
-> [...]
-> -        StateDirectory = lib.mkIf (lib.strings.hasPrefix "/var/lib/" cfg.dataDir) (
-> -          lib.strings.removePrefix "/var/lib/" cfg.dataDir
-> -        );
-> -        ReadWritePaths = lib.mkIf (!(lib.strings.hasPrefix "/var/lib/" cfg.dataDir)) [ cfg.dataDir ];
-> +        StateDirectory = lib.mkIf dataDirInVarLib (lib.strings.removePrefix "/var/lib/" cfg.dataDir);
-> +        ReadWritePaths = lib.mkIf (!dataDirInVarLib) [ cfg.dataDir ];
->          WorkingDirectory = "${cfg.dataDir}";
-> +
+Update to upstream version 10.75.
 
-Well but the goal is to abstract things. Otherwise we could just remove all of this and tell people to write their own .service unit entirely as "those have little value to someone that knows how systemd works."
+Version 10.75 is the latest v10, and i think it is a good idea to stay on 10, it could be interesting to build a stereotool11 package later. Tested on x86_64-linux. stereo_tool_cmd -h reports 10.75. GUI not testet (headless DEV VM).
 
-I'll leave this one in for now. esp. because little value is still better than nothing. Or do you have a concrete suggestion for how to improve this?
+Other platforms: sources downloaded and hashes updated, not built.
 
-(For me this also serves as self-documenting. So that it is clear that it is not needed when someone else looks at it down the lines)
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
 
-What I wanted to say with this comment is that the `lib.mkDefault ""` is intentional and has effect instead of being an empty placeholder. Esp. to people not that familiar with systemd it otherwise looks like some hardening is still missing...
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/610319
+base-commit: 00a98051ecb70ca285ac643a6a2f255e9c602740
