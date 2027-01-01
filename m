@@ -1,52 +1,51 @@
-From: "Rafael Ieda" <git@ieda.me>
+From: "JonasFranke" <JonasFranke@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] x16: add iedame to maintainers
-Date: Fri, 01 Jan 2027 12:11:45 +0000
-Message-ID: <610126.patch.1b50f7d7ee76@nixpkgs.nixlore.dev>
-In-Reply-To: <610126@nixpkgs.nixlore.dev>
-References: <610126@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] jinja2-cli: update to v1.1.1
+Date: Fri, 01 Jan 2027 12:06:56 +0000
+Message-ID: <610124@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610126/commits/1b50f7d7ee76d1a3e2f86f43ed1f098b933fda87
-X-GitHub-Login: iedame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610124
+X-GitHub-Login: JonasFranke
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20270101120656.sq1MbWgIBsW2obsYzJOR2R3WKZhG0YUqkHmpE64dyD4@z>
 
-Assisted-by: Claude Code (claude-opus-5-6)
+## Things done
+- updated to package to v1.1.1
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
 ---
- pkgs/by-name/x1/x16/package.nix | 5 ++++-
- pkgs/by-name/x1/x16/rom.nix     | 5 ++++-
- 2 files changed, 8 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/x1/x16/package.nix b/pkgs/by-name/x1/x16/package.nix
-index 40fbf352ecb7..51fe637b8f83 100644
---- a/pkgs/by-name/x1/x16/package.nix
-+++ b/pkgs/by-name/x1/x16/package.nix
-@@ -62,7 +62,10 @@ stdenv.mkDerivation (finalAttrs: {
-     description = "Official emulator of CommanderX16 8-bit computer";
-     changelog = "https://github.com/X16Community/x16-emulator/blob/${finalAttrs.src.rev}/RELEASES.md";
-     license = lib.licenses.bsd2;
--    maintainers = with lib.maintainers; [ pluiedev ];
-+    maintainers = with lib.maintainers; [
-+      iedame
-+      pluiedev
-+    ];
-     mainProgram = "x16emu";
-     inherit (SDL2.meta) platforms;
-   };
-diff --git a/pkgs/by-name/x1/x16/rom.nix b/pkgs/by-name/x1/x16/rom.nix
-index e3a80a6daf62..eed799b2643f 100644
---- a/pkgs/by-name/x1/x16/rom.nix
-+++ b/pkgs/by-name/x1/x16/rom.nix
-@@ -56,7 +56,10 @@ stdenv.mkDerivation (finalAttrs: {
-     homepage = "https://github.com/X16Community/x16-rom";
-     description = "ROM file for CommanderX16 8-bit computer";
-     license = lib.licenses.bsd2;
--    maintainers = with lib.maintainers; [ pluiedev ];
-+    maintainers = with lib.maintainers; [
-+      iedame
-+      pluiedev
-+    ];
-     inherit (cc65.meta) platforms;
-     broken = stdenv.hostPlatform.isDarwin;
-   };
+GitHub: https://github.com/NixOS/nixpkgs/pull/610124
+base-commit: fd67a2570395a26120de3c2717ead7173c5d065b
