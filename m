@@ -1,54 +1,44 @@
-From: "Cameo007" <Cameo007@users.noreply.github.com>
+From: "Pascal Dietrich" <cameo007@mintux.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] andcli: 2.9.1 -> 2.9.2
-Date: Fri, 01 Jan 2027 10:31:48 +0000
-Message-ID: <610102@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] andcli: 2.9.1 -> 2.9.2
+Date: Fri, 01 Jan 2027 10:31:49 +0000
+Message-ID: <610102.patch.89ca50a66ac9@nixpkgs.nixlore.dev>
+In-Reply-To: <610102@nixpkgs.nixlore.dev>
+References: <610102@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610102
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610102/commits/89ca50a66ac98573e6650a92865b2801f4c0d44b
 X-GitHub-Login: Cameo007
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Update andcli to 2.9.2
-
-[Changelog](https://github.com/tjblackheart/andcli/releases/tag/v2.9.2)
-Diff:[https://github.com/tjblackheart/andcli/compare/v2.9.1...v2.9.2](https://github.com/tjblackheart/andcli/compare/v2.9.1...v2.9.2)
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/610102
-base-commit: 4ea4d77c876478c7753bf43f36af6f6eabf483d9
+ pkgs/by-name/an/andcli/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/an/andcli/package.nix b/pkgs/by-name/an/andcli/package.nix
+index d56bdee74157..4be4af53f3e6 100644
+--- a/pkgs/by-name/an/andcli/package.nix
++++ b/pkgs/by-name/an/andcli/package.nix
+@@ -9,7 +9,7 @@
+ 
+ buildGoModule (finalAttrs: {
+   pname = "andcli";
+-  version = "2.9.1";
++  version = "2.9.2";
+ 
+   __structuredAttrs = true;
+ 
+@@ -19,10 +19,10 @@ buildGoModule (finalAttrs: {
+     owner = "tjblackheart";
+     repo = "andcli";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-N/CKAtHLhUhAi6eSyS/tgADYGLeCPcw5BGLJKmqyWyc=";
++    hash = "sha256-GMvQxb5ZFrI4zlOaKdf6X7ZkOGF+JLGxW7JFMKYxkAw=";
+   };
+ 
+-  vendorHash = "sha256-+qz2vIh4GTkdmhjGvYqJYZ9ZMI9f+yXObmyGHk/5Cyg=";
++  vendorHash = "sha256-h4TGolSRGUYHb26BIxE18uizOD3d8eDQZp7ILzxuJJk=";
+ 
+   ldflags = [
+     "-s"
