@@ -1,61 +1,26 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "newAM" <newAM@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] getmail6: 6.21.04 -> 6.22.00
-Date: Thu, 31 Dec 2026 18:54:03 +0000
-Message-ID: <609923.patch.dd5d84997540@nixpkgs.nixlore.dev>
-In-Reply-To: <609923@nixpkgs.nixlore.dev>
-References: <609923@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fclones: fix build
+Date: Fri, 01 Jan 2027 20:26:29 +0000
+Message-ID: <609530.rc5118732182@nixpkgs.nixlore.dev>
+In-Reply-To: <609530.rc5116707428@nixpkgs.nixlore.dev>
+References: <609530@nixpkgs.nixlore.dev> <609530.rc5116707428@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609923/commits/dd5d84997540128c507c04ae587f058d8f17a747
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609530#discussion_r5118732182
+X-GitHub-Login: newAM
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20270101202629.m4CuLvcKU_mDUyemhQi12QU4bzvE4BEJKqOAkk8PMa4@z>
 
-Diff: https://github.com/getmail6/getmail6/compare/v6.21.04...v6.22.00
+> diff --git a/pkgs/by-name/fc/fclones/package.nix b/pkgs/by-name/fc/fclones/package.nix
+> @@ -29,6 +29,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
+>    checkFlags = [
+>      # ofborg sometimes fails with "Resource temporarily unavailable"
+>      "--skip=cache::test::return_none_if_different_transform_was_used"
+> +    # Nix sandbox returns ENOTSUP for xattrs
+> +    "--skip=reflink::test::test_reflink_command_fills_file_with_content_anyos"
 
-Changelog: https://github.com/getmail6/getmail6/blob/v6.22.00/docs/CHANGELOG
----
- pkgs/by-name/ge/getmail6/package.nix | 9 +++++----
- 1 file changed, 5 insertions(+), 4 deletions(-)
+This consistently failed for me, but it may be due to the fact that I'm running ZFS.  What's your FS?
 
-diff --git a/pkgs/by-name/ge/getmail6/package.nix b/pkgs/by-name/ge/getmail6/package.nix
-index 52b152f732f8..e2907a512811 100644
---- a/pkgs/by-name/ge/getmail6/package.nix
-+++ b/pkgs/by-name/ge/getmail6/package.nix
-@@ -8,14 +8,14 @@
- 
- python3.pkgs.buildPythonApplication (finalAttrs: {
-   pname = "getmail6";
--  version = "6.21.04";
-+  version = "6.22.00";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "getmail6";
-     repo = "getmail6";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-UQEbY/lWrf5miHyW3enkBqk39TePzZIClg+NY8ulzAs=";
-+    hash = "sha256-G2wRyjFEpFhT1OxE76ln5LObnDDNv/Dh35aRYbd+yCQ=";
-   };
- 
-   build-system = with python3.pkgs; [
-@@ -35,7 +35,9 @@ python3.pkgs.buildPythonApplication (finalAttrs: {
-     sed -e 's,/usr/bin/getmail,$(dirname $0)/getmail,' -i getmails
- 
-     substituteInPlace test/test_mock_servers.py \
--      --replace-fail '/bin/true' '${lib.getExe' coreutils "true"}'
-+      --replace-fail ' /usr/bin/true' ' ${lib.getExe' coreutils "true"}'
-+    substituteInPlace test/{test_mark_read,test_mock_servers,test_scram}.py \
-+      --replace-fail ' /bin/true' ' ${lib.getExe' coreutils "true"}'
-   '';
- 
-   nativeCheckInputs = with python3.pkgs; [
-@@ -46,7 +48,6 @@ python3.pkgs.buildPythonApplication (finalAttrs: {
-     # incompatible with sandbox
-     "test_full_imap"
-     "test_idle_expunge_abort_imap"
--    "test_imap_ssl_parameters"
-   ];
- 
-   meta = {
+Edit: also it fails on Hydra.
