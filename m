@@ -1,35 +1,27 @@
-From: "Darius Jahandarie" <djahandarie@gmail.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libsndfile: backport fix for CVE-2025-52194
-Date: Fri, 01 Jan 2027 13:19:37 +0000
-Message-ID: <610146.patch.f2f70b92f9ea@nixpkgs.nixlore.dev>
-In-Reply-To: <610146@nixpkgs.nixlore.dev>
-References: <610146@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] capnproto-rust: 0.28.3 -> 0.28.5
+Date: Fri, 01 Jan 2027 13:39:07 +0000
+Message-ID: <609265.c8282236865@nixpkgs.nixlore.dev>
+In-Reply-To: <609265@nixpkgs.nixlore.dev>
+References: <609265@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610146/commits/f2f70b92f9ea1d063f4634343c8780d20218a7f2
-X-GitHub-Login: djahandarie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609265#issuecomment-8282236865
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Assisted-by: Codex (GPT-6)
----
- pkgs/by-name/li/libsndfile/package.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/li/libsndfile/package.nix b/pkgs/by-name/li/libsndfile/package.nix
-index c8d8f217dcb0..a16fe3481c30 100644
---- a/pkgs/by-name/li/libsndfile/package.nix
-+++ b/pkgs/by-name/li/libsndfile/package.nix
-@@ -65,6 +65,11 @@ stdenv.mkDerivation (finalAttrs: {
-       url = "https://github.com/libsndfile/libsndfile/commit/cdadf9a65fdc1f28da9d235eb443d5f5e57010d2.patch";
-       hash = "sha256-GxyE9rYHFVT0RXjHYzHyrooqboa9SZKIR8kw1oEHffI=";
-     })
-+    (fetchpatch {
-+      name = "CVE-2025-52194.patch";
-+      url = "https://github.com/libsndfile/libsndfile/commit/7ff854d1e0bd9a751a9ff52ed980c62afced91fe.patch";
-+      hash = "sha256-D3IgGI2swqu6LTpk8aGxiyZS08Dc09cUVs2pVErDogE=";
-+    })
-   ];
- 
-   nativeBuildInputs = [
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 609265`
+Commit: `9b1884ed4a1b4f27479960587a5df4380e3f6202`
+
+---
+### `aarch64-darwin`
+
+  ✅ 1 package built:
+
+- capnproto-rust
