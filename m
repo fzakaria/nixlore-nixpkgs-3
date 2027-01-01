@@ -1,27 +1,27 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libretro.openmsx: init at 0-unstable-2026-12-23
-Date: Fri, 01 Jan 2027 15:08:45 +0000
-Message-ID: <610104.rc5117226542@nixpkgs.nixlore.dev>
-In-Reply-To: <610104.patch.fb4d5fbbbb03@nixpkgs.nixlore.dev>
-References: <610104@nixpkgs.nixlore.dev> <610104.patch.fb4d5fbbbb03@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lint-staged: 17.7.0 -> 17.7.1
+Date: Fri, 01 Jan 2027 15:09:10 +0000
+Message-ID: <605096.c8283969039@nixpkgs.nixlore.dev>
+In-Reply-To: <605096@nixpkgs.nixlore.dev>
+References: <605096@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610104#discussion_r5117226542
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605096#issuecomment-8283969039
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/li/libretroPackages/cores/openmsx.nix b/pkgs/by-name/li/libretroPackages/cores/openmsx.nix
-> @@ -0,0 +1,100 @@
-> [...]
-> +    rev = "02184f72dfb1e4ee13a403f95eedd2ee79eb76d0";
-> +    hash = "sha256-xNxKkw7S8jLk8fHwejNbQ7rVhkJzILmJGgCTo780sk4=";
-> +  };
-> +
-> +  # Shut down Tcl before the core is unloaded, otherwise RetroArch hangs on exit
-> +  postPatch = ''
-> +    substituteInPlace src/libretro/LibretroCore.cc \
-> +      --replace-fail "void retro_deinit() {}" "void retro_deinit() { Tcl_Finalize(); }"
+## `nixpkgs-review` result
 
-Can we upstream this instead?
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 605096`
+Commit: `87575d128659bc84b6f8853ccbaf4a052ad21bda`
+
+---
+### `aarch64-darwin`
+
+  ✅ 1 package built:
+
+- lint-staged
