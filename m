@@ -1,15 +1,24 @@
-From: "DerDennisOP" <DerDennisOP@users.noreply.github.com>
+From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 019/100] [Backport release-26.11] alist: 3.69.0 -> 3.70.0 (#608356)
+Subject: Re: [PATCH 000/100] Gradient 26.11 libgit2 1.9.8
 Date: Fri, 01 Jan 2027 09:52:14 +0000
-Message-ID: <610097.patch.d5769796b6c8@nixpkgs.nixlore.dev>
+Message-ID: <610097.r6582543939@nixpkgs.nixlore.dev>
 In-Reply-To: <610097@nixpkgs.nixlore.dev>
 References: <610097@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610097/commits/d5769796b6c84974593a244d7d1c5bcaa6b03b58
-X-GitHub-Login: DerDennisOP
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610097#pullrequestreview-6582543939
+X-GitHub-Login: nixpkgs-branch-check
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit d5769796b6c84974593a244d7d1c5bcaa6b03b58 is a merge and has no patch of its own.]
+Changes requested.
+
+The PR's base branch is set to `master`, but 4434 commits from the `release-26.11` branch are included. Make sure you know the [right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions), then:
+- If the changes should go to the `release-26.11` branch, [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request).
+- If the changes should go to the `master` branch, rebase your PR onto the correct merge-base:
+  ```bash
+  # git rebase --onto $(git merge-base upstream/master HEAD) $(git merge-base upstream/release-26.11 HEAD)
+  git rebase --onto 8d7adf10bf0789cc5f58ecd511ee9f94334c429a 7bce4063b17c4da6a1d82afbfe25c8d0dad074ba
+  git push --force-with-lease
+  ```
