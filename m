@@ -1,50 +1,28 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "Moraxyc" <Moraxyc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] python3Packages.llama-index-vector-stores-postgres: relax sqlalchemy
-Date: Thu, 31 Dec 2026 16:12:43 +0000
-Message-ID: <609884.patch.7444bac19820@nixpkgs.nixlore.dev>
-In-Reply-To: <609884@nixpkgs.nixlore.dev>
-References: <609884@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] grub2: fix cross-musl build and avoid leaking build bash
+Date: Fri, 01 Jan 2027 21:51:50 +0000
+Message-ID: <593013.rc5119090656@nixpkgs.nixlore.dev>
+In-Reply-To: <593013.rc5117634632@nixpkgs.nixlore.dev>
+References: <593013@nixpkgs.nixlore.dev> <593013.rc5117634632@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609884/commits/7444bac1982090ce68cc22f1b506204d6eaea1c9
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593013#discussion_r5119090656
+X-GitHub-Login: Moraxyc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../llama-index-vector-stores-postgres/default.nix         | 7 ++++++-
- 1 file changed, 6 insertions(+), 1 deletion(-)
+> diff --git a/pkgs/by-name/gr/grub2/package.nix b/pkgs/by-name/gr/grub2/package.nix
+> @@ -326,6 +328,9 @@ stdenv.mkDerivation rec {
+>  
+>      patchShebangs $out/lib/grub/*/modinfo.sh
+>      sed -i $out/lib/grub/*/modinfo.sh -e "/grub_target_cppflags=/ s|'.*'|' '|"
+> +  ''
+> +  + lib.optionalString (!lib.systems.equals stdenv.buildPlatform stdenv.hostPlatform) ''
+> +    sed -i "1s|^#!.*|#!${runtimeShell}|" $out/lib/grub/*/modinfo.sh
 
-diff --git a/pkgs/development/python-modules/llama-index-vector-stores-postgres/default.nix b/pkgs/development/python-modules/llama-index-vector-stores-postgres/default.nix
-index b4e8b012d72f..0725547e24cd 100644
---- a/pkgs/development/python-modules/llama-index-vector-stores-postgres/default.nix
-+++ b/pkgs/development/python-modules/llama-index-vector-stores-postgres/default.nix
-@@ -7,6 +7,7 @@
-   pgvector,
-   hatchling,
-   psycopg2,
-+  sqlalchemy,
- }:
- 
- buildPythonPackage (finalAttrs: {
-@@ -22,7 +23,10 @@ buildPythonPackage (finalAttrs: {
- 
-   pythonRemoveDeps = [ "psycopg2-binary" ];
- 
--  pythonRelaxDeps = [ "pgvector" ];
-+  pythonRelaxDeps = [
-+    "pgvector"
-+    "sqlalchemy"
-+  ];
- 
-   build-system = [ hatchling ];
- 
-@@ -31,6 +35,7 @@ buildPythonPackage (finalAttrs: {
-     llama-index-core
-     pgvector
-     psycopg2
-+    sqlalchemy
-   ];
- 
-   pythonImportsCheck = [ "llama_index.vector_stores.postgres" ];
+I originally put the `sed` in `postInstall` because I saw the existing `patchShebangs $out/lib/grub/*/modinfo.sh` there and just added it right below without checking how `modinfo.sh` was generated.
+
+Checking the source now, I missed that `grub-core/modinfo.sh.in` uses `#!@BUILD_SHEBANG@` directly, and that the existing `patchShebangs` call was already a no-op (`modinfo.sh` is installed as non-executable `platform_DATA`, and `BUILD_SHEBANG` already expands to a `/nix/store` path). You're also right about `BUILD_SHEBANG` itself: it's used by `genmod.sh.in`, `gensyminfo.sh.in`, and the tests, so changing it globally would break cross builds.
+
+Thanks for catching this! I'll move the substitution into `postPatch` and removed the redundant `patchShebangs` line.
