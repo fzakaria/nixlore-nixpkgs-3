@@ -1,19 +1,15 @@
-From: "jpds" <jpds@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/15] python3Packages.fastmcp: 3.4.18 -> 4.1.8
-Date: Fri, 01 Jan 2027 20:39:09 +0000
-Message-ID: <563493.r6585925784@nixpkgs.nixlore.dev>
-In-Reply-To: <563493@nixpkgs.nixlore.dev>
-References: <563493@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Revert "modular-services: add user creation/spec support"
+Date: Fri, 01 Jan 2027 20:39:21 +0000
+Message-ID: <609609.c8290432023@nixpkgs.nixlore.dev>
+In-Reply-To: <609609@nixpkgs.nixlore.dev>
+References: <609609@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563493#pullrequestreview-6585925784
-X-GitHub-Login: jpds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609609#issuecomment-8290432023
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Verified mcp-clickhouse 0.10.0 works with nixosTests.clickhouse.mcp on top of this branch.
-
-Reviewed-by: jpds <jpds@users.noreply.github.com>
+I think it's time to merge this revert.
