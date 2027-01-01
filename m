@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] home-assistant-custom-components.anker_solix_official: 1.5.1 -> 1.6.0
-Date: Fri, 01 Jan 2027 16:18:26 +0000
-Message-ID: <610206.merged.1798820306@nixpkgs.nixlore.dev>
-In-Reply-To: <610206@nixpkgs.nixlore.dev>
-References: <610206@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hypseus-singe: 3.0.2 -> 3.0.3
+Date: Fri, 01 Jan 2027 16:18:44 +0000
+Message-ID: <610178.merged.1798820324@nixpkgs.nixlore.dev>
+In-Reply-To: <610178@nixpkgs.nixlore.dev>
+References: <610178@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610206
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610178
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 93437eb1123bbcb8ec13ff076c6314e1f7f14083.
+Merged into master as 24fb91340da28397e2160eb1c1ad02b5ad11c20d.
