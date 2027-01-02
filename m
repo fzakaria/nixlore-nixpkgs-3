@@ -1,55 +1,18 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] python3Packages.turbohtml: disable tests depending on html5lib
-Date: Fri, 01 Jan 2027 23:55:30 +0000
-Message-ID: <610364.patch.7e6b19080b2a@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] python3Packages.html5lib: mark inecure
+Date: Sat, 02 Jan 2027 00:11:25 +0000
+Message-ID: <610364.r6586908348@nixpkgs.nixlore.dev>
 In-Reply-To: <610364@nixpkgs.nixlore.dev>
 References: <610364@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610364/commits/7e6b19080b2a988e6e5d1af46eeb8c9c1cb9cee4
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610364#pullrequestreview-6586908348
+X-GitHub-Login: nixpkgs-branch-check
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20270102001125.jpS4hCGmxjlIxchxHdh4gteLUIleJ7Z5kq8_LOpeU70@z>
 
----
- .../development/python-modules/turbohtml/default.nix | 12 ++++++++++--
- 1 file changed, 10 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/turbohtml/default.nix b/pkgs/development/python-modules/turbohtml/default.nix
-index 5a6f2744205b..c19f183a1b2b 100644
---- a/pkgs/development/python-modules/turbohtml/default.nix
-+++ b/pkgs/development/python-modules/turbohtml/default.nix
-@@ -3,7 +3,6 @@
-   coverage,
-   docutils,
-   fetchFromGitHub,
--  html5lib,
-   httpx2,
-   jinja2,
-   lib,
-@@ -69,7 +68,6 @@ buildPythonPackage (finalAttrs: {
-   nativeCheckInputs = [
-     coverage # imported in tests/test_fuzz_round_trip_cli.py
-     docutils
--    html5lib
-     httpx2
-     jinja2
-     pyperf
-@@ -89,6 +87,16 @@ buildPythonPackage (finalAttrs: {
-     "tests/_html/url/test_idna.py"
-     "tests/conformance"
-     "tests/url/test_idna.py"
-+    # tests depend on insecure html5lib
-+    "tests/query/test_xslt.py"
-+    "tests/test_fuzz_html5lib_reference.py"
-+    "tests/test_fuzz_html5lib_templates.py"
-+    "tests/test_fuzz_js_names_reader.py"
-+    "tests/test_fuzz_round_trip_checks.py"
-+    "tests/test_fuzz_round_trip_cli.py"
-+    "tests/test_fuzz_sanitize_oracles.py"
-+    "tests/test_fuzz_sanitize_oracles_cli.py"
-+    "tests/test_fuzz_target_edges.py"
-   ];
- 
-   disabledTests = [
+The PR's base branch is set to `master`, but this PR causes 7273 rebuilds.
+It is therefore considered a mass rebuild.
+Please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging`).
