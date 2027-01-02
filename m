@@ -1,15 +1,15 @@
-From: "prusnak" <prusnak@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ollama: Pass appropriate cmake flags into internal llama-cpp
-Date: Sat, 02 Jan 2027 12:20:33 +0000
-Message-ID: <606755.c8306685207@nixpkgs.nixlore.dev>
-In-Reply-To: <606755@nixpkgs.nixlore.dev>
-References: <606755@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.11] linuxPackages.rtl88x2bu: 0-unstable-2026-10-27 -> 0-unstable-2026-12-04
+Date: Sat, 02 Jan 2027 12:20:50 +0000
+Message-ID: <610337.c8306689936@nixpkgs.nixlore.dev>
+In-Reply-To: <610337@nixpkgs.nixlore.dev>
+References: <610337@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606755#issuecomment-8306685207
-X-GitHub-Login: prusnak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610337#issuecomment-8306689936
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build ollama-vulkan
+https://hydra.nixos.org/build/359369621
