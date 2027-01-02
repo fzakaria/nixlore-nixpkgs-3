@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] fastrpc: init at 1.0.10
-Date: Sat, 02 Jan 2027 09:39:13 +0000
-Message-ID: <595228.c8303912876@nixpkgs.nixlore.dev>
-In-Reply-To: <595228@nixpkgs.nixlore.dev>
-References: <595228@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qownnotes: 26.12.10 -> 27.1.0
+Date: Sat, 02 Jan 2027 09:39:18 +0000
+Message-ID: <610456.merged.1798882758@nixpkgs.nixlore.dev>
+In-Reply-To: <610456@nixpkgs.nixlore.dev>
+References: <610456@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595228#issuecomment-8303912876
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610456
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-already-reviewed/2617/3641
+Merged into master as b7782e86d9a3c8ac1981a5efb2fbc4faaa957323.
