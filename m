@@ -1,12 +1,12 @@
 From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] [Backport release-26.05] linuxPackages.nvidiaPackages.legacy_*: update kernel patches
-Date: Sat, 02 Jan 2027 08:27:20 +0000
-Message-ID: <578687.closed.1798878440@nixpkgs.nixlore.dev>
-In-Reply-To: <578687@nixpkgs.nixlore.dev>
-References: <578687@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] romm: 5.2.0 -> 5.4.1
+Date: Sat, 02 Jan 2027 08:27:21 +0000
+Message-ID: <579349.closed.1798878441@nixpkgs.nixlore.dev>
+In-Reply-To: <579349@nixpkgs.nixlore.dev>
+References: <579349@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578687
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579349
 X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
