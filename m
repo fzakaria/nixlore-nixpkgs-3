@@ -1,18 +1,23 @@
-From: "zacharyweiss" <zacharyweiss@users.noreply.github.com>
+From: "LucasFA" <LucasFA@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] deark: 1.7.2 -> 1.7.4
-Date: Fri, 12 Jun 2026 16:59:40 +0000
-Message-ID: <530897.r4487603217@nixpkgs.nixlore.dev>
-In-Reply-To: <530897@nixpkgs.nixlore.dev>
-References: <530897@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linuxPackages.qc71_laptop: install module through modules_install
+Date: Sat, 02 Jan 2027 02:18:29 +0000
+Message-ID: <588440.rc5120153415@nixpkgs.nixlore.dev>
+In-Reply-To: <588440.patch.d7ae7781cc5f@nixpkgs.nixlore.dev>
+References: <588440@nixpkgs.nixlore.dev> <588440.patch.d7ae7781cc5f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530897#pullrequestreview-4487603217
-X-GitHub-Login: zacharyweiss
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588440#discussion_r5120153415
+X-GitHub-Login: LucasFA
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20260612165940.zUL6_yhjR8i8lxhru2I_DAiA1D48_O9Z_UfXUCBSEC4@z>
 
-Changes requested.
+> diff --git a/pkgs/os-specific/linux/qc71_laptop/default.nix b/pkgs/os-specific/linux/qc71_laptop/default.nix
+> @@ -44,5 +51,6 @@ stdenv.mkDerivation rec {
+>        lucasfa
+>      ];
+>      platforms = [ "x86_64-linux" ];
+> +    broken = kernel.kernelOlder "6.6";
 
-Appears to break compilation on Darwin, need to investigate further
+Non-blocking: I sent up a [PR](https://github.com/pobrn/qc71_laptop/pull/27) uptream fixing the build in 6.1.
+Feel free to fast-forward/cherry-pick [this commit](https://github.com/LucasFA/nixpkgs/commit/1c6220efcd28c1d5fce1c1de6f9a7e2c48fda5c1) on top of this PR.
