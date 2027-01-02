@@ -1,15 +1,44 @@
-From: "symphorien" <symphorien@users.noreply.github.com>
+From: "rtacconi" <rtacconi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] simh: 3.12-2 -> 3.12-5
-Date: Sat, 02 Jan 2027 14:46:56 +0000
-Message-ID: <607353.merged.1798901216@nixpkgs.nixlore.dev>
-In-Reply-To: <607353@nixpkgs.nixlore.dev>
-References: <607353@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] blood: init at 0.0.30
+Date: Sat, 02 Jan 2027 12:54:33 +0000
+Message-ID: <610538@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607353
-X-GitHub-Login: symphorien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610538
+X-GitHub-Login: rtacconi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20270102125433.YPv4UmfK-rJKt_dK5aiaKnN7TeCwumoOnhWQaTww9So@z>
 
-Merged into master as 7ae1fb900e3dcef0edf2193b8810d817654fdb69.
+Add Blood programming language package
+
+Homepage: https://blood-lang.org/
+Based on: #606197, #606273
+Reverted in: #606380
+
+Assisted-by: Claude Code (claude-sonnet-5-6)
+
+## Things done
+
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/610538
+base-commit: 7ae1fb900e3dcef0edf2193b8810d817654fdb69
