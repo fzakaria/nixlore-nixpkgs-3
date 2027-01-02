@@ -1,38 +1,30 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] opustags: 1.10.1 -> 1.10.2
-Date: Sat, 02 Jan 2027 13:29:40 +0000
-Message-ID: <610563.patch.7b8c213c9603@nixpkgs.nixlore.dev>
-In-Reply-To: <610563@nixpkgs.nixlore.dev>
-References: <610563@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.11] phpstan: install bash completion
+Date: Sat, 02 Jan 2027 13:29:44 +0000
+Message-ID: <610555.c8307939892@nixpkgs.nixlore.dev>
+In-Reply-To: <610555@nixpkgs.nixlore.dev>
+References: <610555@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610563/commits/7b8c213c96036c611d241d2d29c021a152737487
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610555#issuecomment-8307939892
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/op/opustags/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+@patka-123 wants to merge this PR.
 
-diff --git a/pkgs/by-name/op/opustags/package.nix b/pkgs/by-name/op/opustags/package.nix
-index 2ad8c0916199..f4d055b3d894 100644
---- a/pkgs/by-name/op/opustags/package.nix
-+++ b/pkgs/by-name/op/opustags/package.nix
-@@ -14,13 +14,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "opustags";
--  version = "1.10.1";
-+  version = "1.10.2";
- 
-   src = fetchFromGitHub {
-     owner = "fmang";
-     repo = "opustags";
-     rev = finalAttrs.version;
--    sha256 = "sha256-0lo+4VMYXGwXUuRxU1xZRxzlUQ4o4n/CDHXDM27FK44=";
-+    sha256 = "sha256-v3ayDwR+IHqWoWzu3UiRvvXlT3OlZ174WkY3KdfXD/o=";
-   };
- 
-   nativeBuildInputs = [
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
+  - :white_check_mark: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
+  - :white_large_square: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: patka-123 is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
+- :white_check_mark: patka-123 is a maintainer of all touched packages on the release-26.11 branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/release-26.11) for merge (#306934)
