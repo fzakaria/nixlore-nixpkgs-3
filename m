@@ -1,12 +1,12 @@
 From: "Guelakais" <Guelakais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] blood: init at 0.0.30
-Date: Sat, 02 Jan 2027 14:12:38 +0000
-Message-ID: <610538.rc5122740528@nixpkgs.nixlore.dev>
+Date: Sat, 02 Jan 2027 14:14:30 +0000
+Message-ID: <610538.rc5122747373@nixpkgs.nixlore.dev>
 In-Reply-To: <610538.patch.73229cd86355@nixpkgs.nixlore.dev>
 References: <610538@nixpkgs.nixlore.dev> <610538.patch.73229cd86355@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610538#discussion_r5122740528
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610538#discussion_r5122747373
 X-GitHub-Login: Guelakais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,13 +15,13 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/by-name/bl/blood/package.nix b/pkgs/by-name/bl/blood/package.nix
 > @@ -0,0 +1,183 @@
 > [...]
-> +  ];
+> +        --set-default BLOOD_CC ${lib.getExe llvmPackages.clang} \
+> +        --suffix PATH : ${toolchainPath}${darwinWrapperFlags}
+> +    done
 > +
-> +  buildInputs = lib.optionals stdenv.hostPlatform.isDarwin [
-> +    apple-sdk_15
-> +    (darwinMinVersionHook "15.0")
-> +  ];
+> +    runHook postInstall
+> +  '';
 > +
-> +  dontConfigure = true;
+> +  doInstallCheck = true;
 
-Why? You'll need to add a comment, which explains, why `dontConfigure = true;` is important in this case
+Additionally, you'll need to add `doCheck = true;`.
