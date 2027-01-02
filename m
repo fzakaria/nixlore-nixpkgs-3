@@ -1,32 +1,20 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] python3Packages.rdflib: reduce test dependencies
-Date: Fri, 01 Jan 2027 23:55:29 +0000
-Message-ID: <610364.patch.84b536a56569@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.html5lib: mark inecure
+Date: Sat, 02 Jan 2027 00:11:25 +0000
+Message-ID: <610364.r6586908348@nixpkgs.nixlore.dev>
 In-Reply-To: <610364@nixpkgs.nixlore.dev>
 References: <610364@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610364/commits/84b536a56569c2d6cf4a669b3e51573f8b6fb7d5
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610364#pullrequestreview-6586908348
+X-GitHub-Login: nixpkgs-branch-check
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20270102001125.EbljV9ZNt5XRnNoWWytdGaB7Yaqxarp54esAJ-8NozU@z>
 
----
- pkgs/development/python-modules/rdflib/default.nix | 3 +--
- 1 file changed, 1 insertion(+), 2 deletions(-)
+Changes requested.
 
-diff --git a/pkgs/development/python-modules/rdflib/default.nix b/pkgs/development/python-modules/rdflib/default.nix
-index 61c14af1cf66..2fce6216b914 100644
---- a/pkgs/development/python-modules/rdflib/default.nix
-+++ b/pkgs/development/python-modules/rdflib/default.nix
-@@ -54,8 +54,7 @@ buildPythonPackage rec {
-     pytestCheckHook
-     setuptools
-   ]
--  ++ optional-dependencies.networkx
--  ++ optional-dependencies.html;
-+  ++ optional-dependencies.networkx;
- 
-   disabledTestPaths = [
-     # requires network access
+The PR's base branch is set to `master`, but this PR causes 7273 rebuilds.
+It is therefore considered a mass rebuild.
+Please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging`).
