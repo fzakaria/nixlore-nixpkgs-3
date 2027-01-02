@@ -1,30 +1,32 @@
-From: "winterqt" <winterqt@users.noreply.github.com>
+From: "tetragongd" <tetragongd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] inTreeCargoUpdater: init, use for Rust packages with in-tree source
-Date: Sat, 02 Jan 2027 05:45:50 +0000
-Message-ID: <607971.rc5120924244@nixpkgs.nixlore.dev>
-In-Reply-To: <607971.patch.e0010a711ab2@nixpkgs.nixlore.dev>
-References: <607971@nixpkgs.nixlore.dev> <607971.patch.e0010a711ab2@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] linelf: init at 1.0.0
+Date: Sat, 02 Jan 2027 06:34:57 +0000
+Message-ID: <610451@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607971#discussion_r5120924244
-X-GitHub-Login: winterqt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610451
+X-GitHub-Login: tetragongd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20270102063457.E3hvkrkjJGaIxUZbw1dnvA5iTQo6Szxojw_e0Bl7gpI@z>
 
-> diff --git a/pkgs/common-updater/in-tree-cargo-updater.nix b/pkgs/common-updater/in-tree-cargo-updater.nix
-> @@ -0,0 +1,73 @@
-> [...]
-> +        exit 1
-> +      fi
-> +      new_version="''${BASH_REMATCH[1]}.$(( BASH_REMATCH[2] + 1 ))"
-> +
-> +      version_line="^\s*version = \"''${old_version//./\\.}\";?$"
-> +      for file in "$manifest" "$package_file"; do
-> +        if [[ "$(grep --extended-regexp --count "$version_line" "$file")" != 1 ]]; then
-> +          echo "Expected exactly one line setting version $old_version in $file" >&2
+## Description of changes
+Add `linelf` (LinELF Is Not ELF), a selection-first modal text editor written in Python.
 
-```suggestion
-          echo "Expected exactly one line setting version $old_version in $file" >&2
-          echo "Hint: does $file include a literal "'`version = "..."`'"?" >&2
-```
+## Things done
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [x] For non-trivial changes: I've read the [contributing guidelines](https://github.com)
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [x] 25.05 Release Notes (or backporting)
+  - [ ] (Optional) Noted the change in Release Notes (`doc/release-notes/rl-2505.section.md`)
+- [x] Fits [CONTRIBUTING.md](https://github.com)
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/610451
+base-commit: 3646589f40ba2442169f6318e296601420d561e2
