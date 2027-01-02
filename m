@@ -1,112 +1,51 @@
-From: "qbisi" <qbisicwate@gmail.com>
+From: "ccicnce113424" <ccicnce113424@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 18/18] python3Packages.firedrake: 2026.4.1 -> 2026.10.0
-Date: Tue, 22 Dec 2026 14:24:29 +0000
-Message-ID: <605994.patch.efe7bece218a@nixpkgs.nixlore.dev>
-In-Reply-To: <605994@nixpkgs.nixlore.dev>
-References: <605994@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] svt-av1-hdr: 4.3.1 -> 4.3.2
+Date: Sat, 02 Jan 2027 08:33:31 +0000
+Message-ID: <610487@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605994/commits/efe7bece218a855d62dc076907254ddf9d34ef24
-X-GitHub-Login: qbisi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610487
+X-GitHub-Login: ccicnce113424
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20270102083331.QlHQ8rZKoLeRAZGozGJOCpV4RlZao6vwDbWUsjzY4ns@z>
 
-Diff: https://github.com/firedrakeproject/firedrake/compare/2026.4.1...2026.10.0
-Changelog: https://github.com/firedrakeproject/firedrake/releases/tag/2026.10.0
+Changelog: https://github.com/juliobbv-p/SVT-AV1-HDR/compare/v4.3.1...v4.3.2
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
 ---
- .../python-modules/firedrake/default.nix      | 23 +++++++++----------
- 1 file changed, 11 insertions(+), 12 deletions(-)
-
-diff --git a/pkgs/development/python-modules/firedrake/default.nix b/pkgs/development/python-modules/firedrake/default.nix
-index dbff6724aa46..b4a4d3bb467e 100644
---- a/pkgs/development/python-modules/firedrake/default.nix
-+++ b/pkgs/development/python-modules/firedrake/default.nix
-@@ -4,7 +4,6 @@
-   stdenv,
-   buildPythonPackage,
-   fetchFromGitHub,
--  python,
- 
-   # build-system
-   setuptools,
-@@ -17,6 +16,7 @@
-   mpi4py,
-   firedrake-ufl,
-   firedrake-fiat,
-+  firedrake-rtree,
-   h5py,
-   libsupermesh,
-   loopy,
-@@ -58,28 +58,32 @@ let
- in
- buildPythonPackage (finalAttrs: {
-   pname = "firedrake";
--  version = "2026.4.1";
-+  version = "2026.10.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "firedrakeproject";
-     repo = "firedrake";
-     tag = finalAttrs.version;
--    hash = "sha256-scsxxs9k280R9+mM5CC7aIkKJ8rR1faexnUuMrDO9+k=";
-+    hash = "sha256-iAyGmLwgc7hqECeYeXc+7DaHDw/ajkUMu9ShGdI8mA0=";
-   };
- 
-   # relax build-dependency petsc4py
-   postPatch = ''
-     substituteInPlace pyproject.toml --replace-fail \
--      "petsc4py==3.25.0" "petsc4py"
-+      "petsc4py==3.26.0" "petsc4py"
-   '';
- 
-   pythonRelaxDeps = [
-     "decorator"
-+    "fenics-ufl"
-+    "firedrake-fiat"
-+    "islpy"
-   ];
- 
-   build-system = [
-     cython
-+    firedrake-rtree
-     libsupermesh
-     firedrakePackages.mpi4py
-     numpy
-@@ -87,6 +91,7 @@ buildPythonPackage (finalAttrs: {
-     pybind11
-     setuptools
-     petsc4py
-+    petsctools
-     rtree
-   ];
- 
-@@ -100,8 +105,10 @@ buildPythonPackage (finalAttrs: {
-     firedrakePackages.mpi4py
-     firedrake-ufl
-     firedrake-fiat
-+    firedrake-rtree
-     firedrakePackages.h5py
-     immutabledict
-+    islpy
-     libsupermesh
-     loopy
-     petsc4py
-@@ -119,16 +126,8 @@ buildPythonPackage (finalAttrs: {
-     sympy
-     # required by script spydump
-     matplotlib
--  ]
--  ++ lib.optionals stdenv.hostPlatform.isDarwin [
--    islpy
-   ];
- 
--  postFixup = lib.optionalString stdenv.hostPlatform.isDarwin ''
--    install_name_tool -add_rpath ${libsupermesh}/${python.sitePackages}/libsupermesh/lib \
--      $out/${python.sitePackages}/firedrake/cython/supermeshimpl.cpython-*-darwin.so
--  '';
--
-   doCheck = true;
- 
-   __darwinAllowLocalNetworking = true;
+GitHub: https://github.com/NixOS/nixpkgs/pull/610487
+base-commit: afb7b9cc986db0f0e838a5a4e7fa63d19acaa983
