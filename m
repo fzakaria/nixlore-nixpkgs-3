@@ -1,21 +1,19 @@
 From: "PatrickShaw" <PatrickShaw@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] aw-watcher-afk: support darwin
-Date: Sat, 02 Jan 2027 03:40:55 +0000
-Message-ID: <610417@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] aw-watcher-window: support darwin
+Date: Sat, 02 Jan 2027 03:45:36 +0000
+Message-ID: <610419@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610417
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610419
 X-GitHub-Login: PatrickShaw
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20270102034055.--S42JxA0soqJ4V4LH5lDJtUktup9TBzApjRnmGHwuo@z>
+Message-ID: <20270102034536.gmH-fFEGQQN0sGjIEAc4CqJzcoQy5hir-3Q2XXIeZ5w@z>
 
-Currently investigating how much of activity watcher we can get working on MacOS.
+Managed to get aw-watcher-window working on darwin. Builds the swift helper upstream uses by default on macOS.
 
-Looks like aw-watcher-afk can be built as well. Upstream uses pyobjc-framework-Quartz for idle time on macOS and only needs python-xlib on Linux so that's what I've changed in this PR.
-
-Related: #610232 #610419
+Related: #610232 #610417
 
 ## Things done
 
@@ -26,7 +24,7 @@ Related: #610232 #610419
   - [ ] aarch64-linux
   - [x] aarch64-darwin
 - Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
   - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
   - [ ] [Package tests] at `passthru.tests`.
   - [ ] [NixOS tests] in [nixos/tests].
@@ -52,5 +50,5 @@ Related: #610232 #610419
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/610417
-base-commit: ce6632905f0e25580060b149d44bd1716b42fae2
+GitHub: https://github.com/NixOS/nixpkgs/pull/610419
+base-commit: 340eb678b38f3e0f115470281f688cc3ff3633ef
