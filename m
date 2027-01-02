@@ -1,96 +1,26 @@
-From: "isaac" <coding@askyourself.ca>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/oauth2-proxy: escape command-line arguments
-Date: Sat, 02 Jan 2027 16:02:08 +0000
-Message-ID: <610667.patch.e077e0537a62@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/oauth2-proxy: escape command-line arguments
+Date: Sat, 02 Jan 2027 16:02:55 +0000
+Message-ID: <610667.r6590927167@nixpkgs.nixlore.dev>
 In-Reply-To: <610667@nixpkgs.nixlore.dev>
 References: <610667@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610667/commits/e077e0537a6246dcca86ec7a0b0b4cde7b888368
-X-GitHub-Login: isaacthekind
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610667#pullrequestreview-6590927167
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Assisted-by: Claude Code (claude-sonnet-5-6, claude-opus-5-6)
----
- nixos/doc/manual/release-notes/rl-2705.section.md |  4 ++++
- nixos/modules/services/security/oauth2-proxy.nix  | 15 ++++++++++-----
- 2 files changed, 14 insertions(+), 5 deletions(-)
+Thanks for contributing to the documentation.
 
-diff --git a/nixos/doc/manual/release-notes/rl-2705.section.md b/nixos/doc/manual/release-notes/rl-2705.section.md
-index 07db879c92e4..6bf814238a26 100644
---- a/nixos/doc/manual/release-notes/rl-2705.section.md
-+++ b/nixos/doc/manual/release-notes/rl-2705.section.md
-@@ -36,6 +36,10 @@
- 
- - The `boot.loader.refind` module and the `refind` package have been removed because upstream rEFInd was unmaintained.
- 
-+- `services.oauth2-proxy` now escapes the values it puts on the command line, so `oauth2-proxy` receives each one as written. Before, systemd expanded `${VAR}` references, `%` specifiers, and backslash escapes in them.
-+  Remove any escaping you added yourself, such as `$$`, `%%`, or a doubled backslash.
-+  If a value took a variable from [](#opt-services.oauth2-proxy.keyFile), put the whole setting in that file as its `OAUTH2_PROXY_*` environment variable, and leave the option unset.
-+
- - `bridge-utils` has been removed. Replace calls to the deprecated `brctl` command with `ip` and `bridge` from `iproute2`.
-   For example, use `ip link add name br0 type bridge` instead of `brctl addbr br0`.
- 
-diff --git a/nixos/modules/services/security/oauth2-proxy.nix b/nixos/modules/services/security/oauth2-proxy.nix
-index d0a5051c7b76..f961e121571b 100644
---- a/nixos/modules/services/security/oauth2-proxy.nix
-+++ b/nixos/modules/services/security/oauth2-proxy.nix
-@@ -2,6 +2,7 @@
-   config,
-   lib,
-   pkgs,
-+  utils,
-   ...
- }:
- 
-@@ -39,6 +40,10 @@ let
- 
-   getProviderOptions = cfg: provider: providerSpecificOptions.${provider} or (_: { }) cfg;
- 
-+  # A path below the unit's credentials directory. systemd has to expand its `%d`, so it is the one
-+  # value that must not be escaped.
-+  credential = name: lib.setType "credential" { inherit name; };
-+
-   allConfig =
-     with cfg;
-     {
-@@ -46,7 +51,7 @@ let
-       approval-prompt = approvalPrompt;
-       basic-auth-password = basicAuthPassword;
-       client-id = clientID;
--      client-secret-file = if clientSecretFile != null then "%d/client-secret" else null;
-+      client-secret-file = if clientSecretFile != null then credential "client-secret" else null;
-       custom-templates-dir = customTemplatesDir;
-       email-domain = email.domains;
-       http-address = httpAddress;
-@@ -74,7 +79,7 @@ let
-           name
-           refresh
-           ;
--        secret-file = if cookie.secretFile != null then "%d/cookie-secret" else null;
-+        secret-file = if cookie.secretFile != null then credential "cookie-secret" else null;
-         httponly = cookie.httpOnly;
-       };
-       set-xauthrequest = setXauthrequest;
-@@ -101,16 +106,16 @@ let
-     lib.optionalString (attr != null && attr != [ ]) (
-       if lib.isDerivation attr then
-         mapConfig key (toString attr)
-+      else if lib.isType "credential" attr then
-+        "--${key}=%d/${attr.name}"
-       else if (builtins.typeOf attr) == "set" then
-         lib.concatStringsSep " " (lib.mapAttrsToList (name: value: mapConfig (key + "-" + name) value) attr)
-       else if (builtins.typeOf attr) == "list" then
-         lib.concatMapStringsSep " " (mapConfig key) attr
-       else if (builtins.typeOf attr) == "bool" then
-         "--${key}=${lib.boolToString attr}"
--      else if (builtins.typeOf attr) == "string" then
--        "--${key}='${attr}'"
-       else
--        "--${key}=${toString attr}"
-+        utils.escapeSystemdExecArg "--${key}=${toString attr}"
-     );
- 
-   configString = lib.concatStringsSep " " (lib.mapAttrsToList mapConfig allConfig);
+Follow the [documentation style guide](https://github.com/NixOS/nixpkgs/blob/master/doc/styleguide.md), especially:
+
+- Show, don’t tell. Start with a minimal working example. Explain after the code.
+- Avoid meta-commentary. Don’t write "This section explains how to…".
+- Use present tense, imperative mood, and active voice. For example: "Run the command," not "The user should run the following command."
+- Avoid vague references like "this" when the referent is unclear. Write "This command creates a folder," not "This will create a folder."
+- Be direct. Avoid "should", "might", "typically", and "usually".
+- Cut filler words like "simply", "just", "easily", and "basically". Use "to" instead of "in order to".
+
+For larger changes, such as adding or removing whole sections, ask the NixOS documentation team for review.
