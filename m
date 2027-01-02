@@ -1,57 +1,50 @@
-From: "knightfemale" <knightfemale@users.noreply.github.com>
+From: =?utf-8?q?=E9=AA=91=E5=A3=AB=E5=A7=AC?= <2067834160@qq.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.lark-oapi: 1.9.0 -> 1.12.0
-Date: Sat, 02 Jan 2027 13:11:20 +0000
-Message-ID: <610546@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.lark-oapi: 1.9.0 -> 1.12.0
+Date: Sat, 02 Jan 2027 13:11:21 +0000
+Message-ID: <610546.patch.373bd6da2380@nixpkgs.nixlore.dev>
+In-Reply-To: <610546@nixpkgs.nixlore.dev>
+References: <610546@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610546
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610546/commits/373bd6da2380d3527f54738f9d6a032285473da6
 X-GitHub-Login: knightfemale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Update `lark-oapi` to 1.12.0.
-
-Changes:
-- Update version and source hash.
-- Add `__darwinAllowLocalNetworking = true` so the new `test/test_sse.py` tests can bind to `127.0.0.1` in the Darwin sandbox (fixes the `aarch64-darwin` build failure).
-
-Closes https://github.com/NixOS/nixpkgs/pull/610219
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/610546
-base-commit: 42e80bdb073e6a841e528a0dac6fc8817b4ed35f
+ pkgs/development/python-modules/lark-oapi/default.nix | 8 ++++++--
+ 1 file changed, 6 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/lark-oapi/default.nix b/pkgs/development/python-modules/lark-oapi/default.nix
+index 20f2f47ec78b..3b248157d30a 100644
+--- a/pkgs/development/python-modules/lark-oapi/default.nix
++++ b/pkgs/development/python-modules/lark-oapi/default.nix
+@@ -14,14 +14,14 @@
+ 
+ buildPythonPackage (finalAttrs: {
+   pname = "lark-oapi";
+-  version = "1.9.0";
++  version = "1.12.0";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "larksuite";
+     repo = "oapi-sdk-python";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-FX4ECfBS7DIABKxmDliC+0KHhcU3QI6rpklDWVEGX20=";
++    hash = "sha256-w4PD2HoE9+rswKnBNn17z+PQOuw7gRBG7p5QlLxMp1U=";
+   };
+ 
+   build-system = [ setuptools ];
+@@ -42,6 +42,10 @@ buildPythonPackage (finalAttrs: {
+     pytestCheckHook
+   ];
+ 
++  # test/test_sse.py starts a local HTTP server on 127.0.0.1;
++  # the Darwin sandbox denies local networking without this flag.
++  __darwinAllowLocalNetworking = true;
++
+   # stop() doesn't cancel the in-flight bot identity fetch,
+   # so start() can block for up to 10s while the test only waits 2s.
+   # https://github.com/larksuite/oapi-sdk-python/issues/159
