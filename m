@@ -1,15 +1,15 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "LennyPenny" <LennyPenny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskellPackages: unbreak pcre-light, postgresql-simple-interval, one-time-password
-Date: Sat, 02 Jan 2027 17:01:57 +0000
-Message-ID: <609932.closed.1798909317@nixpkgs.nixlore.dev>
-In-Reply-To: <609932@nixpkgs.nixlore.dev>
-References: <609932@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] domoticz: 2026.4 -> 2027.1
+Date: Sat, 02 Jan 2027 17:02:03 +0000
+Message-ID: <610385.c8312006244@nixpkgs.nixlore.dev>
+In-Reply-To: <610385@nixpkgs.nixlore.dev>
+References: <610385@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609932
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610385#issuecomment-8312006244
+X-GitHub-Login: LennyPenny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+urgh crap messed up the amend
