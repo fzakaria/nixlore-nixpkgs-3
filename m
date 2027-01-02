@@ -1,52 +1,57 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "Maximilian Bosch" <maximilian@mbosch.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/youtrack: apply service hardening
-Date: Sat, 02 Jan 2027 13:20:10 +0000
-Message-ID: <610551@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/youtrack: apply service hardening
+Date: Sat, 02 Jan 2027 13:20:11 +0000
+Message-ID: <610551.patch.18200d9dbe85@nixpkgs.nixlore.dev>
+In-Reply-To: <610551@nixpkgs.nixlore.dev>
+References: <610551@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610551
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610551/commits/18200d9dbe85cd9ed791a1bf28e409e408d5e5fc
 X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20270102132010.92Q_GjqieAIqe64tsUcJZCjGNumlZuKFKkJppZhH4IA@z>
-
-Currently running my own infra with this thing applied.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/610551
-base-commit: 8ccbc0ef9df1d29d30d13a8f550f08bfd066f4eb
+ nixos/modules/services/web-apps/youtrack.nix | 28 ++++++++++++++++++++
+ 1 file changed, 28 insertions(+)
+
+diff --git a/nixos/modules/services/web-apps/youtrack.nix b/nixos/modules/services/web-apps/youtrack.nix
+index ca5fa2a8867e..3481d25ebf1a 100644
+--- a/nixos/modules/services/web-apps/youtrack.nix
++++ b/nixos/modules/services/web-apps/youtrack.nix
+@@ -173,6 +173,34 @@ in
+             Group = "youtrack";
+             Restart = "on-failure";
+             ExecStart = "${package}/bin/youtrack run";
++            PrivateDevices = true;
++            RestrictAddressFamilies = [
++              "AF_INET"
++              "AF_INET6"
++              "AF_UNIX"
++            ];
++            ProtectProc = "noaccess";
++            ProtectSystem = "strict";
++            ProtectHome = true;
++            NoNewPrivileges = true;
++            MemoryDenyWriteExecute = false; # jvm
++            PrivateBPF = true;
++            ProtectHostname = true;
++            ProtectClock = true;
++            ProtectKernelTunables = true;
++            ProtectKernelModules = true;
++            ProtectKernelLogs = true;
++            ProtectControlGroups = true;
++            RestrictNamespaces = true;
++            LockPersonality = true;
++            RestrictRealtime = true;
++            RestrictSUIDSGID = true;
++            PrivateMounts = true;
++            RemoveIPC = true;
++            SystemCallFilter = [ "@system-service" ];
++            SystemCallArchitectures = "native";
++            UMask = "0077";
++            CapabilityBoundingSet = [ "" ];
+           }
+           (lib.mkIf (cfg.statePath == "/var/lib/youtrack") {
+             StateDirectory = "youtrack";
