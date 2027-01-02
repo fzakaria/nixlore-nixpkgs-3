@@ -1,23 +1,22 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "fk29g" <fk29g@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] phpPackages.composer: fix bash completion
-Date: Sat, 02 Jan 2027 12:29:25 +0000
-Message-ID: <610108.rc5122367188@nixpkgs.nixlore.dev>
-In-Reply-To: <610108.patch.c585c52b5e6a@nixpkgs.nixlore.dev>
-References: <610108@nixpkgs.nixlore.dev> <610108.patch.c585c52b5e6a@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dux-music: init at 0.2.0
+Date: Sat, 02 Jan 2027 12:58:31 +0000
+Message-ID: <610529.r6590138644@nixpkgs.nixlore.dev>
+In-Reply-To: <610529@nixpkgs.nixlore.dev>
+References: <610529@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610108#discussion_r5122367188
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610529#pullrequestreview-6590138644
+X-GitHub-Login: fk29g
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20270102122925.U-MehbUUh_rJATbAuxm0MSDefLUN4Jfkg1tfMPOXMnI@z>
 
-> diff --git a/pkgs/build-support/php/pkgs/composer-phar.nix b/pkgs/build-support/php/pkgs/composer-phar.nix
-> @@ -52,8 +52,9 @@ stdenvNoCC.mkDerivation (finalAttrs: {
->    '';
->  
->    postInstall = lib.optionalString (stdenv.buildPlatform.canExecute stdenv.hostPlatform) ''
-> +    # The completion is registered for composer.phar instead of composer
+Changes requested.
 
-I believe we should not add comment in the script, let's move them out of it.
+> duxlabs are the maintainer.
+
+Then please add them or a representative to meta.maintainers, as required for
+new packages.
+
+See: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#meta-attributes
