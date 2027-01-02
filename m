@@ -1,33 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Guelakais" <Guelakais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] phpExtensions.mailparse: 3.2.2 -> 3.2.3
-Date: Sat, 02 Jan 2027 14:16:51 +0000
-Message-ID: <610638.patch.a37850b8767c@nixpkgs.nixlore.dev>
-In-Reply-To: <610638@nixpkgs.nixlore.dev>
-References: <610638@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] blood: init at 0.0.30
+Date: Sat, 02 Jan 2027 14:12:38 +0000
+Message-ID: <610538.rc5122740528@nixpkgs.nixlore.dev>
+In-Reply-To: <610538.patch.73229cd86355@nixpkgs.nixlore.dev>
+References: <610538@nixpkgs.nixlore.dev> <610538.patch.73229cd86355@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610638/commits/a37850b8767c9c2fe4964086f328f08ac012a66f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610538#discussion_r5122740528
+X-GitHub-Login: Guelakais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/php-packages/mailparse/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/bl/blood/package.nix b/pkgs/by-name/bl/blood/package.nix
+> @@ -0,0 +1,183 @@
+> [...]
+> +  ];
+> +
+> +  buildInputs = lib.optionals stdenv.hostPlatform.isDarwin [
+> +    apple-sdk_15
+> +    (darwinMinVersionHook "15.0")
+> +  ];
+> +
+> +  dontConfigure = true;
 
-diff --git a/pkgs/development/php-packages/mailparse/default.nix b/pkgs/development/php-packages/mailparse/default.nix
-index 6d0fcbc2bb1c..34b1384c8dbe 100644
---- a/pkgs/development/php-packages/mailparse/default.nix
-+++ b/pkgs/development/php-packages/mailparse/default.nix
-@@ -7,8 +7,8 @@
- buildPecl {
-   pname = "mailparse";
- 
--  version = "3.2.2";
--  hash = "sha256-PXIZQj5y4BvFJbKzMHck6/WCCrpkKhIsvUh29QwdsHM=";
-+  version = "3.2.3";
-+  hash = "sha256-q9QmTOpxxsPPMX8wQVdg52SFQtRACHUoEFxTxBwJZ5s=";
- 
-   internalDeps = [ php.extensions.mbstring ];
-   postConfigure = ''
+Why? You'll need to add a comment, which explains, why `dontConfigure = true;` is important in this case
