@@ -1,22 +1,27 @@
 From: "Malix-Labs" <Malix-Labs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] lib.options: add `optionToDoc`
-Date: Sat, 02 Jan 2027 00:30:22 +0000
-Message-ID: <553364.rc5119738650@nixpkgs.nixlore.dev>
-In-Reply-To: <553364.rc4580276501@nixpkgs.nixlore.dev>
-References: <553364@nixpkgs.nixlore.dev> <553364.rc4580276501@nixpkgs.nixlore.dev>
+Date: Sat, 02 Jan 2027 00:30:24 +0000
+Message-ID: <553364.rc5119738755@nixpkgs.nixlore.dev>
+In-Reply-To: <553364.rc4584625027@nixpkgs.nixlore.dev>
+References: <553364@nixpkgs.nixlore.dev> <553364.rc4584625027@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553364#discussion_r5119738650
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553364#discussion_r5119738755
 X-GitHub-Login: Malix-Labs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/lib/tests/misc.nix b/lib/tests/misc.nix
-> @@ -3565,6 +3365,446 @@ runTests {
->      ];
->    };
->  
-> +  testOptionToDoc = {
+> diff --git a/lib/options.nix b/lib/options.nix
+> @@ -564,66 +575,480 @@ rec {
+> [...]
+> +        }
+> +      else
+> +        base;
+> +
+> +  typeToSchema = typeToSchema' [ ];
+> +
+> +  /**
+> +    Generate documentation template as a JSON Schema compatible attribute set preserving module option structure.
 
-leaving `pkgs/test/` validation tests for a follow-up PR so this one stays focused on `lib/`
+See https://github.com/NixOS/nixpkgs/pull/553364#discussion_r5119738650
