@@ -1,50 +1,65 @@
-From: "weriomat" <weriomat@users.noreply.github.com>
+From: "weriomat" <engel@weriomat.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] prometheus-graphite-exporter: modernize
-Date: Sat, 02 Jan 2027 00:03:56 +0000
-Message-ID: <610365@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] prometheus-graphite-exporter: modernize
+Date: Sat, 02 Jan 2027 00:03:57 +0000
+Message-ID: <610365.patch.a38852ed76da@nixpkgs.nixlore.dev>
+In-Reply-To: <610365@nixpkgs.nixlore.dev>
+References: <610365@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610365
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610365/commits/a38852ed76da3832f8dfb1d64dbd520bb22dfa93
 X-GitHub-Login: weriomat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20270102000356.CIjYhMuKxvZWI-dxRWPNkQJh-aflGB5ctE2jxcJJu6Y@z>
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/610365
-base-commit: e4fdc222777bdfa893ce6f7ea82f884c081dc746
+ .../prometheus-graphite-exporter/package.nix   | 18 +++++++++++++++---
+ 1 file changed, 15 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/pr/prometheus-graphite-exporter/package.nix b/pkgs/by-name/pr/prometheus-graphite-exporter/package.nix
+index 4837b6d6190a..aa042e54ce9d 100644
+--- a/pkgs/by-name/pr/prometheus-graphite-exporter/package.nix
++++ b/pkgs/by-name/pr/prometheus-graphite-exporter/package.nix
+@@ -5,19 +5,29 @@
+   nixosTests,
+ }:
+ 
+-buildGoModule rec {
++buildGoModule (finalAttrs: {
+   pname = "graphite-exporter";
+   version = "0.16.0";
++  __structuredAttrs = true;
+ 
+   src = fetchFromGitHub {
+     owner = "prometheus";
+     repo = "graphite_exporter";
+-    rev = "v${version}";
++    tag = "v${finalAttrs.version}";
+     hash = "sha256-Dr7I4+gQXZYKUMnf/P9DgLYRb4SRaDnvqvDwHfMpAn0=";
+   };
+ 
+   vendorHash = "sha256-f/ZJi3C11O+xAfXo544tlJcAt0MnTknuRmw01JXj82k=";
+ 
++  ldflags = [
++    "-s"
++    "-X github.com/prometheus/common/version.Branch=master"
++    "-X github.com/prometheus/common/version.BuildDate=unknown"
++    "-X github.com/prometheus/common/version.BuildUser=nix@nixpkgs"
++    "-X github.com/prometheus/common/version.Revision=${finalAttrs.src.rev}"
++    "-X github.com/prometheus/common/version.Version=${finalAttrs.version}"
++  ];
++
+   checkFlags =
+     let
+       skippedTests = [
+@@ -35,7 +45,9 @@ buildGoModule rec {
+   meta = {
+     description = "Exporter for metrics exported in the Graphite plaintext protocol";
+     homepage = "https://github.com/prometheus/graphite_exporter";
++    changelog = "https://github.com/prometheus/graphite_exporter/blob/${finalAttrs.src.rev}/CHANGELOG.md";
+     license = lib.licenses.asl20;
+     maintainers = [ lib.maintainers.misterio77 ];
++    mainProgram = "graphite_exporter";
+   };
+-}
++})
