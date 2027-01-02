@@ -1,53 +1,81 @@
-From: "Sha1rholder" <Sha1rholder@users.noreply.github.com>
+From: "Sha1rholder" <main@sha1.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nufmt: 0.1.6 -> 0.1.7
-Date: Sat, 02 Jan 2027 04:32:42 +0000
-Message-ID: <610428@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nufmt: 0.1.6 -> 0.1.7
+Date: Sat, 02 Jan 2027 04:32:43 +0000
+Message-ID: <610428.patch.74ac0b3e73ea@nixpkgs.nixlore.dev>
+In-Reply-To: <610428@nixpkgs.nixlore.dev>
+References: <610428@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610428
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610428/commits/74ac0b3e73ea787f4f09114234c4c0611483e1f9
 X-GitHub-Login: Sha1rholder
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Changelog: https://github.com/nushell/nufmt/releases/tag/v0.1.7
-
-Removed a patch that blocks nufmt from automatic updating.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+Assisted-by: openai codex gpt-6.3-astra
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/610428
-base-commit: 4292460e22451cb58c3d7d3e9abaf04670b24511
+ pkgs/by-name/nu/nufmt/package.nix | 32 +++++++++++++------------------
+ 1 file changed, 13 insertions(+), 19 deletions(-)
+
+diff --git a/pkgs/by-name/nu/nufmt/package.nix b/pkgs/by-name/nu/nufmt/package.nix
+index bd7174e83624..a45a63a54780 100644
+--- a/pkgs/by-name/nu/nufmt/package.nix
++++ b/pkgs/by-name/nu/nufmt/package.nix
+@@ -4,43 +4,37 @@
+   nix-update-script,
+   rustPlatform,
+   stdenv,
++  versionCheckHook,
+ }:
+-rustPlatform.buildRustPackage {
++
++rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "nufmt";
+-  version = "0.1.6-unstable-2026-11-25";
++  version = "0.1.7";
+ 
+   src = fetchFromGitHub {
+     owner = "nushell";
+     repo = "nufmt";
+-    rev = "330ff3cf2a052036028080d60ed96ea12a13c046";
+-    hash = "sha256-ScAWEUe773Sb8aftDgBmyE1zHZlE8l7OQ40ancTE5rg=";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-X4PsolsQreov1xvM8BXwc6yUSz+l1LqZfeTu8KewEdg=";
+   };
+ 
+-  nativeBuildInputs = [
+-    rustPlatform.bindgenHook
+-  ];
++  cargoHash = "sha256-G2ZMiNcfPZhYeCYxiHGW4OIa7YjYKNBF46bPILkKQwE=";
+ 
+-  cargoHash = "sha256-sQoridy1d6jEGUN7IJB2OSojwRlIaWp+QyB13I1tcMQ=";
++  nativeBuildInputs = lib.optionals stdenv.hostPlatform.isDarwin [ rustPlatform.bindgenHook ];
+ 
+-  # NOTE: Patch follows similar intention upstream https://github.com/nushell/nufmt/commit/074930a23bc89a5f720a0d46ac2853f3153817c2
+-  postPatch = ''
+-    substituteInPlace tests/ground_truth.rs --replace-fail \
+-      '        let path = PathBuf::from(target_dir).join("debug").join(exe_name);' \
+-      '        let path = PathBuf::from(target_dir).join("${stdenv.hostPlatform.rust.rustcTarget}/release").join(exe_name);'
+-    substituteInPlace tests/ground_truth.rs --replace-fail \
+-      '    let default_path = PathBuf::from("target").join("debug").join(exe_name);' \
+-      '    let default_path = PathBuf::from("target").join("${stdenv.hostPlatform.rust.rustcTarget}/release").join(exe_name);'
+-  '';
++  nativeInstallCheckInputs = [ versionCheckHook ];
++  doInstallCheck = true;
+ 
+-  passthru.updateScript = nix-update-script { extraArgs = [ "--version=branch" ]; };
++  passthru.updateScript = nix-update-script { };
+ 
+   meta = {
+     description = "Nushell formatter";
+     homepage = "https://github.com/nushell/nufmt";
++    changelog = "https://github.com/nushell/nufmt/blob/v${finalAttrs.version}/CHANGELOG.md";
+     license = lib.licenses.mit;
+     maintainers = with lib.maintainers; [
+       khaneliman
+     ];
+     mainProgram = "nufmt";
+   };
+-}
++})
