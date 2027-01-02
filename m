@@ -1,15 +1,15 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.shandy-sqlfmt: rename from sqlfmt
-Date: Sat, 02 Jan 2027 16:36:02 +0000
-Message-ID: <610261.merged.1798907762@nixpkgs.nixlore.dev>
-In-Reply-To: <610261@nixpkgs.nixlore.dev>
-References: <610261@nixpkgs.nixlore.dev>
+Subject: Re: Hydra build failure: fclones
+Date: Sat, 02 Jan 2027 16:36:04 +0000
+Message-ID: <608075.closed.1798907764@nixpkgs.nixlore.dev>
+In-Reply-To: <608075@nixpkgs.nixlore.dev>
+References: <608075@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610261
-X-GitHub-Login: ethancedwards8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/608075
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7ee26d3d8e2b3aea60047b2a28e44157a7054921.
+Closed.
