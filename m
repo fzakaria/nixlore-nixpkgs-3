@@ -1,54 +1,74 @@
-From: "Patka" <patka@patka.dev>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 003/100] symfony-cli: fix cross compilation
-Date: Sat, 02 Jan 2027 05:24:00 +0000
-Message-ID: <610441.patch.f1b180cffcec@nixpkgs.nixlore.dev>
+Subject: [PATCH 004/100] python3Packages.aiohomematic: 2026.12.14 -> 2026.12.17
+Date: Sat, 02 Jan 2027 05:24:01 +0000
+Message-ID: <610441.patch.d0f589b46b52@nixpkgs.nixlore.dev>
 In-Reply-To: <610441@nixpkgs.nixlore.dev>
 References: <610441@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610441/commits/f1b180cffceccb4bd5254f979d1df0d1124a2d45
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610441/commits/d0f589b46b524f2962e3f38e0ec920ced6f24e21
 X-GitHub-Login: R1n4eu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/sy/symfony-cli/package.nix | 11 +++++++----
- 1 file changed, 7 insertions(+), 4 deletions(-)
+Diff: https://github.com/SukramJ/aiohomematic/compare/2026.12.14...2026.12.17
 
-diff --git a/pkgs/by-name/sy/symfony-cli/package.nix b/pkgs/by-name/sy/symfony-cli/package.nix
-index 7b59c9db853d..277d1fd777f0 100644
---- a/pkgs/by-name/sy/symfony-cli/package.nix
-+++ b/pkgs/by-name/sy/symfony-cli/package.nix
-@@ -2,6 +2,7 @@
-   buildGoModule,
-   fetchFromGitHub,
+Changelog: https://github.com/SukramJ/aiohomematic/blob/2026.12.17/changelog.md
+---
+ .../python-modules/aiohomematic/default.nix           | 11 +++++++++--
+ 1 file changed, 9 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/aiohomematic/default.nix b/pkgs/development/python-modules/aiohomematic/default.nix
+index 740e070dfd18..95ed0913b913 100644
+--- a/pkgs/development/python-modules/aiohomematic/default.nix
++++ b/pkgs/development/python-modules/aiohomematic/default.nix
+@@ -1,11 +1,13 @@
+ {
    lib,
-+  stdenv,
-   nix-update-script,
-   testers,
-   symfony-cli,
-@@ -38,9 +39,10 @@ buildGoModule (finalAttrs: {
-     ldflags+=("-X main.buildDate=$(cat SOURCE_DATE)")
+   aiohttp,
++  bash,
+   buildPythonPackage,
+   fetchFromGitHub,
+   freezegun,
+   godevccu,
+   openccu-data,
++  openssl,
+   orjson,
+   pydantic,
+   pytest-asyncio,
+@@ -19,7 +21,7 @@
+ 
+ buildPythonPackage (finalAttrs: {
+   pname = "aiohomematic";
+-  version = "2026.12.14";
++  version = "2026.12.17";
+   pyproject = true;
+ 
+   disabled = pythonOlder "3.14";
+@@ -28,12 +30,16 @@ buildPythonPackage (finalAttrs: {
+     owner = "SukramJ";
+     repo = "aiohomematic";
+     tag = finalAttrs.version;
+-    hash = "sha256-42IqC6VdHa/NTl+ENxp1h55dKBEQ1cRFsaoePJpDVmQ=";
++    hash = "sha256-qENJXVs3YV48+Sei+XPFr0qzTi0nYIx1Iq0Xa78ZhEE=";
+   };
+ 
+   postPatch = ''
+     test "$(cat .godevccu-version)" = "v${godevccu.version}" \
+       || (echo "error: godevccu version does not match .godevccu-version" && exit 1)
++
++    patchShebangs script/install_godevccu.sh
++    substituteInPlace tests/test_install_godevccu.py \
++      --replace-fail '/usr/bin/env bash' '${lib.getExe bash}'
    '';
  
--  buildInputs = [ makeBinaryWrapper ];
--
--  nativeBuildInputs = [ installShellFiles ];
-+  nativeBuildInputs = [
-+    installShellFiles
-+    makeBinaryWrapper
-+  ];
- 
-   postInstall = ''
-     mkdir $out/libexec
-@@ -48,7 +50,8 @@ buildGoModule (finalAttrs: {
- 
-     makeBinaryWrapper $out/libexec/symfony $out/bin/symfony \
-       --prefix PATH : ${lib.makeBinPath [ nssTools ]}
--
-+  ''
-+  + lib.optionalString (stdenv.buildPlatform.canExecute stdenv.hostPlatform) ''
-     installShellCompletion --cmd symfony \
-       --bash <($out/bin/symfony completion bash) \
-       --fish <($out/bin/symfony completion fish) \
+   build-system = [ setuptools ];
+@@ -49,6 +55,7 @@ buildPythonPackage (finalAttrs: {
+   nativeCheckInputs = [
+     freezegun
+     godevccu
++    openssl
+     pytest-asyncio
+     pytest-xdist
+     pytest-socket
