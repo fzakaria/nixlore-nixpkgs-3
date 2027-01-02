@@ -1,18 +1,18 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] librime: 1.19.0 -> 1.19.2
-Date: Sat, 02 Jan 2027 11:51:24 +0000
-Message-ID: <610044.c8306180605@nixpkgs.nixlore.dev>
-In-Reply-To: <610044@nixpkgs.nixlore.dev>
-References: <610044@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gitoxide: 0.62.0 -> 0.63.0
+Date: Sat, 02 Jan 2027 11:51:25 +0000
+Message-ID: <610469.c8306180891@nixpkgs.nixlore.dev>
+In-Reply-To: <610469@nixpkgs.nixlore.dev>
+References: <610469@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610044#issuecomment-8306180605
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610469#issuecomment-8306180891
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Vonfry wants to merge this PR.
+@Hythera wants to merge this PR.
 
 Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
 - :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
@@ -24,7 +24,7 @@ Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
   - :white_check_mark: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
 - :white_check_mark: PR is not a draft
 - :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-- :white_check_mark: Vonfry is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
-- :white_check_mark: Vonfry is a maintainer of all touched packages on the master branch.
+- :white_check_mark: Hythera is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
+- :white_check_mark: Hythera is a maintainer of all touched packages on the master branch.
 
 :heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
