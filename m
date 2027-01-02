@@ -1,29 +1,29 @@
 From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: fastavro before 1.16.0 Memory Exhaustion via Zero-Byte Array Items in read_array()
-Date: Sat, 02 Jan 2027 13:55:07 +0000
-Message-ID: <610626@nixpkgs.nixlore.dev>
+Subject: Scrapy before 2.20.0 SSRF via Non-HTTP URL Schemes in SitemapSpider
+Date: Sat, 02 Jan 2027 13:55:12 +0000
+Message-ID: <610627@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/610626
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/610627
 X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2027-0068)
+[Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2027-0069)
 
-## [CVE-2026-163770](https://tracker.security.nixos.org/suggestions/by-id/104459) ([NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-163770))
+## [CVE-2026-163769](https://tracker.security.nixos.org/suggestions/by-id/104469) ([NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-163769))
 
-**8.7 HIGH** | CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:N/VI:N/VA:H/SC:N/SI:N/SA:N
+**7.1 HIGH** | CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:P/VC:H/VI:N/VA:N/SC:N/SI:N/SA:N
 - CVSS version (CVSS): 4.0
 - Attack Vector (AV): Network (N)
 - Attack Complexity (AC): Low (L)
 - Attack Requirement (AT): None (N)
 - Privileges Required (PR): None (N)
-- User Interaction (UI): None (N)
-- Vulnerable System Impact Confidentiality (VC): None (N)
+- User Interaction (UI): Passive (P)
+- Vulnerable System Impact Confidentiality (VC): High (H)
 - Vulnerable System Impact Integrity (VI): None (N)
-- Vulnerable System Impact Availability (VA): High (H)
+- Vulnerable System Impact Availability (VA): None (N)
 - Subsequent System Impact Confidentiality (SC): None (N)
 - Subsequent System Impact Integrity (SI): None (N)
 - Subsequent System Impact Availability (SA): None (N)
@@ -31,10 +31,10 @@ Content-Transfer-Encoding: 8bit
 - Modified Attack Complexity (MAC): Low (L)
 - Modified Attack Requirement (MAT): None (N)
 - Modified Privileges Required (MPR): None (N)
-- Modified User Interaction (MUI): None (N)
-- Modified Vulnerable System Impact Confidentiality (MVC): None (N)
+- Modified User Interaction (MUI): Passive (P)
+- Modified Vulnerable System Impact Confidentiality (MVC): High (H)
 - Modified Vulnerable System Impact Integrity (MVI): None (N)
-- Modified Vulnerable System Impact Availability (MVA): High (H)
+- Modified Vulnerable System Impact Availability (MVA): None (N)
 - Modified Subsequent System Impact Confidentiality (MSC): Negligible (N)
 - Modified Subsequent System Impact Integrity (MSI): Negligible (N)
 - Modified Subsequent System Impact Availability (MSA): Negligible (N)
@@ -49,30 +49,29 @@ Content-Transfer-Encoding: 8bit
 - Availability Req. (AR): Not Defined (X)
 - Exploit Maturity (E): Not Defined (X)
 
-**fastavro before 1.16.0 Memory Exhaustion via Zero-Byte Array Items in read_array()**
-fastavro before 1.16.0 contains an allocation of resources without limits vulnerability in read_array() that trusts the 64-bit block count from Avro data. Attackers can supply a few-byte payload with null or fieldless record array items via schemaless_reader() or reader() to exhaust memory and cause denial of service.
+**Scrapy before 2.20.0 SSRF via Non-HTTP URL Schemes in SitemapSpider**
+Scrapy before 2.20.0 contains a server-side request forgery vulnerability that allows attackers controlling a crawled website to trigger non-HTTP requests via SitemapSpider._parse_sitemap() and LinkExtractor. Attackers can list file://, ftp://, or s3:// URLs in robots.txt or sitemaps to read local files, leak FTP_USER and FTP_PASSWORD credentials, or send AWS-signed requests to attacker buckets.
 
 ### References
 
-- https://github.com/fastavro/fastavro/issues/975 (`issue-tracking`)
-- [VulnCheck Advisory: fastavro before 1.16.0 Memory Exhaustion via Zero-Byte Array Items in read_array()](https://www.vulncheck.com/advisories/CVE-2026-163770) (`third-party-advisory`)
-- [fastavro 1.16.0 Release Notes](https://github.com/fastavro/fastavro/releases/tag/1.16.0) (`release-notes`)
-- https://github.com/fastavro/fastavro/blob/1.15.0/fastavro/_read.pyx#L450-L500 (`technical-description`)
-- https://github.com/fastavro/fastavro/commit/009d52848b2bdd9bce17e3b17829aec1ef51d606 (`patch`)
+- [scrapy 2.20.0 Release Notes](https://github.com/scrapy/scrapy/releases/tag/2.20.0) (`release-notes`)
+- [VulnCheck Advisory: Scrapy before 2.20.0 SSRF via Non-HTTP URL Schemes in SitemapSpider](https://www.vulncheck.com/advisories/CVE-2026-163769) (`third-party-advisory`)
+- [GitHub Security Advisory (GHSA-q7wc-mr9r-gcjh)](https://github.com/scrapy/scrapy/security/advisories/GHSA-q7wc-mr9r-gcjh) (`vendor-advisory`)
+- https://github.com/scrapy/scrapy/blob/2.19.0/scrapy/spiders/sitemap.py#L69-L117 (`technical-description`)
+- https://github.com/scrapy/scrapy/commit/2b30fee435639c6194998219f97e7c00e22a49fa (`patch`)
+- https://github.com/scrapy/scrapy/blob/2.19.0/scrapy/linkextractors/__init__.py#L123-L124 (`technical-description`)
 
 ## Affected packages
 
-- `python313Packages.fastavro` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+python313Packages.fastavro+in%3Atitle))
-  - 1.12.2@release-26.11
-- `python314Packages.fastavro` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+python314Packages.fastavro+in%3Atitle))
-  - 1.12.2@master
-  - 1.12.2@release-26.11
-- `python315Packages.fastavro` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+python315Packages.fastavro+in%3Atitle))
-  - 1.12.2@master
+- `python313Packages.scrapy` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+python313Packages.scrapy+in%3Atitle))
+  - 2.17.0@release-26.11
+- `python314Packages.scrapy` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+python314Packages.scrapy+in%3Atitle))
+  - 2.17.0@master
+  - 2.17.0@release-26.11
 
 ## Affected package maintainers
 
-@samuela
+@vinnymeller
 
 # Next steps
 
@@ -80,4 +79,4 @@ fastavro before 1.16.0 contains an allocation of resources without limits vulner
 - Backports are usually needed: [Backporting security fixes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#how-to-backport-pull-requests)
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/610626
+GitHub: https://github.com/NixOS/nixpkgs/issues/610627
