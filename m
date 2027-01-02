@@ -1,60 +1,27 @@
-From: "Guy Chronister" <guychronister@outlook.com>
+From: "hrenard" <hrenard@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] ikiwiki-full: migrate wrapper to by-name
-Date: Fri, 01 Jan 2027 18:37:26 +0000
-Message-ID: <610241.patch.941254d130e2@nixpkgs.nixlore.dev>
-In-Reply-To: <610241@nixpkgs.nixlore.dev>
-References: <610241@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stunner-webrtc: 0.5.8 -> 0.5.9
+Date: Sat, 02 Jan 2027 16:44:00 +0000
+Message-ID: <609826.c8311652998@nixpkgs.nixlore.dev>
+In-Reply-To: <609826@nixpkgs.nixlore.dev>
+References: <609826@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610241/commits/941254d130e205964128e6c6852ed9ffa77498d2
-X-GitHub-Login: guylamar2006
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609826#issuecomment-8311652998
+X-GitHub-Login: hrenard
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ik/ikiwiki-full/package.nix | 13 +++++++++++++
- pkgs/top-level/all-packages.nix          | 10 ----------
- 2 files changed, 13 insertions(+), 10 deletions(-)
- create mode 100644 pkgs/by-name/ik/ikiwiki-full/package.nix
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ik/ikiwiki-full/package.nix b/pkgs/by-name/ik/ikiwiki-full/package.nix
-new file mode 100644
-index 000000000000..f48d141c9ade
---- /dev/null
-+++ b/pkgs/by-name/ik/ikiwiki-full/package.nix
-@@ -0,0 +1,13 @@
-+{
-+  ikiwiki,
-+}:
-+
-+ikiwiki.override {
-+  bazaarSupport = false; # tests broken
-+  cvsSupport = true;
-+  docutilsSupport = true;
-+  gitSupport = true;
-+  mercurialSupport = true;
-+  monotoneSupport = true;
-+  subversionSupport = true;
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 09a0f2ef240d..ff871fd75d2a 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -7858,16 +7858,6 @@ with pkgs;
- 
-   sway-contrib = recurseIntoAttrs (callPackages ../applications/misc/sway-contrib { });
- 
--  ikiwiki-full = ikiwiki.override {
--    bazaarSupport = false; # tests broken
--    cvsSupport = true;
--    docutilsSupport = true;
--    gitSupport = true;
--    mercurialSupport = true;
--    monotoneSupport = true;
--    subversionSupport = true;
--  };
--
-   imagemagick_light = lowPrio (
-     imagemagick.override {
-       bzip2Support = false;
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 609826`
+Commit: `2c022c7d174dc7615a084200767432b009a5b3d3`
+
+---
+### `x86_64-linux`
+
+  ✅ 1 package built:
+
+- stunner-webrtc
