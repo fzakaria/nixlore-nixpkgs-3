@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] python3Packages.html5lib: mark inecure
-Date: Sat, 02 Jan 2027 00:11:46 +0000
-Message-ID: <610364.closed.1798848706@nixpkgs.nixlore.dev>
+Date: Sat, 02 Jan 2027 00:11:47 +0000
+Message-ID: <610364.reopened.1798848707@nixpkgs.nixlore.dev>
 In-Reply-To: <610364@nixpkgs.nixlore.dev>
 References: <610364@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -11,6 +11,6 @@ X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20270102001146.RHG34fh_4pTZWP_HGb-zehGJgu9MH0dUF5tZH2s7gZo@z>
+Message-ID: <20270102001147.kslF9jVZi2o_87Y1uAxldnqTAEMB2F4AwDV-CC0m9aU@z>
 
-Closed without merging.
+Reopened.
