@@ -1,12 +1,12 @@
 From: "Muntasir Mahmud" <muntasir.joypurhat@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/5] nixos/cast-helper: add module
-Date: Sat, 02 Jan 2027 12:25:30 +0000
-Message-ID: <610529.patch.56e8dded6909@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/5] dux-music: init at 0.2.0
+Date: Sat, 02 Jan 2027 12:25:31 +0000
+Message-ID: <610529.patch.af4c10004439@nixpkgs.nixlore.dev>
 In-Reply-To: <610529@nixpkgs.nixlore.dev>
 References: <610529@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610529/commits/56e8dded69099343b1cc389302132c39397a1f41
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610529/commits/af4c1000443953e134d27773307e969694f14530
 X-GitHub-Login: MuntasirSZN
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,75 +14,120 @@ Content-Transfer-Encoding: 8bit
 
 Signed-off-by: Muntasir Mahmud <muntasir.joypurhat@gmail.com>
 ---
- nixos/modules/module-list.nix               |  1 +
- nixos/modules/services/misc/cast-helper.nix | 49 +++++++++++++++++++++
- 2 files changed, 50 insertions(+)
- create mode 100644 nixos/modules/services/misc/cast-helper.nix
+ pkgs/by-name/du/dux-music/package.nix | 107 ++++++++++++++++++++++++++
+ 1 file changed, 107 insertions(+)
+ create mode 100644 pkgs/by-name/du/dux-music/package.nix
 
-diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
-index 63083c742b81..f07b7781a65e 100644
---- a/nixos/modules/module-list.nix
-+++ b/nixos/modules/module-list.nix
-@@ -896,6 +896,7 @@
-   ./services/misc/blenderfarm.nix
-   ./services/misc/calibre-server.nix
-   ./services/misc/canto-daemon.nix
-+  ./services/misc/cast-helper.nix
-   ./services/misc/castsponsorskip.nix
-   ./services/misc/cfdyndns.nix
-   ./services/misc/cgminer.nix
-diff --git a/nixos/modules/services/misc/cast-helper.nix b/nixos/modules/services/misc/cast-helper.nix
+diff --git a/pkgs/by-name/du/dux-music/package.nix b/pkgs/by-name/du/dux-music/package.nix
 new file mode 100644
-index 000000000000..2213c4f82803
+index 000000000000..3f8dc6c4c3cd
 --- /dev/null
-+++ b/nixos/modules/services/misc/cast-helper.nix
-@@ -0,0 +1,49 @@
++++ b/pkgs/by-name/du/dux-music/package.nix
+@@ -0,0 +1,107 @@
 +{
-+  config,
 +  lib,
-+  pkgs,
-+  ...
++  stdenv,
++  buildGo127Module,
++  cast-helper,
++  dux-qt-runtime,
++  fetchFromGitHub,
++  installShellFiles,
++  makeWrapper,
++  nix-update-script,
++  deno,
++  ffmpeg-headless,
++  mpv,
++  pipewire,
++  qt6,
++  wireplumber,
++  xdg-utils,
++  yt-dlp,
++  withCast ? true,
 +}:
 +
-+let
-+  cfg = config.services.cast-helper;
-+  airPlayPorts = {
-+    from = 47840;
-+    to = 47849;
-+  };
-+in
-+{
-+  options.services.cast-helper = {
-+    enable = lib.mkEnableOption "cast-helper, casting from this desktop to Chromecast, AirPlay, DLNA and Sonos devices";
++buildGo127Module (finalAttrs: {
++  pname = "dux-music";
++  version = "0.2.0";
 +
-+    airPlayEnable = lib.mkEnableOption "AirPlay mirroring (through doubletake) and its firewall ports";
++  __structuredAttrs = true;
 +
-+    package = lib.mkOption {
-+      type = lib.types.package;
-+      default = pkgs.cast-helper.override { withAirPlay = cfg.airPlayEnable; };
-+      defaultText = lib.literalExpression "pkgs.cast-helper.override { withAirPlay = config.services.cast-helper.airPlayEnable; }";
-+      description = "The cast-helper package to use.";
-+    };
++  src = fetchFromGitHub {
++    owner = "duxlabs-dev";
++    repo = "dux-music";
++    tag = "v${finalAttrs.version}";
++    fetchSubmodules = true;
++    hash = "sha256-SVQ4pVlGtZZD8xsuNJaK4KU/+4rKFyLRBNuRJGU2KeQ=";
 +  };
 +
-+  config = lib.mkIf cfg.enable {
-+    environment.systemPackages = [
-+      cfg.package
-+    ]
-+    ++ lib.optional cfg.airPlayEnable pkgs.doubletake;
++  modRoot = "core";
++  vendorHash = "sha256-AdVx7NuabRZb17uH2CdEGXjlBk4rsjMTh0hCDAMxxPc=";
 +
-+    # Chromecast and AirPlay devices are found through Avahi.
-+    services.avahi.enable = true;
++  subPackages = [ "cmd/dmusic" ];
 +
-+    networking.firewall = {
-+      # The file server that the devices fetch files from.
-+      allowedTCPPorts = [ 47830 ];
-+      # Answers to the search for DLNA and Sonos devices.
-+      allowedUDPPorts = [ 47831 ];
-+      allowedTCPPortRanges = lib.optional cfg.airPlayEnable airPlayPorts;
-+      allowedUDPPortRanges = lib.optional cfg.airPlayEnable airPlayPorts;
-+    };
++  tags = [ "withshell" ];
++
++  postPatch = ''
++    make -C core QTRUNTIME=0 sync-shell
++  '';
++
++  ldflags = [
++    "-s"
++    "-w"
++    "-X main.Version=${finalAttrs.version}"
++  ];
++
++  nativeBuildInputs = [
++    installShellFiles
++    makeWrapper
++  ];
++
++  postInstall = ''
++    ${dux-qt-runtime.wrapDuxApp {
++      program = "dmusic";
++      extraQtPackages = [ qt6.qtimageformats ];
++      extraArgs = ''
++        --prefix PATH : ${
++          lib.makeBinPath (
++            [
++              deno
++              ffmpeg-headless
++              mpv
++              pipewire
++              wireplumber
++              xdg-utils
++              yt-dlp
++            ]
++            ++ lib.optional withCast cast-helper
++          )
++        }
++      '';
++    }}
++
++    install -Dm644 $src/assets/dev.duxlabs.music.desktop \
++      $out/share/applications/dev.duxlabs.music.desktop
++    substituteInPlace $out/share/applications/dev.duxlabs.music.desktop \
++      --replace-fail 'Exec=dmusic ' "Exec=$out/bin/dmusic "
++    install -Dm644 $src/assets/dev.duxlabs.music.svg \
++      $out/share/icons/hicolor/scalable/apps/dev.duxlabs.music.svg
++    install -Dm644 $src/assets/dev.duxlabs.music.metainfo.xml \
++      $out/share/metainfo/dev.duxlabs.music.metainfo.xml
++  ''
++  + lib.optionalString (stdenv.buildPlatform.canExecute stdenv.hostPlatform) ''
++    installShellCompletion --cmd dmusic \
++      --bash <($out/bin/dmusic completion bash) \
++      --fish <($out/bin/dmusic completion fish) \
++      --zsh <($out/bin/dmusic completion zsh)
++  '';
++
++  passthru.updateScript = nix-update-script { };
++
++  meta = {
++    description = "Music player for local files, Subsonic, Jellyfin and YouTube Music";
++    homepage = "https://github.com/duxlabs-dev/dux-music";
++    changelog = "https://github.com/duxlabs-dev/dux-music/releases/tag/v${finalAttrs.version}";
++    license = lib.licenses.mit;
++    teams = [ lib.teams.duxlabs ];
++    mainProgram = "dmusic";
++    platforms = lib.platforms.linux;
 +  };
-+
-+  meta.maintainers = with lib.maintainers; [ MuntasirSZN ];
-+}
++})
