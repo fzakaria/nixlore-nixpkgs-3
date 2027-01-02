@@ -1,221 +1,160 @@
 From: "Perchun Pak" <git@perchun.it>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] bat-extras.buildBatExtrasPkg: use lib.extendMkDerivation
-Date: Sat, 02 Jan 2027 14:15:40 +0000
-Message-ID: <610637.patch.2c8511fdf597@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] bat-extras: 2024.08.24-unstable-2025-02-22 -> 2027.01.02
+Date: Sat, 02 Jan 2027 14:15:41 +0000
+Message-ID: <610637.patch.9712f61a1fdc@nixpkgs.nixlore.dev>
 In-Reply-To: <610637@nixpkgs.nixlore.dev>
 References: <610637@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610637/commits/2c8511fdf597b42777d602469ab54f399b018e87
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610637/commits/9712f61a1fdc8dac9f2d86ecb4313aaa4db6078b
 X-GitHub-Login: PerchunPak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../misc/bat-extras/buildBatExtrasPkg.nix     | 182 +++++++++---------
- 1 file changed, 91 insertions(+), 91 deletions(-)
+ .../tools/misc/bat-extras/buildBatExtrasPkg.nix |  9 ++++-----
+ pkgs/tools/misc/bat-extras/modules/batgrep.nix  |  3 ---
+ pkgs/tools/misc/bat-extras/modules/batman.nix   |  7 +++++++
+ pkgs/tools/misc/bat-extras/modules/batpipe.nix  | 17 +++++++++++++----
+ pkgs/tools/misc/bat-extras/modules/core.nix     |  8 ++++----
+ .../patches/batpipe-skip-outdated-test.patch    | 12 ------------
+ 6 files changed, 28 insertions(+), 28 deletions(-)
+ delete mode 100644 pkgs/tools/misc/bat-extras/patches/batpipe-skip-outdated-test.patch
 
 diff --git a/pkgs/tools/misc/bat-extras/buildBatExtrasPkg.nix b/pkgs/tools/misc/bat-extras/buildBatExtrasPkg.nix
-index 9779438c460f..fd2bbbca5f9a 100644
+index fd2bbbca5f9a..a4c27d0531a8 100644
 --- a/pkgs/tools/misc/bat-extras/buildBatExtrasPkg.nix
 +++ b/pkgs/tools/misc/bat-extras/buildBatExtrasPkg.nix
-@@ -11,107 +11,107 @@
-   nushell,
-   zsh,
- }:
--let
--  cleanArgs = lib.flip removeAttrs [
-+lib.extendMkDerivation {
-+  constructDrv = stdenv.mkDerivation;
-+  excludeDrvArgNames = [
-     "name"
-     "dependencies"
--    "meta"
-     "shellInit"
+@@ -69,12 +69,11 @@ lib.extendMkDerivation {
+         runHook preInstall
+         mkdir -p $out/bin
+         cp -p bin/${name} $out/bin/${name}
+-      ''
+-      + lib.optionalString (dependencies != [ ]) ''
++
+         wrapProgram $out/bin/${name} \
+-          --prefix PATH : ${lib.makeBinPath dependencies}
+-      ''
+-      + ''
++          ${lib.optionalString (dependencies != [ ]) "--prefix PATH : ${lib.makeBinPath dependencies}"} \
++          --suffix PATH : ${lib.makeBinPath [ bat ]}
++
+         runHook postInstall
+       '';
+ 
+diff --git a/pkgs/tools/misc/bat-extras/modules/batgrep.nix b/pkgs/tools/misc/bat-extras/modules/batgrep.nix
+index 72fc2ee8c076..8ce898761c5b 100644
+--- a/pkgs/tools/misc/bat-extras/modules/batgrep.nix
++++ b/pkgs/tools/misc/bat-extras/modules/batgrep.nix
+@@ -11,8 +11,5 @@ buildBatExtrasPkg {
+     coreutils
+     ripgrep
    ];
--in
--{
--  name,
--  dependencies,
--  meta ? { },
--  # Config for the `shellInit` passthru (a `shell -> string`
--  # function returning the shell-specific init snippet for the bat-extras
--  # package). Specified as an attrset with a 'flags' string list argument.
--  # If null, there is no shell init for the package.
--  shellInit ? null,
--  ...
--}@args:
--stdenv.mkDerivation (
--  finalAttrs:
--  cleanArgs args
--  // {
--    pname = name;
--    inherit (core) version;
-+  extendDrvArgs =
-+    finalAttrs:
-+    args@{
-+      name,
-+      dependencies,
-+      # Config for the `shellInit` passthru (a `shell -> string`
-+      # function returning the shell-specific init snippet for the bat-extras
-+      # package). Specified as an attrset with a 'flags' string list argument.
-+      # If null, there is no shell init for the package.
-+      shellInit ? null,
-+      ...
-+    }:
-+    {
-+      pname = name;
-+      inherit (core) version;
+-  # The tests are broken with the new bat 0.26.0
+-  # https://github.com/eth-p/bat-extras/issues/143
+-  doCheck = false;
+   meta.description = "Quickly search through and highlight files using ripgrep";
+ }
+diff --git a/pkgs/tools/misc/bat-extras/modules/batman.nix b/pkgs/tools/misc/bat-extras/modules/batman.nix
+index bf518657c6a9..a22491c4c97e 100644
+--- a/pkgs/tools/misc/bat-extras/modules/batman.nix
++++ b/pkgs/tools/misc/bat-extras/modules/batman.nix
+@@ -10,5 +10,12 @@ buildBatExtrasPkg {
+   shellInit = {
+     flags = [ "--export-env" ];
+   };
++
++  # Otherwise MANPAGER points to .batman-wrapped, which skips the wrapper's PATH
++  postInstall = ''
++    substituteInPlace $out/bin/.batman-wrapped \
++      --replace-fail 'SELF_NC="''${BASH_SOURCE:-$0}"' "SELF_NC=\"$out/bin/batman\""
++  '';
++
+   meta.description = "Read system manual pages (man) using bat as the manual page formatter";
+ }
+diff --git a/pkgs/tools/misc/bat-extras/modules/batpipe.nix b/pkgs/tools/misc/bat-extras/modules/batpipe.nix
+index c9cfdc7253a9..9362edcb174c 100644
+--- a/pkgs/tools/misc/bat-extras/modules/batpipe.nix
++++ b/pkgs/tools/misc/bat-extras/modules/batpipe.nix
+@@ -1,6 +1,7 @@
+ {
+   lib,
+   stdenv,
++  bash,
+   buildBatExtrasPkg,
+   less,
+   procps,
+@@ -15,12 +16,20 @@ buildBatExtrasPkg {
+     flags = [ ];
+   };
  
--    src = core;
-+      src = core;
+-  patches = [
+-    ../patches/batpipe-skip-outdated-test.patch
+-  ]
+-  ++ lib.optionals stdenv.hostPlatform.isDarwin [
++  patches = lib.optionals stdenv.hostPlatform.isDarwin [
+     ../patches/batpipe-skip-detection-tests.patch
+   ];
  
--    nativeBuildInputs = [ makeWrapper ];
--    # Make the dependencies available to the tests.
--    buildInputs = dependencies;
-+      nativeBuildInputs = args.nativeBuildInputs or [ ] ++ [ makeWrapper ];
-+      # Make the dependencies available to the tests.
-+      buildInputs = args.buildInputs or [ ] ++ dependencies;
++  postPatch = ''
++    substituteInPlace test/suite/batpipe.sh \
++      --replace-fail "#!/usr/bin/env bash" "#!${lib.getExe bash}"
++  '';
++
++  # Otherwise LESSOPEN points to .batpipe-wrapped, which skips the wrapper's PATH
++  postInstall = ''
++    substituteInPlace $out/bin/.batpipe-wrapped \
++      --replace-fail 'SELF_NC="''${BASH_SOURCE:-$0}"' "SELF_NC=\"$out/bin/batpipe\""
++  '';
++
+   meta.description = "Less (and soon bat) preprocessor for viewing more types of files in the terminal";
+ }
+diff --git a/pkgs/tools/misc/bat-extras/modules/core.nix b/pkgs/tools/misc/bat-extras/modules/core.nix
+index 3d11b8c4a38f..c716dd020d29 100644
+--- a/pkgs/tools/misc/bat-extras/modules/core.nix
++++ b/pkgs/tools/misc/bat-extras/modules/core.nix
+@@ -12,13 +12,13 @@
+ }:
+ stdenv.mkDerivation {
+   pname = "bat-extras";
+-  version = "2024.08.24-unstable-2025-02-22";
++  version = "2027.01.02";
  
--    # Patch shebangs now because our tests rely on them
--    postPatch = (args.postPatch or "") + ''
--      patchShebangs --host bin/${name}
--    '';
-+      # Patch shebangs now because our tests rely on them
-+      postPatch = args.postPatch or "" + ''
-+        patchShebangs --host bin/${name}
-+      '';
+   src = fetchFromGitHub {
+     owner = "eth-p";
+     repo = "bat-extras";
+-    rev = "3860f0f1481f1d0e117392030f55ef19cc018ee4";
+-    hash = "sha256-9TEq/LzE1Pty1Z3WFWR/TaNNKPp2LGBr0jzGBkOEGQo=";
++    tag = "v2027.01.02";
++    hash = "sha256-/FgaJWZl3I0ZiVCraTbaFHxUAU8/mKX6p3hZU/lkJtE=";
+     fetchSubmodules = true;
+   };
  
--    dontConfigure = true;
--    dontBuild = true; # we've already built it
-+      dontConfigure = args.dontConfigure or true;
-+      dontBuild = args.dontBuild or true; # we've already built it
+@@ -72,7 +72,7 @@ stdenv.mkDerivation {
+   # The per-script derivations will go ahead and patch the files they actually install.
+   dontPatchShebangs = true;
  
--    doCheck = args.doCheck or true;
--    nativeCheckInputs = [
--      bat
--      bash
--      fish
--      nushell
--      zsh
--    ]
--    ++ (lib.optionals stdenv.hostPlatform.isDarwin [ getconf ]);
--    checkPhase = ''
--      runHook preCheck
--      bash ./test.sh --compiled --suite ${name} --verbose --snapshot:show
--      runHook postCheck
--    '';
-+      doCheck = args.doCheck or true;
-+      nativeCheckInputs =
-+        args.nativeCheckInputs or [ ]
-+        ++ [
-+          bat
-+          bash
-+          fish
-+          nushell
-+          zsh
-+        ]
-+        ++ (lib.optionals stdenv.hostPlatform.isDarwin [ getconf ]);
-+      checkPhase = ''
-+        runHook preCheck
-+        bash ./test.sh --compiled --suite ${name} --verbose --snapshot:show
-+        runHook postCheck
-+      '';
+-  passthru.updateScript = nix-update-script { extraArgs = [ "--version=branch" ]; };
++  passthru.updateScript = nix-update-script { };
  
--    installPhase = ''
--      runHook preInstall
--      mkdir -p $out/bin
--      cp -p bin/${name} $out/bin/${name}
--    ''
--    + lib.optionalString (dependencies != [ ]) ''
--      wrapProgram $out/bin/${name} \
--        --prefix PATH : ${lib.makeBinPath dependencies}
--    ''
--    + ''
--      runHook postInstall
--    '';
-+      installPhase = ''
-+        runHook preInstall
-+        mkdir -p $out/bin
-+        cp -p bin/${name} $out/bin/${name}
-+      ''
-+      + lib.optionalString (dependencies != [ ]) ''
-+        wrapProgram $out/bin/${name} \
-+          --prefix PATH : ${lib.makeBinPath dependencies}
-+      ''
-+      + ''
-+        runHook postInstall
-+      '';
- 
--    # We have already patched
--    dontPatchShebangs = true;
-+      # We have already patched
-+      dontPatchShebangs = args.dontPatchShebangs or true;
- 
--    passthru =
--      let
--        initScript =
--          {
--            program,
--            shell,
--            flags ? [ ],
--          }:
--          if (shell != "fish") then
--            ''
--              eval "$(${lib.getExe program} ${toString flags})"
--            ''
--          else
--            ''
--              ${lib.getExe program} ${toString flags} | source
--            '';
--      in
--      {
--        shellInit =
--          shell:
--          if shellInit == null then
--            ""
--          else
--            initScript {
--              program = finalAttrs.finalPackage;
--              inherit shell;
--              flags = shellInit.flags or [ ];
--            };
--      };
-+      passthru =
-+        let
-+          initScript =
-+            {
-+              program,
-+              shell,
-+              flags ? [ ],
-+            }:
-+            if shell == "fish" then
-+              ''
-+                ${lib.getExe program} ${toString flags} | source
-+              ''
-+            else
-+              ''
-+                eval "$(${lib.getExe program} ${toString flags})"
-+              '';
-+        in
-+        {
-+          shellInit =
-+            shell:
-+            if shellInit == null then
-+              ""
-+            else
-+              initScript {
-+                program = finalAttrs.finalPackage;
-+                inherit shell;
-+                flags = shellInit.flags or [ ];
-+              };
-+        }
-+        // args.passthru or { };
- 
--    meta = core.meta // { mainProgram = name; } // meta;
--  }
--)
-+      meta = core.meta // { mainProgram = name; } // args.meta or { };
-+    };
-+}
+   meta = {
+     description = "Bash scripts that integrate bat with various command line tools";
+diff --git a/pkgs/tools/misc/bat-extras/patches/batpipe-skip-outdated-test.patch b/pkgs/tools/misc/bat-extras/patches/batpipe-skip-outdated-test.patch
+deleted file mode 100644
+index 6ca368863d6c..000000000000
+--- a/pkgs/tools/misc/bat-extras/patches/batpipe-skip-outdated-test.patch
++++ /dev/null
+@@ -1,12 +0,0 @@
+-diff --git a/test/suite/batpipe.sh b/test/suite/batpipe.sh
+-index e834f6e..2d9354d 100644
+---- a/test/suite/batpipe.sh
+-+++ b/test/suite/batpipe.sh
+-@@ -51,6 +51,7 @@ test:viewer_gzip() {
+- 
+- test:batpipe_term_width() {
+- 	description "Test support for BATPIPE_TERM_WIDTH"
+-+	skip "Fails on a newer version of bat"
+- 	snapshot STDOUT
+- 
+- 	export BATPIPE=color
