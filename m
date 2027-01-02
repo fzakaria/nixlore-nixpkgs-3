@@ -1,28 +1,23 @@
 From: "Malix-Labs" <Malix-Labs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/8] lib.options: add `optionToDoc`
-Date: Sat, 02 Jan 2027 00:19:41 +0000
-Message-ID: <553364.rc5119698291@nixpkgs.nixlore.dev>
-In-Reply-To: <553364.rc4585776220@nixpkgs.nixlore.dev>
-References: <553364@nixpkgs.nixlore.dev> <553364.rc4585776220@nixpkgs.nixlore.dev>
+Date: Sat, 02 Jan 2027 00:30:22 +0000
+Message-ID: <553364.rc5119738650@nixpkgs.nixlore.dev>
+In-Reply-To: <553364.rc4580276501@nixpkgs.nixlore.dev>
+References: <553364@nixpkgs.nixlore.dev> <553364.rc4580276501@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553364#discussion_r5119698291
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553364#discussion_r5119738650
 X-GitHub-Login: Malix-Labs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20270102001941.MTEVXlNdRdYyezaMy9ldSxiM-v5sodN5qoXlvTH7588@z>
+Message-ID: <20270102003022.Q9LdkaPofX5Ul0KJfx8Ol9vUS7o4At6CWdBSj8j2Mhk@z>
 
-> diff --git a/lib/options.nix b/lib/options.nix
-> @@ -564,66 +575,480 @@ rec {
-> [...]
-> +          type = "object";
-> +          properties = {
-> +            enable = {
-> +              default = false;
-> +              description = "Enable boot";
-> +              readOnly = false;
-> +              type = "boolean";
-> +              x-declarations = [ ];
+> diff --git a/lib/tests/misc.nix b/lib/tests/misc.nix
+> @@ -3565,6 +3365,446 @@ runTests {
+>      ];
+>    };
+>  
+> +  testOptionToDoc = {
 
-documented each annotation and its use-case in ae62d81c218e2c5aa4515e3af6bfdca86abac90f, deferring an omit toggle to a follow-up
+leaving `pkgs/test/` validation tests for a follow-up PR so this one stays focused on `lib/`
