@@ -1,37 +1,27 @@
-From: "suorcd" <github@bobot.lol>
+From: "hrenard" <hrenard@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] angie: 1.12.5 -> 1.12.8
-Date: Sat, 02 Jan 2027 16:54:47 +0000
-Message-ID: <610677.patch.d8b45f261c1f@nixpkgs.nixlore.dev>
-In-Reply-To: <610677@nixpkgs.nixlore.dev>
-References: <610677@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pigeons: 0.2.5 -> 0.2.6
+Date: Sat, 02 Jan 2027 16:55:10 +0000
+Message-ID: <603082.c8311871684@nixpkgs.nixlore.dev>
+In-Reply-To: <603082@nixpkgs.nixlore.dev>
+References: <603082@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610677/commits/d8b45f261c1f0e9d8cb9900e3d1bb883fc6ea02b
-X-GitHub-Login: suorcd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603082#issuecomment-8311871684
+X-GitHub-Login: hrenard
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Assisted-by: Hermes Agent (deepseek-v4.1-flash)
----
- pkgs/servers/http/angie/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/servers/http/angie/default.nix b/pkgs/servers/http/angie/default.nix
-index f578ac17d3d6..bd564c7103da 100644
---- a/pkgs/servers/http/angie/default.nix
-+++ b/pkgs/servers/http/angie/default.nix
-@@ -9,11 +9,11 @@
- 
- callPackage ../nginx/generic.nix args rec {
-   pname = "angie";
--  version = "1.12.5";
-+  version = "1.12.8";
- 
-   src = fetchurl {
-     url = "https://download.angie.software/files/angie-${version}.tar.gz";
--    hash = "sha256-CTDlaHGYRuyeY7DeBnO7kC5m+3Z55Kxt5JXCf158n5k=";
-+    hash = "sha256-vCDNbcsMMKcrJemBYbxNloCh3bTbIkwNMGLrAIQoxsw=";
-   };
- 
-   configureFlags = lib.optionals withAcme [
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 603082`
+Commit: `ab0d8f5395ae0d0c6baf2d2f6a48837fc27a6f97`
+
+---
+### `x86_64-linux`
+
+  ✅ 1 package built:
+
+- pigeons
