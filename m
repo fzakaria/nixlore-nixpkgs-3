@@ -1,37 +1,27 @@
-From: =?utf-8?q?Kalle_Ahlstr=C3=B6m?= <kalle.ahlstrom@iki.fi>
+From: "Sha1rholder" <Sha1rholder@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] buildFHSEnv: break equal-priority symlink ties deterministically
-Date: Sat, 02 Jan 2027 04:39:23 +0000
-Message-ID: <610434.patch.297604253143@nixpkgs.nixlore.dev>
-In-Reply-To: <610434@nixpkgs.nixlore.dev>
-References: <610434@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] deepseek-harness-desktop: init at 0.4.0-rc.2
+Date: Sat, 02 Jan 2027 04:39:31 +0000
+Message-ID: <608649.c8299021042@nixpkgs.nixlore.dev>
+In-Reply-To: <608649@nixpkgs.nixlore.dev>
+References: <608649@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610434/commits/2976042531438c8b98156f373c0a51c1106d6189
-X-GitHub-Login: kahlstrm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608649#issuecomment-8299021042
+X-GitHub-Login: Sha1rholder
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Assisted-by: OpenAI Codex (GPT-6.3 Astra)
----
- .../build-fhsenv-bubblewrap/rootfs-builder/src/main.rs      | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/build-support/build-fhsenv-bubblewrap/rootfs-builder/src/main.rs b/pkgs/build-support/build-fhsenv-bubblewrap/rootfs-builder/src/main.rs
-index ab11ba807350..ddbb9b138f36 100644
---- a/pkgs/build-support/build-fhsenv-bubblewrap/rootfs-builder/src/main.rs
-+++ b/pkgs/build-support/build-fhsenv-bubblewrap/rootfs-builder/src/main.rs
-@@ -245,10 +245,10 @@ fn build_plan(
-     let mut final_plan: HashMap<PathBuf, PathBuf> = HashMap::new();
-     for (path, candidates) in all_candidates {
-         let best = candidates
--            .into_iter()
--            .min_by_key(|&CandidatePath { priority, .. }| priority)
-+            .iter()
-+            .min_by_key(|c| (c.priority, &c.root, &c.relative))
-             .ok_or(anyhow!("candidate list empty"))?;
--        final_plan.insert(path, best.root.join(best.relative));
-+        final_plan.insert(path, best.root.join(&best.relative));
-     }
- 
-     Ok(final_plan)
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 608649`
+Commit: `cc19926e05705040e6cbbb1170556b8c6f2188c1`
+
+---
+### `x86_64-linux`
+
+  ✅ 1 package built:
+
+- deepseek-harness-desktop
