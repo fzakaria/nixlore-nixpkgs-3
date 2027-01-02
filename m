@@ -1,42 +1,42 @@
 From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: fosrl-pangolin: security issues < 1.29.0
-Date: Sat, 02 Jan 2027 13:43:17 +0000
-Message-ID: <610573@nixpkgs.nixlore.dev>
+Subject: fosrl-pangolin: security issues < 1.28.0
+Date: Sat, 02 Jan 2027 13:44:08 +0000
+Message-ID: <610574@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/610573
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/610574
 X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2027-0016)
+[Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2027-0017)
 
-## [CVE-2026-162460](https://tracker.security.nixos.org/suggestions/by-id/103306) ([NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-162460))
+## [CVE-2026-152628](https://tracker.security.nixos.org/suggestions/by-id/94755) ([NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-152628))
 
-**5.3 MEDIUM** | CVSS:4.0/AV:N/AC:L/AT:N/PR:L/UI:N/VC:L/VI:N/VA:N/SC:N/SI:N/SA:N
+**8.4 HIGH** | CVSS:4.0/AV:N/AC:L/AT:N/PR:L/UI:N/VC:H/VI:L/VA:N/SC:H/SI:L/SA:N
 - CVSS version (CVSS): 4.0
 - Attack Vector (AV): Network (N)
 - Attack Complexity (AC): Low (L)
 - Attack Requirement (AT): None (N)
 - Privileges Required (PR): Low (L)
 - User Interaction (UI): None (N)
-- Vulnerable System Impact Confidentiality (VC): Low (L)
-- Vulnerable System Impact Integrity (VI): None (N)
+- Vulnerable System Impact Confidentiality (VC): High (H)
+- Vulnerable System Impact Integrity (VI): Low (L)
 - Vulnerable System Impact Availability (VA): None (N)
-- Subsequent System Impact Confidentiality (SC): None (N)
-- Subsequent System Impact Integrity (SI): None (N)
+- Subsequent System Impact Confidentiality (SC): High (H)
+- Subsequent System Impact Integrity (SI): Low (L)
 - Subsequent System Impact Availability (SA): None (N)
 - Modified Attack Vector (MAV): Network (N)
 - Modified Attack Complexity (MAC): Low (L)
 - Modified Attack Requirement (MAT): None (N)
 - Modified Privileges Required (MPR): Low (L)
 - Modified User Interaction (MUI): None (N)
-- Modified Vulnerable System Impact Confidentiality (MVC): Low (L)
-- Modified Vulnerable System Impact Integrity (MVI): None (N)
+- Modified Vulnerable System Impact Confidentiality (MVC): High (H)
+- Modified Vulnerable System Impact Integrity (MVI): Low (L)
 - Modified Vulnerable System Impact Availability (MVA): None (N)
-- Modified Subsequent System Impact Confidentiality (MSC): Negligible (N)
-- Modified Subsequent System Impact Integrity (MSI): Negligible (N)
+- Modified Subsequent System Impact Confidentiality (MSC): High (H)
+- Modified Subsequent System Impact Integrity (MSI): Low (L)
 - Modified Subsequent System Impact Availability (MSA): Negligible (N)
 - Safety (S): Not Defined (X)
 - Automatable (AU): Not Defined (X)
@@ -49,18 +49,69 @@ Content-Transfer-Encoding: 8bit
 - Availability Req. (AR): Not Defined (X)
 - Exploit Maturity (E): Not Defined (X)
 
-**Pangolin 1.21.1 before 1.29.0 Cross-Organization Information Disclosure via Status History Endpoints**
-Pangolin 1.21.1 before 1.29.0 contains an authorization bypass vulnerability in getBatchedStatusHistory() that allows authenticated users to read other organizations' status history by supplying foreign entity IDs. Attackers can pass sequential siteIds, resourceIds or healthCheckIds to the site, resource and health-check status-history endpoints to expose outage windows, uptime percentages and enumerate existing IDs.
+**Pangolin before 1.27.2 SSRF via Local Site Targets Exposing Internal API**
+Pangolin before 1.27.2 contains a server-side request forgery vulnerability that allows organization administrators to expose internal listeners through Traefik by creating local sites. Attackers can create an organization, target internal ports to reach the unauthenticated traefik-config route, and steal other organizations' routing data and AI gateway trust tokens.
 
 ### References
 
-- [pangolin 1.29.0 Release Notes](https://github.com/fosrl/pangolin/releases/tag/1.29.0) (`release-notes`)
-- [GitHub Security Advisory (GHSA-35r6-32wj-j7jm)](https://github.com/fosrl/pangolin/security/advisories/GHSA-35r6-32wj-j7jm) (`vendor-advisory`, `exploit`)
-- https://github.com/fosrl/pangolin/commit/dac96a29374a1033ff0c0b23f8c9242c5933084a (`patch`)
-- https://github.com/fosrl/pangolin/blob/1.28.3/server/lib/statusHistory.ts#L339-L360 (`technical-description`)
-- [VulnCheck Advisory: Pangolin 1.21.1 before 1.29.0 Cross-Organization Information Disclosure via Status History Endpoints](https://www.vulncheck.com/advisories/pangolin-1.21.1-before-1.29.0-cross-organization-information-disclosure-via-status-history-endpoints) (`third-party-advisory`)
+- [pangolin 1.27.2 Release Notes](https://github.com/fosrl/pangolin/releases/tag/1.27.2) (`release-notes`)
+- [GitHub Security Advisory (GHSA-jrw8-9wwj-v598)](https://github.com/fosrl/pangolin/security/advisories/GHSA-jrw8-9wwj-v598) (`vendor-advisory`)
+- https://github.com/fosrl/pangolin/blob/1.27.1/server/routers/internal.ts#L26 (`technical-description`)
+- https://github.com/fosrl/pangolin/commit/8419370e5b60e48ccacfe5d91c56394361f6b1fe (`patch`)
+- https://github.com/fosrl/pangolin/commit/98e4824b18ae6295f666ee29b649490dfb5c2e18 (`patch`)
+- https://github.com/fosrl/pangolin/blob/1.27.1/server/routers/site/createSite.ts#L29-L53 (`technical-description`)
+- [VulnCheck Advisory: Pangolin before 1.27.2 SSRF via Local Site Targets Exposing Internal API](https://www.vulncheck.com/advisories/pangolin-before-1.27.2-ssrf-via-local-site-targets-exposing-internal-api) (`third-party-advisory`)
 
-## [CVE-2026-162461](https://tracker.security.nixos.org/suggestions/by-id/103320) ([NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-162461))
+## [CVE-2026-155668](https://tracker.security.nixos.org/suggestions/by-id/97003) ([NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-155668))
+
+**8.4 HIGH** | CVSS:4.0/AV:N/AC:L/AT:N/PR:L/UI:N/VC:N/VI:L/VA:H/SC:N/SI:L/SA:H
+- CVSS version (CVSS): 4.0
+- Attack Vector (AV): Network (N)
+- Attack Complexity (AC): Low (L)
+- Attack Requirement (AT): None (N)
+- Privileges Required (PR): Low (L)
+- User Interaction (UI): None (N)
+- Vulnerable System Impact Confidentiality (VC): None (N)
+- Vulnerable System Impact Integrity (VI): Low (L)
+- Vulnerable System Impact Availability (VA): High (H)
+- Subsequent System Impact Confidentiality (SC): None (N)
+- Subsequent System Impact Integrity (SI): Low (L)
+- Subsequent System Impact Availability (SA): High (H)
+- Modified Attack Vector (MAV): Network (N)
+- Modified Attack Complexity (MAC): Low (L)
+- Modified Attack Requirement (MAT): None (N)
+- Modified Privileges Required (MPR): Low (L)
+- Modified User Interaction (MUI): None (N)
+- Modified Vulnerable System Impact Confidentiality (MVC): None (N)
+- Modified Vulnerable System Impact Integrity (MVI): Low (L)
+- Modified Vulnerable System Impact Availability (MVA): High (H)
+- Modified Subsequent System Impact Confidentiality (MSC): Negligible (N)
+- Modified Subsequent System Impact Integrity (MSI): Low (L)
+- Modified Subsequent System Impact Availability (MSA): High (H)
+- Safety (S): Not Defined (X)
+- Automatable (AU): Not Defined (X)
+- Recovery (R): Not Defined (X)
+- Value Density (V): Not Defined (X)
+- Vulnerability Response Effort (RE): Not Defined (X)
+- Provider Urgency (U): Not Defined (X)
+- Confidentiality Req. (CR): Not Defined (X)
+- Integrity Req. (IR): Not Defined (X)
+- Availability Req. (AR): Not Defined (X)
+- Exploit Maturity (E): Not Defined (X)
+
+**Pangolin 1.25.0-rc.0 before 1.27.2 Incorrect Authorization via Redirect Hostname**
+Pangolin 1.25.0-rc.0 before 1.27.2 contains an incorrect authorization vulnerability in createRedirect and updateRedirect that allows organization admins to claim hostnames belonging to other organizations or the dashboard. Attackers administering any organization can create a redirect on the shared wildcard domain, which is evaluated before resource authentication, to send victims' visitors to attacker-controlled URLs.
+
+### References
+
+- [Pangolin 1.27.2 Release Notes](https://github.com/fosrl/pangolin/releases/tag/1.27.2) (`release-notes`)
+- [GitHub Security Advisory (GHSA-8545-x36p-gq22)](https://github.com/fosrl/pangolin/security/advisories/GHSA-8545-x36p-gq22) (`vendor-advisory`)
+- https://github.com/fosrl/pangolin/commit/6497e6d8cf2ce456dde2486ceb1d26c704b423b6 (`patch`)
+- https://github.com/fosrl/pangolin/blob/1.27.1/server/routers/badger/verifySession.ts#L218-L236 (`technical-description`)
+- https://github.com/fosrl/pangolin/blob/1.27.1/server/routers/redirect/createRedirect.ts#L165-L191 (`technical-description`)
+- [VulnCheck Advisory: Pangolin 1.25.0-rc.0 before 1.27.2 Incorrect Authorization via Redirect Hostname](https://www.vulncheck.com/advisories/pangolin-1.25.0-rc.0-before-1.27.2-incorrect-authorization-via-redirect-hostname) (`third-party-advisory`)
+
+## [CVE-2026-151147](https://tracker.security.nixos.org/suggestions/by-id/93217) ([NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-151147))
 
 **7.1 HIGH** | CVSS:4.0/AV:N/AC:L/AT:N/PR:L/UI:N/VC:N/VI:N/VA:H/SC:N/SI:N/SA:N
 - CVSS version (CVSS): 4.0
@@ -97,115 +148,18 @@ Pangolin 1.21.1 before 1.29.0 contains an authorization bypass vulnerability in 
 - Availability Req. (AR): Not Defined (X)
 - Exploit Maturity (E): Not Defined (X)
 
-**Pangolin 1.10.0 before 1.29.0 Denial of Service via Docker Label Parsing**
-Pangolin 1.10.0 before 1.29.0 contains an uncontrolled resource allocation vulnerability in setNestedProperty() that allows authenticated users to exhaust server resources via unbounded array indexes in Docker labels. Attackers who register a Newt site can send a newt/socket/containers websocket message with a huge targets index to block the event loop, causing denial of service for every organization.
+**Pangolin 1.25.0-rc.0 before 1.28.0 ReDoS via Redirect matchPath**
+Pangolin 1.25.0-rc.0 before 1.28.0 contains an inefficient regular expression complexity vulnerability in matchesPath() that compiles redirect regex matchPath values without backtracking guards. Attackers with createRedirect or updateRedirect privileges can store nested-quantifier patterns and send unauthenticated crafted paths to block the Node.js event loop, stalling request verification for all organizations.
 
 ### References
 
-- [pangolin 1.29.0 Release Notes](https://github.com/fosrl/pangolin/releases/tag/1.29.0) (`release-notes`)
-- [GitHub Security Advisory (GHSA-mccc-mm6f-2449)](https://github.com/fosrl/pangolin/security/advisories/GHSA-mccc-mm6f-2449) (`vendor-advisory`)
-- https://github.com/fosrl/pangolin/commit/c23b6ff20ba64decbe7d405d3ccafba54791eaad (`patch`)
-- https://github.com/fosrl/pangolin/blob/1.28.3/server/lib/blueprints/parseDotNotation.ts#L40-L75 (`technical-description`)
-- https://github.com/fosrl/pangolin/blob/1.28.3/server/lib/blueprints/parseDockerContainers.ts#L151-L164 (`technical-description`)
-- [VulnCheck Advisory: Pangolin 1.10.0 before 1.29.0 Denial of Service via Docker Label Parsing](https://www.vulncheck.com/advisories/pangolin-1.10.0-before-1.29.0-denial-of-service-via-docker-label-parsing) (`third-party-advisory`)
-
-## [CVE-2026-162435](https://tracker.security.nixos.org/suggestions/by-id/103602) ([NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-162435))
-
-**9.2 CRITICAL** | CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:H/VI:N/VA:N/SC:H/SI:N/SA:N
-- CVSS version (CVSS): 4.0
-- Attack Vector (AV): Network (N)
-- Attack Complexity (AC): Low (L)
-- Attack Requirement (AT): None (N)
-- Privileges Required (PR): None (N)
-- User Interaction (UI): None (N)
-- Vulnerable System Impact Confidentiality (VC): High (H)
-- Vulnerable System Impact Integrity (VI): None (N)
-- Vulnerable System Impact Availability (VA): None (N)
-- Subsequent System Impact Confidentiality (SC): High (H)
-- Subsequent System Impact Integrity (SI): None (N)
-- Subsequent System Impact Availability (SA): None (N)
-- Modified Attack Vector (MAV): Network (N)
-- Modified Attack Complexity (MAC): Low (L)
-- Modified Attack Requirement (MAT): None (N)
-- Modified Privileges Required (MPR): None (N)
-- Modified User Interaction (MUI): None (N)
-- Modified Vulnerable System Impact Confidentiality (MVC): High (H)
-- Modified Vulnerable System Impact Integrity (MVI): None (N)
-- Modified Vulnerable System Impact Availability (MVA): None (N)
-- Modified Subsequent System Impact Confidentiality (MSC): High (H)
-- Modified Subsequent System Impact Integrity (MSI): Negligible (N)
-- Modified Subsequent System Impact Availability (MSA): Negligible (N)
-- Safety (S): Not Defined (X)
-- Automatable (AU): Not Defined (X)
-- Recovery (R): Not Defined (X)
-- Value Density (V): Not Defined (X)
-- Vulnerability Response Effort (RE): Not Defined (X)
-- Provider Urgency (U): Not Defined (X)
-- Confidentiality Req. (CR): Not Defined (X)
-- Integrity Req. (IR): Not Defined (X)
-- Availability Req. (AR): Not Defined (X)
-- Exploit Maturity (E): Not Defined (X)
-
-**Pangolin before 1.29.0 Authentication Bypass via ..; Path Segments in Rules**
-Pangolin before 1.29.0 contains an authentication bypass vulnerability in isPathAllowed() path rule matching that allows unauthenticated attackers to evade resource authentication by using ..; path segments. Attackers can request paths like /public/..;/admin/ that match a Bypass Auth rule while servlet containers such as Tomcat route them to protected backend resources.
-
-### References
-
-- [pangolin 1.29.0 Release Notes](https://github.com/fosrl/pangolin/releases/tag/1.29.0) (`release-notes`)
-- [GitHub Security Advisory (GHSA-8w2p-g68x-r9xv)](https://github.com/fosrl/pangolin/security/advisories/GHSA-8w2p-g68x-r9xv) (`vendor-advisory`)
-- https://github.com/fosrl/pangolin/blob/1.28.3/server/lib/pathMatch.ts#L47-L72 (`technical-description`)
-- https://github.com/fosrl/pangolin/commit/146322ff11e34f4c32f6b5f9c516fdd93b253f4e (`patch`)
-- https://github.com/fosrl/pangolin/blob/1.28.3/server/routers/badger/verifySession.ts#L1689-L1694 (`technical-description`)
-- [VulnCheck Advisory: Pangolin before 1.29.0 Authentication Bypass via ..; Path Segments in Rules](https://www.vulncheck.com/advisories/pangolin-before-1.29.0-authentication-bypass-via-path-segments-in-rules) (`third-party-advisory`)
-
-## [CVE-2026-162886](https://tracker.security.nixos.org/suggestions/by-id/103771) ([NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-162886))
-
-**5.3 MEDIUM** | CVSS:4.0/AV:N/AC:L/AT:N/PR:L/UI:N/VC:L/VI:N/VA:N/SC:N/SI:N/SA:N
-- CVSS version (CVSS): 4.0
-- Attack Vector (AV): Network (N)
-- Attack Complexity (AC): Low (L)
-- Attack Requirement (AT): None (N)
-- Privileges Required (PR): Low (L)
-- User Interaction (UI): None (N)
-- Vulnerable System Impact Confidentiality (VC): Low (L)
-- Vulnerable System Impact Integrity (VI): None (N)
-- Vulnerable System Impact Availability (VA): None (N)
-- Subsequent System Impact Confidentiality (SC): None (N)
-- Subsequent System Impact Integrity (SI): None (N)
-- Subsequent System Impact Availability (SA): None (N)
-- Modified Attack Vector (MAV): Network (N)
-- Modified Attack Complexity (MAC): Low (L)
-- Modified Attack Requirement (MAT): None (N)
-- Modified Privileges Required (MPR): Low (L)
-- Modified User Interaction (MUI): None (N)
-- Modified Vulnerable System Impact Confidentiality (MVC): Low (L)
-- Modified Vulnerable System Impact Integrity (MVI): None (N)
-- Modified Vulnerable System Impact Availability (MVA): None (N)
-- Modified Subsequent System Impact Confidentiality (MSC): Negligible (N)
-- Modified Subsequent System Impact Integrity (MSI): Negligible (N)
-- Modified Subsequent System Impact Availability (MSA): Negligible (N)
-- Safety (S): Not Defined (X)
-- Automatable (AU): Not Defined (X)
-- Recovery (R): Not Defined (X)
-- Value Density (V): Not Defined (X)
-- Vulnerability Response Effort (RE): Not Defined (X)
-- Provider Urgency (U): Not Defined (X)
-- Confidentiality Req. (CR): Not Defined (X)
-- Integrity Req. (IR): Not Defined (X)
-- Availability Req. (AR): Not Defined (X)
-- Exploit Maturity (E): Not Defined (X)
-
-**Pangolin 1.28.0 before 1.29.0 Cross-Organization Information Disclosure via login-claims Endpoint**
-Pangolin 1.28.0 before 1.29.0 contains an authorization bypass vulnerability that allows authenticated users to read other organizations' user data via the login-claims endpoint. Attackers can create their own organization, become its admin, and request another organization's userId to read identity provider details and stored OIDC login claims.
-
-### References
-
-- [pangolin 1.29.0 Release Notes](https://github.com/fosrl/pangolin/releases/tag/1.29.0) (`release-notes`)
-- [GitHub Security Advisory (GHSA-c2gw-3c3w-9v2c)](https://github.com/fosrl/pangolin/security/advisories/GHSA-c2gw-3c3w-9v2c) (`vendor-advisory`)
-- https://github.com/fosrl/pangolin/commit/f6e48a827014509006a74e3cee767d9e62491ee2 (`patch`)
-- https://github.com/fosrl/pangolin/blob/1.28.3/server/middlewares/verifyUserAccess.ts#L27-L49 (`technical-description`)
-- https://github.com/fosrl/pangolin/blob/1.28.3/server/routers/user/getOrgUserLoginClaims.ts#L56-L76 (`technical-description`)
-- [VulnCheck Advisory: Pangolin 1.28.0 before 1.29.0 Cross-Organization Information Disclosure via login-claims Endpoint](https://www.vulncheck.com/advisories/pangolin-1.28.0-before-1.29.0-cross-organization-information-disclosure-via-login-claims-endpoint) (`third-party-advisory`)
+- [pangolin 1.28.0 Release Notes](https://github.com/fosrl/pangolin/releases/tag/1.28.0) (`release-notes`)
+- [GitHub Security Advisory (GHSA-q435-g5g9-3j59)](https://github.com/fosrl/pangolin/security/advisories/GHSA-q435-g5g9-3j59) (`vendor-advisory`)
+- https://github.com/fosrl/pangolin/commit/665935a072f06c0c65c268c4572abea83c37fffc (`patch`)
+- https://github.com/fosrl/pangolin/blob/1.27.2/server/lib/traefik/rule.ts#L120-L131 (`technical-description`)
+- https://github.com/fosrl/pangolin/blob/1.27.2/server/routers/badger/verifySession.ts#L218-L222 (`technical-description`)
+- https://github.com/fosrl/pangolin/blob/1.27.2/server/routers/badger/verifySession.ts#L1117-L1135 (`technical-description`)
+- [VulnCheck Advisory: Pangolin 1.25.0-rc.0 before 1.28.0 ReDoS via Redirect matchPath](https://www.vulncheck.com/advisories/pangolin-1.25.0-rc.0-before-1.28.0-redos-via-redirect-matchpath) (`third-party-advisory`)
 
 ## Affected packages
 
@@ -223,4 +177,4 @@ Pangolin 1.28.0 before 1.29.0 contains an authorization bypass vulnerability tha
 - Backports are usually needed: [Backporting security fixes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#how-to-backport-pull-requests)
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/610573
+GitHub: https://github.com/NixOS/nixpkgs/issues/610574
