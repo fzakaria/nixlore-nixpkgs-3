@@ -1,40 +1,51 @@
-From: "A Frederick Christensen" <fauxmight@users.noreply.github.com>
+From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] webull-desktop: fix nettle dependency for contained custom curl
-Date: Fri, 01 Jan 2027 23:49:59 +0000
-Message-ID: <610361.patch.ed828a716dfd@nixpkgs.nixlore.dev>
-In-Reply-To: <610361@nixpkgs.nixlore.dev>
-References: <610361@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] envoy: fix build with libc++ 23
+Date: Sat, 02 Jan 2027 00:35:17 +0000
+Message-ID: <610105.c8294806460@nixpkgs.nixlore.dev>
+In-Reply-To: <610105@nixpkgs.nixlore.dev>
+References: <610105@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610361/commits/ed828a716dfdb73fe8d4a34f832f0903cbac0e25
-X-GitHub-Login: fauxmight
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610105#issuecomment-8294806460
+X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/we/webull-desktop/package.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+## [`npb`](https://github.com/samestep/npb/tree/v1.3.1) · de4e7c8f8b542fffc2bcdda3f94625dcb90eac4a → b568dfad5f462ee34a37558dbdebe645de296102
 
-diff --git a/pkgs/by-name/we/webull-desktop/package.nix b/pkgs/by-name/we/webull-desktop/package.nix
-index 4e8605ea129e..d5c1bccba501 100644
---- a/pkgs/by-name/we/webull-desktop/package.nix
-+++ b/pkgs/by-name/we/webull-desktop/package.nix
-@@ -20,6 +20,7 @@
-   libpq,
-   libthai,
-   libxrandr,
-+  nettle_3,
-   nss,
-   p11-kit,
-   unixodbc,
-@@ -59,6 +60,9 @@ stdenv.mkDerivation (finalAttrs: {
-         hash = "sha256-5rFC8OhelUdZ034mo2J+IngTdZW+gOOoYMQ1PkM15aA=";
-       };
- 
-+      # gnutls >=3.8.14 does not provide -lnettle which is required by curl 8.10.0
-+      buildInputs = (previousAttrs.buildInputs or [ ]) ++ [ nettle_3 ];
-+
-       # Keep the "CURL_GNUTLS_3" symbol which is sought by libwbhttpsclient.so
-       # "fix-wakeup-consumption.patch" that is applied to newer versions of curl
-       #                                is not needed and will not apply to curl-8.10.0
+Generated using [`npb-gha`](https://github.com/iedame/npb-gha) ([`2fd1723`](https://github.com/iedame/npb-gha/commit/2fd172386cda62745aba0fdbcba60093f0383c3a))
+```sh
+npb --no-merge -s x86_64-linux -s aarch64-linux -s aarch64-darwin --base de4e7c8f8b542fffc2bcdda3f94625dcb90eac4a --head b568dfad5f462ee34a37558dbdebe645de296102
+```
+Commit: [`15902a934bd9517f84dd9d14e5d34dfd2f67ddc6`](https://github.com/NixOS/nixpkgs/commit/15902a934bd9517f84dd9d14e5d34dfd2f67ddc6) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/15902a934bd9517f84dd9d14e5d34dfd2f67ddc6..pull/610105/head))
+
+Logs: https://github.com/iedame/npb-gha/actions/runs/53202029532/attempts/1
+
+Expand this for a legend of all symbols below.
+- ✅ = successfully built
+- ❌ = failed to build
+- 🚫 = dependency failed to build
+- ❔ = couldn't try to build
+- ⏩ = failed to evaluate
+- ➖ = doesn't exist
+
+### `x86_64-linux`
+
+🚫 → ❌ · 1 package
+- `envoy.tests.envoy`
+
+❌ → ✅ · 1 package
+- `envoy`
+
+### `aarch64-linux`
+
+❌ → ✅ · 1 package
+- `envoy`
+
+🚫 → ❔ · 1 package
+- `envoy.tests.envoy`
+
+### `aarch64-darwin` (sandbox = relaxed)
+
+No changes.
