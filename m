@@ -1,27 +1,36 @@
-From: "telans" <telans@users.noreply.github.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] shoko: 5.3.3 -> 6.0.1; shoko-webui: 2.5.9 -> 2.6.1; luarenamer: 5.10.1 -> 6.4.4+abstr.6.0.1
-Date: Sat, 02 Jan 2027 10:30:11 +0000
-Message-ID: <608900.rc5121936499@nixpkgs.nixlore.dev>
-In-Reply-To: <608900.rc5114450889@nixpkgs.nixlore.dev>
-References: <608900@nixpkgs.nixlore.dev> <608900.rc5114450889@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] matrix-media-repo: enable structuredAttrs
+Date: Sat, 02 Jan 2027 10:30:28 +0000
+Message-ID: <606165.c8304792646@nixpkgs.nixlore.dev>
+In-Reply-To: <606165@nixpkgs.nixlore.dev>
+References: <606165@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608900#discussion_r5121936499
-X-GitHub-Login: telans
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606165#issuecomment-8304792646
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/lu/luarenamer/package.nix b/pkgs/by-name/lu/luarenamer/package.nix
-> @@ -5,35 +5,42 @@
-> [...]
->    nugetDeps = ./deps.json;
->    projectFile = "LuaRenamer/LuaRenamer.csproj";
->  
-> +  # The tag ends in the version of Shoko.Abstractions it was built for. Without
-> +  # this, Shoko reads that as part of the version and sees a development build.
-> +  preConfigure = ''
-> +    versionForDotnet=${lib.head (lib.splitString "+" finalAttrs.version)}
-> +  '';
+## :white_check_mark: `nixpkgs-review` result
 
-Sorry, this doesn't work either because it's overwritten by the dotnet builder back to 6.4.4.6 (instead of 6.4.4+abstr.6.0.1)
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`13a455c`](https://github.com/Defelo/nixpkgs-review-gha/commit/13a455c5d5b9f4dca3a5365f74a49aebaf5c7e49))
+
+Command: `nixpkgs-review pr 606165`
+Commit: [`243da2b80a2779a746e705dd251fa6bf5c06ba72`](https://github.com/NixOS/nixpkgs/commit/243da2b80a2779a746e705dd251fa6bf5c06ba72) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/243da2b80a2779a746e705dd251fa6bf5c06ba72..pull/606165/head))
+Merge: [`2e98c8b113e94f000b3836222bcd99c838a44e8c`](https://github.com/NixOS/nixpkgs/commit/2e98c8b113e94f000b3836222bcd99c838a44e8c)
+
+Triggered by @Letgamer (62446107)
+Logs: https://github.com/Letgamer/nixpkgs-review-gha/actions/runs/53284494569/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: 1 package built:
+
+- matrix-media-repo
+
+---
+### `aarch64-linux`
+:white_check_mark: 1 package built:
+
+- matrix-media-repo
