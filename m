@@ -1,42 +1,39 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 080/100] go-judge: 1.14.2 -> 1.15.1
-Date: Sat, 02 Jan 2027 14:11:42 +0000
-Message-ID: <610635.patch.9cd18733c2d0@nixpkgs.nixlore.dev>
+Subject: [PATCH 081/100] python3Packages.adafruit-platformdetect: 3.91.0 -> 3.92.0
+Date: Sat, 02 Jan 2027 14:11:43 +0000
+Message-ID: <610635.patch.75f5e667a712@nixpkgs.nixlore.dev>
 In-Reply-To: <610635@nixpkgs.nixlore.dev>
 References: <610635@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610635/commits/9cd18733c2d0e2ef79c0793e5343c7e413e723a2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610635/commits/75f5e667a712011360d3c50f5e40cfe88ca65b15
 X-GitHub-Login: imcvampire
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Changelog: https://github.com/adafruit/Adafruit_Python_PlatformDetect/releases/tag/3.92.0
 ---
- pkgs/by-name/go/go-judge/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ .../python-modules/adafruit-platformdetect/default.nix        | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/go/go-judge/package.nix b/pkgs/by-name/go/go-judge/package.nix
-index 631670ff5fd0..9ba904207aa1 100644
---- a/pkgs/by-name/go/go-judge/package.nix
-+++ b/pkgs/by-name/go/go-judge/package.nix
-@@ -6,16 +6,16 @@
+diff --git a/pkgs/development/python-modules/adafruit-platformdetect/default.nix b/pkgs/development/python-modules/adafruit-platformdetect/default.nix
+index 37e647de92f5..de6e3dfad1a7 100644
+--- a/pkgs/development/python-modules/adafruit-platformdetect/default.nix
++++ b/pkgs/development/python-modules/adafruit-platformdetect/default.nix
+@@ -7,13 +7,13 @@
  
- buildGoModule (finalAttrs: {
-   pname = "go-judge";
--  version = "1.14.2";
-+  version = "1.15.1";
+ buildPythonPackage (finalAttrs: {
+   pname = "adafruit-platformdetect";
+-  version = "3.91.0";
++  version = "3.92.0";
+   pyproject = true;
  
-   src = fetchFromGitHub {
-     owner = "criyle";
-     repo = "go-judge";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-69qYe7nhSWI9x2hScjuW7Meu6jsDoPF9pqM3I9CQq9Y=";
-+    hash = "sha256-Jr3dmn9Cjm2sT8Y4IjKSq2B4Lz5OXTtZkh4cV18TGJ8=";
+   src = fetchPypi {
+     pname = "adafruit_platformdetect";
+     inherit (finalAttrs) version;
+-    hash = "sha256-ycOmVj0cxkwzwqT7JksQyHUqgHPGUdVG19rtDqBA3+U=";
++    hash = "sha256-+keu4OzdQmW48207vAbBNfOdg9OW/GdWU3rbzTEdmpQ=";
    };
  
--  vendorHash = "sha256-/bJ6oEhsFWJmQublC+Bwy5267Rvhi6A/jW+2sTJTrFc=";
-+  vendorHash = "sha256-WemtEEFF3xJ4GXvDsy7xdV523UeHM4xl300K5azJl/Q=";
- 
-   tags = [
-     "nomsgpack"
+   build-system = [ setuptools-scm ];
