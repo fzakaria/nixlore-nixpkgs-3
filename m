@@ -1,172 +1,106 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] nixVersions.nix_2_34: drop
-Date: Sat, 02 Jan 2027 13:17:42 +0000
-Message-ID: <609506.c8307728385@nixpkgs.nixlore.dev>
-In-Reply-To: <609506@nixpkgs.nixlore.dev>
-References: <609506@nixpkgs.nixlore.dev>
+Subject: perlPackages.Mojolicious: security issues < 9.56
+Date: Sat, 02 Jan 2027 13:20:01 +0000
+Message-ID: <610550@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609506#issuecomment-8307728385
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/610550
+X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20270102131742.Qfn3CLwLJC9cbjKnZLywStCt5a8RqSRAaRNnAzpZs_8@z>
 
-## `nixpkgs-review` result
+[Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2027-0010)
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Note: this issue's content was too large to include CVE details directly. See the tracker link above for full information.
 
-Command: `nixpkgs-review pr 609506`
-Commit: `2d6f141b8d60439ee346b0021bdd2b4eaeb1dc23`
+- **9.1 CRITICAL** [CVE-2026-146561](https://tracker.security.nixos.org/suggestions/by-id/103191) ([NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-146561))
+- **9.1 CRITICAL** [CVE-2026-160283](https://tracker.security.nixos.org/suggestions/by-id/103199) ([NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-160283))
+- **7.5 HIGH** [CVE-2026-160424](https://tracker.security.nixos.org/suggestions/by-id/103217) ([NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-160424))
+- **6.1 MEDIUM** [CVE-2026-160337](https://tracker.security.nixos.org/suggestions/by-id/103222) ([NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-160337))
+- **5.3 MEDIUM** [CVE-2026-160270](https://tracker.security.nixos.org/suggestions/by-id/103229) ([NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-160270))
+- **7.5 HIGH** [CVE-2026-160422](https://tracker.security.nixos.org/suggestions/by-id/103231) ([NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-160422))
+- **9.8 CRITICAL** [CVE-2026-160322](https://tracker.security.nixos.org/suggestions/by-id/103262) ([NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-160322))
+- **9.1 CRITICAL** [CVE-2026-160253](https://tracker.security.nixos.org/suggestions/by-id/103266) ([NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-160253))
+- **6.5 MEDIUM** [CVE-2026-160303](https://tracker.security.nixos.org/suggestions/by-id/103282) ([NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-160303))
+- **8.6 HIGH** [CVE-2026-160279](https://tracker.security.nixos.org/suggestions/by-id/103287) ([NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-160279))
+- **7.5 HIGH** [CVE-2026-160428](https://tracker.security.nixos.org/suggestions/by-id/103291) ([NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-160428))
+- **5.3 MEDIUM** [CVE-2026-160273](https://tracker.security.nixos.org/suggestions/by-id/103298) ([NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-160273))
+- **7.5 HIGH** [CVE-2026-160444](https://tracker.security.nixos.org/suggestions/by-id/103301) ([NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-160444))
+- **7.5 HIGH** [CVE-2026-160426](https://tracker.security.nixos.org/suggestions/by-id/103361) ([NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-160426))
+- **7.5 HIGH** [CVE-2026-16483](https://tracker.security.nixos.org/suggestions/by-id/103364) ([NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-16483))
+- **7.5 HIGH** [CVE-2026-160272](https://tracker.security.nixos.org/suggestions/by-id/103377) ([NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-160272))
+- **9.1 CRITICAL** [CVE-2026-160433](https://tracker.security.nixos.org/suggestions/by-id/103380) ([NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-160433))
+- **7.5 HIGH** [CVE-2026-160280](https://tracker.security.nixos.org/suggestions/by-id/103389) ([NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-160280))
+- **7.5 HIGH** [CVE-2026-160335](https://tracker.security.nixos.org/suggestions/by-id/103443) ([NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-160335))
+- **9.1 CRITICAL** [CVE-2026-160338](https://tracker.security.nixos.org/suggestions/by-id/103447) ([NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-160338))
+- **7.5 HIGH** [CVE-2026-160254](https://tracker.security.nixos.org/suggestions/by-id/103470) ([NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-160254))
+- **9.3 CRITICAL** [CVE-2026-160258](https://tracker.security.nixos.org/suggestions/by-id/103472) ([NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-160258))
+- **9.8 CRITICAL** [CVE-2026-110272](https://tracker.security.nixos.org/suggestions/by-id/103474) ([NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-110272))
+- **7.5 HIGH** [CVE-2026-160436](https://tracker.security.nixos.org/suggestions/by-id/103519) ([NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-160436))
+- **9.1 CRITICAL** [CVE-2026-160289](https://tracker.security.nixos.org/suggestions/by-id/103525) ([NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-160289))
+- **9.8 CRITICAL** [CVE-2026-160305](https://tracker.security.nixos.org/suggestions/by-id/103536) ([NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-160305))
+- **5.5 MEDIUM** [CVE-2026-160292](https://tracker.security.nixos.org/suggestions/by-id/103547) ([NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-160292))
+- **7.5 HIGH** [CVE-2026-160429](https://tracker.security.nixos.org/suggestions/by-id/103551) ([NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-160429))
+- **9.1 CRITICAL** [CVE-2026-160427](https://tracker.security.nixos.org/suggestions/by-id/103628) ([NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-160427))
+- **7.5 HIGH** [CVE-2026-160266](https://tracker.security.nixos.org/suggestions/by-id/103633) ([NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-160266))
+- **7.5 HIGH** [CVE-2026-160441](https://tracker.security.nixos.org/suggestions/by-id/103635) ([NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-160441))
+- **7.5 HIGH** [CVE-2026-160439](https://tracker.security.nixos.org/suggestions/by-id/103645) ([NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-160439))
+- **7.5 HIGH** [CVE-2026-160327](https://tracker.security.nixos.org/suggestions/by-id/103310) ([NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-160327))
+- **7.5 HIGH** [CVE-2026-160276](https://tracker.security.nixos.org/suggestions/by-id/103317) ([NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-160276))
+- **9.1 CRITICAL** [CVE-2026-160432](https://tracker.security.nixos.org/suggestions/by-id/103321) ([NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-160432))
+- **9.1 CRITICAL** [CVE-2026-160435](https://tracker.security.nixos.org/suggestions/by-id/103396) ([NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-160435))
+- **7.5 HIGH** [CVE-2026-160263](https://tracker.security.nixos.org/suggestions/by-id/103556) ([NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-160263))
+- **9.1 CRITICAL** [CVE-2026-160256](https://tracker.security.nixos.org/suggestions/by-id/103489) ([NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-160256))
+- **9.8 CRITICAL** [CVE-2026-160261](https://tracker.security.nixos.org/suggestions/by-id/103546) ([NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-160261))
+- **7.5 HIGH** [CVE-2026-160267](https://tracker.security.nixos.org/suggestions/by-id/103591) ([NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-160267))
+- **9.8 CRITICAL** [CVE-2026-160443](https://tracker.security.nixos.org/suggestions/by-id/103695) ([NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-160443))
+- **7.5 HIGH** [CVE-2026-160274](https://tracker.security.nixos.org/suggestions/by-id/103273) ([NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-160274))
+- **5.3 MEDIUM** [CVE-2026-160282](https://tracker.security.nixos.org/suggestions/by-id/103274) ([NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-160282))
+- **9.1 CRITICAL** [CVE-2026-160334](https://tracker.security.nixos.org/suggestions/by-id/103275) ([NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-160334))
+- **7.5 HIGH** [CVE-2026-160425](https://tracker.security.nixos.org/suggestions/by-id/103650) ([NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-160425))
+- **7.5 HIGH** [CVE-2026-160278](https://tracker.security.nixos.org/suggestions/by-id/103651) ([NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-160278))
+- **7.5 HIGH** [CVE-2026-160286](https://tracker.security.nixos.org/suggestions/by-id/103660) ([NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-160286))
+- **9.1 CRITICAL** [CVE-2026-160437](https://tracker.security.nixos.org/suggestions/by-id/103417) ([NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-160437))
+- **9.8 CRITICAL** [CVE-2026-160434](https://tracker.security.nixos.org/suggestions/by-id/103431) ([NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-160434))
+- **7.5 HIGH** [CVE-2026-160251](https://tracker.security.nixos.org/suggestions/by-id/103479) ([NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-160251))
+- **7.5 HIGH** [CVE-2026-160291](https://tracker.security.nixos.org/suggestions/by-id/103483) ([NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-160291))
+- **9.1 CRITICAL** [CVE-2026-160431](https://tracker.security.nixos.org/suggestions/by-id/103501) ([NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-160431))
+- **7.5 HIGH** [CVE-2026-160430](https://tracker.security.nixos.org/suggestions/by-id/103509) ([NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-160430))
+- **7.5 HIGH** [CVE-2026-160271](https://tracker.security.nixos.org/suggestions/by-id/103510) ([NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-160271))
+- **7.5 HIGH** [CVE-2026-160252](https://tracker.security.nixos.org/suggestions/by-id/103514) ([NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-160252))
+- **5.3 MEDIUM** [CVE-2026-160304](https://tracker.security.nixos.org/suggestions/by-id/103561) ([NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-160304))
+- **7.5 HIGH** [CVE-2026-160268](https://tracker.security.nixos.org/suggestions/by-id/103562) ([NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-160268))
+- **9.1 CRITICAL** [CVE-2026-160302](https://tracker.security.nixos.org/suggestions/by-id/103590) ([NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-160302))
+- **7.5 HIGH** [CVE-2026-160423](https://tracker.security.nixos.org/suggestions/by-id/103613) ([NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-160423))
+- **7.5 HIGH** [CVE-2026-160328](https://tracker.security.nixos.org/suggestions/by-id/103235) ([NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-160328))
+- **7.1 HIGH** [CVE-2026-160290](https://tracker.security.nixos.org/suggestions/by-id/103250) ([NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-160290))
+- **7.5 HIGH** [CVE-2026-160438](https://tracker.security.nixos.org/suggestions/by-id/103253) ([NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-160438))
+- **9.1 CRITICAL** [CVE-2026-160288](https://tracker.security.nixos.org/suggestions/by-id/103258) ([NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-160288))
+- **7.5 HIGH** [CVE-2026-160442](https://tracker.security.nixos.org/suggestions/by-id/103402) ([NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-160442))
+- **7.5 HIGH** [CVE-2026-160265](https://tracker.security.nixos.org/suggestions/by-id/103408) ([NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-160265))
+- **7.5 HIGH** [CVE-2026-160440](https://tracker.security.nixos.org/suggestions/by-id/103661) ([NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-160440))
+- **5.3 MEDIUM** [CVE-2026-160336](https://tracker.security.nixos.org/suggestions/by-id/103664) ([NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-160336))
+- **7.5 HIGH** [CVE-2026-160264](https://tracker.security.nixos.org/suggestions/by-id/103670) ([NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-160264))
+- **7.5 HIGH** [CVE-2026-160257](https://tracker.security.nixos.org/suggestions/by-id/103687) ([NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-160257))
+
+## Affected packages
+
+- `perlPackages.Mojolicious` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+perlPackages.Mojolicious+in%3Atitle))
+  - 9.53@master
+  - 9.53@release-26.11
+- `perl5Packages.Mojolicious` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+perl5Packages.Mojolicious+in%3Atitle))
+  - 9.53@master
+  - 9.53@release-26.11
+
+## Affected package maintainers
+
+@stigtsp, @thoughtpolice, @marcusramberg
+
+# Next steps
+
+- Start here if this is your first security issue: [Triaging and fixing security issues](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#triaging-and-fixing)
+- Backports are usually needed: [Backporting security fixes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#how-to-backport-pull-requests)
 
 ---
-### `x86_64-linux`
-
-  ⏩ 1 package marked as broken and skipped:
-
-- nix-scheduler-hook
-
-  ⏩ 2 packages present in ofBorg's evaluation, but not found in the checkout:
-
-- nix-plugins
-- nixVersions.nix_2_34
-
-  ✅ 13 packages built:
-
-- attic-server
-- attic-client
-- haskellPackages.cachix
-- cachix
-- haskellPackages.hercules-ci-cnix-expr
-- haskellPackages.hercules-ci-cnix-store
-- devenv
-- omnix
-- haskellPackages.hercules-ci-cli
-- tests.haskell.cabalSdist.hercules-ci-cnix-store
-- haskellPackages.hercules-ci-agent
-- hci
-- hercules-ci-agent
-
----
-### `aarch64-linux`
-
-  ⏩ 1 package marked as broken and skipped:
-
-- nix-scheduler-hook
-
-  ⏩ 2 packages present in ofBorg's evaluation, but not found in the checkout:
-
-- nix-plugins
-- nixVersions.nix_2_34
-
-  ✅ 13 packages built:
-
-- attic-server
-- attic-client
-- cachix
-- devenv
-- haskellPackages.cachix
-- haskellPackages.hercules-ci-agent
-- haskellPackages.hercules-ci-cnix-expr
-- haskellPackages.hercules-ci-cnix-store
-- haskellPackages.hercules-ci-cli
-- hercules-ci-agent
-- omnix
-- hci
-- tests.haskell.cabalSdist.hercules-ci-cnix-store
-
----
-### `aarch64-darwin`
-
-  ⏩ 2 packages present in ofBorg's evaluation, but not found in the checkout:
-
-- nix-plugins
-- nixVersions.nix_2_34
-
-  ❌ 12 packages failed to build:
-
-- attic-client
-- haskellPackages.hercules-ci-cnix-store
-- haskellPackages.hercules-ci-cnix-expr
-- tests.haskell.cabalSdist.hercules-ci-cnix-store
-- haskellPackages.cachix
-- cachix
-- haskellPackages.hercules-ci-agent
-- haskellPackages.hercules-ci-cli
-- omnix
-- hci
-- hercules-ci-agent
-- devenv
-
-  ✅ 1 package built:
-
-- attic-server
-
----
-### `aarch64-darwin` root cause
-
-All 12 failed packages depend on `mimalloc-3.7.3`, which fails to compile:
-
-  `mimalloc-3.7.3` build log (excerpt)
-```
-FAILED: [code=1] CMakeFiles/mimalloc.dir/src/static.c.o 
-/nix/store/xr7kk6m6rcr8fk9fdmrfvx6yh7ak8pyy-clang-wrapper-23.1.7/bin/clang -DMI_BUILD_RELEASE -DMI_CMAKE_BUILD_TYPE=release -DMI_GUARDED=0 -DMI_HAS_EXECINFOH=1 -DMI_HAS_UNISTDH=1 -DMI_MALLOC_OVERRIDE -DMI_OSX_INTERPOSE=1 -DMI_OSX_ZONE=1 -DMI_PROFILE=1 -DMI_SECURE=0 -DMI_SHARED_LIB -DMI_SHARED_LIB_EXPORT -DMI_STATS=1 -DNDEBUG=1 -Dmimalloc_EXPORTS -I/private/var/tb/4/scratch/ec46be0875a73da7/build/source/include -O3 -DNDEBUG -std=gnu11 -arch arm64 -isysroot /nix/store/r2bizi7z4icdkizlm707qkp97q1kjz02-apple-sdk-14.4/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk -mmacosx-version-min=14.0 -fPIC -Wall -Wextra -Wno-unknown-pragmas -fvisibility=hidden -Wstrict-prototypes -mno-outline -ftls-model=initial-exec -fno-builtin-malloc -MD -MT CMakeFiles/mimalloc.dir/src/static.c.o -MF CMakeFiles/mimalloc.dir/src/static.c.o.d -o CMakeFiles/mimalloc.dir/src/static.c.o -c /private/var/tb/4/scratch/ec46be0875a73da7/build/source/src/static.c
-In file included from /private/var/tb/4/scratch/ec46be0875a73da7/build/source/src/static.c:59:
-In file included from /private/var/tb/4/scratch/ec46be0875a73da7/build/source/src/alloc/alloc.c:22:
-/private/var/tb/4/scratch/ec46be0875a73da7/build/source/src/alloc/alloc-override.c:147:21: error: 'malloc_type_malloc' is unavailable: not available on macOS
-  147 |     MI_INTERPOSE_MI(malloc_type_malloc),
-      |                     ^
-/nix/store/r2bizi7z4icdkizlm707qkp97q1kjz02-apple-sdk-14.4/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/malloc/_malloc_type.h:57:33: note: 'malloc_type_malloc' has been explicitly marked unavailable here
-   57 | _MALLOC_TYPE_AVAILABILITY void *malloc_type_malloc(size_t size, malloc_type_id_t type_id) __result_use_check __alloc_size(1);
-      |                                 ^
-In file included from /private/var/tb/4/scratch/ec46be0875a73da7/build/source/src/static.c:59:
-In file included from /private/var/tb/4/scratch/ec46be0875a73da7/build/source/src/alloc/alloc.c:22:
-/private/var/tb/4/scratch/ec46be0875a73da7/build/source/src/alloc/alloc-override.c:148:21: error: 'malloc_type_calloc' is unavailable: not available on macOS
-  148 |     MI_INTERPOSE_MI(malloc_type_calloc),
-      |                     ^
-/nix/store/r2bizi7z4icdkizlm707qkp97q1kjz02-apple-sdk-14.4/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/malloc/_malloc_type.h:58:33: note: 'malloc_type_calloc' has been explicitly marked unavailable here
-   58 | _MALLOC_TYPE_AVAILABILITY void *malloc_type_calloc(size_t count, size_t size, malloc_type_id_t type_id) __result_use_check __alloc_size(1,2);
-      |                                 ^
-In file included from /private/var/tb/4/scratch/ec46be0875a73da7/build/source/src/static.c:59:
-In file included from /private/var/tb/4/scratch/ec46be0875a73da7/build/source/src/alloc/alloc.c:22:
-/private/var/tb/4/scratch/ec46be0875a73da7/build/source/src/alloc/alloc-override.c:149:21: error: 'malloc_type_realloc' is unavailable: not available on macOS
-  149 |     MI_INTERPOSE_MI(malloc_type_realloc),
-      |                     ^
-/nix/store/r2bizi7z4icdkizlm707qkp97q1kjz02-apple-sdk-14.4/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/malloc/_malloc_type.h:60:33: note: 'malloc_type_realloc' has been explicitly marked unavailable here
-   60 | _MALLOC_TYPE_AVAILABILITY void *malloc_type_realloc(void * __unsafe_indexable ptr, size_t size, malloc_type_id_t type_id) __result_use_check __alloc_size(2);
-      |                                 ^
-In file included from /private/var/tb/4/scratch/ec46be0875a73da7/build/source/src/static.c:59:
-In file included from /private/var/tb/4/scratch/ec46be0875a73da7/build/source/src/alloc/alloc.c:22:
-/private/var/tb/4/scratch/ec46be0875a73da7/build/source/src/alloc/alloc-override.c:150:21: error: 'malloc_type_valloc' is unavailable: not available on macOS
-  150 |     MI_INTERPOSE_MI(malloc_type_valloc),
-      |                     ^
-/nix/store/r2bizi7z4icdkizlm707qkp97q1kjz02-apple-sdk-14.4/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/malloc/_malloc_type.h:61:33: note: 'malloc_type_valloc' has been explicitly marked unavailable here
-   61 | _MALLOC_TYPE_AVAILABILITY void *malloc_type_valloc(size_t size, malloc_type_id_t type_id) __result_use_check __alloc_size(1);
-      |                                 ^
-In file included from /private/var/tb/4/scratch/ec46be0875a73da7/build/source/src/static.c:59:
-In file included from /private/var/tb/4/scratch/ec46be0875a73da7/build/source/src/alloc/alloc.c:22:
-/private/var/tb/4/scratch/ec46be0875a73da7/build/source/src/alloc/alloc-override.c:151:21: error: 'malloc_type_aligned_alloc' is unavailable: not available on macOS
-  151 |     MI_INTERPOSE_MI(malloc_type_aligned_alloc),
-      |                     ^
-/nix/store/r2bizi7z4icdkizlm707qkp97q1kjz02-apple-sdk-14.4/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/malloc/_malloc_type.h:62:33: note: 'malloc_type_aligned_alloc' has been explicitly marked unavailable here
-   62 | _MALLOC_TYPE_AVAILABILITY void *malloc_type_aligned_alloc(size_t alignment, size_t size, malloc_type_id_t type_id) __result_use_check __alloc_size(2);
-      |                                 ^
-In file included from /private/var/tb/4/scratch/ec46be0875a73da7/build/source/src/static.c:59:
-In file included from /private/var/tb/4/scratch/ec46be0875a73da7/build/source/src/alloc/alloc.c:22:
-/private/var/tb/4/scratch/ec46be0875a73da7/build/source/src/alloc/alloc-override.c:152:21: error: 'malloc_type_posix_memalign' is unavailable: not available on macOS
-  152 |     MI_INTERPOSE_MI(malloc_type_posix_memalign),
-      |                     ^
-/nix/store/r2bizi7z4icdkizlm707qkp97q1kjz02-apple-sdk-14.4/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/malloc/_malloc_type.h:64:33: note: 'malloc_type_posix_memalign' has been explicitly marked unavailable here
-   64 | _MALLOC_TYPE_AVAILABILITY int   malloc_type_posix_memalign(void * __unsafe_indexable *memptr, size_t alignment, size_t size, malloc_type_id_t type_id) /*__alloc_size(3)*/;
-      |                                 ^
-In file included from /private/var/tb/4/scratch/ec46be0875a73da7/build/source/src/static.c:59:
-In file included from /private/var/tb/4/scratch/ec46be0875a73da7/build/source/src/alloc/alloc.c:22:
-/private/var/tb/4/scratch/ec46be0875a73da7/build/source/src/alloc/alloc-override.c:153:21: error: 'malloc_type_free' is unavailable: not available on macOS
-  153 |     MI_INTERPOSE_MI(malloc_type_free),
-      |                     ^
-/nix/store/r2bizi7z4icdkizlm707qkp97q1kjz02-apple-sdk-14.4/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/malloc/_malloc_type.h:59:33: note: 'malloc_type_free' has been explicitly marked unavailable here
-   59 | _MALLOC_TYPE_AVAILABILITY void  malloc_type_free(void * __unsafe_indexable ptr, malloc_type_id_t type_id);
-      |                                 ^
-7 errors generated.
-```
+GitHub: https://github.com/NixOS/nixpkgs/issues/610550
