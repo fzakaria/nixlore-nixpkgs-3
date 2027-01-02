@@ -1,51 +1,128 @@
-From: "MuntasirSZN" <MuntasirSZN@users.noreply.github.com>
+From: "Muntasir Mahmud" <muntasir.joypurhat@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] dux-music: init at 0.2.0
-Date: Sat, 02 Jan 2027 12:25:26 +0000
-Message-ID: <610529@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] dux-music: init at 0.2.0
+Date: Sat, 02 Jan 2027 12:25:27 +0000
+Message-ID: <610529.patch.42c1d5e4ee59@nixpkgs.nixlore.dev>
+In-Reply-To: <610529@nixpkgs.nixlore.dev>
+References: <610529@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610529
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610529/commits/42c1d5e4ee59421c3d355017ee4bf8726da5ba87
 X-GitHub-Login: MuntasirSZN
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Adds dux-music from the dux suite. duxlabs are the maintainer.
-
-## Things done
-
-- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [X] Follows the [automation/AI policy].
-- Built on platform:
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [X] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+Signed-off-by: Muntasir Mahmud <muntasir.joypurhat@gmail.com>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/610529
-base-commit: 4a3e3624f7f266c0b1ac199a49edd59aa79f55e6
+ pkgs/by-name/du/dux-music/package.nix | 102 ++++++++++++++++++++++++++
+ 1 file changed, 102 insertions(+)
+ create mode 100644 pkgs/by-name/du/dux-music/package.nix
+
+diff --git a/pkgs/by-name/du/dux-music/package.nix b/pkgs/by-name/du/dux-music/package.nix
+new file mode 100644
+index 000000000000..19c818380eac
+--- /dev/null
++++ b/pkgs/by-name/du/dux-music/package.nix
+@@ -0,0 +1,102 @@
++{
++  lib,
++  stdenv,
++  buildGo127Module,
++  dux-qt-runtime,
++  fetchFromGitHub,
++  installShellFiles,
++  makeWrapper,
++  nix-update-script,
++  deno,
++  ffmpeg-headless,
++  mpv,
++  pipewire,
++  qt6,
++  wireplumber,
++  xdg-utils,
++  yt-dlp,
++}:
++
++buildGo127Module (finalAttrs: {
++  pname = "dux-music";
++  version = "0.2.0";
++
++  __structuredAttrs = true;
++
++  src = fetchFromGitHub {
++    owner = "duxlabs-dev";
++    repo = "dux-music";
++    tag = "v${finalAttrs.version}";
++    fetchSubmodules = true;
++    hash = "sha256-SVQ4pVlGtZZD8xsuNJaK4KU/+4rKFyLRBNuRJGU2KeQ=";
++  };
++
++  modRoot = "core";
++  vendorHash = "sha256-AdVx7NuabRZb17uH2CdEGXjlBk4rsjMTh0hCDAMxxPc=";
++
++  subPackages = [ "cmd/dmusic" ];
++
++  tags = [ "withshell" ];
++
++  postPatch = ''
++    make -C core QTRUNTIME=0 sync-shell
++  '';
++
++  ldflags = [
++    "-s"
++    "-w"
++    "-X main.Version=${finalAttrs.version}"
++  ];
++
++  nativeBuildInputs = [
++    installShellFiles
++    makeWrapper
++  ];
++
++  postInstall = ''
++    ${dux-qt-runtime.wrapDuxApp {
++      program = "dmusic";
++      extraQtPackages = [ qt6.qtimageformats ];
++      extraArgs = ''
++        --prefix PATH : ${
++          lib.makeBinPath [
++            deno
++            ffmpeg-headless
++            mpv
++            pipewire
++            wireplumber
++            xdg-utils
++            yt-dlp
++          ]
++        }
++      '';
++    }}
++
++    install -Dm644 $src/assets/dev.duxlabs.music.desktop \
++      $out/share/applications/dev.duxlabs.music.desktop
++    substituteInPlace $out/share/applications/dev.duxlabs.music.desktop \
++      --replace-fail 'Exec=dmusic ' "Exec=$out/bin/dmusic "
++    install -Dm644 $src/assets/dev.duxlabs.music.svg \
++      $out/share/icons/hicolor/scalable/apps/dev.duxlabs.music.svg
++    install -Dm644 $src/assets/dev.duxlabs.music.metainfo.xml \
++      $out/share/metainfo/dev.duxlabs.music.metainfo.xml
++  ''
++  + lib.optionalString (stdenv.buildPlatform.canExecute stdenv.hostPlatform) ''
++    installShellCompletion --cmd dmusic \
++      --bash <($out/bin/dmusic completion bash) \
++      --fish <($out/bin/dmusic completion fish) \
++      --zsh <($out/bin/dmusic completion zsh)
++  '';
++
++  passthru.updateScript = nix-update-script { };
++
++  meta = {
++    description = "Music player for local files, Subsonic, Jellyfin and YouTube Music";
++    homepage = "https://github.com/duxlabs-dev/dux-music";
++    changelog = "https://github.com/duxlabs-dev/dux-music/releases/tag/v${finalAttrs.version}";
++    license = lib.licenses.mit;
++    teams = [ lib.teams.duxlabs ];
++    mainProgram = "dmusic";
++    platforms = lib.platforms.linux;
++  };
++})
