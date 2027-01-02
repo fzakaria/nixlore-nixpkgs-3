@@ -1,43 +1,27 @@
-From: "PerchunPak" <PerchunPak@users.noreply.github.com>
+From: "telans" <telans@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] actual-server: 26.12.0 -> 27.1.0
-Date: Sat, 02 Jan 2027 10:29:44 +0000
-Message-ID: <610274.c8304780309@nixpkgs.nixlore.dev>
-In-Reply-To: <610274@nixpkgs.nixlore.dev>
-References: <610274@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] shoko: 5.3.3 -> 6.0.1; shoko-webui: 2.5.9 -> 2.6.1; luarenamer: 5.10.1 -> 6.4.4+abstr.6.0.1
+Date: Sat, 02 Jan 2027 10:30:11 +0000
+Message-ID: <608900.rc5121936499@nixpkgs.nixlore.dev>
+In-Reply-To: <608900.rc5114450889@nixpkgs.nixlore.dev>
+References: <608900@nixpkgs.nixlore.dev> <608900.rc5114450889@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610274#issuecomment-8304780309
-X-GitHub-Login: PerchunPak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608900#discussion_r5121936499
+X-GitHub-Login: telans
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/lu/luarenamer/package.nix b/pkgs/by-name/lu/luarenamer/package.nix
+> @@ -5,35 +5,42 @@
+> [...]
+>    nugetDeps = ./deps.json;
+>    projectFile = "LuaRenamer/LuaRenamer.csproj";
+>  
+> +  # The tag ends in the version of Shoko.Abstractions it was built for. Without
+> +  # this, Shoko reads that as part of the version and sees a development build.
+> +  preConfigure = ''
+> +    versionForDotnet=${lib.head (lib.splitString "+" finalAttrs.version)}
+> +  '';
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 610274`
-Commit: `719f2ac12ffaf06d3c370d8100a5919935759d9b`
-
----
-### `x86_64-linux`
-
-  ✅ 2 packages built:
-
-- actual-client
-- actual-server
-
----
-### `aarch64-linux`
-
-  ✅ 2 packages built:
-
-- actual-server
-- actual-client
-
----
-### `aarch64-darwin`
-
-  ✅ 1 package built:
-
-- actual-server
+Sorry, this doesn't work either because it's overwritten by the dotnet builder back to 6.4.4.6 (instead of 6.4.4+abstr.6.0.1)
