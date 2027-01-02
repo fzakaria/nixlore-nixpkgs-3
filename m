@@ -1,24 +1,50 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Patka" <patka@patka.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.11] phpstan: install bash completion
-Date: Sat, 02 Jan 2027 13:24:07 +0000
-Message-ID: <610555@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] phpstan: install bash completion
+Date: Sat, 02 Jan 2027 13:24:08 +0000
+Message-ID: <610555.patch.6c84c36dbef6@nixpkgs.nixlore.dev>
+In-Reply-To: <610555@nixpkgs.nixlore.dev>
+References: <610555@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610555
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610555/commits/6c84c36dbef68ef49a8b894cad98d3ac2a60abd8
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.11`, triggered by a label in #610107.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 28b017552a08c2f760e260beabe945bbec0b86ed)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/610555
-base-commit: 3441c4f985bb661d6b255ac1e1ee79137bbc4e9b
+ pkgs/by-name/ph/phpstan/package.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/pkgs/by-name/ph/phpstan/package.nix b/pkgs/by-name/ph/phpstan/package.nix
+index 14853f63d409..90beeb1a7a2c 100644
+--- a/pkgs/by-name/ph/phpstan/package.nix
++++ b/pkgs/by-name/ph/phpstan/package.nix
+@@ -5,6 +5,7 @@
+   php,
+   versionCheckHook,
+   makeBinaryWrapper,
++  installShellFiles,
+   nix-update-script,
+   withTurbo ? true,
+ }:
+@@ -21,6 +22,7 @@ stdenv.mkDerivation (finalAttrs: {
+   };
+ 
+   nativeBuildInputs = [
++    installShellFiles
+     makeBinaryWrapper
+   ];
+ 
+@@ -33,6 +35,10 @@ stdenv.mkDerivation (finalAttrs: {
+           finalAttrs.passthru.php
+         ]
+       }
++  ''
++  + lib.optionalString (stdenv.buildPlatform.canExecute stdenv.hostPlatform) ''
++    installShellCompletion --cmd phpstan \
++      --bash <($out/bin/phpstan completion bash | sed 's/phpstan\.phar/phpstan/g')
+   '';
+ 
+   doInstallCheck = true;
