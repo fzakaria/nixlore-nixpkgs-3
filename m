@@ -1,15 +1,20 @@
-From: "timokau" <timokau@users.noreply.github.com>
+From: "fk29g" <fk29g@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/snapper: clean up hourly by default
-Date: Sat, 02 Jan 2027 13:35:21 +0000
-Message-ID: <609799.c8308041021@nixpkgs.nixlore.dev>
-In-Reply-To: <609799@nixpkgs.nixlore.dev>
-References: <609799@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dux-music: init at 0.2.0
+Date: Sat, 02 Jan 2027 13:35:51 +0000
+Message-ID: <610529.c8308050216@nixpkgs.nixlore.dev>
+In-Reply-To: <610529@nixpkgs.nixlore.dev>
+References: <610529@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609799#issuecomment-8308041021
-X-GitHub-Login: timokau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610529#issuecomment-8308050216
+X-GitHub-Login: fk29g
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks! I don't feel very strongly but I have opened #610566 to improve the description. I have phrased it slightly differently to also include the effect of reboot.
+> One such example is https://github.com/NixOS/nixpkgs/pull/576721 I took.
+
+Yeah, you're very much right.
+
+I also found 41f38f924d and 30f363ac2d to support this. I guess the
+documentation could be updated to make this a little clearer.
