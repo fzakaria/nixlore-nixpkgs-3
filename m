@@ -1,53 +1,31 @@
-From: "patka-123" <patka-123@users.noreply.github.com>
+From: "Patka" <patka@patka.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] phpExtensions.blackfire: add missing session dependency
-Date: Sat, 02 Jan 2027 06:40:59 +0000
-Message-ID: <610453@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] phpExtensions.blackfire: add missing session dependency
+Date: Sat, 02 Jan 2027 06:41:00 +0000
+Message-ID: <610453.patch.99b5544d0eef@nixpkgs.nixlore.dev>
+In-Reply-To: <610453@nixpkgs.nixlore.dev>
+References: <610453@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610453
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610453/commits/99b5544d0eef3e8870b3a916bbf2190913a66654
 X-GitHub-Login: patka-123
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Blackfire needs the session extension, but didn’t declare it. Because of that, `php.withExtensions ({ all, ... }: [ all.blackfire ])` failed to load it with `undefined symbol: ps_globals`.
-
-This adds `session` to internalDeps. Blackfire now loads on its own correctly.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/610453
-base-commit: 3646589f40ba2442169f6318e296601420d561e2
+ pkgs/by-name/bl/blackfire/php-probe.nix | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/pkgs/by-name/bl/blackfire/php-probe.nix b/pkgs/by-name/bl/blackfire/php-probe.nix
+index e3415e70f31d..b7c056a8f3c3 100644
+--- a/pkgs/by-name/bl/blackfire/php-probe.nix
++++ b/pkgs/by-name/bl/blackfire/php-probe.nix
+@@ -93,6 +93,8 @@ stdenv.mkDerivation (finalAttrs: {
+     autoPatchelfHook
+   ];
+ 
++  internalDeps = [ php.extensions.session ];
++
+   sourceRoot = ".";
+ 
+   dontUnpack = true;
