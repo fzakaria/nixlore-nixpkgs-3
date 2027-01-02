@@ -1,18 +1,17 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "BohdanTkachenko" <BohdanTkachenko@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: python3Packages.torch: vendors packaging, quack-kernels
-Date: Sat, 02 Jan 2027 03:13:09 +0000
-Message-ID: <610407@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] antigravity-hub: 2.41.3 -> 2.43.1
+Date: Sat, 02 Jan 2027 03:15:11 +0000
+Message-ID: <610134.r6587744811@nixpkgs.nixlore.dev>
+In-Reply-To: <610134@nixpkgs.nixlore.dev>
+References: <610134@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/610407
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610134#pullrequestreview-6587744811
+X-GitHub-Login: BohdanTkachenko
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-see https://github.com/pytorch/pytorch/tree/main/torch/_vendor
+Approved.
 
-cc @caniko @GaetanLepage @LunNova @teh @thoughtpolice @tscholak
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/610407
+Reviewed-by: BohdanTkachenko <BohdanTkachenko@users.noreply.github.com>
