@@ -1,30 +1,26 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "whispersofthedawn" <whispersofthedawn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bottles-unwrapped: 67.12 -> 67.13
-Date: Sat, 02 Jan 2027 15:41:24 +0000
-Message-ID: <610473.c8310428784@nixpkgs.nixlore.dev>
-In-Reply-To: <610473@nixpkgs.nixlore.dev>
-References: <610473@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] binutils: 2.46.1 -> 2.47
+Date: Sat, 02 Jan 2027 14:30:06 +0000
+Message-ID: <598304.rc5122806764@nixpkgs.nixlore.dev>
+In-Reply-To: <598304.patch.4339ffd29d5e@nixpkgs.nixlore.dev>
+References: <598304@nixpkgs.nixlore.dev> <598304.patch.4339ffd29d5e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610473#issuecomment-8310428784
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598304#discussion_r5122806764
+X-GitHub-Login: whispersofthedawn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Gliczy wants to merge this PR.
+> diff --git a/pkgs/development/tools/misc/binutils/default.nix b/pkgs/development/tools/misc/binutils/default.nix
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
-  - :white_check_mark: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-- :white_check_mark: Gliczy is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
-- :white_check_mark: Gliczy is a maintainer of all touched packages on the master branch.
-
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+this `"s390-unknown-linux-gnu"` line should be dropped. otherwise, `binutils-unwrapped-all-targets` fails when building for s390-unknown-linux-gnu with
+```
+*** Configuration s390-ibm-linux-gnu is obsolete.
+*** Specify --enable-obsolete to build it anyway.
+*** Support will be REMOVED in the next major release of BINUTILS,
+*** unless a maintainer comes forward.
+make: *** [Makefile:3077: configure-bfd] Error 1
+make: Leaving directory '/build/build-s390-unknown-linux-gnu'
+```
+during the configure. we *could* enable the obsolete feature but we suspect noöne cares about 32-bit s390, and it's deprecated so we'd have to yeet it in the future anyway.
