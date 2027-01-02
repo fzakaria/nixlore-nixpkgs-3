@@ -1,28 +1,15 @@
-From: "dtki7" <dtki7@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] WIP: python3Packages.semgrep: unset PYTHONPATH in wrapper
-Date: Sat, 02 Jan 2027 16:24:44 +0000
-Message-ID: <609874.c8311271192@nixpkgs.nixlore.dev>
-In-Reply-To: <609874@nixpkgs.nixlore.dev>
-References: <609874@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] mumps: 5.9.1 -> 5.9.2, ezminc: 2.2.00-unstable-2023-10-06 -> 2.2.00-unstable-2025-05-06, castxml: 0.7.0 -> 0.9.1
+Date: Sat, 02 Jan 2027 16:24:45 +0000
+Message-ID: <608518.merged.1798907085@nixpkgs.nixlore.dev>
+In-Reply-To: <608518@nixpkgs.nixlore.dev>
+References: <608518@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609874#issuecomment-8311271192
-X-GitHub-Login: dtki7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608518
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 609874`
-Commit: `df015806d936a363da0b1bc1fa971d52b1c30cbb`
-
----
-### `x86_64-linux`
-
-  ✅ 2 packages built:
-
-- route-detect
-- semgrep
+Merged into master as 025b3ad13ec840ea3d19231ef0a03473d826e80a.
