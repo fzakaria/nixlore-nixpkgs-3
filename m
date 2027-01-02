@@ -1,17 +1,24 @@
-From: "mfrw" <mfrw@users.noreply.github.com>
+From: "l0b0" <l0b0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] mcp-nixos: 3.0.2 -> 3.2.5
-Date: Sat, 02 Jan 2027 13:24:59 +0000
-Message-ID: <610343.r6590241517@nixpkgs.nixlore.dev>
-In-Reply-To: <610343@nixpkgs.nixlore.dev>
-References: <610343@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] scarab: Add version test
+Date: Sat, 02 Jan 2027 13:25:13 +0000
+Message-ID: <345209.c8307861537@nixpkgs.nixlore.dev>
+In-Reply-To: <345209@nixpkgs.nixlore.dev>
+References: <345209@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610343#pullrequestreview-6590241517
-X-GitHub-Login: mfrw
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345209#issuecomment-8307861537
+X-GitHub-Login: l0b0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> Why closing the PR ?
 
-Reviewed-by: mfrw <mfrw@users.noreply.github.com>
+Because the package already has
+
+```
+nativeInstallCheckInputs = [ versionCheckHook ];
+doInstallCheck = true;
+```
+
+:) I think I missed that between filing this PR in 2024 and taking it back up now.
