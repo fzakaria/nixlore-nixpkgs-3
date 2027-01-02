@@ -1,18 +1,23 @@
-From: "HigherOrderLogic" <HigherOrderLogic@users.noreply.github.com>
+From: "nanoyaki" <nanoyaki@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] googlesans{-static}: init at 14.000, googlesans-flex: init at 5.000
-Date: Sun, 01 Nov 2026 10:18:07 +0000
-Message-ID: <572304.rc4435220556@nixpkgs.nixlore.dev>
-In-Reply-To: <572304.patch.eda79c25f634@nixpkgs.nixlore.dev>
-References: <572304@nixpkgs.nixlore.dev> <572304.patch.eda79c25f634@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] shoko: Specify service user
+Date: Sat, 02 Jan 2027 01:51:07 +0000
+Message-ID: <610358.rc5120050559@nixpkgs.nixlore.dev>
+In-Reply-To: <610358.rc5119590253@nixpkgs.nixlore.dev>
+References: <610358@nixpkgs.nixlore.dev> <610358.rc5119590253@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572304#discussion_r4435220556
-X-GitHub-Login: HigherOrderLogic
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610358#discussion_r5120050559
+X-GitHub-Login: nanoyaki
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261101101807.D-NtPJDbBADrlZ9R4rClMY42Jp5ZPs0qw2uX1mhNb80@z>
 
-> diff --git a/pkgs/by-name/go/googlesans-static/package.nix b/pkgs/by-name/go/googlesans-static/package.nix
+> diff --git a/nixos/modules/services/misc/shoko.nix b/nixos/modules/services/misc/shoko.nix
+> @@ -80,7 +85,7 @@ in
+>        serviceConfig = {
+>          Type = "simple";
+>  
+> -        DynamicUser = true;
+> +        User = cfg.user;
 
-I think it's preferred ti put package like this in [`all-packages.nix`](https://github.com/NixOS/nixpkgs/blob/master/pkgs/top-level/all-packages.nix).
+Adding an option without adding a default user and using `DynamicUser` alongside is very ambiguous. Preferably, `DynamicUser` is removed and `User` and `Group` specified instead. Alongisde a top level `users.{groups,users} = mkIf # ...` entry you get the common practice throughout nixpkgs. See [Jellyfin's module](https://github.com/NixOS/nixpkgs/blob/11059ad89cac3bcc4be50a035eeceb52e0545eec/nixos/modules/services/misc/jellyfin.nix#L496-L505) for a good reference.
