@@ -1,35 +1,23 @@
-From: "piotrkwiecinski" <piotrkwiecinski@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] phpPackages.composer: fix bash completion
-Date: Fri, 01 Jan 2027 16:17:03 +0000
-Message-ID: <610108.rc5117564827@nixpkgs.nixlore.dev>
+Date: Sat, 02 Jan 2027 12:29:25 +0000
+Message-ID: <610108.rc5122367188@nixpkgs.nixlore.dev>
 In-Reply-To: <610108.patch.c585c52b5e6a@nixpkgs.nixlore.dev>
 References: <610108@nixpkgs.nixlore.dev> <610108.patch.c585c52b5e6a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610108#discussion_r5117564827
-X-GitHub-Login: piotrkwiecinski
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610108#discussion_r5122367188
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20270101161703.vLT1MK3hmCLyKXWle8-HsImQN3Q1krLN-6zEg2F7YFY@z>
+Message-ID: <20270102122925.U-MehbUUh_rJATbAuxm0MSDefLUN4Jfkg1tfMPOXMnI@z>
 
-> diff --git a/pkgs/development/php-packages/composer/default.nix b/pkgs/development/php-packages/composer/default.nix
-> @@ -47,6 +49,9 @@ php.buildComposerProject2 (finalAttrs: {
->            xz
->          ]
->        }
-> +
-> +    installShellCompletion --cmd composer \
+> diff --git a/pkgs/build-support/php/pkgs/composer-phar.nix b/pkgs/build-support/php/pkgs/composer-phar.nix
+> @@ -52,8 +52,9 @@ stdenvNoCC.mkDerivation (finalAttrs: {
+>    '';
+>  
+>    postInstall = lib.optionalString (stdenv.buildPlatform.canExecute stdenv.hostPlatform) ''
+> +    # The completion is registered for composer.phar instead of composer
 
-shouldn't this be
-```nix
-  postInstall = ''
-    wrapProgram $out/bin/composer \
-      --prefix PATH : ${lib.makeBinPath [ ... ]}
-  ''
-  + lib.optionalString (stdenv.buildPlatform.canExecute stdenv.hostPlatform) ''
-    installShellCompletion --cmd composer \
-      --bash <(php $out/share/php/composer/bin/composer completion bash)
-  '';
-```
-I skipped the content of the wrapper.
+I believe we should not add comment in the script, let's move them out of it.
