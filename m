@@ -1,29 +1,18 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] git-of-theseus: fix wrong version
-Date: Sat, 02 Jan 2027 05:36:22 +0000
-Message-ID: <610439.rc5120886827@nixpkgs.nixlore.dev>
-In-Reply-To: <610439.patch.efba20ec3e2c@nixpkgs.nixlore.dev>
-References: <610439@nixpkgs.nixlore.dev> <610439.patch.efba20ec3e2c@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qemu: 11.1.2 -> 11.2.0
+Date: Sat, 02 Jan 2027 05:29:05 +0000
+Message-ID: <610441.r6588305319@nixpkgs.nixlore.dev>
+In-Reply-To: <610441@nixpkgs.nixlore.dev>
+References: <610441@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610439#discussion_r5120886827
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610441#pullrequestreview-6588305319
+X-GitHub-Login: nixpkgs-branch-check
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20270102052905.EFF-y9BFCXUMZbeMtr3Y-GghgGhIxtxUosKrR2bERto@z>
 
-> diff --git a/pkgs/by-name/gi/git-of-theseus/package.nix b/pkgs/by-name/gi/git-of-theseus/package.nix
-> @@ -35,6 +44,40 @@ python3Packages.buildPythonApplication {
-> [...]
-> +      gnugrep
-> +      gnused
-> +    ];
-> +    text = ''
-> +      # clone source repository into temporary location
-> +      repository="$(mktemp -d)"
-> +      trap 'rm -rf $repository' EXIT
-> +      git clone --sparse --single-branch --no-tags --quiet "https://github.com/${githubOwner}/${githubRepo}.git" "$repository"
+The PR's base branch is set to `master`, but this PR rebuilds all NixOS tests.
 
-```suggestion
-      git clone --sparse --single-branch --no-tags --quiet "${finalAttrs.src.meta.homepage}.git" "$repository"
-```
+Please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging-nixos`).
