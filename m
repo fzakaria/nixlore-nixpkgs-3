@@ -1,24 +1,43 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: =?utf-8?q?Bj=C3=B8rn_Forsman?= <bjorn.forsman@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.11] wireshark: 4.6.10 -> 4.6.11
-Date: Sat, 02 Jan 2027 15:33:28 +0000
-Message-ID: <610658@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] wireshark: 4.6.10 -> 4.6.11
+Date: Sat, 02 Jan 2027 15:33:29 +0000
+Message-ID: <610658.patch.6448a2fb2574@nixpkgs.nixlore.dev>
+In-Reply-To: <610658@nixpkgs.nixlore.dev>
+References: <610658@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610658
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610658/commits/6448a2fb25742280626f1880b3c23721345b45f2
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.11`, triggered by a label in #610639.
+https://www.wireshark.org/docs/relnotes/wireshark-4.6.11
 
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 38e167d470fa0825204eb11399a89d1f67711400)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/610658
-base-commit: f9c5cbb8f0b6561dd7785d0eb51147e4b0795df0
+ pkgs/by-name/wi/wireshark/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/wi/wireshark/package.nix b/pkgs/by-name/wi/wireshark/package.nix
+index c85ffa443282..65d7f405c76a 100644
+--- a/pkgs/by-name/wi/wireshark/package.nix
++++ b/pkgs/by-name/wi/wireshark/package.nix
+@@ -60,7 +60,7 @@ in
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "wireshark-${if withQt then "qt" else "cli"}";
+-  version = "4.6.10";
++  version = "4.6.11";
+ 
+   outputs = [
+     "out"
+@@ -71,7 +71,7 @@ stdenv.mkDerivation (finalAttrs: {
+     repo = "wireshark";
+     owner = "wireshark";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-Vgv2U6YSXylF5lu6i5BHN5uY24ZQcGX0DZbv3G5UXoA=";
++    hash = "sha256-hmJSB6RfgUnFMClJ7oQBL/A/PHlifVm0orS+7Pi+//k=";
+     # GitLab expands export-subst refs, which change over time
+     # https://github.com/NixOS/nixpkgs/issues/84312
+     postFetch = ''
