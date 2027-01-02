@@ -1,70 +1,58 @@
-From: "Daniel Albert" <git@esclear.de>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/paperless: add missing path to paperless-web systemd service
-Date: Sat, 02 Jan 2027 04:11:47 +0000
-Message-ID: <610426.patch.12991045626f@nixpkgs.nixlore.dev>
-In-Reply-To: <610426@nixpkgs.nixlore.dev>
-References: <610426@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnomeExtensions.arcmenu: 69.2 -> 70.0
+Date: Sat, 02 Jan 2027 04:11:58 +0000
+Message-ID: <588459.c8298554543@nixpkgs.nixlore.dev>
+In-Reply-To: <588459@nixpkgs.nixlore.dev>
+References: <588459@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610426/commits/12991045626f3814635bd9b5b5f651839a5bcca6
-X-GitHub-Login: esclear
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588459#issuecomment-8298554543
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've wanted to try the ORC templates added in paperless-ngx 3.6.0.
-With the current module, this would fail while rendering the preview
-(and thus making creating OCR templates impossible):
+## :white_check_mark: `nixpkgs-review` result
 
-    [2027-01-02 02:25:54,673] [DEBUG] [paperless.parsing] Execute: pdftoppm -f 1 -l 1 -r 150 -jpeg -jpegopt quality=90 -singlefile -cropbox <filename>.pdf /tmp/paperless/tmpabc123_p/page
-    [2027-01-02 02:25:54,686] [WARNING] [paperless.api] Failed to render page 1 of document 1338: Unknown error running pdftoppm
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`51f61dd`](https://github.com/Defelo/nixpkgs-review-gha/commit/51f61dd32a95b5d2e953d060153c1b6792aee7dd))
 
-Looking at the logs, the code, and the nixos module, it became apparent that the issue was the missing pdftoppm binary (from poppler-utils) in the paperless web server.
+Command: `nixpkgs-review pr 588459`
+Commit: [`e322e702bddf87be50b8a581f4340df015d6845e`](https://github.com/NixOS/nixpkgs/commit/e322e702bddf87be50b8a581f4340df015d6845e) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/e322e702bddf87be50b8a581f4340df015d6845e..pull/588459/head))
+Merge: [`2be85eb5b4a6d14487c65c828d34e18e611e64bd`](https://github.com/NixOS/nixpkgs/commit/2be85eb5b4a6d14487c65c828d34e18e611e64bd)
 
-Thus, this change adds the correct path to the `paperless-web` systemd unit.
+Triggered by @kleinbem (1173376)
+Logs: https://github.com/kleinbem/nixpkgs-review-gha/actions/runs/53246360918/attempts/1
+
+Download packages from cache:
+
+- `x86_64-linux`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://kleinbem-nixpkgs-review.cachix.org' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    kleinbem-nixpkgs-review.cachix.org-1:JVJSauhW05AExFFqnrWtsfg4hxNieKFFq7tntGb63q4=
+  ' \
+  /nix/store/hwrdxzwalwmqka9ghiv4jq8l8zmpdcvm-gnome-shell-extension-arcmenu-70.0
+```
+- `aarch64-linux`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://kleinbem-nixpkgs-review.cachix.org' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    kleinbem-nixpkgs-review.cachix.org-1:JVJSauhW05AExFFqnrWtsfg4hxNieKFFq7tntGb63q4=
+  ' \
+  /nix/store/cys6h4d73pl12907nv2jkbscw1hs4mxr-gnome-shell-extension-arcmenu-70.0
+```
 ---
- nixos/modules/services/misc/paperless.nix | 1 +
- pkgs/by-name/pa/paperless-ngx/package.nix | 4 +++-
- 2 files changed, 4 insertions(+), 1 deletion(-)
+### `x86_64-linux`
+:white_check_mark: 1 package built:
 
-diff --git a/nixos/modules/services/misc/paperless.nix b/nixos/modules/services/misc/paperless.nix
-index 8ff9cafcbeb4..b2a41d1afa34 100644
---- a/nixos/modules/services/misc/paperless.nix
-+++ b/nixos/modules/services/misc/paperless.nix
-@@ -740,6 +740,7 @@ in
-             # Needs to serve web page
-             PrivateNetwork = false;
-           };
-+          path = cfg.package.runtimeDeps;
-           environment = env // {
-             PYTHONPATH = lib.concatStringsSep ":" (
-               lib.optional (env ? PYTHONPATH) env.PYTHONPATH
-diff --git a/pkgs/by-name/pa/paperless-ngx/package.nix b/pkgs/by-name/pa/paperless-ngx/package.nix
-index 779b73491712..0d2474b67dc6 100644
---- a/pkgs/by-name/pa/paperless-ngx/package.nix
-+++ b/pkgs/by-name/pa/paperless-ngx/package.nix
-@@ -34,7 +34,7 @@ let
-     lib.composeManyExtensions [ defaultPythonPackageOverrides extraPythonPackageOverrides ] final prev
-   );
- 
--  path = lib.makeBinPath [
-+  runtimeDeps = [
-     ghostscript_headless
-     (imagemagickBig.override { ghostscript = ghostscript_headless; })
-     jbig2enc
-@@ -44,6 +44,7 @@ let
-     tesseract5
-     poppler-utils
-   ];
-+  path = lib.makeBinPath runtimeDeps;
- 
-   # The paperless_ai want tiktoken's cl100k_base tokenizer. If not provided, they would try to download them and fail.
-   # Seed tiktoken's on-disk cache instead so the tests can run and succeed offline; it keys cached files by sha1 of the download URL.
-@@ -291,6 +292,7 @@ pythonPackages.buildPythonApplication (finalAttrs: {
-       meta = removeAttrs finalAttrs.meta [ "mainProgram" ];
-     };
-     inherit
-+      runtimeDeps
-       path
-       tesseract5
-       tiktokenCacheDir
+- gnomeExtensions.arcmenu
+
+---
+### `aarch64-linux`
+:white_check_mark: 1 package built:
+
+- gnomeExtensions.arcmenu
