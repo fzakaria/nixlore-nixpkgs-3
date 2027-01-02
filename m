@@ -1,51 +1,42 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 047/100] python3Packages.justnimbus: migrate to finalAttrs
-Date: Sat, 02 Jan 2027 14:11:09 +0000
-Message-ID: <610635.patch.8282128efa4e@nixpkgs.nixlore.dev>
+Subject: [PATCH 048/100] python3Packages.ohme: 1.9.3 -> 1.10.0
+Date: Sat, 02 Jan 2027 14:11:10 +0000
+Message-ID: <610635.patch.01a4584ff437@nixpkgs.nixlore.dev>
 In-Reply-To: <610635@nixpkgs.nixlore.dev>
 References: <610635@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610635/commits/8282128efa4e201f7a619d87192613aea1e0b921
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610635/commits/01a4584ff43748723f4bea9a8df0e1647f4c40b0
 X-GitHub-Login: imcvampire
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/justnimbus/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+Diff: https://github.com/dan-r/ohmepy/compare/v1.9.3...v1.10.0
 
-diff --git a/pkgs/development/python-modules/justnimbus/default.nix b/pkgs/development/python-modules/justnimbus/default.nix
-index c0389d3d961f..7a5c96f78573 100644
---- a/pkgs/development/python-modules/justnimbus/default.nix
-+++ b/pkgs/development/python-modules/justnimbus/default.nix
-@@ -7,7 +7,7 @@
-   requests,
- }:
+Changelog: https://github.com/dan-r/ohmepy/releases/tag/v1.10.0
+---
+ pkgs/development/python-modules/ohme/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/ohme/default.nix b/pkgs/development/python-modules/ohme/default.nix
+index 82fe5c63f253..e0f0005c79bc 100644
+--- a/pkgs/development/python-modules/ohme/default.nix
++++ b/pkgs/development/python-modules/ohme/default.nix
+@@ -8,14 +8,14 @@
  
--buildPythonPackage rec {
-+buildPythonPackage (finalAttrs: {
-   pname = "justnimbus";
-   version = "0.8.0";
+ buildPythonPackage (finalAttrs: {
+   pname = "ohme";
+-  version = "1.9.3";
++  version = "1.10.0";
    pyproject = true;
-@@ -15,7 +15,7 @@ buildPythonPackage rec {
+ 
    src = fetchFromGitHub {
-     owner = "kvanzuijlen";
-     repo = "justnimbus";
--    tag = version;
-+    tag = finalAttrs.version;
-     hash = "sha256-mCoHX3m5fNlsSzARHh5AI5m9h1t7HUjkOpdMVQ/hh7g=";
+     owner = "dan-r";
+     repo = "ohmepy";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-uLEsE/Toe69Ncv9cl++oW62wxkN/ZHiDzJ5YyMX5ImQ=";
++    hash = "sha256-15gJxjHhEKPgm76KJaIRvIwMs1uta5bKh2lth4NYQc4=";
    };
  
-@@ -34,8 +34,8 @@ buildPythonPackage rec {
-   meta = {
-     description = "Library for the JustNimbus API";
-     homepage = "https://github.com/kvanzuijlen/justnimbus";
--    changelog = "https://github.com/kvanzuijlen/justnimbus/releases/tag/${version}";
-+    changelog = "https://github.com/kvanzuijlen/justnimbus/releases/tag/${finalAttrs.src.tag}";
-     license = lib.licenses.asl20;
-     maintainers = with lib.maintainers; [ fab ];
-   };
--}
-+})
+   build-system = [ setuptools ];
