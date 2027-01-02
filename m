@@ -1,18 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "smancill" <smancill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.prometheus-client: 0.25.0 -> 0.27.0
-Date: Sat, 02 Jan 2027 00:46:52 +0000
-Message-ID: <609309.c8295021104@nixpkgs.nixlore.dev>
-In-Reply-To: <609309@nixpkgs.nixlore.dev>
-References: <609309@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nim-atlas: 0.16.4 -> 0.17.5
+Date: Sat, 02 Jan 2027 00:52:13 +0000
+Message-ID: <594814.merged.1798851133@nixpkgs.nixlore.dev>
+In-Reply-To: <594814@nixpkgs.nixlore.dev>
+References: <594814@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609309#issuecomment-8295021104
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594814
+X-GitHub-Login: smancill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20270102004652.fO_jRfGQv03iuIZfdoxHZDm4H6ajNZBP7cGnXekR5V4@z>
 
-> See [this PR](https://github.com/maxim-mityutko/borgmatic-exporter/pull/86), should I apply this as a patch in a separate PR?
-
-Let's give upstream a bit of time to merge your PR first.
+Merged into master as 98dd2f06759f9025c01fb82c755fac9f2a47d11f.
