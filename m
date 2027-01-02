@@ -1,17 +1,19 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.nvidia-modelopt: fix build
-Date: Sat, 02 Jan 2027 07:19:35 +0000
-Message-ID: <610458.r6588782180@nixpkgs.nixlore.dev>
-In-Reply-To: <610458@nixpkgs.nixlore.dev>
-References: <610458@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stdenvBootstrapTools, gnat-bootstrap: revert patchelf overrides
+Date: Sat, 02 Jan 2027 07:21:50 +0000
+Message-ID: <610461.c8301675391@nixpkgs.nixlore.dev>
+In-Reply-To: <610461@nixpkgs.nixlore.dev>
+References: <610461@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610458#pullrequestreview-6588782180
-X-GitHub-Login: ethancedwards8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610461#issuecomment-8301675391
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Tested atop the current staging-next:
+ - `nix build -f. gnat`
+ - `nix build -f pkgs/top-level/release.nix stdenvBootstrapTools.x86_64-unknown-linux-gnu`
 
-Reviewed-by: ethancedwards8 <ethancedwards8@users.noreply.github.com>
+The rebuild amount isn't very high, but I see no need to hurry here.
