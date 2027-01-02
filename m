@@ -11,10 +11,12 @@ X-GitHub-Login: dmfrpro
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20270102024730.15ebS9RWcfU4_hFIBsxqvN8Xbkifd7qcw67CMFVSX2o@z>
 
 Changes requested.
 
 @birkskyum hi again, I implemented the cleanest and generic nixos module for fastrpc
+https://github.com/dmfrpro/glymur-hardware/blob/main/modules/fastrpc.nix
 
 It accounts for:
 1. automatic deviceTree parsing even when we don't set hardware.deviceTree.name (in the future with automatic DTB discovery)
