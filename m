@@ -1,15 +1,15 @@
-From: "iedame" <iedame@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sys4lang: 0.10.0 -> 0.11.0
-Date: Sat, 02 Jan 2027 14:08:37 +0000
-Message-ID: <610541.c8308679193@nixpkgs.nixlore.dev>
-In-Reply-To: <610541@nixpkgs.nixlore.dev>
-References: <610541@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [backport staging-26.11] libjpeg_turbo: 3.2.1 -> 3.2.2, use system zlib
+Date: Sat, 02 Jan 2027 14:08:47 +0000
+Message-ID: <610455.c8308682477@nixpkgs.nixlore.dev>
+In-Reply-To: <610455@nixpkgs.nixlore.dev>
+References: <610455@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610541#issuecomment-8308679193
-X-GitHub-Login: iedame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610455#issuecomment-8308682477
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Looks good.  I'm not sure about the update itself getting to 26.11 before getting to unstable, but the devendoring for sure.
