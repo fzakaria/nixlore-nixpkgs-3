@@ -1,32 +1,17 @@
-From: "otavio" <otavio@users.noreply.github.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.11] python3Packages.oelint-parser: 8.15.0 -> 8.15.1
-Date: Sat, 02 Jan 2027 14:57:26 +0000
-Message-ID: <610648.c8309589657@nixpkgs.nixlore.dev>
-In-Reply-To: <610648@nixpkgs.nixlore.dev>
-References: <610648@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.torchaudio: skip OOMing tests in gpuCheck
+Date: Sat, 02 Jan 2027 14:57:30 +0000
+Message-ID: <610486.r6590644409@nixpkgs.nixlore.dev>
+In-Reply-To: <610486@nixpkgs.nixlore.dev>
+References: <610486@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610648#issuecomment-8309589657
-X-GitHub-Login: otavio
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610486#pullrequestreview-6590644409
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 610648`
-Commit: `140dcfd6c45e8bc0afe9c3542b21c8a23d29f001`
-
----
-### `x86_64-linux`
-
-  ✅ 6 packages built:
-
-- python314Packages.oelint-parser
-- python314Packages.oelint-data
-- python313Packages.oelint-parser
-- python313Packages.oelint-data
-- oelint-adv
-- bitbake-language-server
+Reviewed-by: ethancedwards8 <ethancedwards8@users.noreply.github.com>
