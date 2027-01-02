@@ -1,30 +1,28 @@
 From: "winterqt" <winterqt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/12] various: inherit lib functions into global scope
-Date: Sat, 02 Jan 2027 02:19:17 +0000
-Message-ID: <519141.rc5120157546@nixpkgs.nixlore.dev>
-In-Reply-To: <519141.patch.bc83813710c1@nixpkgs.nixlore.dev>
-References: <519141@nixpkgs.nixlore.dev> <519141.patch.bc83813710c1@nixpkgs.nixlore.dev>
+Date: Sat, 02 Jan 2027 02:44:31 +0000
+Message-ID: <519141.rc5120255239@nixpkgs.nixlore.dev>
+In-Reply-To: <519141.patch.06984733172a@nixpkgs.nixlore.dev>
+References: <519141@nixpkgs.nixlore.dev> <519141.patch.06984733172a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519141#discussion_r5120157546
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519141#discussion_r5120255239
 X-GitHub-Login: winterqt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20270102021917.ZYbFw79tZt1SwRcsjFxhWXdqHT2wkS3x6C3kPMkigOY@z>
+Message-ID: <20270102024431.UcsbKTWie-T0PRw5Ul5OtLJY5C9JlS7Iv4wrAo2yK6c@z>
 
-> diff --git a/pkgs/build-support/fetchgit/default.nix b/pkgs/build-support/fetchgit/default.nix
-> @@ -8,17 +8,40 @@
+> diff --git a/pkgs/build-support/replace-vars/replace-vars-with.nix b/pkgs/build-support/replace-vars/replace-vars-with.nix
+> @@ -57,24 +77,17 @@
 > [...]
-> +    ;
-> +  inherit (lib.fetchers) withNormalizedHash proxyImpureEnvVars;
-> +  inherit (lib.strings) sanitizeDerivationName;
-> +
->    urlToName =
-> +    let
-> +      inherit (lib.sources) urlToName shortRev;
-> +    in
+>  
+>  let
+> -  # We use `--replace-fail` instead of `--subst-var-by` so that if the thing isn't there, we fail.
+> -  subst-var-by = name: value: [
+> -    "--replace-fail"
+> -    (lib.escapeShellArg "@${name}@")
+> -    (lib.escapeShellArg (lib.defaultTo "@${name}@" value))
+> -  ];
 
-Out of curiosity: what's your heuristic for putting them at the attr level? It doesn't appear to be as simple as "it's only used within one attr," as `fakeHash` is only used in `extendDrvArgs`.
-
-(I'm fine with this, just curious!)
+Why move this binding?
