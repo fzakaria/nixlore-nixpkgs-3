@@ -1,12 +1,12 @@
 From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] git-cinnabar: 0.7.3 -> 0.7.5
-Date: Sat, 02 Jan 2027 07:25:03 +0000
-Message-ID: <602643.c8301725281@nixpkgs.nixlore.dev>
-In-Reply-To: <602643@nixpkgs.nixlore.dev>
-References: <602643@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] antora: 3.1.15 -> 3.2.3
+Date: Sat, 02 Jan 2027 07:25:04 +0000
+Message-ID: <600340.c8301725658@nixpkgs.nixlore.dev>
+In-Reply-To: <600340@nixpkgs.nixlore.dev>
+References: <600340@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602643#issuecomment-8301725281
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600340#issuecomment-8301725658
 X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
