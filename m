@@ -1,16 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Gliczy" <Gliczy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wireshark: 4.6.10 -> 4.6.11
-Date: Sat, 02 Jan 2027 15:33:31 +0000
-Message-ID: <610639.c8310279177@nixpkgs.nixlore.dev>
-In-Reply-To: <610639@nixpkgs.nixlore.dev>
-References: <610639@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bottles-unwrapped: 67.12 -> 67.13
+Date: Sat, 02 Jan 2027 15:33:56 +0000
+Message-ID: <610473.r6590799930@nixpkgs.nixlore.dev>
+In-Reply-To: <610473@nixpkgs.nixlore.dev>
+References: <610473@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610639#issuecomment-8310279177
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610473#pullrequestreview-6590799930
+X-GitHub-Login: Gliczy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.11`:
-- #610658
+Approved.
+
+Reviewed-by: Gliczy <Gliczy@users.noreply.github.com>
