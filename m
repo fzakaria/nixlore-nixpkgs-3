@@ -1,15 +1,18 @@
-From: "OPNA2608" <OPNA2608@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport staging-26.11] libopenmpt: 0.8.10 -> 0.8.11
-Date: Sat, 02 Jan 2027 16:05:18 +0000
-Message-ID: <610030.merged.1798905918@nixpkgs.nixlore.dev>
-In-Reply-To: <610030@nixpkgs.nixlore.dev>
-References: <610030@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rustpbx: init at 0.5.2
+Date: Sat, 02 Jan 2027 16:05:44 +0000
+Message-ID: <599123.c8310896033@nixpkgs.nixlore.dev>
+In-Reply-To: <599123@nixpkgs.nixlore.dev>
+References: <599123@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610030
-X-GitHub-Login: OPNA2608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599123#issuecomment-8310896033
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging-26.11 as 9a84f550c1d72bb58890b83ca44d00da8ab758ec.
+I've opened 
+https://github.com/restsend/rustpbx/issues/368
+
+Let's wait a bit to see if they respond
