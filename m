@@ -1,15 +1,24 @@
-From: "Guelakais" <Guelakais@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] neovim: migrate to by-name, update top-level paths to by-name, update OWNERS file
-Date: Sat, 02 Jan 2027 13:14:03 +0000
-Message-ID: <598375.c8307662992@nixpkgs.nixlore.dev>
-In-Reply-To: <598375@nixpkgs.nixlore.dev>
-References: <598375@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.11] mago: 1.66.3 -> 1.74.1
+Date: Sat, 02 Jan 2027 13:14:14 +0000
+Message-ID: <610548@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598375#issuecomment-8307662992
-X-GitHub-Login: Guelakais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610548
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-could you please rebase and solve the merge conflicts? After this, you can get another review.
+Bot-based backport to `release-26.11`, triggered by a label in #610103.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/610548
+base-commit: 3441c4f985bb661d6b255ac1e1ee79137bbc4e9b
