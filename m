@@ -1,34 +1,24 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.bambi: re-enable test_beta_regression
-Date: Sat, 02 Jan 2027 14:06:17 +0000
-Message-ID: <610547.c8308635503@nixpkgs.nixlore.dev>
-In-Reply-To: <610547@nixpkgs.nixlore.dev>
-References: <610547@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bookorbit: 3.13.0 -> 3.14.0
+Date: Sat, 02 Jan 2027 14:06:38 +0000
+Message-ID: <608683.c8308641965@nixpkgs.nixlore.dev>
+In-Reply-To: <608683@nixpkgs.nixlore.dev>
+References: <608683@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610547#issuecomment-8308635503
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608683#issuecomment-8308641965
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Backport failed for `release-26.11`, because it was unable to cherry-pick the commit(s).
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 610547`
-Commit: `86c46c67e360e40925ad31855c927655fb3e8e74`
-
----
-### `x86_64-linux`
-
-  ✅ 1 package built:
-
-- python314Packages.bambi
-
----
-### `aarch64-linux`
-
-  ✅ 1 package built:
-
-- python314Packages.bambi
+Please cherry-pick the changes locally and resolve any conflicts.
+```bash
+git fetch origin release-26.11
+git worktree add -d .worktree/backport-608683-to-release-26.11 origin/release-26.11
+cd .worktree/backport-608683-to-release-26.11
+git switch --create backport-608683-to-release-26.11
+git cherry-pick -x 73187d3cb9f52cec4506ce506fc3cf5200cc7f42
+```
