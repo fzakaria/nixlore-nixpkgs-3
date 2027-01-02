@@ -1,45 +1,27 @@
-From: "berker-z" <berker.zor@gmail.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] marcel-rs: fix nixpkgs ci checks
-Date: Sat, 02 Jan 2027 17:01:00 +0000
-Message-ID: <610679.patch.152baac08e87@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] marcel-rs: init at 0-unstable-2027-01-02
+Date: Sat, 02 Jan 2027 17:01:37 +0000
+Message-ID: <610679.r6591190108@nixpkgs.nixlore.dev>
 In-Reply-To: <610679@nixpkgs.nixlore.dev>
 References: <610679@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610679/commits/152baac08e87bdd9f412cf6d8f5ec2f24107b728
-X-GitHub-Login: berker-z
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610679#pullrequestreview-6591190108
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20270102170137.Q8GNFJoocOxkFFhbVBxpseu_y-Z5mnhYG-RZrUrthSE@z>
 
-Assisted-by: OpenAI Codex (GPT-6)
----
- nixos/doc/manual/redirects.json       | 3 +++
- pkgs/by-name/ma/marcel-rs/package.nix | 2 ++
- 2 files changed, 5 insertions(+)
+Thanks for contributing to the documentation.
 
-diff --git a/nixos/doc/manual/redirects.json b/nixos/doc/manual/redirects.json
-index 573983b3ab30..ef5332113170 100644
---- a/nixos/doc/manual/redirects.json
-+++ b/nixos/doc/manual/redirects.json
-@@ -1,4 +1,7 @@
- {
-+  "module-programs-marcel": [
-+    "index.html#module-programs-marcel"
-+  ],
-   "module-services-cleanuparr": [
-     "index.html#module-services-cleanuparr"
-   ],
-diff --git a/pkgs/by-name/ma/marcel-rs/package.nix b/pkgs/by-name/ma/marcel-rs/package.nix
-index d42f5adf98be..a8731e194cc1 100644
---- a/pkgs/by-name/ma/marcel-rs/package.nix
-+++ b/pkgs/by-name/ma/marcel-rs/package.nix
-@@ -46,6 +46,8 @@ let
-   ];
- in
- rustPlatform.buildRustPackage (finalAttrs: {
-+  __structuredAttrs = true;
-+
-   pname = "marcel-rs";
-   version = "0-unstable-2027-01-02";
- 
+Follow the [documentation style guide](https://github.com/NixOS/nixpkgs/blob/master/doc/styleguide.md), especially:
+
+- Show, don’t tell. Start with a minimal working example. Explain after the code.
+- Avoid meta-commentary. Don’t write "This section explains how to…".
+- Use present tense, imperative mood, and active voice. For example: "Run the command," not "The user should run the following command."
+- Avoid vague references like "this" when the referent is unclear. Write "This command creates a folder," not "This will create a folder."
+- Be direct. Avoid "should", "might", "typically", and "usually".
+- Cut filler words like "simply", "just", "easily", and "basically". Use "to" instead of "in order to".
+
+For larger changes, such as adding or removing whole sections, ask the NixOS documentation team for review.
