@@ -1,28 +1,18 @@
 From: "Guelakais" <Guelakais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] AIDA-X: init at 1.1.1
-Date: Sat, 02 Jan 2027 14:36:21 +0000
-Message-ID: <610497.rc5122830693@nixpkgs.nixlore.dev>
-In-Reply-To: <610497.patch.7eea3d6e43f5@nixpkgs.nixlore.dev>
-References: <610497@nixpkgs.nixlore.dev> <610497.patch.7eea3d6e43f5@nixpkgs.nixlore.dev>
+Date: Sat, 02 Jan 2027 14:37:17 +0000
+Message-ID: <610497.r6590533903@nixpkgs.nixlore.dev>
+In-Reply-To: <610497@nixpkgs.nixlore.dev>
+References: <610497@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610497#discussion_r5122830693
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610497#pullrequestreview-6590533903
 X-GitHub-Login: Guelakais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20270102143621.Dh_2xrbGQjB3l5_SOEsmo4XEZ39to-4pMYgovowh8Ew@z>
+Message-ID: <20270102143717.AeJSIdImheLoxSjnRy_lj_v58ziAJw6wMjT3SX2TENI@z>
 
-> diff --git a/pkgs/by-name/ai/aida-x/package.nix b/pkgs/by-name/ai/aida-x/package.nix
-> @@ -0,0 +1,106 @@
-> [...]
-> +    alsa-lib
-> +    libGL
-> +    libx11
-> +    libxcursor
-> +    libxext
-> +    libxrandr
-> +  ];
-> +
+Changes requested.
 
-please add `doCheck = true;` and `nativeInstallCheckInputs = [ versionCheckHook ];`
+additionally, you'll need to change your title to `AIDA-X: init at 1.1.1`
