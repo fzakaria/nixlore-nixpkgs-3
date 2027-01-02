@@ -1,33 +1,31 @@
-From: "patka-123" <patka-123@users.noreply.github.com>
+From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] php.buildComposerProject2: fix strict validation and show why it failed
-Date: Sat, 02 Jan 2027 14:28:06 +0000
-Message-ID: <610641@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] aurelia: fix updateScript, add maintainer
+Date: Sat, 02 Jan 2027 14:47:33 +0000
+Message-ID: <610646@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610641
-X-GitHub-Login: patka-123
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610646
+X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20270102142806.sNZQK1izYKylevq9MtzFy2uFZMV7npXxKUVvtEU1g2k@z>
 
-`composerStrictValidation` is supposed to be on by default (see [here](https://github.com/NixOS/nixpkgs/blob/ab729870ff8ce21297d4e027d0464f9395e702a7/pkgs/build-support/php/builders/v2/build-composer-project.nix#L19) and [here](https://github.com/NixOS/nixpkgs/blob/ab729870ff8ce21297d4e027d0464f9395e702a7/pkgs/build-support/php/builders/v2/build-composer-vendor.nix#L18)), but the default no longer reached the build script. Invalid composer files only gave a warning unless a package set the option itself. This passes the default on, so the build now fails as intended. This used to work, but was lost in the https://github.com/NixOS/nixpkgs/pull/385830 refactor.
+Update bot log: https://nixpkgs-update-logs.nixos.org/aurelia/2027-01-01.log
 
-It also removes `--quiet` from `composer validate`, so the log shows what is wrong.
-
-(The bug is found by Claude. The changes are mine, and so is this text.)
+Upstream recently introduced different style tags (`signpath-test-1`), so let's use a regex to follow only proper releases.
+Added myself as maintainer too.
 
 ## Things done
 
 - [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 - [x] Follows the [automation/AI policy].
 - Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
   - [ ] aarch64-darwin
 - Tested, as applicable:
   - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
   - [ ] [Package tests] at `passthru.tests`.
   - [ ] [NixOS tests] in [nixos/tests].
   - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
@@ -52,5 +50,5 @@ It also removes `--quiet` from `composer validate`, so the log shows what is wro
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/610641
-base-commit: 852392848a710893a3bf80394207fd536f2ba557
+GitHub: https://github.com/NixOS/nixpkgs/pull/610646
+base-commit: 7ae1fb900e3dcef0edf2193b8810d817654fdb69
