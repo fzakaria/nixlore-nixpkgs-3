@@ -1,34 +1,65 @@
 From: "WowYouCanReallyDance" <58836792+WowYouCanReallyDance@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] maintainers: add WowYouCanReallyDance
-Date: Sat, 02 Jan 2027 12:38:18 +0000
-Message-ID: <610532.patch.39de3c145720@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] jump-rs: init at 0.1.7
+Date: Sat, 02 Jan 2027 12:38:19 +0000
+Message-ID: <610532.patch.5618d48b74ff@nixpkgs.nixlore.dev>
 In-Reply-To: <610532@nixpkgs.nixlore.dev>
 References: <610532@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610532/commits/39de3c145720153c68bd2df7d78363c8fdf59abe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610532/commits/5618d48b74ff11791003daffff7861c85dbb0881
 X-GitHub-Login: WowYouCanReallyDance
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- maintainers/maintainer-list.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+ pkgs/by-name/ju/jump-rs/package.nix | 40 +++++++++++++++++++++++++++++
+ 1 file changed, 40 insertions(+)
+ create mode 100644 pkgs/by-name/ju/jump-rs/package.nix
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index fef975e32b2b..13aeb61c4a51 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -32905,6 +32905,11 @@
-     github = "WoutSwinkels";
-     githubId = 113464111;
-   };
-+  WowYouCanReallyDance = {
-+    github = "WowYouCanReallyDance";
-+    githubId = 58836792;
-+    name = "WowYouCanReallyDance";
+diff --git a/pkgs/by-name/ju/jump-rs/package.nix b/pkgs/by-name/ju/jump-rs/package.nix
+new file mode 100644
+index 000000000000..3003bc35765c
+--- /dev/null
++++ b/pkgs/by-name/ju/jump-rs/package.nix
+@@ -0,0 +1,40 @@
++{
++  lib,
++  rustPlatform,
++  fetchFromGitHub,
++  versionCheckHook,
++  nix-update-script,
++}:
++
++rustPlatform.buildRustPackage (finalAttrs: {
++  pname = "jump-rs";
++  version = "0.1.7";
++  __structuredAttrs = true;
++
++  src = fetchFromGitHub {
++    owner = "WowYouCanReallyDance";
++    repo = "jump-rs";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-bXl/sb8W1xXxdOtwrUJKtqvHVGuVldlQIopDsD0Jb4Y=";
 +  };
-   wozeparrot = {
-     email = "wozeparrot@gmail.com";
-     github = "wozeparrot";
++
++  cargoHash = "sha256-+/8WTaoO7IsrO5MCObZ7sZCpR3E3dzFJd22cyRK5wpY=";
++
++  nativeInstallCheckInputs = [ versionCheckHook ];
++  doInstallCheck = true;
++
++  passthru.updateScript = nix-update-script { };
++
++  meta = {
++    description = "Jump to a directory using a mnemonic tag";
++    homepage = "https://github.com/WowYouCanReallyDance/jump-rs";
++    changelog = "https://github.com/WowYouCanReallyDance/jump-rs/releases/tag/v${finalAttrs.version}";
++    license = with lib.licenses; [
++      mit
++      asl20
++    ];
++    mainProgram = "jump-rs";
++    maintainers = with lib.maintainers; [ WowYouCanReallyDance ];
++    platforms = lib.platforms.unix;
++  };
++})
