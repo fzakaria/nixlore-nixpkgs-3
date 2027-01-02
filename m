@@ -1,26 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "xanderio" <xanderio@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/oauth2-proxy: escape command-line arguments
-Date: Sat, 02 Jan 2027 16:02:55 +0000
-Message-ID: <610667.r6590927167@nixpkgs.nixlore.dev>
-In-Reply-To: <610667@nixpkgs.nixlore.dev>
-References: <610667@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dnglab: 0.8.0 -> 0.9.0
+Date: Sat, 02 Jan 2027 16:03:08 +0000
+Message-ID: <608062.merged.1798905788@nixpkgs.nixlore.dev>
+In-Reply-To: <608062@nixpkgs.nixlore.dev>
+References: <608062@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610667#pullrequestreview-6590927167
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608062
+X-GitHub-Login: xanderio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for contributing to the documentation.
-
-Follow the [documentation style guide](https://github.com/NixOS/nixpkgs/blob/master/doc/styleguide.md), especially:
-
-- Show, don’t tell. Start with a minimal working example. Explain after the code.
-- Avoid meta-commentary. Don’t write "This section explains how to…".
-- Use present tense, imperative mood, and active voice. For example: "Run the command," not "The user should run the following command."
-- Avoid vague references like "this" when the referent is unclear. Write "This command creates a folder," not "This will create a folder."
-- Be direct. Avoid "should", "might", "typically", and "usually".
-- Cut filler words like "simply", "just", "easily", and "basically". Use "to" instead of "in order to".
-
-For larger changes, such as adding or removing whole sections, ask the NixOS documentation team for review.
+Merged into master as 7454988e59a10747a1abcddaf15eabf8621cfd82.
