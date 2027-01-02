@@ -1,51 +1,136 @@
-From: "scd31" <scd31@users.noreply.github.com>
+From: "Sophie D" <commits@scd31.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] spliit: init at 1.30.0
-Date: Sat, 02 Jan 2027 08:10:55 +0000
-Message-ID: <610483@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] spliit: init at 1.30.0
+Date: Sat, 02 Jan 2027 08:10:56 +0000
+Message-ID: <610483.patch.1809586c9ea0@nixpkgs.nixlore.dev>
+In-Reply-To: <610483@nixpkgs.nixlore.dev>
+References: <610483@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610483
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610483/commits/1809586c9ea0eb747e5a274ea28f3d776eb5d320
 X-GitHub-Login: scd31
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Adds spliit (a bill splitting web app) as a package + service module.
-
-## Things done
-
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+Assisted-by: Claude Code (Claude Opus 5.6)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/610483
-base-commit: a1961d5702bd5beeb48d36d60b9d64a912ea99a1
+ pkgs/by-name/sp/spliit/package.nix | 110 +++++++++++++++++++++++++++++
+ 1 file changed, 110 insertions(+)
+ create mode 100644 pkgs/by-name/sp/spliit/package.nix
+
+diff --git a/pkgs/by-name/sp/spliit/package.nix b/pkgs/by-name/sp/spliit/package.nix
+new file mode 100644
+index 000000000000..1bf9fae663d8
+--- /dev/null
++++ b/pkgs/by-name/sp/spliit/package.nix
+@@ -0,0 +1,110 @@
++{
++  lib,
++  buildNpmPackage,
++  fetchFromGitHub,
++  makeWrapper,
++  nix-update-script,
++  nodejs,
++  npm-lockfile-fix,
++  openssl,
++  prisma-engines_7,
++  prisma_7,
++}:
++
++buildNpmPackage (finalAttrs: {
++  pname = "spliit";
++  version = "1.30.0";
++
++  __structuredAttrs = true;
++
++  src = fetchFromGitHub {
++    owner = "spliit-app";
++    repo = "spliit";
++    tag = finalAttrs.version;
++    postFetch = "${lib.getExe npm-lockfile-fix} $out/package-lock.json";
++    hash = "sha256-qMfP3SpqUAfnAechy4Q0wuNWlgSXaJLDTrMD0go5iQU=";
++  };
++
++  npmDepsHash = "sha256-uZuZOvsyUTslwYF1WMZENIxU2Guqe985hXF4b/D1VIM=";
++
++  # Otherwise postinstall will attempt to run DB migrations
++  npmFlags = [ "--ignore-scripts" ];
++
++  nativeBuildInputs = [ makeWrapper ];
++
++  env = {
++    NEXT_TELEMETRY_DISABLED = 1;
++    PRISMA_SCHEMA_ENGINE_BINARY = lib.getExe prisma-engines_7;
++
++    # Must be valid at build time
++    POSTGRES_PRISMA_URL = "postgresql://localhost";
++    POSTGRES_URL_NON_POOLING = "postgresql://localhost";
++  };
++
++  preBuild = ''
++    npx prisma generate
++  '';
++
++  doCheck = true;
++
++  checkPhase = ''
++    runHook preCheck
++
++    npm test
++
++    runHook postCheck
++  '';
++
++  installPhase = ''
++    runHook preInstall
++
++    mkdir -p $out/share
++    cp -r .next/standalone $out/share/spliit
++    cp -r .next/static $out/share/spliit/.next/static
++    cp -r public prisma prisma.config.ts $out/share/spliit
++
++    substituteInPlace $out/share/spliit/prisma.config.ts \
++      --replace-fail "from 'prisma/config'" "from '${prisma_7}/lib/prisma/packages/config'"
++
++    # Next.js evaluates next.config.mjs at build time, but the S3 settings are only known at run time.
++    substituteInPlace $out/share/spliit/server.js \
++      --replace-fail '"remotePatterns":[]' '"remotePatterns":((env) =>
++        env.S3_UPLOAD_ENDPOINT
++          ? [{ hostname: new URL(env.S3_UPLOAD_ENDPOINT).hostname }]
++          : env.S3_UPLOAD_BUCKET && env.S3_UPLOAD_REGION
++            ? [{ hostname: `''${env.S3_UPLOAD_BUCKET}.s3.''${env.S3_UPLOAD_REGION}.amazonaws.com` }]
++            : []
++      )(process.env)'
++
++    rm -r $out/share/spliit/node_modules/@img/*musl*
++
++    # Next.js can only write its cache below the application directory.
++    rm -rf $out/share/spliit/.next/cache
++    ln -s /var/cache/spliit $out/share/spliit/.next/cache
++
++    makeWrapper ${lib.getExe nodejs} $out/bin/spliit \
++      --set NODE_ENV production \
++      --set NEXT_TELEMETRY_DISABLED 1 \
++      --set CHECKPOINT_DISABLE 1 \
++      --prefix PATH : ${lib.makeBinPath [ openssl ]} \
++      --chdir $out/share/spliit \
++      --run "${lib.getExe prisma_7} migrate deploy" \
++      --add-flags $out/share/spliit/server.js
++
++    runHook postInstall
++  '';
++
++  passthru = {
++    updateScript = nix-update-script { };
++  };
++
++  meta = {
++    description = "Web application for sharing expenses with friends and family";
++    homepage = "https://spliit.app";
++    changelog = "https://github.com/spliit-app/spliit/releases/tag/${finalAttrs.version}";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ n3tcat ];
++    mainProgram = "spliit";
++    platforms = lib.platforms.linux;
++  };
++})
