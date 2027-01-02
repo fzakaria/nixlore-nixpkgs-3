@@ -1,18 +1,18 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.11] qui: 1.40.0 -> 1.41.0
-Date: Sat, 02 Jan 2027 03:51:23 +0000
-Message-ID: <610327.c8298204562@nixpkgs.nixlore.dev>
-In-Reply-To: <610327@nixpkgs.nixlore.dev>
-References: <610327@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.11] avd-fw: 0.2 -> 0.2.1
+Date: Sat, 02 Jan 2027 03:51:24 +0000
+Message-ID: <610404.c8298204881@nixpkgs.nixlore.dev>
+In-Reply-To: <610404@nixpkgs.nixlore.dev>
+References: <610404@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610327#issuecomment-8298204562
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610404#issuecomment-8298204881
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@connor-grady wants to merge this PR.
+@sempiternal-aurora wants to merge this PR.
 
 Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
 - :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
@@ -24,7 +24,7 @@ Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
   - :white_large_square: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
 - :white_check_mark: PR is not a draft
 - :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-- :white_check_mark: connor-grady is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
-- :white_check_mark: connor-grady is a maintainer of all touched packages on the release-26.11 branch.
+- :white_check_mark: sempiternal-aurora is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
+- :white_check_mark: sempiternal-aurora is a maintainer of all touched packages on the release-26.11 branch.
 
 :heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/release-26.11) for merge (#306934)
