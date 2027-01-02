@@ -1,12 +1,12 @@
 From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mlton20210117Binary: unbreak on darwin
-Date: Sat, 02 Jan 2027 07:23:46 +0000
-Message-ID: <597349.c8301705708@nixpkgs.nixlore.dev>
-In-Reply-To: <597349@nixpkgs.nixlore.dev>
-References: <597349@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mucommander: unbreak on darwin
+Date: Sat, 02 Jan 2027 07:23:48 +0000
+Message-ID: <597343.c8301706094@nixpkgs.nixlore.dev>
+In-Reply-To: <597343@nixpkgs.nixlore.dev>
+References: <597343@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597349#issuecomment-8301705708
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597343#issuecomment-8301706094
 X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
