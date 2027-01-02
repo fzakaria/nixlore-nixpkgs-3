@@ -1,21 +1,19 @@
-From: "Guelakais" <Guelakais@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] feat: Add git-pages
-Date: Sat, 02 Jan 2027 17:08:14 +0000
-Message-ID: <610525.rc5123442847@nixpkgs.nixlore.dev>
-In-Reply-To: <610525.rc5122788245@nixpkgs.nixlore.dev>
-References: <610525@nixpkgs.nixlore.dev> <610525.rc5122788245@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] maintainers/team-list.nix: Add a team for Asahi
+Date: Sat, 02 Jan 2027 17:09:22 +0000
+Message-ID: <610400.r6591225397@nixpkgs.nixlore.dev>
+In-Reply-To: <610400@nixpkgs.nixlore.dev>
+References: <610400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610525#discussion_r5123442847
-X-GitHub-Login: Guelakais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610400#pullrequestreview-6591225397
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/wa/watson/package.nix b/pkgs/by-name/wa/watson/package.nix
+Approved.
 
-No, it's not out of scope for this pr. It's actually mandatory. So remove 
-```nix
-dontCheckPythonMetadata = true;
-```
-and then skip all tests, not working. For every test, that isn't working, add a comment, why it's not working.
+Approval on the team changes. I'd personally also suggest removing everyone part of the team from the explicit `maintainer` list (assuming tooling on PR notification etc treats them the same), but that can also be a followup.
+
+Reviewed-by: flokli <flokli@users.noreply.github.com>
