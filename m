@@ -1,40 +1,40 @@
 From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: MediaMTX 1.6.0 before 1.22.0 Authentication Bypass via all_others Path Legacy Credentials
-Date: Sat, 02 Jan 2027 13:45:01 +0000
-Message-ID: <610576@nixpkgs.nixlore.dev>
+Subject: libical 4.0.0 through 4.0.9 Heap Out-of-Bounds Read via icaltimezone_fetch_timezone
+Date: Sat, 02 Jan 2027 13:45:04 +0000
+Message-ID: <610577@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/610576
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/610577
 X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2027-0019)
+[Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2027-0020)
 
-## [CVE-2026-162436](https://tracker.security.nixos.org/suggestions/by-id/103246) ([NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-162436))
+## [CVE-2026-162451](https://tracker.security.nixos.org/suggestions/by-id/103335) ([NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-162451))
 
-**8.8 HIGH** | CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:H/VI:L/VA:N/SC:N/SI:N/SA:N
+**6.8 MEDIUM** | CVSS:4.0/AV:L/AC:L/AT:N/PR:H/UI:N/VC:L/VI:N/VA:H/SC:N/SI:N/SA:N
 - CVSS version (CVSS): 4.0
-- Attack Vector (AV): Network (N)
+- Attack Vector (AV): Local (L)
 - Attack Complexity (AC): Low (L)
 - Attack Requirement (AT): None (N)
-- Privileges Required (PR): None (N)
+- Privileges Required (PR): High (H)
 - User Interaction (UI): None (N)
-- Vulnerable System Impact Confidentiality (VC): High (H)
-- Vulnerable System Impact Integrity (VI): Low (L)
-- Vulnerable System Impact Availability (VA): None (N)
+- Vulnerable System Impact Confidentiality (VC): Low (L)
+- Vulnerable System Impact Integrity (VI): None (N)
+- Vulnerable System Impact Availability (VA): High (H)
 - Subsequent System Impact Confidentiality (SC): None (N)
 - Subsequent System Impact Integrity (SI): None (N)
 - Subsequent System Impact Availability (SA): None (N)
-- Modified Attack Vector (MAV): Network (N)
+- Modified Attack Vector (MAV): Local (L)
 - Modified Attack Complexity (MAC): Low (L)
 - Modified Attack Requirement (MAT): None (N)
-- Modified Privileges Required (MPR): None (N)
+- Modified Privileges Required (MPR): High (H)
 - Modified User Interaction (MUI): None (N)
-- Modified Vulnerable System Impact Confidentiality (MVC): High (H)
-- Modified Vulnerable System Impact Integrity (MVI): Low (L)
-- Modified Vulnerable System Impact Availability (MVA): None (N)
+- Modified Vulnerable System Impact Confidentiality (MVC): Low (L)
+- Modified Vulnerable System Impact Integrity (MVI): None (N)
+- Modified Vulnerable System Impact Availability (MVA): High (H)
 - Modified Subsequent System Impact Confidentiality (MSC): Negligible (N)
 - Modified Subsequent System Impact Integrity (MSI): Negligible (N)
 - Modified Subsequent System Impact Availability (MSA): Negligible (N)
@@ -49,26 +49,21 @@ Content-Transfer-Encoding: 8bit
 - Availability Req. (AR): Not Defined (X)
 - Exploit Maturity (E): Not Defined (X)
 
-**MediaMTX 1.6.0 before 1.22.0 Authentication Bypass via all_others Path Legacy Credentials**
-MediaMTX 1.6.0 before 1.22.0 contains an authentication bypass vulnerability in Path.validate() that converts deprecated per-path credentials into rules matching every path for all_others entries. Unauthenticated remote clients can read protected live streams, play back recordings, and publish to protected paths without configured credentials or IP restrictions.
+**libical 4.0.0 through 4.0.9 Heap Out-of-Bounds Read via icaltimezone_fetch_timezone**
+libical 4.0.0 through 4.0.9 contains a heap-based out-of-bounds read in icaltimezone_fetch_timezone() that validates TZif transition type indexes against byte size instead of element count. Attackers who place a crafted TZif file in the zone directory can supply out-of-range type indexes to crash applications or read uninitialized heap data.
 
 ### References
 
-- [MediaMTX v1.22.0 Release Notes](https://github.com/bluenviron/mediamtx/releases/tag/v1.22.0) (`release-notes`)
-- [GitHub Security Advisory (GHSA-382v-qmrx-9qqg)](https://github.com/bluenviron/mediamtx/security/advisories/GHSA-382v-qmrx-9qqg) (`vendor-advisory`)
-- https://github.com/bluenviron/mediamtx/blob/v1.21.4/internal/conf/path.go#L929-L998 (`technical-description`)
-- https://github.com/bluenviron/mediamtx/commit/bec1977c316c1c19251e783476e070eafd2d6e6b (`patch`)
-- [VulnCheck Advisory: MediaMTX 1.6.0 before 1.22.0 Authentication Bypass via all_others Path Legacy Credentials](https://www.vulncheck.com/advisories/mediamtx-1.6.0-before-1.22.0-authentication-bypass-via-all-others-path-legacy-credentials) (`third-party-advisory`)
+- https://github.com/libical/libical/pull/1588 (`patch`, `issue-tracking`)
+- https://github.com/libical/libical/blob/v4.0.9/src/libical/icaltimezone_p.c#L513-L543 (`technical-description`)
+- https://github.com/libical/libical/blob/v4.0.9/src/libical/icaltimezone_p.c#L729-L734 (`technical-description`)
+- [VulnCheck Advisory: libical 4.0.0 through 4.0.9 Heap Out-of-Bounds Read via icaltimezone_fetch_timezone](https://www.vulncheck.com/advisories/libical-4.0.0-through-4.0.9-heap-out-of-bounds-read-via-icaltimezone-fetch-timezone) (`third-party-advisory`)
 
 ## Affected packages
 
-- `mediamtx` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+mediamtx+in%3Atitle))
-  - 1.21.1@master
-  - 1.21.1@release-26.11
-
-## Affected package maintainers
-
-@fpletz
+- `libical` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+libical+in%3Atitle))
+  - 3.0.20@master
+  - 3.0.20@release-26.11
 
 # Next steps
 
@@ -76,4 +71,4 @@ MediaMTX 1.6.0 before 1.22.0 contains an authentication bypass vulnerability in 
 - Backports are usually needed: [Backporting security fixes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#how-to-backport-pull-requests)
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/610576
+GitHub: https://github.com/NixOS/nixpkgs/issues/610577
