@@ -1,22 +1,41 @@
-From: "vpayno" <vpayno@users.noreply.github.com>
+From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] linuxPackages.qc71_laptop: install module through modules_install
-Date: Sat, 02 Jan 2027 02:52:17 +0000
-Message-ID: <588440.rc5120293114@nixpkgs.nixlore.dev>
-In-Reply-To: <588440.rc5120153415@nixpkgs.nixlore.dev>
-References: <588440@nixpkgs.nixlore.dev> <588440.rc5120153415@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libretro.ardens: init at 0.25.16
+Date: Sat, 02 Jan 2027 02:53:19 +0000
+Message-ID: <610159.c8297246624@nixpkgs.nixlore.dev>
+In-Reply-To: <610159@nixpkgs.nixlore.dev>
+References: <610159@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588440#discussion_r5120293114
-X-GitHub-Login: vpayno
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610159#issuecomment-8297246624
+X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/qc71_laptop/default.nix b/pkgs/os-specific/linux/qc71_laptop/default.nix
-> @@ -44,5 +51,6 @@ stdenv.mkDerivation rec {
->        lucasfa
->      ];
->      platforms = [ "x86_64-linux" ];
-> +    broken = kernel.kernelOlder "6.6";
+## `nixpkgs-review` result
 
-rebased and cherry-picked 1c6220efcd28c1d5fce1c1de6f9a7e2c48fda5c1
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 610159 --package libretro.ardens`
+Commit: `0edec3c31973d42f78feee3c33fb540d423c0990`
+
+---
+### `x86_64-linux`
+
+  ✅ 1 package built:
+
+- libretro.ardens
+
+---
+### `aarch64-linux`
+
+  ✅ 1 package built:
+
+- libretro.ardens
+
+---
+### `aarch64-darwin`
+
+  ✅ 1 package built:
+
+- libretro.ardens
