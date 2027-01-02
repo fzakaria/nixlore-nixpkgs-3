@@ -1,37 +1,42 @@
-From: "phanirithvij" <phanirithvij2000@gmail.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 079/100] python3Packages.cement: fix build
-Date: Sat, 02 Jan 2027 14:11:41 +0000
-Message-ID: <610635.patch.59d4ecf163fa@nixpkgs.nixlore.dev>
+Subject: [PATCH 080/100] go-judge: 1.14.2 -> 1.15.1
+Date: Sat, 02 Jan 2027 14:11:42 +0000
+Message-ID: <610635.patch.9cd18733c2d0@nixpkgs.nixlore.dev>
 In-Reply-To: <610635@nixpkgs.nixlore.dev>
 References: <610635@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610635/commits/59d4ecf163fa388139d003aa3cc0c9fb6883d575
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610635/commits/9cd18733c2d0e2ef79c0793e5343c7e413e723a2
 X-GitHub-Login: imcvampire
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: phanirithvij <phanirithvij2000@gmail.com>
 ---
- pkgs/development/python-modules/cement/default.nix | 7 +++++++
- 1 file changed, 7 insertions(+)
+ pkgs/by-name/go/go-judge/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/cement/default.nix b/pkgs/development/python-modules/cement/default.nix
-index 38059cf1cbcb..22db4b27b858 100644
---- a/pkgs/development/python-modules/cement/default.nix
-+++ b/pkgs/development/python-modules/cement/default.nix
-@@ -30,6 +30,13 @@ buildPythonPackage (finalAttrs: {
-     hash = "sha256-oSVZrplmcZbN5engQ54f5siLNWoR13qcKuhxNA62jDU=";
+diff --git a/pkgs/by-name/go/go-judge/package.nix b/pkgs/by-name/go/go-judge/package.nix
+index 631670ff5fd0..9ba904207aa1 100644
+--- a/pkgs/by-name/go/go-judge/package.nix
++++ b/pkgs/by-name/go/go-judge/package.nix
+@@ -6,16 +6,16 @@
+ 
+ buildGoModule (finalAttrs: {
+   pname = "go-judge";
+-  version = "1.14.2";
++  version = "1.15.1";
+ 
+   src = fetchFromGitHub {
+     owner = "criyle";
+     repo = "go-judge";
+     rev = "v${finalAttrs.version}";
+-    hash = "sha256-69qYe7nhSWI9x2hScjuW7Meu6jsDoPF9pqM3I9CQq9Y=";
++    hash = "sha256-Jr3dmn9Cjm2sT8Y4IjKSq2B4Lz5OXTtZkh4cV18TGJ8=";
    };
  
-+  # README is invalid in project.dynamic (must be lowercase) and readme is
-+  # already declared statically and pdm-backend 2.5.0+ rejects it during validation.
-+  postPatch = ''
-+    substituteInPlace pyproject.toml \
-+      --replace-fail 'dynamic = ["version", "README"]' 'dynamic = ["version"]'
-+  '';
-+
-   build-system = [ pdm-backend ];
+-  vendorHash = "sha256-/bJ6oEhsFWJmQublC+Bwy5267Rvhi6A/jW+2sTJTrFc=";
++  vendorHash = "sha256-WemtEEFF3xJ4GXvDsy7xdV523UeHM4xl300K5azJl/Q=";
  
-   optional-dependencies = {
+   tags = [
+     "nomsgpack"
