@@ -1,59 +1,82 @@
-From: "patka-123" <patka-123@users.noreply.github.com>
+From: "Patka" <patka@patka.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] php.buildComposerProject2: speed up builds
-Date: Sat, 02 Jan 2027 12:01:46 +0000
-Message-ID: <610522@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] php.buildComposerProject2: speed up builds
+Date: Sat, 02 Jan 2027 12:01:47 +0000
+Message-ID: <610522.patch.42ea9110d23d@nixpkgs.nixlore.dev>
+In-Reply-To: <610522@nixpkgs.nixlore.dev>
+References: <610522@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610522
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610522/commits/42ea9110d23d74570257b25e769034d6b4505f0c
 X-GitHub-Login: patka-123
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Makes `php.buildComposerProject2` builds faster (median 28% across the 59 affected packages, 602s -> 483s in total):
-
-- Don't search the whole output for ELF files to shrink their RPATH. `bin` is still processed, because binary wrappers need it. Packages can opt out with `dontPatchELF = false`. PHP projects very rarely  ship ELF files, the ones that do in nixpkgs have outputs that are the same.
-- Don't audit the vendor derivation for references to the build directory. The final package is still audited.
-- Run `composer install` offline in the install hook, as its network requests can't succeed in the sandbox.
-
-Everything builds on my (x86_64-linux) laptop, and the nixos tests all run succesfully (except some already broken on master). nixpkgs-review-gha is currently running.
-
-(These opportunities are found by Claude. The changes are mine, and so is this text.)
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [x] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/610522
-base-commit: f864bda02b1c17c04ccdc86891b62c5e63c3a082
+ pkgs/build-support/php/builders/v2/build-composer-project.nix | 2 ++
+ pkgs/build-support/php/builders/v2/build-composer-vendor.nix  | 2 ++
+ .../php/builders/v2/hooks/composer-install-hook.sh            | 4 +++-
+ 3 files changed, 7 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/build-support/php/builders/v2/build-composer-project.nix b/pkgs/build-support/php/builders/v2/build-composer-project.nix
+index 8654c0d7a4f7..6c6cbee5664f 100644
+--- a/pkgs/build-support/php/builders/v2/build-composer-project.nix
++++ b/pkgs/build-support/php/builders/v2/build-composer-project.nix
+@@ -24,6 +24,7 @@ let
+       doCheck ? true,
+       doInstallCheck ? true,
+       dontCheckForBrokenSymlinks ? true,
++      dontPatchELF ? true,
+       passthru ? { },
+       meta ? { },
+       ...
+@@ -35,6 +36,7 @@ let
+         doCheck
+         doInstallCheck
+         dontCheckForBrokenSymlinks
++        dontPatchELF
+         composerNoDev
+         composerNoPlugins
+         composerNoScripts
+diff --git a/pkgs/build-support/php/builders/v2/build-composer-vendor.nix b/pkgs/build-support/php/builders/v2/build-composer-vendor.nix
+index 41e2a37759a0..5af25d1fe03e 100644
+--- a/pkgs/build-support/php/builders/v2/build-composer-vendor.nix
++++ b/pkgs/build-support/php/builders/v2/build-composer-vendor.nix
+@@ -23,6 +23,7 @@ let
+       doCheck ? true,
+       doInstallCheck ? false,
+       dontCheckForBrokenSymlinks ? true,
++      noAuditTmpdir ? true,
+       ...
+     }@args:
+     assert args ? pname || throw "mkComposerVendor expects pname argument.";
+@@ -38,6 +39,7 @@ let
+         buildInputs
+         strictDeps
+         doCheck
++        noAuditTmpdir
+         ;
+ 
+       nativeBuildInputs = nativeBuildInputs ++ [
+diff --git a/pkgs/build-support/php/builders/v2/hooks/composer-install-hook.sh b/pkgs/build-support/php/builders/v2/hooks/composer-install-hook.sh
+index 7750cf51cba4..af023e67bea5 100644
+--- a/pkgs/build-support/php/builders/v2/hooks/composer-install-hook.sh
++++ b/pkgs/build-support/php/builders/v2/hooks/composer-install-hook.sh
+@@ -20,6 +20,8 @@ preBuildHooks+=(composerInstallBuildHook)
+ preCheckHooks+=(composerInstallCheckHook)
+ preInstallHooks+=(composerInstallInstallHook)
+ 
++fixupOutputHooks+=('if [[ -n "${dontPatchELF-}" ]] && declare -F patchELF > /dev/null; then patchELF "$prefix/bin"; fi')
++
+ # shellcheck source=/dev/null
+ source @phpScriptUtils@
+ 
+@@ -75,7 +77,7 @@ composerInstallBuildHook() {
+   # e.g., php-codesniffer doesn't need a composer.lock file.
+   if [[ -f "composer.lock" ]]; then
+     echo -e "\e[32mEnsuring Composer dependencies are locked to 'composer.lock'...\e[0m"
+-    composer \
++    COMPOSER_DISABLE_NETWORK=1 composer \
+       --no-cache \
+       --no-interaction \
+       --no-progress \
