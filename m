@@ -1,54 +1,55 @@
-From: "nolight132" <nolight132@users.noreply.github.com>
+From: "nolight132" <contact@nolight.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] sonora: 0.55.2 -> 1.0.0
-Date: Sat, 02 Jan 2027 00:39:24 +0000
-Message-ID: <610376@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] sonora: 0.55.2 -> 1.0.0
+Date: Sat, 02 Jan 2027 00:39:25 +0000
+Message-ID: <610376.patch.d2f311ce0b85@nixpkgs.nixlore.dev>
+In-Reply-To: <610376@nixpkgs.nixlore.dev>
+References: <610376@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610376
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610376/commits/d2f311ce0b85b6c670150107e8b1df8096f6ac43
 X-GitHub-Login: nolight132
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The post patch is no longer needed due to an upstream GPUI change.
-
-Changelog: https://github.com/sonorahq/sonora/releases/tag/v1.0.0
-Diff: https://github.com/sonorahq/sonora/compare/v0.55.2...v1.0.0
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/610376
-base-commit: 9f158b69113e3f528fa13556b38e8d5344503271
+ pkgs/by-name/so/sonora/package.nix | 13 +++----------
+ 1 file changed, 3 insertions(+), 10 deletions(-)
+
+diff --git a/pkgs/by-name/so/sonora/package.nix b/pkgs/by-name/so/sonora/package.nix
+index 24be56e1596c..3fd6263fca43 100644
+--- a/pkgs/by-name/so/sonora/package.nix
++++ b/pkgs/by-name/so/sonora/package.nix
+@@ -74,15 +74,15 @@ rustPlatform.buildRustPackage (finalAttrs: {
+   __darwinAllowLocalNetworking = true;
+ 
+   pname = "sonora";
+-  version = "0.55.2";
++  version = "1.0.0";
+   src = fetchFromGitHub {
+     owner = "sonorahq";
+     repo = "sonora";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-Vq/ucKQ811aIyoa8uhPp8RaTVUhaP6OxsO09jtiX1Sw=";
++    hash = "sha256-gesJb5IK5xPmuklVBapMae1YHgBGdqIYzeCR04HXBhA=";
+   };
+ 
+-  cargoHash = "sha256-sDetFowzT3McNvz7dbumm2PSeDdMOwawZ7rMSPgDsDY=";
++  cargoHash = "sha256-+DHCCJKOZH2svP/uhZt3OkxalxGdP9EYh6+GL4qkquU=";
+ 
+   env = lib.optionalAttrs stdenv.hostPlatform.isLinux {
+     SONORA_SOLOIST_LAUNCHER = soloistLauncher;
+@@ -140,13 +140,6 @@ rustPlatform.buildRustPackage (finalAttrs: {
+   # Required on darwin because we don't have access to the proprietary Metal shader compiler.
+   buildFeatures = lib.optionals stdenv.hostPlatform.isDarwin [ "runtime-shaders" ];
+ 
+-  postPatch =
+-    # gpui_platform_apple's build script looks for gpui at ../gpui, but the vendored directory has the version in its name.
+-    lib.optionalString stdenv.hostPlatform.isDarwin ''
+-      substituteInPlace $cargoDepsCopy/*/gpui_platform_apple-*/build.rs \
+-        --replace-fail '"../gpui"' 'concat!("../gpui-", env!("CARGO_PKG_VERSION"))'
+-    '';
+-
+   postInstall =
+     let
+       licenseDir =
