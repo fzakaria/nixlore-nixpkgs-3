@@ -1,37 +1,54 @@
-From: "jon" <jon.garmilla.dev@gmail.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gnome-text-editor: 51.0 -> 51.1
-Date: Sat, 02 Jan 2027 07:43:50 +0000
-Message-ID: <610474.patch.54079115477a@nixpkgs.nixlore.dev>
-In-Reply-To: <610474@nixpkgs.nixlore.dev>
-References: <610474@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] dolibarr: 24.0.4 -> 24.0.5
+Date: Sat, 02 Jan 2027 06:59:44 +0000
+Message-ID: <610459@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610474/commits/54079115477a071f8a79c7924536d78c94b52803
-X-GitHub-Login: jon-garmilla-dev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610459
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20270102065944.NuFRqHoDjtTdaL8E_pANqI-lkBWAWxUTA0Dki012Sv8@z>
 
-Changelog: https://gitlab.gnome.org/GNOME/gnome-text-editor/-/blob/51.1/NEWS?ref_type=tags
+
+Diff: https://github.com/Dolibarr/dolibarr/compare/24.0.4...lne_audit_init_20260601
+Changelog: https://github.com/Dolibarr/dolibarr/releases/tag/lne_audit_init_20260601
+
+## Things done
+
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [x] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
 ---
- pkgs/by-name/gn/gnome-text-editor/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/gn/gnome-text-editor/package.nix b/pkgs/by-name/gn/gnome-text-editor/package.nix
-index 13e67aca39aa..bf80c74591d2 100644
---- a/pkgs/by-name/gn/gnome-text-editor/package.nix
-+++ b/pkgs/by-name/gn/gnome-text-editor/package.nix
-@@ -23,11 +23,11 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "gnome-text-editor";
--  version = "51.0";
-+  version = "51.1";
- 
-   src = fetchurl {
-     url = "mirror://gnome/sources/gnome-text-editor/${lib.versions.major finalAttrs.version}/gnome-text-editor-${finalAttrs.version}.tar.xz";
--    hash = "sha256-K3bm2hUGNGxUs2uho67tzSj0y31qh5PSF/IJRWyS3Uw=";
-+    hash = "sha256-Fs6RHEU/nrfYgWR9FG9K7g00/nmWTTbEGYmblk+zN/Y=";
-   };
- 
-   nativeBuildInputs = [
+GitHub: https://github.com/NixOS/nixpkgs/pull/610459
+base-commit: 4c2e5ea75f39a1b217c8983aef6ac5e3a45b9b29
