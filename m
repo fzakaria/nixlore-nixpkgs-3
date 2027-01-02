@@ -1,31 +1,30 @@
-From: "weriomat" <weriomat@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] prometheus-graphite-exporter: modernize
-Date: Sat, 02 Jan 2027 00:29:25 +0000
-Message-ID: <610365.c8294700176@nixpkgs.nixlore.dev>
-In-Reply-To: <610365@nixpkgs.nixlore.dev>
-References: <610365@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pvz-portable-unwrapped: 0.3.2 -> 0.3.3
+Date: Sat, 02 Jan 2027 00:30:04 +0000
+Message-ID: <610363.c8294711530@nixpkgs.nixlore.dev>
+In-Reply-To: <610363@nixpkgs.nixlore.dev>
+References: <610363@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610365#issuecomment-8294700176
-X-GitHub-Login: weriomat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610363#issuecomment-8294711530
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+@UlyssesZh wants to merge this PR.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
+  - :white_check_mark: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: UlyssesZh is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
+- :white_check_mark: UlyssesZh is a maintainer of all touched packages on the master branch.
 
-Command: `nixpkgs-review pr 610365 --tests`
-Commit: `a38852ed76da3832f8dfb1d64dbd520bb22dfa93`
-
----
-### `aarch64-linux`
-
-  ✅ 1 test built:
-
-- prometheus-graphite-exporter.tests.graphite
-
-  ✅ 1 package built:
-
-- prometheus-graphite-exporter
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
