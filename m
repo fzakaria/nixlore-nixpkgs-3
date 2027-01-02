@@ -1,18 +1,24 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rustpbx: init at 0.5.2
-Date: Sat, 02 Jan 2027 15:33:00 +0000
-Message-ID: <599123.c8310269257@nixpkgs.nixlore.dev>
-In-Reply-To: <599123@nixpkgs.nixlore.dev>
-References: <599123@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.11] wireshark: 4.6.10 -> 4.6.11
+Date: Sat, 02 Jan 2027 15:33:28 +0000
+Message-ID: <610658@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599123#issuecomment-8310269257
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610658
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Do we need to commit the lockfile?
-Can you look for the syntax of how to define the cargohash?
-Commuting 7k+ lines to nixpkgs is a big downside of this.
-Otherwise the rest looks good, happy to merge after we reduce the diff
+Bot-based backport to `release-26.11`, triggered by a label in #610639.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/610658
+base-commit: f9c5cbb8f0b6561dd7785d0eb51147e4b0795df0
