@@ -1,52 +1,88 @@
-From: "tetragongd" <tetragongd@users.noreply.github.com>
+From: "Tetragon4" <sawrduan@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] linelf: init at 1.0.0
-Date: Sat, 02 Jan 2027 06:56:17 +0000
-Message-ID: <610457@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] Create package.nix
+Date: Sat, 02 Jan 2027 06:56:18 +0000
+Message-ID: <610457.patch.443bae397f16@nixpkgs.nixlore.dev>
+In-Reply-To: <610457@nixpkgs.nixlore.dev>
+References: <610457@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610457
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610457/commits/443bae397f169c43b17eccedddd99b4fb12356a6
 X-GitHub-Login: tetragongd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-So I was thinking "Why not improve old LinTet into a new editor?"
-So I did. Here it is.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/610457
-base-commit: 4c2e5ea75f39a1b217c8983aef6ac5e3a45b9b29
+ pkgs/by-name/li/linelf/package.nix | 63 ++++++++++++++++++++++++++++++
+ 1 file changed, 63 insertions(+)
+ create mode 100644 pkgs/by-name/li/linelf/package.nix
+
+diff --git a/pkgs/by-name/li/linelf/package.nix b/pkgs/by-name/li/linelf/package.nix
+new file mode 100644
+index 000000000000..c4f4564e0006
+--- /dev/null
++++ b/pkgs/by-name/li/linelf/package.nix
+@@ -0,0 +1,63 @@
++{
++  lib,
++  stdenvNoCC,
++  fetchFromGitea,
++  python3,
++  makeDesktopItem,
++  copyDesktopItems,
++}:
++
++stdenvNoCC.mkDerivation (finalAttrs: {
++  pname = "linelf";
++  version = "1.0.0";
++
++  src = fetchFromGitea {
++    domain = "codeberg.org";
++    owner = "Tetragon4";
++    repo = "linelf";
++    rev = "v${finalAttrs.version}";
++    hash = "sha256-3wLBUigkdRK6I+6QczgwAELYiRoPi5BGYRiby7N3epM=";
++  };
++
++  nativeBuildInputs = [
++    copyDesktopItems
++  ];
++
++  buildInputs = [
++    python3
++  ];
++
++  dontBuild = true;
++
++  installPhase = ''
++    runHook preInstall
++
++    install -Dm755 linelf $out/bin/linelf
++
++    runHook postInstall
++  '';
++
++  desktopItems = [
++    (makeDesktopItem {
++      name = "linelf";
++      exec = "linelf %F";
++      icon = "linelf";
++      desktopName = "LinELF";
++      comment = "Selection-first modal text editor (LinELF Is Not ELF)";
++      categories = [
++        "Utility"
++        "TextEditor"
++      ];
++      terminal = true;
++    })
++  ];
++
++  meta = {
++    description = "Selection-first modal text editor (LinELF Is Not ELF)";
++    homepage = "https://codeberg.org/Tetragon4/linelf/src/branch/main";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ tetragon4d ];
++    mainProgram = "linelf";
++    platforms = lib.platforms.unix;
++  };
++})
