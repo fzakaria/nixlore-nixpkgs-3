@@ -1,53 +1,19 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "r-vdp" <r-vdp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] markdownlint-cli2: 0.24.2 -> 0.25.0
-Date: Sat, 02 Jan 2027 10:20:35 +0000
-Message-ID: <606967.c8304629132@nixpkgs.nixlore.dev>
-In-Reply-To: <606967@nixpkgs.nixlore.dev>
-References: <606967@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] inTreeCargoUpdater: init, use for Rust packages with in-tree source
+Date: Sat, 02 Jan 2027 10:20:57 +0000
+Message-ID: <607971.c8304635313@nixpkgs.nixlore.dev>
+In-Reply-To: <607971@nixpkgs.nixlore.dev>
+References: <607971@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606967#issuecomment-8304629132
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607971#issuecomment-8304635313
+X-GitHub-Login: r-vdp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> Not quite a fan of how `nix-update` does the version stuff and wow I hate Bash but lgtm in principle.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Yeah I agree. I could rewrite this in python instead and it would probably be a lot easier to read. 
 
-Command: `nixpkgs-review pr 606967 --tests`
-Commit: `8110b5940cf6ec338ba3d2e60445936dd9f3bebf`
-
----
-### `x86_64-linux`
-
-  ✅ 1 test built:
-
-- markdownlint-cli2.tests.smoke
-
-  ✅ 1 package built:
-
-- markdownlint-cli2
-
----
-### `aarch64-linux`
-
-  ✅ 1 test built:
-
-- markdownlint-cli2.tests.smoke
-
-  ✅ 1 package built:
-
-- markdownlint-cli2
-
----
-### `aarch64-darwin`
-
-  ✅ 1 test built:
-
-- markdownlint-cli2.tests.smoke
-
-  ✅ 1 package built:
-
-- markdownlint-cli2
+I just picked bash as a kind of "nixpkgs default", and didn't really think about it much.
