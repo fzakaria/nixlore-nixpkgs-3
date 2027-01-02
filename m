@@ -1,53 +1,29 @@
-From: "iv-nn" <iv-nn@users.noreply.github.com>
+From: "ivann" <ivann@0xf.re>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] bookorbit: add known vulnerability CVE-2026-160865
-Date: Sat, 02 Jan 2027 14:35:51 +0000
-Message-ID: <610642@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] bookorbit: add known vulnerability CVE-2026-160865
+Date: Sat, 02 Jan 2027 14:35:52 +0000
+Message-ID: <610642.patch.4e00b2fd7df8@nixpkgs.nixlore.dev>
+In-Reply-To: <610642@nixpkgs.nixlore.dev>
+References: <610642@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610642
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610642/commits/4e00b2fd7df8fdb8e87813a2cc6e893b891d5499
 X-GitHub-Login: iv-nn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Add [CVE-2026-160865](https://tracker.security.nixos.org/suggestions/by-id/102253) to the known vulnerabilities.
-
-3.14 is merged, I'm making a backport PR.
-
-## Things done
-
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/610642
-base-commit: fea26e3a9646773560cc83592e4ba5f75f98bcab
+ pkgs/by-name/bo/bookorbit/package.nix | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/pkgs/by-name/bo/bookorbit/package.nix b/pkgs/by-name/bo/bookorbit/package.nix
+index da961b31c1a9..e22a6f94c02a 100644
+--- a/pkgs/by-name/bo/bookorbit/package.nix
++++ b/pkgs/by-name/bo/bookorbit/package.nix
+@@ -142,5 +142,6 @@ stdenv.mkDerivation (finalAttrs: {
+     maintainers = with lib.maintainers; [ iv-nn ];
+     mainProgram = "bookorbit";
+     platforms = lib.platforms.all;
++    knownVulnerabilities = [ "CVE-2026-160865" ];
+   };
+ })
