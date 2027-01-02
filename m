@@ -1,38 +1,42 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/5] librime: 1.19.0 -> 1.19.2
-Date: Sat, 02 Jan 2027 12:20:07 +0000
-Message-ID: <610525.patch.8555811d066d@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/5] gitoxide: 0.62.0 -> 0.63.0
+Date: Sat, 02 Jan 2027 12:20:08 +0000
+Message-ID: <610525.patch.03a19f784458@nixpkgs.nixlore.dev>
 In-Reply-To: <610525@nixpkgs.nixlore.dev>
 References: <610525@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610525/commits/8555811d066d85ea97b7ab7ae1981156b7df0b52
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610525/commits/03a19f784458585fad1486104ac2a33f5629f179
 X-GitHub-Login: phntxx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/li/librime/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/gi/gitoxide/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/li/librime/package.nix b/pkgs/by-name/li/librime/package.nix
-index 522d731fd642..8b87e94bd22e 100644
---- a/pkgs/by-name/li/librime/package.nix
-+++ b/pkgs/by-name/li/librime/package.nix
-@@ -30,13 +30,13 @@ let
+diff --git a/pkgs/by-name/gi/gitoxide/package.nix b/pkgs/by-name/gi/gitoxide/package.nix
+index 102afce23e74..263bb924a50f 100644
+--- a/pkgs/by-name/gi/gitoxide/package.nix
++++ b/pkgs/by-name/gi/gitoxide/package.nix
+@@ -19,16 +19,16 @@ let
  in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "librime";
--  version = "1.19.0";
-+  version = "1.19.2";
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "gitoxide";
+-  version = "0.62.0";
++  version = "0.63.0";
  
    src = fetchFromGitHub {
-     owner = "rime";
-     repo = "librime";
-     rev = finalAttrs.version;
--    hash = "sha256-eAnllEihZVmikpXMb3R9UEKEiRCV/XWCxwKxeJAOrJs=";
-+    hash = "sha256-tSm9XdUvyNSs9Dv9ACOs8y8rYeJn/RZr6A+3JRgzCXs=";
-     fetchSubmodules = true;
+     owner = "GitoxideLabs";
+     repo = "gitoxide";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-5r3hDf/MEN3DCmIRpudi7N6SluJ7CRZhuT9luqeMnQI=";
++    hash = "sha256-B7mt4got6xa34BbtBSZFZU3RxKBChT71ThsynsUdyko=";
    };
  
+-  cargoHash = "sha256-RGpIsz7/1/VQ6Octf09pvEmryVRu8VMDsKAcaNiWebI=";
++  cargoHash = "sha256-mQRztWBci2aI74pnAQF7hD+xb5WmdEndKx47jRnPFcc=";
+ 
+   nativeBuildInputs = [
+     cmake
