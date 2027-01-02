@@ -11,5 +11,6 @@ X-GitHub-Login: faukah
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20270102155215.I36ShwilxdjnY47jS40ZR0oggrDyVzshxu4PfiWZTiI@z>
 
-Upstream does not seem to distribute a lockfile.
+Upstream does not seem to distribute a lockfile, no way around this I'm afraid.
