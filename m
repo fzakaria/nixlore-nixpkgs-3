@@ -1,17 +1,18 @@
-From: "SophiaH67" <SophiaH67@users.noreply.github.com>
+From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: parsec-bin Failing due to constant 429s
-Date: Sat, 02 Jan 2027 05:13:23 +0000
-Message-ID: <609618.c8299560956@nixpkgs.nixlore.dev>
-In-Reply-To: <609618@nixpkgs.nixlore.dev>
-References: <609618@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libcanberra: disable parallel installing
+Date: Sat, 02 Jan 2027 05:03:50 +0000
+Message-ID: <610438.r6588196989@nixpkgs.nixlore.dev>
+In-Reply-To: <610438@nixpkgs.nixlore.dev>
+References: <610438@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/609618#issuecomment-8299560956
-X-GitHub-Login: SophiaH67
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610438#pullrequestreview-6588196989
+X-GitHub-Login: nixpkgs-branch-check
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20270102050350.A30K_eJoDJZD2PV_RnC-K8me7-cZiW-JGE8fRw9mKVU@z>
 
-Having this referenced via webarchive seems very abusive of their service. Good on them for 429'ing nix fetchurl.
-
-If we [look at archlinux](https://aur.archlinux.org/cgit/aur.git/tree/PKGBUILD?h=parsec-bin), their PKGBUILD seems to fetch it and just have it error when there's a hash mismatch. Of course this comes with its own issues, but in my eyes is better than abusing a free internet service :/
+The PR's base branch is set to `master`, but this PR causes 5058 rebuilds.
+It is therefore considered a mass rebuild.
+Please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging`).
