@@ -1,38 +1,53 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: =?utf-8?q?=C4=B0lkecan_Bozdo=C4=9Fan?= <ilkecan@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 016/100] python3Packages.alibabacloud-sas20181203: 12.4.0 -> 12.4.1
-Date: Sat, 02 Jan 2027 05:24:13 +0000
-Message-ID: <610441.patch.5aa2d5b3b942@nixpkgs.nixlore.dev>
+Subject: [PATCH 017/100] nixos/mattermost: only empty the temporary directory at boot
+Date: Sat, 02 Jan 2027 05:24:14 +0000
+Message-ID: <610441.patch.0fb511b34312@nixpkgs.nixlore.dev>
 In-Reply-To: <610441@nixpkgs.nixlore.dev>
 References: <610441@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610441/commits/5aa2d5b3b9421acf5e2b752618df7f164990699a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610441/commits/0fb511b343125eaad533ba7cfcc615ff870bcca7
 X-GitHub-Login: R1n4eu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Mattermost stores uploads and unpacks plugins in this directory. A
+switch that applies tmpfiles rules deleted these files while Mattermost
+was using them, which made uploads and plugin installations fail.
 ---
- .../python-modules/alibabacloud-sas20181203/default.nix       | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ nixos/modules/services/web-apps/mattermost.nix | 3 ++-
+ nixos/tests/mattermost/default.nix             | 5 +++++
+ 2 files changed, 7 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/python-modules/alibabacloud-sas20181203/default.nix b/pkgs/development/python-modules/alibabacloud-sas20181203/default.nix
-index 943f5fff2375..f44954c0911d 100644
---- a/pkgs/development/python-modules/alibabacloud-sas20181203/default.nix
-+++ b/pkgs/development/python-modules/alibabacloud-sas20181203/default.nix
-@@ -10,13 +10,13 @@
+diff --git a/nixos/modules/services/web-apps/mattermost.nix b/nixos/modules/services/web-apps/mattermost.nix
+index 26b6ebc171a9..6bdb6ef944c5 100644
+--- a/nixos/modules/services/web-apps/mattermost.nix
++++ b/nixos/modules/services/web-apps/mattermost.nix
+@@ -726,8 +726,9 @@ in
+         "d ${cfg.configDir} 0750 ${cfg.user} ${cfg.group} - -"
+         "d ${mutableDataDir} 0750 ${cfg.user} ${cfg.group} - -"
  
- buildPythonPackage (finalAttrs: {
-   pname = "alibabacloud-sas20181203";
--  version = "12.4.0";
-+  version = "12.4.1";
-   pyproject = true;
++        # Empty tempDir only at boot, since a running Mattermost may be using it.
++        "R!- ${tempDir} - - - - -"
+         # Make sure tempDir exists and is not a symlink.
+-        "R- ${tempDir} - - - - -"
+         "d= ${tempDir} 0750 ${cfg.user} ${cfg.group} - -"
  
-   src = fetchPypi {
-     pname = "alibabacloud_sas20181203";
-     inherit (finalAttrs) version;
--    hash = "sha256-XVFuGox5p6HXDrdQATRNfPj66q87idH6qCTqPeKCbxQ=";
-+    hash = "sha256-l2G/N2W+i3+8lxw89zRQ2T/nETYLHHXO/oi8IGQS63E=";
-   };
+         # Ensure that pluginUnpackDir is a directory.
+diff --git a/nixos/tests/mattermost/default.nix b/nixos/tests/mattermost/default.nix
+index bada462d9125..584651e7bb9b 100644
+--- a/nixos/tests/mattermost/default.nix
++++ b/nixos/tests/mattermost/default.nix
+@@ -385,6 +385,11 @@ in
+         # Get the initial config
+         expect_config(mutable, esr, '.AboutLink == "https://nixos.org" and .HelpLink == "https://search.nixos.org"')
  
-   build-system = [ setuptools ];
++        # Reapplying tmpfiles rules should not delete files that Mattermost is using
++        mutable.succeed("touch /var/lib/mattermost/data/tmp/in-use")
++        mutable.succeed("systemctl restart systemd-tmpfiles-resetup.service")
++        mutable.succeed("test -e /var/lib/mattermost/data/tmp/in-use")
++
+         # Edit the config and make a post
+         set_config(
+           mutable,
