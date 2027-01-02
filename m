@@ -1,20 +1,15 @@
-From: "fk29g" <fk29g@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dux-music: init at 0.2.0
-Date: Sat, 02 Jan 2027 13:35:51 +0000
-Message-ID: <610529.c8308050216@nixpkgs.nixlore.dev>
-In-Reply-To: <610529@nixpkgs.nixlore.dev>
-References: <610529@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.furo.passthru.web: enable strictDeps, enable structuredAttrs
+Date: Sat, 02 Jan 2027 13:36:10 +0000
+Message-ID: <609103.merged.1798896970@nixpkgs.nixlore.dev>
+In-Reply-To: <609103@nixpkgs.nixlore.dev>
+References: <609103@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610529#issuecomment-8308050216
-X-GitHub-Login: fk29g
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609103
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> One such example is https://github.com/NixOS/nixpkgs/pull/576721 I took.
-
-Yeah, you're very much right.
-
-I also found 41f38f924d and 30f363ac2d to support this. I guess the
-documentation could be updated to make this a little clearer.
+Merged into staging as 9d3902949d7f9612038e7c1cd2fe3af218554856.
