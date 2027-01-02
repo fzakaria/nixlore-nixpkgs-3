@@ -1,15 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] actual-server: 26.12.0 -> 27.1.0
-Date: Sat, 02 Jan 2027 04:02:43 +0000
-Message-ID: <610274.merged.1798862563@nixpkgs.nixlore.dev>
-In-Reply-To: <610274@nixpkgs.nixlore.dev>
-References: <610274@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] markdownlint-cli2: 0.24.2 -> 0.25.0
+Date: Sat, 02 Jan 2027 04:03:00 +0000
+Message-ID: <606967.merged.1798862580@nixpkgs.nixlore.dev>
+In-Reply-To: <606967@nixpkgs.nixlore.dev>
+References: <606967@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610274
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606967
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 20e5c945e3434a880080bfeb088fb726994f4bd4.
+Merged into master as 35e08b25e64793470899cce1846697d8783ef2cd.
