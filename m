@@ -1,29 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "symphorien" <symphorien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.11] fosrl-pangolin: fix hardcoded dataDir
-Date: Sat, 02 Jan 2027 15:56:24 +0000
-Message-ID: <610663.c8310713406@nixpkgs.nixlore.dev>
-In-Reply-To: <610663@nixpkgs.nixlore.dev>
-References: <610663@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rqlite: 10.9.1 -> 10.11.2
+Date: Sat, 02 Jan 2027 15:57:55 +0000
+Message-ID: <605347.merged.1798905475@nixpkgs.nixlore.dev>
+In-Reply-To: <605347@nixpkgs.nixlore.dev>
+References: <605347@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610663#issuecomment-8310713406
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605347
+X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@jackrosenberg wants to merge this PR.
-
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :x: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
-  - :white_check_mark: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
-  - :white_large_square: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-- :white_check_mark: jackrosenberg is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
-
-:x: Pull Request could not be merged (#305350)
+Merged into master as 722c7b2d8412f10822b6f9d133a8425b99de5b33.
