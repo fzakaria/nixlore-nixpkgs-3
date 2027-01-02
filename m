@@ -1,338 +1,216 @@
-From: =?utf-8?q?Bastian_Mei=C3=9Fner?= <bastian@phntxx.com>
+From: "Holiu618" <Holiu618@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] nixos/git-pages: init module
-Date: Sat, 02 Jan 2027 12:20:10 +0000
-Message-ID: <610525.patch.9896fa48eb44@nixpkgs.nixlore.dev>
-In-Reply-To: <610525@nixpkgs.nixlore.dev>
-References: <610525@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] maple-font: 7.9 -> 8.1
+Date: Sat, 02 Jan 2027 12:38:08 +0000
+Message-ID: <610205.c8306998772@nixpkgs.nixlore.dev>
+In-Reply-To: <610205@nixpkgs.nixlore.dev>
+References: <610205@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610525/commits/9896fa48eb44fca8d4a6d285e3f28f121578ce71
-X-GitHub-Login: phntxx
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610205#issuecomment-8306998772
+X-GitHub-Login: Holiu618
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This commit creates a new module for git-pages.
----
- maintainers/maintainer-list.nix               |   6 +
- .../manual/release-notes/rl-2705.section.md   |   2 +
- nixos/modules/module-list.nix                 |   1 +
- nixos/modules/services/misc/git-pages.nix     | 267 ++++++++++++++++++
- 4 files changed, 276 insertions(+)
- create mode 100644 nixos/modules/services/misc/git-pages.nix
+## `nixpkgs-review` result
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index fef975e32b2b..fda669debb35 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -23915,6 +23915,12 @@
-     githubId = 185956030;
-     name = "phluxjr";
-   };
-+  phntxx = {
-+    email = "hello@phntxx.com";
-+    github = "phntxx";
-+    githubId = 8216940;
-+    name = "phntxx";
-+  };
-   pho = {
-     email = "phofin@gmail.com";
-     github = "pho";
-diff --git a/nixos/doc/manual/release-notes/rl-2705.section.md b/nixos/doc/manual/release-notes/rl-2705.section.md
-index 14bb6a22e7be..56efc421e75c 100644
---- a/nixos/doc/manual/release-notes/rl-2705.section.md
-+++ b/nixos/doc/manual/release-notes/rl-2705.section.md
-@@ -32,6 +32,8 @@
- 
- - [openGym](https://github.com/DuarteSantos8/openGym), a self-hosted workout tracker with a web app for logging gym routines and workouts. Available as [services.opengym](#opt-services.opengym.enable).
- 
-+- [git-pages](https://git-pages.org), a static site server designed to be scalable and performant. Available as [services.git-pages](#opt-services.git-pages.enable)
-+
- ## Backward Incompatibilities {#sec-release-27.05-incompatibilities}
- 
- <!-- To avoid merge conflicts, consider adding your item at an arbitrary place in the list instead. -->
-diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
-index 984b82b90359..d65d6e3a47fd 100644
---- a/nixos/modules/module-list.nix
-+++ b/nixos/modules/module-list.nix
-@@ -931,6 +931,7 @@
-   ./services/misc/fstrim.nix
-   ./services/misc/gammu-smsd.nix
-   ./services/misc/geoipupdate.nix
-+  ./services/misc/git-pages.nix
-   ./services/misc/gitea.nix
-   ./services/misc/gitlab/container-registry.nix
-   ./services/misc/gitlab/default.nix
-diff --git a/nixos/modules/services/misc/git-pages.nix b/nixos/modules/services/misc/git-pages.nix
-new file mode 100644
-index 000000000000..b00e911b263c
---- /dev/null
-+++ b/nixos/modules/services/misc/git-pages.nix
-@@ -0,0 +1,267 @@
-+{
-+  config,
-+  lib,
-+  pkgs,
-+  ...
-+}:
-+let
-+  inherit (lib) literalExpression types;
-+
-+  cfg = config.services.git-pages;
-+in
-+{
-+  options = {
-+    services.git-pages = {
-+      enable = lib.mkEnableOption "git-pages static site server";
-+      package = lib.mkPackageOption pkgs "git-pages" { };
-+
-+      openFirewall = lib.mkOption {
-+        type = types.bool;
-+        default = false;
-+        example = true;
-+        description = ''
-+          Whether to open the firewall for git-pages ports (default TCP/3000, TCP/3001 and TCP/3002).
-+          Use `networking.firewall.allowedTCPPorts` instead if you changed the git-pages ports in your configuration.
-+        '';
-+      };
-+
-+      user = lib.mkOption {
-+        type = types.str;
-+        default = "git-pages";
-+        example = "git-pages";
-+        description = ''
-+          User account under which to run git-pages.
-+          The user will automatically be created if it doesn't yet exist.
-+        '';
-+      };
-+      group = lib.mkOption {
-+        type = types.str;
-+        default = cfg.user;
-+        defaultText = literalExpression "config.services.git-pages.user";
-+        example = "git-pages";
-+        description = ''
-+          Group under which to run git-pages. Only used when `services.git-pages.user` is set.
-+
-+          The group will automatically be created if it doesn't yet exist.
-+        '';
-+      };
-+
-+      dataDir = lib.mkOption {
-+        type = types.path;
-+        default = "/var/lib/git-pages";
-+        example = "/var/lib/git-pages";
-+        description = ''
-+          Data directory for git-pages.
-+        '';
-+      };
-+
-+      settings = lib.mkOption {
-+        type = with types; nullOr attrs;
-+        default = null;
-+        example = { };
-+        description = ''
-+          Settings for git-pages, that will then be converted into a config.toml.
-+          See https://git-pages.org/running-a-server/ for possible configuration options.
-+        '';
-+      };
-+
-+      environment = lib.mkOption {
-+        type = types.attrs;
-+        default = { };
-+        example = { };
-+        description = ''
-+          Settings for git-pages, which will be added as environment variables.
-+          See https://git-pages.org/running-a-server/ for possible configuration options.
-+        '';
-+      };
-+
-+      expiration = {
-+        enable = lib.mkEnableOption ''
-+          Enable support for expiring pages.
-+          See https://git-pages.org/running-a-server/#expiring-sites
-+        '';
-+        schedule = lib.mkOption {
-+          type = types.str;
-+          default = "hourly";
-+          example = "hourly";
-+          description = ''
-+            Expiration timer schedule. According to [the git-pages documentation](https://git-pages.org/running-a-server/#expiring-sites),
-+            this interval must be no more than 12 hours.
-+
-+            See [systemd.time](https://www.freedesktop.org/software/systemd/man/latest/systemd.time.html#Calendar%20Events)
-+            for possible options.
-+          '';
-+        };
-+      };
-+    };
-+  };
-+
-+  config = lib.mkIf cfg.enable {
-+
-+    users = {
-+      users.${cfg.user} = {
-+        inherit (cfg) home;
-+        isSystemUser = true;
-+        group = cfg.group;
-+      };
-+      groups.${cfg.group} = { };
-+    };
-+
-+    networking.firewall.allowedTCPPorts = lib.mkIf cfg.openFirewall [
-+      3000
-+      3001
-+      3002
-+    ];
-+
-+    environment.systemPackages = [ cfg.package ];
-+
-+    systemd = {
-+
-+      services =
-+        let
-+          config =
-+            if cfg.settings != null then (pkgs.formats.toml { }.generate "config.toml" cfg.settings) else null;
-+          configText = if config != null then "-config ${config}" else "";
-+
-+        in
-+        {
-+
-+          git-pages = {
-+            description = "git-pages";
-+            after = [ "network.target" ];
-+            wantedBy = [ "multi-user.target" ];
-+            path = [ cfg.package ];
-+            environment = cfg.environment;
-+
-+            serviceConfig = {
-+              ExecStart = "${lib.getExe cfg.package} ${configText}";
-+
-+              User = cfg.user;
-+              Group = cfg.group;
-+              WorkingDirectory = cfg.dataDir;
-+              ReadWritePaths = [ cfg.dataDir ];
-+
-+              # Hardening bits
-+              AmbientCapabilities = "";
-+              CapabilityBoundingSet = "";
-+              DevicePolicy = "closed";
-+              DynamicUser = true;
-+              LockPersonality = true;
-+              MemoryDenyWriteExecute = true;
-+              NoNewPrivileges = true;
-+              PrivateDevices = true;
-+              PrivateTmp = true;
-+              PrivateUsers = true;
-+              ProcSubset = "pid";
-+              ProtectClock = true;
-+              ProtectControlGroups = true;
-+              ProtectHome = true;
-+              ProtectHostname = true;
-+              ProtectKernelLogs = true;
-+              ProtectKernelModules = true;
-+              ProtectKernelTunables = true;
-+              ProtectProc = "invisible";
-+              RestrictAddressFamilies = [
-+                "AF_INET"
-+                "AF_INET6"
-+                "AF_NETLINK"
-+                "AF_UNIX"
-+              ];
-+              RestrictNamespaces = true;
-+              RestrictRealtime = true;
-+              RestrictSUIDSGID = true;
-+              SystemCallFilter = lib.concatStringsSep " " [
-+                "~" # Blocklist
-+                "@clock"
-+                "@cpu-emulation"
-+                "@debug"
-+                "@module"
-+                "@mount"
-+                "@obsolete"
-+                "@privileged"
-+                "@raw-io"
-+                "@reboot"
-+                "@resources"
-+                "@swap"
-+              ];
-+              UMask = "0077";
-+            };
-+          };
-+
-+          git-pages-expire-sites = lib.mkIf cfg.expiration.enable {
-+            description = "git-pages";
-+            after = [ "network.target" ];
-+            wantedBy = [ "multi-user.target" ];
-+            path = [ cfg.package ];
-+            environment = cfg.environment;
-+
-+            serviceConfig = {
-+              ExecStart = "${lib.getExe cfg.package} ${configText} -expire-sites";
-+
-+              Type = "oneshot";
-+              User = cfg.user;
-+              Group = cfg.group;
-+              WorkingDirectory = cfg.dataDir;
-+              ReadWritePaths = [ cfg.dataDir ];
-+
-+              # Hardening bits
-+              AmbientCapabilities = "";
-+              CapabilityBoundingSet = "";
-+              DevicePolicy = "closed";
-+              DynamicUser = true;
-+              LockPersonality = true;
-+              MemoryDenyWriteExecute = true;
-+              NoNewPrivileges = true;
-+              PrivateDevices = true;
-+              PrivateTmp = true;
-+              PrivateUsers = true;
-+              ProcSubset = "pid";
-+              ProtectClock = true;
-+              ProtectControlGroups = true;
-+              ProtectHome = true;
-+              ProtectHostname = true;
-+              ProtectKernelLogs = true;
-+              ProtectKernelModules = true;
-+              ProtectKernelTunables = true;
-+              ProtectProc = "invisible";
-+              RestrictAddressFamilies = [
-+                "AF_INET"
-+                "AF_INET6"
-+                "AF_NETLINK"
-+                "AF_UNIX"
-+              ];
-+              RestrictNamespaces = true;
-+              RestrictRealtime = true;
-+              RestrictSUIDSGID = true;
-+              SystemCallFilter = lib.concatStringsSep " " [
-+                "~" # Blocklist
-+                "@clock"
-+                "@cpu-emulation"
-+                "@debug"
-+                "@module"
-+                "@mount"
-+                "@obsolete"
-+                "@privileged"
-+                "@raw-io"
-+                "@reboot"
-+                "@resources"
-+                "@swap"
-+              ];
-+              UMask = "0077";
-+            };
-+          };
-+        };
-+
-+      timers.git-pages-expire-sites = lib.mkIf cfg.expiration.enable {
-+        timerConfig = {
-+          OnCalendar = cfg.expiration.schedule;
-+          Persistent = cfg.persistent;
-+        };
-+      };
-+    };
-+  };
-+
-+  meta.maintainers = with lib.maintainers; [
-+    phntxx
-+  ];
-+}
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 610205`
+Commit: `40c7dae5b0dd0e7ca0c26a1496fdb90a8d03cbaa`
+
+---
+### `aarch64-linux`
+
+  ⏩ 11 packages present in ofBorg's evaluation, but not found in the checkout:
+
+- maple-mono.CN
+- maple-mono.CN-unhinted
+- maple-mono.NL-CN
+- maple-mono.NL-CN-unhinted
+- maple-mono.NL-Variable
+- maple-mono.Normal-CN
+- maple-mono.Normal-CN-unhinted
+- maple-mono.Normal-Variable
+- maple-mono.NormalNL-CN
+- maple-mono.NormalNL-CN-unhinted
+- maple-mono.NormalNL-Variable
+
+  ✅ 176 packages built:
+
+- maple-mono.NF
+- maple-mono.NF-JP-VF
+- maple-mono.NF-JP-unhinted
+- maple-mono.NF-KR
+- maple-mono.NF-KR-VF
+- maple-mono.NF-KR-unhinted
+- maple-mono.NF-TC
+- maple-mono.NF-TC-VF
+- maple-mono.NF-TC-unhinted
+- maple-mono.NF-VF
+- maple-mono.NF-unhinted
+- maple-mono.NFMono-unhinted
+- maple-mono.NFPropo-unhinted
+- maple-mono.NL-NF
+- maple-mono.NL-NF-CN
+- maple-mono.NL-NF-CN-VF
+- maple-mono.NL-NF-CN-unhinted
+- maple-mono.NL-NF-JP
+- maple-mono.NL-NF-JP-VF
+- maple-mono.NL-NF-JP-unhinted
+- maple-mono.NL-NF-KR
+- maple-mono.NL-NF-KR-VF
+- maple-mono.NL-NF-KR-unhinted
+- maple-mono.NF-JP
+- maple-mono.NL-NF-TC-VF
+- maple-mono.NL-NF-TC-unhinted
+- maple-mono.NL-NF-VF
+- maple-mono.NL-NF-unhinted
+- maple-mono.NL-NFMono-unhinted
+- maple-mono.NL-NFPropo-unhinted
+- maple-mono.NL-OTF
+- maple-mono.NL-TTF
+- maple-mono.NL-TTF-AutoHint
+- maple-mono.NL-VF
+- maple-mono.NL-Woff2
+- maple-mono.NLNR-NF
+- maple-mono.NLNR-NF-CN-unhinted
+- maple-mono.NLNR-NF-JP-unhinted
+- maple-mono.NLNR-NF-KR-unhinted
+- maple-mono.NLNR-NF-TC-unhinted
+- maple-mono.NLNR-NF-unhinted
+- maple-mono.NLNR-OTF
+- maple-mono.NLNR-TTF
+- maple-mono.NLNR-TTF-AutoHint
+- maple-mono.NF-CN-unhinted
+- maple-mono.NLNR-Woff2
+- maple-mono.NLSL-NF
+- maple-mono.NLSL-NF-CN-unhinted
+- maple-mono.NLSL-NF-JP-unhinted
+- maple-mono.NLSL-NF-KR-unhinted
+- maple-mono.NLSL-NF-TC-unhinted
+- maple-mono.NLSL-NF-unhinted
+- maple-mono.NLSL-OTF
+- maple-mono.NLSL-TTF
+- maple-mono.NLSL-TTF-AutoHint
+- maple-mono.NLSL-VF
+- maple-mono.NLSL-Woff2
+- maple-mono.NR-NF
+- maple-mono.NR-NF-CN-unhinted
+- maple-mono.NR-NF-JP-unhinted
+- maple-mono.NR-NF-KR-unhinted
+- maple-mono.NR-NF-TC-unhinted
+- maple-mono.NR-NF-unhinted
+- maple-mono.NR-OTF
+- maple-mono.NL-NF-TC
+- maple-mono.NR-TTF-AutoHint
+- maple-mono.NR-VF
+- maple-mono.NR-Woff2
+- maple-mono.Normal-NF
+- maple-mono.NR-TTF
+- maple-mono.Normal-NF-CN-VF
+- maple-mono.Normal-NF-CN-unhinted
+- maple-mono.NF-CN
+- maple-mono.Normal-NF-JP-VF
+- maple-mono.Normal-NF-JP-unhinted
+- maple-mono.Normal-NF-KR
+- maple-mono.Normal-NF-KR-VF
+- maple-mono.Normal-NF-KR-unhinted
+- maple-mono.Normal-NF-TC
+- maple-mono.Normal-NF-TC-VF
+- maple-mono.Normal-NF-TC-unhinted
+- maple-mono.NF-CN-VF
+- maple-mono.Normal-NF-unhinted
+- maple-mono.Normal-NFMono-unhinted
+- maple-mono.Normal-NFPropo-unhinted
+- maple-mono.Normal-OTF
+- maple-mono.Normal-TTF
+- maple-mono.Normal-TTF-AutoHint
+- maple-mono.Normal-VF
+- maple-mono.Normal-Woff2
+- maple-mono.NormalNL-NF
+- maple-mono.Normal-NF-CN
+- maple-mono.NormalNL-NF-CN
+- maple-mono.Normal-NF-VF
+- maple-mono.NormalNL-NF-JP
+- maple-mono.NLNR-VF
+- maple-mono.NormalNL-NF-JP-unhinted
+- maple-mono.NormalNL-NF-KR
+- maple-mono.NormalNL-NF-KR-VF
+- maple-mono.NormalNL-NF-KR-unhinted
+- maple-mono.NormalNL-NF-TC
+- maple-mono.NormalNL-NF-TC-VF
+- maple-mono.NormalNL-NF-TC-unhinted
+- maple-mono.Normal-NF-JP
+- maple-mono.NormalNL-NF-unhinted
+- maple-mono.NormalNL-NFMono-unhinted
+- maple-mono.NormalNL-NFPropo-unhinted
+- maple-mono.NormalNL-OTF
+- maple-mono.NormalNL-TTF
+- maple-mono.NormalNL-TTF-AutoHint
+- maple-mono.NormalNL-VF
+- maple-mono.NormalNL-Woff2
+- maple-mono.NormalNLNR-NF
+- maple-mono.NormalNLNR-NF-CN-unhinted
+- maple-mono.NormalNLNR-NF-JP-unhinted
+- maple-mono.NormalNLNR-NF-KR-unhinted
+- maple-mono.NormalNLNR-NF-TC-unhinted
+- maple-mono.NormalNLNR-NF-unhinted
+- maple-mono.NormalNL-NF-VF
+- maple-mono.NormalNLNR-OTF
+- maple-mono.NormalNLNR-TTF-AutoHint
+- maple-mono.NormalNLNR-VF
+- maple-mono.NormalNLNR-Woff2
+- maple-mono.NormalNLSL-NF
+- maple-mono.NormalNLSL-NF-CN-unhinted
+- maple-mono.NormalNLSL-NF-JP-unhinted
+- maple-mono.NormalNLSL-NF-KR-unhinted
+- maple-mono.NormalNLSL-NF-TC-unhinted
+- maple-mono.NormalNLSL-NF-unhinted
+- maple-mono.NormalNLSL-OTF
+- maple-mono.NormalNLSL-TTF
+- maple-mono.NormalNLSL-TTF-AutoHint
+- maple-mono.NormalNLSL-VF
+- maple-mono.NormalNLSL-Woff2
+- maple-mono.NormalNR-NF
+- maple-mono.NormalNR-NF-CN-unhinted
+- maple-mono.NormalNR-NF-JP-unhinted
+- maple-mono.NormalNR-NF-KR-unhinted
+- maple-mono.NormalNL-NF-CN-VF
+- maple-mono.NormalNR-NF-unhinted
+- maple-mono.NormalNR-OTF
+- maple-mono.NormalNR-TTF
+- maple-mono.NormalNR-TTF-AutoHint
+- maple-mono.NormalNR-VF
+- maple-mono.NormalNR-Woff2
+- maple-mono.NormalSL-NF
+- maple-mono.NormalSL-NF-CN-unhinted
+- maple-mono.NormalSL-NF-JP-unhinted
+- maple-mono.NormalSL-NF-KR-unhinted
+- maple-mono.NormalSL-NF-TC-unhinted
+- maple-mono.NormalSL-NF-unhinted
+- maple-mono.NormalSL-OTF
+- maple-mono.NormalNR-NF-TC-unhinted
+- maple-mono.NormalSL-TTF-AutoHint
+- maple-mono.NormalNLNR-TTF
+- maple-mono.NormalSL-Woff2
+- maple-mono.SL-NF
+- maple-mono.SL-NF-CN-unhinted
+- maple-mono.SL-NF-JP-unhinted
+- maple-mono.SL-NF-KR-unhinted
+- maple-mono.SL-NF-TC-unhinted
+- maple-mono.SL-NF-unhinted
+- maple-mono.SL-OTF
+- maple-mono.SL-TTF
+- maple-mono.SL-TTF-AutoHint
+- maple-mono.SL-VF
+- maple-mono.SL-Woff2
+- maple-mono.NormalSL-TTF
+- maple-mono.NormalNL-NF-JP-VF
+- maple-mono.truetype-autohint
+- maple-mono.variable
+- maple-mono.woff2
+- maple-mono.NormalNL-NF-CN-unhinted
+- maple-mono.NormalSL-VF
+- maple-mono.truetype
+- maple-mono.opentype
