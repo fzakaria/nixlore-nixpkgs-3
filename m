@@ -1,46 +1,15 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 7/7] python3Packages.selfies: make dataset test skips platform-independent
-Date: Sat, 24 Oct 2026 10:51:40 +0000
-Message-ID: <578277.patch.76fafa976574@nixpkgs.nixlore.dev>
-In-Reply-To: <578277@nixpkgs.nixlore.dev>
-References: <578277@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pdb2pqr: migrate wrapper to by-name
+Date: Sat, 02 Jan 2027 10:34:08 +0000
+Message-ID: <603471.merged.1798886048@nixpkgs.nixlore.dev>
+In-Reply-To: <603471@nixpkgs.nixlore.dev>
+References: <603471@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578277/commits/76fafa976574558b8ab3a180dc0b413aceec15a6
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603471
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Assisted-by: OpenCode (Mistral 5 Flash)
----
- .../python-modules/selfies/default.nix            | 15 ++++++++++++---
- 1 file changed, 12 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/development/python-modules/selfies/default.nix b/pkgs/development/python-modules/selfies/default.nix
-index 2bcad56a7fcc..260555ac1481 100644
---- a/pkgs/development/python-modules/selfies/default.nix
-+++ b/pkgs/development/python-modules/selfies/default.nix
-@@ -28,10 +28,19 @@ buildPythonPackage (finalAttrs: {
-     rdkit
-   ];
- 
-+  postPatch =
-+    # Use dataset names as test IDs, as glob order differs between platforms
-+    ''
-+      substituteInPlace tests/test_on_datasets.py \
-+        --replace-fail \
-+          '@pytest.mark.parametrize("test_path", datasets)' \
-+          '@pytest.mark.parametrize("test_path", datasets, ids=lambda path: path.stem)'
-+    '';
-+
-   disabledTestPaths = [
--    # AssertionError: roundtrip of large macrocycles fails (since rdkit 2026.09)
--    "tests/test_on_datasets.py::test_roundtrip_translation[test_path4]"
--    "tests/test_on_datasets.py::test_roundtrip_translation[test_path8]"
-+    # AssertionError with RDKit 2026.09's new ring finder:
-+    # https://github.com/the-matter-lab/selfies/pull/139
-+    "tests/test_on_datasets.py::test_roundtrip_translation[hiv]"
-   ];
- 
-   pythonImportsCheck = [ "selfies" ];
+Merged into master as 4f623a61a72c658b1f077a59d942831c52c53ef0.
