@@ -1,10 +1,12 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] home-assistant-custom-components.waste_collection_schedule: 3.0.0 -> 3.0.1
-Date: Sat, 02 Jan 2027 02:49:25 +0000
-Message-ID: <610402@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] home-assistant-custom-components.waste_collection_schedule: 3.0.0 -> 3.0.1
+Date: Sat, 02 Jan 2027 02:49:26 +0000
+Message-ID: <610402.patch.423dcc65e0f0@nixpkgs.nixlore.dev>
+In-Reply-To: <610402@nixpkgs.nixlore.dev>
+References: <610402@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610402
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610402/commits/423dcc65e0f0cb86f1ac3dd8500f30edab457093
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,41 +15,35 @@ Content-Transfer-Encoding: 8bit
 Diff: https://github.com/mampfes/hacs_waste_collection_schedule/compare/v3.0.0...v3.0.1
 
 Changelog: https://github.com/mampfes/hacs_waste_collection_schedule/releases/tag/v3.0.1
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/610402
-base-commit: 8c59a3b4ffbac844840f757bb7ba96126542fd11
+ .../waste_collection_schedule/package.nix              | 10 ++--------
+ 1 file changed, 2 insertions(+), 8 deletions(-)
+
+diff --git a/pkgs/servers/home-assistant/custom-components/waste_collection_schedule/package.nix b/pkgs/servers/home-assistant/custom-components/waste_collection_schedule/package.nix
+index 52c140222762..1917cf7639a0 100644
+--- a/pkgs/servers/home-assistant/custom-components/waste_collection_schedule/package.nix
++++ b/pkgs/servers/home-assistant/custom-components/waste_collection_schedule/package.nix
+@@ -22,21 +22,15 @@
+ buildHomeAssistantComponent rec {
+   owner = "mampfes";
+   domain = "waste_collection_schedule";
+-  version = "3.0.0";
++  version = "3.0.1";
+ 
+   src = fetchFromGitHub {
+     inherit owner;
+     repo = "hacs_waste_collection_schedule";
+     tag = "v${version}";
+-    hash = "sha256-0y49UximepfXCCak29iLTbxH+mJ9OSQtO6yMyRALz9A=";
++    hash = "sha256-06UfJRos4/fZ98EfnXXhtFdd+fUX6YY16xIV6lB+AXo=";
+   };
+ 
+-  postPatch = ''
+-    # https://github.com/mampfes/hacs_waste_collection_schedule/pull/8898
+-    substituteInPlace custom_components/waste_collection_schedule/waste_collection_schedule/tls.py \
+-      --replace-fail 'encoding="ascii"' 'encoding="utf-8"'
+-  '';
+-
+   dependencies = [
+     babel
+     beautifulsoup4
