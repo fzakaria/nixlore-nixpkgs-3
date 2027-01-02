@@ -1,49 +1,72 @@
-From: "weriomat" <weriomat@users.noreply.github.com>
+From: "weriomat" <engel@weriomat.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] prometheus-snmp-exporter: modernize
-Date: Sat, 02 Jan 2027 00:25:01 +0000
-Message-ID: <610371@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] prometheus-snmp-exporter: modernize
+Date: Sat, 02 Jan 2027 00:25:02 +0000
+Message-ID: <610371.patch.943be61874bc@nixpkgs.nixlore.dev>
+In-Reply-To: <610371@nixpkgs.nixlore.dev>
+References: <610371@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610371
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610371/commits/943be61874bce77fd4c739aba59c6f78aa1bc853
 X-GitHub-Login: weriomat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/610371
-base-commit: e4fdc222777bdfa893ce6f7ea82f884c081dc746
+ .../pr/prometheus-snmp-exporter/package.nix   | 25 +++++++++++++------
+ 1 file changed, 18 insertions(+), 7 deletions(-)
+
+diff --git a/pkgs/by-name/pr/prometheus-snmp-exporter/package.nix b/pkgs/by-name/pr/prometheus-snmp-exporter/package.nix
+index 81e931913e1b..37f041cdf025 100644
+--- a/pkgs/by-name/pr/prometheus-snmp-exporter/package.nix
++++ b/pkgs/by-name/pr/prometheus-snmp-exporter/package.nix
+@@ -6,21 +6,32 @@
+   nixosTests,
+ }:
+ 
+-buildGoModule rec {
++buildGoModule (finalAttrs: {
+   pname = "snmp_exporter";
+   version = "0.31.0";
++  __structuredAttrs = true;
+ 
+   src = fetchFromGitHub {
+     owner = "prometheus";
+     repo = "snmp_exporter";
+-    rev = "v${version}";
+-    sha256 = "sha256-vpCBDfG5jzxuNUC6iwLiwnP72jLCVGAWFI9jVYbLNAM=";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-vpCBDfG5jzxuNUC6iwLiwnP72jLCVGAWFI9jVYbLNAM=";
+   };
+ 
+   vendorHash = "sha256-pt/m/I+cW/JDnfiShYExqcWIb+kBWpxF4c0jAnTVdkY=";
+ 
+   buildInputs = [ net-snmp ];
+ 
++  ldflags = [
++    "-s"
++    "-X github.com/prometheus/common/version.Branch=master"
++    "-X github.com/prometheus/common/version.BuildDate=unknown"
++    "-X github.com/prometheus/common/version.BuildUser=nix@nixpkgs"
++    "-X github.com/prometheus/common/version.Revision=${finalAttrs.src.rev}"
++    "-X github.com/prometheus/common/version.Version=${finalAttrs.version}"
++    "-X github.com/prometheus/snmp_exporter/config.Version=${finalAttrs.version}"
++  ];
++
+   doCheck = true;
+ 
+   passthru.tests = { inherit (nixosTests.prometheus-exporters) snmp; };
+@@ -28,9 +39,9 @@ buildGoModule rec {
+   meta = {
+     description = "SNMP Exporter for Prometheus";
+     homepage = "https://github.com/prometheus/snmp_exporter";
++    changelog = "https://github.com/prometheus/snmp_exporter/blob/${finalAttrs.src.rev}/CHANGELOG.md";
+     license = lib.licenses.asl20;
+-    maintainers = with lib.maintainers; [
+-      Frostman
+-    ];
++    maintainers = with lib.maintainers; [ Frostman ];
++    mainProgram = "snmp_exporter";
+   };
+-}
++})
