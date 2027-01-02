@@ -1,37 +1,16 @@
-From: "Evan Porter" <evanwporter@gmail.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] musl: add patch for CVE-2026-107891
-Date: Sat, 02 Jan 2027 00:04:17 +0000
-Message-ID: <610366.patch.f2415cd15389@nixpkgs.nixlore.dev>
-In-Reply-To: <610366@nixpkgs.nixlore.dev>
-References: <610366@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] musl: add patch for CVE-2026-107891 & OVE-20261229-0001
+Date: Sat, 02 Jan 2027 00:04:18 +0000
+Message-ID: <609704.c8294235373@nixpkgs.nixlore.dev>
+In-Reply-To: <609704@nixpkgs.nixlore.dev>
+References: <609704@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610366/commits/f2415cd15389d54e7bf61e0fd15328987f225ba8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609704#issuecomment-8294235373
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://www.openwall.com/lists/musl/2026/10/21/1
-
-(cherry picked from commit e203771513c2a685159f7b89fed85327290f783b)
----
- pkgs/by-name/mu/musl/package.nix | 5 +++++
- 1 file changed, 5 insertions(+)
-
-diff --git a/pkgs/by-name/mu/musl/package.nix b/pkgs/by-name/mu/musl/package.nix
-index 456156c8cce5..b6a43c61b5ee 100644
---- a/pkgs/by-name/mu/musl/package.nix
-+++ b/pkgs/by-name/mu/musl/package.nix
-@@ -99,6 +99,11 @@ stdenv.mkDerivation (finalAttrs: {
-       url = "https://www.openwall.com/lists/musl/2026/10/21/1/1";
-       hash = "sha256-DPAJCrQz6PntCK4DoMk6/1V8HT40cmD2KmGhAoH1Mzs=";
-     })
-+    (fetchurl {
-+      name = "CVE-2026-107891.patch";
-+      url = "https://www.openwall.com/lists/musl/2026/12/29/1/1";
-+      hash = "sha256-R+tlrRn7R5kbq9GFuIXOLH2qvvetnTx9R4nF3nFTl/0=";
-+    })
-   ];
- 
-   env = {
+Successfully created backport PR for `staging-nixos-26.11`:
+- #610366
