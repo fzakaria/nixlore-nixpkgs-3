@@ -1,15 +1,20 @@
-From: "pyle" <pyle@users.noreply.github.com>
+From: "pacien" <pacien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixos-container: build flake containers straight into their profile
-Date: Sat, 02 Jan 2027 02:12:08 +0000
-Message-ID: <591238.c8296507723@nixpkgs.nixlore.dev>
-In-Reply-To: <591238@nixpkgs.nixlore.dev>
-References: <591238@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wget: add upstream fix for CVE-2026-58472 patch regression
+Date: Sat, 02 Jan 2027 02:12:29 +0000
+Message-ID: <609947.c8296513865@nixpkgs.nixlore.dev>
+In-Reply-To: <609947@nixpkgs.nixlore.dev>
+References: <609947@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591238#issuecomment-8296507723
-X-GitHub-Login: pyle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609947#issuecomment-8296513865
+X-GitHub-Login: pacien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@roberth / @numinit is someone able to PTAL? Thanks :)
+Quoting @Hythera:
+> Should we also include https://gitlab.com/gnuwget/wget/-/merge_requests/59?
+
+Added in PR: https://github.com/NixOS/nixpkgs/pull/610397.
+
+Plus another one for another regression: https://github.com/NixOS/nixpkgs/pull/610396.
