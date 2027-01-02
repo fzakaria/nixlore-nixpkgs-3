@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] libcandberra: disable parallel installing
-Date: Sat, 02 Jan 2027 05:05:04 +0000
-Message-ID: <610438.closed.1798866304@nixpkgs.nixlore.dev>
+Date: Sat, 02 Jan 2027 05:05:05 +0000
+Message-ID: <610438.reopened.1798866305@nixpkgs.nixlore.dev>
 In-Reply-To: <610438@nixpkgs.nixlore.dev>
 References: <610438@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
