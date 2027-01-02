@@ -1,31 +1,17 @@
-From: "Letgamer" <alexstephan005@protonmail.com>
+From: "whispersofthedawn" <whispersofthedawn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] build-support/appimage: switch from curlWithGnuTls to curl
-Date: Sat, 02 Jan 2027 13:25:20 +0000
-Message-ID: <610558.patch.660e447445db@nixpkgs.nixlore.dev>
-In-Reply-To: <610558@nixpkgs.nixlore.dev>
-References: <610558@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/15] staging-nixos-26.05 merge for 2027-01-01
+Date: Sat, 02 Jan 2027 13:26:10 +0000
+Message-ID: <610301.c8307877769@nixpkgs.nixlore.dev>
+In-Reply-To: <610301@nixpkgs.nixlore.dev>
+References: <610301@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610558/commits/660e447445db0021272db01f3216932b22980fa2
-X-GitHub-Login: Letgamer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610301#issuecomment-8307877769
+X-GitHub-Login: whispersofthedawn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/build-support/appimage/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+yes. the 26.05 channels went EOL yesterday.
 
-diff --git a/pkgs/build-support/appimage/default.nix b/pkgs/build-support/appimage/default.nix
-index 2b6f06349414..e51df97c04b7 100644
---- a/pkgs/build-support/appimage/default.nix
-+++ b/pkgs/build-support/appimage/default.nix
-@@ -166,7 +166,7 @@ rec {
-         libsm
-         libice
-         freetype
--        curlWithGnuTls
-+        curl
-         nspr
-         nss
-         fontconfig
+normally this would've been merged next time kernel updates were shipped to 26.05, but given that that won't happen at all (no more kernel updates were released between the time the wrapper pr merge and 26.05 going EOL, and now there will be no more channel updates to 26.05), i went ahead and merged this, but you shouldn't expect that to reach the nixos channels.
