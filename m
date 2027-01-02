@@ -1,51 +1,34 @@
-From: "brokenpip3" <brokenpip3@users.noreply.github.com>
+From: "brokenpip3" <brokenpip3@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] tuir: fix metadata check failure due to different package name in fork
-Date: Sat, 02 Jan 2027 17:15:30 +0000
-Message-ID: <610685@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] tuir: fix metadata check failure due to different package name in fork
+Date: Sat, 02 Jan 2027 17:15:31 +0000
+Message-ID: <610685.patch.9783d1340203@nixpkgs.nixlore.dev>
+In-Reply-To: <610685@nixpkgs.nixlore.dev>
+References: <610685@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610685
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610685/commits/9783d1340203d2bb37cbdb888d8fcaee776625f5
 X-GitHub-Login: brokenpip3
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-ref: https://github.com/NixOS/nixpkgs/issues/608011
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/610685
-base-commit: cdda4f038332a15205161f57355c93cc0a516625
+ pkgs/by-name/tu/tuir/package.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
+
+diff --git a/pkgs/by-name/tu/tuir/package.nix b/pkgs/by-name/tu/tuir/package.nix
+index 28dfff6a2b4e..08a35491e694 100644
+--- a/pkgs/by-name/tu/tuir/package.nix
++++ b/pkgs/by-name/tu/tuir/package.nix
+@@ -49,6 +49,11 @@ buildPythonApplication (finalAttrs: {
+ 
+   pythonImportsCheck = [ "tuir" ];
+ 
++  # the original tuir package is not maintained anymore
++  # but the fork that we use have a different python package name
++  # "tuir-continued" instead of "tuir": https://pypi.python.org/pypi/tuir-continued/
++  dontCheckPythonMetadata = true;
++
+   meta = {
+     description = "Browse Reddit from your Terminal (fork of rtv)";
+     mainProgram = "tuir";
