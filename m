@@ -1,15 +1,19 @@
-From: "cu1ch3n" <cu1ch3n@users.noreply.github.com>
+From: "PerchunPak" <PerchunPak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] autosubst2: use justStaticExecutables
-Date: Sat, 02 Jan 2027 10:26:26 +0000
-Message-ID: <584024.c8304726468@nixpkgs.nixlore.dev>
-In-Reply-To: <584024@nixpkgs.nixlore.dev>
-References: <584024@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] t3code: 0.1.17 -> 0.1.18
+Date: Sat, 02 Jan 2027 10:27:23 +0000
+Message-ID: <607480.r6589515846@nixpkgs.nixlore.dev>
+In-Reply-To: <607480@nixpkgs.nixlore.dev>
+References: <607480@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584024#issuecomment-8304726468
-X-GitHub-Login: cu1ch3n
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607480#pullrequestreview-6589515846
+X-GitHub-Login: PerchunPak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Approved.
+
+I am daily-driving this for a week, works perfectly
+
+Reviewed-by: PerchunPak <PerchunPak@users.noreply.github.com>
