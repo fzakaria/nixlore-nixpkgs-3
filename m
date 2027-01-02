@@ -1,57 +1,27 @@
-From: "Maximilian Bosch" <maximilian@mbosch.me>
+From: "ETCaton" <ETCaton@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/youtrack: apply service hardening
-Date: Sat, 02 Jan 2027 13:20:11 +0000
-Message-ID: <610551.patch.18200d9dbe85@nixpkgs.nixlore.dev>
-In-Reply-To: <610551@nixpkgs.nixlore.dev>
-References: <610551@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ollama: Pass appropriate cmake flags into internal llama-cpp
+Date: Sat, 02 Jan 2027 13:22:06 +0000
+Message-ID: <606755.rc5122553191@nixpkgs.nixlore.dev>
+In-Reply-To: <606755.rc5122530527@nixpkgs.nixlore.dev>
+References: <606755@nixpkgs.nixlore.dev> <606755.rc5122530527@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610551/commits/18200d9dbe85cd9ed791a1bf28e409e408d5e5fc
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606755#discussion_r5122553191
+X-GitHub-Login: ETCaton
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/web-apps/youtrack.nix | 28 ++++++++++++++++++++
- 1 file changed, 28 insertions(+)
+> diff --git a/pkgs/by-name/ol/ollama/package.nix b/pkgs/by-name/ol/ollama/package.nix
+> @@ -274,11 +288,43 @@ goBuild (finalAttrs: {
+> [...]
+> +            (lib.cmakeBool "LLAMA_BUILD_IS_DEV" false)
+> +            (lib.cmakeBool "LLAMA_OPENSSL" true)
+> +            (lib.cmakeBool "LLAMA_TESTS_INSTALL" false)
+> +            (lib.cmakeFeature "FETCHCONTENT_SOURCE_DIR_LLAMA_CPP" "$TMPDIR/llama-cpp-src")
+> +            (lib.cmakeFeature "LLAMA_BUILD_NUMBER" (
+> +              lib.strings.removePrefix "b" finalAttrs.passthru.llamaCppVersion
+> +            ))
+> +            (lib.cmakeFeature "OLLAMA_MLX_BACKENDS" "")
 
-diff --git a/nixos/modules/services/web-apps/youtrack.nix b/nixos/modules/services/web-apps/youtrack.nix
-index ca5fa2a8867e..3481d25ebf1a 100644
---- a/nixos/modules/services/web-apps/youtrack.nix
-+++ b/nixos/modules/services/web-apps/youtrack.nix
-@@ -173,6 +173,34 @@ in
-             Group = "youtrack";
-             Restart = "on-failure";
-             ExecStart = "${package}/bin/youtrack run";
-+            PrivateDevices = true;
-+            RestrictAddressFamilies = [
-+              "AF_INET"
-+              "AF_INET6"
-+              "AF_UNIX"
-+            ];
-+            ProtectProc = "noaccess";
-+            ProtectSystem = "strict";
-+            ProtectHome = true;
-+            NoNewPrivileges = true;
-+            MemoryDenyWriteExecute = false; # jvm
-+            PrivateBPF = true;
-+            ProtectHostname = true;
-+            ProtectClock = true;
-+            ProtectKernelTunables = true;
-+            ProtectKernelModules = true;
-+            ProtectKernelLogs = true;
-+            ProtectControlGroups = true;
-+            RestrictNamespaces = true;
-+            LockPersonality = true;
-+            RestrictRealtime = true;
-+            RestrictSUIDSGID = true;
-+            PrivateMounts = true;
-+            RemoveIPC = true;
-+            SystemCallFilter = [ "@system-service" ];
-+            SystemCallArchitectures = "native";
-+            UMask = "0077";
-+            CapabilityBoundingSet = [ "" ];
-           }
-           (lib.mkIf (cfg.statePath == "/var/lib/youtrack") {
-             StateDirectory = "youtrack";
+Honestly no idea but reading https://docs.ollama.com/development#mlx-engine-optional my impression is that that seems sensible on the basis that it's on by default for Darwin anyway
