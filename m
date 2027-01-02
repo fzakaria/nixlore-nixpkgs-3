@@ -1,15 +1,15 @@
-From: "xanderio" <xanderio@users.noreply.github.com>
+From: "turion" <turion@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dnglab: 0.8.0 -> 0.9.0
-Date: Sat, 02 Jan 2027 16:03:08 +0000
-Message-ID: <608062.merged.1798905788@nixpkgs.nixlore.dev>
-In-Reply-To: <608062@nixpkgs.nixlore.dev>
-References: <608062@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mistral-vibe-desktop: init at 1.13.0
+Date: Sat, 02 Jan 2027 16:03:46 +0000
+Message-ID: <604527.c8310856730@nixpkgs.nixlore.dev>
+In-Reply-To: <604527@nixpkgs.nixlore.dev>
+References: <604527@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608062
-X-GitHub-Login: xanderio
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604527#issuecomment-8310856730
+X-GitHub-Login: turion
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7454988e59a10747a1abcddaf15eabf8621cfd82.
+I don't have the error message anymore because I fixed it in a fork of your fork, which I'm currently testing. I'll keep sending you patches in https://github.com/NikoPit/nixpkgs/pull/1.
