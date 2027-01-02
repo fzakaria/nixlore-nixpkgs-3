@@ -1,34 +1,31 @@
-From: "Malix-Labs" <Malix-Labs@users.noreply.github.com>
+From: "KiaraGrouwstra" <KiaraGrouwstra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/7] lib.options: add `optionToDoc`
-Date: Sat, 02 Jan 2027 00:31:09 +0000
-Message-ID: <553364.rc5119741417@nixpkgs.nixlore.dev>
-In-Reply-To: <553364.rc4585443251@nixpkgs.nixlore.dev>
-References: <553364@nixpkgs.nixlore.dev> <553364.rc4585443251@nixpkgs.nixlore.dev>
+Date: Sat, 02 Jan 2027 10:08:37 +0000
+Message-ID: <553364.rc5121863429@nixpkgs.nixlore.dev>
+In-Reply-To: <553364.rc4584731192@nixpkgs.nixlore.dev>
+References: <553364@nixpkgs.nixlore.dev> <553364.rc4584731192@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553364#discussion_r5119741417
-X-GitHub-Login: Malix-Labs
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553364#discussion_r5121863429
+X-GitHub-Login: KiaraGrouwstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20270102003109.B5R58tTn6sBMU3is1j8r558spbIzIbDThKgy0dF6exs@z>
+Message-ID: <20270102100837.kuASGuvwGurGHXlKzv4nhM7yWTtSuAb7jWsE2n_txYs@z>
 
 > diff --git a/lib/options.nix b/lib/options.nix
 > @@ -564,66 +575,480 @@ rec {
 > [...]
-> +    seen: type: subDocs:
-> +    let
-> +      name = toLower (type.name or "");
-> +      desc = type.description or (type.name or "");
-> +      nested = type.nestedTypes or { };
-> +      mkRef = desc: {
-> +        schema = {
-> +          "$ref" = "#/$defs/${escapeJsonPointer desc}";
+> +          else if hasInfix "float" name || hasInfix "number" name then
+> +            mkLeaf {
+> +              type = "number";
+> +            }
+> +          else if
+> +            hasInfix "str" name
+> +            || elem name [
+> +              "lines"
 
-leaving this as-is for now (documented in 5f30d6b803663b3f325efeb7385ef28025f8ee29), collisions only happen between distinct recursive types sharing the same description
-
-if we do want to fix it, the two ways i see are:
-- option-path prefix (`opt.loc`): small change and keeps readable pointers, fixes cross-option collisions, but duplicates `lib.types.json` once per option and still doesn't handle two same-description recursive types nested inside the same option
-- structural hash (placeholder self-ref): fixes both and keeps deduplication, but needs more code and turns `#/$defs/JSON%20value` into an opaque hash
-
-lmk if you think one of those is worth doing in this PR
+if we got limitations we should document them yes.
+on leaving them unconstrained, i think it could maybe depend on the targeted use-case.
+like, an alternate route here could be even just error on such options, which could match round-tripping expectations - tho admittedly for like the LSP use-case i see what you're getting at with leaving them unconstrained.
+as with the other thread then, it could make sense to allow a toggle to specify behavior here, such as to accommodate different use-cases.
