@@ -1,34 +1,41 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "diogotcorreia" <diogotcorreia@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] home-assistant-custom-components.spook: disable tests checking for exact version numbers
-Date: Sat, 02 Jan 2027 02:58:19 +0000
-Message-ID: <610403.patch.e92ad93ec619@nixpkgs.nixlore.dev>
-In-Reply-To: <610403@nixpkgs.nixlore.dev>
-References: <610403@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rust-analyzer-unwrapped: 2026-12-21 -> 2026-12-28
+Date: Sat, 02 Jan 2027 02:59:54 +0000
+Message-ID: <610042.r6587686839@nixpkgs.nixlore.dev>
+In-Reply-To: <610042@nixpkgs.nixlore.dev>
+References: <610042@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610403/commits/e92ad93ec619604bc4f699da04c31f890a62a0aa
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610042#pullrequestreview-6587686839
+X-GitHub-Login: diogotcorreia
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../home-assistant/custom-components/spook/package.nix       | 5 +++++
- 1 file changed, 5 insertions(+)
+Approved.
 
-diff --git a/pkgs/servers/home-assistant/custom-components/spook/package.nix b/pkgs/servers/home-assistant/custom-components/spook/package.nix
-index ae306ff3586a..2a91c8e5bfa8 100644
---- a/pkgs/servers/home-assistant/custom-components/spook/package.nix
-+++ b/pkgs/servers/home-assistant/custom-components/spook/package.nix
-@@ -91,6 +91,11 @@ buildHomeAssistantComponent (finalAttrs: {
-     "zwave_js"
-   ];
- 
-+  disabledTests = [
-+    # tests check the exact library version
-+    "_is_the_one_home_assistant_runs"
-+  ];
-+
-   disabledTestPaths = [
-     # trying to write broken filename
-     "tests/icons/test_local_icons.py::test_a_name_that_is_not_utf8_can_be_stored"
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 610042 --tests`
+Commit: `2deed1918bf3cd567bce081483ad8c4c2bef6020`
+
+---
+### `x86_64-linux`
+
+  ✅ 1 test built:
+
+- rust-analyzer-unwrapped.tests.neovim-lsp
+
+  ✅ 7 packages built:
+
+- lua51Packages.rustaceanvim
+- rust-analyzer
+- rust-analyzer-unwrapped
+- luajitPackages.rustaceanvim
+- vimPlugins.rustaceanvim
+- vscode-extensions.rust-lang.rust-analyzer
+- ycmd
+
+Reviewed-by: diogotcorreia <diogotcorreia@users.noreply.github.com>
