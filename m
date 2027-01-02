@@ -1,35 +1,31 @@
 From: "Om Shingare" <omshingare120@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] maintainers: add igotlinux
-Date: Sat, 02 Jan 2027 04:38:56 +0000
-Message-ID: <610433.patch.aa6517c3deaf@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] checkpwn: add igotlinux to maintainers
+Date: Sat, 02 Jan 2027 04:38:57 +0000
+Message-ID: <610433.patch.7547d516a39a@nixpkgs.nixlore.dev>
 In-Reply-To: <610433@nixpkgs.nixlore.dev>
 References: <610433@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610433/commits/aa6517c3deaf559a2f576dca10e46d1e998e1fad
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610433/commits/7547d516a39ab0e74d88628797d708b459ce9a26
 X-GitHub-Login: igotlinux
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- maintainers/maintainer-list.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+ pkgs/by-name/ch/checkpwn/package.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index fef975e32b2b..f5bbb6b8081a 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -12492,6 +12492,12 @@
-     githubId = 85039990;
-     name = "Igor Melo";
+diff --git a/pkgs/by-name/ch/checkpwn/package.nix b/pkgs/by-name/ch/checkpwn/package.nix
+index 23c2e367f3f6..7907b2dc15bd 100644
+--- a/pkgs/by-name/ch/checkpwn/package.nix
++++ b/pkgs/by-name/ch/checkpwn/package.nix
+@@ -25,7 +25,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
+     homepage = "https://github.com/brycx/checkpwn";
+     changelog = "https://github.com/brycx/checkpwn/releases/tag/${finalAttrs.version}";
+     license = lib.licenses.mit;
+-    maintainers = [ ];
++    maintainers = with lib.maintainers; [ igotlinux ];
+     mainProgram = "checkpwn";
    };
-+  igotlinux = {
-+    email = "omshingare120@gmail.com";
-+    github = "igotlinux";
-+    githubId = 109802903;
-+    name = "Om Shingare";
-+  };
-   igsha = {
-     email = "igor.sharonov@gmail.com";
-     github = "igsha";
+ })
