@@ -1,31 +1,17 @@
-From: "Connor Grady" <connor.grady@gmail.com>
+From: "starcraft66" <starcraft66@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] qui: set maxWorkers for web tests
-Date: Sat, 02 Jan 2027 06:02:07 +0000
-Message-ID: <610446.patch.8416296c971d@nixpkgs.nixlore.dev>
-In-Reply-To: <610446@nixpkgs.nixlore.dev>
-References: <610446@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gopher: 3.0.19 -> 4.0.0
+Date: Sat, 02 Jan 2027 06:02:44 +0000
+Message-ID: <608724.r6588474761@nixpkgs.nixlore.dev>
+In-Reply-To: <608724@nixpkgs.nixlore.dev>
+References: <608724@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610446/commits/8416296c971d32d5f991094c9c03d3d054c86e8a
-X-GitHub-Login: connor-grady
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608724#pullrequestreview-6588474761
+X-GitHub-Login: starcraft66
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/qu/qui/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Approved.
 
-diff --git a/pkgs/by-name/qu/qui/package.nix b/pkgs/by-name/qu/qui/package.nix
-index b11382c180c7..0afca09ce6ba 100644
---- a/pkgs/by-name/qu/qui/package.nix
-+++ b/pkgs/by-name/qu/qui/package.nix
-@@ -99,7 +99,7 @@ buildGoModule (finalAttrs: {
-       doCheck = true;
-       checkPhase = ''
-         runHook preCheck
--        pnpm test
-+        pnpm test --maxWorkers="$NIX_BUILD_CORES"
-         runHook postCheck
-       '';
-     });
+Reviewed-by: starcraft66 <starcraft66@users.noreply.github.com>
