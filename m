@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bottles-unwrapped: 67.12 -> 67.13
+Subject: Re: [PATCH 0/1] python3Packages.bambi: re-enable test_beta_regression
 Date: Sat, 02 Jan 2027 15:48:52 +0000
-Message-ID: <610473.merged.1798904932@nixpkgs.nixlore.dev>
-In-Reply-To: <610473@nixpkgs.nixlore.dev>
-References: <610473@nixpkgs.nixlore.dev>
+Message-ID: <610547.merged.1798904932@nixpkgs.nixlore.dev>
+In-Reply-To: <610547@nixpkgs.nixlore.dev>
+References: <610547@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610473
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610547
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9bf1208fa6b686c314d39dc4a13fd282b4b9bd1a.
+Merged into master as c0f907c355f2492c7a6c1828f54b582a9a16f7d3.
