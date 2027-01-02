@@ -1,39 +1,38 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "ncaq" <ncaq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] thunar-vcs-plugin: 0.4.0 -> 0.5.0
-Date: Sat, 02 Jan 2027 04:09:58 +0000
-Message-ID: <610424.patch.d64a718a8027@nixpkgs.nixlore.dev>
-In-Reply-To: <610424@nixpkgs.nixlore.dev>
-References: <610424@nixpkgs.nixlore.dev>
+Subject: Re: linux-firmware: ath11k wifi broken (affecting a lot of AMD Thinkpads)
+Date: Sat, 02 Jan 2027 04:10:25 +0000
+Message-ID: <608412.c8298520516@nixpkgs.nixlore.dev>
+In-Reply-To: <608412@nixpkgs.nixlore.dev>
+References: <608412@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610424/commits/d64a718a8027a95cf4d5384cffd00b62b1459857
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/608412#issuecomment-8298520516
+X-GitHub-Login: ncaq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/th/thunar-vcs-plugin/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Same issue on a ThinkPad P16s Gen 2 AMD (QCNFA765, subsystem 17aa:9309, WCN6855 hw2.1) with kernel 6.18.69 (xanmod) on NixOS 26.11.
 
-diff --git a/pkgs/by-name/th/thunar-vcs-plugin/package.nix b/pkgs/by-name/th/thunar-vcs-plugin/package.nix
-index e7ecbbd05a72..6383d125a8c8 100644
---- a/pkgs/by-name/th/thunar-vcs-plugin/package.nix
-+++ b/pkgs/by-name/th/thunar-vcs-plugin/package.nix
-@@ -22,14 +22,14 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "thunar-vcs-plugin";
--  version = "0.4.0";
-+  version = "0.5.0";
- 
-   src = fetchFromGitLab {
-     domain = "gitlab.xfce.org";
-     owner = "thunar-plugins";
-     repo = "thunar-vcs-plugin";
-     tag = "thunar-vcs-plugin-${finalAttrs.version}";
--    hash = "sha256-VuTTao46/3JNzCHv7phCC8DCy9rjlEcMuGmGiIOSsMM=";
-+    hash = "sha256-O4+Ik2I5VWCBUqFIu/lprueSE+P6vj55EacWQ+1JSNI=";
-   };
- 
-   strictDeps = true;
+As a lighter alternative to pinning the whole `linux-firmware` to 20261124, prepending a package with only the old `amss.bin` to `hardware.firmware` works for me. It keeps every other firmware at 20261224 and avoids rebuilding and recompressing the whole firmware set.
+
+```nix
+{ lib, pkgs, ... }:
+let
+  amss = pkgs.fetchurl {
+    url = "https://gitlab.com/kernel-firmware/linux-firmware/-/raw/20261124/ath11k/WCN6855/hw2.0/amss.bin";
+    hash = "sha256-4Ssj3cS40tKhCmUaXW/c0A9g/K6ITSz12tF2JyEfzf0=";
+  };
+in
+{
+  hardware.firmware = lib.mkBefore [
+    (pkgs.runCommand "wcn6855-hw2.1-amss-3.6510.41" { } ''
+      install -Dm444 ${amss} $out/lib/firmware/ath11k/WCN6855/hw2.1/amss.bin
+    '')
+  ];
+}
+```
+
+The file has to go to `hw2.1` directly. In `linux-firmware`, `hw2.1/amss.bin` is a symlink to `hw2.0` inside that package, so overriding only `hw2.0` does not affect what the kernel loads for hw2.1 chips. If your chip is hw2.0 (check `ath11k_pci ...: wcn6855 hw2.x` in dmesg), install it to `hw2.0` instead.
+
+After applying it and fully powering off (a plain reboot is not enough), the kernel loads `WLAN.HSP.1.1-03125-QCAHSPSWPL_V1_V2_SILICONZ_LITE-3.6510.41` and Wi-Fi works again.
