@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "patka-123" <patka-123@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Periodic merge failure reporting
-Date: Sat, 02 Jan 2027 06:08:54 +0000
-Message-ID: <562905.c8300507737@nixpkgs.nixlore.dev>
-In-Reply-To: <562905@nixpkgs.nixlore.dev>
-References: <562905@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.11] phpstan: 2.4.0 -> 2.4.1
+Date: Sat, 02 Jan 2027 06:09:17 +0000
+Message-ID: <610447.c8300514063@nixpkgs.nixlore.dev>
+In-Reply-To: <610447@nixpkgs.nixlore.dev>
+References: <610447@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/562905#issuecomment-8300507737
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610447#issuecomment-8300514063
+X-GitHub-Login: patka-123
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Periodic merge from `master` into [`staging-nixos`](https://github.com/NixOS/nixpkgs/tree/staging-nixos) has [failed](https://github.com/NixOS/nixpkgs/actions/runs/53258067872).
+@NixOS/nixpkgs-merge-bot merge
