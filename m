@@ -1,55 +1,58 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nappairam" <nappairam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lightning-terminal: 0.17.12 -> 0.18.1
-Date: Sat, 02 Jan 2027 04:50:57 +0000
-Message-ID: <610436.patch.4184fd7b479c@nixpkgs.nixlore.dev>
-In-Reply-To: <610436@nixpkgs.nixlore.dev>
-References: <610436@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] veila: 0.4.4 -> 0.6.0
+Date: Sat, 02 Jan 2027 04:53:12 +0000
+Message-ID: <610437@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610436/commits/4184fd7b479c9a513962c085db5e45a197c843e0
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610437
+X-GitHub-Login: nappairam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/li/lightning-terminal/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+Update veila 0.4.4 -> 0.6.0.
 
-diff --git a/pkgs/by-name/li/lightning-terminal/package.nix b/pkgs/by-name/li/lightning-terminal/package.nix
-index 6e58f68c6a71..2c91b5749897 100644
---- a/pkgs/by-name/li/lightning-terminal/package.nix
-+++ b/pkgs/by-name/li/lightning-terminal/package.nix
-@@ -23,12 +23,12 @@
- 
- buildGoModule rec {
-   pname = "lightning-terminal";
--  version = "0.17.12";
-+  version = "0.18.1";
-   src = fetchFromGitHub {
-     owner = "lightninglabs";
-     repo = "lightning-terminal";
-     tag = "v${version}";
--    hash = "sha256-w+O4pMkWIw7kY+y6QVp9p/d3GECgWhYbaCMzmGbp1HQ=";
-+    hash = "sha256-oaIywv66P/0r0JYlqbtWrAIEOmxB2fLc1rYnUbES3Qo=";
-     leaveDotGit = true;
-     # Populate values that require us to use git.
-     postFetch = ''
-@@ -41,7 +41,7 @@ buildGoModule rec {
-     '';
-   };
- 
--  vendorHash = "sha256-FdV69VGyY8uV+beEMOOw2V9eVWRqGulUMg0TbsLSI48=";
-+  vendorHash = "sha256-jOe3v9Q1WHyMK+KcK/4AIgWE4hkdIcS6dWBd/wa1vH0=";
- 
-   buildInputs = [ lightning-app ];
-   postUnpack = ''
-@@ -171,7 +171,7 @@ buildGoModule rec {
-     version = "0.0.1";
-     yarnOfflineCache = fetchYarnDeps {
-       yarnLock = "${src}/app/yarn.lock";
--      hash = "sha256-E6KQIzuREf63+PI8q76re1/PXG2Y0AxMop4/hovmzeY=";
-+      hash = "sha256-jX4s1eB97hxSk9/wUOcHWhJ3eobiDfnB5MYssmoq/qk=";
-     };
- 
-     nativeBuildInputs = [
+Upstream 0.6.0 merged the separate `veila-curtain` and `veilad` executables into
+the main multi-call `veila` binary (curtain re-execs via `/proc/self/exe`, `veilad`
+is a deprecated alias), so the wrappers for those two binaries are removed.
+`VEILA_ASSET_DIR` remains the only runtime env var needed, and the wrapper sets it
+as an exported env var so all child processes inherit it.
+
+## Things done
+
+
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/610437
+base-commit: 4292460e22451cb58c3d7d3e9abaf04670b24511
