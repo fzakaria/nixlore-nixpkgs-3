@@ -1,49 +1,30 @@
-From: "R1n4" <r1n4@r1n4.eu>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] qemu: 11.1.2 -> 11.2.0
-Date: Sat, 02 Jan 2027 05:23:58 +0000
-Message-ID: <610441.patch.98e0b37283eb@nixpkgs.nixlore.dev>
-In-Reply-To: <610441@nixpkgs.nixlore.dev>
-References: <610441@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.11] autobrr: 1.94.0 -> 1.95.0
+Date: Sat, 02 Jan 2027 05:24:03 +0000
+Message-ID: <610429.c8299735754@nixpkgs.nixlore.dev>
+In-Reply-To: <610429@nixpkgs.nixlore.dev>
+References: <610429@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610441/commits/98e0b37283eb33dd3155d7f50018cf0d447bf4da
-X-GitHub-Login: R1n4eu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610429#issuecomment-8299735754
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/qe/qemu/package.nix | 10 ++--------
- 1 file changed, 2 insertions(+), 8 deletions(-)
+@connor-grady wants to merge this PR.
 
-diff --git a/pkgs/by-name/qe/qemu/package.nix b/pkgs/by-name/qe/qemu/package.nix
-index be5822e4ef36..184e78b94a99 100644
---- a/pkgs/by-name/qe/qemu/package.nix
-+++ b/pkgs/by-name/qe/qemu/package.nix
-@@ -140,11 +140,11 @@ stdenv.mkDerivation (finalAttrs: {
-     + lib.optionalString nixosTestRunner "-for-vm-tests"
-     + lib.optionalString toolsOnly "-utils"
-     + lib.optionalString userOnly "-user";
--  version = "11.1.2";
-+  version = "11.2.0";
- 
-   src = fetchurl {
-     url = "https://download.qemu.org/qemu-${finalAttrs.version}.tar.xz";
--    hash = "sha256-cxtWgeS7GL4xMjFXm479ApbFsBX6NtxTOHS2ObqDgBY=";
-+    hash = "sha256-uq5urEptvv+v8ZTiPw/n9yUUSABxuy0PDptww7Sq3tU=";
-   };
- 
-   depsBuildBuild = [
-@@ -278,12 +278,6 @@ stdenv.mkDerivation (finalAttrs: {
-       sha256 = "sha256-oC+bRjEHixv1QEFO9XAm4HHOwoiT+NkhknKGPydnZ5E=";
-       revert = true;
-     })
--
--    # Fix compilation of the TLS migration tests when gnutls is available
--    # but libtasn1 is not, as in the minimal build, see #547163.
--    # Submitted upstream, remove when included in a release:
--    # https://lists.gnu.org/archive/html/qemu-devel/2026-07/msg08469.html
--    ./fix-tls-tests-without-tasn1.patch
-   ]
-   ++ lib.optional nixosTestRunner ./force-uid0-on-9p.patch;
- 
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
+  - :white_check_mark: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
+  - :white_large_square: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: connor-grady is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
+- :white_check_mark: connor-grady is a maintainer of all touched packages on the release-26.11 branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/release-26.11) for merge (#306934)
