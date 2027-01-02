@@ -1,12 +1,12 @@
 From: "Muntasir Mahmud" <muntasir.joypurhat@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/5] nixos/doubletake: add module
-Date: Sat, 02 Jan 2027 12:25:28 +0000
-Message-ID: <610529.patch.b880395e74d2@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/5] cast-helper: init at 0.5.0
+Date: Sat, 02 Jan 2027 12:25:29 +0000
+Message-ID: <610529.patch.6902ff9b3944@nixpkgs.nixlore.dev>
 In-Reply-To: <610529@nixpkgs.nixlore.dev>
 References: <610529@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610529/commits/b880395e74d2d317810e6e9ef542e09d4d812e7c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610529/commits/6902ff9b3944dd7411d65aebaef3da49ac971814
 X-GitHub-Login: MuntasirSZN
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,69 +14,101 @@ Content-Transfer-Encoding: 8bit
 
 Signed-off-by: Muntasir Mahmud <muntasir.joypurhat@gmail.com>
 ---
- nixos/modules/module-list.nix         |  1 +
- nixos/modules/programs/doubletake.nix | 43 +++++++++++++++++++++++++++
- 2 files changed, 44 insertions(+)
- create mode 100644 nixos/modules/programs/doubletake.nix
+ pkgs/by-name/ca/cast-helper/package.nix | 88 +++++++++++++++++++++++++
+ 1 file changed, 88 insertions(+)
+ create mode 100644 pkgs/by-name/ca/cast-helper/package.nix
 
-diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
-index cec0b41d2ca9..63083c742b81 100644
---- a/nixos/modules/module-list.nix
-+++ b/nixos/modules/module-list.nix
-@@ -208,6 +208,7 @@
-   ./programs/digitalbitbox/default.nix
-   ./programs/direnv.nix
-   ./programs/dmrconfig.nix
-+  ./programs/doubletake.nix
-   ./programs/droidcam.nix
-   ./programs/dublin-traceroute.nix
-   ./programs/dux-calendar.nix
-diff --git a/nixos/modules/programs/doubletake.nix b/nixos/modules/programs/doubletake.nix
+diff --git a/pkgs/by-name/ca/cast-helper/package.nix b/pkgs/by-name/ca/cast-helper/package.nix
 new file mode 100644
-index 000000000000..1d5047a22c35
+index 000000000000..215adf6b8c66
 --- /dev/null
-+++ b/nixos/modules/programs/doubletake.nix
-@@ -0,0 +1,43 @@
++++ b/pkgs/by-name/ca/cast-helper/package.nix
+@@ -0,0 +1,88 @@
 +{
-+  config,
 +  lib,
-+  pkgs,
-+  ...
++  buildGoModule,
++  doubletake,
++  fetchFromGitHub,
++  makeWrapper,
++  nix-update-script,
++  gst_all_1,
++  libheif,
++  pipewire,
++  pulseaudio,
++  withAirPlay ? true,
 +}:
 +
-+let
-+  cfg = config.programs.doubletake;
-+in
-+{
-+  options.programs.doubletake = {
-+    enable = lib.mkEnableOption "doubletake, an AirPlay sender for Linux";
++buildGoModule (finalAttrs: {
++  pname = "cast-helper";
++  version = "0.5.0";
 +
-+    package = lib.mkPackageOption pkgs "doubletake" { };
++  __structuredAttrs = true;
 +
-+    systemd = {
-+      enable = lib.mkEnableOption "systemd user service for doubletake" // {
-+        default = true;
-+      };
-+
-+      target = lib.mkOption {
-+        type = lib.types.str;
-+        default = "default.target";
-+        description = ''
-+          The systemd target that will automatically start the doubletake service.
-+
-+          By default, doubletake starts with the user session (`default.target`).
-+        '';
-+      };
-+    };
++  src = fetchFromGitHub {
++    owner = "Conava";
++    repo = "cast-helper";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-PSCB11cmcjnR2LNi/5mTRFKbBk0MB89m4y5ul6PplG4=";
 +  };
 +
-+  config = lib.mkIf cfg.enable {
-+    environment.systemPackages = [ cfg.package ];
++  vendorHash = "sha256-JdnJBwV2DHo/1EZ5v6bxC1JK/5PUIZeRmjroMnZrQoQ=";
 +
-+    systemd.packages = lib.mkIf cfg.systemd.enable [ cfg.package ];
++  env.CGO_ENABLED = "0";
 +
-+    systemd.user.services.doubletake.wantedBy = lib.mkIf cfg.systemd.enable [ cfg.systemd.target ];
++  ldflags = [
++    "-s"
++    "-w"
++  ];
++
++  # The tests need GStreamer and a network.
++  doCheck = false;
++
++  nativeBuildInputs = [ makeWrapper ];
++
++  # GStreamer is loaded at run time (purego), so the binary needs to find its
++  # libraries and plugins, and the tools it calls, without help from the system.
++  # NVIDIA's libraries come with the system's driver, so they are searched last.
++  postInstall = ''
++    wrapProgram $out/bin/cast-helper \
++      --prefix LD_LIBRARY_PATH : ${
++        lib.makeLibraryPath [
++          gst_all_1.gstreamer
++          gst_all_1.gst-plugins-base
++        ]
++      } \
++      --suffix LD_LIBRARY_PATH : /run/opengl-driver/lib \
++      --prefix GST_PLUGIN_SYSTEM_PATH_1_0 : ${
++        lib.makeSearchPathOutput "lib" "lib/gstreamer-1.0" [
++          gst_all_1.gstreamer
++          gst_all_1.gst-plugins-base
++          gst_all_1.gst-plugins-good
++          gst_all_1.gst-plugins-bad
++          gst_all_1.gst-libav
++          pipewire
++        ]
++      } \
++      --prefix PATH : ${
++        lib.makeBinPath (
++          [
++            gst_all_1.gstreamer
++            pipewire
++            pulseaudio
++            libheif
++          ]
++          ++ lib.optional withAirPlay doubletake
++        )
++      }
++  '';
++
++  passthru.updateScript = nix-update-script { };
++
++  meta = {
++    description = "Cast a Linux desktop to Chromecast and AirPlay devices, and media to DLNA and Sonos devices";
++    homepage = "https://github.com/Conava/cast-helper";
++    changelog = "https://github.com/Conava/cast-helper/releases/tag/v${finalAttrs.version}";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ MuntasirSZN ];
++    mainProgram = "cast-helper";
++    platforms = lib.platforms.linux;
 +  };
-+
-+  meta.maintainers = with lib.maintainers; [ MuntasirSZN ];
-+}
++})
