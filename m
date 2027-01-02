@@ -1,15 +1,46 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [backport staging-26.11] libjpeg_turbo: use system zlib
-Date: Sat, 02 Jan 2027 14:53:23 +0000
-Message-ID: <610455.merged.1798901603@nixpkgs.nixlore.dev>
-In-Reply-To: <610455@nixpkgs.nixlore.dev>
-References: <610455@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.tensordict: 0.15.7 -> 0.16.2
+Date: Sat, 02 Jan 2027 14:53:33 +0000
+Message-ID: <607634.c8309518199@nixpkgs.nixlore.dev>
+In-Reply-To: <607634@nixpkgs.nixlore.dev>
+References: <607634@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610455
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607634#issuecomment-8309518199
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging-26.11 as fe17e816f190f5bcfea5f0ccf2ab92d840c9a635.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 607634`
+Commit: `204744df9ff9c6b84644906fb8166723d06607fa`
+
+---
+### `x86_64-linux`
+
+  ✅ 3 packages built:
+
+- python314Packages.tensordict
+- python314Packages.rsl-rl-lib
+- python314Packages.torchrl
+
+---
+### `aarch64-linux`
+
+  ✅ 3 packages built:
+
+- python314Packages.rsl-rl-lib
+- python314Packages.tensordict
+- python314Packages.torchrl
+
+---
+### `aarch64-darwin`
+
+  ✅ 2 packages built:
+
+- python314Packages.tensordict
+- python314Packages.rsl-rl-lib
