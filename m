@@ -1,41 +1,31 @@
-From: "DanielSRojo" <DanielSRojo@users.noreply.github.com>
+From: "KiaraGrouwstra" <KiaraGrouwstra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] AIDA-X
-Date: Sat, 02 Jan 2027 09:41:51 +0000
-Message-ID: <610497@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] lib.options: add `optionToDoc`
+Date: Sat, 02 Jan 2027 10:13:06 +0000
+Message-ID: <553364.rc5121878334@nixpkgs.nixlore.dev>
+In-Reply-To: <553364.rc4585443251@nixpkgs.nixlore.dev>
+References: <553364@nixpkgs.nixlore.dev> <553364.rc4585443251@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610497
-X-GitHub-Login: DanielSRojo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553364#discussion_r5121878334
+X-GitHub-Login: KiaraGrouwstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20270102094151.ODAd7cDewuc2ia7sgc7D5b8xJy0LRvu5I10wW34Maw0@z>
+Message-ID: <20270102101306.WhaqgqRKcF1gFgyqImNnJb-3Xdf_gmphHncc7mccdlY@z>
 
-An amp model player for AI-trained neural captures of guitar gear.
+> diff --git a/lib/options.nix b/lib/options.nix
+> @@ -564,66 +575,480 @@ rec {
+> [...]
+> +    seen: type: subDocs:
+> +    let
+> +      name = toLower (type.name or "");
+> +      desc = type.description or (type.name or "");
+> +      nested = type.nestedTypes or { };
+> +      mkRef = desc: {
+> +        schema = {
+> +          "$ref" = "#/$defs/${escapeJsonPointer desc}";
 
-A PR for this package was closed without merging a couple years ago (#295513). A reviewer asked to build from source. I added myself as maintainer.
-
-Homepage: <https://github.com/AidaDSP/aida-x>
-Changelog: <https://github.com/AidaDSP/aida-x/releases/tag/1.1.1>
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/610497
-base-commit: b7782e86d9a3c8ac1981a5efb2fbc4faaa957323
+those do seem not ideal.
+we could settle for documenting the limitation for now, tho we might wanna take into account changes here could be breaking for downstream use of the schemas, if the identifiers were to change.
+i wonder if the fixes could combine such as to kinda cover all cases while keeping the readable identifiers in the 99% of cases?
+otherwise, the first option could make for a 20/80 maybe (+ documenting / warning on the case that wouldn't be handled great yet).
