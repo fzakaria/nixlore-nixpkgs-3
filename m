@@ -1,34 +1,44 @@
-From: "brokenpip3" <brokenpip3@gmail.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tuir: fix metadata check failure due to different package name in fork
-Date: Sat, 02 Jan 2027 17:15:31 +0000
-Message-ID: <610685.patch.9783d1340203@nixpkgs.nixlore.dev>
-In-Reply-To: <610685@nixpkgs.nixlore.dev>
-References: <610685@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskellPackages.typed-process-effectful: unbreak
+Date: Sat, 02 Jan 2027 17:16:33 +0000
+Message-ID: <609266.c8312294375@nixpkgs.nixlore.dev>
+In-Reply-To: <609266@nixpkgs.nixlore.dev>
+References: <609266@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610685/commits/9783d1340203d2bb37cbdb888d8fcaee776625f5
-X-GitHub-Login: brokenpip3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609266#issuecomment-8312294375
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/tu/tuir/package.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/tu/tuir/package.nix b/pkgs/by-name/tu/tuir/package.nix
-index 28dfff6a2b4e..08a35491e694 100644
---- a/pkgs/by-name/tu/tuir/package.nix
-+++ b/pkgs/by-name/tu/tuir/package.nix
-@@ -49,6 +49,11 @@ buildPythonApplication (finalAttrs: {
- 
-   pythonImportsCheck = [ "tuir" ];
- 
-+  # the original tuir package is not maintained anymore
-+  # but the fork that we use have a different python package name
-+  # "tuir-continued" instead of "tuir": https://pypi.python.org/pypi/tuir-continued/
-+  dontCheckPythonMetadata = true;
-+
-   meta = {
-     description = "Browse Reddit from your Terminal (fork of rtv)";
-     mainProgram = "tuir";
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 609266`
+Commit: `38863ff46145019d4f467e264f719febb1638eb0`
+
+---
+### `x86_64-linux`
+
+  ✅ 2 packages built:
+
+- haskell.package-list
+- haskellPackages.typed-process-effectful
+
+---
+### `aarch64-linux`
+
+  ✅ 2 packages built:
+
+- haskell.package-list
+- haskellPackages.typed-process-effectful
+
+---
+### `aarch64-darwin`
+
+  ✅ 2 packages built:
+
+- haskell.package-list
+- haskellPackages.typed-process-effectful
