@@ -1,63 +1,17 @@
-From: "birkskyum" <birkskyum@users.noreply.github.com>
+From: "ravi-arnan" <ravi-arnan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] fastrpc: init at 1.0.10
-Date: Sun, 29 Nov 2026 21:15:36 +0000
-Message-ID: <595228@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] minikube: let the kubectl package win $out/bin/kubectl
+Date: Sat, 02 Jan 2027 13:24:40 +0000
+Message-ID: <555289.c8307851793@nixpkgs.nixlore.dev>
+In-Reply-To: <555289@nixpkgs.nixlore.dev>
+References: <555289@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595228
-X-GitHub-Login: birkskyum
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555289#issuecomment-8307851793
+X-GitHub-Login: ravi-arnan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261129211536.Rsj_dRD_FRez0G7aYRLHEiszdRKXQpM0pQc8sxT1Mk4@z>
 
-Homepage: https://github.com/qualcomm/fastrpc
+Fair point on Nix isolation. One small detail on the origin: the symlink isn't purely a nixpkgs quirk. Upstream minikube's own handbook documents `ln -s $(which minikube) /usr/local/bin/kubectl` as an alternative to `minikube kubectl --`, alongside the `argv[0]` check in `main.go`, which is why the package creates it.
 
-> Qualcomm FastRPC user-space libraries (`libcdsprpc`, `libadsprpc`, `libsdsprpc`), DSP RPC daemons (`cdsprpcd`, `adsprpcd`, `sdsprpcd`, `gdsprpcd`), udev/sysusers rules, and `fastrpc-healthcheck` / `fastrpc_test` tools for Hexagon DSPs and NPUs on Snapdragon Linux systems.
-
-Adds Qualcomm's official `fastrpc` 1.0.10 package (`aarch64-linux`) and adds `birkskyum` to `maintainers/maintainer-list.nix`.
-
-Packaging notes:
-- Patches `/bin/setfacl` in `files/60-fastrpc.rules` to `${lib.getExe' acl "setfacl"}`.
-- Installs systemd units, udev rules, and sysusers config under `$out/lib/...` with `--sbindir=$out/bin` and `--with-config-base-dir=/etc/qcom`.
-- Adds `$out/lib` to the `RUNPATH` of the daemons in `postFixup` since they `dlopen` `lib*_default_listener.so.1` and `lib*dsprpc.so.1` without direct `DT_NEEDED` entries.
-
-Packaging and PR preparation assisted by Gemini Neon 4, Claude Opus 5.6, Astra 6.3 reviewed by me, with `aarch64-linux` build (linux container on mac) verification via Nixpkgs CI.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/595228
-base-commit: cac224f247f580ace3b6117db09bd7efe34ea68b
+Whether nixpkgs should still install that symlink by default or drop it is a reasonable call for the package maintainers. Lowering `meta.priority` just looked like the smallest non-breaking fix with zero rebuilds in the meantime; if a maintainer prefers removing the symlink instead, I can switch this PR to that.
