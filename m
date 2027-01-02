@@ -1,15 +1,19 @@
-From: "ccicnce113424" <ccicnce113424@users.noreply.github.com>
+From: "jmbaur" <jmbaur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] egl-wayland2: 1.0.2 -> 1.0.3
-Date: Sat, 02 Jan 2027 02:16:03 +0000
-Message-ID: <600963.c8296574934@nixpkgs.nixlore.dev>
-In-Reply-To: <600963@nixpkgs.nixlore.dev>
-References: <600963@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] buildRustCrate: link dependencies with one ln and cat per 256 paths
+Date: Sat, 02 Jan 2027 02:16:17 +0000
+Message-ID: <591030.r6587466630@nixpkgs.nixlore.dev>
+In-Reply-To: <591030@nixpkgs.nixlore.dev>
+References: <591030@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600963#issuecomment-8296574934
-X-GitHub-Login: ccicnce113424
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591030#pullrequestreview-6587466630
+X-GitHub-Login: jmbaur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Why handle such a simple version bump manually? I’ve set up an update script, and r-ryantm automatically opens a PR which we can simply merge those ourselves.
+Approved.
+
+Would be great to have a look from @Mic92 or @winterqt on this one
+
+Reviewed-by: jmbaur <jmbaur@users.noreply.github.com>
