@@ -1,17 +1,15 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "MuntasirSZN" <MuntasirSZN@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] usacloud: 1.22.12 -> 1.22.13
-Date: Sat, 02 Jan 2027 13:23:38 +0000
-Message-ID: <604892.r6590236333@nixpkgs.nixlore.dev>
-In-Reply-To: <604892@nixpkgs.nixlore.dev>
-References: <604892@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dux-music: init at 0.2.0
+Date: Sat, 02 Jan 2027 13:23:44 +0000
+Message-ID: <610529.c8307835787@nixpkgs.nixlore.dev>
+In-Reply-To: <610529@nixpkgs.nixlore.dev>
+References: <610529@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604892#pullrequestreview-6590236333
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610529#issuecomment-8307835787
+X-GitHub-Login: MuntasirSZN
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: natsukium <natsukium@users.noreply.github.com>
+One such example is https://github.com/NixOS/nixpkgs/pull/576721 I took.
