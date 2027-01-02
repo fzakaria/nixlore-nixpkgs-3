@@ -1,12 +1,12 @@
 From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] doc/pkgs: document general-purpose update scripts
-Date: Sat, 02 Jan 2027 01:14:39 +0000
-Message-ID: <604552.c8295509845@nixpkgs.nixlore.dev>
-In-Reply-To: <604552@nixpkgs.nixlore.dev>
-References: <604552@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.bgutil-ytdlp-pot-provider: adopt, add deno support
+Date: Sat, 02 Jan 2027 01:14:40 +0000
+Message-ID: <603427.c8295510215@nixpkgs.nixlore.dev>
+In-Reply-To: <603427@nixpkgs.nixlore.dev>
+References: <603427@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604552#issuecomment-8295509845
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603427#issuecomment-8295510215
 X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
