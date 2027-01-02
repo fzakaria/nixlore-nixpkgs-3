@@ -1,12 +1,12 @@
 From: "Malix-Labs" <Malix-Labs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] lib.options: add `optionToDoc`
-Date: Sat, 02 Jan 2027 00:19:39 +0000
-Message-ID: <553364.rc5119698164@nixpkgs.nixlore.dev>
-In-Reply-To: <553364.rc4585245298@nixpkgs.nixlore.dev>
-References: <553364@nixpkgs.nixlore.dev> <553364.rc4585245298@nixpkgs.nixlore.dev>
+Date: Sat, 02 Jan 2027 00:19:41 +0000
+Message-ID: <553364.rc5119698291@nixpkgs.nixlore.dev>
+In-Reply-To: <553364.rc4585776220@nixpkgs.nixlore.dev>
+References: <553364@nixpkgs.nixlore.dev> <553364.rc4585776220@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553364#discussion_r5119698164
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553364#discussion_r5119698291
 X-GitHub-Login: Malix-Labs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,15 +15,13 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/lib/options.nix b/lib/options.nix
 > @@ -564,66 +575,480 @@ rec {
 > [...]
-> +      name = showOption opt.loc;
-> +      visible = opt.visible or true;
-> +    in
-> +    {
-> +      description = opt.description or null;
-> +      declarations = filter (x: x != unknownModule) opt.declarations;
-> +      internal = opt.internal or false;
-> +      visible = if isBool visible then visible else visible == "shallow";
+> +          type = "object";
+> +          properties = {
+> +            enable = {
+> +              default = false;
+> +              description = "Enable boot";
+> +              readOnly = false;
+> +              type = "boolean";
+> +              x-declarations = [ ];
 
-my bad on wording, `foldOptionSet` only skips traversing a hidden option's sub-options (`subVisible`), not the option itself. so `visible = false` still emits the option with `x-visible = false` (and `"transparent"` emits `x-visible = false` while still traversing sub-options)
-
-documented this in ae62d81c218e2c5aa4515e3af6bfdca86abac90f and keeping any filter flag as a follow-up
+documented each annotation and its use-case in ae62d81c218e2c5aa4515e3af6bfdca86abac90f, deferring an omit toggle to a follow-up
