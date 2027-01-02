@@ -1,34 +1,17 @@
-From: "Anish Pallati" <i@anish.land>
+From: "4evy" <4evy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 100/100] common-updater/list-directory-versions: support "p1" patch levels
-Date: Thu, 31 Dec 2026 11:25:58 +0000
-Message-ID: <609787.patch.bb0406d6747b@nixpkgs.nixlore.dev>
-In-Reply-To: <609787@nixpkgs.nixlore.dev>
-References: <609787@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] banana-accounting: drop
+Date: Sat, 02 Jan 2027 12:06:08 +0000
+Message-ID: <604393.r6589919885@nixpkgs.nixlore.dev>
+In-Reply-To: <604393@nixpkgs.nixlore.dev>
+References: <604393@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609787/commits/bb0406d6747b3b7a4da6fb21f287f1cc04189112
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604393#pullrequestreview-6589919885
+X-GitHub-Login: 4evy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-These are used by sudo, openntpd, opensmtpd, xfractint, and openssh.
+Approved.
 
-Signed-off-by: Anish Pallati <i@anish.land>
----
- pkgs/common-updater/scripts/list-directory-versions | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/pkgs/common-updater/scripts/list-directory-versions b/pkgs/common-updater/scripts/list-directory-versions
-index 99f6f7dabadb..2b8e34460304 100755
---- a/pkgs/common-updater/scripts/list-directory-versions
-+++ b/pkgs/common-updater/scripts/list-directory-versions
-@@ -62,7 +62,7 @@ if __name__ == "__main__":
-         link_url = link.get("href", None)
-         if link_url is not None:
-             match = re.fullmatch(
--                rf"(.*/)?{args.pname}[-_]({args.rev_prefix or ""}[\d.]+?(-[\d\w.-]+?)?)(\.tar)?(\.[^.]*)",
-+                rf"(.*/)?{args.pname}[-_]({args.rev_prefix or ""}[\d.]+?(?:p\d+)?(-[\d\w.-]+?)?)(\.tar)?(\.[^.]*)",
-                 link_url
-             )
-             if match:
+Reviewed-by: 4evy <4evy@users.noreply.github.com>
