@@ -1,45 +1,57 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "anund" <anund@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wabt: 1.0.41 -> 1.0.42
-Date: Sat, 02 Jan 2027 04:08:42 +0000
-Message-ID: <601721.c8298484548@nixpkgs.nixlore.dev>
-In-Reply-To: <601721@nixpkgs.nixlore.dev>
-References: <601721@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] python3Packages.jupyter-cache, python3Packages.myst-nb: relax flit-core dependency
+Date: Sat, 02 Jan 2027 03:40:50 +0000
+Message-ID: <610416@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601721#issuecomment-8298484548
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610416
+X-GitHub-Login: anund
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20270102034050.GCU0AT791FK4FMo586BHltzTEpz2XENaFh6o6hZo00Q@z>
 
-## :x: `nixpkgs-review` result
+Dependencies of `rocm-docs-core` and fixes https://hydra.nixos.org/build/358968726
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`13a455c`](https://github.com/Defelo/nixpkgs-review-gha/commit/13a455c5d5b9f4dca3a5365f74a49aebaf5c7e49))
+See: https://github.com/NixOS/nixpkgs/issues/607761
 
-Command: `nixpkgs-review pr 601721`
-Commit: [`62d2561c7ffbbc2217062e011a01ab1166f71c96`](https://github.com/NixOS/nixpkgs/commit/62d2561c7ffbbc2217062e011a01ab1166f71c96) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/62d2561c7ffbbc2217062e011a01ab1166f71c96..pull/601721/head))
-Merge: [`400f353f698aa6aa50cf995df5c75160a7cfbadc`](https://github.com/NixOS/nixpkgs/commit/400f353f698aa6aa50cf995df5c75160a7cfbadc)
+cc @Sigmanificient
+cc @NixOS/rocm
 
-Triggered by @iamanaws (78835633)
-Logs: https://github.com/iamanaws/nixpkgs-review-gha/actions/runs/53243682260/attempts/1
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-### `x86_64-linux`
-:fast_forward: 1 package blacklisted:
-
-- tests.nixos-functions.nixos-test
-:white_check_mark: 3 packages built:
-
-- nixpkgs-manual
-- wabt
-- diffoscope
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-:x: 1 package failed to build:
-
-- diffoscope
-:white_check_mark: 2 packages built:
-
-- nixpkgs-manual
-- wabt
+GitHub: https://github.com/NixOS/nixpkgs/pull/610416
+base-commit: ce6632905f0e25580060b149d44bd1716b42fae2
