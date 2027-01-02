@@ -1,28 +1,44 @@
-From: "winterqt" <winterqt@users.noreply.github.com>
+From: "nolight132" <nolight132@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/12] various: inherit lib functions into global scope
-Date: Sat, 02 Jan 2027 02:44:31 +0000
-Message-ID: <519141.rc5120255239@nixpkgs.nixlore.dev>
-In-Reply-To: <519141.patch.06984733172a@nixpkgs.nixlore.dev>
-References: <519141@nixpkgs.nixlore.dev> <519141.patch.06984733172a@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sonora: 0.55.2 -> 1.0.0
+Date: Sat, 02 Jan 2027 03:30:41 +0000
+Message-ID: <610376.c8297864696@nixpkgs.nixlore.dev>
+In-Reply-To: <610376@nixpkgs.nixlore.dev>
+References: <610376@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519141#discussion_r5120255239
-X-GitHub-Login: winterqt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610376#issuecomment-8297864696
+X-GitHub-Login: nolight132
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20270102024431.UcsbKTWie-T0PRw5Ul5OtLJY5C9JlS7Iv4wrAo2yK6c@z>
 
-> diff --git a/pkgs/build-support/replace-vars/replace-vars-with.nix b/pkgs/build-support/replace-vars/replace-vars-with.nix
-> @@ -57,24 +77,17 @@
-> [...]
->  
->  let
-> -  # We use `--replace-fail` instead of `--subst-var-by` so that if the thing isn't there, we fail.
-> -  subst-var-by = name: value: [
-> -    "--replace-fail"
-> -    (lib.escapeShellArg "@${name}@")
-> -    (lib.escapeShellArg (lib.defaultTo "@${name}@" value))
-> -  ];
+## :white_check_mark: `nixpkgs-review` result
 
-Why move this binding?
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`85fc054`](https://github.com/Defelo/nixpkgs-review-gha/commit/85fc0549658e31285fa30c00900130eb054e9e58))
+
+Command: `nixpkgs-review pr 610376`
+Commit: [`d2f311ce0b85b6c670150107e8b1df8096f6ac43`](https://github.com/NixOS/nixpkgs/commit/d2f311ce0b85b6c670150107e8b1df8096f6ac43) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/d2f311ce0b85b6c670150107e8b1df8096f6ac43..pull/610376/head))
+Merge: [`f05381859356aaa42ebc7a1641dd44268f16a6cc`](https://github.com/NixOS/nixpkgs/commit/f05381859356aaa42ebc7a1641dd44268f16a6cc)
+
+Logs: https://github.com/nolight132/nixpkgs-review-gha/actions/runs/53224736324/attempts/2
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- sonora
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- sonora
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- sonora
