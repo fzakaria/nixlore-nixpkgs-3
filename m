@@ -1,41 +1,49 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "Timo Kaufmann" <timokau@zoho.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 008/100] home-assistant-custom-components.homematicip_local: 2.15.0 -> 2.16.0
-Date: Sat, 02 Jan 2027 05:24:05 +0000
-Message-ID: <610441.patch.163aca0fa9dd@nixpkgs.nixlore.dev>
+Subject: [PATCH 009/100] nixos/snapper: clean up hourly by default
+Date: Sat, 02 Jan 2027 05:24:06 +0000
+Message-ID: <610441.patch.062d8eb581db@nixpkgs.nixlore.dev>
 In-Reply-To: <610441@nixpkgs.nixlore.dev>
 References: <610441@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610441/commits/163aca0fa9ddf5f9a60e196aa1f58746a0cf8e8d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610441/commits/062d8eb581db17f2ebeb4101a61cec6a73b658a2
 X-GitHub-Login: R1n4eu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/SukramJ/custom_homematic/compare/2.15.0...2.16.0
+This aligns with the upstream default
+https://github.com/openSUSE/snapper/blob/v0.13.2/data/cleanup.timer#L7
 
-Changelog: https://github.com/SukramJ/custom_homematic/blob/2.16.0/changelog.md
+Assisted-by: Claude Code (claude-opus-5-5)
 ---
- .../custom-components/homematicip_local/package.nix           | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ nixos/doc/manual/release-notes/rl-2705.section.md | 2 ++
+ nixos/modules/services/misc/snapper.nix           | 2 +-
+ 2 files changed, 3 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/servers/home-assistant/custom-components/homematicip_local/package.nix b/pkgs/servers/home-assistant/custom-components/homematicip_local/package.nix
-index 8d13274754f5..8d6b0d821f73 100644
---- a/pkgs/servers/home-assistant/custom-components/homematicip_local/package.nix
-+++ b/pkgs/servers/home-assistant/custom-components/homematicip_local/package.nix
-@@ -17,13 +17,13 @@
- buildHomeAssistantComponent rec {
-   owner = "SukramJ";
-   domain = "homematicip_local";
--  version = "2.15.0";
-+  version = "2.16.0";
+diff --git a/nixos/doc/manual/release-notes/rl-2705.section.md b/nixos/doc/manual/release-notes/rl-2705.section.md
+index 2e9df80a8153..0e8fccfa5a0a 100644
+--- a/nixos/doc/manual/release-notes/rl-2705.section.md
++++ b/nixos/doc/manual/release-notes/rl-2705.section.md
+@@ -154,6 +154,8 @@
  
-   src = fetchFromGitHub {
-     owner = "SukramJ";
-     repo = "custom_homematic";
-     tag = version;
--    hash = "sha256-CYaee+FOZSQPmik3hcVqZvLCndowMSaositNbKuAhPc=";
-+    hash = "sha256-yWyH2RCd4jrLy1PM0fZXhca3iP92bVDE5kFENjO9B7Y=";
-   };
+ - `limine-install-ng`, a Rust rewrite of the Limine bootloader installer, is available for testing. It removes Python from the installer closure and can be enabled with {option}`boot.loader.limine.enableNg`. Unlike the Python installer, it fails the installation when `limine bios-install`, `limine enroll-config` or `sbctl` fail instead of ignoring the error. The Python installer is deprecated and is planned to be replaced by `limine-install-ng` in a future release, so please report any issues.
  
-   postPatch = ''
++- [](#opt-services.snapper.cleanupInterval) now defaults to `1h` of awake time instead of `1d`, matching upstream.
++
+ - `services.openssh` now generates an ECDSA NIST P-384 host key at {file}`/etc/ssh/ssh_host_ecdsa_nistp384_key` by default.
+ 
+ - `services.hister` was renamed to `services.nogon`, existing data at `/var/lib/hister` should continue working till nixos 27.11.
+diff --git a/nixos/modules/services/misc/snapper.nix b/nixos/modules/services/misc/snapper.nix
+index ed4d2ca317bc..8af9ae86c7fb 100644
+--- a/nixos/modules/services/misc/snapper.nix
++++ b/nixos/modules/services/misc/snapper.nix
+@@ -191,7 +191,7 @@ in
+ 
+     cleanupInterval = lib.mkOption {
+       type = lib.types.str;
+-      default = "1d";
++      default = "1h";
+       description = ''
+         Cleanup interval.
+ 
