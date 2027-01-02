@@ -1,18 +1,44 @@
-From: "jmbaur" <jmbaur@users.noreply.github.com>
+From: "rtacconi" <rtacconi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos: stop relying on /etc/NIXOS in switch-to-configuration and nixos-enter
-Date: Tue, 29 Dec 2026 19:51:32 +0000
-Message-ID: <608883.r6550523577@nixpkgs.nixlore.dev>
-In-Reply-To: <608883@nixpkgs.nixlore.dev>
-References: <608883@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] blood: init at 0.0.30
+Date: Sat, 02 Jan 2027 12:54:33 +0000
+Message-ID: <610538@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608883#pullrequestreview-6550523577
-X-GitHub-Login: jmbaur
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610538
+X-GitHub-Login: rtacconi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261229195132.JA6miEzW0Pp5BL5Xw5J9GczrdvWfIVrWfdUBr-Fbz5Q@z>
 
-Approved.
+Add Blood programming language package
 
-Reviewed-by: jmbaur <jmbaur@users.noreply.github.com>
+Homepage: https://blood-lang.org/
+Earlier: #606197, #606380
+
+Assisted-by: Claude Code (claude-sonnet-5-6)
+
+## Things done
+
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+
+🤖 Generated with [Claude Code](https://claude.com/claude-code)
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/610538
+base-commit: 42e80bdb073e6a841e528a0dac6fc8817b4ed35f
