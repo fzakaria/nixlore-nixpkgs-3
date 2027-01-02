@@ -1,19 +1,17 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "roosemberth" <roosemberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] maintainers/team-list.nix: Add a team for Asahi
-Date: Sat, 02 Jan 2027 17:09:22 +0000
-Message-ID: <610400.r6591225397@nixpkgs.nixlore.dev>
-In-Reply-To: <610400@nixpkgs.nixlore.dev>
-References: <610400@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] nym-vpnd, nym-vpnc, nym-vpn-app: init at 2026.18.1; nixos/nym-vpn: init module
+Date: Sat, 02 Jan 2027 17:09:27 +0000
+Message-ID: <520938.r6591225707@nixpkgs.nixlore.dev>
+In-Reply-To: <520938@nixpkgs.nixlore.dev>
+References: <520938@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610400#pullrequestreview-6591225397
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520938#pullrequestreview-6591225707
+X-GitHub-Login: roosemberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Approval on the team changes. I'd personally also suggest removing everyone part of the team from the explicit `maintainer` list (assuming tooling on PR notification etc treats them the same), but that can also be a followup.
-
-Reviewed-by: flokli <flokli@users.noreply.github.com>
+Reviewed-by: roosemberth <roosemberth@users.noreply.github.com>
