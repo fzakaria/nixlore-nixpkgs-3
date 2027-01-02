@@ -1,20 +1,17 @@
-From: "Mynacol" <Mynacol@users.noreply.github.com>
+From: "Holiu618" <Holiu618@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] omniroute: 3.8.56 -> 3.8.57
-Date: Sat, 02 Jan 2027 15:46:04 +0000
-Message-ID: <610661@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] fim: 0.7 -> 0.8.1, adopt
+Date: Sat, 02 Jan 2027 16:08:38 +0000
+Message-ID: <610669@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610661
-X-GitHub-Login: Mynacol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610669
+X-GitHub-Login: Holiu618
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20270102154604.EvitWo6CHWe8WKSCr-xzjDnHiDdLZWlK1GUifj5DHK0@z>
+Message-ID: <20270102160838.NqQes7R92CCEf7QkI2XgJR3rCtU-2lZzlgGWjwsY_E0@z>
 
-Changelog: https://github.com/cheaper-inference/OmniRoute/releases/tag/v3.8.57
-
-Contains some sort of remotely exploitable security vulnerability.
-Did a quick test on my computer and works as expected.
+fim: 0.7 -> 0.8.1, adopt
 
 ## Things done
 
@@ -51,5 +48,5 @@ Did a quick test on my computer and works as expected.
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/610661
-base-commit: e00409815943904239df5b10ca8298b527a45cb6
+GitHub: https://github.com/NixOS/nixpkgs/pull/610669
+base-commit: 3561981bc0814cb51ab2e0c140e20beb2b720cb6
