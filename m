@@ -1,15 +1,15 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fclones: fix build
+Subject: Re: [PATCH 0/1] python3Packages.shandy-sqlfmt: rename from sqlfmt
 Date: Sat, 02 Jan 2027 16:36:02 +0000
-Message-ID: <609530.merged.1798907762@nixpkgs.nixlore.dev>
-In-Reply-To: <609530@nixpkgs.nixlore.dev>
-References: <609530@nixpkgs.nixlore.dev>
+Message-ID: <610261.merged.1798907762@nixpkgs.nixlore.dev>
+In-Reply-To: <610261@nixpkgs.nixlore.dev>
+References: <610261@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609530
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610261
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e6353d07f16f3ead11108d765a3acf8dbbf549a8.
+Merged into master as 7ee26d3d8e2b3aea60047b2a28e44157a7054921.
