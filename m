@@ -1,51 +1,82 @@
 From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pocketsphinx: fix on darwin
-Date: Fri, 01 Jan 2027 21:36:32 +0000
-Message-ID: <610302@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pocketsphinx: fix on darwin
+Date: Sat, 02 Jan 2027 06:55:20 +0000
+Message-ID: <610302.c8301249750@nixpkgs.nixlore.dev>
+In-Reply-To: <610302@nixpkgs.nixlore.dev>
+References: <610302@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610302
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610302#issuecomment-8301249750
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20270101213632.2SWE_KPcG8YgEj-nWXBpabbB_9P4LoNTSi9XesXSfPQ@z>
 
+## `nixpkgs-review` result
 
-## Things done
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+Command: `nixpkgs-review pr 610302`
+Commit: `14cc774c274cea4d987ba057c17d1ed72fe09c0c`
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/610302
-base-commit: 20a1ad82a2c0dbf15ddeeda16a5f6554dc6431b6
+### `x86_64-linux`
+
+  ✅ 17 packages built:
+
+- pocketsphinx
+- parlatype
+- python314Packages.pocketsphinx
+- lacus
+- python314Packages.tami4edgeapi
+- python314Packages.lacuscore
+- python314Packages.speechrecognition
+- python314Packages.pypasser
+- tests.home-assistant-components.tami4
+- markitdown (python314Packages.markitdown)
+- markitdown-mcp
+- newelle
+- alpaca
+- adscan
+- smbcrawler
+- convertx
+- hindsight-api-slim
+
+---
+### `aarch64-linux`
+
+  ✅ 13 packages built:
+
+- pocketsphinx
+- python314Packages.pocketsphinx
+- python314Packages.speechrecognition
+- parlatype
+- python314Packages.lacuscore
+- lacus
+- python314Packages.tami4edgeapi
+- python314Packages.pypasser
+- tests.home-assistant-components.tami4
+- smbcrawler
+- markitdown-mcp
+- newelle
+- convertx
+
+---
+### `aarch64-darwin`
+
+  ❌ 9 packages failed to build:
+
+- python314Packages.lacuscore
+- lacus
+- python314Packages.pypasser
+- python314Packages.speechrecognition
+- python314Packages.tami4edgeapi
+- markitdown (python314Packages.markitdown)
+- markitdown-mcp
+- smbcrawler
+- hindsight-api-slim
+
+  ✅ 2 packages built:
+
+- pocketsphinx
+- python314Packages.pocketsphinx
