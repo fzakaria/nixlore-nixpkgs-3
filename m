@@ -1,56 +1,30 @@
-From: "Maximilian Bosch" <maximilian@mbosch.me>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/youtrack: apply service hardening
-Date: Sat, 02 Jan 2027 13:20:11 +0000
-Message-ID: <610551.patch.276cb550efa1@nixpkgs.nixlore.dev>
-In-Reply-To: <610551@nixpkgs.nixlore.dev>
-References: <610551@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.11] mago: 1.66.3 -> 1.74.1
+Date: Sat, 02 Jan 2027 13:20:14 +0000
+Message-ID: <610548.c8307773536@nixpkgs.nixlore.dev>
+In-Reply-To: <610548@nixpkgs.nixlore.dev>
+References: <610548@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610551/commits/276cb550efa133a5aaa51df520ba6c121c92628a
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610548#issuecomment-8307773536
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/web-apps/youtrack.nix | 27 ++++++++++++++++++++
- 1 file changed, 27 insertions(+)
+@patka-123 wants to merge this PR.
 
-diff --git a/nixos/modules/services/web-apps/youtrack.nix b/nixos/modules/services/web-apps/youtrack.nix
-index ca5fa2a8867e..26224269f771 100644
---- a/nixos/modules/services/web-apps/youtrack.nix
-+++ b/nixos/modules/services/web-apps/youtrack.nix
-@@ -173,6 +173,33 @@ in
-             Group = "youtrack";
-             Restart = "on-failure";
-             ExecStart = "${package}/bin/youtrack run";
-+            PrivateDevices = true;
-+            RestrictAddressFamilies = [
-+              "AF_INET"
-+              "AF_INET6"
-+              "AF_UNIX"
-+            ];
-+            ProtectProc = "noaccess";
-+            ProtectSystem = "full";
-+            NoNewPrivileges = true;
-+            MemoryDenyWriteExecute = false; # jvm
-+            PrivateBPF = true;
-+            ProtectHostname = true;
-+            ProtectClock = true;
-+            ProtectKernelTunables = true;
-+            ProtectKernelModules = true;
-+            ProtectKernelLogs = true;
-+            ProtectControlGroups = true;
-+            RestrictNamespaces = true;
-+            LockPersonality = true;
-+            RestrictRealtime = true;
-+            RestrictSUIDSGID = true;
-+            PrivateMounts = true;
-+            RemoveIPC = true;
-+            SystemCallFilter = [ "@system-service" ];
-+            SystemCallArchitectures = "native";
-+            UMask = "0077";
-+            CapabilityBoundingSet = [ "" ];
-           }
-           (lib.mkIf (cfg.statePath == "/var/lib/youtrack") {
-             StateDirectory = "youtrack";
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
+  - :white_check_mark: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
+  - :white_large_square: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: patka-123 is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
+- :white_check_mark: patka-123 is a maintainer of all touched packages on the release-26.11 branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/release-26.11) for merge (#306934)
