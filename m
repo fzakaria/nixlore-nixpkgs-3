@@ -11,9 +11,10 @@ X-GitHub-Login: vancluever
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20270102164228.YTnZb9WrQR0vjsRplmImKYOQK9sXaiEjRiFbfcUlJI4@z>
 
 > Why handle such a simple version bump manually? I’ve set up an update script, and r-ryantm can automatically opens a PR which we can simply merge ourselves.
 
 @ccicnce113424 if this was your concern why didn't you voice this to start with?
 
-This is not that much of a labor for me to handle manually, but given that I don't really have a horse in this race anymore, given that I've moved off of AMD, I'm just going to remove myself from the maintainer list. You're free then to update it as you see fit.
+This is not that much of a labor for me to handle manually, but given that I don't really have a horse in this race anymore, given that I've moved off of my 1080 to an AMD card, I'm just going to remove myself from the maintainer list. You're free then to update it as you see fit.
