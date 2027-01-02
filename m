@@ -1,15 +1,21 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "winterqt" <winterqt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libretro.puae2021: 0-unstable-2026-12-14 -> 0-unstable-2026-12-29
-Date: Sat, 02 Jan 2027 01:59:04 +0000
-Message-ID: <610362.merged.1798855144@nixpkgs.nixlore.dev>
-In-Reply-To: <610362@nixpkgs.nixlore.dev>
-References: <610362@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Revert "git: compress closure"
+Date: Sat, 02 Jan 2027 01:59:25 +0000
+Message-ID: <610395@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610362
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610395
+X-GitHub-Login: winterqt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f2d1938373734161e8b75423740220c0b41994d1.
+Reverts NixOS/nixpkgs#572595
+
+This warrants an actual review, as mentioned in https://github.com/NixOS/nixpkgs/pull/572595#pullrequestreview-5562751865.
+
+@zimbatm It's more than reasonable to give @me-and &c more than two weeks at the end of the year to review this before self-merging, IMO.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/610395
+base-commit: 100ce4c88cac22836547dfa7a520ae229b597a6e
