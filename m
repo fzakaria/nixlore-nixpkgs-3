@@ -1,35 +1,51 @@
-From: "vpayno" <vpayno@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] linuxPackages.qc71_laptop: install module through modules_install
-Date: Sat, 02 Jan 2027 02:57:15 +0000
-Message-ID: <588440.c8297311093@nixpkgs.nixlore.dev>
-In-Reply-To: <588440@nixpkgs.nixlore.dev>
-References: <588440@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] home-assistant-custom-components.spook: disable tests checking for exact version numbers
+Date: Sat, 02 Jan 2027 02:58:18 +0000
+Message-ID: <610403@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588440#issuecomment-8297311093
-X-GitHub-Login: vpayno
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610403
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+fixes https://github.com/NixOS/nixpkgs/issues/609279
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+## Things done
 
-Command: `nixpkgs-review pr 588440`
-Commit: `ea6486b82f4322f83d768ac734b545caa40b45b5`
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-### `x86_64-linux`
-
-  ✅ 9 packages built:
-
-- linuxKernel.packages.linux_6_1.qc71_laptop
-- linuxKernel.packages.linux_6_12.qc71_laptop
-- linuxPackages.qc71_laptop (linuxKernel.packages.linux_6_18.qc71_laptop)
-- linuxKernel.packages.linux_6_6.qc71_laptop
-- linuxKernel.packages.linux_7_3.qc71_laptop
-- linuxPackages_latest.qc71_laptop (linuxKernel.packages.linux_7_4.qc71_laptop)
-- linuxPackages_xanmod.qc71_laptop (linuxKernel.packages.linux_xanmod.qc71_laptop)
-- linuxPackages_xanmod_latest.qc71_laptop (linuxKernel.packages.linux_xanmod_latest.qc71_laptop, linuxPackages_xanmod_stable.qc71_laptop)
-- linuxPackages_zen.qc71_laptop (linuxKernel.packages.linux_zen.qc71_laptop)
+GitHub: https://github.com/NixOS/nixpkgs/pull/610403
+base-commit: 8c59a3b4ffbac844840f757bb7ba96126542fd11
