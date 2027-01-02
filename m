@@ -1,15 +1,15 @@
-From: "Guelakais" <Guelakais@users.noreply.github.com>
+From: "symphorien" <symphorien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] feat: Add git-pages
-Date: Sat, 02 Jan 2027 14:25:32 +0000
-Message-ID: <610525.r6590506511@nixpkgs.nixlore.dev>
-In-Reply-To: <610525@nixpkgs.nixlore.dev>
-References: <610525@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] sesh: 2.34.0 -> 2.40.0
+Date: Sat, 02 Jan 2027 14:25:50 +0000
+Message-ID: <600090.merged.1798899950@nixpkgs.nixlore.dev>
+In-Reply-To: <600090@nixpkgs.nixlore.dev>
+References: <600090@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610525#pullrequestreview-6590506511
-X-GitHub-Login: Guelakais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600090
+X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Merged into master as 852392848a710893a3bf80394207fd536f2ba557.
