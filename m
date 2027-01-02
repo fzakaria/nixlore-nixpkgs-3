@@ -1,41 +1,15 @@
-From: "Herwig Hochleitner" <herwig@bendlas.net>
+From: "thunze" <thunze@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/6] vscodium-from-source: patch web shebangs
-Date: Thu, 26 Nov 2026 19:56:18 +0000
-Message-ID: <593801.patch.c946c71d3f64@nixpkgs.nixlore.dev>
-In-Reply-To: <593801@nixpkgs.nixlore.dev>
-References: <593801@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.11] gnome-text-editor: 51.0 -> 51.1
+Date: Sat, 02 Jan 2027 16:54:07 +0000
+Message-ID: <610672.merged.1798908847@nixpkgs.nixlore.dev>
+In-Reply-To: <610672@nixpkgs.nixlore.dev>
+References: <610672@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593801/commits/c946c71d3f6464603c4e1ff22310064c1978e6ee
-X-GitHub-Login: bendlas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610672
+X-GitHub-Login: thunze
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/vs/vscodium-from-source/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/vs/vscodium-from-source/package.nix b/pkgs/by-name/vs/vscodium-from-source/package.nix
-index ace32fbff91b..ebcd2b63e7c3 100644
---- a/pkgs/by-name/vs/vscodium-from-source/package.nix
-+++ b/pkgs/by-name/vs/vscodium-from-source/package.nix
-@@ -507,7 +507,7 @@ stdenv.mkDerivation (
-       cp -R -T "VSCode-linux-${vsBuildArch}/resources" "$out/share/vscodium/resources"
-       mkdir -p "$out/bin"
-       cat > "$out/bin/codium" <<'VSCODIUM_EOF'
--      #!/bin/sh
-+      #!${stdenv.shell}
-     ''
-     # ELECTRON_RUN_AS_NODE runs Electron as plain node, so the CLI (out/cli.js)
-     # can parse the arguments and then re-exec Electron for the GUI (cli.ts
-@@ -517,8 +517,8 @@ stdenv.mkDerivation (
-       exec ${electron}/bin/electron "${placeholder "out"}/share/vscodium/resources/app/out/cli.js" "$@"
-       VSCODIUM_EOF
-       chmod +x "$out/bin/codium"
--      patchShebangs "$out/bin"
-       mkdir -p "$web"
-+      patchShebangs "vscode-reh-web-linux-${vsBuildArch}/bin"
-       cp -R -T "vscode-reh-web-linux-${vsBuildArch}" "$web"
-       ln -sf "${nodejs}/bin/node" "$web/node"
-       runHook postInstall
+Merged into release-26.11 as 8ae23f8b56386510fd570c7cccbe7d6b35952728.
