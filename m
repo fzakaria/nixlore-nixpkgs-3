@@ -1,17 +1,17 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "eveeifyeve" <eveeifyeve@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Revert "patch-nupkgs: revert patchelf to fix elf corruption"
-Date: Sat, 02 Jan 2027 09:01:37 +0000
-Message-ID: <610492.c8303281637@nixpkgs.nixlore.dev>
-In-Reply-To: <610492@nixpkgs.nixlore.dev>
-References: <610492@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] modular-services: add user creation/spec support, take 2
+Date: Sat, 02 Jan 2027 09:01:39 +0000
+Message-ID: <610475.c8303282088@nixpkgs.nixlore.dev>
+In-Reply-To: <610475@nixpkgs.nixlore.dev>
+References: <610475@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610492#issuecomment-8303281637
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610475#issuecomment-8303282088
+X-GitHub-Login: eveeifyeve
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I checked building `naps2` with this commit atop the current staging-next branch.
+> Marked it as draft, because I have a failure still for `holo-daemon-modular-services`.
 
-Nit: maybe it's unnecessary to merge to master; we could save by staging or staging-next.
+Confirmed it's happening on master, maybe something to do with `darwin.linux-builder`. Marking it ready.
