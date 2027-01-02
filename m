@@ -1,56 +1,53 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "tetragongd" <tetragongd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.shandy-sqlfmt: rename from sqlfmt
-Date: Sat, 02 Jan 2027 07:03:14 +0000
-Message-ID: <610261.c8301374387@nixpkgs.nixlore.dev>
-In-Reply-To: <610261@nixpkgs.nixlore.dev>
-References: <610261@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/0] linelf: init at 1.0.0
+Date: Sat, 02 Jan 2027 06:56:17 +0000
+Message-ID: <610457@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610261#issuecomment-8301374387
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610457
+X-GitHub-Login: tetragongd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20270102065617.0ySVmxU8zP8gDbonZKY14HLjVUsYiRhIYWqUC5tWwGI@z>
 
-## `nixpkgs-review` result
+So I was thinking "Why not improve old LinTet into a new editor?"
+So I did. Here it is.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+## Things done
 
-Command: `nixpkgs-review pr 610261`
-Commit: `be5d252663641a76811f59904097a598e8d974d9`
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-### `x86_64-linux`
-
-  ⏩ 1 package present in ofBorg's evaluation, but not found in the checkout:
-
-- python314Packages.sqlfmt
-
-  ✅ 2 packages built:
-
-- python314Packages.shandy-sqlfmt
-- harlequin
-
----
-### `aarch64-linux`
-
-  ⏩ 1 package present in ofBorg's evaluation, but not found in the checkout:
-
-- python314Packages.sqlfmt
-
-  ✅ 2 packages built:
-
-- python314Packages.shandy-sqlfmt
-- harlequin
-
----
-### `aarch64-darwin`
-
-  ⏩ 1 package present in ofBorg's evaluation, but not found in the checkout:
-
-- python314Packages.sqlfmt
-
-  ✅ 2 packages built:
-
-- python314Packages.shandy-sqlfmt
-- harlequin
+GitHub: https://github.com/NixOS/nixpkgs/pull/610457
+base-commit: 4c2e5ea75f39a1b217c8983aef6ac5e3a45b9b29
