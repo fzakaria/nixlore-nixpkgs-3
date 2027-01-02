@@ -1,12 +1,12 @@
 From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] grokmirror: init at 2.0.12
-Date: Sat, 02 Jan 2027 10:01:43 +0000
-Message-ID: <609662.c8304313200@nixpkgs.nixlore.dev>
-In-Reply-To: <609662@nixpkgs.nixlore.dev>
-References: <609662@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dtbloader: 1.4.0 -> 1.5.6
+Date: Sat, 02 Jan 2027 10:01:45 +0000
+Message-ID: <609651.c8304313593@nixpkgs.nixlore.dev>
+In-Reply-To: <609651@nixpkgs.nixlore.dev>
+References: <609651@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609662#issuecomment-8304313200
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609651#issuecomment-8304313593
 X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
