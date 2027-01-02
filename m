@@ -1,46 +1,30 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] arbitre: 3.2.0 -> 3.3.0
-Date: Sat, 02 Jan 2027 05:58:49 +0000
-Message-ID: <610333.c8300311296@nixpkgs.nixlore.dev>
-In-Reply-To: <610333@nixpkgs.nixlore.dev>
-References: <610333@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ytdownloader: 4.3.0 -> 5.0.0
+Date: Sat, 02 Jan 2027 06:01:12 +0000
+Message-ID: <610242.c8300348959@nixpkgs.nixlore.dev>
+In-Reply-To: <610242@nixpkgs.nixlore.dev>
+References: <610242@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610333#issuecomment-8300311296
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610242#issuecomment-8300348959
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+@Holiu618 wants to merge this PR.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`44e9141`](https://github.com/Defelo/nixpkgs-review-gha/commit/44e9141401fc5b2a28c73f9478bc574f96e4efc8))
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
+  - :white_check_mark: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: Holiu618 is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
+- :white_check_mark: Holiu618 is a maintainer of all touched packages on the master branch.
 
-Command: `nixpkgs-review pr 610333`
-Commit: [`db6c49671613a39897110f1a62ff01b4cfc0aca9`](https://github.com/NixOS/nixpkgs/commit/db6c49671613a39897110f1a62ff01b4cfc0aca9) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/db6c49671613a39897110f1a62ff01b4cfc0aca9..pull/610333/head))
-Merge: [`cda85f867f39f3e6a26f524a76486da92c50d17a`](https://github.com/NixOS/nixpkgs/commit/cda85f867f39f3e6a26f524a76486da92c50d17a)
-
-Triggered by @airRnot1106 (62370527)
-Logs: https://github.com/airRnot1106/nixpkgs-review-gha/actions/runs/53255094088/attempts/1
-
----
-### `x86_64-linux`
-:white_check_mark: 1 package built:
-
-- arbitre
-
----
-### `aarch64-linux`
-:white_check_mark: 1 package built:
-
-- arbitre
-
----
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-:white_check_mark: 1 package built:
-
-- arbitre
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
