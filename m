@@ -1,52 +1,140 @@
-From: "MuntasirSZN" <MuntasirSZN@users.noreply.github.com>
+From: "Muntasir Mahmud" <muntasir.joypurhat@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] dux-music: init at 0.2.0
-Date: Sat, 02 Jan 2027 12:25:26 +0000
-Message-ID: <610529@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] doubletake: init at 0.7.0
+Date: Sat, 02 Jan 2027 12:25:27 +0000
+Message-ID: <610529.patch.57c0507c6399@nixpkgs.nixlore.dev>
+In-Reply-To: <610529@nixpkgs.nixlore.dev>
+References: <610529@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610529
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610529/commits/57c0507c6399bedbb1c74259857fd11d19bd5e6f
 X-GitHub-Login: MuntasirSZN
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20270102122526.y5RIRiXAEx0DiJ6pO39A7QEXQzFoOuaa8G5_wW8rhS0@z>
 
-Adds dux-music from the dux suite. duxlabs are the maintainer.
-
-## Things done
-
-- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [X] Follows the [automation/AI policy].
-- Built on platform:
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [X] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+Signed-off-by: Muntasir Mahmud <muntasir.joypurhat@gmail.com>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/610529
-base-commit: 1a1a7401586308f36e7c737cc28f1b055ec2e4d3
+ pkgs/by-name/do/doubletake/package.nix | 114 +++++++++++++++++++++++++
+ 1 file changed, 114 insertions(+)
+ create mode 100644 pkgs/by-name/do/doubletake/package.nix
+
+diff --git a/pkgs/by-name/do/doubletake/package.nix b/pkgs/by-name/do/doubletake/package.nix
+new file mode 100644
+index 000000000000..c8d3edb68d05
+--- /dev/null
++++ b/pkgs/by-name/do/doubletake/package.nix
+@@ -0,0 +1,114 @@
++{
++  lib,
++  buildGoModule,
++  fetchFromGitHub,
++  installShellFiles,
++  makeWrapper,
++  nix-update-script,
++  pkg-config,
++  fdk_aac,
++  gst_all_1,
++  libpulseaudio,
++  pipewire,
++  pulseaudio,
++  xrandr,
++}:
++
++buildGoModule (finalAttrs: {
++  pname = "doubletake";
++  version = "0.7.0";
++
++  src = fetchFromGitHub {
++    owner = "omarroth";
++    repo = "doubletake";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-X2fQQxiel4IYOGaRNG0cS6XwXAzZkJ72tu0q6hlHVhU=";
++  };
++
++  vendorHash = "sha256-XOUpy/2uNOSMgAmxc7ZcjXWKn90Owswm+buAoZSaE54=";
++
++  nativeBuildInputs = [
++    pkg-config
++    installShellFiles
++    makeWrapper
++  ];
++
++  buildInputs = [
++    gst_all_1.gstreamer
++    gst_all_1.gst-plugins-base
++    fdk_aac
++  ];
++
++  subPackages = [ "cmd/doubletake" ];
++
++  tags = [ "fdk_aac" ];
++  env.CGO_ENABLED = "1";
++
++  ldflags = [
++    "-s"
++    "-w"
++    "-X doubletake/internal/version.Version=${finalAttrs.version}"
++    "-X doubletake/internal/version.Commit=${finalAttrs.src.tag}"
++  ];
++
++  # Tests need GStreamer plugins, a sound server and local sockets.
++  doCheck = false;
++
++  postInstall = ''
++    installManPage man/man1/doubletake.1
++    installShellCompletion --bash --name doubletake completions/doubletake.bash
++
++    install -Dm644 systemd/doubletake.service.in $out/lib/systemd/user/doubletake.service
++    substituteInPlace $out/lib/systemd/user/doubletake.service \
++      --replace-fail "@bindir@" "$out/bin"
++
++    install -Dm644 LICENSE COPYING.GPL -t $out/share/licenses/doubletake
++  '';
++
++  # libfdk-aac is dlopen()ed by soname, GStreamer plugins are looked up at runtime.
++  postFixup = ''
++    wrapProgram $out/bin/doubletake \
++      --prefix PATH : ${
++        lib.makeBinPath [
++          gst_all_1.gstreamer
++          pipewire
++          pulseaudio
++          xrandr
++        ]
++      } \
++      --prefix LD_LIBRARY_PATH : ${
++        lib.makeLibraryPath [
++          fdk_aac
++          libpulseaudio
++          pipewire
++        ]
++      } \
++      --prefix GST_PLUGIN_SYSTEM_PATH_1_0 : ${
++        lib.makeSearchPath "lib/gstreamer-1.0" (
++          with gst_all_1;
++          [
++            # The default (bin) output has no plugins.
++            gstreamer.out
++            gst-plugins-base
++            gst-plugins-good
++            gst-plugins-bad
++            gst-plugins-ugly
++            gst-libav
++          ]
++          ++ [ pipewire ]
++        )
++      }
++  '';
++
++  passthru.updateScript = nix-update-script { };
++
++  meta = {
++    description = "AirPlay sender: mirror a desktop and audio to Apple TV and other AirPlay receivers";
++    homepage = "https://github.com/omarroth/doubletake";
++    changelog = "https://github.com/omarroth/doubletake/releases/tag/v${finalAttrs.version}";
++    license = lib.licenses.lgpl3Plus;
++    maintainers = with lib.maintainers; [ MuntasirSZN ];
++    mainProgram = "doubletake";
++    platforms = lib.platforms.linux;
++  };
++})
