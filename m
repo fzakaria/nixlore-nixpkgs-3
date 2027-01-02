@@ -1,15 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Guelakais" <Guelakais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.11] actual-server: 26.12.0 -> 27.1.0
-Date: Sat, 02 Jan 2027 14:39:06 +0000
-Message-ID: <610640.merged.1798900746@nixpkgs.nixlore.dev>
-In-Reply-To: <610640@nixpkgs.nixlore.dev>
-References: <610640@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] spliit: init at 1.30.0
+Date: Sat, 02 Jan 2027 14:39:23 +0000
+Message-ID: <610483.r6590567024@nixpkgs.nixlore.dev>
+In-Reply-To: <610483@nixpkgs.nixlore.dev>
+References: <610483@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610640
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610483#pullrequestreview-6590567024
+X-GitHub-Login: Guelakais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.11 as 44f6d5faa08457c5c399bbbd2237a6ad3360f4ae.
+Approved.
+
+Reviewed-by: Guelakais <Guelakais@users.noreply.github.com>
