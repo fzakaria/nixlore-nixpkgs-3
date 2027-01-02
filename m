@@ -1,21 +1,41 @@
-From: "keenanweaver" <keenanweaver@users.noreply.github.com>
+From: "debtquity" <debtquity@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] teamspeak_server: 3.13.7 -> 3.13.9
-Date: Sat, 02 Jan 2027 15:22:50 +0000
-Message-ID: <599580.r6590753085@nixpkgs.nixlore.dev>
-In-Reply-To: <599580@nixpkgs.nixlore.dev>
-References: <599580@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] pumpkin: Fix misconfigured source version
+Date: Sat, 02 Jan 2027 15:23:28 +0000
+Message-ID: <604293.c8310087808@nixpkgs.nixlore.dev>
+In-Reply-To: <604293@nixpkgs.nixlore.dev>
+References: <604293@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599580#pullrequestreview-6590753085
-X-GitHub-Login: keenanweaver
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604293#issuecomment-8310087808
+X-GitHub-Login: debtquity
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+## `nixpkgs-review` result
 
-As indicated, please review the [contributing guidelines](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), readd the template, and add the necessary trailers.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-> Quite new to NixOS and the merging process, out of interest how long does it normally take to be approved by the maintainers?
+Command: `nixpkgs-review pr 604293`
+Commit: `5ce5a19a8d79ad027a8099ed8aed53f4cd0c6762`
 
-There's really no 'normal'. It's all volunteer work.
+---
+### `x86_64-linux`
+
+  ✅ 1 package built:
+
+- pumpkin
+
+---
+### `aarch64-linux`
+
+  ✅ 1 package built:
+
+- pumpkin
+
+---
+### `aarch64-darwin`
+
+  ✅ 1 package built:
+
+- pumpkin
