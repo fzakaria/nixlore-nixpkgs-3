@@ -1,16 +1,15 @@
-From: "KiaraGrouwstra" <KiaraGrouwstra@users.noreply.github.com>
+From: "cu1ch3n" <cu1ch3n@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] lib.options: add `optionToDoc`
-Date: Sat, 02 Jan 2027 10:25:39 +0000
-Message-ID: <553364.c8304713255@nixpkgs.nixlore.dev>
-In-Reply-To: <553364@nixpkgs.nixlore.dev>
-References: <553364@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] autosubst2: use justStaticExecutables
+Date: Sat, 02 Jan 2027 10:26:26 +0000
+Message-ID: <584024.c8304726468@nixpkgs.nixlore.dev>
+In-Reply-To: <584024@nixpkgs.nixlore.dev>
+References: <584024@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553364#issuecomment-8304713255
-X-GitHub-Login: KiaraGrouwstra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584024#issuecomment-8304726468
+X-GitHub-Login: cu1ch3n
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-in retrospect, the PR description now no longer mentions a goal, raising the question: how do we validate if goals here are met?
-if custom LSPs are the goal, this might be a good time to prototype one based on your work here and get a sense of what it does for them (improved features? simplify their implementation?).
+@NixOS/nixpkgs-merge-bot merge
