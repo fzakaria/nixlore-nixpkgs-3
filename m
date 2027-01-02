@@ -1,65 +1,27 @@
-From: "Angel J" <78835633+iamanaws@users.noreply.github.com>
+From: "MatthewCroughan" <MatthewCroughan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] avalanche-cli: enable checks
-Date: Sun, 27 Dec 2026 21:09:07 +0000
-Message-ID: <608221.patch.05aedc806187@nixpkgs.nixlore.dev>
-In-Reply-To: <608221@nixpkgs.nixlore.dev>
-References: <608221@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] droid-juicer: init at 0.4.3
+Date: Sat, 02 Jan 2027 02:22:14 +0000
+Message-ID: <603632.rc5120174084@nixpkgs.nixlore.dev>
+In-Reply-To: <603632.patch.2137e3172618@nixpkgs.nixlore.dev>
+References: <603632@nixpkgs.nixlore.dev> <603632.patch.2137e3172618@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608221/commits/05aedc806187f9f3daf73d55b160084ec6061354
-X-GitHub-Login: iamanaws
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603632#discussion_r5120174084
+X-GitHub-Login: MatthewCroughan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Assisted-by: Codex (GPT-6.3-Astra)
----
- pkgs/by-name/av/avalanche-cli/package.nix | 26 ++++++++++++++++++++---
- 1 file changed, 23 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/by-name/dr/droid-juicer/package.nix b/pkgs/by-name/dr/droid-juicer/package.nix
+> @@ -0,0 +1,72 @@
+> [...]
+> +    })
+> +    # https://gitlab.com/mobian1/droid-juicer/-/merge_requests/48
+> +    (fetchpatch2 {
+> +      name = "allow-specifying-paths-from-env.patch";
+> +      url = "https://gitlab.com/phodina/droid-juicer/-/commit/08e29ed3f0700897c044007a112b0a698dc70aa8.patch";
+> +      hash = "sha256-Y2E+2yPqsWSoHSQ2DV5mWPYex1J0Ocp+W+kK2aF6tKo=";
+> +    })
+> +    (fetchpatch2 {
 
-diff --git a/pkgs/by-name/av/avalanche-cli/package.nix b/pkgs/by-name/av/avalanche-cli/package.nix
-index ed458574ce7b..b6e0a48bb688 100644
---- a/pkgs/by-name/av/avalanche-cli/package.nix
-+++ b/pkgs/by-name/av/avalanche-cli/package.nix
-@@ -5,6 +5,7 @@
-   stdenv,
-   buildPackages,
-   buildGoModule,
-+  darwin,
-   fetchFromGitHub,
-   versionCheckHook,
-   installShellFiles,
-@@ -77,11 +78,30 @@ buildGoModule (finalAttrs: {
-         --zsh <(${exe} completion zsh)
-     '';
- 
-+  excludedPackages = [ "tests/e2e" ];
-+
-+  # TestFindByRunningProcess uses ps on Darwin.
-+  nativeCheckInputs = lib.optionals stdenv.hostPlatform.isDarwin [ darwin.ps ];
-+
-+  checkFlags =
-+    let
-+      skippedTests = [
-+        # These tests contact GitHub or Google.
-+        "TestRequestURL"
-+        "TestValidateURL"
-+        "TestValidateRepoBranch"
-+        "TestValidateRepoFile"
-+        "TestCaptureURLWithMonkeyPatch"
-+        "TestCaptureRepoBranchWithMonkeyPatch"
-+        "TestCaptureRepoFileWithMonkeyPatch"
-+      ]
-+      # TestHost starts an SSH server on a fixed port and writes to /tmp.
-+      ++ lib.optional stdenv.hostPlatform.isDarwin "TestHost";
-+    in
-+    [ "-skip=^(${lib.concatStringsSep "|" skippedTests})$" ];
-+
-   nativeInstallCheckInputs = [ versionCheckHook ];
-   doInstallCheck = true;
--  versionCheckProgram = "${placeholder "out"}/bin/avalanche";
--
--  doCheck = false;
- 
-   meta = {
-     description = "Command line tool that gives developers access to everything Avalanche";
+This one is lacking a reference to an upstream PR to the droid-juicer project, demonstrating that it's actually ever going to be merged.
