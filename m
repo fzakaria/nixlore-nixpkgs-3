@@ -1,45 +1,15 @@
-From: "Tom Hunze" <dev@thunze.de>
+From: "R1n4eu" <R1n4eu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 058/100] webkitgtk_{4_1,6_0}: 2.54.3 -> 2.54.6
-Date: Sat, 02 Jan 2027 05:24:55 +0000
-Message-ID: <610441.patch.f3ced5a9633c@nixpkgs.nixlore.dev>
+Subject: [PATCH 059/100] python3Packages.iamdata: 0.1.202612311 -> 0.1.202701011 (#610113)
+Date: Sat, 02 Jan 2027 05:24:56 +0000
+Message-ID: <610441.patch.416a8df9f866@nixpkgs.nixlore.dev>
 In-Reply-To: <610441@nixpkgs.nixlore.dev>
 References: <610441@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610441/commits/f3ced5a9633c691a3c34264bcdc9d91d39987010
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610441/commits/416a8df9f8665d4ea7279ddc97bc9b1af2fb7ce0
 X-GitHub-Login: R1n4eu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/WebKit/WebKit/compare/webkitgtk-2.54.3...webkitgtk-2.54.6
-Changelog: https://webkitgtk.org/2026/12/02/webkitgtk2.54.4-released.html
-Changelog: https://webkitgtk.org/2026/12/14/webkitgtk2.54.5-released.html
-Changelog: https://webkitgtk.org/2026/12/23/webkitgtk2.54.6-released.html
-Security advisory: https://webkitgtk.org/security/WSA-2026-0008.html
----
- pkgs/by-name/we/webkitgtk_6_0/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/we/webkitgtk_6_0/package.nix b/pkgs/by-name/we/webkitgtk_6_0/package.nix
-index e248510e3843..ef2c540fcb92 100644
---- a/pkgs/by-name/we/webkitgtk_6_0/package.nix
-+++ b/pkgs/by-name/we/webkitgtk_6_0/package.nix
-@@ -86,7 +86,7 @@ in
- # https://webkitgtk.org/2024/10/04/webkitgtk-2.46.html recommends building with clang.
- clangStdenv.mkDerivation (finalAttrs: {
-   pname = "webkitgtk";
--  version = "2.54.3";
-+  version = "2.54.6";
-   name = "webkitgtk-${finalAttrs.version}+abi=${abiVersion}";
- 
-   outputs = [
-@@ -101,7 +101,7 @@ clangStdenv.mkDerivation (finalAttrs: {
- 
-   src = fetchurl {
-     url = "https://webkitgtk.org/releases/webkitgtk-${finalAttrs.version}.tar.xz";
--    hash = "sha256-J3nBtG+Idi6EAGUCcboURS3E4ws3BZmBVS2LVit9CGI=";
-+    hash = "sha256-gFqpCHCpTCKDLPJjCsuSrz6e9/yJkrxwE0xENIPRyhs=";
-   };
- 
-   patches = lib.optionals clangStdenv.hostPlatform.isLinux [
+[nixlore: commit 416a8df9f8665d4ea7279ddc97bc9b1af2fb7ce0 is a merge and has no patch of its own.]
