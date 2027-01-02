@@ -1,45 +1,54 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "Patka" <patka@patka.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 002/100] python3Packages.ha-mcp: fix tests with pytest 9.2
-Date: Sat, 02 Jan 2027 05:23:59 +0000
-Message-ID: <610441.patch.2557a39829d3@nixpkgs.nixlore.dev>
+Subject: [PATCH 003/100] symfony-cli: fix cross compilation
+Date: Sat, 02 Jan 2027 05:24:00 +0000
+Message-ID: <610441.patch.f1b180cffcec@nixpkgs.nixlore.dev>
 In-Reply-To: <610441@nixpkgs.nixlore.dev>
 References: <610441@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610441/commits/2557a39829d3b4265b4e431b473c3d2b716d695d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610441/commits/f1b180cffceccb4bd5254f979d1df0d1124a2d45
 X-GitHub-Login: R1n4eu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Pin the test runner to pytest 9.1 because pytest 9.2 monkeypatch changes break _CommandSurface teardown.
-
-Assisted-by: OpenCode (mistral-5-flash)
 ---
- pkgs/development/python-modules/ha-mcp/default.nix | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+ pkgs/by-name/sy/symfony-cli/package.nix | 11 +++++++----
+ 1 file changed, 7 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/python-modules/ha-mcp/default.nix b/pkgs/development/python-modules/ha-mcp/default.nix
-index f26d61d49a85..9a7373e62ecc 100644
---- a/pkgs/development/python-modules/ha-mcp/default.nix
-+++ b/pkgs/development/python-modules/ha-mcp/default.nix
-@@ -34,7 +34,7 @@
-   pytest-asyncio,
-   pytest-timeout,
-   pytest-xdist,
--  pytestCheckHook,
-+  pytest9_1CheckHook,
-   python-dotenv,
-   python-multipart,
-   pyyaml,
-@@ -134,7 +134,9 @@ buildPythonPackage (finalAttrs: {
-     pytest-asyncio
-     pytest-timeout
-     pytest-xdist
--    pytestCheckHook
-+    # pytest 9.2's __dict__ lookup breaks _CommandSurface monkeypatch teardown:
-+    # https://github.com/pytest-dev/pytest/pull/14969
-+    pytest9_1CheckHook
-     quickjs
-     ruamel-yaml
-     testcontainers
+diff --git a/pkgs/by-name/sy/symfony-cli/package.nix b/pkgs/by-name/sy/symfony-cli/package.nix
+index 7b59c9db853d..277d1fd777f0 100644
+--- a/pkgs/by-name/sy/symfony-cli/package.nix
++++ b/pkgs/by-name/sy/symfony-cli/package.nix
+@@ -2,6 +2,7 @@
+   buildGoModule,
+   fetchFromGitHub,
+   lib,
++  stdenv,
+   nix-update-script,
+   testers,
+   symfony-cli,
+@@ -38,9 +39,10 @@ buildGoModule (finalAttrs: {
+     ldflags+=("-X main.buildDate=$(cat SOURCE_DATE)")
+   '';
+ 
+-  buildInputs = [ makeBinaryWrapper ];
+-
+-  nativeBuildInputs = [ installShellFiles ];
++  nativeBuildInputs = [
++    installShellFiles
++    makeBinaryWrapper
++  ];
+ 
+   postInstall = ''
+     mkdir $out/libexec
+@@ -48,7 +50,8 @@ buildGoModule (finalAttrs: {
+ 
+     makeBinaryWrapper $out/libexec/symfony $out/bin/symfony \
+       --prefix PATH : ${lib.makeBinPath [ nssTools ]}
+-
++  ''
++  + lib.optionalString (stdenv.buildPlatform.canExecute stdenv.hostPlatform) ''
+     installShellCompletion --cmd symfony \
+       --bash <($out/bin/symfony completion bash) \
+       --fish <($out/bin/symfony completion fish) \
