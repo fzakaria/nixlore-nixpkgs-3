@@ -1,27 +1,16 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "ludat" <ludat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] openshell: 0.0.116 -> 0.1.15, openshell-{gateway,sandbox,driver-podman}: init at 0.1.15
-Date: Fri, 25 Dec 2026 13:40:25 +0000
-Message-ID: <607220.r6508151854@nixpkgs.nixlore.dev>
+Date: Sat, 02 Jan 2027 00:38:55 +0000
+Message-ID: <607220.c8294872962@nixpkgs.nixlore.dev>
 In-Reply-To: <607220@nixpkgs.nixlore.dev>
 References: <607220@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607220#pullrequestreview-6508151854
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607220#issuecomment-8294872962
+X-GitHub-Login: ludat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261225134025.ZaLnWypf3J70NyEIN9c55FXuThd-dfTBZFFMJbgFzFc@z>
+Message-ID: <20270102003855.f6QI6A_KLCoL5ex23Rqj24k5reVmR9yrWgLpQgigWmE@z>
 
-Thanks for contributing to the documentation.
-
-Follow the [documentation style guide](https://github.com/NixOS/nixpkgs/blob/master/doc/styleguide.md), especially:
-
-- Show, don’t tell. Start with a minimal working example. Explain after the code.
-- Avoid meta-commentary. Don’t write "This section explains how to…".
-- Use present tense, imperative mood, and active voice. For example: "Run the command," not "The user should run the following command."
-- Avoid vague references like "this" when the referent is unclear. Write "This command creates a folder," not "This will create a folder."
-- Be direct. Avoid "should", "might", "typically", and "usually".
-- Cut filler words like "simply", "just", "easily", and "basically". Use "to" instead of "in order to".
-
-For larger changes, such as adding or removing whole sections, ask the NixOS documentation team for review.
+@Bad3r Looks like the CI is rejecting the merge master commit, maybe you should try to rebase I guess
