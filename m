@@ -1,15 +1,21 @@
-From: "symphorien" <symphorien@users.noreply.github.com>
+From: "keenanweaver" <keenanweaver@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] coost: 3.0.2 -> 4.0.1
-Date: Sat, 02 Jan 2027 15:22:25 +0000
-Message-ID: <606064.merged.1798903345@nixpkgs.nixlore.dev>
-In-Reply-To: <606064@nixpkgs.nixlore.dev>
-References: <606064@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] teamspeak_server: 3.13.7 -> 3.13.9
+Date: Sat, 02 Jan 2027 15:22:50 +0000
+Message-ID: <599580.r6590753085@nixpkgs.nixlore.dev>
+In-Reply-To: <599580@nixpkgs.nixlore.dev>
+References: <599580@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606064
-X-GitHub-Login: symphorien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599580#pullrequestreview-6590753085
+X-GitHub-Login: keenanweaver
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ba8d2adb2e998022fcdf6ed47ef0e452204df369.
+Changes requested.
+
+As indicated, please review the [contributing guidelines](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), readd the template, and add the necessary trailers.
+
+> Quite new to NixOS and the merging process, out of interest how long does it normally take to be approved by the maintainers?
+
+There's really no 'normal'. It's all volunteer work.
