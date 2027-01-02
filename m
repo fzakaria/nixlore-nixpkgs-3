@@ -1,33 +1,30 @@
-From: "fk29g" <fk29g@users.noreply.github.com>
+From: "patka-123" <patka-123@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] jump-rs: init at 0.1.7
-Date: Sat, 02 Jan 2027 12:48:24 +0000
-Message-ID: <610532.r6590093029@nixpkgs.nixlore.dev>
-In-Reply-To: <610532@nixpkgs.nixlore.dev>
-References: <610532@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] php.buildComposerProject2: speed up builds
+Date: Sat, 02 Jan 2027 12:50:14 +0000
+Message-ID: <610522.c8307213952@nixpkgs.nixlore.dev>
+In-Reply-To: <610522@nixpkgs.nixlore.dev>
+References: <610522@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610532#pullrequestreview-6590093029
-X-GitHub-Login: fk29g
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610522#issuecomment-8307213952
+X-GitHub-Login: patka-123
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Was this PR description and the patch itself written by a human? If an LLM was
-involved, this needs to be disclosed. And in the case of the description, is
-generally not permitted.
+> Interesting ! I was not aware of these details. Thanks for it !
+> 
+> Just one small remark:
+> 
+> > Run composer install offline in the install hook, as its network requests can't succeed in the sandbox.
+> 
+> Actually, Composer does not need network access here because the `vendor` directory is already present. That's why I removed the environment variable in the first place. Although it does not do any harm, I do not think we need to add it back... You know, less code is better code! 😉
+> 
+> That said, I would not block the PR over this if you feel it's worth keeping.
 
-See https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+Sure, it can't succeed in the sandbox, but it still tries. `COMPOSER_DISABLE_NETWORK` is the only way to tell Composer to not even bother. It's not that big of a saving, but it's ~0.6s per build (many builds just take 2-3s in total). And witout it, it shows up in the build log as:
 
-Also, this project does not seem to meet the criteria outlined in the [quick
-start to adding a package](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#quick-start-to-adding-a- package).
-
-In particular:
-
-> Is the package ready for general use? We don't want to include projects that
-> are too immature or are going to be abandoned immediately. In case of doubt,
-> check with upstream.
-
-> Many upstream developers submit their own projects for inclusion in Nixpkgs.
-> While these PRs are welcomed, this is often a sign that the package doesn't
-> yet meet the userbase requirements. Consider waiting for another user of your
-> project to submit it instead.
+```
+Filter list data could not be fetched from some sources (ignored per policy.ignore-unreachable); matches may be incomplete:
+  - curl error 6 while downloading https://repo.packagist.org/packages.json: Could not resolve host: repo.packagist.org
+```
