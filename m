@@ -1,33 +1,51 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Sha1rholder" <Sha1rholder@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vscode-extensions.james-yu.latex-workshop: 10.20.1 -> 10.21.1
-Date: Sat, 02 Jan 2027 07:10:29 +0000
-Message-ID: <610465.patch.2cfe28a044c7@nixpkgs.nixlore.dev>
-In-Reply-To: <610465@nixpkgs.nixlore.dev>
-References: <610465@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.11] nushell: 0.116.1 -> 0.118.0
+Date: Sat, 02 Jan 2027 07:12:48 +0000
+Message-ID: <610466@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610465/commits/2cfe28a044c7d35f1210089d2b3c0a775ad9be65
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610466
+X-GitHub-Login: Sha1rholder
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../vscode/extensions/james-yu.latex-workshop/default.nix     | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+https://www.nushell.sh/blog/2026-12-19-nushell_v0_118_0.html
 
-diff --git a/pkgs/applications/editors/vscode/extensions/james-yu.latex-workshop/default.nix b/pkgs/applications/editors/vscode/extensions/james-yu.latex-workshop/default.nix
-index db679c567bcd..5021ccc83257 100644
---- a/pkgs/applications/editors/vscode/extensions/james-yu.latex-workshop/default.nix
-+++ b/pkgs/applications/editors/vscode/extensions/james-yu.latex-workshop/default.nix
-@@ -7,8 +7,8 @@ vscode-utils.buildVscodeMarketplaceExtension {
-   mktplcRef = {
-     name = "latex-workshop";
-     publisher = "James-Yu";
--    version = "10.20.1";
--    hash = "sha256-Ojl/qXmKQwIVq9e6L1km8XjbrFB9Nh7R7GD0e3D1a5A=";
-+    version = "10.21.1";
-+    hash = "sha256-CbuzZAZLeKiQTWev+H9JnqgeVKfsov0yzFUCCEG75xw=";
-   };
-   meta = {
-     changelog = "https://marketplace.visualstudio.com/items/James-Yu.latex-workshop/changelog";
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/610466
+base-commit: 616b8a16ce41e37b72b0e5437b2b489ba0978532
