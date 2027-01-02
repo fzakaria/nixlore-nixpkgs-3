@@ -1,41 +1,56 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] dolibarr: 24.0.4 -> 24.0.5
-Date: Sat, 02 Jan 2027 06:59:45 +0000
-Message-ID: <610459.patch.a7939a74a18b@nixpkgs.nixlore.dev>
-In-Reply-To: <610459@nixpkgs.nixlore.dev>
-References: <610459@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.shandy-sqlfmt: rename from sqlfmt
+Date: Sat, 02 Jan 2027 07:03:14 +0000
+Message-ID: <610261.c8301374387@nixpkgs.nixlore.dev>
+In-Reply-To: <610261@nixpkgs.nixlore.dev>
+References: <610261@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610459/commits/a7939a74a18b416058d5cccc9c1bcc73facd4737
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610261#issuecomment-8301374387
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/Dolibarr/dolibarr/compare/24.0.4...24.0.5
+## `nixpkgs-review` result
 
-Changelog: https://github.com/Dolibarr/dolibarr/releases/tag/24.0.5
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 610261`
+Commit: `be5d252663641a76811f59904097a598e8d974d9`
+
 ---
- pkgs/by-name/do/dolibarr/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### `x86_64-linux`
 
-diff --git a/pkgs/by-name/do/dolibarr/package.nix b/pkgs/by-name/do/dolibarr/package.nix
-index b3e4a22ecd1a..6e3e5a3a245b 100644
---- a/pkgs/by-name/do/dolibarr/package.nix
-+++ b/pkgs/by-name/do/dolibarr/package.nix
-@@ -8,13 +8,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "dolibarr";
--  version = "24.0.4";
-+  version = "24.0.5";
- 
-   src = fetchFromGitHub {
-     owner = "Dolibarr";
-     repo = "dolibarr";
-     tag = finalAttrs.version;
--    hash = "sha256-tFHRiW6usKrR+8HhnX6pX/ooXlqI4mDQ5Y9cGO0myV0=";
-+    hash = "sha256-s19eEAM+uWNg1Up811RTp7+9QnQeeaXBl3B6n7qczGo=";
-   };
- 
-   dontBuild = true;
+  ⏩ 1 package present in ofBorg's evaluation, but not found in the checkout:
+
+- python314Packages.sqlfmt
+
+  ✅ 2 packages built:
+
+- python314Packages.shandy-sqlfmt
+- harlequin
+
+---
+### `aarch64-linux`
+
+  ⏩ 1 package present in ofBorg's evaluation, but not found in the checkout:
+
+- python314Packages.sqlfmt
+
+  ✅ 2 packages built:
+
+- python314Packages.shandy-sqlfmt
+- harlequin
+
+---
+### `aarch64-darwin`
+
+  ⏩ 1 package present in ofBorg's evaluation, but not found in the checkout:
+
+- python314Packages.sqlfmt
+
+  ✅ 2 packages built:
+
+- python314Packages.shandy-sqlfmt
+- harlequin
