@@ -1,39 +1,52 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "davidkna" <davidkna@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] freediameter: 2.0.1-unstable-2026-12-16 -> 2.0.1-unstable-2027-01-02
-Date: Sat, 02 Jan 2027 09:59:20 +0000
-Message-ID: <610500.patch.097269ad8760@nixpkgs.nixlore.dev>
-In-Reply-To: <610500@nixpkgs.nixlore.dev>
-References: <610500@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] starship: 1.28.1 -> 1.28.2
+Date: Sat, 02 Jan 2027 09:59:49 +0000
+Message-ID: <610501@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610500/commits/097269ad87606567bab1fee8d5de6c9a38b6cf1f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610501
+X-GitHub-Login: davidkna
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/fr/freediameter/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Changelog: https://github.com/starship/starship/releases/tag/v1.28.2
+Security: This release contains fixes for GHSA-jj8w-859x-3rf3, GHSA-mg3p-g5v8-7h22, GHSA-6r83-wv2x-v8mw, GHSA-8vjr-h343-xhwj, GHSA-5p63-fp7g-7x3m, and GHSA-h7w8-gx2v-g947.
 
-diff --git a/pkgs/by-name/fr/freediameter/package.nix b/pkgs/by-name/fr/freediameter/package.nix
-index 5ec99d5c0aaa..b2246bc33d01 100644
---- a/pkgs/by-name/fr/freediameter/package.nix
-+++ b/pkgs/by-name/fr/freediameter/package.nix
-@@ -14,13 +14,13 @@
- }:
- stdenv.mkDerivation (finalAttrs: {
-   pname = "freediameter";
--  version = "2.0.1-unstable-2026-12-16";
-+  version = "2.0.1-unstable-2027-01-02";
- 
-   src = fetchFromGitHub {
-     owner = "freeDiameter";
-     repo = "freeDiameter";
--    rev = "0014585ccca74dd59a8adeff885b23e9ed5ded71";
--    hash = "sha256-UrOjd1X/DKxi7zKwMkfzNNeRu7Ab663AggCC87rIPBc=";
-+    rev = "0dd1627a947469a002e5d7e1c1389bd7758f4095";
-+    hash = "sha256-ZDpeQo9I9SrUHhG2EmBXuJhqG03783b886r/OyBP7jE=";
-   };
- 
-   strictDeps = true;
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/610501
+base-commit: b7782e86d9a3c8ac1981a5efb2fbc4faaa957323
