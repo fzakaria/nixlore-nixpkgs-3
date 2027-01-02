@@ -1,30 +1,44 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "amadejkastelic" <amadejkastelic@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] phpstan: 2.4.0 -> 2.4.1
-Date: Sat, 02 Jan 2027 06:01:14 +0000
-Message-ID: <610399.c8300349515@nixpkgs.nixlore.dev>
-In-Reply-To: <610399@nixpkgs.nixlore.dev>
-References: <610399@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] iloader: 2.4.5 -> 2.4.9
+Date: Sat, 02 Jan 2027 06:01:44 +0000
+Message-ID: <608841.c8300358311@nixpkgs.nixlore.dev>
+In-Reply-To: <608841@nixpkgs.nixlore.dev>
+References: <608841@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610399#issuecomment-8300349515
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608841#issuecomment-8300358311
+X-GitHub-Login: amadejkastelic
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@patka-123 wants to merge this PR.
+## :x: `nixpkgs-review` result
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
-  - :white_check_mark: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-- :white_check_mark: patka-123 is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
-- :white_check_mark: patka-123 is a maintainer of all touched packages on the master branch.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`f30609a`](https://github.com/Defelo/nixpkgs-review-gha/commit/f30609a21623c2f1c38db22c75e1982bf927f2fd))
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+Command: `nixpkgs-review pr 608841`
+Commit: [`78520661d378b28d2adbbd5ca47fa304065fe0a0`](https://github.com/NixOS/nixpkgs/commit/78520661d378b28d2adbbd5ca47fa304065fe0a0) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/78520661d378b28d2adbbd5ca47fa304065fe0a0..pull/608841/head))
+Merge: [`b25cc25d1c580db4091a191cec7b6d6ac4a273bb`](https://github.com/NixOS/nixpkgs/commit/b25cc25d1c580db4091a191cec7b6d6ac4a273bb)
+
+Logs: https://github.com/amadejkastelic/nixpkgs-review-gha/actions/runs/53190622648/attempts/2
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- iloader
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- iloader
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :x: 1 package failed to build:
+
+- iloader
