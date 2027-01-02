@@ -1,20 +1,20 @@
 From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: GPAC MPEG Form Layout Constraint Handlers mpeg4_form.c sv_apply out-of-bounds
-Date: Sat, 02 Jan 2027 13:53:58 +0000
-Message-ID: <610614@nixpkgs.nixlore.dev>
+Subject: GNOME Evolution 3.35.1 through 3.62.2 NULL Pointer Dereference via vCard Save Handler
+Date: Sat, 02 Jan 2027 13:54:03 +0000
+Message-ID: <610615@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/610614
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/610615
 X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2027-0056)
+[Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2027-0057)
 
-## [CVE-2026-163796](https://tracker.security.nixos.org/suggestions/by-id/104313) ([NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-163796))
+## [CVE-2026-163878](https://tracker.security.nixos.org/suggestions/by-id/104314) ([NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-163878))
 
-**2.1 LOW** | CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:P/VC:N/VI:N/VA:L/SC:N/SI:N/SA:N/E:P
+**5.3 MEDIUM** | CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:P/VC:N/VI:N/VA:L/SC:N/SI:N/SA:N
 - CVSS version (CVSS): 4.0
 - Attack Vector (AV): Network (N)
 - Attack Complexity (AC): Low (L)
@@ -27,7 +27,6 @@ Content-Transfer-Encoding: 8bit
 - Subsequent System Impact Confidentiality (SC): None (N)
 - Subsequent System Impact Integrity (SI): None (N)
 - Subsequent System Impact Availability (SA): None (N)
-- Exploit Maturity (E): POC (P)
 - Modified Attack Vector (MAV): Network (N)
 - Modified Attack Complexity (MAC): Low (L)
 - Modified Attack Requirement (MAT): None (N)
@@ -48,33 +47,26 @@ Content-Transfer-Encoding: 8bit
 - Confidentiality Req. (CR): Not Defined (X)
 - Integrity Req. (IR): Not Defined (X)
 - Availability Req. (AR): Not Defined (X)
+- Exploit Maturity (E): Not Defined (X)
 
-**GPAC MPEG Form Layout Constraint Handlers mpeg4_form.c sv_apply out-of-bounds**
-A vulnerability was identified in GPAC 26.07.0. This vulnerability affects the function sh_apply/sv_apply of the file src/compositor/mpeg4_form.c of the component MPEG Form Layout Constraint Handlers. Such manipulation leads to out-of-bounds read. The attack can be executed remotely. The exploit is publicly available and might be used. The pull request to fix this issue awaits acceptance.
+**GNOME Evolution 3.35.1 through 3.62.2 NULL Pointer Dereference via vCard Save Handler**
+GNOME Evolution from 3.35.1 through 3.62.2 contains a NULL pointer dereference vulnerability in mail_part_vcard_save_clicked_cb() that allows remote attackers to crash the client via a forged button. Attackers can send an HTML email containing a Save To Addressbook class button without a value attribute, crashing Evolution when clicked in preview.
 
 ### References
 
-- https://github.com/gpac/gpac/ (`product`)
-- [VDB-468417 | GPAC MPEG Form Layout Constraint Handlers mpeg4_form.c sv_apply out-of-bounds](https://vuldb.com/vuln/468417) (`vdb-entry`, `technical-description`)
-- [Submit #1174614 | GPAC  GPAC (libgpac compositor; MPEG-4/VRML Form node constraint handling; MP4Box and gpac CLIs) 26.08-DEV, master HEAD commit 2eb4054f9c8b23ab4a88f312e50de409cebb8067 (2026-12-16) Out-of-bounds Read (stack array index underflow leading to wild](https://vuldb.com/submit/1174614) (`third-party-advisory`)
-- [VDB-468417 | CTI Indicators (IOB, IOC, IOA)](https://vuldb.com/vuln/468417/cti) (`permissions-required`, `signature`)
-- [CVE-2026-163796 | CVE Analysis and Report](https://vuldb.com/cve/CVE-2026-163796) (`third-party-advisory`)
-- https://github.com/gpac/gpac/pull/4252 (`patch`, `issue-tracking`)
-- https://github.com/gpac/gpac/issues/4194 (`issue-tracking`)
-- https://github.com/user-attachments/files/36533427/poc.zip (`broken-link`, `exploit`)
+- [VulnCheck Advisory: GNOME Evolution 3.35.1 through 3.62.2 NULL Pointer Dereference via vCard Save Handler](https://www.vulncheck.com/advisories/CVE-2026-163878) (`third-party-advisory`)
+- https://gitlab.gnome.org/GNOME/evolution/-/merge_requests/267 (`issue-tracking`)
+- https://gitlab.gnome.org/GNOME/evolution/-/blob/3.62.2/src/modules/vcard-inline/e-mail-part-vcard.c#L69-L92 (`technical-description`)
 
 ## Affected packages
 
-- `gpac` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+gpac+in%3Atitle))
-  - 26.07.0@master
-  - 26.07.0@release-26.11
-- `gpac-unstable` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+gpac-unstable+in%3Atitle))
-  - 26.07.0-unstable-2026-12-17@master
-  - 26.07.0-unstable-2026-12-17@release-26.11
+- `evolution` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+evolution+in%3Atitle))
+  - 3.62.2@master
+  - 3.62.2@release-26.11
 
 ## Affected package maintainers
 
-@thesn10, @mgdelacroix
+@bobby285271, @nekowinston, @theCapypara, @jtojnar, @thunze
 
 # Next steps
 
@@ -82,4 +74,4 @@ A vulnerability was identified in GPAC 26.07.0. This vulnerability affects the f
 - Backports are usually needed: [Backporting security fixes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#how-to-backport-pull-requests)
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/610614
+GitHub: https://github.com/NixOS/nixpkgs/issues/610615
