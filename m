@@ -1,61 +1,47 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 033/100] essh: 0.4.1 -> 0.4.2
-Date: Sat, 02 Jan 2027 14:10:55 +0000
-Message-ID: <610635.patch.dc219da8c532@nixpkgs.nixlore.dev>
+Subject: [PATCH 034/100] cnspec: 14.24.0 -> 14.25.0
+Date: Sat, 02 Jan 2027 14:10:56 +0000
+Message-ID: <610635.patch.9c5e714902f5@nixpkgs.nixlore.dev>
 In-Reply-To: <610635@nixpkgs.nixlore.dev>
 References: <610635@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610635/commits/dc219da8c5325908b09e2a0645565761894845ad
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610635/commits/9c5e714902f58549b8ba6ee4a8274b7677caf81a
 X-GitHub-Login: imcvampire
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/matthart1983/essh/releases/tag/v0.4.2
----
- pkgs/by-name/es/essh/package.nix | 12 ++++++++----
- 1 file changed, 8 insertions(+), 4 deletions(-)
+Diff: https://github.com/mondoohq/cnspec/compare/v14.24.0...v14.25.0
 
-diff --git a/pkgs/by-name/es/essh/package.nix b/pkgs/by-name/es/essh/package.nix
-index 208719da1055..5a6c6fa5f878 100644
---- a/pkgs/by-name/es/essh/package.nix
-+++ b/pkgs/by-name/es/essh/package.nix
-@@ -1,6 +1,7 @@
- {
-   lib,
-   stdenv,
-+  aws-lc,
-   fetchFromGitHub,
-   pkg-config,
-   rustPlatform,
-@@ -10,22 +11,25 @@
+Changelog: https://github.com/mondoohq/cnspec/releases/tag/v14.25.0
+---
+ pkgs/by-name/cn/cnspec/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/cn/cnspec/package.nix b/pkgs/by-name/cn/cnspec/package.nix
+index 05c7564b64f2..74cc0209eea8 100644
+--- a/pkgs/by-name/cn/cnspec/package.nix
++++ b/pkgs/by-name/cn/cnspec/package.nix
+@@ -9,18 +9,18 @@
  
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "essh";
--  version = "0.4.1";
-+  version = "0.4.2";
+ buildGo127Module (finalAttrs: {
+   pname = "cnspec";
+-  version = "14.24.0";
++  version = "14.25.0";
  
    src = fetchFromGitHub {
-     owner = "matthart1983";
-     repo = "essh";
+     owner = "mondoohq";
+     repo = "cnspec";
      tag = "v${finalAttrs.version}";
--    hash = "sha256-amv4//HWf928oKHiZEdhJo4EzeFDCDXSz2fy7PT0CIs=";
-+    hash = "sha256-HuHnjMhRFZ4Ef7ADaDVtO5hvjsPLAK6zU7ODA9+UrJ4=";
+-    hash = "sha256-TcCau4H2oRafxuEsOmVOwt6pFUCsguipp6LWa45xfLs=";
++    hash = "sha256-zYGiZIp++Ymwe6Pq3PAzqVJO8rRxt6riS/jl9Psp4s0=";
    };
  
-   __structuredAttrs = true;
+   proxyVendor = true;
  
--  cargoHash = "sha256-DWWzQ4T2FiOy8JzepAgsV0fr73RMSaNuoCDp55vaaJo=";
-+  cargoHash = "sha256-qFlROzE3K55Sb0y1ceZQ6mpn1YnreN06pVoJCi4bi9w=";
+-  vendorHash = "sha256-Bpv9VrK3gDqDJfbD2Bvc+0bFQLlImM7hVbkRLPIfb/8=";
++  vendorHash = "sha256-a5ur8nx4JuGYInAf5CHVXZlFi4SHNQSwbM5eOdzAutY=";
  
-   nativeBuildInputs = [ pkg-config ];
- 
--  buildInputs = [ sqlite ];
-+  buildInputs = [
-+    aws-lc
-+    sqlite
-+  ];
- 
-   nativeCheckInputs = [ versionCheckHook ];
+   subPackages = [ "apps/cnspec" ];
  
