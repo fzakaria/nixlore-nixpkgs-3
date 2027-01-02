@@ -1,40 +1,40 @@
 From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: hostapd 2.7 through 2.12.2 Authentication Bypass via Spoofed SAE Commit and FT-SAE
-Date: Sat, 02 Jan 2027 13:45:15 +0000
-Message-ID: <610580@nixpkgs.nixlore.dev>
+Subject: libical through 4.0.9 Use-After-Free via Builtin Timezone Location Race
+Date: Sat, 02 Jan 2027 13:45:19 +0000
+Message-ID: <610581@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/610580
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/610581
 X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2027-0023)
+[Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2027-0024)
 
-## [CVE-2026-162448](https://tracker.security.nixos.org/suggestions/by-id/103412) ([NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-162448))
+## [CVE-2026-162446](https://tracker.security.nixos.org/suggestions/by-id/103416) ([NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-162446))
 
-**7.6 HIGH** | CVSS:4.0/AV:A/AC:H/AT:P/PR:N/UI:N/VC:H/VI:H/VA:N/SC:N/SI:N/SA:N
+**5.7 MEDIUM** | CVSS:4.0/AV:L/AC:H/AT:P/PR:N/UI:P/VC:N/VI:N/VA:H/SC:N/SI:N/SA:N
 - CVSS version (CVSS): 4.0
-- Attack Vector (AV): Adjacent (A)
+- Attack Vector (AV): Local (L)
 - Attack Complexity (AC): High (H)
 - Attack Requirement (AT): Present (P)
 - Privileges Required (PR): None (N)
-- User Interaction (UI): None (N)
-- Vulnerable System Impact Confidentiality (VC): High (H)
-- Vulnerable System Impact Integrity (VI): High (H)
-- Vulnerable System Impact Availability (VA): None (N)
+- User Interaction (UI): Passive (P)
+- Vulnerable System Impact Confidentiality (VC): None (N)
+- Vulnerable System Impact Integrity (VI): None (N)
+- Vulnerable System Impact Availability (VA): High (H)
 - Subsequent System Impact Confidentiality (SC): None (N)
 - Subsequent System Impact Integrity (SI): None (N)
 - Subsequent System Impact Availability (SA): None (N)
-- Modified Attack Vector (MAV): Adjacent (A)
+- Modified Attack Vector (MAV): Local (L)
 - Modified Attack Complexity (MAC): High (H)
 - Modified Attack Requirement (MAT): Present (P)
 - Modified Privileges Required (MPR): None (N)
-- Modified User Interaction (MUI): None (N)
-- Modified Vulnerable System Impact Confidentiality (MVC): High (H)
-- Modified Vulnerable System Impact Integrity (MVI): High (H)
-- Modified Vulnerable System Impact Availability (MVA): None (N)
+- Modified User Interaction (MUI): Passive (P)
+- Modified Vulnerable System Impact Confidentiality (MVC): None (N)
+- Modified Vulnerable System Impact Integrity (MVI): None (N)
+- Modified Vulnerable System Impact Availability (MVA): High (H)
 - Modified Subsequent System Impact Confidentiality (MSC): Negligible (N)
 - Modified Subsequent System Impact Integrity (MSI): Negligible (N)
 - Modified Subsequent System Impact Availability (MSA): Negligible (N)
@@ -49,28 +49,22 @@ Content-Transfer-Encoding: 8bit
 - Availability Req. (AR): Not Defined (X)
 - Exploit Maturity (E): Not Defined (X)
 
-**hostapd 2.7 through 2.12.2 Authentication Bypass via Spoofed SAE Commit and FT-SAE**
-hostapd 2.7 through 2.12.2 with Fast BSS Transition and FT-SAE contains an authentication bypass vulnerability because (Re)Association processing in src/ap/ieee802_11.c checks only the WLAN_STA_AUTH flag. Attackers in radio range can send a spoofed SAE Commit that clears the PMK, then associate with FT-SAE using keys derived from an all-zero XXKey to impersonate the station.
+**libical through 4.0.9 Use-After-Free via Builtin Timezone Location Race**
+libical through 4.0.9 contains a use-after-free vulnerability in icaltimezone.c caused by a race between freeing zone->location and unlocked reads in icaltimezone_get_builtin_timezone(). Attackers can supply calendar data with a TZID to multithreaded applications loading builtin timezones concurrently, causing strcmp() to read freed memory and crash.
 
 ### References
 
-- https://git.w1.fi/cgit/hostap/tree/src/ap/wpa_auth.c?h=hostap_2_12_2#n2899 (`technical-description`)
-- https://git.w1.fi/cgit/hostap/tree/src/ap/ieee802_11.c?h=hostap_2_12_2#n7392 (`technical-description`)
-- https://git.w1.fi/cgit/hostap/tree/src/ap/wpa_auth_glue.c?h=hostap_2_12_2#n494 (`technical-description`)
-- https://git.w1.fi/cgit/hostap/commit/?id=2ce5ce3a3bffc5c212ef44d98e959ea8248d41b5 (`patch`)
-- https://git.w1.fi/cgit/hostap/commit/?id=34c38be505e21df97503126f757ee1b19ce77d97 (`patch`)
-- https://git.w1.fi/cgit/hostap/commit/?id=fda1972f8d4222ae125204c6d73c54c253e1c56c (`patch`)
-- [VulnCheck Advisory: hostapd 2.7 through 2.12.2 Authentication Bypass via Spoofed SAE Commit and FT-SAE](https://www.vulncheck.com/advisories/hostapd-2.7-through-2.12.2-authentication-bypass-via-spoofed-sae-commit-and-ft-sae) (`third-party-advisory`)
+- https://github.com/libical/libical/pull/1547 (`patch`, `issue-tracking`)
+- https://github.com/libical/libical/commit/bd6607e669d0df27470220183124d57d912fcbaa (`patch`)
+- https://github.com/libical/libical/blob/v4.0.9/src/libical/icaltimezone.c#L387-L388 (`technical-description`)
+- https://github.com/libical/libical/blob/v4.0.9/src/libical/icaltimezone.c#L1484-L1492 (`technical-description`)
+- [VulnCheck Advisory: libical through 4.0.9 Use-After-Free via Builtin Timezone Location Race](https://www.vulncheck.com/advisories/libical-through-4.0.9-use-after-free-via-builtin-timezone-location-race) (`third-party-advisory`)
 
 ## Affected packages
 
-- `hostapd` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+hostapd+in%3Atitle))
-  - 2.12@master
-  - 2.12@release-26.11
-
-## Affected package maintainers
-
-@oddlama
+- `libical` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+libical+in%3Atitle))
+  - 3.0.20@master
+  - 3.0.20@release-26.11
 
 # Next steps
 
@@ -78,4 +72,4 @@ hostapd 2.7 through 2.12.2 with Fast BSS Transition and FT-SAE contains an authe
 - Backports are usually needed: [Backporting security fixes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#how-to-backport-pull-requests)
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/610580
+GitHub: https://github.com/NixOS/nixpkgs/issues/610581
