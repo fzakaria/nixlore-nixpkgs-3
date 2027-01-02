@@ -1,19 +1,16 @@
-From: "herbetom" <herbetom@users.noreply.github.com>
+From: "Gordon01" <Gordon01@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] weechat: 4.10.6 -> 4.10.7
-Date: Sat, 02 Jan 2027 15:14:14 +0000
-Message-ID: <609837.r6590716396@nixpkgs.nixlore.dev>
-In-Reply-To: <609837@nixpkgs.nixlore.dev>
-References: <609837@nixpkgs.nixlore.dev>
+Subject: Re: Double Commander before 1.2.13 Mark-of-the-Web Bypass via Archive Extraction
+Date: Sat, 02 Jan 2027 15:14:53 +0000
+Message-ID: <610622.c8309922662@nixpkgs.nixlore.dev>
+In-Reply-To: <610622@nixpkgs.nixlore.dev>
+References: <610622@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609837#pullrequestreview-6590716396
-X-GitHub-Login: herbetom
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/610622#issuecomment-8309922662
+X-GitHub-Login: Gordon01
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Simple, tested, version bump by the maintainer. Seems okay. Thanks :)
-
-Reviewed-by: herbetom <herbetom@users.noreply.github.com>
+The issue is Windows-only so nixpkgs should be unaffected by this CVE.
+I'm on vacation until 9th and try to resolve this as soon as possible.
