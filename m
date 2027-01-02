@@ -1,15 +1,15 @@
-From: "diogotcorreia" <diogotcorreia@users.noreply.github.com>
+From: "ccicnce113424" <ccicnce113424@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pairdrop: use finalAttrs, use tag for src, add changelog
-Date: Sat, 02 Jan 2027 02:14:52 +0000
-Message-ID: <580254.c8296553968@nixpkgs.nixlore.dev>
-In-Reply-To: <580254@nixpkgs.nixlore.dev>
-References: <580254@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] egl-wayland2: 1.0.2 -> 1.0.3
+Date: Sat, 02 Jan 2027 02:16:03 +0000
+Message-ID: <600963.c8296574934@nixpkgs.nixlore.dev>
+In-Reply-To: <600963@nixpkgs.nixlore.dev>
+References: <600963@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580254#issuecomment-8296553968
-X-GitHub-Login: diogotcorreia
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600963#issuecomment-8296574934
+X-GitHub-Login: ccicnce113424
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Just fixed merge conflicts. Builds fine for me.
+Why handle such a simple version bump manually? I’ve set up an update script, and r-ryantm automatically opens a PR which we can simply merge those ourselves.
