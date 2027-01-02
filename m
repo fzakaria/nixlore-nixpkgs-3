@@ -1,24 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Gliczy" <Gliczy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/63] [staging] perlPackages: security updates, 28 dec 2026
+Subject: Re: [PATCH 0/1] bottles-unwrapped: 67.12 -> 67.13
 Date: Sat, 02 Jan 2027 15:34:17 +0000
-Message-ID: <608321.c8310293607@nixpkgs.nixlore.dev>
-In-Reply-To: <608321@nixpkgs.nixlore.dev>
-References: <608321@nixpkgs.nixlore.dev>
+Message-ID: <610473.c8310293686@nixpkgs.nixlore.dev>
+In-Reply-To: <610473@nixpkgs.nixlore.dev>
+References: <610473@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608321#issuecomment-8310293607
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610473#issuecomment-8310293686
+X-GitHub-Login: Gliczy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `staging-26.11`, because it was unable to cherry-pick the commit(s).
-
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin staging-26.11
-git worktree add -d .worktree/backport-608321-to-staging-26.11 origin/staging-26.11
-cd .worktree/backport-608321-to-staging-26.11
-git switch --create backport-608321-to-staging-26.11
-git cherry-pick -x d59856cb3dd2c0e3824e842c791c04001aa3eaf7 312b5501473a8fb183961396fdd2bf1d3df1ad85 98f80daed8464a8b3d4720c8a3e0d3d80a773d4f 87e2c7a79baeccd7f2bcc2ccbcccd64beb675b6e fd8f965e65e3027f1e44e3e2f35d17ebb659d75a 87bfff4fb37865597ad7e27c5d6e74af4b72311b af97f13e240c620c5b15f717b74735db4114ea6f a408bd8d66562e117f73e455e8acf2333fba0c64 dd292b55dad7e19b67d6724492a0edfbccc5d051 bfa64bf6e32b9aaf8c6ccec42fd369de9de443df b8d96584cbe3f884f2e4713789e54a38293268ef a4cfabbdde029d41de4a8b3489471c7586279b17 ce9b7516017a7871880fa0201c960d6c888241ab 4d636644faef8d8ea6c00c60a4e19b29a8083080 e5593b81d40b5d0a3de130a0b8deee9649e061a8 108656daf2eb8bc0f731fd4ac27afc8226b6b3e6 03de17f7de7c3259a8d02233ca8e0c71d8d26193 9e7397d314e39dbc04639ee6743584dace5c6d94 978727fe50b9ed2c1c3f19b6f89faa2702666eac 3ce151276a994b6b0f21c3c2d169eff4e6a74acf 3891f74cd6e773ccd151d514da8cf49033606d3d 12cd6c48f228f51e404a9cd8893fc9f92c0fa298 a3338f4bf77896c4477df5624f9a50de5d9ab31b 3aafd530f75220bef1c3c265877427143dfe8804 8371bb10b86d72552ed56cd848cf4c12c4a3be9e 63e4bb23785761a4e3bd19baaf54ab397affe250 191f84365af5c740e4207db1be5bb1fb4aff197b 61d66b047b5f860ebec4bfc621d25c6a23d17974 7998f51e7ff0228b789a5f3919b6e7368ad1b9df b717dedb04f231d4c6d657244ab9898e8c28ccf2 2b6ab98bfa0261a0785eb4d4aeceb0dad5a30fd4 09f48367d78bc00757a7c89860b9371bd86c795f 23a5426ed60a86aef6fa60d95d60805b7b3dbcdb 219ab4955197aa66c93694dfe9bf266bb31607f5 69ad3620e599ae086de8b1f50c3972debab1c129 4b3a386e77dd9fc01883db82a9e4d20db0035266 63b79ad14702856268c16dcf99298861907a340d 26d364f6aa9476c50e7a5550470011dd2684539c 217a6023cbfb873971229bda42607582060643e3 189a470b2a716b3ed5d68595e5ba5a486bb6e3f8 f3f36b4a39c42a29522d982285ed98294ce4de7c 22e1e869b1168b670bd4b70431bc93560c9c1d83 8c98fde830c1ad1de8d18bc2f5052af4c817aef1 b310b04281d87e927f90824e48a1f23f2a162a16 b4bcece8de549e39335be86e7fcae1614b5fa6ef 9555914933a7d7c42456b73931e1e130dccaea56 59365759878193bca9ae74887377723f29a5dc0a c57f0d196f8f95f83fe5a04a45d833b8052afbd2 baba0615d0885f148a8dde97f970d3504cf81e0d bc32292369128662017d2a8b0b26c9060f9e8b31 f6134fcb87492a4a2c32596e847905ed67510674 aee86024a1de378fde82fee25b1f0bb37d1ae975 904c6db23968bb122c59cd45869c39e30a9e4f92 9ea0a134cd6f4179f660dd58e127d7a6a03bebaa 0aa861a88473f7ddd251347585b86ff6d2a437b9 2f5a4925ff37d4a401ccd683c694026437081973 0624ac438bff5ca5fe7e2d9bcda8b86b1adf455a bc4ee9021bd55899e97f15a4bbcc10beeafd00cd efea0431d77d5bc2b0f302ab5251b05be6b741f4 70d51716a1ac6477838411512919398e191a30ad 4dbc59f912da4f9e7e1a3f0abc78054d3ee2cce4 549487a3923156de96be7869b32c545b48b7c58c 57c85139f115f6422c192f8b3010d7e4ee993e3f
-```
+@NixOS/nixpkgs-merge-bot merge
