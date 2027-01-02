@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] qemu: 11.1.2 -> 11.2.0
-Date: Sat, 02 Jan 2027 05:32:56 +0000
-Message-ID: <610441.closed.1798867976@nixpkgs.nixlore.dev>
+Date: Sat, 02 Jan 2027 05:32:58 +0000
+Message-ID: <610441.reopened.1798867978@nixpkgs.nixlore.dev>
 In-Reply-To: <610441@nixpkgs.nixlore.dev>
 References: <610441@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -11,6 +11,6 @@ X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20270102053256.n0pjfjxaHCEgTnbi9T_x9KRw7cc-D7nobfZHtRi0Qzw@z>
+Message-ID: <20270102053258.QrYugZrR0SLucYE5HCAlEom9ZAbE-CXH5_rJU5G7s6E@z>
 
-Closed without merging.
+Reopened.
