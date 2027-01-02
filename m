@@ -1,44 +1,51 @@
-From: "amadejkastelic" <amadejkastelic@users.noreply.github.com>
+From: "connor-grady" <connor-grady@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] iloader: 2.4.5 -> 2.4.9
-Date: Sat, 02 Jan 2027 06:01:44 +0000
-Message-ID: <608841.c8300358311@nixpkgs.nixlore.dev>
-In-Reply-To: <608841@nixpkgs.nixlore.dev>
-References: <608841@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] qui: set maxWorkers for web tests
+Date: Sat, 02 Jan 2027 06:02:06 +0000
+Message-ID: <610446@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608841#issuecomment-8300358311
-X-GitHub-Login: amadejkastelic
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610446
+X-GitHub-Login: connor-grady
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :x: `nixpkgs-review` result
+Sets the `maxWorkers` to `$NIX_BUILD_CORES` for the web tests. This should fix two recent hydra build failures: [358075819](https://hydra.nixos.org/build/358075819), [359447345](https://hydra.nixos.org/build/359447345)
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`f30609a`](https://github.com/Defelo/nixpkgs-review-gha/commit/f30609a21623c2f1c38db22c75e1982bf927f2fd))
+## Things done
 
-Command: `nixpkgs-review pr 608841`
-Commit: [`78520661d378b28d2adbbd5ca47fa304065fe0a0`](https://github.com/NixOS/nixpkgs/commit/78520661d378b28d2adbbd5ca47fa304065fe0a0) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/78520661d378b28d2adbbd5ca47fa304065fe0a0..pull/608841/head))
-Merge: [`b25cc25d1c580db4091a191cec7b6d6ac4a273bb`](https://github.com/NixOS/nixpkgs/commit/b25cc25d1c580db4091a191cec7b6d6ac4a273bb)
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [x] [Package tests] at `passthru.tests`.
+  - [x] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
 
-Logs: https://github.com/amadejkastelic/nixpkgs-review-gha/actions/runs/53190622648/attempts/2
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- iloader
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- iloader
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :x: 1 package failed to build:
-
-- iloader
+GitHub: https://github.com/NixOS/nixpkgs/pull/610446
+base-commit: 7c8b926df6c5bd15a0751722a08b8f70d1869f76
