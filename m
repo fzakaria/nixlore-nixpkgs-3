@@ -1,39 +1,39 @@
 From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Asterisk through 24.0.0 Out-of-Bounds Write via IAX2 IAX_IE_APPARENT_ADDR
-Date: Sat, 02 Jan 2027 13:50:15 +0000
-Message-ID: <610611@nixpkgs.nixlore.dev>
+Subject: pyclibrary before 0.4.3 Code Injection via CParser.eval() Macro Evaluation
+Date: Sat, 02 Jan 2027 13:50:20 +0000
+Message-ID: <610612@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/610611
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/610612
 X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2027-0053)
+[Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2027-0054)
 
-## [CVE-2026-162887](https://tracker.security.nixos.org/suggestions/by-id/104215) ([NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-162887))
+## [CVE-2026-163496](https://tracker.security.nixos.org/suggestions/by-id/104233) ([NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-163496))
 
-**8.8 HIGH** | CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:N/VI:L/VA:H/SC:N/SI:N/SA:N
+**8.5 HIGH** | CVSS:4.0/AV:L/AC:L/AT:N/PR:N/UI:P/VC:H/VI:H/VA:H/SC:N/SI:N/SA:N
 - CVSS version (CVSS): 4.0
-- Attack Vector (AV): Network (N)
+- Attack Vector (AV): Local (L)
 - Attack Complexity (AC): Low (L)
 - Attack Requirement (AT): None (N)
 - Privileges Required (PR): None (N)
-- User Interaction (UI): None (N)
-- Vulnerable System Impact Confidentiality (VC): None (N)
-- Vulnerable System Impact Integrity (VI): Low (L)
+- User Interaction (UI): Passive (P)
+- Vulnerable System Impact Confidentiality (VC): High (H)
+- Vulnerable System Impact Integrity (VI): High (H)
 - Vulnerable System Impact Availability (VA): High (H)
 - Subsequent System Impact Confidentiality (SC): None (N)
 - Subsequent System Impact Integrity (SI): None (N)
 - Subsequent System Impact Availability (SA): None (N)
-- Modified Attack Vector (MAV): Network (N)
+- Modified Attack Vector (MAV): Local (L)
 - Modified Attack Complexity (MAC): Low (L)
 - Modified Attack Requirement (MAT): None (N)
 - Modified Privileges Required (MPR): None (N)
-- Modified User Interaction (MUI): None (N)
-- Modified Vulnerable System Impact Confidentiality (MVC): None (N)
-- Modified Vulnerable System Impact Integrity (MVI): Low (L)
+- Modified User Interaction (MUI): Passive (P)
+- Modified Vulnerable System Impact Confidentiality (MVC): High (H)
+- Modified Vulnerable System Impact Integrity (MVI): High (H)
 - Modified Vulnerable System Impact Availability (MVA): High (H)
 - Modified Subsequent System Impact Confidentiality (MSC): Negligible (N)
 - Modified Subsequent System Impact Integrity (MSI): Negligible (N)
@@ -49,41 +49,31 @@ Content-Transfer-Encoding: 8bit
 - Availability Req. (AR): Not Defined (X)
 - Exploit Maturity (E): Not Defined (X)
 
-**Asterisk through 24.0.0 Out-of-Bounds Write via IAX2 IAX_IE_APPARENT_ADDR**
-Asterisk through 24.0.0 contains an out-of-bounds write vulnerability in iax_parse_ies() of the chan_iax2 driver that allows unauthenticated remote attackers to corrupt memory by sending oversized IAX_IE_APPARENT_ADDR elements. Attackers can send NEW or TXREQ frames to UDP port 4569 that overwrite the serviceident pointer or overflow stack and heap structures, crashing Asterisk before authentication.
+**pyclibrary before 0.4.3 Code Injection via CParser.eval() Macro Evaluation**
+pyclibrary before 0.4.3 contains a code injection vulnerability in CParser.eval() that allows attackers to execute Python code by supplying crafted C headers. Attackers can embed malicious expressions in #define macro values, enum values, array sizes, or initializers that are evaluated with eval() to run code as the parsing user.
 
 ### References
 
-- https://bugs.debian.org/1158208 (`issue-tracking`)
-- https://github.com/asterisk/asterisk/blob/24.0.0/channels/chan_iax2.c#L8765-L8781 (`technical-description`)
-- https://github.com/asterisk/asterisk/blob/24.0.0/channels/chan_iax2.c#L9794-L9798 (`technical-description`)
-- https://github.com/asterisk/asterisk/blob/24.0.0/channels/iax2/parser.c#L939-L942 (`technical-description`)
-- [VulnCheck Advisory: Asterisk through 24.0.0 Out-of-Bounds Write via IAX2 IAX_IE_APPARENT_ADDR](https://www.vulncheck.com/advisories/asterisk-through-24.0.0-out-of-bounds-write-via-iax2-iax-ie-apparent-addr) (`third-party-advisory`)
+- https://pypi.org/project/pyclibrary/0.4.3/ (`release-notes`)
+- https://github.com/MatthieuDartiailh/pyclibrary/issues/115 (`issue-tracking`)
+- https://github.com/MatthieuDartiailh/pyclibrary/blob/0.4.1/pyclibrary/c_parser.py#L1055-L1058 (`technical-description`)
+- https://github.com/MatthieuDartiailh/pyclibrary/blob/0.4.1/pyclibrary/c_parser.py#L1677-L1687 (`technical-description`)
+- https://github.com/MatthieuDartiailh/pyclibrary/commit/99bcced4a767952fe314f3ddc8f660fbee491ede (`patch`)
+- [VulnCheck Advisory: pyclibrary before 0.4.3 Code Injection via CParser.eval() Macro Evaluation](https://www.vulncheck.com/advisories/pyclibrary-before-0.4.3-code-injection-via-cparser-eval-macro-evaluation) (`third-party-advisory`)
 
 ## Affected packages
 
-- `asterisk` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+asterisk+in%3Atitle))
-  - 22.12.0@master
-  - 22.12.0@release-26.11
-- `asterisk_20` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+asterisk_20+in%3Atitle))
-  - 20.22.0@master
-  - 20.22.0@release-26.11
-- `asterisk_22` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+asterisk_22+in%3Atitle))
-  - 22.12.0@master
-  - 22.12.0@release-26.11
-- `asterisk_23` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+asterisk_23+in%3Atitle))
-  - 23.6.0@master
-  - 23.6.0@release-26.11
-- `asterisk-lts` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+asterisk-lts+in%3Atitle))
-  - 22.12.0@master
-  - 22.12.0@release-26.11
-- `asterisk-stable` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+asterisk-stable+in%3Atitle))
-  - 20.22.0@master
-  - 20.22.0@release-26.11
+- `python313Packages.pyclibrary` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+python313Packages.pyclibrary+in%3Atitle))
+  - 0.3.0@release-26.11
+- `python314Packages.pyclibrary` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+python314Packages.pyclibrary+in%3Atitle))
+  - 0.3.0@master
+  - 0.3.0@release-26.11
+- `python315Packages.pyclibrary` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+python315Packages.pyclibrary+in%3Atitle))
+  - 0.3.0@master
 
 ## Affected package maintainers
 
-@yorickvP, @DerTim1
+@GaetanLepage
 
 # Next steps
 
@@ -91,4 +81,4 @@ Asterisk through 24.0.0 contains an out-of-bounds write vulnerability in iax_par
 - Backports are usually needed: [Backporting security fixes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#how-to-backport-pull-requests)
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/610611
+GitHub: https://github.com/NixOS/nixpkgs/issues/610612
