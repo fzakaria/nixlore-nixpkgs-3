@@ -1,19 +1,27 @@
-From: "LordMZTE" <LordMZTE@users.noreply.github.com>
+From: "undefined-landmark" <undefined-landmark@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] thunar-vcs-plugin: 0.4.0 -> 0.5.0
-Date: Sat, 02 Jan 2027 13:57:18 +0000
-Message-ID: <610424.r6590393265@nixpkgs.nixlore.dev>
-In-Reply-To: <610424@nixpkgs.nixlore.dev>
-References: <610424@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] smoked-salmon: 0.23.0 -> 0.26.0
+Date: Sat, 02 Jan 2027 13:57:23 +0000
+Message-ID: <610605.c8308469883@nixpkgs.nixlore.dev>
+In-Reply-To: <610605@nixpkgs.nixlore.dev>
+References: <610605@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610424#pullrequestreview-6590393265
-X-GitHub-Login: LordMZTE
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610605#issuecomment-8308469883
+X-GitHub-Login: undefined-landmark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Plugin has been loaded with Thunar and functionality was tested.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Reviewed-by: LordMZTE <LordMZTE@users.noreply.github.com>
+Command: `nixpkgs-review pr 610605`
+Commit: `4d2e182eaf1bd4b555ea082deee0a0af63393ec8`
+
+---
+### `x86_64-linux`
+
+  ✅ 1 package built:
+
+- smoked-salmon
