@@ -1,39 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "R1n4eu" <R1n4eu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 045/100] libretro.beetle-pce: 0-unstable-2026-11-22 -> 0-unstable-2026-12-27
-Date: Sat, 02 Jan 2027 05:24:42 +0000
-Message-ID: <610441.patch.bc54a4c19ca6@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_046/100]_home-assistant-custom-components.gtfs-realtime:?= =?utf-8?q?_0.4.14_->_0.4.15_(#61=E2=80=A6?=
+Date: Sat, 02 Jan 2027 05:24:43 +0000
+Message-ID: <610441.patch.7bfea0ef5320@nixpkgs.nixlore.dev>
 In-Reply-To: <610441@nixpkgs.nixlore.dev>
 References: <610441@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610441/commits/bc54a4c19ca63c08a04901d1baba88de90bed178
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610441/commits/7bfea0ef5320ee34616032addf133d2992dc0158
 X-GitHub-Login: R1n4eu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/li/libretroPackages/cores/beetle-pce.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/by-name/li/libretroPackages/cores/beetle-pce.nix b/pkgs/by-name/li/libretroPackages/cores/beetle-pce.nix
-index ff21d6cc5b4c..cba526aad8f5 100644
---- a/pkgs/by-name/li/libretroPackages/cores/beetle-pce.nix
-+++ b/pkgs/by-name/li/libretroPackages/cores/beetle-pce.nix
-@@ -5,13 +5,13 @@
- }:
- mkLibretroCore {
-   core = "mednafen-pce";
--  version = "0-unstable-2026-11-22";
-+  version = "0-unstable-2026-12-27";
- 
-   src = fetchFromGitHub {
-     owner = "libretro";
-     repo = "beetle-pce-libretro";
--    rev = "974fe085a9842be2069afc95beaf469a90e9ae44";
--    hash = "sha256-rlfs4xbIAnq0aXLaBAE4x1M2OUVv19Y4jF4JZOjvqv4=";
-+    rev = "9d29fc8ba166da895ea883bf70eba8cfc9b759d1";
-+    hash = "sha256-llDwFGOSAZ1AmZF/r6RMZuwaTLhf7aeamQNpNUXApkM=";
-   };
- 
-   # Use the deployment target of nixpkgs
+[nixlore: commit 7bfea0ef5320ee34616032addf133d2992dc0158 is a merge and has no patch of its own.]
