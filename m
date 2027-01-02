@@ -1,25 +1,20 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] tio: add LevXddd as maintainer
-Date: Sat, 02 Jan 2027 17:22:23 +0000
-Message-ID: <610565.rc5123503411@nixpkgs.nixlore.dev>
-In-Reply-To: <610565.patch.e1ec83df84fe@nixpkgs.nixlore.dev>
-References: <610565@nixpkgs.nixlore.dev> <610565.patch.e1ec83df84fe@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.11] wireshark: 4.6.10 -> 4.6.11
+Date: Sat, 02 Jan 2027 17:22:32 +0000
+Message-ID: <610658.c8312412201@nixpkgs.nixlore.dev>
+In-Reply-To: <610658@nixpkgs.nixlore.dev>
+References: <610658@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610565#discussion_r5123503411
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610658#issuecomment-8312412201
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-> @@ -17120,6 +17120,11 @@
->      github = "Levizor";
->      githubId = 132144514;
->      name = "Lev Sauliak";
-> +  };
-> +    LevXddd = {
+> ❌ 3 packages failed to build:
+>     * ghost
+>     * python313Packages.pex-entysec
+>     * python314Packages.pex-entysec
 
-```suggestion
-  LevXddd = {
-```
+Already broken on the base branch, ref. https://github.com/NixOS/nixpkgs/issues/608011.
