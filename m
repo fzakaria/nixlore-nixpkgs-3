@@ -1,47 +1,53 @@
-From: =?utf-8?q?Vladim=C3=ADr_=C4=8Cun=C3=A1t?= <v@cunat.cz>
+From: "patka-123" <patka-123@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] Revert "rgp: use old patchelf to fix build"
-Date: Sat, 02 Jan 2027 07:01:54 +0000
-Message-ID: <610462.patch.f876516c0db1@nixpkgs.nixlore.dev>
-In-Reply-To: <610462@nixpkgs.nixlore.dev>
-References: <610462@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] phpExtensions.spx: link against zlib
+Date: Sat, 02 Jan 2027 07:02:33 +0000
+Message-ID: <610463@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610462/commits/f876516c0db16a517a905cf791198705e74f89ba
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610463
+X-GitHub-Login: patka-123
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/rg/rgp/package.nix | 11 -----------
- 1 file changed, 11 deletions(-)
+spx uses zlib to compress its reports, but `spx.so` wasn't linked against it. It only loaded if something else, like PHP's `zlib` extension, had already loaded the library. Otherwise it failed with `undefined symbol: gzclose`, for example with `php.withExtensions ({ all, ... }: [ all.spx ])`.
 
-diff --git a/pkgs/by-name/rg/rgp/package.nix b/pkgs/by-name/rg/rgp/package.nix
-index 1c1a941735ec..eb0e8b81522d 100644
---- a/pkgs/by-name/rg/rgp/package.nix
-+++ b/pkgs/by-name/rg/rgp/package.nix
-@@ -3,7 +3,6 @@
-   stdenv,
-   makeWrapper,
-   fetchurl,
--  patchelf,
-   autoPatchelfHook,
-   dbus,
-   directx-shader-compiler,
-@@ -42,16 +41,6 @@ stdenv.mkDerivation {
- 
-   nativeBuildInputs = [
-     makeWrapper
--    #FIXME: avoid pulling explicit patchelf after resolving https://github.com/NixOS/patchelf/pull/672
--    (patchelf.overrideAttrs (
--      finalAttrs: previousAttrs: {
--        version = "0.15.2";
--        src = fetchurl {
--          url = "https://github.com/NixOS/patchelf/releases/download/${finalAttrs.version}/patchelf-${finalAttrs.version}.tar.bz2";
--          hash = "sha256-F3RfVkFZyOIo/EEtplogSLhGxLa0Igt3y/IkFuAvLXw=";
--        };
--      }
--    ))
-     autoPatchelfHook
-   ];
- 
+The cause is a missing `PHP_SUBST(SPX_SHARED_LIBADD)` in upstream's `config.m4`, so this sets the variable ourselves. I don't feel like sending an usptream PR, because it's slow and the last release is two years ago.
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/610463
+base-commit: 4c2e5ea75f39a1b217c8983aef6ac5e3a45b9b29
