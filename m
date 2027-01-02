@@ -1,40 +1,40 @@
 From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: libical through 4.0.9 Use-After-Free via Builtin Timezone Location Race
-Date: Sat, 02 Jan 2027 13:45:19 +0000
-Message-ID: <610581@nixpkgs.nixlore.dev>
+Subject: Halo 2.20.16 before 2.28.2 Password Hash Disclosure via User Enable/Disable Endpoints
+Date: Sat, 02 Jan 2027 13:45:24 +0000
+Message-ID: <610582@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/610581
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/610582
 X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2027-0024)
+[Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2027-0025)
 
-## [CVE-2026-162446](https://tracker.security.nixos.org/suggestions/by-id/103416) ([NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-162446))
+## [CVE-2026-162493](https://tracker.security.nixos.org/suggestions/by-id/103458) ([NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-162493))
 
-**5.7 MEDIUM** | CVSS:4.0/AV:L/AC:H/AT:P/PR:N/UI:P/VC:N/VI:N/VA:H/SC:N/SI:N/SA:N
+**6.9 MEDIUM** | CVSS:4.0/AV:N/AC:L/AT:N/PR:H/UI:N/VC:H/VI:N/VA:N/SC:N/SI:N/SA:N
 - CVSS version (CVSS): 4.0
-- Attack Vector (AV): Local (L)
-- Attack Complexity (AC): High (H)
-- Attack Requirement (AT): Present (P)
-- Privileges Required (PR): None (N)
-- User Interaction (UI): Passive (P)
-- Vulnerable System Impact Confidentiality (VC): None (N)
+- Attack Vector (AV): Network (N)
+- Attack Complexity (AC): Low (L)
+- Attack Requirement (AT): None (N)
+- Privileges Required (PR): High (H)
+- User Interaction (UI): None (N)
+- Vulnerable System Impact Confidentiality (VC): High (H)
 - Vulnerable System Impact Integrity (VI): None (N)
-- Vulnerable System Impact Availability (VA): High (H)
+- Vulnerable System Impact Availability (VA): None (N)
 - Subsequent System Impact Confidentiality (SC): None (N)
 - Subsequent System Impact Integrity (SI): None (N)
 - Subsequent System Impact Availability (SA): None (N)
-- Modified Attack Vector (MAV): Local (L)
-- Modified Attack Complexity (MAC): High (H)
-- Modified Attack Requirement (MAT): Present (P)
-- Modified Privileges Required (MPR): None (N)
-- Modified User Interaction (MUI): Passive (P)
-- Modified Vulnerable System Impact Confidentiality (MVC): None (N)
+- Modified Attack Vector (MAV): Network (N)
+- Modified Attack Complexity (MAC): Low (L)
+- Modified Attack Requirement (MAT): None (N)
+- Modified Privileges Required (MPR): High (H)
+- Modified User Interaction (MUI): None (N)
+- Modified Vulnerable System Impact Confidentiality (MVC): High (H)
 - Modified Vulnerable System Impact Integrity (MVI): None (N)
-- Modified Vulnerable System Impact Availability (MVA): High (H)
+- Modified Vulnerable System Impact Availability (MVA): None (N)
 - Modified Subsequent System Impact Confidentiality (MSC): Negligible (N)
 - Modified Subsequent System Impact Integrity (MSI): Negligible (N)
 - Modified Subsequent System Impact Availability (MSA): Negligible (N)
@@ -49,22 +49,28 @@ Content-Transfer-Encoding: 8bit
 - Availability Req. (AR): Not Defined (X)
 - Exploit Maturity (E): Not Defined (X)
 
-**libical through 4.0.9 Use-After-Free via Builtin Timezone Location Race**
-libical through 4.0.9 contains a use-after-free vulnerability in icaltimezone.c caused by a race between freeing zone->location and unlocked reads in icaltimezone_get_builtin_timezone(). Attackers can supply calendar data with a TZID to multithreaded applications loading builtin timezones concurrently, causing strcmp() to read freed memory and crash.
+**Halo 2.20.16 before 2.28.2 Password Hash Disclosure via User Enable/Disable Endpoints**
+Halo 2.20.16 before 2.28.2 contains an information disclosure vulnerability in handleEnableUser() and handleDisableUser() that returns unredacted User extensions including credentials. Authenticated operators with enable or disable permissions can call the users enable or disable endpoints to obtain Argon2 password hashes and encrypted TOTP secrets for offline cracking.
 
 ### References
 
-- https://github.com/libical/libical/pull/1547 (`patch`, `issue-tracking`)
-- https://github.com/libical/libical/commit/bd6607e669d0df27470220183124d57d912fcbaa (`patch`)
-- https://github.com/libical/libical/blob/v4.0.9/src/libical/icaltimezone.c#L387-L388 (`technical-description`)
-- https://github.com/libical/libical/blob/v4.0.9/src/libical/icaltimezone.c#L1484-L1492 (`technical-description`)
-- [VulnCheck Advisory: libical through 4.0.9 Use-After-Free via Builtin Timezone Location Race](https://www.vulncheck.com/advisories/libical-through-4.0.9-use-after-free-via-builtin-timezone-location-race) (`third-party-advisory`)
+- https://github.com/halo-dev/halo (`product`)
+- [Pull Request #10981](https://github.com/halo-dev/halo/pull/10981) (`patch`, `issue-tracking`)
+- [halo v2.28.2 Release Notes](https://github.com/halo-dev/halo/releases/tag/v2.28.2) (`release-notes`)
+- [GitHub Security Advisory (GHSA-qp87-6wrh-5xg3)](https://github.com/halo-dev/halo/security/advisories/GHSA-qp87-6wrh-5xg3) (`vendor-advisory`, `exploit`)
+- [Patch Commit](https://github.com/halo-dev/halo/commit/4017b244606b9c03651d2845f2f5830f91e4e4e9) (`patch`)
+- [VulnCheck Advisory: Halo 2.20.16 before 2.28.2 Password Hash Disclosure via User Enable/Disable Endpoints](https://www.vulncheck.com/advisories/halo-2.20.16-before-2.28.2-password-hash-disclosure-via-user-enable-disable-endpoints) (`third-party-advisory`)
+- https://github.com/halo-dev/halo/blob/v2.28.1/application/src/main/java/run/halo/app/core/endpoint/console/ConsoleUserEndpoint.java#L73-L94 (`technical-description`)
 
 ## Affected packages
 
-- `libical` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+libical+in%3Atitle))
-  - 3.0.20@master
-  - 3.0.20@release-26.11
+- `halo` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+halo+in%3Atitle))
+  - 2.28.0@master
+  - 2.27.3@release-26.11
+
+## Affected package maintainers
+
+@wangxiaoerYah
 
 # Next steps
 
@@ -72,4 +78,4 @@ libical through 4.0.9 contains a use-after-free vulnerability in icaltimezone.c 
 - Backports are usually needed: [Backporting security fixes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#how-to-backport-pull-requests)
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/610581
+GitHub: https://github.com/NixOS/nixpkgs/issues/610582
