@@ -1,120 +1,82 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.tensordict: 0.15.7 -> 0.17.0
-Date: Sat, 26 Dec 2026 13:22:25 +0000
-Message-ID: <607634.patch.204744df9ff9@nixpkgs.nixlore.dev>
-In-Reply-To: <607634@nixpkgs.nixlore.dev>
-References: <607634@nixpkgs.nixlore.dev>
+Subject: 3cky mbusd TTY response parser conn.c conn_loop out-of-bounds
+Date: Sat, 02 Jan 2027 13:45:30 +0000
+Message-ID: <610584@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607634/commits/204744df9ff9c6b84644906fb8166723d06607fa
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/610584
+X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/pytorch/tensordict/compare/v0.15.7...v0.17.0
+[Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2027-0027)
 
-Changelog: https://github.com/pytorch/tensordict/releases/tag/v0.17.0
+## [CVE-2026-162047](https://tracker.security.nixos.org/suggestions/by-id/103531) ([NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-162047))
+
+**7.7 HIGH** | CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:N/VI:N/VA:H/SC:N/SI:N/SA:N/E:P
+- CVSS version (CVSS): 4.0
+- Attack Vector (AV): Network (N)
+- Attack Complexity (AC): Low (L)
+- Attack Requirement (AT): None (N)
+- Privileges Required (PR): None (N)
+- User Interaction (UI): None (N)
+- Vulnerable System Impact Confidentiality (VC): None (N)
+- Vulnerable System Impact Integrity (VI): None (N)
+- Vulnerable System Impact Availability (VA): High (H)
+- Subsequent System Impact Confidentiality (SC): None (N)
+- Subsequent System Impact Integrity (SI): None (N)
+- Subsequent System Impact Availability (SA): None (N)
+- Exploit Maturity (E): POC (P)
+- Modified Attack Vector (MAV): Network (N)
+- Modified Attack Complexity (MAC): Low (L)
+- Modified Attack Requirement (MAT): None (N)
+- Modified Privileges Required (MPR): None (N)
+- Modified User Interaction (MUI): None (N)
+- Modified Vulnerable System Impact Confidentiality (MVC): None (N)
+- Modified Vulnerable System Impact Integrity (MVI): None (N)
+- Modified Vulnerable System Impact Availability (MVA): High (H)
+- Modified Subsequent System Impact Confidentiality (MSC): Negligible (N)
+- Modified Subsequent System Impact Integrity (MSI): Negligible (N)
+- Modified Subsequent System Impact Availability (MSA): Negligible (N)
+- Safety (S): Not Defined (X)
+- Automatable (AU): Not Defined (X)
+- Recovery (R): Not Defined (X)
+- Value Density (V): Not Defined (X)
+- Vulnerability Response Effort (RE): Not Defined (X)
+- Provider Urgency (U): Not Defined (X)
+- Confidentiality Req. (CR): Not Defined (X)
+- Integrity Req. (IR): Not Defined (X)
+- Availability Req. (AR): Not Defined (X)
+
+**3cky mbusd TTY response parser conn.c conn_loop out-of-bounds**
+A vulnerability was found in 3cky mbusd up to 0.5.3. Affected is the function conn_loop of the file src/conn.c of the component TTY response parser. The manipulation results in out-of-bounds read. The attack can be executed remotely. The exploit has been made public and could be used. Upgrading to version 0.5.4 is able to address this issue. The patch is identified as 76109477ae6e9e975d82a799a6138b15f004af50. Upgrading the affected component is recommended.
+
+### References
+
+- [VDB-467137 | 3cky mbusd TTY response parser conn.c conn_loop out-of-bounds](https://vuldb.com/vuln/467137) (`vdb-entry`, `technical-description`)
+- https://github.com/3cky/mbusd/ (`product`)
+- [Submit #1137126 | github opensource project(https://github.com/3cky/mbusd) mbusd 0.5.3(latest) Out-of-Bounds Read](https://vuldb.com/submit/1137126) (`third-party-advisory`)
+- [VDB-467137 | CTI Indicators (IOB, IOC, IOA)](https://vuldb.com/vuln/467137/cti) (`permissions-required`, `signature`)
+- [CVE-2026-162047 | CVE Analysis and Report](https://vuldb.com/cve/CVE-2026-162047) (`third-party-advisory`)
+- https://github.com/3cky/mbusd/releases/tag/v0.5.4 (`patch`)
+- https://gist.github.com/sparkEchooo/449f05eb8c81b687dbcd7d3215d66ac4 (`exploit`)
+- https://github.com/3cky/mbusd/commit/76109477ae6e9e975d82a799a6138b15f004af50 (`patch`)
+
+## Affected packages
+
+- `mbusd` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+mbusd+in%3Atitle))
+  - 0.5.4@master
+  - 0.5.3@release-26.11
+
+## Affected package maintainers
+
+@sikmir
+
+# Next steps
+
+- Start here if this is your first security issue: [Triaging and fixing security issues](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#triaging-and-fixing)
+- Backports are usually needed: [Backporting security fixes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#how-to-backport-pull-requests)
+
 ---
- .../python-modules/tensordict/default.nix     | 36 +++++++++++++------
- 1 file changed, 25 insertions(+), 11 deletions(-)
-
-diff --git a/pkgs/development/python-modules/tensordict/default.nix b/pkgs/development/python-modules/tensordict/default.nix
-index dafaa5b91ea3..bda1fdbc1fdc 100644
---- a/pkgs/development/python-modules/tensordict/default.nix
-+++ b/pkgs/development/python-modules/tensordict/default.nix
-@@ -15,7 +15,6 @@
-   # dependencies
-   cloudpickle,
-   numpy,
--  pyvers,
-   torch,
- 
-   # tests
-@@ -25,14 +24,14 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "tensordict";
--  version = "0.15.7";
-+  version = "0.17.1";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "pytorch";
-     repo = "tensordict";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-btMoRcELxGwLCpYn1VFlSx1mitvQxUiOf5YFqlfsoyo=";
-+    hash = "sha256-4OFPdxiFhmissu3pk/HjfJ9DQO618i3+P+0FYH3OKtg=";
-   };
- 
-   build-system = [
-@@ -49,7 +48,6 @@ buildPythonPackage (finalAttrs: {
-   dependencies = [
-     cloudpickle
-     numpy
--    pyvers
-     torch
-   ];
- 
-@@ -65,10 +63,18 @@ buildPythonPackage (finalAttrs: {
-     pytestCheckHook
-   ];
- 
--  disabledTestPaths = lib.optionals stdenv.hostPlatform.isDarwin [
--    # Hangs forever
--    "test/distributed/test_distributed.py"
--  ];
-+  disabledTestPaths =
-+    lib.optionals stdenv.hostPlatform.isDarwin [
-+      # Hangs forever
-+      "test/distributed/test_distributed.py"
-+
-+      # Requires loopback networking unavailable in the sandbox
-+      "test/tensordict/test_packed.py::TestUnsupported::test_raises["
-+    ]
-+    ++ lib.optionals (stdenv.hostPlatform.isLinux && stdenv.hostPlatform.isAarch64) [
-+      # RuntimeError: Failed to initialize cpuinfo!
-+      "test/tensordict/test_packed.py::TestStates::test_device"
-+    ];
- 
-   disabledTests = [
-     # Tests upstream's CI installer script (.github/scripts/install_ci_tool.sh), irrelevant here
-@@ -79,12 +85,11 @@ buildPythonPackage (finalAttrs: {
- 
-     # hangs forever on some CPUs
-     "test_map_iter_interrupt_early"
--
--    # AssertionError: assert 'a string!' == 'a metadata!'
--    "test_save_load_memmap"
-   ]
-   ++ lib.optionals (stdenv.hostPlatform.isLinux && stdenv.hostPlatform.isAarch64) [
-     # RuntimeError: Failed to initialize cpuinfo!
-+    "test_apply_keeps_lock[half"
-+    "test_apply_locked_reads[half"
-     "test_apply_none_buffer[half"
-     "test_apply_none_buffer_and_nested_other[half"
-     "test_apply_none_buffer_and_other[half"
-@@ -94,7 +99,12 @@ buildPythonPackage (finalAttrs: {
-     "test_cast_to"
-     "test_casts"
-     "test_dtype_shorthand_cast_filter"
-+    "test_half_precision[torch.float16]"
-+    "test_has_typed_tensordict_lazy_stack_stacks"
-     "test_load_state_dict_not_a_leaf_order["
-+    "test_method[float16-batch]"
-+    "test_method[half-batch]"
-+    "test_per_row_in_half_precision[torch.float16]"
-     "test_td_params_cast"
-     "test_to_dtype_cast_filter"
-   ]
-@@ -105,6 +115,10 @@ buildPythonPackage (finalAttrs: {
-     "test_map_exception"
-     "test_map"
-     "test_multiprocessing"
-+
-+    # test_packed.py segfaults because MPS does not support pin_memory
-+    # https://github.com/pytorch/pytorch/issues/86060
-+    "test_method[pin_memory-"
-   ];
- 
-   meta = {
+GitHub: https://github.com/NixOS/nixpkgs/issues/610584
