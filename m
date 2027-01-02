@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kubeshark: 53.6.0 -> 53.7.0
-Date: Sat, 02 Jan 2027 13:21:47 +0000
-Message-ID: <610058.c8307801066@nixpkgs.nixlore.dev>
-In-Reply-To: <610058@nixpkgs.nixlore.dev>
-References: <610058@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] syncyomi: 1.9.1 -> 1.9.2
+Date: Sat, 02 Jan 2027 13:21:48 +0000
+Message-ID: <610320.c8307801383@nixpkgs.nixlore.dev>
+In-Reply-To: <610320@nixpkgs.nixlore.dev>
+References: <610320@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610058#issuecomment-8307801066
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610320#issuecomment-8307801383
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
