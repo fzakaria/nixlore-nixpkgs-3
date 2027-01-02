@@ -1,15 +1,15 @@
-From: "Cameo007" <Cameo007@users.noreply.github.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bulwark-plugins.spam-score: 1.0.0 -> 1.2.1
-Date: Sat, 02 Jan 2027 10:04:03 +0000
-Message-ID: <610315.closed.1798884243@nixpkgs.nixlore.dev>
-In-Reply-To: <610315@nixpkgs.nixlore.dev>
-References: <610315@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] python3Packages.logfire: 4.41.0 -> 6.3.0, rename to logfire-sdk
+Date: Sat, 02 Jan 2027 10:08:24 +0000
+Message-ID: <585287.merged.1798884504@nixpkgs.nixlore.dev>
+In-Reply-To: <585287@nixpkgs.nixlore.dev>
+References: <585287@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610315
-X-GitHub-Login: Cameo007
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585287
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Merged into staging as 6c4eeba7e275c1f8f95ae0f24d896d2893b7fe8a.
