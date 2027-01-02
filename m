@@ -1,15 +1,23 @@
-From: "whispersofthedawn" <whispersofthedawn@users.noreply.github.com>
+From: "HigherOrderLogic" <HigherOrderLogic@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lark-cli: fix changelog URL
-Date: Sat, 02 Jan 2027 16:09:59 +0000
-Message-ID: <610660.merged.1798906199@nixpkgs.nixlore.dev>
-In-Reply-To: <610660@nixpkgs.nixlore.dev>
-References: <610660@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tsx: run test
+Date: Sat, 02 Jan 2027 16:10:10 +0000
+Message-ID: <607947.c8310983419@nixpkgs.nixlore.dev>
+In-Reply-To: <607947@nixpkgs.nixlore.dev>
+References: <607947@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610660
-X-GitHub-Login: whispersofthedawn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607947#issuecomment-8310983419
+X-GitHub-Login: HigherOrderLogic
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a14a4089b81e47a6acac6a40f9d8aea8f2a22c27.
+The package built fine on my machine, even after the latest rebase.
+
+
+
+> are those tests timing dependent? if they fail on high load, they will definitely fail very often on hydra.
+
+Im not sure what the tests do since I'm not really familiar with the codebase myself. This was mainly to prevent future packaging bugs similar to #604914.
+
+I'll try looking into the code base and your log to see if there's anything to improve.
