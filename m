@@ -1,12 +1,12 @@
 From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] omawrite: init at 0.7.8
-Date: Sat, 02 Jan 2027 04:13:28 +0000
-Message-ID: <587624.c8298591014@nixpkgs.nixlore.dev>
-In-Reply-To: <587624@nixpkgs.nixlore.dev>
-References: <587624@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] autobrr: 1.94.0 -> 1.95.0
+Date: Sat, 02 Jan 2027 04:13:35 +0000
+Message-ID: <610368.c8298593360@nixpkgs.nixlore.dev>
+In-Reply-To: <610368@nixpkgs.nixlore.dev>
+References: <610368@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587624#issuecomment-8298591014
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610368#issuecomment-8298593360
 X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,45 +14,38 @@ Content-Transfer-Encoding: 8bit
 
 ## :white_check_mark: `nixpkgs-review` result
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`51f61dd`](https://github.com/Defelo/nixpkgs-review-gha/commit/51f61dd32a95b5d2e953d060153c1b6792aee7dd))
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`f30609a`](https://github.com/Defelo/nixpkgs-review-gha/commit/f30609a21623c2f1c38db22c75e1982bf927f2fd))
 
-Command: `nixpkgs-review pr 587624`
-Commit: [`bc18d8554971982657d064d70539aa2278b6bdbc`](https://github.com/NixOS/nixpkgs/commit/bc18d8554971982657d064d70539aa2278b6bdbc) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/bc18d8554971982657d064d70539aa2278b6bdbc..pull/587624/head))
-Merge: [`06c08b447e253dcd21364f9244f44a5da872a31d`](https://github.com/NixOS/nixpkgs/commit/06c08b447e253dcd21364f9244f44a5da872a31d)
+Command: `nixpkgs-review pr 610368 --tests`
+Commit: [`e613b61b68739ea74ef3f2db45a91c23525c7e22`](https://github.com/NixOS/nixpkgs/commit/e613b61b68739ea74ef3f2db45a91c23525c7e22) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/e613b61b68739ea74ef3f2db45a91c23525c7e22..pull/610368/head))
+Merge: [`2bd8456b4695a3b3fd4ef339a117736a3e5110b6`](https://github.com/NixOS/nixpkgs/commit/2bd8456b4695a3b3fd4ef339a117736a3e5110b6)
 
-Triggered by @kleinbem (1173376)
-Logs: https://github.com/kleinbem/nixpkgs-review-gha/actions/runs/53246365221/attempts/1
+Triggered by @connor-grady (50903811)
+Logs: https://github.com/connor-grady/nixpkgs-review-gha/actions/runs/53245213902/attempts/1
 
-Download packages from cache:
-
-- `x86_64-linux`
-```shell
-nix-store -r \
-  --option binary-caches 'https://cache.nixos.org/ https://kleinbem-nixpkgs-review.cachix.org' \
-  --option trusted-public-keys '
-    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-    kleinbem-nixpkgs-review.cachix.org-1:JVJSauhW05AExFFqnrWtsfg4hxNieKFFq7tntGb63q4=
-  ' \
-  /nix/store/l1nyshavd4c52fraqhiaxy207qhx19a5-omawrite-0.7.8
-```
-- `aarch64-linux`
-```shell
-nix-store -r \
-  --option binary-caches 'https://cache.nixos.org/ https://kleinbem-nixpkgs-review.cachix.org' \
-  --option trusted-public-keys '
-    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-    kleinbem-nixpkgs-review.cachix.org-1:JVJSauhW05AExFFqnrWtsfg4hxNieKFFq7tntGb63q4=
-  ' \
-  /nix/store/jfqv4x6qcx9dz2plrgwj5y9qcpg9gx03-omawrite-0.7.8
-```
 ---
 ### `x86_64-linux`
+:white_check_mark: 1 test built:
+
+- autobrr.tests.autobrr
 :white_check_mark: 1 package built:
 
-- omawrite
+- autobrr
 
 ---
 ### `aarch64-linux`
 :white_check_mark: 1 package built:
 
-- omawrite
+- autobrr
+:grey_question: 1 package not supported on this runner:
+
+- autobrr.tests.autobrr
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:white_check_mark: 1 package built:
+
+- autobrr
+:grey_question: 1 package not supported on this runner:
+
+- autobrr.tests.autobrr
