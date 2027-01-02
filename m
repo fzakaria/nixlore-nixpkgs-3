@@ -1,17 +1,15 @@
-From: "naurissteins" <naurissteins@users.noreply.github.com>
+From: "Skyb0rg007" <Skyb0rg007@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] veila: 0.4.4 -> 0.6.0
-Date: Sat, 02 Jan 2027 11:41:26 +0000
-Message-ID: <610437.r6589827441@nixpkgs.nixlore.dev>
-In-Reply-To: <610437@nixpkgs.nixlore.dev>
-References: <610437@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] grilo-plugins: use lua 5.5
+Date: Sat, 02 Jan 2027 11:45:40 +0000
+Message-ID: <583191.c8306084246@nixpkgs.nixlore.dev>
+In-Reply-To: <583191@nixpkgs.nixlore.dev>
+References: <583191@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610437#pullrequestreview-6589827441
-X-GitHub-Login: naurissteins
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583191#issuecomment-8306084246
+X-GitHub-Login: Skyb0rg007
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: naurissteins <naurissteins@users.noreply.github.com>
+Sorry, I'm not familiar enough on this package to properly review it. Perhaps you can post this PR in the [Review Requests](https://matrix.to/#/#review-requests:nixos.org) matrix?
