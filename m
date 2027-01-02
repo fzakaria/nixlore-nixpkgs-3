@@ -1,28 +1,15 @@
-From: "weriomat" <weriomat@users.noreply.github.com>
+From: "keenanweaver" <keenanweaver@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] unpoller: modernize
-Date: Sat, 02 Jan 2027 00:09:55 +0000
-Message-ID: <610360.rc5119656391@nixpkgs.nixlore.dev>
-In-Reply-To: <610360.rc5119611280@nixpkgs.nixlore.dev>
-References: <610360@nixpkgs.nixlore.dev> <610360.rc5119611280@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] proton-wineland{,-v3,-wow64}-bin: 11.0-20261226 -> 11.0-20261231
+Date: Sat, 02 Jan 2027 00:10:07 +0000
+Message-ID: <610357.merged.1798848607@nixpkgs.nixlore.dev>
+In-Reply-To: <610357@nixpkgs.nixlore.dev>
+References: <610357@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610360#discussion_r5119656391
-X-GitHub-Login: weriomat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610357
+X-GitHub-Login: keenanweaver
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/un/unpoller/package.nix b/pkgs/by-name/un/unpoller/package.nix
-> @@ -8,29 +8,39 @@
-> [...]
->  
->    vendorHash = "sha256-9B6Lhi7jWn5u2Iig3c49ky8kYaNlFiefIVwYdnOEsIo=";
->  
->    ldflags = [
-> -    "-w"
->      "-s"
-> -    "-X golift.io/version.Version=${finalAttrs.version}"
-> +    "-w"
-
-Oh didn't know that, good catch.
-Thanks!
+Merged into master as e4fdc222777bdfa893ce6f7ea82f884c081dc746.
