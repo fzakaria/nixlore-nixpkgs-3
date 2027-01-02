@@ -1,47 +1,50 @@
-From: "iedame" <iedame@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] obs-studio-plugins.droidcam-obs: 2.5.1 -> 2.5.2
-Date: Sat, 02 Jan 2027 08:49:40 +0000
-Message-ID: <610452.c8303089240@nixpkgs.nixlore.dev>
-In-Reply-To: <610452@nixpkgs.nixlore.dev>
-References: <610452@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mumble: fix build on darwin
+Date: Sat, 02 Jan 2027 08:50:18 +0000
+Message-ID: <610490@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610452#issuecomment-8303089240
-X-GitHub-Login: iedame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610490
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## [`npb`](https://github.com/samestep/npb/tree/v1.3.1) · 3646589f40ba2442169f6318e296601420d561e2 → 435abc45610c3ba210d81ebafc63bd7268ec7b11
 
-Generated using [`npb-gha`](https://github.com/iedame/npb-gha) ([`2fd1723`](https://github.com/iedame/npb-gha/commit/2fd172386cda62745aba0fdbcba60093f0383c3a))
-```sh
-npb --no-merge -s x86_64-linux -s aarch64-linux -s aarch64-darwin --base 3646589f40ba2442169f6318e296601420d561e2 --head 435abc45610c3ba210d81ebafc63bd7268ec7b11
-```
-Commit: [`50fb14d22c3ce30c3c44c739ea6589053541781e`](https://github.com/NixOS/nixpkgs/commit/50fb14d22c3ce30c3c44c739ea6589053541781e) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/50fb14d22c3ce30c3c44c739ea6589053541781e..pull/610452/head))
+## Things done
 
-Logs: https://github.com/iedame/npb-gha/actions/runs/53272902966/attempts/1
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
 
-Expand this for a legend of all symbols below.
-- ✅ = successfully built
-- ❌ = failed to build
-- 🚫 = dependency failed to build
-- ❔ = couldn't try to build
-- ⏩ = failed to evaluate
-- ➖ = doesn't exist
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-### `x86_64-linux`
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
-✅ → ✅ · 2 packages
-- `obs-studio-plugins.droidcam-obs.tests.obs-studio`
-- `obs-studio-plugins.droidcam-obs`
-
-### `aarch64-linux`
-
-✅ → ✅ · 2 packages
-- `obs-studio-plugins.droidcam-obs.tests.obs-studio`
-- `obs-studio-plugins.droidcam-obs`
-
-### `aarch64-darwin` (sandbox = relaxed)
-
-No changes.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/610490
+base-commit: 4f692d4a709455902d20b739ee1c787567476e61
