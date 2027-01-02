@@ -1,32 +1,27 @@
-From: "Anish Pallati" <i@anish.land>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 100/100] openssh: fix package used in passthru.tests
-Date: Thu, 31 Dec 2026 11:25:58 +0000
-Message-ID: <609787.patch.d584daf32891@nixpkgs.nixlore.dev>
-In-Reply-To: <609787@nixpkgs.nixlore.dev>
-References: <609787@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] starship: 1.28.1 -> 1.28.2
+Date: Sat, 02 Jan 2027 10:18:07 +0000
+Message-ID: <610501.c8304588239@nixpkgs.nixlore.dev>
+In-Reply-To: <610501@nixpkgs.nixlore.dev>
+References: <610501@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609787/commits/d584daf328911bcb747d399397fe4715e10be29f
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610501#issuecomment-8304588239
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Anish Pallati <i@anish.land>
----
- pkgs/by-name/op/openssh/generic.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Thanks for your contribution !
 
-diff --git a/pkgs/by-name/op/openssh/generic.nix b/pkgs/by-name/op/openssh/generic.nix
-index 617fecc77614..8c21d8e3b1c4 100644
---- a/pkgs/by-name/op/openssh/generic.nix
-+++ b/pkgs/by-name/op/openssh/generic.nix
-@@ -287,7 +287,7 @@ stdenv.mkDerivation (finalAttrs: {
-           test:
-           test.extendNixOS {
-             module = {
--              services.openssh.package = lib.mkForce finalAttrs.finalPackage;
-+              programs.ssh.package = lib.mkForce finalAttrs.finalPackage;
-             };
-           };
-       in
+Would you mind running your PR through [nixpkgs-review-gha](https://github.com/Defelo/nixpkgs-review-gha) to check whether the affected packages build successfully ?
+
+If you are not familiar with this project, it allows you to run [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review) directly through GitHub Actions without requiring any local setup.
+
+While you can use the project _as-is_, shared runner capacity may occasionally be limited. To avoid relying on shared capacity, you can fork the repository under your own GitHub account and take advantage of free GitHub-hosted runners across multiple platforms (`x86_64-linux`, `aarch64-linux`, `x86_64-darwin` and `aarch64-darwin`).
+
+Please refer to the project's [README](https://github.com/Defelo/nixpkgs-review-gha#readme) for setup and usage instructions.
+
+The build results can be automatically posted on this PR, making the review process more transparent, easier and faster for everyone.
+
+Thanks !
