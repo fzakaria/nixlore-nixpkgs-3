@@ -1,23 +1,15 @@
 From: "GetPsyched" <GetPsyched@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] atlauncher: 3.4.43.1 -> 3.4.44.0
-Date: Sat, 02 Jan 2027 12:42:54 +0000
-Message-ID: <609807.rc5122412297@nixpkgs.nixlore.dev>
-In-Reply-To: <609807.patch.a8107eff1eda@nixpkgs.nixlore.dev>
-References: <609807@nixpkgs.nixlore.dev> <609807.patch.a8107eff1eda@nixpkgs.nixlore.dev>
+Date: Sat, 02 Jan 2027 12:43:32 +0000
+Message-ID: <609807.c8307091681@nixpkgs.nixlore.dev>
+In-Reply-To: <609807@nixpkgs.nixlore.dev>
+References: <609807@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609807#discussion_r5122412297
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609807#issuecomment-8307091681
 X-GitHub-Login: GetPsyched
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/at/atlauncher/package.nix b/pkgs/by-name/at/atlauncher/package.nix
-> @@ -73,7 +84,8 @@ stdenvNoCC.mkDerivation (finalAttrs: {
->    gradleUpdateTask = "${finalAttrs.gradleBuildTask} test";
->  
->    gradleFlags = [
-> -    "-Dorg.gradle.java.home=${jdk17_headless.home}"
-> +    # the tests render text, which the headless JDK can't do
-
-A bit of a nit, but the comment justifies the change, not the code. So let's move it to the commit message.
+AI use disclosure is also required in the PR description.
