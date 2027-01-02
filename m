@@ -1,15 +1,25 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "Guelakais" <Guelakais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [backport staging-26.11] libjpeg_turbo: 3.2.1 -> 3.2.2, use system zlib
-Date: Sat, 02 Jan 2027 14:08:47 +0000
-Message-ID: <610455.c8308682477@nixpkgs.nixlore.dev>
-In-Reply-To: <610455@nixpkgs.nixlore.dev>
-References: <610455@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] tio: add LevXddd as maintainer
+Date: Sat, 02 Jan 2027 14:08:59 +0000
+Message-ID: <610565.rc5122727053@nixpkgs.nixlore.dev>
+In-Reply-To: <610565.patch.9d82a8619d6e@nixpkgs.nixlore.dev>
+References: <610565@nixpkgs.nixlore.dev> <610565.patch.9d82a8619d6e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610455#issuecomment-8308682477
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610565#discussion_r5122727053
+X-GitHub-Login: Guelakais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looks good.  I'm not sure about the update itself getting to 26.11 before getting to unstable, but the devendoring for sure.
+> diff --git a/pkgs/by-name/ti/tio/package.nix b/pkgs/by-name/ti/tio/package.nix
+> @@ -44,7 +44,7 @@ stdenv.mkDerivation (finalAttrs: {
+>      description = "Serial console TTY";
+>      homepage = "https://tio.github.io/";
+>      license = lib.licenses.gpl2Plus;
+> -    maintainers = [ ];
+> +    maintainers = [ lib.maintainers.LevXddd ];
+
+```suggestion
+    maintainers =with lib.maintainers; [ LevXddd ];
+```
