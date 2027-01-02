@@ -1,16 +1,17 @@
-From: "whispersofthedawn" <whispersofthedawn@users.noreply.github.com>
+From: "Guelakais" <Guelakais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [backport staging-26.11] libjpeg_turbo: use system zlib
-Date: Sat, 02 Jan 2027 14:23:58 +0000
-Message-ID: <610455.c8308965478@nixpkgs.nixlore.dev>
-In-Reply-To: <610455@nixpkgs.nixlore.dev>
-References: <610455@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] feat: Add git-pages
+Date: Sat, 02 Jan 2027 14:25:20 +0000
+Message-ID: <610525.rc5122788245@nixpkgs.nixlore.dev>
+In-Reply-To: <610525.patch.0ca5fc5afe96@nixpkgs.nixlore.dev>
+References: <610525@nixpkgs.nixlore.dev> <610525.patch.0ca5fc5afe96@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610455#issuecomment-8308965478
-X-GitHub-Login: whispersofthedawn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610525#discussion_r5122788245
+X-GitHub-Login: Guelakais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20270102142358.8FQoDP1omGAioyi0mNCL_nskIf5nGSlboF6AHOq-EX8@z>
 
-quite reasonable. dropped the update commit, and let's revisit that at a future time as needed.
+> diff --git a/pkgs/by-name/wa/watson/package.nix b/pkgs/by-name/wa/watson/package.nix
+
+What about no? Checks are important and we want more, not less.
