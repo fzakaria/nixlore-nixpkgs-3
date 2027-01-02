@@ -1,25 +1,25 @@
 From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: hostapd through 2.12.2 Heap-based Buffer Overflow via FT RIC Response
-Date: Sat, 02 Jan 2027 13:45:46 +0000
-Message-ID: <610588@nixpkgs.nixlore.dev>
+Subject: bark-server 2.1.9 before 2.4.2 Denial of Service via Non-String group in Batch Push
+Date: Sat, 02 Jan 2027 13:45:51 +0000
+Message-ID: <610589@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/610588
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/610589
 X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2027-0031)
+[Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2027-0032)
 
-## [CVE-2026-162676](https://tracker.security.nixos.org/suggestions/by-id/103686) ([NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-162676))
+## [CVE-2026-163641](https://tracker.security.nixos.org/suggestions/by-id/103715) ([NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-163641))
 
-**6.9 MEDIUM** | CVSS:4.0/AV:A/AC:L/AT:N/PR:L/UI:N/VC:N/VI:N/VA:H/SC:N/SI:N/SA:N
+**8.7 HIGH** | CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:N/VI:N/VA:H/SC:N/SI:N/SA:N
 - CVSS version (CVSS): 4.0
-- Attack Vector (AV): Adjacent (A)
+- Attack Vector (AV): Network (N)
 - Attack Complexity (AC): Low (L)
 - Attack Requirement (AT): None (N)
-- Privileges Required (PR): Low (L)
+- Privileges Required (PR): None (N)
 - User Interaction (UI): None (N)
 - Vulnerable System Impact Confidentiality (VC): None (N)
 - Vulnerable System Impact Integrity (VI): None (N)
@@ -27,10 +27,10 @@ Content-Transfer-Encoding: 8bit
 - Subsequent System Impact Confidentiality (SC): None (N)
 - Subsequent System Impact Integrity (SI): None (N)
 - Subsequent System Impact Availability (SA): None (N)
-- Modified Attack Vector (MAV): Adjacent (A)
+- Modified Attack Vector (MAV): Network (N)
 - Modified Attack Complexity (MAC): Low (L)
 - Modified Attack Requirement (MAT): None (N)
-- Modified Privileges Required (MPR): Low (L)
+- Modified Privileges Required (MPR): None (N)
 - Modified User Interaction (MUI): None (N)
 - Modified Vulnerable System Impact Confidentiality (MVC): None (N)
 - Modified Vulnerable System Impact Integrity (MVI): None (N)
@@ -49,24 +49,27 @@ Content-Transfer-Encoding: 8bit
 - Availability Req. (AR): Not Defined (X)
 - Exploit Maturity (E): Not Defined (X)
 
-**hostapd through 2.12.2 Heap-based Buffer Overflow via FT RIC Response**
-hostapd through 2.12.2 with Fast BSS Transition enabled contains a heap-based buffer overflow in send_assoc_resp() that allows authenticated stations to write past the (Re)Association Response buffer. Stations holding a valid FT key can send a Reassociation Request with many RIC resource requests, causing unchecked HT, VHT, HE, WMM and other elements to corrupt heap memory and crash hostapd.
+**bark-server 2.1.9 before 2.4.2 Denial of Service via Non-String group in Batch Push**
+bark-server 2.1.9 before 2.4.2 contains an uncaught exception vulnerability in Push() that allows unauthenticated attackers to crash the server by sending a non-string group value. Attackers can register a device key via the open /register endpoint and send a batch push with device_keys and a numeric group, triggering an unrecovered goroutine panic that terminates the server process.
 
 ### References
 
-- https://git.w1.fi/cgit/hostap/tree/src/ap/ieee802_11.c?h=hostap_2_12_2#n6757 (`technical-description`)
-- https://git.w1.fi/cgit/hostap/commit/?id=9031a4208e8a9c9bcae74db90f5362c9e304c14c (`patch`)
-- [VulnCheck Advisory: hostapd through 2.12.2 Heap-based Buffer Overflow via FT RIC Response](https://www.vulncheck.com/advisories/hostapd-through-2.12.2-heap-based-buffer-overflow-via-ft-ric-response) (`third-party-advisory`)
+- https://github.com/Finb/bark-server/issues/350 (`issue-tracking`)
+- [bark-server v2.4.2 Release Notes](https://github.com/Finb/bark-server/releases/tag/v2.4.2) (`release-notes`)
+- https://github.com/Finb/bark-server/blob/v2.4.1/apns/apns.go#L123-L126 (`technical-description`)
+- https://github.com/Finb/bark-server/blob/v2.4.1/route_push.go#L155-L171 (`technical-description`)
+- https://github.com/Finb/bark-server/commit/a0ee81bd96c271cb344a1b779f30a85444a19937 (`patch`)
+- [VulnCheck Advisory: bark-server 2.1.9 before 2.4.2 Denial of Service via Non-String group in Batch Push](https://www.vulncheck.com/advisories/bark-server-2.1.9-before-2.4.2-denial-of-service-via-non-string-group-in-batch-push) (`third-party-advisory`)
 
 ## Affected packages
 
-- `hostapd` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+hostapd+in%3Atitle))
-  - 2.12@master
-  - 2.12@release-26.11
+- `bark-server` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+bark-server+in%3Atitle))
+  - 2.4.1@master
+  - 2.4.1@release-26.11
 
 ## Affected package maintainers
 
-@oddlama
+@Moraxyc
 
 # Next steps
 
@@ -74,4 +77,4 @@ hostapd through 2.12.2 with Fast BSS Transition enabled contains a heap-based bu
 - Backports are usually needed: [Backporting security fixes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#how-to-backport-pull-requests)
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/610588
+GitHub: https://github.com/NixOS/nixpkgs/issues/610589
