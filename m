@@ -1,15 +1,17 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.11] qui: set maxWorkers for web tests
-Date: Sat, 02 Jan 2027 08:50:31 +0000
-Message-ID: <610488.merged.1798879831@nixpkgs.nixlore.dev>
-In-Reply-To: <610488@nixpkgs.nixlore.dev>
-References: <610488@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] python3Packages.logfire: 4.41.0 -> 6.3.0, rename to logfire-sdk
+Date: Sat, 02 Jan 2027 08:50:42 +0000
+Message-ID: <585287.r6589117285@nixpkgs.nixlore.dev>
+In-Reply-To: <585287@nixpkgs.nixlore.dev>
+References: <585287@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610488
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585287#pullrequestreview-6589117285
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.11 as ffdddd09c8bfd7e6876c49a023d815280496ee09.
+Approved.
+
+Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>
