@@ -1,32 +1,27 @@
-From: "LennyPenny" <LennyPenny@users.noreply.github.com>
+From: "weriomat" <weriomat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] domoticz: 2026.4 -> 2027.1
-Date: Sat, 02 Jan 2027 17:25:22 +0000
-Message-ID: <610683.c8312468546@nixpkgs.nixlore.dev>
-In-Reply-To: <610683@nixpkgs.nixlore.dev>
-References: <610683@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] unpoller: modernize
+Date: Sat, 02 Jan 2027 17:25:55 +0000
+Message-ID: <610360.rc5123518431@nixpkgs.nixlore.dev>
+In-Reply-To: <610360.rc5123239102@nixpkgs.nixlore.dev>
+References: <610360@nixpkgs.nixlore.dev> <610360.rc5123239102@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610683#issuecomment-8312468546
-X-GitHub-Login: LennyPenny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610360#discussion_r5123518431
+X-GitHub-Login: weriomat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/un/unpoller/package.nix b/pkgs/by-name/un/unpoller/package.nix
+> @@ -8,29 +8,38 @@
+> [...]
+>  
+>    vendorHash = "sha256-9B6Lhi7jWn5u2Iig3c49ky8kYaNlFiefIVwYdnOEsIo=";
+>  
+>    ldflags = [
+> -    "-w"
+>      "-s"
+> -    "-X golift.io/version.Version=${finalAttrs.version}"
+> +    "-X=main.version=${finalAttrs.version}"
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 610683`
-Commit: `1cf61cd61d94fdf7d50f4bd05836539e7e6179ea`
-
----
-### `x86_64-linux`
-
-  ⏩ 1 package blacklisted:
-
-- tests.nixos-functions.nixos-test
-
-  ✅ 2 packages built:
-
-- domoticz
-- nixpkgs-manual
+Good Idea thanks :)
