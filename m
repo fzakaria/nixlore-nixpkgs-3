@@ -1,41 +1,57 @@
-From: "DanielSRojo" <DanielSRojo@users.noreply.github.com>
+From: "Guelakais" <Guelakais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] AIDA-X: init at 1.1.1
-Date: Sat, 02 Jan 2027 09:41:51 +0000
-Message-ID: <610497@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] AIDA-X: init at 1.1.1
+Date: Sat, 02 Jan 2027 14:31:51 +0000
+Message-ID: <610497.rc5122813615@nixpkgs.nixlore.dev>
+In-Reply-To: <610497.patch.7eea3d6e43f5@nixpkgs.nixlore.dev>
+References: <610497@nixpkgs.nixlore.dev> <610497.patch.7eea3d6e43f5@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610497
-X-GitHub-Login: DanielSRojo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610497#discussion_r5122813615
+X-GitHub-Login: Guelakais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20270102094151.S_Ei1WPoD954aHsJN11dm2g6BAe9yTpZ4WlBTJ0S_cU@z>
+Message-ID: <20270102143151.Kg-Yj6L-AP9OREVNX3r8GVFbyL9Bxcnc78PjYka2NOE@z>
 
-An amp model player for AI-trained neural captures of guitar gear.
+> diff --git a/pkgs/by-name/ai/aida-x/package.nix b/pkgs/by-name/ai/aida-x/package.nix
+> @@ -0,0 +1,106 @@
+> [...]
+> +  alsa-lib,
+> +  libGL,
+> +  libjack2,
+> +  libx11,
+> +  libxcursor,
+> +  libxext,
+> +  libxrandr,
+> +}:
 
-A PR for this package was closed without merging a couple years ago (#295513). A reviewer asked to build from source. I added myself as maintainer.
+Please organize your input parameters. For this, you should use the following schema:
+```nix
+{
+# core functions
+lib,
+stdenv,
+fetcher1
+...
 
-Homepage: <https://github.com/AidaDSP/aida-x>
-Changelog: <https://github.com/AidaDSP/aida-x/releases/tag/1.1.1>
+# buildInputs
+function1
+funciton2
+...
 
-## Things done
+# nativeBuildInputs
+function1
+funciton2
+...
 
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+# checkinputs
+function1
+funciton2
+...
 
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/610497
-base-commit: 3a6828463a3a08adc80340b4815da76e0116a658
+# passthru
+function1
+funciton2
+...
+}:
+```
