@@ -1,31 +1,15 @@
-From: "fk29g" <fk29g@users.noreply.github.com>
+From: "stepbrobd" <stepbrobd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] prpl: init at 1.0.0-alpha.8.9
-Date: Sat, 02 Jan 2027 12:24:59 +0000
-Message-ID: <610520.r6589992727@nixpkgs.nixlore.dev>
-In-Reply-To: <610520@nixpkgs.nixlore.dev>
-References: <610520@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gopher: 3.0.19 -> 4.0.0
+Date: Sat, 02 Jan 2027 12:25:26 +0000
+Message-ID: <608724.merged.1798892726@nixpkgs.nixlore.dev>
+In-Reply-To: <608724@nixpkgs.nixlore.dev>
+References: <608724@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610520#pullrequestreview-6589992727
-X-GitHub-Login: fk29g
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608724
+X-GitHub-Login: stepbrobd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Was this PR description and the patch itself written by a human?
-
-Please take another look at: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-
-Either way, the upstream project does not seem to fit the [guidelines for new
-packages](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#quick-start-to-adding-a-package).
-
-In particular:
-
-> Is the package ready for general use? We don't want to include projects that
-> are too immature or are going to be abandoned immediately. In case of doubt,
-> check with upstream.
-
-> Many upstream developers submit their own projects for inclusion in Nixpkgs.
-> While these PRs are welcomed, this is often a sign that the package doesn't
-> yet meet the userbase requirements. Consider waiting for another user of your
-> project to submit it instead.
+Merged into master as 4a3e3624f7f266c0b1ac199a49edd59aa79f55e6.
