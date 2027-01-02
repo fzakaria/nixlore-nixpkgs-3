@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "symphorien" <symphorien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] weechat: 4.10.6 -> 4.10.7
-Date: Sat, 02 Jan 2027 15:21:02 +0000
-Message-ID: <609837.c8310041375@nixpkgs.nixlore.dev>
-In-Reply-To: <609837@nixpkgs.nixlore.dev>
-References: <609837@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] coost: 3.0.2 -> 4.0.1
+Date: Sat, 02 Jan 2027 15:22:25 +0000
+Message-ID: <606064.merged.1798903345@nixpkgs.nixlore.dev>
+In-Reply-To: <606064@nixpkgs.nixlore.dev>
+References: <606064@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609837#issuecomment-8310041375
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606064
+X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.11`:
-- #610655
+Merged into master as ba8d2adb2e998022fcdf6ed47ef0e452204df369.
