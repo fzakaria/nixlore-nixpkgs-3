@@ -1,71 +1,80 @@
-From: "bas" <github.plated100@passmail.net>
+From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] smoked-salmon: 0.23.0 -> 0.26.0
-Date: Sat, 02 Jan 2027 13:49:16 +0000
-Message-ID: <610605.patch.4d2e182eaf1b@nixpkgs.nixlore.dev>
-In-Reply-To: <610605@nixpkgs.nixlore.dev>
-References: <610605@nixpkgs.nixlore.dev>
+Subject: Documenso Webhooks get-all-webhooks-by-event-trigger.ts getAllWebhooksByEventTrigger authorization
+Date: Sat, 02 Jan 2027 13:49:18 +0000
+Message-ID: <610606@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610605/commits/4d2e182eaf1bd4b555ea082deee0a0af63393ec8
-X-GitHub-Login: undefined-landmark
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/610606
+X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/sm/smoked-salmon/package.nix | 11 ++++++-----
- 1 file changed, 6 insertions(+), 5 deletions(-)
+[Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2027-0048)
 
-diff --git a/pkgs/by-name/sm/smoked-salmon/package.nix b/pkgs/by-name/sm/smoked-salmon/package.nix
-index f2fff114e03d..ea518321f958 100644
---- a/pkgs/by-name/sm/smoked-salmon/package.nix
-+++ b/pkgs/by-name/sm/smoked-salmon/package.nix
-@@ -18,15 +18,15 @@ let
-   ];
- in
- python3Packages.buildPythonApplication (finalAttrs: {
--  pname = "smoked-salmon";
--  version = "0.23.0";
-+  pname = "salmon";
-+  version = "0.26.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "smokin-salmon";
-     repo = "smoked-salmon";
-     tag = finalAttrs.version;
--    hash = "sha256-9kOidZ2Q2ruWlxmzw29FIyo1/cGvUhn+UPvCTVp543Q=";
-+    hash = "sha256-gSxPoRHGjqwgJV/LGom4LmnBItla9Jamx5HnYYv5lUE=";
-   };
- 
-   # Upstream tends to use very narrow version constraints
-@@ -45,19 +45,19 @@ python3Packages.buildPythonApplication (finalAttrs: {
-       aiohttp
-       aiohttp-jinja2
-       aiohttp-socks
--      aiolimiter
-       anyio
-       asyncclick
-       av
-       beautifulsoup4
-+      curl-cffi
-       deluge-client
-       humanfriendly
-       jinja2
-       msgspec
--      musicbrainzngs
-       mutagen
-       numpy
-       openai
-+      packaging
-       pillow
-       platformdirs
-       pycambia
-@@ -67,6 +67,7 @@ python3Packages.buildPythonApplication (finalAttrs: {
-       requests
-       send2trash
-       tenacity
-+      tomlkit
-       torf
-       tqdm
-       transmission-rpc
+## [CVE-2026-162744](https://tracker.security.nixos.org/suggestions/by-id/104001) ([NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-162744))
+
+**5.3 MEDIUM** | CVSS:4.0/AV:N/AC:L/AT:N/PR:L/UI:N/VC:L/VI:L/VA:L/SC:N/SI:N/SA:N/E:X
+- CVSS version (CVSS): 4.0
+- Attack Vector (AV): Network (N)
+- Attack Complexity (AC): Low (L)
+- Attack Requirement (AT): None (N)
+- Privileges Required (PR): Low (L)
+- User Interaction (UI): None (N)
+- Vulnerable System Impact Confidentiality (VC): Low (L)
+- Vulnerable System Impact Integrity (VI): Low (L)
+- Vulnerable System Impact Availability (VA): Low (L)
+- Subsequent System Impact Confidentiality (SC): None (N)
+- Subsequent System Impact Integrity (SI): None (N)
+- Subsequent System Impact Availability (SA): None (N)
+- Exploit Maturity (E): Not Defined (X)
+- Modified Attack Vector (MAV): Network (N)
+- Modified Attack Complexity (MAC): Low (L)
+- Modified Attack Requirement (MAT): None (N)
+- Modified Privileges Required (MPR): Low (L)
+- Modified User Interaction (MUI): None (N)
+- Modified Vulnerable System Impact Confidentiality (MVC): Low (L)
+- Modified Vulnerable System Impact Integrity (MVI): Low (L)
+- Modified Vulnerable System Impact Availability (MVA): Low (L)
+- Modified Subsequent System Impact Confidentiality (MSC): Negligible (N)
+- Modified Subsequent System Impact Integrity (MSI): Negligible (N)
+- Modified Subsequent System Impact Availability (MSA): Negligible (N)
+- Safety (S): Not Defined (X)
+- Automatable (AU): Not Defined (X)
+- Recovery (R): Not Defined (X)
+- Value Density (V): Not Defined (X)
+- Vulnerability Response Effort (RE): Not Defined (X)
+- Provider Urgency (U): Not Defined (X)
+- Confidentiality Req. (CR): Not Defined (X)
+- Integrity Req. (IR): Not Defined (X)
+- Availability Req. (AR): Not Defined (X)
+
+**Documenso Webhooks get-all-webhooks-by-event-trigger.ts getAllWebhooksByEventTrigger authorization**
+A security vulnerability has been detected in Documenso 2.13.0/2.21.1/2.22.0/2.23.1. Impacted is the function getAllWebhooksByEventTrigger of the file packages/lib/server-only/webhooks/get-all-webhooks-by-event-trigger.ts of the component Webhooks Handler. Such manipulation leads to authorization bypass. It is possible to launch the attack remotely. The vendor was contacted early about this disclosure but did not respond in any way.
+
+### References
+
+- [VDB-467781 | Documenso Webhooks get-all-webhooks-by-event-trigger.ts getAllWebhooksByEventTrigger authorization](https://vuldb.com/vuln/467781) (`vdb-entry`, `technical-description`)
+- [Submit #1146549 | documenso 2.22.0 Broken Access Control (IDOR)](https://vuldb.com/submit/1146549) (`third-party-advisory`)
+- [VDB-467781 | CTI Indicators (IOB, IOC, IOA)](https://vuldb.com/vuln/467781/cti) (`permissions-required`, `signature`)
+- [CVE-2026-162744 | CVE Analysis and Report](https://vuldb.com/cve/CVE-2026-162744) (`third-party-advisory`)
+- https://github.com/documenso/documenso/ (`product`)
+- https://github.com/documenso/documenso/security/advisories/GHSA-vc88-qfxp-vm28 (`broken-link`)
+
+## Affected packages
+
+- `documenso` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+documenso+in%3Atitle))
+  - 2.21.1@master
+  - 2.21.1@release-26.11
+
+## Affected package maintainers
+
+@happysalada
+
+# Next steps
+
+- Start here if this is your first security issue: [Triaging and fixing security issues](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#triaging-and-fixing)
+- Backports are usually needed: [Backporting security fixes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#how-to-backport-pull-requests)
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/610606
