@@ -1,19 +1,35 @@
 From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.prometheus-client: 0.25.0 -> 0.27.0
-Date: Sat, 02 Jan 2027 00:44:37 +0000
-Message-ID: <609309.c8294979805@nixpkgs.nixlore.dev>
-In-Reply-To: <609309@nixpkgs.nixlore.dev>
-References: <609309@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] home-assistant-custom-components.homematicip_local: 2.15.0 -> 2.16.0
+Date: Sat, 02 Jan 2027 00:45:52 +0000
+Message-ID: <610166.c8295001823@nixpkgs.nixlore.dev>
+In-Reply-To: <610166@nixpkgs.nixlore.dev>
+References: <610166@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609309#issuecomment-8294979805
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610166#issuecomment-8295001823
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20270102004437.xAkKjxkzJZmVzzQuGENNU6ZqXxkJauY1cmQBvSST6tg@z>
 
-> https://github.com/pdreker/fritz_exporter/commit/7d8ff176449889dab34360afb1bffe657305f29e
+## `nixpkgs-review` result
 
-@NyCodeGHG Where is that commit from? Patches from unmerged PRs must be vendored.
-EDIT: I guess we can use https://github.com/pdreker/fritz_exporter/commit/47b5d57894b95cf4769831b3c28497d2ec4b81de instead.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 610166`
+Commit: `163aca0fa9ddf5f9a60e196aa1f58746a0cf8e8d`
+
+---
+### `x86_64-linux`
+
+  ✅ 9 packages built:
+
+- godevccu
+- python314Packages.aiohomematic
+- python314Packages.aiohomematic-config
+- python314Packages.aiohomematic-test-support
+- python314Packages.openccu-data
+- python314Packages.openccu-loom-client
+- python315Packages.aiohomematic-test-support
+- python315Packages.openccu-data
+- home-assistant-custom-components.homematicip_local
