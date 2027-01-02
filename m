@@ -1,42 +1,53 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] typical: 0.16.0 -> 0.16.1
-Date: Sat, 02 Jan 2027 07:59:53 +0000
-Message-ID: <610479.patch.64e853326579@nixpkgs.nixlore.dev>
-In-Reply-To: <610479@nixpkgs.nixlore.dev>
-References: <610479@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] prometheus-zfs-exporter: 2.4.2 -> 3.1.0
+Date: Sat, 02 Jan 2027 07:59:58 +0000
+Message-ID: <610480@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610479/commits/64e853326579c81de5dcaf5dbfa667c1bfe1ebe5
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610480
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ty/typical/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ChangeLogs:
+* https://github.com/pdf/zfs_exporter/releases/tag/v3.0.0
+* https://github.com/pdf/zfs_exporter/releases/tag/v3.1.0
 
-diff --git a/pkgs/by-name/ty/typical/package.nix b/pkgs/by-name/ty/typical/package.nix
-index c202891339a5..3e6f1ecafcfa 100644
---- a/pkgs/by-name/ty/typical/package.nix
-+++ b/pkgs/by-name/ty/typical/package.nix
-@@ -10,16 +10,16 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "typical";
--  version = "0.16.0";
-+  version = "0.16.1";
- 
-   src = fetchFromGitHub {
-     owner = "stepchowfun";
-     repo = "typical";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-+CQIvZC6pv+0cENReRFgP/5lrJr+60A6Lm18mIVvCYc=";
-+    hash = "sha256-KRd7RC3bIykfFyOG59q410C/ZyvEz3HvNbXzen/7HDw=";
-   };
- 
--  cargoHash = "sha256-ROp8TJm9J7InHwsKBmYJ5+h8dpad74vgrWWga5Pb3eo=";
-+  cargoHash = "sha256-/W6MNU/M4oWvpFRg+8lI8qbhlfRusb/BSIs6uUhvNvY=";
- 
-   nativeBuildInputs = [
-     installShellFiles
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [x] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/610480
+base-commit: f3ccab74deb6442f84929d77e2332597fb14addf
