@@ -1,54 +1,194 @@
-From: "anund" <anund@users.noreply.github.com>
+From: "Anund" <anundm@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] Rocm10 spirv support
-Date: Sat, 02 Jan 2027 03:49:48 +0000
-Message-ID: <610421@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] rocmPackages_10: add spirv support
+Date: Sat, 02 Jan 2027 03:49:50 +0000
+Message-ID: <610421.patch.92ae545c1a52@nixpkgs.nixlore.dev>
+In-Reply-To: <610421@nixpkgs.nixlore.dev>
+References: <610421@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610421
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610421/commits/92ae545c1a52611b470fd2872a55e5603cdc4d66
 X-GitHub-Login: anund
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20270102034948.i7IRvSoHP7qNX275JARsYXAgKPvnAo0ALs2bzOpV9e8@z>
-
-Fixes `rocmPackages_10.clr.passthru.impureTest.spirv`.
-
-ROCM spirv moved into llvm + spirv translator.  See: https://rocm.blogs.amd.com/software-tools-optimization/spir-v-rocm/README.html
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/610421
-base-commit: 789982a88744a431dc7644a451de7c19827c2dc2
+ .../rocm-modules/10/clr/test-isa-compat.nix   |  2 +-
+ .../rocm-modules/10/llvm/default.nix          | 22 ++++++-
+ .../10/llvm/spirv-llvm-translator.nix         | 65 +++++++++++++++++++
+ .../rocm-modules/10/rocm-comgr/default.nix    |  4 +-
+ 4 files changed, 90 insertions(+), 3 deletions(-)
+ create mode 100644 pkgs/development/rocm-modules/10/llvm/spirv-llvm-translator.nix
+
+diff --git a/pkgs/development/rocm-modules/10/clr/test-isa-compat.nix b/pkgs/development/rocm-modules/10/clr/test-isa-compat.nix
+index 2eca8edbff3d..ef3b84818f83 100644
+--- a/pkgs/development/rocm-modules/10/clr/test-isa-compat.nix
++++ b/pkgs/development/rocm-modules/10/clr/test-isa-compat.nix
+@@ -49,7 +49,7 @@ let
+ in
+ makeImpureTest {
+   inherit name;
+-  testedPackage = "rocmPackages.clr";
++  testedPackage = "rocmPackages_10.clr";
+ 
+   sandboxPaths = [
+     "/sys"
+diff --git a/pkgs/development/rocm-modules/10/llvm/default.nix b/pkgs/development/rocm-modules/10/llvm/default.nix
+index ac0b31e96bac..023fb0e0fa2c 100644
+--- a/pkgs/development/rocm-modules/10/llvm/default.nix
++++ b/pkgs/development/rocm-modules/10/llvm/default.nix
+@@ -15,7 +15,11 @@
+   glibc,
+   libffi,
+   libxml2,
++  spirv-headers,
++  spirv-tools,
++  cmake,
+   removeReferencesTo,
++  callPackage,
+   # Build compilers and stdenv suitable for profiling
+   # leaving compressed line tables (-g1 -gz) unstripped
+   # TODO: Should also apply to downstream packages which use rocmClangStdenv?
+@@ -162,6 +166,7 @@ let
+         rocm-toolchain
+         rocmClangStdenv
+         openmp
++        spirv-llvm-translator
+         ;
+     };
+   sysrootCompiler =
+@@ -228,7 +233,7 @@ let
+         echo 'export CXX=clang++' >> $out/nix-support/setup-hook
+       '';
+   tablegenUsage = x: !(lib.strings.hasInfix "llvm-tblgen" x);
+-  llvmTargetsFlag = "-DLLVM_TARGETS_TO_BUILD=AMDGPU;${
++  llvmTargetsFlag = "-DLLVM_TARGETS_TO_BUILD=AMDGPU;SPIRV;${
+     {
+       "x86_64" = "X86";
+       "aarch64" = "AArch64";
+@@ -319,6 +324,13 @@ overrideLlvmPackagesRocm (s: {
+       ${old.postFixup or ""}
+       find $lib -type f -exec remove-references-to -t ${refsToRemove} {} +
+     '';
++    # nixpkgs llvm moves llvm-config into $dev, confusing python3Packages.lit that expects
++    # it and other tools in $out found via LLVM_TOOLS_BINARY_DIR
++    postInstall = ''
++      ${old.postInstall or ""}
++      cp -p $dev/bin/llvm-config $out/bin/
++      remove-references-to -t "$dev" $out/bin/llvm-config
++    '';
+     meta = old.meta // llvmMeta;
+   });
+   lld =
+@@ -426,6 +438,8 @@ overrideLlvmPackagesRocm (s: {
+         compiler-rt.out
+         openmp.out
+         openmp.dev
++        # amd-llvm-spirv: spawned by amdgcn-link for --offload-arch=amdgcnspirv
++        spirv-llvm-translator
+       ]
+       ++ lib.optionals withLibcxx [
+         libcxx
+@@ -493,4 +507,10 @@ overrideLlvmPackagesRocm (s: {
+   # AMD has a separate MLIR impl which we package under rocmPackages.rocmlir
+   # It would be an error to rely on the original mlir package from this scope
+   mlir = null;
++  spirv-llvm-translator = callPackage ./spirv-llvm-translator.nix {
++    stdenv = stdenvToBuildRocmLlvm;
++    llvm = s.final.llvm;
++    spirv-llvm-translator = s.final.spirv-llvm-translator;
++    inherit version rocmLlvmVersion;
++  };
+ })
+diff --git a/pkgs/development/rocm-modules/10/llvm/spirv-llvm-translator.nix b/pkgs/development/rocm-modules/10/llvm/spirv-llvm-translator.nix
+new file mode 100644
+index 000000000000..528b12e74d70
+--- /dev/null
++++ b/pkgs/development/rocm-modules/10/llvm/spirv-llvm-translator.nix
+@@ -0,0 +1,65 @@
++{
++  lib,
++  stdenv,
++  fetchFromGitHub,
++  cmake,
++  pkg-config,
++  spirv-headers,
++  spirv-tools,
++  llvm,
++  lit,
++  version,
++  rocmLlvmVersion,
++  buildTests ? false,
++  # for tests
++  spirv-llvm-translator,
++}:
++
++stdenv.mkDerivation (finalAttrs: {
++  pname = "spirv-llvm-translator";
++  inherit version;
++
++  src = fetchFromGitHub {
++    owner = "ROCm";
++    repo = "SPIRV-LLVM-Translator";
++    tag = "therock-${version}";
++    hash = "sha256-OQi8TBqJ7K3vE5YSQkNtzAinylfd5QQtOUqiFf/ZDQI=";
++  };
++
++  nativeBuildInputs = [
++    cmake
++    pkg-config
++  ];
++  buildInputs = [
++    llvm
++    spirv-tools
++  ]
++  ++ lib.optionals buildTests [
++    lit
++  ];
++
++  cmakeFlags = [
++    (lib.cmakeFeature "LLVM_DIR" llvm.dev.outPath)
++    (lib.cmakeFeature "BASE_LLVM_VERSION" "${lib.versions.majorMinor rocmLlvmVersion}.0")
++    (lib.cmakeFeature "LLVM_EXTERNAL_SPIRV_HEADERS_SOURCE_DIR" spirv-headers.src.outPath)
++    (lib.cmakeBool "BUILD_SHARED_LIBS" true)
++    (lib.cmakeBool "LLVM_SPIRV_INCLUDE_TESTS" buildTests)
++  ]
++  ++ lib.optionals buildTests [
++    (lib.cmakeFeature "LLVM_EXTERNAL_LIT" "${lit}/bin/lit")
++  ];
++
++  makeFlags = lib.optionals buildTests [
++    "test"
++  ];
++
++  passthru.tests.spirv-llvm-translatorTested = spirv-llvm-translator.override { buildTests = true; };
++
++  meta = {
++    description = "SPIR-V <-> LLVM IR translator (ROCm fork, provides amd-llvm-spirv)";
++    homepage = "https://github.com/ROCm/SPIRV-LLVM-Translator";
++    license = lib.licenses.ncsa;
++    platforms = lib.platforms.linux;
++    teams = [ lib.teams.rocm ];
++  };
++})
+diff --git a/pkgs/development/rocm-modules/10/rocm-comgr/default.nix b/pkgs/development/rocm-modules/10/rocm-comgr/default.nix
+index 5b8e5b8155a3..bbea21c771db 100644
+--- a/pkgs/development/rocm-modules/10/rocm-comgr/default.nix
++++ b/pkgs/development/rocm-modules/10/rocm-comgr/default.nix
+@@ -59,13 +59,15 @@ stdenv.mkDerivation (finalAttrs: {
+     llvm.llvm
+     llvm.clang-unwrapped
+     llvm.lld
++    llvm.spirv-llvm-translator
+     rocm-device-libs
+     zlib
+     zstd
+   ];
+ 
+   cmakeFlags = [
+-    "-DLLVM_TARGETS_TO_BUILD=AMDGPU;${llvmNativeTarget}"
++    (lib.cmakeFeature "LLVM_TARGETS_TO_BUILD" "AMDGPU;SPIRV;${llvmNativeTarget}")
++    (lib.cmakeFeature "LLVM_EXTERNAL_SPIRV_LLVM_TRANSLATOR_SOURCE_DIR" llvm.spirv-llvm-translator.src.outPath)
+   ];
+ 
+   meta = {
