@@ -1,65 +1,73 @@
-From: "pineapplehunter" <pineapplehunter@users.noreply.github.com>
+From: "Shogo Takata" <shogo-takata@st.go.tuat.ac.jp>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] mqttx{,-cli}: 1.12.1 -> 1.14.1
-Date: Sat, 02 Jan 2027 08:23:48 +0000
-Message-ID: <610485@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] mqttx: 1.12.1 -> 1.14.1
+Date: Sat, 02 Jan 2027 08:23:49 +0000
+Message-ID: <610485.patch.ff5eda16c487@nixpkgs.nixlore.dev>
+In-Reply-To: <610485@nixpkgs.nixlore.dev>
+References: <610485@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610485
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610485/commits/ff5eda16c4873a0ab756d09958cdb9d397dafb2b
 X-GitHub-Login: pineapplehunter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This PR updates mqttx and its CLI to fix a CVE.
+Release notes: https://github.com/emqx/MQTTX/releases/tag/v1.14.1
 
-Release notes:
-- https://github.com/emqx/MQTTX/releases/tag/v1.14.0
-- https://github.com/emqx/MQTTX/releases/tag/v1.14.1
+This release includes the upstream fix for CVE-2026-126495.
+See: https://github.com/emqx/MQTTX/pull/2183
 
-The CLI is not affected by the vulnerability but is updated at the same time.
-I have also added myself as the maintainer of the mqttx package since no maintainers were listed.
+The new AppImage also ships a 512x512 icon, so the derivation now uses
+the icon directly, removing the ImageMagick dependency.
 
-### CVE Fix
-This PR addresses CVE-2026-126495 tracked in #587347.
-The vulnerability was patched in version 1.14.0.
-See the PR for more info: https://github.com/emqx/MQTTX/pull/2183
+Refs: #587347
 
-AI tools were used to check what packages are affected by the CVE and if the patch actually addresses the issue.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+Assisted-By: pi (gpt-6.2-sol)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/610485
-base-commit: 20e24b80c462737f0e950c35d08c53486d8c20cc
+ pkgs/by-name/mq/mqttx/package.nix | 12 ++++--------
+ 1 file changed, 4 insertions(+), 8 deletions(-)
+
+diff --git a/pkgs/by-name/mq/mqttx/package.nix b/pkgs/by-name/mq/mqttx/package.nix
+index 0b8a3bb503c0..35be6c0585c5 100644
+--- a/pkgs/by-name/mq/mqttx/package.nix
++++ b/pkgs/by-name/mq/mqttx/package.nix
+@@ -3,12 +3,11 @@
+   stdenv,
+   fetchurl,
+   appimageTools,
+-  imagemagick,
+ }:
+ 
+ let
+   pname = "mqttx";
+-  version = "1.12.1";
++  version = "1.14.1";
+ 
+   suffixedUrl =
+     suffix:
+@@ -16,11 +15,11 @@ let
+   sources = {
+     "aarch64-linux" = fetchurl {
+       url = suffixedUrl "-arm64";
+-      hash = "sha256-IfxPrr4VjSGFOWjrpiwwq9OKQ33J1YIJKK0ILF9nTXw=";
++      hash = "sha256-7TtrW7zqhxoY7m3T2OB4TRxc6cYN90nRONWFgEVQZqA=";
+     };
+     "x86_64-linux" = fetchurl {
+       url = suffixedUrl "";
+-      hash = "sha256-TUtW2heIjTB+mb8U8v90Saz98alha3aFjqHotWW4tgw=";
++      hash = "sha256-hvlcbVscjHNQn8Qjf/A7DKH5P69OaCBHB8jxaI8F8fc=";
+     };
+   };
+ 
+@@ -39,10 +38,7 @@ appimageTools.wrapType2 {
+ 
+   extraInstallCommands = ''
+     install -m 444 -D ${appimageContents}/${pname}.desktop $out/share/applications/${pname}.desktop
+-    install -m 444 -D ${appimageContents}/${pname}.png $out/share/icons/hicolor/1024x1024/apps/${pname}.png
+-
+-    ${imagemagick}/bin/convert ${appimageContents}/mqttx.png -resize 512x512 ${pname}_512.png
+-    install -m 444 -D ${pname}_512.png $out/share/icons/hicolor/512x512/apps/${pname}.png
++    install -m 444 -D ${appimageContents}/${pname}.png $out/share/icons/hicolor/512x512/apps/${pname}.png
+ 
+     substituteInPlace $out/share/applications/${pname}.desktop \
+       --replace-fail 'Exec=AppRun' 'Exec=${pname}'
