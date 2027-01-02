@@ -1,22 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.shandy-sqlfmt: rename from sqlfmt
-Date: Sat, 02 Jan 2027 07:05:01 +0000
-Message-ID: <610261.rc5121221062@nixpkgs.nixlore.dev>
-In-Reply-To: <610261.patch.be5d25266364@nixpkgs.nixlore.dev>
-References: <610261@nixpkgs.nixlore.dev> <610261.patch.be5d25266364@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dux-files: 2.2.1 -> 2.2.2
+Date: Sat, 02 Jan 2027 07:07:02 +0000
+Message-ID: <610372.merged.1798873622@nixpkgs.nixlore.dev>
+In-Reply-To: <610372@nixpkgs.nixlore.dev>
+References: <610372@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610261#discussion_r5121221062
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610372
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/python-aliases.nix b/pkgs/top-level/python-aliases.nix
-> @@ -822,6 +822,7 @@ mapAliases {
->    sqlalchemy-views = throw "'sqlalchemy-views' has been removed as it was broken and unmaintained upstream"; # Added 2025-11-09
->    sqlalchemy_1_3 = throw "'sqlalchemy_1_3' has been removed because it was actually version 1.4.54"; # added 2026-07-20
->    sqlalchemy_migrate = throw "'sqlalchemy_migrate' has been renamed to/replaced by 'sqlalchemy-migrate'"; # Converted to throw 2025-10-29
-> +  sqlfmt = shandy-sqlfmt; # added 2027-01-01
-
-Shouldn't we use `warnAlias` here too?
+Merged into master as a503556c667ccfb8f57d86df88a5b180e3c85b8c.
