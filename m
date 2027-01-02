@@ -1,15 +1,15 @@
-From: "vk-hr" <vk-hr@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] zoes: init at 0.1.111
-Date: Sat, 02 Jan 2027 00:13:10 +0000
-Message-ID: <609436.closed.1798848790@nixpkgs.nixlore.dev>
-In-Reply-To: <609436@nixpkgs.nixlore.dev>
-References: <609436@nixpkgs.nixlore.dev>
+Subject: Re: Periodic merge failure reporting
+Date: Sat, 02 Jan 2027 00:13:36 +0000
+Message-ID: <562905.c8294408578@nixpkgs.nixlore.dev>
+In-Reply-To: <562905@nixpkgs.nixlore.dev>
+References: <562905@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609436
-X-GitHub-Login: vk-hr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/562905#issuecomment-8294408578
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Periodic merge from `master` into [`staging-nixos`](https://github.com/NixOS/nixpkgs/tree/staging-nixos) has [failed](https://github.com/NixOS/nixpkgs/actions/runs/53221195903).
