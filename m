@@ -1,19 +1,41 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mimalloc: fix darwin build
-Date: Sat, 02 Jan 2027 14:01:16 +0000
-Message-ID: <610631@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mimalloc: fix darwin build
+Date: Sat, 02 Jan 2027 14:01:17 +0000
+Message-ID: <610631.patch.e321ab73d30e@nixpkgs.nixlore.dev>
+In-Reply-To: <610631@nixpkgs.nixlore.dev>
+References: <610631@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610631
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610631/commits/e321ab73d30ec20c0d4cc4969d0b96cca4088027
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-mimalloc 3.7.3 interposes `malloc_type_*`, which the 14.4 SDK marks as unavailable. Use the 15 SDK on darwin.
-
-Built `mimalloc` on aarch64-darwin (tests pass). Also fixes the darwin failures seen in #609506.
-
+The 14.4 SDK marks the malloc_type_* functions as unavailable.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/610631
-base-commit: a89b66bc0422401d627f3597a3b5a5f61a11d881
+ pkgs/by-name/mi/mimalloc/package.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
+
+diff --git a/pkgs/by-name/mi/mimalloc/package.nix b/pkgs/by-name/mi/mimalloc/package.nix
+index d36fec25b54b..6431a5d75b75 100644
+--- a/pkgs/by-name/mi/mimalloc/package.nix
++++ b/pkgs/by-name/mi/mimalloc/package.nix
+@@ -2,6 +2,7 @@
+   lib,
+   stdenv,
+   fetchFromGitHub,
++  apple-sdk_15,
+   cmake,
+   ninja,
+   secureBuild ? false,
+@@ -35,6 +36,9 @@ stdenv.mkDerivation (finalAttrs: {
+     ninja
+   ];
+ 
++  # The 14.4 SDK marks the malloc_type_* functions that mimalloc interposes as unavailable.
++  buildInputs = lib.optionals stdenv.hostPlatform.isDarwin [ apple-sdk_15 ];
++
+   strictDeps = true;
+ 
+   cmakeFlags = lib.mapAttrsToList lib.cmakeBool {
