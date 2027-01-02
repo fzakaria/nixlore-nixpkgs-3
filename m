@@ -1,39 +1,42 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 042/100] exploitdb: 2026-12-24 -> 2026-12-29
-Date: Sat, 02 Jan 2027 14:11:04 +0000
-Message-ID: <610635.patch.3a008f0b0db3@nixpkgs.nixlore.dev>
+Subject: [PATCH 043/100] python3Packages.ua-generator: 2.1.11 -> 2.1.12
+Date: Sat, 02 Jan 2027 14:11:05 +0000
+Message-ID: <610635.patch.23b09677d335@nixpkgs.nixlore.dev>
 In-Reply-To: <610635@nixpkgs.nixlore.dev>
 References: <610635@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610635/commits/3a008f0b0db32a48089c3d6d7a30a3d89c7154f5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610635/commits/23b09677d3351f75d6ba119e04f1609a1cbf6b60
 X-GitHub-Login: imcvampire
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://gitlab.com/exploit-database/exploitdb/-/compare/2026-12-24...2026-12-29
+Diff: https://github.com/iamdual/ua-generator/compare/2.1.11...2.1.12
+
+Changelog: https://github.com/iamdual/ua-generator/releases/tag/2.1.12
 ---
- pkgs/by-name/ex/exploitdb/package.nix | 4 ++--
+ pkgs/development/python-modules/ua-generator/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/ex/exploitdb/package.nix b/pkgs/by-name/ex/exploitdb/package.nix
-index 8d47ac38ca72..adb8e362bbdd 100644
---- a/pkgs/by-name/ex/exploitdb/package.nix
-+++ b/pkgs/by-name/ex/exploitdb/package.nix
-@@ -6,13 +6,13 @@
- }:
- stdenv.mkDerivation (finalAttrs: {
-   pname = "exploitdb";
--  version = "2026-12-24";
-+  version = "2026-12-29";
+diff --git a/pkgs/development/python-modules/ua-generator/default.nix b/pkgs/development/python-modules/ua-generator/default.nix
+index d14082dfa414..92f46593e331 100644
+--- a/pkgs/development/python-modules/ua-generator/default.nix
++++ b/pkgs/development/python-modules/ua-generator/default.nix
+@@ -13,14 +13,14 @@
  
-   src = fetchFromGitLab {
-     owner = "exploit-database";
-     repo = "exploitdb";
+ buildPythonPackage (finalAttrs: {
+   pname = "ua-generator";
+-  version = "2.1.11";
++  version = "2.1.12";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "iamdual";
+     repo = "ua-generator";
      tag = finalAttrs.version;
--    hash = "sha256-v4YRRJZ9jOG+s166QJMCIi/ON3eAEMFA/4Ne48UGUBE=";
-+    hash = "sha256-CrsdkPt7M898azC7Pau3tKUHIZF0FM5BrPaeTGXhuC0=";
+-    hash = "sha256-g04uGqDfjOgddy8wUP3AJWq+0ZcJxLT66oW/G0cnPhg=";
++    hash = "sha256-PedN7sxZ2Oc2l9/y7jIdWr6KBn9/OhPFGxflGWUi92w=";
    };
  
-   nativeBuildInputs = [ makeWrapper ];
+   build-system = [ setuptools ];
