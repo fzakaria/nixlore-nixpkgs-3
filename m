@@ -1,19 +1,17 @@
 From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] dolibarr: 24.0.4 -> 24.0.5
-Date: Sat, 02 Jan 2027 06:59:44 +0000
-Message-ID: <610459@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-26.11] dolibarr: 24.0.4 -> 24.0.5
+Date: Sat, 02 Jan 2027 08:42:35 +0000
+Message-ID: <610489@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610459
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610489
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20270102065944.zBJYJit84EBLpKi-Aezze4XHegM275ryEns-Nt4MBaE@z>
+Message-ID: <20270102084235.-PHSEQdQ5o-GDu4rvYixH197SNUH7HBt4ncOeFrdHkg@z>
 
-
-Diff: https://github.com/Dolibarr/dolibarr/compare/24.0.4...lne_audit_init_20260601
-Changelog: https://github.com/Dolibarr/dolibarr/releases/tag/lne_audit_init_20260601
+Manual backport of #610459.
 
 Fixes https://github.com/NixOS/nixpkgs/issues/610603
 
@@ -24,11 +22,11 @@ Fixes https://github.com/NixOS/nixpkgs/issues/610603
 - Built on platform:
   - [x] x86_64-linux
   - [x] aarch64-linux
-  - [ ] aarch64-darwin
+  - [x] aarch64-darwin
 - Tested, as applicable:
   - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
   - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [x] [Package tests] at `passthru.tests`.
+  - [ ] [Package tests] at `passthru.tests`.
   - [ ] [NixOS tests] in [nixos/tests].
   - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
 - [Nixpkgs Release Notes]
@@ -51,6 +49,8 @@ Fixes https://github.com/NixOS/nixpkgs/issues/610603
 [Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
+Assisted-by: OpenCode (mistral-5-flash)
+
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/610459
-base-commit: 4c2e5ea75f39a1b217c8983aef6ac5e3a45b9b29
+GitHub: https://github.com/NixOS/nixpkgs/pull/610489
+base-commit: 616b8a16ce41e37b72b0e5437b2b489ba0978532
