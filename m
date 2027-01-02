@@ -1,24 +1,15 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] phpstan: install bash completion
-Date: Sat, 02 Jan 2027 12:28:48 +0000
-Message-ID: <610107.rc5122365007@nixpkgs.nixlore.dev>
-In-Reply-To: <610107.patch.900052553cd7@nixpkgs.nixlore.dev>
-References: <610107@nixpkgs.nixlore.dev> <610107.patch.900052553cd7@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] angie: 1.12.6 -> 1.12.8
+Date: Sat, 02 Jan 2027 12:29:19 +0000
+Message-ID: <603468.merged.1798892959@nixpkgs.nixlore.dev>
+In-Reply-To: <603468@nixpkgs.nixlore.dev>
+References: <603468@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610107#discussion_r5122365007
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603468
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ph/phpstan/package.nix b/pkgs/by-name/ph/phpstan/package.nix
-> @@ -33,6 +35,11 @@ stdenv.mkDerivation (finalAttrs: {
->            finalAttrs.passthru.php
->          ]
->        }
-> +  ''
-> +  + lib.optionalString (stdenv.buildPlatform.canExecute stdenv.hostPlatform) ''
-> +    # PHPStan only supports bash and registers the completion for phpstan.phar
-
-Nit: I would move the comment out of the content (bash), so that in case of update, there's no need to rebuild the whole thing.
+Merged into master as f89e4d6607508a0ab0211a0982a108cedf6cfb7f.
