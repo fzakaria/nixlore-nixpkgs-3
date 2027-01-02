@@ -1,12 +1,12 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ciphey: 0.12.1 -> 0.16.0
-Date: Sat, 02 Jan 2027 16:40:20 +0000
-Message-ID: <610534.r6591094382@nixpkgs.nixlore.dev>
-In-Reply-To: <610534@nixpkgs.nixlore.dev>
-References: <610534@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.simplepush: 3.9.0 -> 3.9.1
+Date: Sat, 02 Jan 2027 16:40:33 +0000
+Message-ID: <610509.r6591095334@nixpkgs.nixlore.dev>
+In-Reply-To: <610509@nixpkgs.nixlore.dev>
+References: <610509@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610534#pullrequestreview-6591094382
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610509#pullrequestreview-6591095334
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
