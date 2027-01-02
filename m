@@ -1,15 +1,15 @@
-From: "symphorien" <symphorien@users.noreply.github.com>
+From: "HeitorAugustoLN" <HeitorAugustoLN@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pdf4qt: 1.5.2.0 -> 1.7.2.0
+Subject: Re: [PATCH 0/1] iwe: 0.32.0 -> 0.40.0
 Date: Sat, 02 Jan 2027 15:13:18 +0000
-Message-ID: <603294.merged.1798902798@nixpkgs.nixlore.dev>
-In-Reply-To: <603294@nixpkgs.nixlore.dev>
-References: <603294@nixpkgs.nixlore.dev>
+Message-ID: <605598.merged.1798902798@nixpkgs.nixlore.dev>
+In-Reply-To: <605598@nixpkgs.nixlore.dev>
+References: <605598@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603294
-X-GitHub-Login: symphorien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605598
+X-GitHub-Login: HeitorAugustoLN
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 530d497bdba82809277b2ae837c91334c7daf7a3.
+Merged into master as 42b33c179935b85e70291465f00ba9a421e87fd3.
