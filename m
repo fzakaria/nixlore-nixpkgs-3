@@ -1,27 +1,16 @@
-From: "prusnak" <prusnak@users.noreply.github.com>
+From: "MuntasirSZN" <MuntasirSZN@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ollama: Pass appropriate cmake flags into internal llama-cpp
-Date: Sat, 02 Jan 2027 13:15:44 +0000
-Message-ID: <606755.rc5122530527@nixpkgs.nixlore.dev>
-In-Reply-To: <606755.patch.c914cdbfe297@nixpkgs.nixlore.dev>
-References: <606755@nixpkgs.nixlore.dev> <606755.patch.c914cdbfe297@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dux-music: init at 0.2.0
+Date: Sat, 02 Jan 2027 13:01:50 +0000
+Message-ID: <610529.c8307444626@nixpkgs.nixlore.dev>
+In-Reply-To: <610529@nixpkgs.nixlore.dev>
+References: <610529@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606755#discussion_r5122530527
-X-GitHub-Login: prusnak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610529#issuecomment-8307444626
+X-GitHub-Login: MuntasirSZN
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20270102130150.GKQ4xE0JYQXHTZwxY8CD8V3c-NtzvLgL7D4K3Lqq87o@z>
 
-> diff --git a/pkgs/by-name/ol/ollama/package.nix b/pkgs/by-name/ol/ollama/package.nix
-> @@ -274,11 +288,43 @@ goBuild (finalAttrs: {
-> [...]
-> +            (lib.cmakeBool "LLAMA_BUILD_IS_DEV" false)
-> +            (lib.cmakeBool "LLAMA_OPENSSL" true)
-> +            (lib.cmakeBool "LLAMA_TESTS_INSTALL" false)
-> +            (lib.cmakeFeature "FETCHCONTENT_SOURCE_DIR_LLAMA_CPP" "$TMPDIR/llama-cpp-src")
-> +            (lib.cmakeFeature "LLAMA_BUILD_NUMBER" (
-> +              lib.strings.removePrefix "b" finalAttrs.passthru.llamaCppVersion
-> +            ))
-> +            (lib.cmakeFeature "OLLAMA_MLX_BACKENDS" "")
-
-Should this still be set to empty string even after https://github.com/NixOS/nixpkgs/pull/607944 (which fixes MLX support) has been merged?
+@fk29g just like other pkgs I have added them in teams. Am I wrong?
