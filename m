@@ -1,83 +1,42 @@
-From: "lionmi" <lionmi@users.noreply.github.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] puddletag: change build format to pyproject
-Date: Sat, 02 Jan 2027 15:59:29 +0000
-Message-ID: <610665@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] commitizen: fix build error with "deprecated" dependency version requirement failure.
+Date: Sat, 02 Jan 2027 16:04:41 +0000
+Message-ID: <610083.c8310875295@nixpkgs.nixlore.dev>
+In-Reply-To: <610083@nixpkgs.nixlore.dev>
+References: <610083@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610665
-X-GitHub-Login: lionmi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610083#issuecomment-8310875295
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20270102155929.ZKK_FyC2EZEG_113mbhj8PeFVu3zcuj3eainRKb9nmM@z>
 
-Build failed on master (11059ad89cac3bcc4be50a035eeceb52e0545eec) with `No module named 'packaging'`.
-I changed the build format from `format = "setuptools"` to `pyproject = true`, which fixed the error.
+## :white_check_mark: `nixpkgs-review` result
 
-The root cause seems to be elsewhere (`wheel` 0.48.0 needs `packaging` which isn't provided). But the manual [buildPythonPackage parameters](https://nixos.org/manual/nixpkgs/unstable/#buildpythonpackage-parameters) lists the other build formats as deprecated so I figured I add this PR.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`13a455c`](https://github.com/Defelo/nixpkgs-review-gha/commit/13a455c5d5b9f4dca3a5365f74a49aebaf5c7e49))
 
-Details
+Command: `nixpkgs-review pr 610083`
+Commit: [`e69115ef97b6e8fb596b7f171e8d7aeedd63b7f3`](https://github.com/NixOS/nixpkgs/commit/e69115ef97b6e8fb596b7f171e8d7aeedd63b7f3) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/e69115ef97b6e8fb596b7f171e8d7aeedd63b7f3..pull/610083/head))
+Merge: [`972d5210e75bc40658333f2d37b09f35623d42d2`](https://github.com/NixOS/nixpkgs/commit/972d5210e75bc40658333f2d37b09f35623d42d2)
 
-       > adding 'puddletag-2.5.0.dist-info/licenses/LICENSE'
-       > adding 'puddletag-2.5.0.dist-info/METADATA'
-       > adding 'puddletag-2.5.0.dist-info/WHEEL'
-       > adding 'puddletag-2.5.0.dist-info/top_level.txt'
-       > adding 'puddletag-2.5.0.dist-info/RECORD'
-       > removing build/bdist.linux-x86_64/wheel
-       > /build/source/dist /build/source
-       > Unpacking to: unpacked/puddletag-2.5.0...OK
-       > Traceback (most recent call last):
-       >   File "<frozen runpy>", line 203, in _run_module_as_main
-       >   File "<frozen runpy>", line 88, in _run_code
-       >   File "/nix/store/cf5d0c5bi0w983rib8a89lqvjp2kik16-python3.14-wheel-0.48.0/lib/python3.14/site-packages/wheel/__main__.py", line 25, in <module>
-       >     main()
-       >     ~~~~^^
-       >   File "/nix/store/cf5d0c5bi0w983rib8a89lqvjp2kik16-python3.14-wheel-0.48.0/lib/python3.14/site-packages/wheel/__main__.py", line 21, in main
-       >     sys.exit(cli_main())
-       >              ~~~~~~~~^^
-       >   File "/nix/store/cf5d0c5bi0w983rib8a89lqvjp2kik16-python3.14-wheel-0.48.0/lib/python3.14/site-packages/wheel/_commands/__init__.py", line 167, in main
-       >     args.func(args)
-       >     ~~~~~~~~~^^^^^^
-       >   File "/nix/store/cf5d0c5bi0w983rib8a89lqvjp2kik16-python3.14-wheel-0.48.0/lib/python3.14/site-packages/wheel/_commands/__init__.py", line 22, in pack_f
-       >     from .pack import pack
-       >   File "/nix/store/cf5d0c5bi0w983rib8a89lqvjp2kik16-python3.14-wheel-0.48.0/lib/python3.14/site-packages/wheel/_commands/pack.py", line 9, in <module>
-       >     from packaging.version import InvalidVersion, Version
-       > ModuleNotFoundError: No module named 'packaging'
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+Triggered by @keenanweaver (37268985)
+Logs: https://github.com/keenanweaver/nixpkgs-review-gha/actions/runs/53321451153/attempts/1
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/610665
-base-commit: 722c7b2d8412f10822b6f9d133a8425b99de5b33
+### `x86_64-linux`
+:white_check_mark: 1 package built:
+
+- commitizen
+
+---
+### `aarch64-linux`
+:white_check_mark: 1 package built:
+
+- commitizen
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:white_check_mark: 1 package built:
+
+- commitizen
