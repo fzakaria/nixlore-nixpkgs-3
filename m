@@ -1,53 +1,59 @@
-From: "anund" <anund@users.noreply.github.com>
+From: "Anund" <anundm@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] Rocm10 spirv support
-Date: Sat, 02 Jan 2027 03:49:48 +0000
-Message-ID: <610421@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] rocmPackages_10.clr: fix impure test namespacing
+Date: Sat, 02 Jan 2027 03:49:49 +0000
+Message-ID: <610421.patch.b31e82abece8@nixpkgs.nixlore.dev>
+In-Reply-To: <610421@nixpkgs.nixlore.dev>
+References: <610421@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610421
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610421/commits/b31e82abece8d41405ae4199d814be77c2747999
 X-GitHub-Login: anund
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes `rocmPackages_10.clr.passthru.impureTest.spirv`.
-
-ROCM spirv moved into llvm + spirv translator.  See: https://rocm.blogs.amd.com/software-tools-optimization/spir-v-rocm/README.html
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/610421
-base-commit: 340eb678b38f3e0f115470281f688cc3ff3633ef
+ .../development/rocm-modules/10/clr/test-hiprtc-type-traits.nix | 2 +-
+ pkgs/development/rocm-modules/10/clr/test-opencl-cts.nix        | 2 +-
+ pkgs/development/rocm-modules/10/clr/test-rocm-smi.nix          | 2 +-
+ 3 files changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/rocm-modules/10/clr/test-hiprtc-type-traits.nix b/pkgs/development/rocm-modules/10/clr/test-hiprtc-type-traits.nix
+index f0f3628fcdaa..6710f8a86463 100644
+--- a/pkgs/development/rocm-modules/10/clr/test-hiprtc-type-traits.nix
++++ b/pkgs/development/rocm-modules/10/clr/test-hiprtc-type-traits.nix
+@@ -33,7 +33,7 @@ let
+ in
+ makeImpureTest {
+   name = "hiprtc-type-traits";
+-  testedPackage = "rocmPackages.clr";
++  testedPackage = "rocmPackages_10.clr";
+ 
+   sandboxPaths = [
+     "/sys"
+diff --git a/pkgs/development/rocm-modules/10/clr/test-opencl-cts.nix b/pkgs/development/rocm-modules/10/clr/test-opencl-cts.nix
+index 0ef9297adc88..6f6d92c640b0 100644
+--- a/pkgs/development/rocm-modules/10/clr/test-opencl-cts.nix
++++ b/pkgs/development/rocm-modules/10/clr/test-opencl-cts.nix
+@@ -7,7 +7,7 @@
+ 
+ makeImpureTest {
+   name = "opencl-cts";
+-  testedPackage = "rocmPackages.clr";
++  testedPackage = "rocmPackages_10.clr";
+ 
+   sandboxPaths = [
+     "/sys"
+diff --git a/pkgs/development/rocm-modules/10/clr/test-rocm-smi.nix b/pkgs/development/rocm-modules/10/clr/test-rocm-smi.nix
+index e03655907c7b..b258d9db1c8d 100644
+--- a/pkgs/development/rocm-modules/10/clr/test-rocm-smi.nix
++++ b/pkgs/development/rocm-modules/10/clr/test-rocm-smi.nix
+@@ -8,7 +8,7 @@
+ 
+ makeImpureTest {
+   name = "rocm-smi";
+-  testedPackage = "rocmPackages.clr";
++  testedPackage = "rocmPackages_10.clr";
+   nativeBuildInputs = [
+     clinfo
+     rocm-smi
