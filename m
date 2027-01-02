@@ -1,40 +1,53 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "anund" <anund@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] renode-unstable: 1.17.1-unstable-2026-12-30 -> 1.17.1-unstable-2026-12-31
-Date: Sat, 02 Jan 2027 03:47:51 +0000
-Message-ID: <610420.patch.923266864c7f@nixpkgs.nixlore.dev>
-In-Reply-To: <610420@nixpkgs.nixlore.dev>
-References: <610420@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] Rocm10 spirv support
+Date: Sat, 02 Jan 2027 03:49:48 +0000
+Message-ID: <610421@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610420/commits/923266864c7fc564ae6ad52d7d246b2e9a16da36
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610421
+X-GitHub-Login: anund
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/re/renode-unstable/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Fixes `rocmPackages_10.clr.passthru.impureTest.spirv`.
 
-diff --git a/pkgs/by-name/re/renode-unstable/package.nix b/pkgs/by-name/re/renode-unstable/package.nix
-index efb797ee2f0b..a5a7db666237 100644
---- a/pkgs/by-name/re/renode-unstable/package.nix
-+++ b/pkgs/by-name/re/renode-unstable/package.nix
-@@ -12,14 +12,14 @@ in
- renode.overrideAttrs (
-   finalAttrs: old: {
-     pname = "renode-unstable";
--    version = "1.17.1-unstable-2026-12-30";
-+    version = "1.17.1-unstable-2026-12-31";
-     pos = __curPos;
- 
-     src = fetchFromGitHub {
-       owner = "renode";
-       repo = "renode";
--      rev = "a6cc48f347f50293420d59c5b594096e0afca485";
--      hash = "sha256-7CkE3uAWN0XdnNF4ZfpqqIV3LWd9mW0wMQIz2wqGg+g=";
-+      rev = "b27d4a8d65f03ef24e5f2f00e4aae01f982667e6";
-+      hash = "sha256-dq6NtFbbJqOkEhh4EswOzsza1jCU4HNTQ1AKbxOZaMc=";
-       fetchSubmodules = true;
-     };
- 
+ROCM spirv moved into llvm + spirv translator.  See: https://rocm.blogs.amd.com/software-tools-optimization/spir-v-rocm/README.html
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [x] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/610421
+base-commit: 340eb678b38f3e0f115470281f688cc3ff3633ef
