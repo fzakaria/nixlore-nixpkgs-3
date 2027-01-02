@@ -1,55 +1,51 @@
-From: "PatrickShaw" <PatrickShaw@users.noreply.github.com>
+From: "Patrick Shaw" <mail@patrickshaw.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] aw-watcher-afk: support darwin
-Date: Sat, 02 Jan 2027 03:40:55 +0000
-Message-ID: <610417@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] aw-watcher-afk: support darwin
+Date: Sat, 02 Jan 2027 03:40:56 +0000
+Message-ID: <610417.patch.0865cd52cf62@nixpkgs.nixlore.dev>
+In-Reply-To: <610417@nixpkgs.nixlore.dev>
+References: <610417@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610417
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610417/commits/0865cd52cf62d31ef2d5a64cfd77f764b2a35acc
 X-GitHub-Login: PatrickShaw
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Currently investigating how much of activity watcher we can get working on MacOS.
-
-Looks like aw-watcher-afk can be built as well. Upstream uses pyobjc-framework-Quartz for idle time on macOS and only needs python-xlib on Linux so that's what I've changed in this PR.
-
-Related: #610232
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+Upstream uses pyobjc-framework-Quartz for idle time on macOS and
+only needs python-xlib on Linux.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/610417
-base-commit: ce6632905f0e25580060b149d44bd1716b42fae2
+ pkgs/applications/office/activitywatch/default.nix | 14 +++++++++-----
+ 1 file changed, 9 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/applications/office/activitywatch/default.nix b/pkgs/applications/office/activitywatch/default.nix
+index a8b1e711010b..d41ac8c40f60 100644
+--- a/pkgs/applications/office/activitywatch/default.nix
++++ b/pkgs/applications/office/activitywatch/default.nix
+@@ -1,5 +1,6 @@
+ {
+   lib,
++  stdenv,
+   fetchFromGitHub,
+   rustPlatform,
+   makeWrapper,
+@@ -37,11 +38,14 @@ rec {
+     pyproject = true;
+     build-system = [ python3Packages.poetry-core ];
+ 
+-    dependencies = with python3Packages; [
+-      aw-client
+-      python-xlib
+-      pynput
+-    ];
++    dependencies =
++      with python3Packages;
++      [
++        aw-client
++        pynput
++      ]
++      ++ lib.optionals stdenv.hostPlatform.isLinux [ python-xlib ]
++      ++ lib.optionals stdenv.hostPlatform.isDarwin [ pyobjc-framework-Quartz ];
+ 
+     pythonRelaxDeps = [
+       "python-xlib"
