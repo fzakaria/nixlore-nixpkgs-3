@@ -1,29 +1,29 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.bambi: re-enable test_beta_regression
-Date: Sat, 02 Jan 2027 13:13:55 +0000
-Message-ID: <610547@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mimalloc: fix darwin build
+Date: Sat, 02 Jan 2027 14:01:16 +0000
+Message-ID: <610631@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610547
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610631
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20270102131355.3Cro7wT-eKFBrfMNNiiY4icDfgAF7U-5twmWzKsOgDM@z>
-
-Upstream issue was closed: https://github.com/bambinos/bambi/issues/888
+Message-ID: <20270102140116.rYq1vTVf2ga9ZrJjGXyX0gQjXdlW0I1sFJmgrqjpQhM@z>
 
 ## Things done
+
+mimalloc 3.7.3 interposes `malloc_type_*`, which the 14.4 SDK marks as unavailable. Use the 15 SDK on darwin.
 
 - [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 - [ ] Follows the [automation/AI policy].
 - Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] aarch64-darwin
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] aarch64-darwin
 - Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
   - [ ] [Package tests] at `passthru.tests`.
   - [ ] [NixOS tests] in [nixos/tests].
   - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
@@ -47,8 +47,6 @@ Upstream issue was closed: https://github.com/bambinos/bambi/issues/888
 [Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
-AI-assistance disclosure: OpenCode using Mistral 5 Flash (`mistral-5-flash`).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/610547
-base-commit: 536d4ccf70f0ab7bf38d1979ebdaf944bab2ee51
+GitHub: https://github.com/NixOS/nixpkgs/pull/610631
+base-commit: a89b66bc0422401d627f3597a3b5a5f61a11d881
