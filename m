@@ -1,15 +1,24 @@
-From: "Guelakais" <Guelakais@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] jump-rs: init at 0.1.7
-Date: Sat, 02 Jan 2027 14:21:44 +0000
-Message-ID: <610532.r6590487112@nixpkgs.nixlore.dev>
-In-Reply-To: <610532@nixpkgs.nixlore.dev>
-References: <610532@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.11] actual-server: 26.12.0 -> 27.1.0
+Date: Sat, 02 Jan 2027 14:21:56 +0000
+Message-ID: <610640@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610532#pullrequestreview-6590487112
-X-GitHub-Login: Guelakais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610640
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Bot-based backport to `release-26.11`, triggered by a label in #610274.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/610640
+base-commit: fea26e3a9646773560cc83592e4ba5f75f98bcab
