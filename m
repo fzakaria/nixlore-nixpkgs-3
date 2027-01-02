@@ -1,42 +1,38 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] gitoxide: 0.62.0 -> 0.63.0
-Date: Sat, 02 Jan 2027 12:20:08 +0000
-Message-ID: <610525.patch.03a19f784458@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] quill-log: 14.1.0 -> 15.0.0
+Date: Sat, 02 Jan 2027 12:20:09 +0000
+Message-ID: <610525.patch.73c675361aea@nixpkgs.nixlore.dev>
 In-Reply-To: <610525@nixpkgs.nixlore.dev>
 References: <610525@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610525/commits/03a19f784458585fad1486104ac2a33f5629f179
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610525/commits/73c675361aeaaa43498148101c384b8d3385b1ed
 X-GitHub-Login: phntxx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/gi/gitoxide/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/qu/quill-log/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/gi/gitoxide/package.nix b/pkgs/by-name/gi/gitoxide/package.nix
-index 102afce23e74..263bb924a50f 100644
---- a/pkgs/by-name/gi/gitoxide/package.nix
-+++ b/pkgs/by-name/gi/gitoxide/package.nix
-@@ -19,16 +19,16 @@ let
- in
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "gitoxide";
--  version = "0.62.0";
-+  version = "0.63.0";
+diff --git a/pkgs/by-name/qu/quill-log/package.nix b/pkgs/by-name/qu/quill-log/package.nix
+index d3f011b516b9..b814eddef475 100644
+--- a/pkgs/by-name/qu/quill-log/package.nix
++++ b/pkgs/by-name/qu/quill-log/package.nix
+@@ -7,13 +7,13 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "quill-log";
+-  version = "14.1.0";
++  version = "15.0.0";
  
    src = fetchFromGitHub {
-     owner = "GitoxideLabs";
-     repo = "gitoxide";
+     owner = "odygrd";
+     repo = "quill";
      tag = "v${finalAttrs.version}";
--    hash = "sha256-5r3hDf/MEN3DCmIRpudi7N6SluJ7CRZhuT9luqeMnQI=";
-+    hash = "sha256-B7mt4got6xa34BbtBSZFZU3RxKBChT71ThsynsUdyko=";
+-    hash = "sha256-pCnaCzNggjIpm/UIBZ5X/p7HB59yaujaKwUPaBakWGA=";
++    hash = "sha256-KL9W/nO9wL8OQZKszcrhRIWGZtvtzT2RZoPLJpBw1Mo=";
    };
  
--  cargoHash = "sha256-RGpIsz7/1/VQ6Octf09pvEmryVRu8VMDsKAcaNiWebI=";
-+  cargoHash = "sha256-mQRztWBci2aI74pnAQF7hD+xb5WmdEndKx47jRnPFcc=";
- 
-   nativeBuildInputs = [
-     cmake
+   nativeBuildInputs = [ cmake ];
