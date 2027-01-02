@@ -1,15 +1,24 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Hydra build failure: fclones
-Date: Sat, 02 Jan 2027 16:36:04 +0000
-Message-ID: <608075.closed.1798907764@nixpkgs.nixlore.dev>
-In-Reply-To: <608075@nixpkgs.nixlore.dev>
-References: <608075@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.11] fclones: fix build
+Date: Sat, 02 Jan 2027 16:36:30 +0000
+Message-ID: <610674@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/608075
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610674
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Bot-based backport to `release-26.11`, triggered by a label in #609530.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/610674
+base-commit: 44be09722a0eff30ce977c3a95cadda26b43f58c
