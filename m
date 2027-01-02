@@ -1,44 +1,55 @@
-From: "ccicnce113424" <ccicnce113424@users.noreply.github.com>
+From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] svt-av1-hdr: 4.3.1 -> 4.3.2
-Date: Sat, 02 Jan 2027 08:53:03 +0000
-Message-ID: <610487.c8303143569@nixpkgs.nixlore.dev>
-In-Reply-To: <610487@nixpkgs.nixlore.dev>
-References: <610487@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] libretro.dolphin: 0-unstable-2026-12-13 -> 0-unstable-2027-01-01, add updateScript
+Date: Sat, 02 Jan 2027 08:54:40 +0000
+Message-ID: <610491@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610487#issuecomment-8303143569
-X-GitHub-Login: ccicnce113424
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610491
+X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+Update bot log: https://nixpkgs-update-logs.nixos.org/libretro.dolphin/2026-12-30.log
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`13a455c`](https://github.com/Defelo/nixpkgs-review-gha/commit/13a455c5d5b9f4dca3a5365f74a49aebaf5c7e49))
+`mgba` is now downloaded via CMake `FetchContent` since https://github.com/dolphin-emu/dolphin/pull/15074 so let's fetch it as `mgba-src`, keeping in sync via updateScript so an update doesn't silently break it.
 
-Command: `nixpkgs-review pr 610487`
-Commit: [`e0c5630f75a95e747b356c26ad89452d82d3e66f`](https://github.com/NixOS/nixpkgs/commit/e0c5630f75a95e747b356c26ad89452d82d3e66f) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/e0c5630f75a95e747b356c26ad89452d82d3e66f..pull/610487/head))
-Merge: [`cbf5c90a7830d19f8c314a360876d3a3f9f00e12`](https://github.com/NixOS/nixpkgs/commit/cbf5c90a7830d19f8c314a360876d3a3f9f00e12)
+mgba is used mainly for the gb player, upstream uses a pinned version that differs from our `mgba` and `libretro.mgba` packages.
 
-Logs: https://github.com/ccicnce113424/nixpkgs-review-gha/actions/runs/53274147737/attempts/1
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- svt-av1-hdr
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- svt-av1-hdr
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 1 package built:
-
-- svt-av1-hdr
+GitHub: https://github.com/NixOS/nixpkgs/pull/610491
+base-commit: 4f692d4a709455902d20b739ee1c787567476e61
