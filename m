@@ -1,33 +1,44 @@
-From: "sempiternal-aurora" <sempiternal-aurora@users.noreply.github.com>
+From: "Sha1rholder" <Sha1rholder@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] flatbuffers: 25.12.19 -> 26.12.11
-Date: Sat, 02 Jan 2027 07:35:21 +0000
-Message-ID: <493897.r6588838428@nixpkgs.nixlore.dev>
-In-Reply-To: <493897@nixpkgs.nixlore.dev>
-References: <493897@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] [Backport release-26.11] nushell: 0.116.1 -> 0.118.0
+Date: Sat, 02 Jan 2027 07:36:42 +0000
+Message-ID: <610466.c8301909928@nixpkgs.nixlore.dev>
+In-Reply-To: <610466@nixpkgs.nixlore.dev>
+References: <610466@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493897#pullrequestreview-6588838428
-X-GitHub-Login: sempiternal-aurora
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610466#issuecomment-8301909928
+X-GitHub-Login: Sha1rholder
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-
-Approved.
-
-Built everything up to numpy, as I didn't really know what else to test.
 
 ## `nixpkgs-review` result
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 493897 --package python3Packages.numpy`
-Commit: `24001c0c08bff105361d8d42cd426fdd99f0aa6b`
+Command: `nixpkgs-review pr 610466`
+Commit: `926dc02ce0254f1cb9fc4eae555dda41a6d3f621`
 
 ---
-### `aarch64-linux`
+### `x86_64-linux`
 
-  ✅ 1 package built:
+  ⏩ 3 packages blacklisted:
 
-- python3Packages.numpy
+- tests.writers.path.nuDocComment
+- tests.writers.simple.nu
+- tests.writers.simple.nuDocComment
 
-Reviewed-by: sempiternal-aurora <sempiternal-aurora@users.noreply.github.com>
+  ✅ 12 packages built:
+
+- bat-extras.core
+- nushell
+- bat-extras.batgrep
+- nushellPlugins.formats
+- nushellPlugins.gstat
+- nushellPlugins.query
+- nushellPlugins.polars
+- bat-extras.batwatch
+- bat-extras.batpipe
+- bat-extras.batman
+- bat-extras.batdiff
+- bat-extras.prettybat
