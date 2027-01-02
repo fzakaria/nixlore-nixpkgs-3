@@ -1,33 +1,18 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] python3Packages.django-debug-toolbar: disable tests
-Date: Fri, 01 Jan 2027 23:55:31 +0000
-Message-ID: <610364.patch.d8594b5e2ca9@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] python3Packages.html5lib: mark inecure
+Date: Sat, 02 Jan 2027 00:11:25 +0000
+Message-ID: <610364.r6586908348@nixpkgs.nixlore.dev>
 In-Reply-To: <610364@nixpkgs.nixlore.dev>
 References: <610364@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610364/commits/d8594b5e2ca9e8c242311d9f5fadbaa80806a613
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610364#pullrequestreview-6586908348
+X-GitHub-Login: nixpkgs-branch-check
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20270102001125.N6ru2Idd3aTeFgIEuFebUuXLh3pea-Q3wJiAHm5irAs@z>
 
-They require the insecure html5lib package.
----
- .../python-modules/django-debug-toolbar/default.nix            | 3 +++
- 1 file changed, 3 insertions(+)
-
-diff --git a/pkgs/development/python-modules/django-debug-toolbar/default.nix b/pkgs/development/python-modules/django-debug-toolbar/default.nix
-index 8f8bb77efe9b..3af322c7db52 100644
---- a/pkgs/development/python-modules/django-debug-toolbar/default.nix
-+++ b/pkgs/development/python-modules/django-debug-toolbar/default.nix
-@@ -54,6 +54,9 @@ buildPythonPackage rec {
-     pygments
-   ];
- 
-+  # html5lib is marked insecure
-+  doCheck = false;
-+
-   checkPhase = ''
-     runHook preCheck
-     python -m django test tests
+The PR's base branch is set to `master`, but this PR causes 7273 rebuilds.
+It is therefore considered a mass rebuild.
+Please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging`).
