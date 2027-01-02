@@ -1,15 +1,15 @@
-From: "Gliczy" <Gliczy@users.noreply.github.com>
+From: "faukah" <faukah@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ppsspp: 2.0.1 -> 2.0.2
-Date: Sat, 02 Jan 2027 15:51:44 +0000
-Message-ID: <610414.c8310625041@nixpkgs.nixlore.dev>
-In-Reply-To: <610414@nixpkgs.nixlore.dev>
-References: <610414@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rustpbx: init at 0.5.2
+Date: Sat, 02 Jan 2027 15:52:15 +0000
+Message-ID: <599123.c8310634941@nixpkgs.nixlore.dev>
+In-Reply-To: <599123@nixpkgs.nixlore.dev>
+References: <599123@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610414#issuecomment-8310625041
-X-GitHub-Login: Gliczy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599123#issuecomment-8310634941
+X-GitHub-Login: faukah
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Upstream does not seem to distribute a lockfile.
