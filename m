@@ -1,15 +1,24 @@
-From: "keenanweaver" <keenanweaver@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rimstack: 1.2.1 -> 1.3.0
-Date: Sat, 02 Jan 2027 12:28:45 +0000
-Message-ID: <610467.merged.1798892925@nixpkgs.nixlore.dev>
-In-Reply-To: <610467@nixpkgs.nixlore.dev>
-References: <610467@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] phpstan: install bash completion
+Date: Sat, 02 Jan 2027 12:28:48 +0000
+Message-ID: <610107.rc5122365007@nixpkgs.nixlore.dev>
+In-Reply-To: <610107.patch.900052553cd7@nixpkgs.nixlore.dev>
+References: <610107@nixpkgs.nixlore.dev> <610107.patch.900052553cd7@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610467
-X-GitHub-Login: keenanweaver
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610107#discussion_r5122365007
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 842a02130be8470fda205e62427032c56dae5d4b.
+> diff --git a/pkgs/by-name/ph/phpstan/package.nix b/pkgs/by-name/ph/phpstan/package.nix
+> @@ -33,6 +35,11 @@ stdenv.mkDerivation (finalAttrs: {
+>            finalAttrs.passthru.php
+>          ]
+>        }
+> +  ''
+> +  + lib.optionalString (stdenv.buildPlatform.canExecute stdenv.hostPlatform) ''
+> +    # PHPStan only supports bash and registers the completion for phpstan.phar
+
+Nit: I would move the comment out of the content (bash), so that in case of update, there's no need to rebuild the whole thing.
