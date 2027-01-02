@@ -1,17 +1,18 @@
-From: "winterqt" <winterqt@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] llvmPackages.openmp: drop empty run-lit-directly.patch
-Date: Sat, 02 Jan 2027 03:11:32 +0000
-Message-ID: <598916.r6587730867@nixpkgs.nixlore.dev>
-In-Reply-To: <598916@nixpkgs.nixlore.dev>
-References: <598916@nixpkgs.nixlore.dev>
+Subject: python3Packages.torch: vendors packaging, quack-kernels
+Date: Sat, 02 Jan 2027 03:13:09 +0000
+Message-ID: <610407@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598916#pullrequestreview-6587730867
-X-GitHub-Login: winterqt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/610407
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+see https://github.com/pytorch/pytorch/tree/main/torch/_vendor
 
-Reviewed-by: winterqt <winterqt@users.noreply.github.com>
+cc @caniko @GaetanLepage @LunNova @teh @thoughtpolice @tscholak
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/610407
