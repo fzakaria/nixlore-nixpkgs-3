@@ -1,30 +1,17 @@
-From: "GraysonTinker" <GraysonTinker@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] unpoller: modernize
-Date: Fri, 01 Jan 2027 23:58:06 +0000
-Message-ID: <610360.rc5119611280@nixpkgs.nixlore.dev>
-In-Reply-To: <610360.patch.73a352b18486@nixpkgs.nixlore.dev>
-References: <610360@nixpkgs.nixlore.dev> <610360.patch.73a352b18486@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] photoprism: explicitly set name for fetch derivations
+Date: Sat, 02 Jan 2027 00:00:58 +0000
+Message-ID: <609288.c8294172259@nixpkgs.nixlore.dev>
+In-Reply-To: <609288@nixpkgs.nixlore.dev>
+References: <609288@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610360#discussion_r5119611280
-X-GitHub-Login: GraysonTinker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609288#issuecomment-8294172259
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/un/unpoller/package.nix b/pkgs/by-name/un/unpoller/package.nix
-> @@ -8,29 +8,39 @@
-> [...]
->  
->    vendorHash = "sha256-9B6Lhi7jWn5u2Iig3c49ky8kYaNlFiefIVwYdnOEsIo=";
->  
->    ldflags = [
-> -    "-w"
->      "-s"
-> -    "-X golift.io/version.Version=${finalAttrs.version}"
-> +    "-w"
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-```suggestion
-
-```
-`-w` is implied by `-s`: https://go.dev/doc/go1.22#linker
+https://discourse.nixos.org/t/prs-ready-for-review/3032/8317
