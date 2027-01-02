@@ -1,20 +1,20 @@
 From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: GNOME Evolution 3.35.1 through 3.62.2 NULL Pointer Dereference via vCard Save Handler
-Date: Sat, 02 Jan 2027 13:54:03 +0000
-Message-ID: <610615@nixpkgs.nixlore.dev>
+Subject: CivetWeb through 1.16 HTTP Response Header Injection via Directory Redirect
+Date: Sat, 02 Jan 2027 13:54:07 +0000
+Message-ID: <610616@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/610615
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/610616
 X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2027-0057)
+[Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2027-0058)
 
-## [CVE-2026-163878](https://tracker.security.nixos.org/suggestions/by-id/104314) ([NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-163878))
+## [CVE-2025-71509](https://tracker.security.nixos.org/suggestions/by-id/104319) ([NVD](https://nvd.nist.gov/vuln/detail/CVE-2025-71509))
 
-**5.3 MEDIUM** | CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:P/VC:N/VI:N/VA:L/SC:N/SI:N/SA:N
+**5.3 MEDIUM** | CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:P/VC:N/VI:N/VA:N/SC:N/SI:L/SA:N
 - CVSS version (CVSS): 4.0
 - Attack Vector (AV): Network (N)
 - Attack Complexity (AC): Low (L)
@@ -23,9 +23,9 @@ Content-Transfer-Encoding: 8bit
 - User Interaction (UI): Passive (P)
 - Vulnerable System Impact Confidentiality (VC): None (N)
 - Vulnerable System Impact Integrity (VI): None (N)
-- Vulnerable System Impact Availability (VA): Low (L)
+- Vulnerable System Impact Availability (VA): None (N)
 - Subsequent System Impact Confidentiality (SC): None (N)
-- Subsequent System Impact Integrity (SI): None (N)
+- Subsequent System Impact Integrity (SI): Low (L)
 - Subsequent System Impact Availability (SA): None (N)
 - Modified Attack Vector (MAV): Network (N)
 - Modified Attack Complexity (MAC): Low (L)
@@ -34,9 +34,9 @@ Content-Transfer-Encoding: 8bit
 - Modified User Interaction (MUI): Passive (P)
 - Modified Vulnerable System Impact Confidentiality (MVC): None (N)
 - Modified Vulnerable System Impact Integrity (MVI): None (N)
-- Modified Vulnerable System Impact Availability (MVA): Low (L)
+- Modified Vulnerable System Impact Availability (MVA): None (N)
 - Modified Subsequent System Impact Confidentiality (MSC): Negligible (N)
-- Modified Subsequent System Impact Integrity (MSI): Negligible (N)
+- Modified Subsequent System Impact Integrity (MSI): Low (L)
 - Modified Subsequent System Impact Availability (MSA): Negligible (N)
 - Safety (S): Not Defined (X)
 - Automatable (AU): Not Defined (X)
@@ -49,24 +49,26 @@ Content-Transfer-Encoding: 8bit
 - Availability Req. (AR): Not Defined (X)
 - Exploit Maturity (E): Not Defined (X)
 
-**GNOME Evolution 3.35.1 through 3.62.2 NULL Pointer Dereference via vCard Save Handler**
-GNOME Evolution from 3.35.1 through 3.62.2 contains a NULL pointer dereference vulnerability in mail_part_vcard_save_clicked_cb() that allows remote attackers to crash the client via a forged button. Attackers can send an HTML email containing a Save To Addressbook class button without a value attribute, crashing Evolution when clicked in preview.
+**CivetWeb through 1.16 HTTP Response Header Injection via Directory Redirect**
+CivetWeb through 1.16 contains an HTTP response header injection vulnerability in src/civetweb.c that allows unauthenticated remote attackers to inject headers via percent-encoded CRLF in query strings. When decode_query_string is enabled, attackers can craft links to directories lacking a trailing slash so the redirect Location header delivers attacker-chosen headers such as Set-Cookie to victims.
 
 ### References
 
-- [VulnCheck Advisory: GNOME Evolution 3.35.1 through 3.62.2 NULL Pointer Dereference via vCard Save Handler](https://www.vulncheck.com/advisories/CVE-2026-163878) (`third-party-advisory`)
-- https://gitlab.gnome.org/GNOME/evolution/-/merge_requests/267 (`issue-tracking`)
-- https://gitlab.gnome.org/GNOME/evolution/-/blob/3.62.2/src/modules/vcard-inline/e-mail-part-vcard.c#L69-L92 (`technical-description`)
+- https://github.com/civetweb/civetweb/pull/1341 (`patch`, `issue-tracking`)
+- [VulnCheck Advisory: CivetWeb through 1.16 HTTP Response Header Injection via Directory Redirect](https://www.vulncheck.com/advisories/CVE-2025-71509) (`third-party-advisory`)
+- https://github.com/civetweb/civetweb/blob/v1.16/src/civetweb.c#L14767-L14773 (`technical-description`)
+- https://github.com/civetweb/civetweb/blob/v1.16/src/civetweb.c#L15242-L15265 (`technical-description`)
+- https://github.com/civetweb/civetweb/commit/a99004260461954952c87280947e1a949390b914 (`patch`)
 
 ## Affected packages
 
-- `evolution` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+evolution+in%3Atitle))
-  - 3.62.2@master
-  - 3.62.2@release-26.11
+- `civetweb` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+civetweb+in%3Atitle))
+  - 1.16@master
+  - 1.16@release-26.11
 
 ## Affected package maintainers
 
-@bobby285271, @nekowinston, @theCapypara, @jtojnar, @thunze
+@jlesquembre
 
 # Next steps
 
@@ -74,4 +76,4 @@ GNOME Evolution from 3.35.1 through 3.62.2 contains a NULL pointer dereference v
 - Backports are usually needed: [Backporting security fixes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#how-to-backport-pull-requests)
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/610615
+GitHub: https://github.com/NixOS/nixpkgs/issues/610616
