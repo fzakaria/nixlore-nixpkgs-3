@@ -1,21 +1,15 @@
-From: "thunze" <thunze@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.11] gnome-text-editor: 51.0 -> 51.1
-Date: Sat, 02 Jan 2027 16:48:30 +0000
-Message-ID: <610672.r6591130593@nixpkgs.nixlore.dev>
-In-Reply-To: <610672@nixpkgs.nixlore.dev>
-References: <610672@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.zeversolar: 0.5.0 -> 0.5.1
+Date: Sat, 02 Jan 2027 16:48:36 +0000
+Message-ID: <610373.merged.1798908516@nixpkgs.nixlore.dev>
+In-Reply-To: <610373@nixpkgs.nixlore.dev>
+References: <610373@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610672#pullrequestreview-6591130593
-X-GitHub-Login: thunze
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610373
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-- Change should be acceptable for the release
-- Verified that the package builds on all 3 major platforms
-- Verified basic functionality of the package on `x86_64-linux`
-
-Reviewed-by: thunze <thunze@users.noreply.github.com>
+Merged into master as 2bf38f6ad9a7079952d814a9191a2420fa15b147.
