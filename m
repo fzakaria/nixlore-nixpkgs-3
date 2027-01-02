@@ -1,33 +1,26 @@
-From: "VuiMuich" <vuimuich@quantentunnel.de>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tack: fix nushell completion warning
-Date: Sat, 02 Jan 2027 11:14:43 +0000
-Message-ID: <610515.patch.932828ba1fb9@nixpkgs.nixlore.dev>
-In-Reply-To: <610515@nixpkgs.nixlore.dev>
-References: <610515@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/systemd-initrd: add tmpfs to root option
+Date: Sat, 02 Jan 2027 11:15:27 +0000
+Message-ID: <610514.r6589707930@nixpkgs.nixlore.dev>
+In-Reply-To: <610514@nixpkgs.nixlore.dev>
+References: <610514@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610515/commits/932828ba1fb968e55bf172d47cf05d3c30d68a0f
-X-GitHub-Login: VuiMuich
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610514#pullrequestreview-6589707930
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ta/tack/package.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+Thanks for contributing to the documentation.
 
-diff --git a/pkgs/by-name/ta/tack/package.nix b/pkgs/by-name/ta/tack/package.nix
-index 883944479725..8e60ae2fb736 100644
---- a/pkgs/by-name/ta/tack/package.nix
-+++ b/pkgs/by-name/ta/tack/package.nix
-@@ -45,6 +45,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
-         --zsh     <(COMPLETE=zsh  ${tack}) \
-         --fish    <(COMPLETE=fish ${tack}) \
-         --nushell <(COMPLETE=nu   ${tack})
-+
-+      # TODO: remove once tack uses caress >= 0.3.1
-+      substituteInPlace $out/share/nushell/vendor/autoload/tack.nu \
-+      --replace-fail '{|spans|' '{|place| let spans = $place.command;'
-     ''
-   );
- 
+Follow the [documentation style guide](https://github.com/NixOS/nixpkgs/blob/master/doc/styleguide.md), especially:
+
+- Show, don’t tell. Start with a minimal working example. Explain after the code.
+- Avoid meta-commentary. Don’t write "This section explains how to…".
+- Use present tense, imperative mood, and active voice. For example: "Run the command," not "The user should run the following command."
+- Avoid vague references like "this" when the referent is unclear. Write "This command creates a folder," not "This will create a folder."
+- Be direct. Avoid "should", "might", "typically", and "usually".
+- Cut filler words like "simply", "just", "easily", and "basically". Use "to" instead of "in order to".
+
+For larger changes, such as adding or removing whole sections, ask the NixOS documentation team for review.
