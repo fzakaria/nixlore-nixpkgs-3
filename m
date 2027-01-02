@@ -1,18 +1,27 @@
-From: "Guelakais" <Guelakais@users.noreply.github.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] AIDA-X: init at 1.1.1
-Date: Sat, 02 Jan 2027 14:37:17 +0000
-Message-ID: <610497.r6590533903@nixpkgs.nixlore.dev>
-In-Reply-To: <610497@nixpkgs.nixlore.dev>
-References: <610497@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] unpoller: modernize
+Date: Sat, 02 Jan 2027 16:18:50 +0000
+Message-ID: <610360.rc5123239102@nixpkgs.nixlore.dev>
+In-Reply-To: <610360.patch.a43278d89e0d@nixpkgs.nixlore.dev>
+References: <610360@nixpkgs.nixlore.dev> <610360.patch.a43278d89e0d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610497#pullrequestreview-6590533903
-X-GitHub-Login: Guelakais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610360#discussion_r5123239102
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20270102143717.AeJSIdImheLoxSjnRy_lj_v58ziAJw6wMjT3SX2TENI@z>
 
-Changes requested.
+> diff --git a/pkgs/by-name/un/unpoller/package.nix b/pkgs/by-name/un/unpoller/package.nix
+> @@ -8,29 +8,38 @@
+> [...]
+>  
+>    vendorHash = "sha256-9B6Lhi7jWn5u2Iig3c49ky8kYaNlFiefIVwYdnOEsIo=";
+>  
+>    ldflags = [
+> -    "-w"
+>      "-s"
+> -    "-X golift.io/version.Version=${finalAttrs.version}"
+> +    "-X=main.version=${finalAttrs.version}"
 
-additionally, you'll need to change your title to `AIDA-X: init at 1.1.1`
+Given we're setting version can we also add versionCheckHook?
