@@ -1,20 +1,30 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.prometheus-client: 0.25.0 -> 0.27.0
-Date: Thu, 31 Dec 2026 02:25:16 +0000
-Message-ID: <609309.c8241776542@nixpkgs.nixlore.dev>
-In-Reply-To: <609309@nixpkgs.nixlore.dev>
-References: <609309@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] autobrr: 1.94.0 -> 1.95.0
+Date: Sat, 02 Jan 2027 04:26:55 +0000
+Message-ID: <610368.c8298818637@nixpkgs.nixlore.dev>
+In-Reply-To: <610368@nixpkgs.nixlore.dev>
+References: <610368@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609309#issuecomment-8241776542
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610368#issuecomment-8298818637
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261231022516.pAVFydJ8ef51FVdaaNJrr6wX-3p5cZin2K8IcD2HetA@z>
 
-This breaks
+@connor-grady wants to merge this PR.
 
-* [x] fritz-exporter https://github.com/pdreker/fritz_exporter/pull/835
-* [ ] prometheus-borgmatic-exporter https://github.com/maxim-mityutko/borgmatic-exporter/pull/86
-* [ ] python3Packages.django-rq https://github.com/rq/django-rq/pull/848
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
+  - :white_check_mark: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: connor-grady is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
+- :white_check_mark: connor-grady is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
