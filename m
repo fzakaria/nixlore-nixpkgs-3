@@ -1,36 +1,30 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] avalanche-cli: enable checks
-Date: Sat, 02 Jan 2027 02:03:17 +0000
-Message-ID: <608221.c8296351763@nixpkgs.nixlore.dev>
-In-Reply-To: <608221@nixpkgs.nixlore.dev>
-References: <608221@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rush-parallel: 0.11.1 -> 0.12.0
+Date: Sat, 02 Jan 2027 02:04:00 +0000
+Message-ID: <609344.c8296364620@nixpkgs.nixlore.dev>
+In-Reply-To: <609344@nixpkgs.nixlore.dev>
+References: <609344@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608221#issuecomment-8296351763
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609344#issuecomment-8296364620
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :x: `nixpkgs-review` result
+@kamadorueda wants to merge this PR.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`f30609a`](https://github.com/Defelo/nixpkgs-review-gha/commit/f30609a21623c2f1c38db22c75e1982bf927f2fd))
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
+  - :white_check_mark: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: kamadorueda is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
+- :white_check_mark: kamadorueda is a maintainer of all touched packages on the master branch.
 
-Command: `nixpkgs-review pr 608221`
-Commit: [`50eefe45887478c768eb2844d74b9187b6064f10`](https://github.com/NixOS/nixpkgs/commit/50eefe45887478c768eb2844d74b9187b6064f10) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/50eefe45887478c768eb2844d74b9187b6064f10..pull/608221/head))
-Merge: [`0b094bc22eaeda36cf5449382c3238ebb3f5562c`](https://github.com/NixOS/nixpkgs/commit/0b094bc22eaeda36cf5449382c3238ebb3f5562c)
-
-Triggered by @iamanaws (78835633)
-Logs: https://github.com/iamanaws/nixpkgs-review-gha/actions/runs/53229303812/attempts/2
-
----
-### `x86_64-linux`
-:white_check_mark: 1 package built:
-
-- avalanche-cli
-
----
-### `aarch64-darwin` (sandbox = true)
-:x: 1 package failed to build:
-
-- avalanche-cli
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
