@@ -1,27 +1,56 @@
-From: "Malix-Labs" <Malix-Labs@users.noreply.github.com>
+From: "attilaolah" <attilaolah@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] lib.options: add `optionToDoc`
-Date: Sat, 02 Jan 2027 00:31:09 +0000
-Message-ID: <553364.rc5119741417@nixpkgs.nixlore.dev>
-In-Reply-To: <553364.rc4585443251@nixpkgs.nixlore.dev>
-References: <553364@nixpkgs.nixlore.dev> <553364.rc4585443251@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] darktable: 5.6.2 -> 5.8.0
+Date: Sat, 02 Jan 2027 00:33:04 +0000
+Message-ID: <605550.c8294766553@nixpkgs.nixlore.dev>
+In-Reply-To: <605550@nixpkgs.nixlore.dev>
+References: <605550@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553364#discussion_r5119741417
-X-GitHub-Login: Malix-Labs
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605550#issuecomment-8294766553
+X-GitHub-Login: attilaolah
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/lib/options.nix b/lib/options.nix
-> @@ -564,66 +575,480 @@ rec {
-> [...]
-> +    seen: type: subDocs:
-> +    let
-> +      name = toLower (type.name or "");
-> +      desc = type.description or (type.name or "");
-> +      nested = type.nestedTypes or { };
-> +      mkRef = desc: {
-> +        schema = {
-> +          "$ref" = "#/$defs/${escapeJsonPointer desc}";
+## `nixpkgs-review` result
 
-collisions only happen between distinct recursive types sharing the same description, whereas keying by description lets `lib.types.json` share one `#//JSON%20value` entry instead of duplicating it per option. documented this trade-off in 5f30d6b803663b3f325efeb7385ef28025f8ee29 for now
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 605550`
+Commit: `459b3a0600deaab572f63274eca565f9e593384e`
+
+---
+### `x86_64-linux`
+
+  ❌ 1 package failed to build:
+
+- photoview
+
+  ✅ 2 packages built:
+
+- darktable
+- photoprism
+
+---
+
+photoview
+<pre>vendor/github.com/strukturag/libheif/go/heif/heif.go:640:78: cannot use uint32(chroma) (value of type uint32) as C.heif_chroma value in variable declaration
+vendor/github.com/strukturag/libheif/go/heif/heif.go:661:53: cannot use uint32(colorspace) (value of type uint32) as C.heif_colorspace value in variable declaration
+vendor/github.com/strukturag/libheif/go/heif/heif.go:661:73: cannot use uint32(chroma) (value of type uint32) as C.heif_chroma value in variable declaration
+vendor/github.com/strukturag/libheif/go/heif/heif.go:684:45: cannot use uint32(channel) (value of type uint32) as C.heif_channel value in variable declaration
+vendor/github.com/strukturag/libheif/go/heif/heif.go:690:46: cannot use uint32(channel) (value of type uint32) as C.heif_channel value in variable declaration
+vendor/github.com/strukturag/libheif/go/heif/heif.go:696:54: cannot use uint32(channel) (value of type uint32) as C.heif_channel value in variable declaration
+vendor/github.com/strukturag/libheif/go/heif/heif.go:702:60: cannot use uint32(channel) (value of type uint32) as C.heif_channel value in variable declaration
+vendor/github.com/strukturag/libheif/go/heif/heif.go:1090:47: cannot use uint32(channel) (value of type uint32) as C.heif_channel value in variable declaration
+vendor/github.com/strukturag/libheif/go/heif/heif.go:1090:47: too many errors
+# github.com/Kagami/go-face
+warning: Skipping impure flag -march=native because NIX_ENFORCE_NO_NATIVE is set
+# github.com/Kagami/go-face
+warning: Skipping impure flag -march=native because NIX_ENFORCE_NO_NATIVE is set
+# github.com/mattn/go-sqlite3
+sqlite3-binding.c: In function &#x27;sqlite3ShadowTableName&#x27;:
+sqlite3-binding.c:123133:9: warning: assignment discards &#x27;const&#x27; qualifier from pointer target type [-Wdiscarded-qualifiers]
+123133 |   zTail = strrchr(zName, &#x27;_&#x27;);
+       |         ^
+# github.com/Kagami/go-face
+warning: Skipping impure flag -march=native because NIX_ENFORCE_NO_NATIVE is set</pre>
