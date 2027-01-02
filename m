@@ -1,27 +1,24 @@
-From: "llakala" <llakala@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/12] various: inherit lib functions into global scope
-Date: Sat, 02 Jan 2027 03:07:08 +0000
-Message-ID: <519141.rc5120344053@nixpkgs.nixlore.dev>
-In-Reply-To: <519141.rc5120255239@nixpkgs.nixlore.dev>
-References: <519141@nixpkgs.nixlore.dev> <519141.rc5120255239@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.11] avd-fw: 0.2 -> 0.2.1
+Date: Sat, 02 Jan 2027 03:07:17 +0000
+Message-ID: <610404@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519141#discussion_r5120344053
-X-GitHub-Login: llakala
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610404
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/replace-vars/replace-vars-with.nix b/pkgs/build-support/replace-vars/replace-vars-with.nix
-> @@ -57,24 +77,17 @@
-> [...]
->  
->  let
-> -  # We use `--replace-fail` instead of `--subst-var-by` so that if the thing isn't there, we fail.
-> -  subst-var-by = name: value: [
-> -    "--replace-fail"
-> -    (lib.escapeShellArg "@${name}@")
-> -    (lib.escapeShellArg (lib.defaultTo "@${name}@" value))
-> -  ];
+Bot-based backport to `release-26.11`, triggered by a label in #604123.
 
-Defining it only once in the higher scope saves on memory, since we don't need to allocate a new binding on every call to the function.
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/610404
+base-commit: 461f36ca45a0863f280468eceac6c136ece8bf16
