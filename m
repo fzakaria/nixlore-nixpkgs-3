@@ -1,55 +1,53 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "PatrickShaw" <PatrickShaw@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ngrok: 3.39.16 -> 3.39.17
-Date: Sat, 02 Jan 2027 10:46:47 +0000
-Message-ID: <610506.patch.e195e810e404@nixpkgs.nixlore.dev>
-In-Reply-To: <610506@nixpkgs.nixlore.dev>
-References: <610506@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] searxng: 0-unstable-2026-12-12 -> 0-unstable-2027-01-02
+Date: Sat, 02 Jan 2027 10:46:55 +0000
+Message-ID: <610507@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610506/commits/e195e810e40478e334924626d3c22ba3f29819ab
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610507
+X-GitHub-Login: PatrickShaw
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ng/ngrok/package.nix | 18 +++++++++---------
- 1 file changed, 9 insertions(+), 9 deletions(-)
+Just updates SearXNG. Specifically I wanted to do so for upstream support for [Parallel](https://parallel.ai/) support: https://github.com/searxng/searxng/pull/7032
 
-diff --git a/pkgs/by-name/ng/ngrok/package.nix b/pkgs/by-name/ng/ngrok/package.nix
-index 1c02b16fc834..683de3562a4d 100644
---- a/pkgs/by-name/ng/ngrok/package.nix
-+++ b/pkgs/by-name/ng/ngrok/package.nix
-@@ -6,23 +6,23 @@
- }:
- 
- let
--  version = "3.39.16";
-+  version = "3.39.17";
-   sources = {
-     i686-linux = fetchurl {
--      url = "https://bin.ngrok.com/a/9QToFkEVvJg/ngrok-v3-3.39.16-linux-386";
--      hash = "sha256-SFjCRwEe+gL/mWjFOGVYUz40vab73Lryckxw56n4v/A=";
-+      url = "https://bin.ngrok.com/a/3273uezqTRt/ngrok-v3-3.39.17-linux-386";
-+      hash = "sha256-KbhAtBdUSxc054G4F6v2saTXmaCbB8xMpoadkezsy6A=";
-     };
-     x86_64-linux = fetchurl {
--      url = "https://bin.ngrok.com/a/gaP43KdLZP5/ngrok-v3-3.39.16-linux-amd64";
--      hash = "sha256-KmQbrx9EP5IllJEghLkVNFQ1b08s0zUfBk/+zkJc+xk=";
-+      url = "https://bin.ngrok.com/a/41yXKsce9Qo/ngrok-v3-3.39.17-linux-amd64";
-+      hash = "sha256-t6/uPi70u0u7jF7lDjLpqKIlve6BdPmnju3PrNCxn+M=";
-     };
-     aarch64-linux = fetchurl {
--      url = "https://bin.ngrok.com/a/9HcLRRQMyUo/ngrok-v3-3.39.16-linux-arm64";
--      hash = "sha256-XpQrrezX7u9NVzPRZWC+0c+pmS0R6wjjtFxevhCXBYI=";
-+      url = "https://bin.ngrok.com/a/m82YtWYLfJU/ngrok-v3-3.39.17-linux-arm64";
-+      hash = "sha256-sIMJIvpQtl9TdYdGjILSEVx4Zrherpz1Hl0n21ar8Jc=";
-     };
-     aarch64-darwin = fetchurl {
--      url = "https://bin.ngrok.com/a/cjpU8LZtPBp/ngrok-v3-3.39.16-darwin-arm64";
--      hash = "sha256-R+uMz2X/b1cAPz3LW2PeTn3MfIQbZX0bFGRHXH1bhEM=";
-+      url = "https://bin.ngrok.com/a/8VMrE63Z9Ua/ngrok-v3-3.39.17-darwin-arm64";
-+      hash = "sha256-YgkHIPAWfWA5GFRiFfUO4vu2q1X4ND7z1xlU35te+zY=";
-     };
-   };
- in
+Relaxed the pyyaml pin since upstream now wants 6.0.5.
+
+## Things done
+
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/610507
+base-commit: 95f9bd8dc1c519e1038498a7875a734cc29f526d
