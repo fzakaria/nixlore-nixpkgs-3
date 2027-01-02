@@ -1,31 +1,40 @@
-From: "Rafael Ieda" <git@ieda.me>
+From: "DanielSRojo" <DanielSRojo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] otto-matic: fix license
-Date: Sat, 02 Jan 2027 09:40:43 +0000
-Message-ID: <610496.patch.10b4b5eafc6d@nixpkgs.nixlore.dev>
-In-Reply-To: <610496@nixpkgs.nixlore.dev>
-References: <610496@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] Aida x
+Date: Sat, 02 Jan 2027 09:41:51 +0000
+Message-ID: <610497@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610496/commits/10b4b5eafc6d054aa656bd00ecb3abed6011768b
-X-GitHub-Login: iedame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610497
+X-GitHub-Login: DanielSRojo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ot/otto-matic/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+An amp model player for AI-trained neural captures of guitar gear.
 
-diff --git a/pkgs/by-name/ot/otto-matic/package.nix b/pkgs/by-name/ot/otto-matic/package.nix
-index c2b01940cf4b..6062a068d0b5 100644
---- a/pkgs/by-name/ot/otto-matic/package.nix
-+++ b/pkgs/by-name/ot/otto-matic/package.nix
-@@ -50,7 +50,7 @@ stdenv.mkDerivation {
-   meta = {
-     description = "Port of Otto Matic, a 2001 Macintosh game by Pangea Software, for modern operating systems";
-     homepage = "https://github.com/jorio/OttoMatic";
--    license = lib.licenses.cc-by-sa-40;
-+    license = lib.licenses.cc-by-nc-sa-40;
-     maintainers = with lib.maintainers; [ lux ];
-     platforms = lib.platforms.linux;
-     mainProgram = "OttoMatic";
+A PR for this package was closed without merging a couple years ago (#295513). A reviewer asked to build from source. I added myself as maintainer.
+
+Homepage: <https://github.com/AidaDSP/aida-x>
+Changelog: <https://github.com/AidaDSP/aida-x/releases/tag/1.1.1>
+
+## Things done
+
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/610497
+base-commit: b7782e86d9a3c8ac1981a5efb2fbc4faaa957323
