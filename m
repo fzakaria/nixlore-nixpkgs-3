@@ -1,49 +1,31 @@
 From: "Shogo Takata" <shogo-takata@st.go.tuat.ac.jp>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] mqttx-cli: 1.12.1 -> 1.14.1
-Date: Sat, 02 Jan 2027 08:23:50 +0000
-Message-ID: <610485.patch.972cd9871a7a@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] mqttx: add pineapplehunter as maintainer
+Date: Sat, 02 Jan 2027 08:23:51 +0000
+Message-ID: <610485.patch.36b184447721@nixpkgs.nixlore.dev>
 In-Reply-To: <610485@nixpkgs.nixlore.dev>
 References: <610485@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610485/commits/972cd9871a7a3020e6232ece67051a59965b7bd8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610485/commits/36b1844477210f855f52bae2c8fbd65953b9435a
 X-GitHub-Login: pineapplehunter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Release notes: https://github.com/emqx/MQTTX/releases/tag/v1.14.1
-
-Although this package is listed in the CVE tracker, it does not use the vulnerable desktop features.
-
-Assisted-By: pi (gpt-6.2-sol)
 ---
- pkgs/by-name/mq/mqttx-cli/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/mq/mqttx/package.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/mq/mqttx-cli/package.nix b/pkgs/by-name/mq/mqttx-cli/package.nix
-index 0239d28eadfb..c5497e3f3c7a 100644
---- a/pkgs/by-name/mq/mqttx-cli/package.nix
-+++ b/pkgs/by-name/mq/mqttx-cli/package.nix
-@@ -12,18 +12,18 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "mqttx-cli";
--  version = "1.12.1";
-+  version = "1.14.1";
- 
-   src = fetchFromGitHub {
-     owner = "emqx";
-     repo = "MQTTX";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-aUxhCUx89Qrqkv0zvgMZhC6SUQlxFoJs2elYtUlMio4=";
-+    hash = "sha256-wMRIP4ryuTdjfQs3HO5RlZm/VjDiNtFOAzFZcL9tEb0=";
+diff --git a/pkgs/by-name/mq/mqttx/package.nix b/pkgs/by-name/mq/mqttx/package.nix
+index 35be6c0585c5..50f94394473c 100644
+--- a/pkgs/by-name/mq/mqttx/package.nix
++++ b/pkgs/by-name/mq/mqttx/package.nix
+@@ -50,7 +50,7 @@ appimageTools.wrapType2 {
+     changelog = "https://github.com/emqx/MQTTX/releases/tag/v${version}";
+     license = lib.licenses.asl20;
+     platforms = lib.platforms.linux;
+-    maintainers = [ ];
++    maintainers = with lib.maintainers; [ pineapplehunter ];
+     mainProgram = "mqttx";
    };
- 
-   yarnOfflineCache = fetchYarnDeps {
-     yarnLock = "${finalAttrs.src}/cli/yarn.lock";
--    hash = "sha256-bhqZLZRRAgsvxo2uAS7x77b5OtGn6x/M2tM72UI1Ayc=";
-+    hash = "sha256-I+r36yMORYpv4DTNweGdQRHVDYdC1a6DIN0hxs6Jjh8=";
-   };
- 
-   nativeBuildInputs = [
+ }
