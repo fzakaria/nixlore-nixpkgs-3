@@ -1,26 +1,24 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/lact: fix declarative settings
-Date: Sat, 26 Dec 2026 18:39:46 +0000
-Message-ID: <606606.rc5062206754@nixpkgs.nixlore.dev>
-In-Reply-To: <606606.patch.efdf223079af@nixpkgs.nixlore.dev>
-References: <606606@nixpkgs.nixlore.dev> <606606.patch.efdf223079af@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.11] fosrl-pangolin: fix hardcoded dataDir
+Date: Sat, 02 Jan 2027 15:50:24 +0000
+Message-ID: <610663@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606606#discussion_r5062206754
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610663
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261226183946.qbVFDVtFAtHDI0-NMN32rqAk4FqHo_jviTxqUbmx2qE@z>
 
-> diff --git a/nixos/doc/manual/release-notes/rl-2705.section.md b/nixos/doc/manual/release-notes/rl-2705.section.md
-> @@ -122,6 +117,9 @@
->  
->  - `services.openssh` now generates an ECDSA NIST P-384 host key at {file}`/etc/ssh/ssh_host_ecdsa_nistp384_key` by default.
->  
-> +- [](#opt-services.lact.settings) now sets `daemon.admin_group` to `"wheel"` by default, so members of `wheel` can control the LACT daemon when settings are declared. Set `daemon.admin_group` to use another group.
-> +  The generated {file}`/etc/lact/config.yaml` is now writable. Changes made through the GUI apply until the next activation or reboot, when the declared settings are restored.
+Bot-based backport to `release-26.11`, triggered by a label in #593568.
 
-Doesn't this violate immutablity principle that NixOS has?
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-CC @K900
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/610663
+base-commit: e4ad1bc7de997a4dd845d12efe1a7f590a1994e8
