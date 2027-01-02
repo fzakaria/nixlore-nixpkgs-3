@@ -1,42 +1,42 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "Keenan Weaver" <keenanweaver@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 049/100] python3Packages.resend: 2.58.0 -> 2.61.3
-Date: Sat, 02 Jan 2027 14:11:11 +0000
-Message-ID: <610635.patch.7d0cbe9a5592@nixpkgs.nixlore.dev>
+Subject: [PATCH 050/100] innoextract: 1.14.0 -> 1.15.0
+Date: Sat, 02 Jan 2027 14:11:12 +0000
+Message-ID: <610635.patch.778a17f248e7@nixpkgs.nixlore.dev>
 In-Reply-To: <610635@nixpkgs.nixlore.dev>
 References: <610635@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610635/commits/7d0cbe9a559231371b2bf91ce2882f58eea51ba0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610635/commits/778a17f248e709ae692fdca4384d9eff101d56a1
 X-GitHub-Login: imcvampire
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/resend/resend-python/compare/v2.58.0...v2.61.3
-
-Changelog: https://github.com/resend/resend-python/releases/tag/v2.61.3
+Changelog: https://github.com/crazy-max/innoextract/releases/tag/v1.15.0
+Diff: https://github.com/crazy-max/innoextract/compare/v1.14.0...v1.15.0
 ---
- pkgs/development/python-modules/resend/default.nix | 4 ++--
+ pkgs/by-name/in/innoextract/package.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/resend/default.nix b/pkgs/development/python-modules/resend/default.nix
-index fae3c84d39ca..bebb7d94f1a5 100644
---- a/pkgs/development/python-modules/resend/default.nix
-+++ b/pkgs/development/python-modules/resend/default.nix
-@@ -12,14 +12,14 @@
+diff --git a/pkgs/by-name/in/innoextract/package.nix b/pkgs/by-name/in/innoextract/package.nix
+index 9300ccba0685..cfb79e365abb 100644
+--- a/pkgs/by-name/in/innoextract/package.nix
++++ b/pkgs/by-name/in/innoextract/package.nix
+@@ -13,7 +13,7 @@
  
- buildPythonPackage (finalAttrs: {
-   pname = "resend";
--  version = "2.58.0";
-+  version = "2.61.3";
-   pyproject = true;
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "innoextract";
+-  version = "1.14.0";
++  version = "1.15.0";
  
-   src = fetchFromGitHub {
-     owner = "resend";
-     repo = "resend-python";
+   __structuredAttrs = true;
+   strictDeps = true;
+@@ -22,7 +22,7 @@ stdenv.mkDerivation (finalAttrs: {
+     owner = "crazy-max";
+     repo = "innoextract";
      tag = "v${finalAttrs.version}";
--    hash = "sha256-EKsxr/nfWYSZNRHLdb0Vb04GmJX6V9U5VRGbvEhM/oA=";
-+    hash = "sha256-Zofm5Gb7PijssUUFNKzwv2/4GyyjeZUF9Yoo07VL1LY=";
+-    hash = "sha256-4HJHZ+EkYx9qOH3RsLwv91zw+S2nJZRmqaVTTU3dCHQ=";
++    hash = "sha256-R1U7FRZHe5YfDjKy6oHFFsmHdkKToaAIeKP9ElNNaE4=";
    };
  
-   build-system = [ setuptools ];
+   postPatch = ''
