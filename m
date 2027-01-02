@@ -1,15 +1,17 @@
-From: "herbetom" <herbetom@users.noreply.github.com>
+From: "Adda0" <Adda0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] weechat: 4.10.6 -> 4.10.7
-Date: Sat, 02 Jan 2027 15:20:36 +0000
-Message-ID: <609837.merged.1798903236@nixpkgs.nixlore.dev>
-In-Reply-To: <609837@nixpkgs.nixlore.dev>
-References: <609837@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Revert "tantivy-go: strip llvm sections to satisfy newer go linker"
+Date: Sat, 02 Jan 2027 15:20:49 +0000
+Message-ID: <610645.r6590744368@nixpkgs.nixlore.dev>
+In-Reply-To: <610645@nixpkgs.nixlore.dev>
+References: <610645@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609837
-X-GitHub-Login: herbetom
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610645#pullrequestreview-6590744368
+X-GitHub-Login: Adda0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9c1ad6c6e1d03061c42d81dcb769b4c222e0bd22.
+Approved.
+
+Reviewed-by: Adda0 <Adda0@users.noreply.github.com>
