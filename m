@@ -1,54 +1,221 @@
-From: "PerchunPak" <PerchunPak@users.noreply.github.com>
+From: "Perchun Pak" <git@perchun.it>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] bat-extras: 2024.08.24-unstable-2025-02-22 -> 2027.01.02
-Date: Sat, 02 Jan 2027 14:15:39 +0000
-Message-ID: <610637@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] bat-extras.buildBatExtrasPkg: use lib.extendMkDerivation
+Date: Sat, 02 Jan 2027 14:15:40 +0000
+Message-ID: <610637.patch.2c8511fdf597@nixpkgs.nixlore.dev>
+In-Reply-To: <610637@nixpkgs.nixlore.dev>
+References: <610637@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610637
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610637/commits/2c8511fdf597b42777d602469ab54f399b018e87
 X-GitHub-Login: PerchunPak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/eth-p/bat-extras/releases/tag/v2027.01.02
-Diff: https://github.com/eth-p/bat-extras/compare/v2024.08.24...v2027.01.02
-
-Supersedes https://github.com/NixOS/nixpkgs/pull/517378
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/610637
-base-commit: 38e345e9ff587715265f16440b1e8fccc25b8e4e
+ .../misc/bat-extras/buildBatExtrasPkg.nix     | 182 +++++++++---------
+ 1 file changed, 91 insertions(+), 91 deletions(-)
+
+diff --git a/pkgs/tools/misc/bat-extras/buildBatExtrasPkg.nix b/pkgs/tools/misc/bat-extras/buildBatExtrasPkg.nix
+index 9779438c460f..fd2bbbca5f9a 100644
+--- a/pkgs/tools/misc/bat-extras/buildBatExtrasPkg.nix
++++ b/pkgs/tools/misc/bat-extras/buildBatExtrasPkg.nix
+@@ -11,107 +11,107 @@
+   nushell,
+   zsh,
+ }:
+-let
+-  cleanArgs = lib.flip removeAttrs [
++lib.extendMkDerivation {
++  constructDrv = stdenv.mkDerivation;
++  excludeDrvArgNames = [
+     "name"
+     "dependencies"
+-    "meta"
+     "shellInit"
+   ];
+-in
+-{
+-  name,
+-  dependencies,
+-  meta ? { },
+-  # Config for the `shellInit` passthru (a `shell -> string`
+-  # function returning the shell-specific init snippet for the bat-extras
+-  # package). Specified as an attrset with a 'flags' string list argument.
+-  # If null, there is no shell init for the package.
+-  shellInit ? null,
+-  ...
+-}@args:
+-stdenv.mkDerivation (
+-  finalAttrs:
+-  cleanArgs args
+-  // {
+-    pname = name;
+-    inherit (core) version;
++  extendDrvArgs =
++    finalAttrs:
++    args@{
++      name,
++      dependencies,
++      # Config for the `shellInit` passthru (a `shell -> string`
++      # function returning the shell-specific init snippet for the bat-extras
++      # package). Specified as an attrset with a 'flags' string list argument.
++      # If null, there is no shell init for the package.
++      shellInit ? null,
++      ...
++    }:
++    {
++      pname = name;
++      inherit (core) version;
+ 
+-    src = core;
++      src = core;
+ 
+-    nativeBuildInputs = [ makeWrapper ];
+-    # Make the dependencies available to the tests.
+-    buildInputs = dependencies;
++      nativeBuildInputs = args.nativeBuildInputs or [ ] ++ [ makeWrapper ];
++      # Make the dependencies available to the tests.
++      buildInputs = args.buildInputs or [ ] ++ dependencies;
+ 
+-    # Patch shebangs now because our tests rely on them
+-    postPatch = (args.postPatch or "") + ''
+-      patchShebangs --host bin/${name}
+-    '';
++      # Patch shebangs now because our tests rely on them
++      postPatch = args.postPatch or "" + ''
++        patchShebangs --host bin/${name}
++      '';
+ 
+-    dontConfigure = true;
+-    dontBuild = true; # we've already built it
++      dontConfigure = args.dontConfigure or true;
++      dontBuild = args.dontBuild or true; # we've already built it
+ 
+-    doCheck = args.doCheck or true;
+-    nativeCheckInputs = [
+-      bat
+-      bash
+-      fish
+-      nushell
+-      zsh
+-    ]
+-    ++ (lib.optionals stdenv.hostPlatform.isDarwin [ getconf ]);
+-    checkPhase = ''
+-      runHook preCheck
+-      bash ./test.sh --compiled --suite ${name} --verbose --snapshot:show
+-      runHook postCheck
+-    '';
++      doCheck = args.doCheck or true;
++      nativeCheckInputs =
++        args.nativeCheckInputs or [ ]
++        ++ [
++          bat
++          bash
++          fish
++          nushell
++          zsh
++        ]
++        ++ (lib.optionals stdenv.hostPlatform.isDarwin [ getconf ]);
++      checkPhase = ''
++        runHook preCheck
++        bash ./test.sh --compiled --suite ${name} --verbose --snapshot:show
++        runHook postCheck
++      '';
+ 
+-    installPhase = ''
+-      runHook preInstall
+-      mkdir -p $out/bin
+-      cp -p bin/${name} $out/bin/${name}
+-    ''
+-    + lib.optionalString (dependencies != [ ]) ''
+-      wrapProgram $out/bin/${name} \
+-        --prefix PATH : ${lib.makeBinPath dependencies}
+-    ''
+-    + ''
+-      runHook postInstall
+-    '';
++      installPhase = ''
++        runHook preInstall
++        mkdir -p $out/bin
++        cp -p bin/${name} $out/bin/${name}
++      ''
++      + lib.optionalString (dependencies != [ ]) ''
++        wrapProgram $out/bin/${name} \
++          --prefix PATH : ${lib.makeBinPath dependencies}
++      ''
++      + ''
++        runHook postInstall
++      '';
+ 
+-    # We have already patched
+-    dontPatchShebangs = true;
++      # We have already patched
++      dontPatchShebangs = args.dontPatchShebangs or true;
+ 
+-    passthru =
+-      let
+-        initScript =
+-          {
+-            program,
+-            shell,
+-            flags ? [ ],
+-          }:
+-          if (shell != "fish") then
+-            ''
+-              eval "$(${lib.getExe program} ${toString flags})"
+-            ''
+-          else
+-            ''
+-              ${lib.getExe program} ${toString flags} | source
+-            '';
+-      in
+-      {
+-        shellInit =
+-          shell:
+-          if shellInit == null then
+-            ""
+-          else
+-            initScript {
+-              program = finalAttrs.finalPackage;
+-              inherit shell;
+-              flags = shellInit.flags or [ ];
+-            };
+-      };
++      passthru =
++        let
++          initScript =
++            {
++              program,
++              shell,
++              flags ? [ ],
++            }:
++            if shell == "fish" then
++              ''
++                ${lib.getExe program} ${toString flags} | source
++              ''
++            else
++              ''
++                eval "$(${lib.getExe program} ${toString flags})"
++              '';
++        in
++        {
++          shellInit =
++            shell:
++            if shellInit == null then
++              ""
++            else
++              initScript {
++                program = finalAttrs.finalPackage;
++                inherit shell;
++                flags = shellInit.flags or [ ];
++              };
++        }
++        // args.passthru or { };
+ 
+-    meta = core.meta // { mainProgram = name; } // meta;
+-  }
+-)
++      meta = core.meta // { mainProgram = name; } // args.meta or { };
++    };
++}
