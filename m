@@ -1,15 +1,50 @@
-From: "imcvampire" <imcvampire@users.noreply.github.com>
+From: "phanirithvij" <phanirithvij2000@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 084/100] inkscape-extensions.textext: 1.13.0 -> 1.13.1 (#609740)
-Date: Sat, 02 Jan 2027 14:11:46 +0000
-Message-ID: <610635.patch.912f0840e272@nixpkgs.nixlore.dev>
+Subject: [PATCH 085/100] awsebcli: fix build
+Date: Sat, 02 Jan 2027 14:11:47 +0000
+Message-ID: <610635.patch.337bb4711689@nixpkgs.nixlore.dev>
 In-Reply-To: <610635@nixpkgs.nixlore.dev>
 References: <610635@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610635/commits/912f0840e272eba8566fc316dec47e53c28b26ed
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610635/commits/337bb4711689a4b22e4044afb4d88773583d48c6
 X-GitHub-Login: imcvampire
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 912f0840e272eba8566fc316dec47e53c28b26ed is a merge and has no patch of its own.]
+Signed-off-by: phanirithvij <phanirithvij2000@gmail.com>
+---
+ pkgs/by-name/aw/awsebcli/package.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
+
+diff --git a/pkgs/by-name/aw/awsebcli/package.nix b/pkgs/by-name/aw/awsebcli/package.nix
+index 7557834b8fa7..b807ed5f11a7 100644
+--- a/pkgs/by-name/aw/awsebcli/package.nix
++++ b/pkgs/by-name/aw/awsebcli/package.nix
+@@ -18,8 +18,10 @@ let
+           hash = "sha256-NC4n21SmYW3RiS7QuzWXoifO4z3C2FVgQm3xf8qQcFg=";
+         };
+         patches = [ ];
++        postPatch = "";
+         build-system = old.build-system or [ ] ++ (with python.pkgs; [ setuptools ]);
+         doCheck = false;
++        meta.changelog = "";
+       });
+     };
+   };
+@@ -45,6 +47,7 @@ python.pkgs.buildPythonApplication (finalAttrs: {
+     "pathspec"
+     "packaging"
+     "PyYAML"
++    "python-dateutil"
+     "six"
+     "termcolor"
+     "urllib3"
+@@ -63,6 +66,7 @@ python.pkgs.buildPythonApplication (finalAttrs: {
+     requests
+     semantic-version
+     setuptools
++    six
+     tabulate
+     termcolor
+     wcwidth
